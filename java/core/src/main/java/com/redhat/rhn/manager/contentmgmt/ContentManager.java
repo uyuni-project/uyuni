@@ -84,6 +84,7 @@ import com.redhat.rhn.manager.errata.ErrataManager;
 import com.redhat.rhn.manager.errata.cache.ErrataCacheManager;
 import com.redhat.rhn.manager.recurringactions.RecurringActionManager;
 
+import com.suse.manager.reactor.mqtt.MqttEventHelper;
 import com.suse.manager.webui.services.pillar.MinionPillarManager;
 
 import org.apache.commons.lang3.tuple.Pair;
@@ -737,9 +738,12 @@ public class ContentManager {
             throw new ContentManagementException("Build/Promote already in progress");
         }
 
+        MqttEventHelper.publishClmBuildStarted(project.getLabel(), user.getLogin());
         buildSoftwareSources(firstEnv, async, user);
         ContentProjectHistoryEntry entry = addHistoryEntry(message, user, project);
         firstEnv.setVersion(entry.getVersion());
+        MqttEventHelper.publishClmBuildCompleted(project.getLabel(),
+                String.valueOf(entry.getVersion()), user.getLogin());
     }
 
     /**
