@@ -36,7 +36,7 @@ export const Badge = (props: BadgeProps) => {
     .join(" ");
   const formatBadgeText = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
   return (
-    <span className={badgeClassName} data-bs-toggle="tooltip" title={variant === "special" ? props.title : undefined}>
+    <span className={badgeClassName}>
       {icon && <i className={`fa ${icon}`} aria-hidden="true" />}
       {formatBadgeText(text)}
     </span>

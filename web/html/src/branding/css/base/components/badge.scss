@@ -52,7 +52,7 @@
     }
     &.badge--yellow {
       background: $eos-bc-yellow-500;
-      color: darken($eos-bc-yellow-900, 35%);
+      color: $eos-bc-gray-1000;
     }
     &.badge--red {
       background: $eos-bc-red-900;
@@ -82,14 +82,11 @@
 
 // CounterBadge style
 .counter-badge {
-  border-radius: 10px;
-  padding: 4px 4px;
+  border-radius: 11px;
+  padding: 5px 8px;
   font-weight: 700;
   background: $eos-bc-gray-100;
   color: $eos-bc-gray-1000;
-  min-width: 20px;
-  min-height: 18px;
-  font-size: 11px;
 
   &.badge--highlight {
     background: $eos-bc-persimmon-500;
