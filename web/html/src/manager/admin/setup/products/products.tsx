@@ -910,7 +910,6 @@ export class CheckListItem extends Component<CheckListItemProps, CheckListItemSt
     const currentItem = this.props.item;
     const selectionState = getProductSelectionState(currentItem, this.props.bypassProps.selectedItems);
     const selectionSummary = getSelectionSummary(currentItem, this.props.bypassProps.selectedItems);
-
     /** generate item selector content **/
     let selectorContent: ReactNode = null;
     if (this.props.bypassProps.isSelectable && currentItem.status === _PRODUCT_STATUS.available) {
