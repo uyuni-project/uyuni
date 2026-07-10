@@ -50,7 +50,7 @@ import java.util.function.Consumer;
 @ExtendWith(SaltTestCaseExtension.class)
 public class ServerActionFactoryTest extends BaseTestCase {
 
-    @UserForTest(useClassNameForOrg = true)
+    @UserForTest
     protected User user;
 
     private Server testServer;
