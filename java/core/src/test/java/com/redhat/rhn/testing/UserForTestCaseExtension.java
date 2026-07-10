@@ -15,28 +15,24 @@ package com.redhat.rhn.testing;
 
 import com.redhat.rhn.domain.user.User;
 
-import org.junit.jupiter.api.extension.AfterEachCallback;
 import org.junit.jupiter.api.extension.BeforeEachCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
 
+import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
 
-public class UserForTestCaseExtension extends TestCaseExtension implements BeforeEachCallback, AfterEachCallback {
+public class UserForTestCaseExtension extends TestCaseExtension implements BeforeEachCallback {
     @Override
-    public void beforeEach(ExtensionContext extensionContextIn) throws Exception {
-        extendAnnotatedValue(extensionContextIn, UserForTest.class, null, User.class);
+    public void beforeEach(ExtensionContext extensionContext) throws Exception {
+        injectAnnotatedFields(extensionContext, UserForTest.class, User.class);
     }
 
     @Override
-    public void afterEach(ExtensionContext extensionContextIn) throws Exception {
-        //empty
-    }
+    protected Object resolveFieldValue(ExtensionContext extensionContext, Annotation annotation, Field targetField) {
+        if (annotation instanceof UserForTest userForTest) {
+            return UserTestUtils.createUser(userForTest.userName(), userForTest.orgName());
+        }
 
-    @Override
-    protected void setInstanceField(Field field, Object instance, Object extensionObjectValue)
-            throws IllegalAccessException {
-        UserForTest annotation = field.getAnnotation(UserForTest.class);
-        User user = UserTestUtils.createUser(annotation.userName(), annotation.orgName());
-        field.set(instance, user);
+        throw new IllegalArgumentException("Unsupported annotation " + annotation.getClass().getName());
     }
 }
