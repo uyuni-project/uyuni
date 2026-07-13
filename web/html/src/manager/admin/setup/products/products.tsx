@@ -548,6 +548,10 @@ class Products extends Component<ProductsProps, ProductsState> {
     });
   };
 
+  setFilters = (model) => {
+    this.setState(model);
+  };
+
   render() {
     const archFilter = (
       <div className="multiple-select-wrapper table-input-search">
@@ -906,10 +910,49 @@ export class CheckListItem extends Component<CheckListItemProps, CheckListItemSt
     }
   };
 
+  hasVisibleCheckbox = (item) => {
+    return item.status === _PRODUCT_STATUS.available || item.status === _PRODUCT_STATUS.installed;
+  };
+
+  getSelectionSummary = (item, selectedItems) => {
+    const selectedIds = new Set(selectedItems.map((i) => i.identifier));
+
+    return this.computeSelectionSummary(item, selectedIds);
+  };
+
+  computeSelectionSummary = (item, selectedIds) => {
+    const children = (item.extensions ?? []).filter(this.hasVisibleCheckbox);
+
+    if (children.length === 0) {
+      const isSelected = item.status === _PRODUCT_STATUS.installed || selectedIds.has(item.identifier);
+
+      return {
+        selected: isSelected ? 1 : 0,
+        total: 1,
+      };
+    }
+
+    return children.reduce(
+      (summary, child) => {
+        const childSummary = this.computeSelectionSummary(child, selectedIds);
+
+        return {
+          selected: summary.selected + childSummary.selected,
+          total: summary.total + childSummary.total,
+        };
+      },
+      {
+        selected: 0,
+        total: 0,
+      }
+    );
+  };
+
   render() {
     const currentItem = this.props.item;
     const selectionState = getProductSelectionState(currentItem, this.props.bypassProps.selectedItems);
-    const selectionSummary = getSelectionSummary(currentItem, this.props.bypassProps.selectedItems);
+    const selectionSummary = this.getSelectionSummary(currentItem, this.props.bypassProps.selectedItems);
+
     /** generate item selector content **/
     let selectorContent: ReactNode = null;
     if (this.props.bypassProps.isSelectable && currentItem.status === _PRODUCT_STATUS.available) {
