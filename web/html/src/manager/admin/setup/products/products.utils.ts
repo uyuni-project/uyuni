@@ -1,4 +1,4 @@
-/*
+  /*
  * SPDX-FileCopyrightText: 2026 SUSE LLC
  *
  * SPDX-License-Identifier: GPL-2.0-only
@@ -15,6 +15,13 @@ function splitCriteria(criteria: string): string[] {
 function matchesAllTerms(text: string | undefined, terms: string[]) {
   return !!text && terms.every((term) => text.toLowerCase().includes(term));
 }
+
+export type ProductFilterOptions = {
+  archCriteria?: string[];
+  showInstalledOnly?: boolean;
+  showSelectedOnly?: boolean;
+  selectedItems?: { identifier?: string }[];
+};
 
 function checkExtension(extension: any, terms: string[]) {
   const isCriteriaInLabel = matchesAllTerms(extension.label, terms);
@@ -41,4 +48,25 @@ export function searchCriteriaInExtension(baseExtension: any, criteria?: string)
 
 export function isProductRequestCancellation(error: JQueryXHR | Error | undefined): error is undefined {
   return error === undefined;
+}
+
+export function filterProducts(data: any[] = [], filters: ProductFilterOptions = {}) {
+  const { archCriteria = [], showInstalledOnly = false, showSelectedOnly = false, selectedItems = [] } = filters;
+
+  let filtered = [...data];
+
+  if (archCriteria.length > 0) {
+    filtered = filtered.filter((product) => archCriteria.includes(product.arch));
+  }
+
+  if (showInstalledOnly || showSelectedOnly) {
+    filtered = filtered.filter((product) => {
+      const isInstalled = showInstalledOnly && product.status === "INSTALLED";
+      const isSelected = showSelectedOnly && selectedItems.some((item) => item.identifier === product.identifier);
+
+      return isInstalled || isSelected;
+    });
+  }
+
+  return filtered;
 }
