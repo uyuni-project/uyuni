@@ -164,6 +164,28 @@ describe("Products.filterData", () => {
   });
 });
 
+describe("Products.filterData", () => {
+  test("filters by architecture and enabled status toggles", () => {
+    const data = [
+      { identifier: "installed", arch: "x86_64", status: "INSTALLED" },
+      { identifier: "selected", arch: "x86_64", status: "AVAILABLE" },
+      { identifier: "other", arch: "aarch64", status: "AVAILABLE" },
+    ];
+
+    expect(
+      filterProducts(data, {
+        archCriteria: ["x86_64"],
+        showInstalledOnly: true,
+        showSelectedOnly: true,
+        selectedItems: [{ identifier: "selected" }],
+      })
+    ).toEqual([
+      { identifier: "installed", arch: "x86_64", status: "INSTALLED" },
+      { identifier: "selected", arch: "x86_64", status: "AVAILABLE" },
+    ]);
+  });
+});
+
 describe("CheckListItem checkbox rendering", () => {
   const cols = {
     selector: { width: 2, um: "em" },
