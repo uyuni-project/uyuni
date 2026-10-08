@@ -18,6 +18,7 @@ import com.redhat.rhn.common.db.datasource.DataResult;
 import com.redhat.rhn.common.db.datasource.ModeFactory;
 import com.redhat.rhn.common.db.datasource.SelectMode;
 import com.redhat.rhn.common.hibernate.HibernateFactory;
+import com.redhat.rhn.domain.rhnpackage.PackageEvr;
 
 import com.suse.oval.vulnerablepkgextractor.VulnerablePackage;
 
@@ -54,12 +55,20 @@ public class VEXCachingFactory extends HibernateFactory {
         params.put("product_cpe", productCpe);
         params.put("cve_name", cve);
 
-        DataResult result = mode.execute(params);
+        DataResult<Map<String, Object>> result = mode.execute(params);
 
         return result.stream().map(row -> {
             VulnerablePackage pkg = new VulnerablePackage();
             pkg.setName((String) row.get("vulnerablepkgname"));
-            pkg.setFixVersion((String) row.get("vulnerablepkgfixversion"));
+            pkg.setVexStatus(VEXStatus.fromDatabase(row.get("vexstatus")));
+            Object fixVersion = row.get("fixversion");
+            if (fixVersion != null && !fixVersion.toString().isBlank()) {
+                pkg.setFixVersion(new PackageEvr(
+                        (String) row.get("fixepoch"),
+                        fixVersion.toString(),
+                        (String) row.get("fixrelease"),
+                        (String) row.get("fixtype")));
+            }
             return pkg;
         }).collect(Collectors.toList());
     }

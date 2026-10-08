@@ -45,19 +45,9 @@ def main():
         if args.persist:
             parser.persist_data()
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-    parser.persist_data()
-=======
-    if args.persist:
-        parser.persist_data()
->>>>>>> 7148f2d9309 (Persistence completed)
-=======
     if args.downloader:
         downloader = Downloader(CSAFParser())
-
         downloader.download()
->>>>>>> cb9d091203b (Dowloading module finished)
 
 if __name__ == "__main__":
 

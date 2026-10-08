@@ -16,6 +16,7 @@
 package com.suse.oval.vulnerablepkgextractor;
 
 import com.redhat.rhn.domain.rhnpackage.PackageEvr;
+import com.suse.vex.VEXStatus;
 
 import java.util.Optional;
 
@@ -23,6 +24,7 @@ public class VulnerablePackage {
     private String name;
     private PackageEvr fixVersion;
     private Boolean affected;
+    private VEXStatus vexStatus = VEXStatus.UNKNOWN;
 
     public String getName() {
         return name;
@@ -48,6 +50,14 @@ public class VulnerablePackage {
         this.fixVersion = fixedVersionIn;
     }
 
+    public VEXStatus getVexStatus() {
+        return vexStatus;
+    }
+
+    public void setVexStatus(VEXStatus vexStatusIn) {
+        vexStatus = vexStatusIn == null ? VEXStatus.UNKNOWN : vexStatusIn;
+    }
+
     public Boolean getAffected() {
         return affected;
     }
@@ -58,6 +68,6 @@ public class VulnerablePackage {
 
     @Override
     public String toString() {
-        return name + "-" + fixVersion.toString();
+        return name + "-" + (fixVersion == null ? "" : fixVersion.toString());
     }
 }

@@ -4,7 +4,11 @@
         <query params="cve_name, product_cpe">
             SELECT
                 pn.name AS vulnerablepkgname,
-                a.fix_version AS vulnerablepkgfixversion
+                a.vex_status AS vexstatus,
+                (a.fix_version).epoch AS fixepoch,
+                (a.fix_version).version AS fixversion,
+                (a.fix_version).release AS fixrelease,
+                (a.fix_version).type AS fixtype
             FROM suseVEXAnnotations a
             JOIN suseOVALPlatform p ON p.id = a.platform_id
             JOIN rhnPackageName pn ON pn.id = a.package_name

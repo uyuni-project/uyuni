@@ -5,6 +5,7 @@ Credits to [@anthonyharrison](https://github.com/anthonyharrison/csaf/blob/main/
 """
 
 import json
+import re
 from .vex_parser import *
 from vex.data.vulnerability import Vulnerability
 from vex.data.remediation import Remediation
@@ -20,6 +21,39 @@ class CSAFParser(VEX_Parser):
 
     Inherits from VEX_Parser and overrides methods to extract CSAF-specific metadata, products, and vulnerabilities.
     """
+
+    @staticmethod
+    def _split_product_reference(product_reference):
+        """Return platform, package name and an unambiguous RPM EVR, if present."""
+        platform, separator, package = product_reference.partition(":")
+        if not separator or not platform or not package:
+            return None, None, None
+        # Product identifiers are not assumed to be RPM labels.  We only accept
+        # the conventional name-version-release form when version starts with a
+        # digit and release is non-empty; otherwise no EVR is manufactured.
+        match = re.match(
+            r"^(?P<name>.+)-(?P<epoch>[0-9]+:)?(?P<version>[0-9][^-]*)-"
+            r"(?P<release>[^-.]+(?:[.-][^-\.]+)*)(?:\.(?:x86_64|noarch|aarch64|ppc64le|s390x|i586))?$",
+            package,
+        )
+        if match:
+            epoch = match.group("epoch")
+            return platform, match.group("name"), (
+                epoch[:-1] if epoch else None, match.group("version"), match.group("release"), "rpm"
+            )
+        return platform, package, None
+
+    @classmethod
+    def _fix_version_for(cls, vulnerability, platform, package):
+        versions = set()
+        for remediation in vulnerability.get_remediations():
+            if remediation._get_category() != "vendor_fix":
+                continue
+            for raw in remediation.get_fix_versions(platform):
+                fix_platform, fix_package, evr = cls._split_product_reference(f"{platform}:{raw}")
+                if fix_package == package and evr is not None:
+                    versions.add(evr)
+        return versions.pop() if len(versions) == 1 else None
 
     def __init__(self):
         """
@@ -76,7 +110,12 @@ class CSAFParser(VEX_Parser):
 
                         product_list.append(product)
 
-                    vuln.set_status(status, products)
+                    normalized = []
+                    for product in products:
+                        platform, package, _ = self._split_product_reference(product)
+                        if platform and package:
+                            normalized.append(f"{platform}:{package}")
+                    vuln.set_status(status, normalized)
                 
             if "remediations" in vulnerability:  
                 for remediation in vulnerability["remediations"]:
@@ -324,7 +363,8 @@ class CSAFParser(VEX_Parser):
                         platform_id = db_manager.insert_oval_platform(self.get_product_id_name(platform))
                         for package in packages:
                             package_id = db_manager.insert_vulnerable_package(package)
-                            db_manager.insert_vex_annotation(platform_id, vuln_id, package_id, Status.AFFECTED.value)
+                            db_manager.insert_vex_annotation(platform_id, vuln_id, package_id, Status.AFFECTED.value,
+                                self._fix_version_for(vuln, platform, package))
 
                 if Status.NOT_AFFECTED in vuln.get_statuses():
                     logging.debug("Persisting known_not_affected")
@@ -340,7 +380,8 @@ class CSAFParser(VEX_Parser):
                         platform_id = db_manager.insert_oval_platform(self.get_product_id_name(platform))
                         for package in packages:
                             package_id = db_manager.insert_vulnerable_package(package)
-                            db_manager.insert_vex_annotation(platform_id, vuln_id, package_id, Status.PATCHED.value)
+                            db_manager.insert_vex_annotation(platform_id, vuln_id, package_id, Status.PATCHED.value,
+                                self._fix_version_for(vuln, platform, package))
 
                 if Status.UNDER_INVESTIGATION in vuln.get_statuses():
                     logging.debug("Persisting under_investigation")
