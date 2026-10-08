@@ -156,18 +156,29 @@ class VEXDatabaseManager:
         """
         try:
             with self.conn.cursor() as cursor:
+                if fix_version is None:
+                    fix_sql = "NULL"
+                    params = [platform_id, cve_id, package_name, status]
+                else:
+                    # Only the parser's validated (epoch, version, release, type)
+                    # tuple may reach this branch; arbitrary product identifiers
+                    # are intentionally rejected by the parser.
+                    if not isinstance(fix_version, tuple) or len(fix_version) != 4:
+                        raise ValueError("fix_version must be a validated EVR tuple")
+                    fix_sql = "evr_t(%s, %s, %s, %s)"
+                    params = [platform_id, cve_id, package_name, status, *fix_version]
                 cursor.execute(
-                    """
+                    f"""
                     INSERT INTO suseVEXAnnotations 
                         (platform_id, cve_id, package_name, vex_status, fix_version)
-                    VALUES (%s, %s, %s, %s, %s)
+                    VALUES (%s, %s, %s, %s, {fix_sql})
                     ON CONFLICT (platform_id, cve_id, package_name)
                     DO UPDATE SET 
                         vex_status = EXCLUDED.vex_status,
-                        fix_version = EXCLUDED.fix_version
+                        fix_version = COALESCE(EXCLUDED.fix_version, suseVEXAnnotations.fix_version)
                     RETURNING vex_status;
                     """,
-                    [platform_id, cve_id, package_name, status, fix_version]
+                    params
                 )
                 result = cursor.fetchone()
                 self.conn.commit()

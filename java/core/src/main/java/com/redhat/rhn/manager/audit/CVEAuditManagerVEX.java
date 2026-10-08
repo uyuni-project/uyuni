@@ -14,13 +14,12 @@
  */
 package com.redhat.rhn.manager.audit;
 
-import com.redhat.rhn.domain.rhnpackage.PackageEvr;
 import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.manager.rhnpackage.PackageManager;
 
-import com.suse.oval.ShallowSystemPackage;
 import com.suse.oval.vulnerablepkgextractor.VulnerablePackage;
+import com.suse.vex.VEXAuditDecision;
 import com.suse.vex.VEXCachingFactory;
 
 import org.apache.logging.log4j.LogManager;
@@ -30,9 +29,7 @@ import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 /**
  * CVE auditing using VEX data.
@@ -99,60 +96,20 @@ public class CVEAuditManagerVEX {
         CVEAuditSystemBuilder builder = new CVEAuditSystemBuilder(clientServer.getId());
         builder.setSystemName(clientServer.getName());
 
-        List<ShallowSystemPackage> installedPackages = PackageManager.shallowSystemPackageList(clientServer.getId());
+        List<com.suse.oval.ShallowSystemPackage> installedPackages =
+                PackageManager.shallowSystemPackageList(clientServer.getId());
         Set<VulnerablePackage> vulnerablePackages = new HashSet<>(
                 VEXCachingFactory.getVulnerablePackagesByProductAndCve(clientServer.getCpe(), cveIdentifier));
 
         LOG.debug("Vulnerable packages before filtering: {}", vulnerablePackages);
 
-        Set<VulnerablePackage> installedVulnerablePackages = vulnerablePackages.stream()
-                .filter(pkg -> isPackageInstalled(pkg, installedPackages))
-                .collect(Collectors.toSet());
+        VEXAuditDecision.Result decision = VEXAuditDecision.evaluate(
+                new ArrayList<>(vulnerablePackages), installedPackages);
 
-        LOG.debug("Vulnerable packages after filtering: {}", installedVulnerablePackages);
-
-        if (installedVulnerablePackages.isEmpty()) {
-            builder.setPatchStatus(PatchStatus.NOT_AFFECTED);
-            builder.setScanDataSources(ScanDataSource.VEX);
-            return builder;
-        }
-
-        Set<VulnerablePackage> patched = installedVulnerablePackages.stream()
-                .filter(pkg -> pkg.getFixVersion().isPresent())
-                .collect(Collectors.toSet());
-
-        Set<VulnerablePackage> unpatched = installedVulnerablePackages.stream()
-                .filter(pkg -> pkg.getFixVersion().isEmpty())
-                .collect(Collectors.toSet());
-
-        if (unpatched.size() == installedVulnerablePackages.size()) {
-            builder.setPatchStatus(PatchStatus.AFFECTED_PATCH_UNAVAILABLE);
-        }
-        else {
-            boolean allPatched = patched.stream().allMatch(pkg -> getInstalledVersions(pkg, installedPackages).stream()
-                    .allMatch(installed -> installed.getPackageEVR()
-                            .compareTo(PackageEvr.parseRpm(pkg.getFixVersion().get())) >= 0));
-
-            if (allPatched) {
-                builder.setPatchStatus(PatchStatus.PATCHED);
-            }
-            else {
-                builder.setPatchStatus(PatchStatus.AFFECTED_PATCH_UNAVAILABLE_IN_UYUNI);
-            }
-        }
-
+        LOG.debug("Vulnerable package decision: {} ({})", decision.getPatchStatus(), decision.getEvidence());
+        builder.setPatchStatus(decision.getPatchStatus());
         builder.setScanDataSources(ScanDataSource.VEX);
         return builder;
     }
 
-    private static boolean isPackageInstalled(VulnerablePackage pkg, List<ShallowSystemPackage> installed) {
-        return installed.stream().anyMatch(p -> Objects.equals(p.getName(), pkg.getName()));
-    }
-
-    private static List<ShallowSystemPackage> getInstalledVersions(VulnerablePackage pkg,
-            List<ShallowSystemPackage> installed) {
-        return installed.stream()
-                .filter(p -> Objects.equals(p.getName(), pkg.getName()))
-                .collect(Collectors.toList());
-    }
 }
