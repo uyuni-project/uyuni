@@ -23,7 +23,6 @@
 {%- set bundle_dir = root_dir + '/images/' %}
 {%- set cache_dir  = root_dir + '/cache/' %}
 
-{%- set eib_require = '' %}
 {%- set kpartx_require = '' %}
 
 {%- set activation_key = pillar.get('activation_key') %}
@@ -31,7 +30,6 @@
 {%- set sbom_supported = grains.get('os_family') == 'Suse' %}
 
 {# Default images and overrides #}
-{%- set eib_image = salt['pillar.get']('custom_info:eib_image', 'registry.suse.com/edge/3.2/edge-image-builder:1.1.0') %}
 {%- set kiwi_image = salt['pillar.get']('custom_info:kiwi_image', 'registry.suse.com/bci/kiwi:10.2') %}
 
 {%- if sbom_supported %}
@@ -66,30 +64,32 @@ mgr_buildimage_prepare_activation_key_in_source:
           susemanager:
             activation_key: {{ activation_key }}
 
+# Optional hooks shipped in the prepared source: run before prepare and after create
+{%- set hook_env = [
+  {'MLM_BUILD_ID': build_id},
+  {'MLM_SOURCE_DIR': source_dir},
+  {'MLM_CHROOT_DIR': chroot_dir},
+  {'MLM_DEST_DIR': dest_dir},
+] %}
+
+mgr_buildimage_kiwi_pre_hook:
+  cmd.run:
+    - name: bash {{ source_dir }}/mlm_kiwi_pre.sh
+    - cwd: {{ root_dir }}
+    - env: {{ hook_env }}
+    - onlyif: test -f {{ source_dir }}/mlm_kiwi_pre.sh
+    - require:
+      - module: mgr_buildimage_prepare_source
+      - file: mgr_buildimage_prepare_activation_key_in_source
+
 {%- if kiwi_method == 'podman' %}
 {%- set kpartx_require = '- file: mgr_buildimage_prepare_kpartx_kiwi_yml' %}
-{%- set eib_require = '- cmd: mgr_eib' %}
 mgr_buildimage_prepare_kpartx_kiwi_yml:
   file.managed:
     - name: {{ source_dir }}/kiwi.yml
     - contents: |
         mapper:
           - part_mapper: kpartx
-
-# EIB support
-mgr_eib:
-  file.directory:
-    - name: {{ source_dir }}/root/oem
-    - onlyif:
-      - test -f {{ source_dir }}/eib/eib.yaml
-  cmd.run:
-    - names:
-      - podman run --rm --privileged -v {{ source_dir }}/eib:/eib:ro,Z {{ eib_image }} build --definition-file=eib.yaml
-      - xorriso -osirrox on -indev {{ source_dir }}/eib/combustion.iso extract / {{ source_dir }}/root/oem
-    - require:
-      - file: mgr_eib
-    - onlyif:
-      - test -f {{ source_dir }}/eib/eib.yaml
 
 {# need ca-certificates for kiwi to trust CA #}
 {# need /dev for losetup error during create #}
@@ -125,8 +125,8 @@ mgr_buildimage_kiwi_prepare:
     - require:
       - module: mgr_buildimage_prepare_source
       - file: mgr_buildimage_prepare_activation_key_in_source
+      - cmd: mgr_buildimage_kiwi_pre_hook
       {{ kpartx_require }}
-      {{ eib_require }}
 
 mgr_buildimage_kiwi_create:
   cmd.run:
@@ -139,7 +139,7 @@ mgr_buildimage_kiwi_bundle:
   cmd.run:
     - name: "{{ kiwi }} result bundle --target-dir {{ dest_dir }} --id {{ build_id }} --bundle-dir {{ bundle_dir }}"
     - require:
-      - cmd: mgr_buildimage_kiwi_create
+      - cmd: mgr_buildimage_kiwi_post_hook
 {%- endif %}
 
 {%- else %} {# kiwi legacy #}
@@ -169,6 +169,7 @@ mgr_buildimage_kiwi_prepare:
     - require:
       - module: mgr_buildimage_prepare_source
       - file: mgr_buildimage_prepare_activation_key_in_source
+      - cmd: mgr_buildimage_kiwi_pre_hook
 
 mgr_buildimage_kiwi_create:
   cmd.run:
@@ -181,7 +182,7 @@ mgr_buildimage_kiwi_bundle:
   cmd.run:
     - name: "{{ kiwi }} --nocolor --yes --bundle-build {{ dest_dir }} --bundle-id {{ build_id }} --destdir {{ bundle_dir }}"
     - require:
-      - cmd: mgr_buildimage_kiwi_create
+      - cmd: mgr_buildimage_kiwi_post_hook
 
 {%- endif %} {# use_bundle_build #}
 {%- endif %} {# else kiwi legacy #}
@@ -210,6 +211,15 @@ mgr_buildimage_generate_sbom:
     {%- endif %}
 {%- endif %}
 
+mgr_buildimage_kiwi_post_hook:
+  cmd.run:
+    - name: bash {{ source_dir }}/mlm_kiwi_post.sh
+    - cwd: {{ root_dir }}
+    - env: {{ hook_env }}
+    - onlyif: test -f {{ source_dir }}/mlm_kiwi_post.sh
+    - require:
+      - cmd: mgr_buildimage_kiwi_create
+
 {%- if pillar.get('use_salt_transport') %}
 mgr_buildimage_kiwi_collect_image:
   module.run:
@@ -228,6 +238,7 @@ mgr_buildimage_kiwi_collect_image:
       {%- if sbom_supported %}
       - module: mgr_buildimage_generate_sbom
       {%- endif %}
+      - cmd: mgr_buildimage_kiwi_post_hook
     {%- endif %}
 {%- endif %} {# use_salt_transport #}
 
@@ -246,7 +257,7 @@ mgr_buildimage_info:
     {%- if use_bundle_build %}
       - mgr_buildimage_kiwi_bundle
     {%- else %}
-      - mgr_buildimage_kiwi_create
+      - mgr_buildimage_kiwi_post_hook
     {%- endif %} {# use_bundle_build #}
 {%- endif %} {# use_salt_transport #}
     {%- if sbom_supported %}
