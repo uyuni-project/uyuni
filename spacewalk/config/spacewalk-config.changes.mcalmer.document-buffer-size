@@ -1,0 +1,2 @@
+- Move `server.buffer_size` into the database and drop it from
+  the `rhn.conf` man page
