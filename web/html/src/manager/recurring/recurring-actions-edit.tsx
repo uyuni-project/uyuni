@@ -14,6 +14,7 @@ import { RecurringPlaybookPicker } from "manager/recurring/recurring-playbook-pi
 import { AsyncButton, Button } from "components/buttons";
 import { DEPRECATED_Select, Form } from "components/input";
 import { Utils as MessagesUtils } from "components/messages/messages";
+import { Panel } from "components/panels/Panel";
 import { InnerPanel } from "components/panels/InnerPanel";
 import { RecurringEventPicker } from "components/picker/recurring-event-picker";
 import { PoliciesPicker } from "components/policies-picker";
@@ -294,7 +295,7 @@ class RecurringActionsEdit extends Component<Props, State> {
     const panelIcon = isClm ? "spacewalk-icon-lifecycle" : "spacewalk-icon-salt";
 
     const buttons = [
-      <div className="btn-group pull-right" key="buttons-right">
+      <div key="buttons-right">
         {!isClm && (
           <Toggler
             text={t("Test mode")}
@@ -316,8 +317,19 @@ class RecurringActionsEdit extends Component<Props, State> {
           defaultType="btn-primary"
           text={(this.isEdit() ? t("Update ") : t("Create ")) + t("Schedule")}
         />
-      </div>,
+        <div className="btn-group pull-left" key="buttons-left">
+        <Button
+          id="back-btn"
+          className="btn-default"
+          icon="fa-chevron-left"
+          text={t("Back to list")}
+          handler={() => this.props.onActionChanged("back")}
+        />
+      </div>
+      </div>
+      
     ];
+
     const buttonsLeft = [
       <div className="btn-group pull-left" key="buttons-left">
         <Button
