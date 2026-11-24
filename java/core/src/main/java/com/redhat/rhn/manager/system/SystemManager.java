@@ -167,6 +167,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -917,6 +919,135 @@ public class SystemManager extends BaseManager {
         params.put("user_id", user.getId());
         Map<String, Object> elabParams = new HashMap<>();
         return makeDataResult(params, elabParams, pc, m);
+    }
+
+    /**
+     * Helper function to create the filter parser
+     * @param pc - the page control object
+     * @param raiseErrors raise conversion errors if any
+     * @return - the filter parser
+     */
+    public static Function<Optional<PageControl>, PagedSqlQueryBuilder.FilterWithValue>
+        getFilterParser(PageControl pc, boolean raiseErrors) {
+        Map<String, Function<Optional<PageControl>, PagedSqlQueryBuilder.FilterWithValue>> mapping = new HashMap<>();
+        mapping.put("name", pageControl -> {
+            pageControl.ifPresent(
+                control -> {
+                    // Map the property name from the API to the DB column name
+                    control.setFilterColumn("server_name");
+                }
+            );
+            return PagedSqlQueryBuilder.parseFilterAsText(pageControl);
+        });
+        mapping.put("group_count", c ->PagedSqlQueryBuilder.parseFilterAsNumber(c, raiseErrors));
+        mapping.put("security_errata",  c ->PagedSqlQueryBuilder.parseFilterAsNumber(c, raiseErrors));
+        mapping.put("bug_errata",  c ->PagedSqlQueryBuilder.parseFilterAsNumber(c, raiseErrors));
+        mapping.put("enhancement_errata",  c ->PagedSqlQueryBuilder.parseFilterAsNumber(c, raiseErrors));
+        mapping.put("outdated_pkg_count", pageControl -> {
+            pageControl.ifPresent(control -> {
+                control.setFilterColumn("outdated_packages");
+            });
+            return PagedSqlQueryBuilder.parseFilterAsNumber(pageControl, raiseErrors);
+        });
+        mapping.put("total_errata_count",
+                pageControl -> {
+                    pageControl.ifPresent(c -> c.setFilterColumn("security_errata + bug_errata + enhancement_errata"));
+                    return PagedSqlQueryBuilder.parseFilterAsNumber(pageControl, raiseErrors);
+                });
+        mapping.put("config_files_with_difference", c ->PagedSqlQueryBuilder.parseFilterAsNumber(c, raiseErrors));
+        mapping.put("last_checkin", c ->PagedSqlQueryBuilder.parseFilterAsDate(c, raiseErrors));
+        mapping.put("mgr_server", c ->PagedSqlQueryBuilder.parseFilterAsBoolean(c, raiseErrors));
+        mapping.put("proxy", c ->PagedSqlQueryBuilder.parseFilterAsBoolean(c, raiseErrors));
+        mapping.put("virtual_host", c ->PagedSqlQueryBuilder.parseFilterAsBoolean(c, raiseErrors));
+        mapping.put("virtual_guest", c ->PagedSqlQueryBuilder.parseFilterAsBoolean(c, raiseErrors));
+        mapping.put("extra_pkg_count", c ->PagedSqlQueryBuilder.parseFilterAsNumber(c, raiseErrors));
+        mapping.put("requires_reboot", c ->PagedSqlQueryBuilder.parseFilterAsBoolean(c, raiseErrors));
+        mapping.put("actions_count", c ->PagedSqlQueryBuilder.parseFilterAsNumber(c, raiseErrors));
+        mapping.put("kickstarting", c ->PagedSqlQueryBuilder.parseFilterAsBoolean(c, raiseErrors));
+        mapping.put("unscheduled_errata_count", c ->PagedSqlQueryBuilder.parseFilterAsNumber(c, raiseErrors));
+        mapping.put("last_checkin_days", c ->parseFilterAsDays(c, "last_checkin", raiseErrors));
+        mapping.put("created", c ->PagedSqlQueryBuilder.parseFilterAsDate(c, raiseErrors));
+        mapping.put("created_days", c -> parseFilterAsDays(c, "created", raiseErrors));
+
+        // In this case last_boot is not loaded from the suseSystemOverview table, we cannot get it easily
+        // The SystemOverviewSerializer probably gets it differently.
+
+        // Needed only by the Systems list UI
+        mapping.put("system_kind",
+                pageControl -> {
+                    pageControl.ifPresent(
+                        control -> {
+                            List<String> values = List.of("proxy", "mgr_server", "virtual_host",
+                                                          "virtual_guest", "physical");
+                            Matcher matcher = Pattern.compile("^([!=]*) *([a-z_]+)$").matcher(control.getFilterData());
+                            if (matcher.matches()) {
+                                var value = matcher.group(2);
+                                var operator = matcher.group(1);
+                                if (values.contains(value)) {
+                                    if ("physical".equals(value)) {
+                                        control.setFilterColumn("virtual_guest");
+                                        control.setFilterData(operator + "false");
+                                    }
+                                    else {
+                                        control.setFilterColumn(value);
+                                        control.setFilterData(operator + "true");
+                                    }
+                                }
+                                else {
+                                    // Don't filter if the value is invalid
+                                    control.setFilter(false);
+                                }
+                            }
+                            else {
+                                // Don't filter if the value is invalid
+                                control.setFilter(false);
+                            }
+                        });
+                    return PagedSqlQueryBuilder.parseFilterAsBoolean(pageControl, raiseErrors);
+                });
+
+        Function<Optional<PageControl>, PagedSqlQueryBuilder.FilterWithValue> parser =
+                PagedSqlQueryBuilder::parseFilterAsText;
+
+        if (pc.getFilterColumn() != null && mapping.containsKey(pc.getFilterColumn())) {
+            parser = mapping.get(pc.getFilterColumn());
+        }
+        return parser;
+    }
+
+    /**
+     * Creates a number filter using a number of days
+     * Supported operators: <, <=, >, >=, =, !=. Default is =
+     *
+     * @param pc the page control
+     * @param name the name of the filter column to set in the computed query
+     * @param raiseErrors raise conversion errors if any
+     * @return the parse filter and its value
+     */
+    public static PagedSqlQueryBuilder.FilterWithValue parseFilterAsDays(Optional<PageControl> pc, String name,
+            boolean raiseErrors) {
+        pc.ifPresent(control -> {
+            control.setFilterColumn(name);
+            Matcher matcher = Pattern.compile("^([<>!=]*) *(\\d+)$").matcher(control.getFilterData());
+            if (matcher.matches()) {
+                long value = Long.parseLong(matcher.group(2));
+                String operator = matcher.group(1);
+                // Number of days and date order operators need to be inverted to keep the semantic
+                if (operator.contains("<")) {
+                    operator = operator.replace("<", ">");
+                }
+                else {
+                    operator = operator.replace(">", "<");
+                }
+                control.setFilterData(operator +
+                        DateTimeFormatter.ISO_LOCAL_DATE.format(
+                                LocalDateTime.now().minusDays(value).toLocalDate()));
+            }
+            else {
+                control.setFilter(false);
+            }
+        });
+        return PagedSqlQueryBuilder.parseFilterAsDate(pc, raiseErrors);
     }
 
     /**
