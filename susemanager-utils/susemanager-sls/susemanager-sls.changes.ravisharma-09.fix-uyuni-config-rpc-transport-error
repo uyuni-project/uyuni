@@ -1,0 +1,3 @@
+- Show the real error instead of an AttributeError when the
+  Uyuni API cannot be reached from the uyuni Salt module or
+  states (gh#uyuni-project/uyuni#11946)
