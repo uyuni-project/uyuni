@@ -1,0 +1,2 @@
+- Fix deleting more than 65535 packages at once from
+  Software > Manage > Packages (gh#uyuni-project/uyuni#12599)
