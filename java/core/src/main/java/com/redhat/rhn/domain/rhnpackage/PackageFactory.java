@@ -36,6 +36,7 @@ import com.redhat.rhn.manager.user.UserManager;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.OrderingMode;
 import org.hibernate.Session;
 import org.hibernate.type.StandardBasicTypes;
 
@@ -113,13 +114,7 @@ public class PackageFactory extends HibernateFactory {
      * @return list of Packages found
      */
     private static List<Package> lookupById(List<Long> ids) {
-        if (ids.isEmpty()) {
-            return new ArrayList<>();
-        }
-        return getSession()
-                .createQuery("FROM com.redhat.rhn.domain.rhnpackage.Package AS p WHERE p.id IN (:pids)", Package.class)
-                .setParameterList("pids", ids)
-                .list();
+        return getSession().findMultiple(Package.class, ids, OrderingMode.UNORDERED);
     }
 
     /**

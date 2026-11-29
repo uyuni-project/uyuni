@@ -67,6 +67,19 @@ public class PackageFactoryTest extends BaseTestCaseWithUser {
         // Sat mode since there is only one Org.
     }
 
+    /**
+     * Test fetching more Packages than PostgreSQL accepts bind parameters in one statement
+     */
+    @Test
+    public void testLookupByIdAndOrgWithManyIds() {
+        Package pkg = PackageTest.createTestPackage(user.getOrg());
+        List<Long> ids = new ArrayList<>(List.of(pkg.getId()));
+        for (long id = -1; id >= -70_000; id--) {
+            ids.add(id);
+        }
+        assertEquals(List.of(pkg), PackageFactory.lookupByIdAndOrg(ids, user.getOrg()));
+    }
+
     @Test
     public void testLookupPackageArchByLabel() {
         assertNull(PackageFactory.lookupPackageArchByLabel("biteme-arch"));
