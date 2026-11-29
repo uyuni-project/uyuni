@@ -159,15 +159,22 @@ public class ModulemdApi {
             procWriter.close();
 
             // Read JSON from stdout
-            BufferedReader procReader = new BufferedReader(new InputStreamReader(proc.getInputStream()));
-            ModulemdApiResponse res = GSON.fromJson(procReader, new TypeToken<ModulemdApiResponse>() { }.getType());
+            ModulemdApiResponse res;
+            try (BufferedReader procReader = new BufferedReader(new InputStreamReader(proc.getInputStream()))) {
+                res = GSON.fromJson(procReader, new TypeToken<ModulemdApiResponse>() { }.getType());
+            }
+            finally {
+                proc.waitFor();
+                stderrReader.join();
 
-            proc.waitFor();
-            stderrReader.join();
+                String stderr = stderrBuffer.toString();
+                if (StringUtils.isNotBlank(stderr)) {
+                    LOG.warn("mgr-libmod: {}", stderr);
+                }
+            }
 
-            String stderr = stderrBuffer.toString();
-            if (StringUtils.isNotBlank(stderr)) {
-                LOG.warn("mgr-libmod: {}", stderr);
+            if (res == null) {
+                throw new ModulemdApiException("mgr-libmod returned an empty response");
             }
 
             // Handle possible errors
