@@ -117,6 +117,36 @@ class TestCommonRepo:
         "spacewalk.common.repo.DpkgRepo.get_pkg_index_raw",
         MagicMock(return_value=("Packages.gz", b"\x00")),
     )
+    def test_verify_packages_index_component_with_slash(self):
+        """
+        Test verify_packages_index method with a component containing a slash.
+
+        :return:
+        """
+        release = FakeRequests().conf(
+            status_code=http.HTTPStatus.OK,
+            content=b"6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+            b" 1 stable/v18/binary-amd64/Packages.gz",
+            url="http://mygreathost.com/ubuntu/dists/noble/InRelease",
+        )
+        with patch(
+            "spacewalk.common.repo.requests.get", MagicMock(return_value=release)
+        ) as get:
+            repo = DpkgRepo(
+                "http://mygreathost.com/ubuntu/dists/noble/stable/v18/binary-amd64/",
+                gpg_verify=False,
+            )
+            assert repo.verify_packages_index()
+            get.assert_called_once_with(
+                "http://mygreathost.com/ubuntu/dists/noble/InRelease",
+                proxies=None,
+                timeout=None,
+            )
+
+    @patch(
+        "spacewalk.common.repo.DpkgRepo.get_pkg_index_raw",
+        MagicMock(return_value=("Packages.gz", b"\x00")),
+    )
     @patch("spacewalk.common.repo.DpkgRepo.is_flat", MagicMock(return_value=False))
     def test_verify_packages_index_missing_some_checksums(self):
         """
