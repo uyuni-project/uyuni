@@ -14,6 +14,7 @@ package com.redhat.rhn.domain.action;
 
 import com.redhat.rhn.common.localization.LocalizationService;
 import com.redhat.rhn.domain.BaseDomainHelper;
+import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplate;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.domain.user.legacy.UserImpl;
 
@@ -67,6 +68,10 @@ public class ActionChain extends BaseDomainHelper {
 
     @OneToMany(mappedBy = "actionChain", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<ActionChainEntry> entries;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "template_id")
+    private ActionChainTemplate template;
 
     /**
      * Default constructor.
@@ -129,6 +134,9 @@ public class ActionChain extends BaseDomainHelper {
     }
 
     /**
+     * A dispatched chain was created and scheduled in one go, as a run of an action chain template. It is
+     * never pending (editable), even if its actions lose their server actions later, and it is kept as
+     * history instead of being deleted when done.
      * @return true if the actionchain was already dispatched.
      */
     public boolean isDispatched() {
@@ -154,6 +162,20 @@ public class ActionChain extends BaseDomainHelper {
      */
     public void setDispatched(boolean dispatchedIn) {
         this.dispatched = dispatchedIn;
+    }
+
+    /**
+     * @return the template this chain was created from, null for a one-shot chain or a deleted template
+     */
+    public ActionChainTemplate getTemplate() {
+        return template;
+    }
+
+    /**
+     * @param templateIn the template this chain was created from
+     */
+    public void setTemplate(ActionChainTemplate templateIn) {
+        template = templateIn;
     }
 
     /**

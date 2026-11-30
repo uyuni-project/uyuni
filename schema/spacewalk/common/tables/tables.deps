@@ -212,7 +212,7 @@ rhnVirtualInstanceInfo             :: rhnVirtualInstance rhnVirtualInstanceType 
 rhnVirtualInstanceInstallLog       :: rhnKickstartSession
 rhnVisibleObjects                  :: PXTSessions
 rhnWebContactChangeLog             :: rhnWebContactChangeState
-rhnActionChain                     :: web_contact
+rhnActionChain                     :: web_contact suseActionChainTemplate
 rhnActionChainEntry                :: rhnActionChain rhnAction rhnServer
 rhnActionSubChannels               :: rhnAction rhnChannel
 rhnActionSubChannelsList           :: rhnActionSubChannels rhnChannel
