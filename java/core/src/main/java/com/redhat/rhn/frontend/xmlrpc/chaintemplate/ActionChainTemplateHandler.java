@@ -26,7 +26,7 @@ import com.redhat.rhn.frontend.xmlrpc.TaskomaticApiException;
 import com.redhat.rhn.manager.EntityExistsException;
 import com.redhat.rhn.manager.action.chaintemplate.ActionChainTemplateManager;
 import com.redhat.rhn.manager.action.chaintemplate.ActionChainTemplateRunResult;
-import com.redhat.rhn.manager.action.chaintemplate.StepPayload;
+import com.redhat.rhn.manager.action.chaintemplate.StepPayloadMapper;
 
 import com.suse.manager.api.ReadOnly;
 

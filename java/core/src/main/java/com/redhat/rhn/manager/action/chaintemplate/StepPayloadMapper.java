@@ -10,17 +10,10 @@
  *
  * SPDX-License-Identifier: GPL-2.0-only
  */
-package com.redhat.rhn.frontend.xmlrpc.chaintemplate;
+package com.redhat.rhn.manager.action.chaintemplate;
 
-import com.redhat.rhn.frontend.xmlrpc.InvalidArgsException;
-import com.redhat.rhn.manager.action.chaintemplate.ApplyStatesPayload;
-import com.redhat.rhn.manager.action.chaintemplate.HighstatePayload;
-import com.redhat.rhn.manager.action.chaintemplate.PackagesPayload;
 import com.redhat.rhn.manager.action.chaintemplate.PackagesPayload.Mode;
 import com.redhat.rhn.manager.action.chaintemplate.PackagesPayload.PackageItem;
-import com.redhat.rhn.manager.action.chaintemplate.RebootPayload;
-import com.redhat.rhn.manager.action.chaintemplate.ScriptPayload;
-import com.redhat.rhn.manager.action.chaintemplate.StepPayload;
 
 import java.util.HashMap;
 import java.util.List;
@@ -28,8 +21,8 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Converts action chain template steps between API structs and {@link StepPayload}s.
- * The struct keys are documented in {@link ActionChainTemplateHandler}.
+ * Converts action chain template steps between maps, as used by the API and the web UI, and
+ * {@link StepPayload}s. The keys are documented in the actionchaintemplate API handler.
  */
 public final class StepPayloadMapper {
 
@@ -49,24 +42,24 @@ public final class StepPayloadMapper {
     }
 
     /**
-     * @param steps the steps as API structs
+     * @param steps the steps as maps
      * @return the payloads
-     * @throws InvalidArgsException if a step is invalid
+     * @throws IllegalArgumentException if a step is invalid
      */
     public static List<StepPayload> toPayloads(List<Map<String, Object>> steps) {
         return steps.stream().map(StepPayloadMapper::toPayload).toList();
     }
 
     /**
-     * @param step a step as API struct
+     * @param step a step as map
      * @return the payload
-     * @throws InvalidArgsException if the step is invalid
+     * @throws IllegalArgumentException if the step is invalid
      */
     public static StepPayload toPayload(Map<String, Object> step) {
         try {
             String type = (String) step.get(TYPE);
             if (type == null) {
-                throw new InvalidArgsException("Every step needs a 'type'");
+                throw new IllegalArgumentException("Every step needs a 'type'");
             }
             return switch (type) {
                 case ApplyStatesPayload.TYPE -> new ApplyStatesPayload(stringList(step.get(STATES)),
@@ -78,17 +71,17 @@ public final class StepPayloadMapper {
                 case RebootPayload.TYPE -> new RebootPayload();
                 case PackagesPayload.TYPE -> new PackagesPayload(mode(step.get(MODE)),
                         packageItems(step.get(PACKAGES)));
-                default -> throw new InvalidArgsException("Unknown step type: " + type);
+                default -> throw new IllegalArgumentException("Unknown step type: " + type);
             };
         }
-        catch (IllegalArgumentException | ClassCastException e) {
-            throw new InvalidArgsException(e.getMessage());
+        catch (ClassCastException e) {
+            throw new IllegalArgumentException("A step has a value of the wrong type", e);
         }
     }
 
     /**
      * @param payload a payload
-     * @return the payload as API struct
+     * @return the payload as map
      */
     public static Map<String, Object> toMap(StepPayload payload) {
         Map<String, Object> result = new HashMap<>();
