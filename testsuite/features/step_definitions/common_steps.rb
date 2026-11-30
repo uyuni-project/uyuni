@@ -8,7 +8,6 @@
 
 require 'jwt'
 require 'securerandom'
-require 'pathname'
 
 # Used for debugging purposes
 When(/^I save a screenshot as "([^"]+)"$/) do |filename|

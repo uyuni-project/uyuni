@@ -3,6 +3,7 @@
 
 source 'https://rubygems.org'
 
+gem 'base64', '~> 0.3'
 gem 'bcrypt_pbkdf', '~> 1.1'
 gem 'capybara', '3.40.0'
 gem 'capybara-playwright-driver', '0.5.9'
@@ -14,6 +15,7 @@ gem 'ed25519', '~> 1.4'
 gem 'faraday', '~>2.14'
 gem 'ffi', '~> 1.17'
 gem 'jwt', '~> 3.1'
+gem 'logger', '~> 1.7'
 gem 'mime-types', '~> 3.7'
 gem 'mini_mime', '1.1.5'
 gem 'minitest', '~> 5.27'

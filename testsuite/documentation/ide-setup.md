@@ -60,12 +60,12 @@ zypper install libgthread-2_0-0
 #### Installing Ruby
 
 The test suite pins its Ruby version in [`testsuite/.ruby-version`](../.ruby-version)
-(currently `3.3.4`) — always use that version so your setup does not drift from the repo.
+(currently `4.0.10`) — always use that version so your setup does not drift from the repo.
 Use your favourite version manager (`asdf`, `rvm`, `rbenv`, `chruby`) or your OS package
 manager. For openSUSE Leap you can add the Ruby devel repositories from
 <https://download.opensuse.org/repositories/devel:/languages:/ruby/>.
 
-The example below uses `rvm` (replace `3.3.4` if `testsuite/.ruby-version` changes):
+The example below uses `rvm` (replace `4.0.10` if `testsuite/.ruby-version` changes):
 
 > **Note:** the `rvm` one-liner below pipes a remote script into your shell. Review the
 > script first, or follow rvm's [GPG-verified install](https://rvm.io/rvm/install)
@@ -75,13 +75,13 @@ The example below uses `rvm` (replace `3.3.4` if `testsuite/.ruby-version` chang
 # fetch rvm (see the note above about reviewing/verifying the installer)
 curl -sSL https://get.rvm.io | bash -s stable
 # install the pinned Ruby version (see testsuite/.ruby-version)
-rvm install 3.3.4
+rvm install 4.0.10
 # set it as the default version
-rvm alias create default ruby-3.3.4
+rvm alias create default ruby-4.0.10
 # list Ruby versions
 rvm list
-# use Ruby 3.3.4
-rvm use ruby-3.3.4
+# use Ruby 4.0.10
+rvm use ruby-4.0.10
 # check Ruby version
 ruby --version
 ```
@@ -107,7 +107,7 @@ export CPPFLAGS="-I/opt/homebrew/opt/openssl@1.1/include"
 export PKG_CONFIG_PATH="/opt/homebrew/opt/openssl@1.1/lib/pkgconfig"
 export RUBY_CONFIGURE_OPTS="--with-openssl-dir=/opt/homebrew/opt/openssl@1.1"
 # then install the pinned Ruby version (see testsuite/.ruby-version)
-RUBY_CFLAGS="-Wno-error=implicit-function-declaration" rbenv install 3.3.4
+RUBY_CFLAGS="-Wno-error=implicit-function-declaration" rbenv install 4.0.10
 ```
 
 #### Importing the SSL certificate from the server
@@ -133,7 +133,7 @@ certutil -d sql:/root/.pki/nssdb -A -t TC -n "susemanager" -i /etc/pki/trust/anc
 
 Inside RubyMine, go to **File → Settings → Languages and Frameworks → Ruby SDK and
 gems** and select the Ruby version pinned in `testsuite/.ruby-version` (currently
-`3.3.4`). The installed gems for that version are listed on the right.
+`4.0.10`). The installed gems for that version are listed on the right.
 
 #### Login shell
 
