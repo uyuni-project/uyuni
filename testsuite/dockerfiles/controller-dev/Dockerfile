@@ -12,9 +12,9 @@ RUN zypper ref -f && \
       gcc \
       make \
       wget \
-      ruby3.4 \
-      ruby3.4-devel \
-      ruby3.4-devel-extra \
+      ruby4.0 \
+      ruby4.0-devel \
+      ruby4.0-devel-extra \
       python313-devel \
       autoconf \
       ca-certificates-mozilla \
@@ -44,20 +44,20 @@ COPY etc_pam.d_sshd /etc/pam.d/sshd
 CMD ssh-keygen -A && /usr/sbin/sshd -De
 
 ### Ruby 3 changes ###
-RUN export GEM_PATH="/usr/lib64/ruby/gems/3.4.0"
-RUN echo 'GEM_PATH="/usr/lib64/ruby/gems/3.4.0"' >> ./root/.bashrc
-RUN ln -sf /usr/bin/ruby.ruby3.4 /usr/bin/ruby
-RUN ln -sf /usr/bin/gem.ruby3.4 /usr/bin/gem
-RUN ln -sf /usr/bin/irb.ruby3.4 /usr/bin/irb
+RUN export GEM_PATH="/usr/lib64/ruby/gems/4.0.0"
+RUN echo 'GEM_PATH="/usr/lib64/ruby/gems/4.0.0"' >> ./root/.bashrc
+RUN ln -sf /usr/bin/ruby.ruby4.0 /usr/bin/ruby
+RUN ln -sf /usr/bin/gem.ruby4.0 /usr/bin/gem
+RUN ln -sf /usr/bin/irb.ruby4.0 /usr/bin/irb
 # On Leap 16 the default /usr/bin/{rake,bundle,rdoc,ri} are ELF wrappers, which
 # `ruby -S <name>` (used by the cucumber rake task, e.g. `ruby -S bundle exec
 # cucumber`) cannot parse as Ruby source. Point them at the actual Ruby scripts
-# (the *.ruby.ruby3.4 variants) so `ruby -S bundle`/`rake` work. ruby3.4 registers
+# (the *.ruby.ruby4.0 variants) so `ruby -S bundle`/`rake` work. ruby4.0 registers
 # no update-alternatives group (single Ruby), so use symlinks instead of --set.
-RUN ln -sf /usr/bin/rake.ruby.ruby3.4 /usr/bin/rake
-RUN ln -sf /usr/bin/bundle.ruby.ruby3.4 /usr/bin/bundle
-RUN ln -sf /usr/bin/rdoc.ruby.ruby3.4 /usr/bin/rdoc
-RUN ln -sf /usr/bin/ri.ruby.ruby3.4 /usr/bin/ri
+RUN ln -sf /usr/bin/rake.ruby.ruby4.0 /usr/bin/rake
+RUN ln -sf /usr/bin/bundle.ruby.ruby4.0 /usr/bin/bundle
+RUN ln -sf /usr/bin/rdoc.ruby.ruby4.0 /usr/bin/rdoc
+RUN ln -sf /usr/bin/ri.ruby.ruby4.0 /usr/bin/ri
 
 # debug
 RUN ruby -v
@@ -73,5 +73,5 @@ RUN npm install -g playwright@${PLAYWRIGHT_VERSION} && \
 ENV PLAYWRIGHT_CLI_EXECUTABLE_PATH=/usr/local/bin/playwright
 
 ARG GEMFILE_BRANCH=master
-RUN curl https://raw.githubusercontent.com/uyuni-project/uyuni/${GEMFILE_BRANCH}/testsuite/Gemfile -o Gemfile && bundle.ruby3.4 install --verbose && rm Gemfile
+RUN curl https://raw.githubusercontent.com/uyuni-project/uyuni/${GEMFILE_BRANCH}/testsuite/Gemfile -o Gemfile && bundle.ruby4.0 install --verbose && rm Gemfile
 RUN gem list
