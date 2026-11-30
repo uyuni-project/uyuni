@@ -9852,6 +9852,12 @@ For a detailed analysis, please refer to the log files.</source>
       <trans-unit id="rbsmigration.lostfounddescription" xml:space="preserve">
         <source>Collection of systems not registered, but present in branch {0} pxe entries.</source>
       </trans-unit>
+      <trans-unit id="actionchaintemplate.run.skipped.summary" xml:space="preserve">
+        <source>Skipped run of action chain template '{0}'</source>
+      </trans-unit>
+      <trans-unit id="actionchaintemplate.run.skipped.details" xml:space="preserve">
+        <source>The system was left out of the run of action chain template '{0}' at {1}, because this time is outside of its maintenance schedule '{2}'.</source>
+      </trans-unit>
       <trans-unit id="maintenance.calendar.name.empty" xml:space="preserve">
         <source>Calendar name required</source>
       </trans-unit>

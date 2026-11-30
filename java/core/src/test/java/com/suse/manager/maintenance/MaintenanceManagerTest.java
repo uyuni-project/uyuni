@@ -308,6 +308,29 @@ public class MaintenanceManagerTest extends BaseTestCaseWithUser {
                 IllegalArgumentException.class);
     }
 
+    @Test
+    public void testFindSystemsOutsideMaintenanceWindow() throws Exception {
+        user.addPermanentRole(ORG_ADMIN);
+        MaintenanceManager mm = new MaintenanceManager();
+        File ical = new File(TestUtils.findTestData(new File(
+                "/com/suse/manager/maintenance/testdata/maintenance-windows-exchange.ics")
+                .getAbsolutePath()).getPath());
+        MaintenanceCalendar mc = mm.createCalendar(user, "testcalendar",
+                FileUtils.readStringFromFile(ical.getAbsolutePath()));
+        MaintenanceSchedule schedule = mm.createSchedule(user, "test-schedule-1", SINGLE, of(mc));
+        Server withSchedule = MinionServerFactoryTest.createTestMinionServer(user);
+        Server withoutSchedule = MinionServerFactoryTest.createTestMinionServer(user);
+        mm.assignScheduleToSystems(user, schedule, Set.of(withSchedule.getId()), false);
+        Set<Long> systemIds = Set.of(withSchedule.getId(), withoutSchedule.getId());
+
+        Date inWindow = Date.from(ZonedDateTime.parse("2020-07-27T09:00:00+02:00").toInstant());
+        Date outsideWindow = Date.from(ZonedDateTime.parse("2020-07-27T11:00:00+02:00").toInstant());
+
+        assertEquals(Map.of(), mm.findSystemsOutsideMaintenanceWindow(systemIds, inWindow));
+        assertEquals(Map.of(withSchedule.getId(), schedule),
+                mm.findSystemsOutsideMaintenanceWindow(systemIds, outsideWindow));
+    }
+
     /**
      * Test schedules assigning in a cross-organization context.
      *
