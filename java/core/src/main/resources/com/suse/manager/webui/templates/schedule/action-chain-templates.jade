@@ -1,0 +1,10 @@
+include /templates/common.jade
+
+#action-chain-templates
+
+script(type='text/javascript').
+    window.csrfToken = "#{csrf_token}";
+
+script(type='text/javascript').
+    spaImportReactPage('schedule/action-chain-templates')
+        .then(function (module) { module.renderer('action-chain-templates') });

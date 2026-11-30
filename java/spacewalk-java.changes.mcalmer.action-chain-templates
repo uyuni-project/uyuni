@@ -1,2 +1,2 @@
-- Add reusable action chain templates and the actionchaintemplate
-  API namespace to manage and run them
+- Add reusable action chain templates: a page under Schedule and
+  the actionchaintemplate API namespace to manage and run them
