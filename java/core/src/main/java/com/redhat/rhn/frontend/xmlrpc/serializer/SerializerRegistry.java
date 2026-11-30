@@ -154,6 +154,7 @@ public class SerializerRegistry {
         SERIALIZER_CLASSES.add(ContentFilterSerializer.class);
         SERIALIZER_CLASSES.add(ContentProjectFilterSerializer.class);
         SERIALIZER_CLASSES.add(RecurringActionSerializer.class);
+        SERIALIZER_CLASSES.add(ActionChainTemplateSerializer.class);
         SERIALIZER_CLASSES.add(PackageStateSerializer.class);
         SERIALIZER_CLASSES.add(MaintenanceScheduleSerializer.class);
         SERIALIZER_CLASSES.add(MaintenanceCalendarSerializer.class);
