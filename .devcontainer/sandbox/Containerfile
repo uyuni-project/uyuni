@@ -42,6 +42,37 @@ ENV JAVA_HOME="/usr/lib64/jvm/java-17-openjdk" \
     LANG="en_US.UTF-8" \
     LC_ALL="en_US.UTF-8"
 
+# A full Uyuni development server, for people, not for AI agents (see
+# .devcontainer/server): systemd as PID 1, podman, and the mgradm of the
+# stable release, which installs the stable server at the first start
+FROM toolchain AS server
+
+RUN zypper -n addrepo "https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Stable:/ContainerUtils/openSUSE_Leap_16.0/" uyuni-tools && \
+    zypper -n --gpg-auto-import-keys refresh && \
+    zypper -n install --no-recommends docker hostname iproute2 libxml2-tools mgradm mgrctl podman shadow systemd && \
+    zypper -n clean -a
+
+COPY --chown=root:root "server/root" "/"
+COPY --chmod=0555 "dev-single/initialize.sh" "/usr/local/lib/uyuni/initialize.sh"
+
+RUN cd /usr/lib/systemd/system/sysinit.target.wants && \
+    find . -mindepth 1 -not -name "systemd-tmpfiles-setup.service" -delete && \
+    rm -f /usr/lib/systemd/system/multi-user.target.wants/* \
+      /etc/systemd/system/*.wants/* \
+      /usr/lib/systemd/system/local-fs.target.wants/* \
+      /usr/lib/systemd/system/sockets.target.wants/*udev* \
+      /usr/lib/systemd/system/sockets.target.wants/*initctl* \
+      /usr/lib/systemd/system/basic.target.wants/* \
+      /usr/lib/systemd/system/anaconda.target.wants/* && \
+    echo "node ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/node && \
+    chmod 0440 /etc/sudoers.d/node && \
+    chmod +x /etc/update-motd.d/* && \
+    echo "if [ -x /etc/update-motd.d/00-header ]; then /etc/update-motd.d/00-header; fi" >> /etc/bash.bashrc.local && \
+    install --directory --owner=node --group=node /home/node/.m2
+
+VOLUME [ "/sys/fs/cgroup" ]
+CMD ["/usr/lib/systemd/systemd"]
+
 # The sandbox for AI agents
 FROM toolchain AS sandbox
 
