@@ -15,6 +15,8 @@ package com.redhat.rhn.domain.action.chaintemplate;
 import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.domain.server.ServerGroup;
 
+import java.util.Objects;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -71,6 +73,23 @@ public class ActionChainTemplateTarget {
         ActionChainTemplateTarget target = new ActionChainTemplateTarget();
         target.group = groupIn;
         return target;
+    }
+
+    /**
+     * @param other another target
+     * @return true if both targets refer to the same system or the same group
+     */
+    public boolean isSameTarget(ActionChainTemplateTarget other) {
+        // compare ids: the equals methods of Server and ServerGroup compare many fields and fail on proxies
+        return Objects.equals(idOf(server), idOf(other.server)) && Objects.equals(idOf(group), idOf(other.group));
+    }
+
+    private static Long idOf(Server serverIn) {
+        return serverIn == null ? null : serverIn.getId();
+    }
+
+    private static Long idOf(ServerGroup groupIn) {
+        return groupIn == null ? null : groupIn.getId();
     }
 
     /**

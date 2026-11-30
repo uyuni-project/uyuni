@@ -116,6 +116,31 @@ public class ActionChainTemplateFactoryTest extends BaseTestCaseWithUser {
     }
 
     @Test
+    public void testReplaceTargetsKeepsUnchangedTargets() throws Exception {
+        Server kept = ServerFactoryTest.createTestServer(user);
+        Server removed = ServerFactoryTest.createTestServer(user);
+        ManagedServerGroup added = ServerGroupTestUtils.createManaged(user);
+        ActionChainTemplate template = new ActionChainTemplate(user.getOrg(), "my-template", user);
+        template.replaceTargets(Set.of(ActionChainTemplateTarget.forServer(kept),
+                ActionChainTemplateTarget.forServer(removed)));
+        ActionChainTemplateFactory.save(template);
+        HibernateFactory.getSession().flush();
+        Long keptTargetId = template.getTargets().stream().filter(t -> kept.equals(t.getServer())).findFirst()
+                .orElseThrow().getId();
+
+        template.replaceTargets(Set.of(ActionChainTemplateTarget.forServer(kept),
+                ActionChainTemplateTarget.forGroup(added)));
+        HibernateFactory.getSession().flush();
+        HibernateFactory.getSession().clear();
+
+        ActionChainTemplate loaded = ActionChainTemplateFactory.lookupById(user.getOrg(), template.getId())
+                .orElseThrow();
+        assertEquals(2, loaded.getTargets().size());
+        assertTrue(loaded.getTargets().stream().anyMatch(t -> keptTargetId.equals(t.getId())));
+        assertTrue(loaded.getTargets().stream().anyMatch(t -> added.equals(t.getGroup())));
+    }
+
+    @Test
     public void testVersionIsIncrementedOnChange() {
         ActionChainTemplate template = new ActionChainTemplate(user.getOrg(), "my-template", user);
         ActionChainTemplateFactory.save(template);

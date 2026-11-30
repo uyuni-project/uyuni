@@ -19,6 +19,8 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.redhat.rhn.common.hibernate.HibernateFactory;
+import com.redhat.rhn.common.hibernate.LookupException;
 import com.redhat.rhn.common.security.PermissionException;
 import com.redhat.rhn.common.util.FileUtils;
 import com.redhat.rhn.domain.action.Action;
@@ -38,6 +40,7 @@ import com.redhat.rhn.domain.server.ServerFactory;
 import com.redhat.rhn.domain.server.ServerFactoryTest;
 import com.redhat.rhn.domain.server.ServerHistoryEvent;
 import com.redhat.rhn.domain.user.User;
+import com.redhat.rhn.manager.EntityExistsException;
 import com.redhat.rhn.manager.action.ActionChainManager;
 import com.redhat.rhn.manager.action.chaintemplate.ActionChainTemplateRunResult.SkipReason;
 import com.redhat.rhn.manager.action.chaintemplate.ActionChainTemplateRunResult.SkippedSystem;
@@ -63,6 +66,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
+
+import jakarta.persistence.OptimisticLockException;
 
 /**
  * Tests for {@link ActionChainTemplateManager}.
@@ -252,6 +257,113 @@ public class ActionChainTemplateManagerTest extends BaseTestCaseWithUser {
         ActionChainTemplateRunResult result = manager.run(user, template, OUTSIDE_WINDOW, Optional.empty());
 
         assertEquals(List.of(minion), result.scheduledSystems());
+    }
+
+    @Test
+    public void testCreate() throws Exception {
+        MinionServer minion = MinionServerFactoryTest.createTestMinionServer(user);
+        ManagedServerGroup group = ServerGroupTestUtils.createManaged(user);
+
+        ActionChainTemplate template = manager.create(user, "  my template ",
+                List.of(new HighstatePayload(), new RebootPayload()), Set.of(minion.getId()), Set.of(group.getId()));
+        HibernateFactory.getSession().flush();
+        HibernateFactory.getSession().clear();
+
+        ActionChainTemplate loaded = manager.lookup(user, template.getId());
+        assertEquals("my template", loaded.getLabel());
+        assertEquals(user.getId(), loaded.getCreator().getId());
+        assertEquals(List.of(new HighstatePayload(), new RebootPayload()),
+                loaded.getSteps().stream().map(StepPayloads::fromStep).toList());
+        assertEquals(2, loaded.getTargets().size());
+    }
+
+    @Test
+    public void testCreateValidatesInput() throws Exception {
+        manager.create(user, "taken", List.of(new RebootPayload()), Set.of(), Set.of());
+        PackagesPayload unknownArch = new PackagesPayload(PackagesPayload.Mode.INSTALLED,
+                List.of(new PackagesPayload.PackageItem("name", "no-such-arch", null, "1.0", "1")));
+        Server traditional = ServerFactoryTest.createTestServer(user, true,
+                ServerConstants.getServerGroupTypeEnterpriseEntitled());
+
+        assertThrows(EntityExistsException.class,
+                () -> manager.create(user, "taken", List.of(new RebootPayload()), Set.of(), Set.of()));
+        assertThrows(IllegalArgumentException.class,
+                () -> manager.create(user, " ", List.of(new RebootPayload()), Set.of(), Set.of()));
+        assertThrows(IllegalArgumentException.class,
+                () -> manager.create(user, "x".repeat(201), List.of(new RebootPayload()), Set.of(), Set.of()));
+        assertThrows(IllegalArgumentException.class,
+                () -> manager.create(user, "arch", List.of(unknownArch), Set.of(), Set.of()));
+        assertThrows(IllegalArgumentException.class,
+                () -> manager.create(user, "group", List.of(new RebootPayload()), Set.of(), Set.of(-1L)));
+        assertThrows(IllegalArgumentException.class,
+                () -> manager.create(user, "traditional", List.of(new RebootPayload()), Set.of(traditional.getId()),
+                        Set.of()));
+    }
+
+    @Test
+    public void testCreateRefusesGroupWithInaccessibleMember() throws Exception {
+        MinionServer minion = MinionServerFactoryTest.createTestMinionServer(user);
+        ManagedServerGroup group = ServerGroupTestUtils.createManaged(user);
+        ServerFactory.addServerToGroup(minion, group);
+        User regularUser = UserTestUtils.createUser("regular" + TestUtils.randomString(), user.getOrg().getId());
+
+        assertThrows(PermissionException.class, () -> manager.create(regularUser, "my template",
+                List.of(new RebootPayload()), Set.of(), Set.of(group.getId())));
+    }
+
+    @Test
+    public void testUpdateChecksVersion() throws Exception {
+        // created before the system, so that the permission cache includes the system
+        User otherAdmin = UserTestUtils.createUser("admin" + TestUtils.randomString(), user.getOrg().getId());
+        otherAdmin.addPermanentRole(ORG_ADMIN);
+        MinionServer minion = MinionServerFactoryTest.createTestMinionServer(user);
+        ActionChainTemplate template = manager.create(user, "my template", List.of(new RebootPayload()),
+                Set.of(minion.getId()), Set.of());
+        HibernateFactory.getSession().flush();
+        long version = template.getVersion();
+
+        manager.update(otherAdmin, template, version, "renamed", List.of(new HighstatePayload()),
+                Set.of(minion.getId()), Set.of());
+        HibernateFactory.getSession().flush();
+
+        assertEquals("renamed", template.getLabel());
+        assertEquals(otherAdmin, template.getModifiedBy());
+        assertEquals(version + 1, template.getVersion());
+        assertThrows(OptimisticLockException.class, () -> manager.update(user, template, version, "again",
+                List.of(new RebootPayload()), Set.of(), Set.of()));
+        assertThrows(OptimisticLockException.class, () -> manager.delete(user, template, version));
+    }
+
+    @Test
+    public void testChangeRefusedWithoutAccessToCurrentTargets() throws Exception {
+        MinionServer minion = MinionServerFactoryTest.createTestMinionServer(user);
+        ActionChainTemplate template = manager.create(user, "my template", List.of(new RebootPayload()),
+                Set.of(minion.getId()), Set.of());
+        HibernateFactory.getSession().flush();
+        User regularUser = UserTestUtils.createUser("regular" + TestUtils.randomString(), user.getOrg().getId());
+
+        assertThrows(PermissionException.class, () -> manager.update(regularUser, template, template.getVersion(),
+                "mine now", List.of(new RebootPayload()), Set.of(), Set.of()));
+        assertThrows(PermissionException.class,
+                () -> manager.delete(regularUser, template, template.getVersion()));
+    }
+
+    @Test
+    public void testDeleteKeepsRuns() throws Exception {
+        MinionServer minion = MinionServerFactoryTest.createTestMinionServer(user);
+        ActionChainTemplate template = manager.create(user, "my template", List.of(new RebootPayload()),
+                Set.of(minion.getId()), Set.of());
+        ActionChain run = manager.run(user, template, new Date(), Optional.empty()).chain().orElseThrow();
+        HibernateFactory.getSession().flush();
+        HibernateFactory.getSession().clear();
+
+        ActionChainTemplate loaded = manager.lookup(user, template.getId());
+        manager.delete(user, loaded, loaded.getVersion());
+        HibernateFactory.getSession().flush();
+        HibernateFactory.getSession().clear();
+
+        assertThrows(LookupException.class, () -> manager.lookup(user, template.getId()));
+        assertTrue(ActionChainFactory.getActionChain(run.getId()).isPresent());
     }
 
     private ActionChainTemplate createTemplate(List<StepPayload> steps) {

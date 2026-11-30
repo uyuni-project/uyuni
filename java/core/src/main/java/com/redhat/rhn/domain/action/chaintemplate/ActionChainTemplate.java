@@ -180,13 +180,18 @@ public class ActionChainTemplate extends BaseDomainHelper {
     }
 
     /**
-     * Replace all targets.
+     * Replace all targets. Existing targets that are also in the new set are kept: removing and adding them
+     * again would insert the new row before the old one is deleted and violate the unique index.
      * @param targetsIn the new targets
      */
     public void replaceTargets(Set<ActionChainTemplateTarget> targetsIn) {
-        targets.clear();
-        targetsIn.forEach(target -> target.setTemplate(this));
-        targets.addAll(targetsIn);
+        targets.removeIf(existing -> targetsIn.stream().noneMatch(existing::isSameTarget));
+        for (ActionChainTemplateTarget target : targetsIn) {
+            if (targets.stream().noneMatch(target::isSameTarget)) {
+                target.setTemplate(this);
+                targets.add(target);
+            }
+        }
     }
 
     /**
