@@ -226,6 +226,22 @@ INSERT INTO access.accessGroupNamespace
     )
     ON CONFLICT DO NOTHING;
 
+-- Namespace: actionchaintemplate
+-- Permit to all
+INSERT INTO access.accessGroupNamespace
+    SELECT ag.id, ns.id
+    FROM access.accessGroup ag, access.namespace ns
+    WHERE ns.namespace IN (
+        'api.actionchaintemplate.create',
+        'api.actionchaintemplate.delete',
+        'api.actionchaintemplate.get_details',
+        'api.actionchaintemplate.list_templates',
+        'api.actionchaintemplate.run',
+        'api.actionchaintemplate.run_on_systems',
+        'api.actionchaintemplate.update'
+    )
+    ON CONFLICT DO NOTHING;
+
 -- Namespace: activationkey
 -- Permit to all
 INSERT INTO access.accessGroupNamespace

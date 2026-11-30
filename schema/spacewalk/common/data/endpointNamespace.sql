@@ -5943,6 +5943,41 @@ INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     ON CONFLICT DO NOTHING;
 INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'api.actionchaintemplate.create' AND ns.access_mode = 'W'
+    AND ep.endpoint = '/manager/api/actionchaintemplate/create' AND ep.http_method = 'POST'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'api.actionchaintemplate.delete' AND ns.access_mode = 'W'
+    AND ep.endpoint = '/manager/api/actionchaintemplate/delete' AND ep.http_method = 'POST'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'api.actionchaintemplate.get_details' AND ns.access_mode = 'R'
+    AND ep.endpoint = '/manager/api/actionchaintemplate/getDetails' AND ep.http_method = 'GET'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'api.actionchaintemplate.list_templates' AND ns.access_mode = 'R'
+    AND ep.endpoint = '/manager/api/actionchaintemplate/listTemplates' AND ep.http_method = 'GET'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'api.actionchaintemplate.run' AND ns.access_mode = 'W'
+    AND ep.endpoint = '/manager/api/actionchaintemplate/run' AND ep.http_method = 'POST'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'api.actionchaintemplate.run_on_systems' AND ns.access_mode = 'W'
+    AND ep.endpoint = '/manager/api/actionchaintemplate/runOnSystems' AND ep.http_method = 'POST'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'api.actionchaintemplate.update' AND ns.access_mode = 'W'
+    AND ep.endpoint = '/manager/api/actionchaintemplate/update' AND ep.http_method = 'POST'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
     WHERE ns.namespace = 'api.activationkey.add_app_streams' AND ns.access_mode = 'W'
     AND ep.endpoint = '/manager/api/activationkey/addAppStreams' AND ep.http_method = 'POST'
     ON CONFLICT DO NOTHING;
