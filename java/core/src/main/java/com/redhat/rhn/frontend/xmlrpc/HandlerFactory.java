@@ -33,6 +33,7 @@ import com.redhat.rhn.frontend.xmlrpc.api.ApiHandler;
 import com.redhat.rhn.frontend.xmlrpc.audit.CVEAuditHandler;
 import com.redhat.rhn.frontend.xmlrpc.auth.AuthHandler;
 import com.redhat.rhn.frontend.xmlrpc.chain.ActionChainHandler;
+import com.redhat.rhn.frontend.xmlrpc.chaintemplate.ActionChainTemplateHandler;
 import com.redhat.rhn.frontend.xmlrpc.channel.ChannelHandler;
 import com.redhat.rhn.frontend.xmlrpc.channel.access.ChannelAccessHandler;
 import com.redhat.rhn.frontend.xmlrpc.channel.appstreams.ChannelAppStreamHandler;
@@ -188,6 +189,7 @@ public class HandlerFactory {
 
         factory.addHandler("access", new AccessHandler(accessGroupManager));
         factory.addHandler("actionchain", new ActionChainHandler());
+        factory.addHandler("actionchaintemplate", new ActionChainTemplateHandler());
         factory.addHandler("activationkey", activationKeyHandler);
         factory.addHandler("admin.configuration", adminConfigurationHandler);
         factory.addHandler("admin.distro", new AdminDistroHandler());
