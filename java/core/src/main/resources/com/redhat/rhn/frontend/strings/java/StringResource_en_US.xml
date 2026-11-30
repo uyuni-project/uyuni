@@ -9849,6 +9849,15 @@ For a detailed analysis, please refer to the log files.</source>
       <trans-unit id="rbsmigration.lostfounddescription" xml:space="preserve">
         <source>Collection of systems not registered, but present in branch {0} pxe entries.</source>
       </trans-unit>
+      <trans-unit id="actionchaintemplate.error.notfound" xml:space="preserve">
+        <source>The action chain template does not exist.</source>
+      </trans-unit>
+      <trans-unit id="actionchaintemplate.error.labelexists" xml:space="preserve">
+        <source>An action chain template with this label already exists.</source>
+      </trans-unit>
+      <trans-unit id="actionchaintemplate.error.changed" xml:space="preserve">
+        <source>The action chain template was changed by another user. Reload it and apply your changes again.</source>
+      </trans-unit>
       <trans-unit id="actionchaintemplate.run.skipped.summary" xml:space="preserve">
         <source>Skipped run of action chain template '{0}'</source>
       </trans-unit>
