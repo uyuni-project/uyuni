@@ -14,6 +14,7 @@ package com.redhat.rhn.manager.action.chaintemplate;
 
 import com.redhat.rhn.domain.action.Action;
 import com.redhat.rhn.domain.action.ActionChain;
+import com.redhat.rhn.domain.action.ActionTypeEnum;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.manager.action.ActionChainManager;
 import com.redhat.rhn.taskomatic.TaskomaticApiException;
@@ -33,6 +34,11 @@ public record RebootPayload() implements StepPayload {
     @Override
     public String stepType() {
         return TYPE;
+    }
+
+    @Override
+    public ActionTypeEnum actionType() {
+        return ActionTypeEnum.TYPE_REBOOT;
     }
 
     @Override

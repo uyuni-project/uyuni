@@ -2395,6 +2395,23 @@ public class SystemManager extends BaseManager {
     }
 
     /**
+     * Filter a set of server ids to the servers the user has permissions to see
+     * @param userId the user id of the user being checked
+     * @param serverIds the ids of the Servers being checked
+     * @return the ids of the servers the user can see
+     */
+    public static Set<Long> filterSystemsAvailableToUser(Long userId, Collection<Long> serverIds) {
+        if (serverIds.isEmpty()) {
+            return Set.of();
+        }
+        SelectMode m = ModeFactory.getMode("System_queries", "filter_systems_available_to_user");
+        Map<String, Object> params = new HashMap<>();
+        params.put("uid", userId);
+        DataResult<Map<String, Object>> rows = m.execute(params, new ArrayList<>(serverIds));
+        return rows.stream().map(row -> ((Number) row.get("server_id")).longValue()).collect(Collectors.toSet());
+    }
+
+    /**
      * Checks if the user has permissions to see the Server
      * @param user User being checked
      * @param sid ID of the Server being checked
