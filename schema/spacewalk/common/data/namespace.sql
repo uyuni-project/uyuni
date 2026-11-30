@@ -809,6 +809,24 @@ INSERT INTO access.namespace (namespace, access_mode, description)
     VALUES ('api.actionchain.add_apply_highstate', 'W', 'Adds an action to apply highstate on the system')
     ON CONFLICT (namespace, access_mode) DO NOTHING;
 INSERT INTO access.namespace (namespace, access_mode, description)
+    VALUES ('api.actionchaintemplate.create', 'W', 'Create an action chain template.')
+    ON CONFLICT (namespace, access_mode) DO NOTHING;
+INSERT INTO access.namespace (namespace, access_mode, description)
+    VALUES ('api.actionchaintemplate.delete', 'W', 'Delete an action chain template.')
+    ON CONFLICT (namespace, access_mode) DO NOTHING;
+INSERT INTO access.namespace (namespace, access_mode, description)
+    VALUES ('api.actionchaintemplate.get_details', 'R', 'Get an action chain template.')
+    ON CONFLICT (namespace, access_mode) DO NOTHING;
+INSERT INTO access.namespace (namespace, access_mode, description)
+    VALUES ('api.actionchaintemplate.list_templates', 'R', 'List the action chain templates of the organization.')
+    ON CONFLICT (namespace, access_mode) DO NOTHING;
+INSERT INTO access.namespace (namespace, access_mode, description)
+    VALUES ('api.actionchaintemplate.run', 'W', 'Run an action chain template on the given systems and system groups.')
+    ON CONFLICT (namespace, access_mode) DO NOTHING;
+INSERT INTO access.namespace (namespace, access_mode, description)
+    VALUES ('api.actionchaintemplate.update', 'W', 'Replace label and steps of an action chain template.')
+    ON CONFLICT (namespace, access_mode) DO NOTHING;
+INSERT INTO access.namespace (namespace, access_mode, description)
     VALUES ('api.activationkey.add_app_streams', 'W', 'Add app streams to an activation key. If any of the provided app streams is not available in the')
     ON CONFLICT (namespace, access_mode) DO NOTHING;
 INSERT INTO access.namespace (namespace, access_mode, description)
