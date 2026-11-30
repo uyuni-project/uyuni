@@ -215,8 +215,8 @@ public class ActionChainManager {
     public static PackageAction schedulePackageVerify(User user, Server server,
             List<Map<String, Long>> packages, Date earliest, ActionChain actionChain)
         throws TaskomaticApiException {
-        return (PackageAction) schedulePackageActions(user, packages,
-                ActionTypeEnum.TYPE_PACKAGES_VERIFY, earliest, actionChain, null, Set.of(server.getId()));
+        return schedulePackageActionByOs(user, server, packages, earliest, actionChain,
+                null, ActionTypeEnum.TYPE_PACKAGES_VERIFY);
     }
 
     /**
