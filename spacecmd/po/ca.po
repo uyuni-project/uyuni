@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-20 13:26+0100\n"
-"PO-Revision-Date: 2026-11-20 17:14+0000\n"
+"PO-Revision-Date: 2026-11-30 12:14+0000\n"
 "Last-Translator: David Medina <medipas@gmail.com>\n"
 "Language-Team: Catalan <https://l10n.opensuse.org/projects/uyuni/spacecmd/ca/>\n"
 "Language: ca\n"
@@ -3962,7 +3962,7 @@ msgstr "ús: package_listorphans [LIMIT] [OFFSET]"
 
 #: ../src/spacecmd/package.py:278
 msgid "       note: when no limit nor offset are provided, all orphan packages will be listed"
-msgstr "       nota: quan no s'especifiquen ni límit ni desplaçament, es llistaran tots els paquets orfes"
+msgstr "       Nota: quan no s'especifiquen ni límit ni desplaçament, es llistaran tots els paquets orfes"
 
 #: ../src/spacecmd/package.py:315
 msgid "package_removeorphans: Remove packages that are not in a channel"
@@ -3974,25 +3974,25 @@ msgstr "ús: package_removeorphans [MIDA_DEL_LOT]"
 
 #: ../src/spacecmd/package.py:319
 msgid "       optional: BATCH_SIZE size of the batch in which orphan packages will be removed in, default 1000"
-msgstr "       opcional: BATCH_SIZE, mida del lot en què s'eliminaran els paquets orfes; valor per defecte: 1000"
+msgstr "       opcional: BATCH_SIZE, mida del lot en què se suprimiran els paquets orfes; valor per defecte: 1000"
 
 #: ../src/spacecmd/package.py:343
 msgid "No orphan packages have been found"
-msgstr "No s'ha trobat cap paquet orfe"
+msgstr "No s'ha trobat cap paquet orfe."
 
 #: ../src/spacecmd/package.py:344
 msgid "No orphan packages"
-msgstr "No hi ha paquets orfes"
+msgstr "No hi ha paquets orfes."
 
 #: ../src/spacecmd/package.py:357
 #, python-format
 msgid "There are %i orphan packages to be removed (use package_listorphans to see the list)"
-msgstr "Hi ha %i paquets orfes per eliminar (useu package_listorphans per veure'n la llista)"
+msgstr "Hi ha %i paquets orfes per suprimir (useu package_listorphans per veure'n la llista)"
 
 #: ../src/spacecmd/package.py:363
 #, python-format
 msgid "Remove these %i orphan packages [y/N]:"
-msgstr "Voleu eliminar aquests %i paquets orfes [y/N]:"
+msgstr "Voleu suprimir aquests %i paquets orfes? [s/N]:"
 
 #: ../src/spacecmd/package.py:365
 msgid "No packages were removed"
@@ -5564,7 +5564,7 @@ msgid ""
 "Patches already cloned in the organization are reused as they are, so\n"
 "changes to the original patches since then, are not included."
 msgstr ""
-"Els pedaços que ja s'han clonat a l'organització es reutilitzen tal com estan; per tant, \n"
+"Els pedaços que ja s'han clonat a l'organització es reutilitzen tal com estan; per tant,\n"
 "els canvis que s'hagin fet als pedaços originals des d'aleshores no s'hi inclouen."
 
 #: ../src/spacecmd/softwarechannel.py:1143
