@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-20 13:26+0100\n"
-"PO-Revision-Date: 2026-11-14 23:13+0000\n"
+"PO-Revision-Date: 2026-11-30 12:13+0000\n"
 "Last-Translator: David Medina <medipas@gmail.com>\n"
 "Language-Team: Catalan <https://l10n.opensuse.org/projects/uyuni/web/ca/>\n"
 "Language: ca\n"
@@ -682,13 +682,13 @@ msgstr "S'ha assolit el nombre màxim d'elements"
 #: ../html/src/components/formulas/EditGroup.tsx:337
 #: ../html/src/components/formulas/EditGroup.tsx:513
 msgid "No items added yet. Use"
-msgstr "Encara no s'han afegit elements. Useu"
+msgstr "Encara no s'hi han afegit elements. Useu"
 
 #: ../html/src/components/formulas/EditGroup.tsx:266
 #: ../html/src/components/formulas/EditGroup.tsx:337
 #: ../html/src/components/formulas/EditGroup.tsx:513
 msgid "to create one."
-msgstr "per crear-ne un."
+msgstr "per crear-ne."
 
 #: ../html/src/components/formulas/EditGroup.tsx:361
 #: ../html/src/components/formulas/EditGroup.tsx:496
