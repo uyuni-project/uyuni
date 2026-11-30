@@ -24,15 +24,19 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.redhat.rhn.domain.action.Action;
 import com.redhat.rhn.domain.action.ActionChain;
+import com.redhat.rhn.domain.action.ActionChainEntry;
 import com.redhat.rhn.domain.action.ActionChainFactory;
 import com.redhat.rhn.domain.action.ActionFactory;
 import com.redhat.rhn.domain.action.ansible.PlaybookAction;
 import com.redhat.rhn.domain.action.ansible.PlaybookActionDetails;
 import com.redhat.rhn.domain.action.rhnpackage.PackageAction;
+import com.redhat.rhn.domain.action.salt.ApplyStatesAction;
+import com.redhat.rhn.domain.action.salt.ApplyStatesActionDetails;
 import com.redhat.rhn.domain.action.script.ScriptActionDetails;
 import com.redhat.rhn.domain.action.script.ScriptRunAction;
 import com.redhat.rhn.domain.errata.Errata;
@@ -40,7 +44,10 @@ import com.redhat.rhn.domain.errata.ErrataFactory;
 import com.redhat.rhn.domain.rhnpackage.Package;
 import com.redhat.rhn.domain.rhnpackage.PackageTest;
 import com.redhat.rhn.domain.role.RoleFactory;
+import com.redhat.rhn.domain.server.MinionServer;
+import com.redhat.rhn.domain.server.MinionServerFactoryTest;
 import com.redhat.rhn.domain.server.Server;
+import com.redhat.rhn.domain.server.ServerConstants;
 import com.redhat.rhn.domain.server.ServerFactoryTest;
 import com.redhat.rhn.manager.errata.cache.ErrataCacheManagerTest;
 import com.redhat.rhn.manager.system.SystemManager;
@@ -56,6 +63,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 /**
@@ -144,6 +152,56 @@ public class ActionChainManagerTest extends JMockBaseTestCaseWithUser {
 
         ScriptRunAction scheduled = (ScriptRunAction) actions.iterator().next();
         assertTrue(scheduled.getScriptActionDetails().isUseTransactionalUpdate());
+    }
+
+    @Test
+    public void testScheduleApplySpecificStatesInActionChain() throws Exception {
+        MinionServer minion1 = MinionServerFactoryTest.createTestMinionServer(user);
+        MinionServer minion2 = MinionServerFactoryTest.createTestMinionServer(user);
+        ActionChain chain = ActionChainFactory.createActionChain(TestUtils.randomString(), user);
+        Map<String, Object> pillar = Map.of("mykey", "myvalue");
+
+        Set<Action> actions = ActionChainManager.scheduleApplyStates(user,
+                List.of(minion1.getId(), minion2.getId()), List.of("mystate1", "mystate2"),
+                Optional.of(pillar), true, new Date(), chain);
+
+        assertEquals(2, actions.size());
+        assertEquals(2, chain.getEntries().size());
+        assertEquals(1, chain.getEntries().stream().map(ActionChainEntry::getSortOrder).distinct().count());
+        for (Action action : actions) {
+            assertEquals("Apply states [mystate1, mystate2]", action.getName());
+            ApplyStatesActionDetails details = ((ApplyStatesAction) action).getDetails();
+            assertEquals(List.of("mystate1", "mystate2"), details.getMods());
+            assertEquals(Optional.of(pillar), details.getPillarsMap());
+            assertTrue(details.isUseTransactionalUpdate());
+            assertFalse(details.isTest());
+            assertFalse(details.isDirect());
+        }
+    }
+
+    @Test
+    public void testScheduleHighstateInActionChain() throws Exception {
+        MinionServer minion = MinionServerFactoryTest.createTestMinionServer(user);
+        ActionChain chain = ActionChainFactory.createActionChain(TestUtils.randomString(), user);
+
+        Set<Action> actions = ActionChainManager.scheduleApplyStates(user, List.of(minion.getId()),
+                Optional.of(true), new Date(), chain);
+
+        ApplyStatesAction action = (ApplyStatesAction) actions.iterator().next();
+        assertEquals("Apply highstate in test-mode", action.getName());
+        assertTrue(action.getDetails().getMods().isEmpty());
+        assertTrue(action.getDetails().getPillarsMap().isEmpty());
+        assertTrue(action.getDetails().isTest());
+    }
+
+    @Test
+    public void testScheduleApplyStatesRejectsNonMinions() throws Exception {
+        Server server = ServerFactoryTest.createTestServer(user, true,
+                ServerConstants.getServerGroupTypeEnterpriseEntitled());
+        ActionChain chain = ActionChainFactory.createActionChain(TestUtils.randomString(), user);
+
+        assertThrows(IllegalArgumentException.class, () -> ActionChainManager.scheduleApplyStates(user,
+                List.of(server.getId()), List.of("mystate1"), Optional.empty(), false, new Date(), chain));
     }
 
     /**

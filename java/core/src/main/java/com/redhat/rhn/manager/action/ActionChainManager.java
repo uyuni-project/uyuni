@@ -333,6 +333,39 @@ public class ActionChainManager {
     public static Set<Action> scheduleApplyStates(User user, List<Long> sids, Optional<Boolean> test,
                                                    Date earliest, ActionChain actionChain)
             throws TaskomaticApiException {
+        String summary = "Apply highstate" + (test.orElse(false) ? " in test-mode" : "");
+        return scheduleApplyStates(user, sids, Collections.emptyList(), Optional.empty(), test, false, summary,
+                earliest, actionChain);
+    }
+
+    /**
+     * Schedules the application of the given states to minions. Salt applies the highstate if the list
+     * of states is empty.
+     * @param user the requesting user
+     * @param sids list of system IDs
+     * @param mods list of state modules to apply
+     * @param pillar optional pillar map
+     * @param useTransactionalUpdate whether transactional systems apply the states through transactional-update
+     * @param earliest earliest execution date
+     * @param actionChain Action Chain instance or null
+     * @return a set of Actions
+     * @throws TaskomaticApiException if there was a Taskomatic error
+     * (typically: Taskomatic is down)
+     */
+    public static Set<Action> scheduleApplyStates(User user, List<Long> sids, List<String> mods,
+                                                   Optional<Map<String, Object>> pillar,
+                                                   boolean useTransactionalUpdate, Date earliest,
+                                                   ActionChain actionChain)
+            throws TaskomaticApiException {
+        return scheduleApplyStates(user, sids, mods, pillar, Optional.empty(), useTransactionalUpdate,
+                ActionManager.defineStatesActionName(mods, false), earliest, actionChain);
+    }
+
+    private static Set<Action> scheduleApplyStates(User user, List<Long> sids, List<String> mods,
+                                                    Optional<Map<String, Object>> pillar, Optional<Boolean> test,
+                                                    boolean useTransactionalUpdate, String summary, Date earliest,
+                                                    ActionChain actionChain)
+            throws TaskomaticApiException {
 
         if (sids.stream().map(ServerFactory::lookupById)
                 .anyMatch(server -> !MinionServerUtils.isMinionServer(server))) {
@@ -341,13 +374,17 @@ public class ActionChainManager {
 
         Set<Long> sidSet = new HashSet<>(sids);
 
-        String summary = "Apply highstate" + (test.orElse(false) ? " in test-mode" : "");
         Set<Action> result = createActions(user, ActionTypeEnum.TYPE_APPLY_STATES, summary,
                 earliest, actionChain, null, sidSet);
         for (Action action : result) {
             ApplyStatesActionDetails applyState = new ApplyStatesActionDetails();
             applyState.setParentAction(action);
+            applyState.setMods(mods);
+            applyState.setPillarsMap(pillar);
             test.ifPresent(applyState::setTest);
+            // a direct call cannot be converted into an action chain state
+            applyState.setDirect(false);
+            applyState.setUseTransactionalUpdate(useTransactionalUpdate);
             ((ApplyStatesAction)action).setDetails(applyState);
             ActionFactory.save(action);
         }
