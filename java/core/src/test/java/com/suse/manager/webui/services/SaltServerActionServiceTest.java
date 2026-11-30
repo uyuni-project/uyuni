@@ -13,6 +13,7 @@
 package com.suse.manager.webui.services;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
@@ -679,6 +680,44 @@ public class SaltServerActionServiceTest extends JMockBaseTestCaseWithUser {
         // the status was changed with a database update
         HibernateFactory.getSession().refresh(serverAction);
         return serverAction;
+    }
+
+    @Test
+    public void testExecuteActionChainWithSpecificStates() throws Exception {
+        Map<String, Object> pillar = Map.of("mykey", "myvalue");
+        List<MinionSummary> generatedFor = new ArrayList<>();
+        SaltActionChainGeneratorService generatorService = new SaltActionChainGeneratorService() {
+            @Override
+            public Map<MinionSummary, Integer> createActionChainSLSFiles(ActionChain actionChain,
+                        MinionSummary minionServer, List<SaltState> states, Optional<String> extraFileRefs) {
+                assertEquals(2, states.size());
+                SaltModuleRun applyStates = (SaltModuleRun) states.get(0);
+                assertInstanceOf(SaltSystemReboot.class, states.get(1));
+
+                assertEquals("state.apply", applyStates.getName());
+                assertEquals(Map.of("mods", List.of("mystate1", "mystate2")), applyStates.getArgs());
+                assertEquals(pillar, applyStates.getKwargs().get("pillar"));
+                assertEquals(true, applyStates.getKwargs().get("queue"));
+                generatedFor.add(minionServer);
+                return null;
+            }
+        };
+        saltServerActionService.setSaltActionChainGeneratorService(generatorService);
+        ActionChainFactory.setTaskomaticApi(taskomaticMock);
+        context().checking(new Expectations() { {
+            allowing(taskomaticMock).scheduleActionChainExecution(with(any(ActionChain.class)));
+        } });
+
+        MinionServer stateMinion = MinionServerFactoryTest.createTestMinionServer(user);
+        ActionChain chain = ActionChainFactory.createActionChain(TestUtils.randomString(), user);
+        Date earliest = new Date();
+        ActionChainManager.scheduleApplyStates(user, List.of(stateMinion.getId()), List.of("mystate1", "mystate2"),
+                Optional.of(pillar), false, earliest, chain);
+        ActionChainManager.scheduleRebootActions(user, Set.of(stateMinion.getId()), earliest, chain);
+        ActionChainFactory.schedule(chain, earliest);
+
+        saltServerActionService.executeActionChain(chain.getId());
+        assertEquals(1, generatedFor.size());
     }
 
     private Event getJobReturnEvent(String filename, long actionId, Map<String, String> placeholders) throws Exception {
