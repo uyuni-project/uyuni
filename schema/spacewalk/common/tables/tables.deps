@@ -217,6 +217,8 @@ rhnActionChainEntry                :: rhnActionChain rhnAction rhnServer
 rhnActionSubChannels               :: rhnAction rhnChannel
 rhnActionSubChannelsList           :: rhnActionSubChannels rhnChannel
 rhnActionSubChannelsTokens         :: suseChannelAccessToken rhnActionSubChannels
+suseActionChainTemplate            :: web_customer web_contact
+suseActionChainTemplateStep        :: suseActionChainTemplate
 suseChannelAccessToken             :: suseMinionInfo
 suseChannelAccessTokenChannel      :: suseChannelAccessToken rhnChannel
 suseClmDiffQueue                   :: suseContentProject rhnChannel
