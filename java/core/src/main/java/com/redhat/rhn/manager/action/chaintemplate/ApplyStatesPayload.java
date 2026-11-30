@@ -14,9 +14,12 @@ package com.redhat.rhn.manager.action.chaintemplate;
 
 import com.redhat.rhn.domain.action.Action;
 import com.redhat.rhn.domain.action.ActionChain;
+import com.redhat.rhn.domain.action.ActionTypeEnum;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.manager.action.ActionChainManager;
 import com.redhat.rhn.taskomatic.TaskomaticApiException;
+
+import com.suse.manager.reactor.messaging.ApplyStatesEventMessage;
 
 import org.apache.commons.lang3.StringUtils;
 
@@ -57,6 +60,17 @@ public record ApplyStatesPayload(List<String> mods, Map<String, Object> pillar, 
     @Override
     public String stepType() {
         return TYPE;
+    }
+
+    @Override
+    public ActionTypeEnum actionType() {
+        return ActionTypeEnum.TYPE_APPLY_STATES;
+    }
+
+    @Override
+    public boolean canBeScheduledAnyway() {
+        // like ApplyStatesAction: changing channels is allowed outside of maintenance windows
+        return mods.equals(List.of(ApplyStatesEventMessage.CHANNELS));
     }
 
     @Override

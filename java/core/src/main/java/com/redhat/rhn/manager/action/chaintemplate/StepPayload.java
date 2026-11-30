@@ -14,6 +14,7 @@ package com.redhat.rhn.manager.action.chaintemplate;
 
 import com.redhat.rhn.domain.action.Action;
 import com.redhat.rhn.domain.action.ActionChain;
+import com.redhat.rhn.domain.action.ActionTypeEnum;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.taskomatic.TaskomaticApiException;
 
@@ -32,6 +33,20 @@ public sealed interface StepPayload
      * @return the step type label stored with the step
      */
     String stepType();
+
+    /**
+     * @return the type of the actions this step creates
+     */
+    ActionTypeEnum actionType();
+
+    /**
+     * Whether the actions of this step may be scheduled outside of a maintenance window although their type
+     * is maintenance-mode-only. Mirrors {@link Action#canBeScheduledAnyway()}; the default is false.
+     * @return true if the maintenance window does not apply
+     */
+    default boolean canBeScheduledAnyway() {
+        return false;
+    }
 
     /**
      * Check references to other database objects, such as package architectures. Called before a

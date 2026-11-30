@@ -15,6 +15,7 @@ package com.redhat.rhn.manager.action.chaintemplate;
 import com.redhat.rhn.domain.action.Action;
 import com.redhat.rhn.domain.action.ActionChain;
 import com.redhat.rhn.domain.action.ActionFactory;
+import com.redhat.rhn.domain.action.ActionTypeEnum;
 import com.redhat.rhn.domain.action.script.ScriptActionDetails;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.manager.action.ActionChainManager;
@@ -61,6 +62,11 @@ public record ScriptPayload(String label, String contents, String username, Stri
     @Override
     public String stepType() {
         return TYPE;
+    }
+
+    @Override
+    public ActionTypeEnum actionType() {
+        return ActionTypeEnum.TYPE_SCRIPT_RUN;
     }
 
     @Override

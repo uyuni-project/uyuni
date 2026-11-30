@@ -14,6 +14,7 @@ package com.redhat.rhn.manager.action.chaintemplate;
 
 import com.redhat.rhn.domain.action.Action;
 import com.redhat.rhn.domain.action.ActionChain;
+import com.redhat.rhn.domain.action.ActionTypeEnum;
 import com.redhat.rhn.domain.rhnpackage.PackageArch;
 import com.redhat.rhn.domain.rhnpackage.PackageEvrFactory;
 import com.redhat.rhn.domain.rhnpackage.PackageFactory;
@@ -107,6 +108,11 @@ public record PackagesPayload(Mode mode, List<PackageItem> packages) implements 
     @Override
     public String stepType() {
         return TYPE;
+    }
+
+    @Override
+    public ActionTypeEnum actionType() {
+        return mode == Mode.INSTALLED ? ActionTypeEnum.TYPE_PACKAGES_UPDATE : ActionTypeEnum.TYPE_PACKAGES_REMOVE;
     }
 
     @Override
