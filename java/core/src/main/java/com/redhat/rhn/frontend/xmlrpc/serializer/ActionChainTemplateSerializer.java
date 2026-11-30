@@ -13,7 +13,7 @@
 package com.redhat.rhn.frontend.xmlrpc.serializer;
 
 import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplate;
-import com.redhat.rhn.frontend.xmlrpc.chaintemplate.StepPayloadMapper;
+import com.redhat.rhn.manager.action.chaintemplate.StepPayloadMapper;
 import com.redhat.rhn.manager.action.chaintemplate.StepPayloads;
 
 import com.suse.manager.api.ApiResponseSerializer;
