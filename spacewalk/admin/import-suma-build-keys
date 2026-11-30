@@ -22,28 +22,39 @@ if [ ! -d ${PQC_KEYS_TARGET_DIR} ]; then
   chmod 0700 "${PQC_KEYS_TARGET_DIR}"
 fi
 
+copy_pem_files_if_any() {
+  local SRC_DIR="$1"
+
+  #Check if the source directory exists
+  if [[ -d "${SRC_DIR}" ]]; then
+    #Loop through the directory and verify each match is an actual regular file
+    #avoids "cp: cannot stat" error if no files are found
+    for PEM_FILE in "${SRC_DIR}"/*.pem; do
+      if [[ -f "${PEM_FILE}" ]]; then
+        cp -a -- "${PEM_FILE}" "${PQC_KEYS_TARGET_DIR}"
+      fi
+    done
+
+    chown -R tomcat:susemanager "${PQC_KEYS_TARGET_DIR}"
+  fi
+}
+
 #import uyuni vendor PQC keys
-if [ -d ${PQC_UYUNI_VENDOR_KEYS_SRC_DIR} ]; then
-  echo -n "importing Uyuni PQC keys to target directory... "
-  cp -a "${PQC_UYUNI_VENDOR_KEYS_SRC_DIR}"/*.pem "${PQC_KEYS_TARGET_DIR}"
-  echo "done."
-fi
+echo -n "importing Uyuni PQC keys to target directory... "
+copy_pem_files_if_any "${PQC_UYUNI_VENDOR_KEYS_SRC_DIR}"
+echo "done."
+
 
 #import MLM vendor PQC keys
-if [ -d ${PQC_MLM_VENDOR_KEYS_SRC_DIR} ]; then
-  echo -n "importing SUSE Multi-Linux Manager PQC keys to target directory... "
-  cp -a "${PQC_MLM_VENDOR_KEYS_SRC_DIR}"/*.pem "${PQC_KEYS_TARGET_DIR}"
-  echo "done."
-fi
+echo -n "importing SUSE Multi-Linux Manager PQC keys to target directory... "
+copy_pem_files_if_any "${PQC_MLM_VENDOR_KEYS_SRC_DIR}"
+echo "done."
+
 
 #import custom PQC keys
-if [ -d ${PQC_CUSTOMER_KEYS_SRC_DIR} ]; then
-    echo -n "importing Customers PQC keys to target directory... "
-    cp -a "${PQC_CUSTOMER_KEYS_SRC_DIR}"/*.pem "${PQC_KEYS_TARGET_DIR}"
-    echo "done."
-else
-    echo "No customer PQC keys to import"
-fi
+echo -n "importing Customers PQC keys to target directory... "
+copy_pem_files_if_any "${PQC_CUSTOMER_KEYS_SRC_DIR}"
+echo "done."
 
 
 # GPG KEYS
