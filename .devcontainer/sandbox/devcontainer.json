@@ -3,6 +3,7 @@
   "build": {
     "dockerfile": "Containerfile",
     "context": "..",
+    "target": "sandbox",
     "args": {
       "SANDBOX_CLAUDE_CODE_VERSION": "${localEnv:SANDBOX_CLAUDE_CODE_VERSION:latest}",
       "SANDBOX_OPENCODE_VERSION": "${localEnv:SANDBOX_OPENCODE_VERSION:latest}",
