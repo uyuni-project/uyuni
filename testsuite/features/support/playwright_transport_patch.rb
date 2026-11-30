@@ -30,9 +30,9 @@
 
 require 'playwright'
 
-# rubocop:disable Style/Documentation
+# rubocop:disable-next Style/Documentation
 module Playwright
-  # rubocop:disable Style/DocumentationMethod
+  # rubocop:disable-next Style/DocumentationMethod
   class Transport
     def send_message(message)
       debug_send_message(message) if @debug
@@ -85,6 +85,4 @@ module Playwright
       @on_driver_closed&.call
     end
   end
-  # rubocop:enable Style/DocumentationMethod
 end
-# rubocop:enable Style/Documentation
