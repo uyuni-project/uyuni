@@ -67,7 +67,7 @@ RUN gem env
 # NOTE: no --with-deps — Playwright only supports apt/dnf for OS deps, not zypper.
 # The distro `chromium` package (installed above) provides the required shared libraries.
 # Keep PLAYWRIGHT_VERSION aligned with the `playwright-ruby-client` gem pin in testsuite/Gemfile.
-ARG PLAYWRIGHT_VERSION=1.60.0
+ARG PLAYWRIGHT_VERSION=1.65.1
 RUN npm install -g playwright@${PLAYWRIGHT_VERSION} && \
     playwright install chromium
 ENV PLAYWRIGHT_CLI_EXECUTABLE_PATH=/usr/local/bin/playwright
