@@ -655,6 +655,33 @@ public class PackageManagerTest extends BaseTestCaseWithUser {
         assertEquals(prim, test);
     }
 
+    /**
+     * Removing a package must not delete other packages that share an extra tag key
+     * (gh#uyuni-project/uyuni#13027).
+     */
+    @Test
+    public void testRemovePackageKeepsPackagesSharingExtraTagKey() throws Exception {
+        user.addPermanentRole(RoleFactory.ORG_ADMIN);
+        PackageExtraTagsKeys key = createExtraTagKey("Priority-" + TestUtils.randomString());
+        Package removed = PackageTest.createTestPackage(user.getOrg());
+        Package kept = PackageTest.createTestPackage(user.getOrg());
+        removed.getExtraTags().add(createExtraTag(key, "optional", removed));
+        kept.getExtraTags().add(createExtraTag(key, "optional", kept));
+        PackageFactory.save(removed);
+        PackageFactory.save(kept);
+        HibernateFactory.getSession().flush();
+
+        PackageManager.schedulePackageRemoval(user, removed);
+        HibernateFactory.getSession().flush();
+        HibernateFactory.getSession().clear();
+
+        assertNull(HibernateFactory.getSession().find(Package.class, removed.getId()));
+        Package reloaded = HibernateFactory.getSession().find(Package.class, kept.getId());
+        assertNotNull(reloaded);
+        assertEquals(1, reloaded.getExtraTags().size());
+        assertNotNull(HibernateFactory.getSession().find(PackageExtraTagsKeys.class, key.getId()));
+    }
+
     public static PackageExtraTag createExtraTag(PackageExtraTagsKeys key, String value, Package pkg) {
         PackageExtraTag tag = new PackageExtraTag();
         tag.setKey(key);
