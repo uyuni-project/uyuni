@@ -39,6 +39,9 @@ import com.redhat.rhn.domain.action.ansible.PlaybookAction;
 import com.redhat.rhn.domain.action.ansible.PlaybookActionDetails;
 import com.redhat.rhn.domain.action.appstream.AppStreamAction;
 import com.redhat.rhn.domain.action.appstream.AppStreamActionDetails;
+import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplate;
+import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplateStep;
+import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplateTarget;
 import com.redhat.rhn.domain.action.channel.SubscribeChannelsAction;
 import com.redhat.rhn.domain.action.channel.SubscribeChannelsActionDetails;
 import com.redhat.rhn.domain.action.config.ActivationScheduleDeployAction;
@@ -422,6 +425,9 @@ public class AnnotationRegistry {
             ActionArchType.class,
             ActionChain.class,
             ActionChainEntry.class,
+            ActionChainTemplate.class,
+            ActionChainTemplateStep.class,
+            ActionChainTemplateTarget.class,
             ActionPackageDetails.class,
             ActionStatus.class,
             ActionType.class,
