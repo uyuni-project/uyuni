@@ -15,7 +15,21 @@ tools as the [sandbox](../sandbox/README.md).
 
 Use it when you need a running server. To develop, alone or with AI agents,
 use the sandbox: do not run agents here, the container is privileged and has
-none of the protections of the sandbox.
+none of the protections of the sandbox. [The overview](../README.md) compares
+the devcontainers, with the pros, the cons and what to do and not to do with
+each.
+
+## Before you start
+
+- Linux, with docker and Docker Compose, or podman with `podman-compose` or
+  its Docker compatibility socket. The container runs privileged.
+- VS Code with the Dev Containers extension, or the devcontainer CLI.
+- What a Uyuni server needs: at least 4 CPU cores and 16 GB of RAM for a test
+  installation ([hardware requirements](https://www.uyuni-project.org/uyuni-docs/en/uyuni/installation-and-upgrade/hardware-requirements.html)),
+  and disk for the images and the data of the server, much more if you
+  synchronize repositories.
+- The ports 443, 80, 4505 and 4506 free on the host
+  ([Ports on the host](#ports-on-the-host)).
 
 ## Start
 
@@ -25,8 +39,7 @@ devcontainer exec --workspace-folder . --config .devcontainer/server/devcontaine
 ```
 
 In VS Code: "Dev Containers: Reopen in Container", then "Uyuni Dev Server (no
-agents)". The setup uses Docker Compose; with podman, it needs
-`podman-compose` or the Docker compatibility socket of podman.
+agents)".
 
 It uses the image the "pre-built devcontainer" workflow publishes,
 `ghcr.io/uyuni-project/uyuni/devcontainer-server`. To use an image built from
