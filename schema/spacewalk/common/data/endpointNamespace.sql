@@ -1790,6 +1790,36 @@ INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     ON CONFLICT DO NOTHING;
 INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'schedule.action_chains' AND ns.access_mode = 'R'
+    AND ep.endpoint = '/manager/schedule/action-chain-templates' AND ep.http_method = 'GET'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'schedule.action_chains' AND ns.access_mode = 'R'
+    AND ep.endpoint = '/manager/api/schedule/action-chain-templates' AND ep.http_method = 'GET'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'schedule.action_chains' AND ns.access_mode = 'R'
+    AND ep.endpoint = '/manager/api/schedule/action-chain-templates/targets' AND ep.http_method = 'GET'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'schedule.action_chains' AND ns.access_mode = 'W'
+    AND ep.endpoint = '/manager/api/schedule/action-chain-templates/save' AND ep.http_method = 'POST'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'schedule.action_chains' AND ns.access_mode = 'W'
+    AND ep.endpoint = '/manager/api/schedule/action-chain-templates/:id/delete' AND ep.http_method = 'POST'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'schedule.action_chains' AND ns.access_mode = 'W'
+    AND ep.endpoint = '/manager/api/schedule/action-chain-templates/:id/run' AND ep.http_method = 'POST'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
     WHERE ns.namespace = 'schedule.recurring' AND ns.access_mode = 'R'
     AND ep.endpoint = '/manager/schedule/recurring-actions' AND ep.http_method = 'GET'
     ON CONFLICT DO NOTHING;
