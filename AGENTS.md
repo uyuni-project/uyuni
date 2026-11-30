@@ -89,6 +89,9 @@ changed. Do not assume that conventions are uniform across subsystems.
 
 - Whether to prepare commits is up to the user. Create commits or provide
   commit commands only when the user asks for them.
+- When git cannot write the repository (the sandbox devcontainer mounts it
+  read-only), do not work around it: hand over the commits (files and
+  messages) for the user to run on the host.
 - Keep each commit to one logical change. Put formatting-only changes (for
   example Black reformatting of untouched code) in their own commit before
   the functional change.
