@@ -91,6 +91,13 @@ public class ActionChainTemplateFactory extends HibernateFactory {
     }
 
     /**
+     * Write pending changes to the database, so that generated ids and versions are available.
+     */
+    public static void flush() {
+        getSession().flush();
+    }
+
+    /**
      * Delete a template with its steps and targets.
      * @param template the template
      */

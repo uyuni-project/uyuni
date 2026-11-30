@@ -22,6 +22,8 @@ import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplate;
 import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplateFactory;
 import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplateTarget;
 import com.redhat.rhn.domain.server.ManagedServerGroup;
+import com.redhat.rhn.domain.server.MinionServer;
+import com.redhat.rhn.domain.server.MinionServerFactory;
 import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.domain.server.ServerFactory;
 import com.redhat.rhn.domain.server.ServerGroupFactory;
@@ -93,6 +95,30 @@ public class ActionChainTemplateManager {
     }
 
     /**
+     * @param user the user
+     * @return all templates of the user's organization, ordered by label
+     */
+    public List<ActionChainTemplate> list(User user) {
+        return ActionChainTemplateFactory.listByOrg(user.getOrg());
+    }
+
+    /**
+     * @param user the user
+     * @return the minions the user can choose as targets of a template
+     */
+    public List<MinionServer> listTargetSystems(User user) {
+        return MinionServerFactory.lookupVisibleToUser(user).toList();
+    }
+
+    /**
+     * @param user the user
+     * @return the system groups the user can choose as targets of a template
+     */
+    public List<ManagedServerGroup> listTargetGroups(User user) {
+        return ServerGroupFactory.listManagedGroups(user.getOrg());
+    }
+
+    /**
      * Create a template in the user's organization.
      * @param user the user creating the template
      * @param label the label, unique in the organization
@@ -110,6 +136,7 @@ public class ActionChainTemplateManager {
                 user);
         setStepsAndTargets(user, template, steps, serverIds, groupIds);
         ActionChainTemplateFactory.save(template);
+        ActionChainTemplateFactory.flush();
         return template;
     }
 
@@ -133,6 +160,7 @@ public class ActionChainTemplateManager {
         template.setLabel(validateLabel(user, label, template));
         template.setModifiedBy(user);
         setStepsAndTargets(user, template, steps, serverIds, groupIds);
+        ActionChainTemplateFactory.flush();
     }
 
     /**
