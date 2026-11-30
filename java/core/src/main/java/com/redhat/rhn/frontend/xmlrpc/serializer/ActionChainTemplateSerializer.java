@@ -16,7 +16,7 @@ import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplate;
 import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplateTarget;
 import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.domain.server.ServerGroup;
-import com.redhat.rhn.frontend.xmlrpc.chaintemplate.StepPayloadMapper;
+import com.redhat.rhn.manager.action.chaintemplate.StepPayloadMapper;
 import com.redhat.rhn.manager.action.chaintemplate.StepPayloads;
 
 import com.suse.manager.api.ApiResponseSerializer;

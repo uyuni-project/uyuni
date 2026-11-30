@@ -26,7 +26,7 @@ import com.redhat.rhn.frontend.xmlrpc.TaskomaticApiException;
 import com.redhat.rhn.manager.EntityExistsException;
 import com.redhat.rhn.manager.action.chaintemplate.ActionChainTemplateManager;
 import com.redhat.rhn.manager.action.chaintemplate.ActionChainTemplateRunResult;
-import com.redhat.rhn.manager.action.chaintemplate.StepPayload;
+import com.redhat.rhn.manager.action.chaintemplate.StepPayloadMapper;
 
 import com.suse.manager.api.ReadOnly;
 
@@ -139,9 +139,8 @@ public class ActionChainTemplateHandler extends BaseHandler {
      */
     public int create(User loggedInUser, String label, List<Map<String, Object>> steps, List<Integer> systemIds,
                       List<Integer> groupIds) {
-        List<StepPayload> payloads = StepPayloadMapper.toPayloads(steps);
-        return translateErrors(() -> manager.create(loggedInUser, label, payloads, toLongs(systemIds),
-                toLongs(groupIds))).getId().intValue();
+        return translateErrors(() -> manager.create(loggedInUser, label, StepPayloadMapper.toPayloads(steps),
+                toLongs(systemIds), toLongs(groupIds))).getId().intValue();
     }
 
     /**
@@ -169,10 +168,9 @@ public class ActionChainTemplateHandler extends BaseHandler {
      */
     public int update(User loggedInUser, Integer templateId, Integer version, String label,
                       List<Map<String, Object>> steps, List<Integer> systemIds, List<Integer> groupIds) {
-        List<StepPayload> payloads = StepPayloadMapper.toPayloads(steps);
         translateErrors(() -> {
-            manager.update(loggedInUser, manager.lookup(loggedInUser, templateId), version, label, payloads,
-                    toLongs(systemIds), toLongs(groupIds));
+            manager.update(loggedInUser, manager.lookup(loggedInUser, templateId), version, label,
+                    StepPayloadMapper.toPayloads(steps), toLongs(systemIds), toLongs(groupIds));
             return null;
         });
         return 1;
