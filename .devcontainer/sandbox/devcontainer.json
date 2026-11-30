@@ -1,0 +1,46 @@
+{
+  "name": "Uyuni Sandbox",
+  "build": {
+    "dockerfile": "Containerfile",
+    "context": ".."
+  },
+  "runArgs": ["--add-host=host.containers.internal:host-gateway"],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "shengchen.vscode-checkstyle",
+        "samuel-weinhardt.vscode-jsp-lang",
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.black-formatter",
+        "ms-python.pylint",
+        "bscan.perlnavigator",
+        "timonwong.shellcheck",
+        "ms-ossdata.vscode-pgsql",
+        "redhat.vscode-yaml",
+        "redhat.vscode-xml",
+        "korekontrol.saltstack",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "sonarsource.sonarlint-vscode",
+        "ian-h-chamberlain.rpm-specfile",
+        "lslezak.rpm-changes",
+        "coolbear.systemd-unit-file",
+        "mrorz.language-gettext",
+        "DavidAnson.vscode-markdownlint",
+        "CucumberOpen.cucumber-official",
+        "shopify.ruby-lsp"
+      ],
+      "settings": {
+        // Black and Pylint of the image, as python/linting/lint.sh -l runs them
+        "python.defaultInterpreterPath": "/usr/bin/python3",
+        "black-formatter.importStrategy": "fromEnvironment",
+        "pylint.importStrategy": "fromEnvironment"
+      }
+    }
+  },
+  "remoteUser": "node",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=delegated",
+  "workspaceFolder": "/workspace"
+}

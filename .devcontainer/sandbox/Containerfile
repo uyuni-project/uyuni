@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Built with .devcontainer/ as context, so that the stages can use files of the other folders.
+FROM registry.opensuse.org/opensuse/leap:16.0 AS toolchain
+
+# The Python modules line is what the Python unit tests import, one of which
+# needs the ja_JP locale; uyuni-stable only provides python313-urlgrabber.
+RUN zypper -n addrepo "https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Utils/openSUSE_Leap_16.0/" uyuni-utils && \
+    zypper -n addrepo --priority 150 "https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Stable/openSUSE_Leap_16.0/" uyuni-stable && \
+    zypper -n --gpg-auto-import-keys refresh && \
+    zypper -n install --no-recommends \
+        bash-completion curl expect fd gawk git git-lfs glibc-locale-base iputils less make man neovim openssh-clients procps ripgrep rsync sudo tar unzip vim wget which \
+        cpio gettext-tools intltool perl-XML-Parser \
+        java-17-openjdk-devel maven obs-to-maven ant ant-junit ant-junit5 apache-ivy servletapi5 \
+        nodejs22 npm22 \
+        python3 python3-pip python3-PyYAML python3-setuptools python313-black python313-pylint python313-pytest python313-uv \
+        libsolv-tools python3-libmodulemd python313-configobj python313-defusedxml python313-gobject python313-M2Crypto python313-pycurl python313-pyOpenSSL python313-python-dateutil python313-python-debian python313-requests python313-rpm python313-solv python313-urlgrabber \
+        postgresql rpmlint ruby ruby-devel ShellCheck && \
+    zypper -n install --no-recommends glibc-i18ndata && \
+    localedef -i ja_JP -f EUC-JP ja_JP && \
+    zypper -n remove glibc-i18ndata && \
+    zypper -n clean -a
+
+# reuse is not packaged for Leap 16; CI uses reuse 5 (fsfe/reuse-action v5)
+RUN python3 -m venv /opt/reuse && \
+    /opt/reuse/bin/pip install --no-cache-dir "reuse>=5,<6" && \
+    ln -s /opt/reuse/bin/reuse /usr/local/bin/reuse
+
+# The user of VS Code and of the agents in the devcontainers
+RUN groupadd --gid 1000 node && \
+    useradd --uid 1000 --gid node --create-home --shell /bin/bash node
+
+# Node drops a connection that takes over 250 ms for the next address, and on
+# Docker IPv6 networks without an IPv6 uplink the IPv6 ones hang (npm fails
+# with ETIMEDOUT on slow networks): connect to the first IPv4 address instead
+ENV NODE_OPTIONS="--dns-result-order=ipv4first --no-network-family-autoselection"
+
+ENV JAVA_HOME="/usr/lib64/jvm/java-17-openjdk" \
+    ANT_HOME="/usr/share/ant" \
+    LANG="en_US.UTF-8" \
+    LC_ALL="en_US.UTF-8"
+
+USER node
+WORKDIR /home/node
