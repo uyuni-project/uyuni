@@ -4,8 +4,8 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-# Prepares the Maven and npm dependencies once per container, with the script
-# of dev-single. It runs after the firewall, because npm install runs the
+# Prepares the Maven and npm dependencies once per container, with
+# initialize.sh. It runs after the firewall, because npm install runs the
 # scripts of the packages.
 
 marker="$HOME/.cache/sandbox/dependencies-ready"

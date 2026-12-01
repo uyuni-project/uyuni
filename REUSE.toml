@@ -69,7 +69,6 @@ SPDX-License-Identifier = "LicenseRef-Oasis-IPR"
 
 [[annotations]]
 path = [
-    ".devcontainer/test/id_rsa_test_env",
     "java/licenses/**",
     "microservices/coco-attestation/attestation-module-*/src/package/**/*.pem",
     "microservices/uyuni-java-common/src/test/resources/com/suse/common/security/*.crt",
