@@ -326,7 +326,7 @@ public class SaltActionChainGeneratorService {
                             (Map<String, List<List<String>>>) moduleRun.getKwargs().get("pillar");
                     if (paramPillar.get("param_pkgs").stream()
                             .filter(e -> !e.isEmpty())
-                            .map(e -> e.get(0)).anyMatch("salt"::equals)) {
+                            .map(e -> e.get(0)).anyMatch(SaltParameters.SALT_MINION_PACKAGES::contains)) {
                         return true;
                     }
                 }
