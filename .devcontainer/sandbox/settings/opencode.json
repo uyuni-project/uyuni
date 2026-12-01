@@ -1,0 +1,316 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "amazon-bedrock/claude-sonnet",
+  "providers": {
+    "amazon-bedrock": {
+      "settings": {
+        "profile": "bedrock",
+        "region": "us-west-2"
+      },
+      "models": {
+        "claude-sonnet": {
+          "modelID": "us.anthropic.claude-sonnet-5-5",
+          "name": "Claude Sonnet (Bedrock)"
+        }
+      }
+    }
+  },
+  "policies": [
+    {
+      "action": "provider.use",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "provider.use",
+      "resource": "amazon-bedrock",
+      "effect": "allow"
+    }
+  ],
+  "permissions": [
+    {
+      "action": "*",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "read",
+      "resource": "**/.env*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "**/*.pem",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "**/*.key",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "**/*.crt",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "**/.ssh/**",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "**/.aws/**",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "**/.azure/**",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "**/.config/gcloud/**",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "**/.gnupg/**",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "**/.kube/**",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "**/.docker/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "**/.env*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "**/*.pem",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "**/*.key",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "**/*.crt",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "**/.ssh/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "**/.aws/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "**/.azure/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "**/.config/gcloud/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "**/.gnupg/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "**/.kube/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "**/.docker/**",
+      "effect": "deny"
+    },
+    {
+      "action": "glob",
+      "resource": "**/.env*",
+      "effect": "deny"
+    },
+    {
+      "action": "glob",
+      "resource": "**/*.pem",
+      "effect": "deny"
+    },
+    {
+      "action": "glob",
+      "resource": "**/*.key",
+      "effect": "deny"
+    },
+    {
+      "action": "glob",
+      "resource": "**/*.crt",
+      "effect": "deny"
+    },
+    {
+      "action": "glob",
+      "resource": "**/.ssh/**",
+      "effect": "deny"
+    },
+    {
+      "action": "glob",
+      "resource": "**/.aws/**",
+      "effect": "deny"
+    },
+    {
+      "action": "glob",
+      "resource": "**/.azure/**",
+      "effect": "deny"
+    },
+    {
+      "action": "glob",
+      "resource": "**/.config/gcloud/**",
+      "effect": "deny"
+    },
+    {
+      "action": "glob",
+      "resource": "**/.gnupg/**",
+      "effect": "deny"
+    },
+    {
+      "action": "glob",
+      "resource": "**/.kube/**",
+      "effect": "deny"
+    },
+    {
+      "action": "glob",
+      "resource": "**/.docker/**",
+      "effect": "deny"
+    },
+    {
+      "action": "grep",
+      "resource": "**/.env*",
+      "effect": "deny"
+    },
+    {
+      "action": "grep",
+      "resource": "**/*.pem",
+      "effect": "deny"
+    },
+    {
+      "action": "grep",
+      "resource": "**/*.key",
+      "effect": "deny"
+    },
+    {
+      "action": "grep",
+      "resource": "**/*.crt",
+      "effect": "deny"
+    },
+    {
+      "action": "grep",
+      "resource": "**/.ssh/**",
+      "effect": "deny"
+    },
+    {
+      "action": "grep",
+      "resource": "**/.aws/**",
+      "effect": "deny"
+    },
+    {
+      "action": "grep",
+      "resource": "**/.azure/**",
+      "effect": "deny"
+    },
+    {
+      "action": "grep",
+      "resource": "**/.config/gcloud/**",
+      "effect": "deny"
+    },
+    {
+      "action": "grep",
+      "resource": "**/.gnupg/**",
+      "effect": "deny"
+    },
+    {
+      "action": "grep",
+      "resource": "**/.kube/**",
+      "effect": "deny"
+    },
+    {
+      "action": "grep",
+      "resource": "**/.docker/**",
+      "effect": "deny"
+    },
+    {
+      "action": "list",
+      "resource": "**/.env*",
+      "effect": "deny"
+    },
+    {
+      "action": "list",
+      "resource": "**/*.pem",
+      "effect": "deny"
+    },
+    {
+      "action": "list",
+      "resource": "**/*.key",
+      "effect": "deny"
+    },
+    {
+      "action": "list",
+      "resource": "**/*.crt",
+      "effect": "deny"
+    },
+    {
+      "action": "list",
+      "resource": "**/.ssh/**",
+      "effect": "deny"
+    },
+    {
+      "action": "list",
+      "resource": "**/.aws/**",
+      "effect": "deny"
+    },
+    {
+      "action": "list",
+      "resource": "**/.azure/**",
+      "effect": "deny"
+    },
+    {
+      "action": "list",
+      "resource": "**/.config/gcloud/**",
+      "effect": "deny"
+    },
+    {
+      "action": "list",
+      "resource": "**/.gnupg/**",
+      "effect": "deny"
+    },
+    {
+      "action": "list",
+      "resource": "**/.kube/**",
+      "effect": "deny"
+    },
+    {
+      "action": "list",
+      "resource": "**/.docker/**",
+      "effect": "deny"
+    }
+  ],
+  "instructions": [
+    "/usr/local/share/sandbox/SANDBOX.md"
+  ],
+  "update": "disable"
+}
