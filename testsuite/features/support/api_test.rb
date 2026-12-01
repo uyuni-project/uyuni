@@ -95,6 +95,8 @@ class ApiTest
   def call(name, *params)
     thread =
       Thread.new do
+        # The error is raised again in the caller by join/value, so do not also print it from the thread
+        Thread.current.report_on_exception = false
         @semaphore.synchronize do
           begin
             manage_api_lock(name)
