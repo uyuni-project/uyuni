@@ -1,0 +1,67 @@
+#!/bin/bash
+
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Starts glaipnir (https://github.com/val4oss/ai-agents-sandbox) with the
+# configuration of this directory, Claude Code and opencode, in
+# <checkout>-glaipnir, a clone of this checkout that only the agents use,
+# created the first time. glaipnir mounts the whole workspace read-write, .git
+# included, and git runs the hooks and settings it finds in .git: never run git
+# on the host in the clone, fetch its commits from this checkout instead (see
+# .devcontainer/glaipnir/README.md).
+#
+# Usage: .devcontainer/glaipnir/run [glaipnir run options]
+
+set -euo pipefail
+
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
+checkout=$(git -C "$here" rev-parse --show-toplevel)
+clone="$checkout-glaipnir"
+
+# In a clone, this script, the configuration and the hook are the agents' to
+# change
+case "$checkout" in
+    *-glaipnir)
+        echo "Run the script of your checkout, not the one of a glaipnir clone" >&2
+        exit 1
+        ;;
+esac
+
+if [ ! -e "$clone" ]; then
+    # Without hard links, which would share the objects of this checkout with
+    # the agents
+    git clone --no-local "$checkout" "$clone"
+    for key in user.name user.email; do
+        value=$(git -C "$checkout" config "$key" || true)
+        [ -z "$value" ] || git -C "$clone" config "$key" "$value"
+    done
+fi
+
+# The files the user gives the agents, read-only at /inputs
+inputs=${UYUNI_INPUTS:-$HOME/uyuni-inputs}
+mkdir -p "$inputs"
+
+# Amazon Bedrock when the AWS profile "bedrock" exists; otherwise opencode uses
+# the providers of the opencode configuration glaipnir copies from the host
+if grep -q -s -E '^\[profile bedrock\]' "$HOME/.aws/config" ||
+    grep -q -s -E '^\[bedrock\]' "$HOME/.aws/credentials"; then
+    aws=--aws
+else
+    aws=--no-aws
+    echo "No AWS profile \"bedrock\" in ~/.aws: Claude Code needs it, opencode uses the providers of your opencode configuration" >&2
+fi
+
+# glaipnir runs its prebuilt image, without the packages of the configuration,
+# unless an image of that name was built locally
+podman image exists localhost/ai-agents-sandbox-claude-opencode:latest ||
+    glaipnir build claude opencode --conf "$here/glaipnir.conf"
+
+exec glaipnir run claude opencode \
+    --workspace "$clone" \
+    --conf "$here/glaipnir.conf" \
+    "$aws" \
+    --run-hook "$here/run-hook.sh" \
+    --ro-mount "$inputs:/inputs" \
+    "$@"
