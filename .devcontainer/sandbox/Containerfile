@@ -53,7 +53,7 @@ RUN zypper -n addrepo "https://download.opensuse.org/repositories/systemsmanagem
     zypper -n clean -a
 
 COPY --chown=root:root "server/root" "/"
-COPY --chmod=0555 "dev-single/initialize.sh" "/usr/local/lib/uyuni/initialize.sh"
+COPY --chmod=0555 "sandbox/initialize.sh" "/usr/local/lib/uyuni/initialize.sh"
 
 RUN cd /usr/lib/systemd/system/sysinit.target.wants && \
     find . -mindepth 1 -not -name "systemd-tmpfiles-setup.service" -delete && \
@@ -169,7 +169,7 @@ RUN visudo --check && \
       >> /usr/local/share/sandbox/allowlist
 
 # First start: the Maven and npm dependencies
-COPY --chmod=0555 "dev-single/initialize.sh" "/usr/local/lib/uyuni/initialize.sh"
+COPY --chmod=0555 "sandbox/initialize.sh" "/usr/local/lib/uyuni/initialize.sh"
 COPY --chmod=0555 "sandbox/first-start.sh" "/usr/local/bin/first-start.sh"
 
 # The PATH profile script is needed because /etc/profile resets PATH in login
