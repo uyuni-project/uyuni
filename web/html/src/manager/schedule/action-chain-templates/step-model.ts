@@ -17,7 +17,7 @@ export type FormStep = {
   username: string;
   groupname: string;
   timeout: string;
-  mode: "installed" | "removed";
+  mode: "installed" | "removed" | "latest";
   packages: string;
 };
 
@@ -26,7 +26,7 @@ export const stepTypeLabels = (): Record<StepType, string> => ({
   highstate: t("Apply highstate"),
   script: t("Run a script"),
   reboot: t("Reboot"),
-  packages: t("Install or remove packages"),
+  packages: t("Install, update or remove packages"),
 });
 
 export const emptyFormStep = (type: StepType): FormStep => ({
@@ -43,12 +43,19 @@ export const emptyFormStep = (type: StepType): FormStep => ({
   packages: "",
 });
 
-// One package per line: name arch version release [epoch]
+// One package per line: name arch version release [epoch]; for the latest mode: name [arch]
 const formatPackage = (item: PackageItem) =>
   [item.name, item.arch, item.version, item.release, item.epoch].filter((part) => part).join(" ");
 
-const parsePackage = (line: string, index: number): PackageItem => {
+const parsePackage = (line: string, index: number, mode: FormStep["mode"]): PackageItem => {
   const parts = line.trim().split(/\s+/);
+  if (mode === "latest") {
+    if (parts.length > 2) {
+      throw new Error(t("Package line {line}: expected name and optional architecture", { line: index + 1 }));
+    }
+    const [latestName, latestArch] = parts;
+    return latestArch ? { name: latestName, arch: latestArch } : { name: latestName };
+  }
   if (parts.length < 4 || parts.length > 5) {
     throw new Error(
       t("Package line {line}: expected name, architecture, version, release and optional epoch", { line: index + 1 })
@@ -138,7 +145,7 @@ export const toStep = (formStep: FormStep): Step => {
         packages: formStep.packages
           .split("\n")
           .filter((line) => line.trim())
-          .map(parsePackage),
+          .map((line, index) => parsePackage(line, index, formStep.mode)),
       };
     default:
       return { type: formStep.type };
@@ -164,6 +171,17 @@ export const mixesTransactionalModes = (steps: FormStep[]): boolean => {
   return false;
 };
 
+const packageModeLabel = (mode: FormStep["mode"]) => {
+  switch (mode) {
+    case "installed":
+      return t("Install packages");
+    case "removed":
+      return t("Remove packages");
+    default:
+      return t("Install or update packages to the latest version");
+  }
+};
+
 /** A short description of a step for the template list */
 export const describeStep = (step: Step): string => {
   const label = stepTypeLabels()[step.type];
@@ -173,9 +191,7 @@ export const describeStep = (step: Step): string => {
     case "script":
       return `${label}: ${step.label}`;
     case "packages":
-      return `${step.mode === "installed" ? t("Install packages") : t("Remove packages")}: ${step.packages
-        .map((item) => item.name)
-        .join(", ")}`;
+      return `${packageModeLabel(step.mode)}: ${step.packages.map((item) => item.name).join(", ")}`;
     default:
       return label;
   }

@@ -42,6 +42,7 @@ import com.redhat.rhn.domain.action.script.ScriptRunAction;
 import com.redhat.rhn.domain.errata.Errata;
 import com.redhat.rhn.domain.errata.ErrataFactory;
 import com.redhat.rhn.domain.rhnpackage.Package;
+import com.redhat.rhn.domain.rhnpackage.PackageFactory;
 import com.redhat.rhn.domain.rhnpackage.PackageTest;
 import com.redhat.rhn.domain.role.RoleFactory;
 import com.redhat.rhn.domain.server.MinionServer;
@@ -177,6 +178,52 @@ public class ActionChainManagerTest extends JMockBaseTestCaseWithUser {
             assertFalse(details.isTest());
             assertFalse(details.isDirect());
         }
+    }
+
+    @Test
+    public void testSchedulePackageLatestInActionChain() throws Exception {
+        MinionServer minion = MinionServerFactoryTest.createTestMinionServer(user);
+        ActionChain chain = ActionChainFactory.createActionChain(TestUtils.randomString(), user);
+        Long vim = PackageFactory.lookupOrCreatePackageByName("vim").getId();
+        Long curl = PackageFactory.lookupOrCreatePackageByName("curl").getId();
+        Long x86 = PackageFactory.lookupPackageArchByLabel("x86_64").getId();
+        Long debArch = PackageFactory.lookupPackageArchByLabel("amd64-deb").getId();
+
+        Set<Action> actions = ActionChainManager.schedulePackageLatest(user, List.of(minion.getId()),
+                List.of(Map.of("name_id", vim), Map.of("name_id", curl, "arch_id", x86),
+                        Map.of("name_id", curl, "arch_id", debArch)),
+                new Date(), chain);
+
+        assertEquals(1, actions.size());
+        ApplyStatesActionDetails details = ((ApplyStatesAction) actions.iterator().next()).getDetails();
+        assertEquals(List.of("packages.pkglatest"), details.getMods());
+        assertEquals(List.of(List.of("vim", ""), List.of("curl", "x86_64"), List.of("curl", "amd64")),
+                details.getPillarsMap().orElseThrow().get("param_pkgs"));
+        assertFalse(details.isUseTransactionalUpdate());
+    }
+
+    @Test
+    public void testSchedulePackageLatestRefusesInvalidPackages() throws Exception {
+        MinionServer minion = MinionServerFactoryTest.createTestMinionServer(user);
+        List<Long> sids = List.of(minion.getId());
+        Long vim = PackageFactory.lookupOrCreatePackageByName("vim").getId();
+        Long salt = PackageFactory.lookupOrCreatePackageByName("salt").getId();
+        Long venvSalt = PackageFactory.lookupOrCreatePackageByName("venv-salt-minion").getId();
+
+        assertThrows(IllegalArgumentException.class,
+                () -> ActionChainManager.schedulePackageLatest(user, sids, List.of(), new Date(), null));
+        assertThrows(IllegalArgumentException.class,
+                () -> ActionChainManager.schedulePackageLatest(user, sids, List.of(Map.of("name_id", salt)),
+                        new Date(), null));
+        assertThrows(IllegalArgumentException.class,
+                () -> ActionChainManager.schedulePackageLatest(user, sids, List.of(Map.of("name_id", venvSalt)),
+                        new Date(), null));
+        assertThrows(IllegalArgumentException.class,
+                () -> ActionChainManager.schedulePackageLatest(user, sids, List.of(Map.of("name_id", -1L)),
+                        new Date(), null));
+        assertThrows(IllegalArgumentException.class,
+                () -> ActionChainManager.schedulePackageLatest(user, sids,
+                        List.of(Map.of("name_id", vim, "arch_id", -1L)), new Date(), null));
     }
 
     @Test

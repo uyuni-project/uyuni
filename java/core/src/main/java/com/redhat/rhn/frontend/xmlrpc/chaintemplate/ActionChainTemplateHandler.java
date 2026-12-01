@@ -128,8 +128,9 @@ public class ActionChainTemplateHandler extends BaseHandler {
      *           #item_desc("script", "label, script, username, groupname (string), timeout (int, seconds),
      *             transactional_update (boolean, optional)")
      *           #item_desc("reboot", "no additional keys")
-     *           #item_desc("packages", "mode (string, installed or removed), packages (array of struct with
-     *             name, arch, epoch (optional), version, release)")
+     *           #item_desc("packages", "mode (string, installed, removed or latest), packages (array of struct
+     *             with name, arch, epoch (optional), version, release; for latest only name and arch
+     *             (optional), the salt package is not supported)")
      *         #options_end()
      *     #struct_end()
      *   #array_end()

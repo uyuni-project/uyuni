@@ -29,6 +29,8 @@ import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplateFactory;
 import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplateStep;
 import com.redhat.rhn.domain.action.rhnpackage.PackageAction;
 import com.redhat.rhn.domain.action.rhnpackage.PackageActionDetails;
+import com.redhat.rhn.domain.action.salt.ApplyStatesAction;
+import com.redhat.rhn.domain.action.salt.ApplyStatesActionDetails;
 import com.redhat.rhn.domain.action.script.ScriptRunAction;
 import com.redhat.rhn.domain.server.MinionServer;
 import com.redhat.rhn.domain.server.MinionServerFactoryTest;
@@ -75,7 +77,9 @@ public class StepPayloadsTest extends BaseTestCaseWithUser {
                 new ScriptPayload("my script", "#!/bin/sh\necho hello", "root", "root", 600L, false),
                 new RebootPayload(),
                 new PackagesPayload(Mode.INSTALLED, List.of(RPM,
-                        new PackageItem("other", "amd64-deb", "2", "1.2.3", "0ubuntu1"))));
+                        new PackageItem("other", "amd64-deb", "2", "1.2.3", "0ubuntu1"))),
+                new PackagesPayload(Mode.LATEST, List.of(new PackageItem("vim", null, null, null, null),
+                        new PackageItem("curl", "x86_64", null, null, null))));
         ActionChainTemplate template = new ActionChainTemplate(user.getOrg(), "my-template", user);
         template.replaceSteps(payloads.stream().map(StepPayloads::toStep).toList());
         ActionChainTemplateFactory.save(template);
@@ -116,9 +120,27 @@ public class StepPayloadsTest extends BaseTestCaseWithUser {
                 () -> new ScriptPayload("label", "#!/bin/sh", "root", "root", 0L, false));
         assertThrows(IllegalArgumentException.class, () -> new PackagesPayload(Mode.REMOVED, List.of()));
         assertThrows(IllegalArgumentException.class, () -> new PackagesPayload(null, List.of(RPM)));
-        assertThrows(IllegalArgumentException.class, () -> new PackageItem("name", null, null, "1.0", "1"));
-        assertThrows(IllegalArgumentException.class, () -> new PackageItem("name", "x86_64", null, "", "1"));
+        assertThrows(IllegalArgumentException.class, () -> new PackageItem(" ", null, null, null, null));
+        assertThrows(IllegalArgumentException.class,
+                () -> new PackagesPayload(Mode.INSTALLED, List.of(new PackageItem("name", null, null, "1.0", "1"))));
+        assertThrows(IllegalArgumentException.class,
+                () -> new PackagesPayload(Mode.REMOVED, List.of(new PackageItem("name", "x86_64", null, "", "1"))));
         assertNull(new PackageItem("name", "x86_64", "", "1.0", "1").epoch());
+        assertNull(new PackageItem("name", " ", null, null, null).arch());
+        // a latest step takes names and optional architectures only
+        new PackagesPayload(Mode.LATEST, List.of(new PackageItem("name", null, null, null, null),
+                new PackageItem("other", "x86_64", null, null, null)));
+        assertThrows(IllegalArgumentException.class,
+                () -> new PackagesPayload(Mode.LATEST, List.of(new PackageItem("name", null, null, "1.0", null))));
+        assertThrows(IllegalArgumentException.class,
+                () -> new PackagesPayload(Mode.LATEST, List.of(new PackageItem("name", null, "1", null, null))));
+        // the salt minion needs the handling of a salt upgrade, which is not available for the latest mode
+        assertThrows(IllegalArgumentException.class,
+                () -> new PackagesPayload(Mode.LATEST, List.of(new PackageItem("salt", null, null, null, null)))
+                        .validateReferences());
+        assertThrows(IllegalArgumentException.class,
+                () -> new PackagesPayload(Mode.LATEST,
+                        List.of(new PackageItem("venv-salt-minion", null, null, null, null))).validateReferences());
 
         PackagesPayload unknownArch = new PackagesPayload(Mode.INSTALLED,
                 List.of(new PackageItem("name", "no-such-arch", null, "1.0", "1")));
@@ -195,6 +217,21 @@ public class StepPayloadsTest extends BaseTestCaseWithUser {
         assertNull(details.getEvr().getEpoch());
         assertEquals("1.0", details.getEvr().getVersion());
         assertEquals("1", details.getEvr().getRelease());
+    }
+
+    @Test
+    public void testScheduleLatestPackages() throws Exception {
+        MinionServer minion = MinionServerFactoryTest.createTestMinionServer(user);
+        ActionChain chain = createChain();
+
+        Action latest = new PackagesPayload(Mode.LATEST, List.of(new PackageItem("vim", null, null, null, null),
+                new PackageItem("curl", "amd64-deb", null, null, null)))
+                .schedule(user, List.of(minion.getId()), new Date(), chain).iterator().next();
+
+        ApplyStatesActionDetails details = ((ApplyStatesAction) latest).getDetails();
+        assertEquals(List.of("packages.pkglatest"), details.getMods());
+        assertEquals(List.of(List.of("vim", ""), List.of("curl", "amd64")),
+                details.getPillarsMap().orElseThrow().get("param_pkgs"));
     }
 
     private ActionChain createChain() {

@@ -26,13 +26,15 @@ import org.apache.commons.lang3.StringUtils;
 
 import java.util.Collection;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 /**
- * Step installing or removing packages. The first version supports concrete package versions only:
- * the Salt package states need name, architecture and version of every package.
- * @param mode whether the packages are installed or removed
+ * Step installing, removing or updating packages. Installing and removing use concrete package versions: the
+ * Salt package states need name, architecture and version of every package. The latest mode takes names and an
+ * optional architecture only.
+ * @param mode whether the packages are installed, removed or brought to their latest version
  * @param packages the packages, at least one
  */
 public record PackagesPayload(Mode mode, List<PackageItem> packages) implements StepPayload {
@@ -44,32 +46,55 @@ public record PackagesPayload(Mode mode, List<PackageItem> packages) implements 
      */
     public enum Mode {
         INSTALLED,
-        REMOVED
+        REMOVED,
+        LATEST
     }
 
     /**
-     * A package with a concrete version.
+     * A package, with a concrete version unless the step brings packages to their latest version.
      * @param name the package name
-     * @param arch the architecture label, e.g. x86_64 or amd64-deb
+     * @param arch the architecture label, e.g. x86_64 or amd64-deb; optional for the latest mode
      * @param epoch the epoch, null for none
-     * @param version the version
-     * @param release the release
+     * @param version the version, null for the latest mode
+     * @param release the release, null for the latest mode
      */
     public record PackageItem(String name, String arch, String epoch, String version, String release) {
 
         /**
          * Validating constructor.
          * @param name the package name
-         * @param arch the architecture label
+         * @param arch the architecture label, null or empty for none
          * @param epoch the epoch, null or empty for none
          * @param version the version
          * @param release the release
          */
         public PackageItem {
-            if (StringUtils.isAnyBlank(name, arch, version) || release == null) {
+            if (StringUtils.isBlank(name)) {
+                throw new IllegalArgumentException("The name of a package is required");
+            }
+            arch = StringUtils.isBlank(arch) ? null : arch;
+            epoch = StringUtils.isBlank(epoch) ? null : epoch;
+        }
+
+        private void requireVersion() {
+            if (arch == null || StringUtils.isBlank(version) || release == null) {
                 throw new IllegalArgumentException("Name, architecture, version and release of a package are required");
             }
-            epoch = StringUtils.isBlank(epoch) ? null : epoch;
+        }
+
+        private void requireNoVersion() {
+            if (epoch != null || StringUtils.isNotBlank(version) || StringUtils.isNotBlank(release)) {
+                throw new IllegalArgumentException("Packages of a latest step must not have epoch, version or release");
+            }
+        }
+
+        private Map<String, Long> toLatestPackageMap() {
+            Map<String, Long> packageMap = new HashMap<>();
+            packageMap.put("name_id", PackageFactory.lookupOrCreatePackageByName(name).getId());
+            if (arch != null) {
+                packageMap.put("arch_id", lookupArch().getId());
+            }
+            return packageMap;
         }
 
         private PackageArch lookupArch() {
@@ -92,7 +117,7 @@ public record PackagesPayload(Mode mode, List<PackageItem> packages) implements 
 
     /**
      * Validating constructor.
-     * @param mode whether the packages are installed or removed
+     * @param mode whether the packages are installed, removed or brought to their latest version
      * @param packages the packages, at least one
      */
     public PackagesPayload {
@@ -103,6 +128,7 @@ public record PackagesPayload(Mode mode, List<PackageItem> packages) implements 
             throw new IllegalArgumentException("A package step needs at least one package");
         }
         packages = List.copyOf(packages);
+        packages.forEach(mode == Mode.LATEST ? PackageItem::requireNoVersion : PackageItem::requireVersion);
     }
 
     @Override
@@ -112,23 +138,31 @@ public record PackagesPayload(Mode mode, List<PackageItem> packages) implements 
 
     @Override
     public ActionTypeEnum actionType() {
-        return mode == Mode.INSTALLED ? ActionTypeEnum.TYPE_PACKAGES_UPDATE : ActionTypeEnum.TYPE_PACKAGES_REMOVE;
+        return switch (mode) {
+            case INSTALLED -> ActionTypeEnum.TYPE_PACKAGES_UPDATE;
+            case REMOVED -> ActionTypeEnum.TYPE_PACKAGES_REMOVE;
+            case LATEST -> ActionTypeEnum.TYPE_APPLY_STATES;
+        };
     }
 
     @Override
     public void validateReferences() {
-        packages.forEach(PackageItem::lookupArch);
+        packages.stream().filter(item -> item.arch() != null).forEach(PackageItem::lookupArch);
+        if (mode == Mode.LATEST) {
+            packages.forEach(item -> ActionChainManager.validateLatestPackageName(item.name()));
+        }
     }
 
     @Override
     public Collection<Action> schedule(User user, List<Long> serverIds, Date earliest, ActionChain chain)
             throws TaskomaticApiException {
-        List<Map<String, Long>> packageMaps = packages.stream().map(PackageItem::toPackageMap).toList();
         return switch (mode) {
-            case INSTALLED -> ActionChainManager.schedulePackageInstalls(user, serverIds, packageMaps, earliest,
-                    chain);
-            case REMOVED -> ActionChainManager.schedulePackageRemovals(user, serverIds, packageMaps, earliest,
-                    chain);
+            case INSTALLED -> ActionChainManager.schedulePackageInstalls(user, serverIds,
+                    packages.stream().map(PackageItem::toPackageMap).toList(), earliest, chain);
+            case REMOVED -> ActionChainManager.schedulePackageRemovals(user, serverIds,
+                    packages.stream().map(PackageItem::toPackageMap).toList(), earliest, chain);
+            case LATEST -> ActionChainManager.schedulePackageLatest(user, serverIds,
+                    packages.stream().map(PackageItem::toLatestPackageMap).toList(), earliest, chain);
         };
     }
 }
