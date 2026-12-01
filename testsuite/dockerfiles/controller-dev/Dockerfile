@@ -6,6 +6,8 @@ FROM docker.io/opensuse/leap:16.0@sha256:f239b4819f4dd322d99509f1b5b14f2107bf238
 # Ruby 3 devel repos
 RUN zypper -n ar -f --no-gpgcheck http://download.opensuse.org/repositories/devel:/languages:/ruby/16.0/ ruby_devel
 
+# libopenssl-3-devel is explicit: without it postgresql18-devel pulls in libressl-devel and gems built
+# here (openssl, pulled in by net-ssh) link against LibreSSL, which cannot find the system CA bundle.
 RUN zypper ref -f && \
     zypper -n ar --no-gpgcheck http://download.opensuse.org/repositories/systemsmanagement:/sumaform:/tools/openSUSE_Leap_16.0/ tools && \
     zypper -n install tar gzip iputils \
@@ -38,7 +40,8 @@ RUN zypper ref -f && \
       iproute2 \
       vim \
       libssh4 \
-      libssh-devel && \
+      libssh-devel \
+      libopenssl-3-devel && \
     zypper -n clean -a
 COPY etc_pam.d_sshd /etc/pam.d/sshd
 CMD ssh-keygen -A && /usr/sbin/sshd -De
