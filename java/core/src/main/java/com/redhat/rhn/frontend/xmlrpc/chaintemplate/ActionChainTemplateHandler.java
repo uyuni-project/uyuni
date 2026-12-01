@@ -124,8 +124,9 @@ public class ActionChainTemplateHandler extends BaseHandler {
      *           #item_desc("highstate", "no additional keys")
      *           #item_desc("script", "label, script, username, groupname (string), timeout (int, seconds)")
      *           #item_desc("reboot", "no additional keys")
-     *           #item_desc("packages", "mode (string, installed or removed), packages (array of struct with
-     *             name, arch, epoch (optional), version, release)")
+     *           #item_desc("packages", "mode (string, installed, removed or latest), packages (array of struct
+     *             with name (required), arch, epoch, version and release (all optional; epoch and
+     *             release need a version); for latest only name and arch (optional))")
      *         #options_end()
      *     #struct_end()
      *   #array_end()

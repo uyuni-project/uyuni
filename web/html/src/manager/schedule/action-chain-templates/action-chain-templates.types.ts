@@ -8,10 +8,13 @@
 
 export type PackageItem = {
   name: string;
-  arch: string;
+  /** Required unless the mode is latest */
+  arch?: string;
   epoch?: string;
-  version: string;
-  release: string;
+  /** Not used in the latest mode */
+  version?: string;
+  /** Not used in the latest mode */
+  release?: string;
 };
 
 export type Step =
@@ -27,7 +30,7 @@ export type Step =
       transactional_update: boolean;
     }
   | { type: "reboot" }
-  | { type: "packages"; mode: "installed" | "removed"; packages: PackageItem[] };
+  | { type: "packages"; mode: "installed" | "removed" | "latest"; packages: PackageItem[] };
 
 export type StepType = Step["type"];
 

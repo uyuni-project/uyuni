@@ -52,6 +52,21 @@ describe("Action chain template steps", () => {
     expect(() => toStep({ ...emptyFormStep("packages"), packages: "vim x86_64 9.1" })).toThrow("Package line 1");
   });
 
+  test("converts the latest package mode with optional architectures", () => {
+    const latest = { ...emptyFormStep("packages"), mode: "latest" as const, packages: "vim\ncurl x86_64\n" };
+
+    const step = toStep(latest);
+
+    expect(step).toEqual({
+      type: "packages",
+      mode: "latest",
+      packages: [{ name: "vim" }, { name: "curl", arch: "x86_64" }],
+    });
+    expect(toFormStep(step)).toEqual({ ...latest, packages: "vim\ncurl x86_64" });
+    expect(describeStep(step)).toBe("Install or update packages to the latest version: vim, curl");
+    expect(() => toStep({ ...latest, packages: "vim x86_64 1.0" })).toThrow("expected name and optional architecture");
+  });
+
   test("describes steps", () => {
     expect(describeStep(steps[0])).toBe("Apply states: certs, motd");
     expect(describeStep(steps[4])).toBe("Remove packages: vim, libfoo");
