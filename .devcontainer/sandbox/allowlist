@@ -40,6 +40,9 @@ vscode-cdn.net
 sonarcloud.io
 binaries.sonarsource.com
 
+# Weblate, for the translations skill
+l10n.opensuse.org
+
 # The model catalog of opencode, and the Uyuni website (Storybook)
 models.dev
 uyuni-project.org

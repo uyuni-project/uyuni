@@ -53,7 +53,7 @@ RUN zypper -n addrepo "https://download.opensuse.org/repositories/systemsmanagem
     zypper -n clean -a
 
 COPY --chown=root:root "server/root" "/"
-COPY --chmod=0555 "dev-single/initialize.sh" "/usr/local/lib/uyuni/initialize.sh"
+COPY --chmod=0555 "sandbox/initialize.sh" "/usr/local/lib/uyuni/initialize.sh"
 
 RUN cd /usr/lib/systemd/system/sysinit.target.wants && \
     find . -mindepth 1 -not -name "systemd-tmpfiles-setup.service" -delete && \
@@ -91,6 +91,11 @@ USER root
 RUN zypper -n install --no-recommends bind-utils dnsmasq gh iproute2 ipset iptables jq && \
     zypper -n clean -a && \
     if rpm -q gpg2 >/dev/null; then rpm --erase --nodeps gpg2; fi
+
+# wlc, the Weblate client of the translations skill; the key is optional
+RUN python3 -m venv /opt/wlc && \
+    /opt/wlc/bin/pip install --no-cache-dir "wlc>=3,<4" && \
+    ln -s /opt/wlc/bin/wlc /usr/local/bin/wlc
 
 # Installed as root, so that node cannot change them
 RUN npm install --global \
@@ -169,7 +174,7 @@ RUN visudo --check && \
       >> /usr/local/share/sandbox/allowlist
 
 # First start: the Maven and npm dependencies
-COPY --chmod=0555 "dev-single/initialize.sh" "/usr/local/lib/uyuni/initialize.sh"
+COPY --chmod=0555 "sandbox/initialize.sh" "/usr/local/lib/uyuni/initialize.sh"
 COPY --chmod=0555 "sandbox/first-start.sh" "/usr/local/bin/first-start.sh"
 
 # The PATH profile script is needed because /etc/profile resets PATH in login

@@ -11,7 +11,8 @@ on:
   push:
     branches: [ master ]
     paths:
-      - '.devcontainer/dev/**'
+      - '.devcontainer/sandbox/**'
+      - '.devcontainer/server/**'
   workflow_dispatch:
 
 jobs:
@@ -20,6 +21,13 @@ jobs:
     permissions:
       contents: read
       packages: write
+    strategy:
+      matrix:
+        include:
+          - name: sandbox
+            config: devcontainer.json
+          - name: server
+            config: devcontainer.ci.json
 
     steps:
       - name: Checkout repository
@@ -32,14 +40,20 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # Buildx 0.37.2 refuses the Dockerfile the devcontainer CLI generates for a
+      # compose build in /tmp (docker/compose#14325, fixed in Compose 5.7). The
+      # workflow only builds the code of master: remove this when the runners
+      # have it.
       - name: Build and Push
         uses: devcontainers/ci@8bf61b26e9c3a98f69cb6ce2f88d24ff59b785c6 # v0.3.1900000417
+        env:
+          BUILDX_BAKE_ENTITLEMENTS_FS: "0"
         with:
-          configFile: .devcontainer/dev/devcontainer.ci.json
-          
-          subFolder: .devcontainer/dev
+          configFile: .devcontainer/${{ matrix.name }}/${{ matrix.config }}
 
-          imageName: ghcr.io/${{ github.repository }}/devcontainer
+          subFolder: .devcontainer/${{ matrix.name }}
+
+          imageName: ghcr.io/${{ github.repository }}/devcontainer-${{ matrix.name }}
           imageTag: latest,${{ github.sha }}
           
           push: always
