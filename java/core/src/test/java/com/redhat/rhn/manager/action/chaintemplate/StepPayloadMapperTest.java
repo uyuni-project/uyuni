@@ -36,6 +36,10 @@ public class StepPayloadMapperTest {
             new PackagesPayload(Mode.INSTALLED,
                     List.of(new PackageItem("vim", "x86_64", "1", "9.0", "1.1"))));
 
+    private static final StepPayload LATEST = new PackagesPayload(Mode.LATEST,
+            List.of(new PackageItem("vim", null, null, null, null),
+                    new PackageItem("curl", "x86_64", null, null, null)));
+
     /**
      * Fails when a new step type is added without a sample here, and with it the mapping to check.
      */
@@ -45,6 +49,11 @@ public class StepPayloadMapperTest {
         Set<Class<?>> permitted = Arrays.stream(StepPayload.class.getPermittedSubclasses())
                 .collect(Collectors.toSet());
         assertEquals(permitted, sampled);
+    }
+
+    @Test
+    public void mapAndBackKeepsLatestPackages() {
+        assertEquals(LATEST, StepPayloadMapper.toPayload(StepPayloadMapper.toMap(LATEST)));
     }
 
     @Test

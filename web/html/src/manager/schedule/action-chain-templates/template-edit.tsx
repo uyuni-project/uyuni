@@ -65,6 +65,7 @@ const StepFields = ({ step, index }: { step: FormStep; index: number }) => {
             options={[
               { value: "installed", label: t("Install") },
               { value: "removed", label: t("Remove") },
+              { value: "latest", label: t("Install or update to the latest version") },
             ]}
           />
           <Field
@@ -73,7 +74,11 @@ const StepFields = ({ step, index }: { step: FormStep; index: number }) => {
             as={Field.TextArea}
             rows={4}
             required
-            placeholder={t("One package per line: name architecture version release [epoch]")}
+            placeholder={
+              step.mode === "latest"
+                ? t("One package per line: name [architecture]")
+                : t("One package per line: name architecture version release [epoch]")
+            }
           />
         </>
       );

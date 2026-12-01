@@ -110,13 +110,17 @@ public final class StepPayloadMapper {
     private static Map<String, Object> packageMap(PackageItem item) {
         Map<String, Object> result = new HashMap<>();
         result.put("name", item.name());
-        result.put("arch", item.arch());
-        if (item.epoch() != null) {
-            result.put("epoch", item.epoch());
-        }
-        result.put("version", item.version());
-        result.put("release", item.release());
+        putIfPresent(result, "arch", item.arch());
+        putIfPresent(result, "epoch", item.epoch());
+        putIfPresent(result, "version", item.version());
+        putIfPresent(result, "release", item.release());
         return result;
+    }
+
+    private static void putIfPresent(Map<String, Object> map, String key, String value) {
+        if (value != null) {
+            map.put(key, value);
+        }
     }
 
     @SuppressWarnings("unchecked")

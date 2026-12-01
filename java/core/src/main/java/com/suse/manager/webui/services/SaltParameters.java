@@ -23,6 +23,7 @@ public class SaltParameters {
     private SaltParameters() { }
 
     public static final String PACKAGES_PKGINSTALL = "packages.pkginstall";
+    public static final String PACKAGES_PKGLATEST = "packages.pkglatest";
     public static final String PACKAGES_PKGUPDATE = "packages.pkgupdate";
     public static final String PACKAGES_PKGDOWNLOAD = "packages.pkgdownload";
     public static final String PACKAGES_PATCHINSTALL = "packages.patchinstall";
