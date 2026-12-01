@@ -1,0 +1,2 @@
+- Handle the upgrade of venv-salt-minion in action chains like
+  the upgrade of salt
