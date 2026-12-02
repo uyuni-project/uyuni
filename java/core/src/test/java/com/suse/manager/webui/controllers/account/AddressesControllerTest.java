@@ -31,6 +31,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Map;
 
 import spark.ModelAndView;
+import spark.Request;
 
 public class AddressesControllerTest extends BaseControllerTestCase {
 
@@ -55,7 +56,6 @@ public class AddressesControllerTest extends BaseControllerTestCase {
 
         JsonObject address = show(user);
 
-        assertEquals(user.getId(), address.get("uid").getAsLong());
         assertEquals("444 Castro", address.get("address1").getAsString());
         assertEquals("#1", address.get("address2").getAsString());
         assertEquals("Mountain View", address.get("city").getAsString());
@@ -84,15 +84,24 @@ public class AddressesControllerTest extends BaseControllerTestCase {
 
         JsonObject address = show(user);
 
-        assertEquals(user.getId(), address.get("uid").getAsLong());
         assertTrue(address.get("city").isJsonNull());
         assertTrue(address.get("zip").isJsonNull());
     }
 
     @Test
-    public void testShowUsesGivenUser() {
-        User other = UserTestUtils.createUser();
+    public void testShowWithoutFlashMessage() {
+        ModelAndView view = controller.show(getRequestWithCsrf(VIEW_URL), response, user);
 
-        assertEquals(other.getId(), show(other).get("uid").getAsLong());
+        assertEquals("null", ((Map<?, ?>) view.getModel()).get("flashMessage"));
+    }
+
+    @Test
+    public void testShowWithFlashMessage() {
+        Request request = getRequestWithCsrf(VIEW_URL);
+        request.attribute("___flash", "Address changed");
+
+        ModelAndView view = controller.show(request, response, user);
+
+        assertEquals("\"Address changed\"", ((Map<?, ?>) view.getModel()).get("flashMessage"));
     }
 }

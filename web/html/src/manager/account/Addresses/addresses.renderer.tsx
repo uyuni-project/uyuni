@@ -9,6 +9,9 @@ import SpaRenderer from "core/spa/spa-renderer";
 import Addresses from "./addresses";
 import { AddressData } from "./addresses.types";
 
-export const renderer = (id: string, address: AddressData) => {
-  SpaRenderer.renderNavigationReact(<Addresses address={address} />, document.getElementById(id));
+export const renderer = (id: string, address: AddressData, flashMessage: string | null) => {
+  SpaRenderer.renderNavigationReact(
+    <Addresses address={address} flashMessage={flashMessage} />,
+    document.getElementById(id)
+  );
 };

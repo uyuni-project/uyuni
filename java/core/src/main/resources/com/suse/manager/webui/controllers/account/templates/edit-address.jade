@@ -1,0 +1,12 @@
+include /templates/common.jade
+
+#edit-address
+
+script(type='text/javascript').
+    window.csrfToken = "#{csrf_token}";
+
+script(type='text/javascript').
+    spaImportReactPage('account/edit-address')
+        .then(function (module) {
+            module.renderer('edit-address', !{address})
+        });

@@ -1385,15 +1385,6 @@ SPDX-License-Identifier: GPL-2.0-only
       <forward name="default" path="/WEB-INF/pages/admin/users/edit_address.jsp" />
     </action>
 
-    <action path="/account/EditAddress"
-        name="editAddressForm"
-        scope="request"
-        validate="false"
-        input="/WEB-INF/pages/user/edit/your_edit_address.jsp"
-        type="com.redhat.rhn.frontend.action.user.EditAddressSetupAction">
-      <forward name="default" path="/WEB-INF/pages/user/edit/your_edit_address.jsp" />
-    </action>
-
     <action path="/users/EditAddressSubmit"
         name="editAddressForm"
         scope="request"
@@ -1407,19 +1398,6 @@ SPDX-License-Identifier: GPL-2.0-only
       <forward name="success" path="/users/Addresses.do"
                redirect="true" />
       <forward name="failure" path="/users/EditAddress.do" />
-    </action>
-
-    <action path="/account/EditAddressSubmit"
-        name="editAddressForm"
-        scope="request"
-        validate="false"
-        input="/WEB-INF/pages/admin/users/edit_address.jsp"
-        type="com.redhat.rhn.frontend.action.user.EditAddressAction"
-        className="com.redhat.rhn.frontend.struts.RhnActionMapping">
-      <set-property property="postRequired" value="true" />
-      <forward name="success" path="/manager/account/addresses"
-               redirect="true" />
-      <forward name="failure" path="/account/EditAddress.do" />
     </action>
 
     <action path="/users/AssignedSystemGroups"

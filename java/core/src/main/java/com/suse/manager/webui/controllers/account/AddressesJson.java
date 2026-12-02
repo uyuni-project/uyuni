@@ -20,7 +20,6 @@ import com.redhat.rhn.domain.user.User;
  */
 public class AddressesJson {
 
-    private final long uid;
     private final String address1;
     private final String address2;
     private final String city;
@@ -35,7 +34,6 @@ public class AddressesJson {
      */
     public AddressesJson(User user) {
         Address address = user.getAddress();
-        uid = user.getId();
         address1 = address == null ? null : address.getAddress1();
         address2 = address == null ? null : address.getAddress2();
         city = address == null ? null : address.getCity();
@@ -43,13 +41,6 @@ public class AddressesJson {
         zip = address == null ? null : address.getZip();
         phone = address == null ? null : address.getPhone();
         fax = address == null ? null : address.getFax();
-    }
-
-    /**
-     * @return the id of the user owning the address
-     */
-    public long getUid() {
-        return uid;
     }
 
     /**

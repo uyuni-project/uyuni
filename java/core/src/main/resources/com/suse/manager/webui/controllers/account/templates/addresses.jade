@@ -8,5 +8,5 @@ script(type='text/javascript').
 script(type='text/javascript').
     spaImportReactPage('account/addresses')
         .then(function (module) {
-            module.renderer('addresses', !{address})
+            module.renderer('addresses', !{address}, !{flashMessage})
         });

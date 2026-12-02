@@ -19,6 +19,8 @@ import static spark.Spark.get;
 
 import com.redhat.rhn.domain.user.User;
 
+import com.suse.manager.webui.utils.FlashScopeHelper;
+
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
@@ -56,6 +58,8 @@ public class AddressesController {
     public ModelAndView show(Request request, Response response, User user) {
         Map<String, Object> data = new HashMap<>();
         data.put("address", GSON.toJson(new AddressesJson(user)));
+        String flashMessage = FlashScopeHelper.flash(request);
+        data.put("flashMessage", GSON.toJson(flashMessage));
         return new ModelAndView(data, "controllers/account/templates/addresses.jade");
     }
 }

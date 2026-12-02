@@ -129,7 +129,7 @@ public class MenuTree {
                         .addChild(new MenuItem("Addresses")
                                 .withVisibility(isUserAuthorizedFor(user, "home.account.address"))
                                 .withPrimaryUrl("/rhn/manager/account/addresses")
-                                .withAltUrl("/rhn/account/EditAddress.do"))
+                                .withAltUrl("/rhn/manager/account/edit-address"))
                         .addChild(new MenuItem("Change Email")
                                 .withVisibility(isUserAuthorizedFor(user, "home.account.email"))
                                 .withPrimaryUrl("/rhn/account/ChangeEmail.do"))

@@ -861,12 +861,12 @@ INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
 INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
     WHERE ns.namespace = 'home.account.address' AND ns.access_mode = 'W'
-    AND ep.endpoint = '/account/EditAddress.do' AND ep.http_method = 'GET'
+    AND ep.endpoint = '/manager/account/edit-address' AND ep.http_method = 'GET'
     ON CONFLICT DO NOTHING;
 INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
     WHERE ns.namespace = 'home.account.address' AND ns.access_mode = 'W'
-    AND ep.endpoint = '/account/EditAddressSubmit.do' AND ep.http_method = 'POST'
+    AND ep.endpoint = '/manager/api/account/edit-address' AND ep.http_method = 'POST'
     ON CONFLICT DO NOTHING;
 INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep

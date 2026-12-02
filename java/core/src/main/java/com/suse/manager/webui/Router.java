@@ -75,6 +75,8 @@ import com.suse.manager.webui.controllers.SystemsController;
 import com.suse.manager.webui.controllers.TaskoTop;
 import com.suse.manager.webui.controllers.VirtualHostManagerController;
 import com.suse.manager.webui.controllers.account.AddressesController;
+import com.suse.manager.webui.controllers.account.EditAddressController;
+import com.suse.manager.webui.controllers.account.EditAddressService;
 import com.suse.manager.webui.controllers.account.UserDetailsController;
 import com.suse.manager.webui.controllers.account.UserDetailsService;
 import com.suse.manager.webui.controllers.activationkeys.ActivationKeysController;
@@ -201,6 +203,7 @@ public class Router implements SparkApplication {
         // User Account
         new UserDetailsController(new UserDetailsService()).initRoutes(jade);
         new AddressesController().initRoutes(jade);
+        new EditAddressController(new EditAddressService()).initRoutes(jade);
 
         // Minions
         MinionController.initRoutes(jade);
