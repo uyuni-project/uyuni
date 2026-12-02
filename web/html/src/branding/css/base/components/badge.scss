@@ -9,11 +9,14 @@
   border-radius: 4px;
   margin: 2px;
   font-weight: 600;
+  width: fit-content;
 
   i {
     margin-right: 4px;
     font-size: 11px;
   }
+
+
 
   &--status {
     &.badge--success {
@@ -64,6 +67,16 @@
     &.badge--gray {
       background: $eos-bc-gray-300;
       color: $eos-bc-gray-1000;
+    }
+  }
+
+  &--sm {
+    font-size: 10px;
+    padding: 4px 6px;
+    font-weight: bold;
+
+    i {
+      font-size: 10px;
     }
   }
 }
