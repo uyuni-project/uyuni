@@ -104,6 +104,15 @@ export const StatusVariant: Story = {
         <Badge text="Info" icon="fa-info-circle" color="info" />
         <Badge text="Running" icon="fa-spinner fa-spin" color="running" />
       </ExampleRow>
+      <h4 className="mt-5">Small</h4>
+      <ExampleRow>
+        <Badge text="Default" small />
+        <Badge text="Success" icon="fa-check" color="success" small />
+        <Badge text="Warning" icon="fa-exclamation-triangle" color="warning" small />
+        <Badge text="Error" icon="fa-ban" color="error" small />
+        <Badge text="Info" icon="fa-info-circle" color="info" small />
+        <Badge text="Running" icon="fa-spinner fa-spin" color="running" small />
+      </ExampleRow>
     </StripedExampleSection>
   ),
 };
@@ -128,29 +137,13 @@ export const SpecialVariant: Story = {
         <Badge text="Beta" variant="special" color="yellow" />
         <Badge text="Internal" variant="special" color="blue" />
       </ExampleRow>
-    </StripedExampleSection>
-  ),
-};
-
-export const WithoutIcons: Story = {
-  name: "Without icons",
-  parameters: {
-    controls: { disable: true },
-    docs: {
-      description: {
-        story: "The `icon` property is optional. Omit it when the label alone carries the meaning.",
-      },
-    },
-  },
-  render: () => (
-    <StripedExampleSection>
+      <h4 className="mt-5">Small</h4>
       <ExampleRow>
-        <Badge text="Default" />
-        <Badge text="Success" color="success" />
-        <Badge text="Warning" color="warning" />
-        <Badge text="Error" color="error" />
-        <Badge text="Info" color="info" />
-        <Badge text="Running" color="running" />
+        <Badge text="Default" variant="special" small />
+        <Badge text="New" variant="special" color="green" small />
+        <Badge text="Removed" variant="special" color="red" small />
+        <Badge text="Beta" variant="special" color="yellow" small />
+        <Badge text="Internal" variant="special" color="blue" small />
       </ExampleRow>
     </StripedExampleSection>
   ),
