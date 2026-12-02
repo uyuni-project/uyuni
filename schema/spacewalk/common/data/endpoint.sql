@@ -629,10 +629,10 @@ INSERT INTO access.endpoint (class_method, endpoint, http_method, scope, auth_re
     VALUES ('', '/manager/notification-messages/retry/:notificationId', 'POST', 'W', True)
     ON CONFLICT (endpoint, http_method) DO NOTHING;
 INSERT INTO access.endpoint (class_method, endpoint, http_method, scope, auth_required)
-    VALUES ('', '/account/UserDetails.do', 'GET', 'W', True)
+    VALUES ('', '/manager/account/user-details', 'GET', 'W', True)
     ON CONFLICT (endpoint, http_method) DO NOTHING;
 INSERT INTO access.endpoint (class_method, endpoint, http_method, scope, auth_required)
-    VALUES ('', '/account/UserDetailsSubmit.do', 'POST', 'W', True)
+    VALUES ('', '/manager/api/account/user-details', 'POST', 'W', True)
     ON CONFLICT (endpoint, http_method) DO NOTHING;
 INSERT INTO access.endpoint (class_method, endpoint, http_method, scope, auth_required)
     VALUES ('', '/account/Addresses.do', 'GET', 'W', True)

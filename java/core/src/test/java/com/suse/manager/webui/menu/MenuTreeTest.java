@@ -30,7 +30,7 @@ public class MenuTreeTest  {
     @Test
     public void testActiveNode() {
         // the requested url
-        String url = "/rhn/account/UserDetails.do";
+        String url = "/rhn/manager/account/user-details";
 
         // the menu tree
         MenuTree.MenuItemList nodes = new MenuTree.MenuItemList();
@@ -39,7 +39,7 @@ public class MenuTreeTest  {
                     .withPrimaryUrl("/rhn/YourRhn.do"))
                 .addChild(new MenuItem("User Account")
                     .addChild(new MenuItem("My Account")
-                        .withPrimaryUrl("/rhn/account/UserDetails.do"))));
+                        .withPrimaryUrl("/rhn/manager/account/user-details"))));
 
         // the TESTED method
         MenuItem activeNode = MenuTree.getActiveNode(nodes, url);
