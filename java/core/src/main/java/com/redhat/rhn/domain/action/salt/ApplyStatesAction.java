@@ -168,7 +168,7 @@ public class ApplyStatesAction extends Action {
         serverAction.setResultMsg(message);
 
         serverAction.getServer().asMinionServer().ifPresent(minion -> {
-            if (jsonResult.isJsonObject()) {
+            if (jsonResult != null && jsonResult.isJsonObject()) {
                 auxArgs.getSaltUtils().updateSystemInfo(jsonResult, minion);
             }
         });
