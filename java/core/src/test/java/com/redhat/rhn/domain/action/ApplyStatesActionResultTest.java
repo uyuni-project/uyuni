@@ -49,6 +49,29 @@ public class ApplyStatesActionResultTest extends BaseTestCase {
     }
 
     /**
+     * Tests getResult Method for a failure message that is not a map of state results
+     */
+    @Test
+    public void testGetOptionalEmptyForFailureMessage() {
+        ApplyStatesActionResult stateResult = new ApplyStatesActionResult();
+        stateResult.setOutput("{\"result\": false, \"retcode\": 1, \"comment\": \"failed\"}"
+                .getBytes(StandardCharsets.UTF_8));
+
+        assertFalse(stateResult.getResult().isPresent());
+    }
+
+    /**
+     * Tests getResult Method for an action without output
+     */
+    @Test
+    public void testGetEmptyListForEmptyOutput() {
+        ApplyStatesActionResult stateResult = new ApplyStatesActionResult();
+        stateResult.setOutput(new byte[0]);
+
+        assertTrue(stateResult.getResult().orElseThrow().isEmpty());
+    }
+
+    /**
      * Tests getResult Method for valid Output
      * @throws AssertionError exception if test fails
      */
