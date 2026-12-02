@@ -125,7 +125,7 @@ public class MenuTree {
                         .withVisibility(isUserAuthorizedFor(user, "home.account"))
                         .addChild(new MenuItem("My Account")
                                 .withVisibility(isUserAuthorizedFor(user, "home.account.details"))
-                                .withPrimaryUrl("/rhn/account/UserDetails.do"))
+                                .withPrimaryUrl("/rhn/manager/account/user-details"))
                         .addChild(new MenuItem("Addresses")
                                 .withVisibility(isUserAuthorizedFor(user, "home.account.address"))
                                 .withPrimaryUrl("/rhn/account/Addresses.do")
