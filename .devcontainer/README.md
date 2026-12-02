@@ -24,7 +24,7 @@ how to start it and how to use it.
 | change the code, build it, run the unit tests and the linters | sandbox |
 | give a task to an AI agent: fix a bug, review a pull request, port a change, resolve translation conflicts | sandbox |
 | give an AI agent files to analyze, such as a supportconfig or logs | sandbox |
-| run the Java tests | sandbox (test database on your host) or server (its own) |
+| run the Java tests | sandbox (test database on your host) or server (its own, also in GitHub Codespaces) |
 | see your change in the web UI, register a client, debug Tomcat or Taskomatic | server |
 | run the acceptance tests | none of them: they run in CI ([`testsuite/AGENTS.md`](../testsuite/AGENTS.md)) |
 
@@ -57,8 +57,8 @@ how to start it and how to use it.
   repository from [one Feature](editor/devcontainer-feature.json), not the ones
   for Docker and Kubernetes; the sandbox adds the extensions of the agents, the
   server Container Tools.
-- GitHub Codespaces: the sandbox refuses to start there; the server is not
-  tested.
+- GitHub Codespaces: the sandbox refuses to start there; the server starts
+  there without the Uyuni server, for the Java tests (not tested).
 
 ## Coming from the old devcontainers
 
