@@ -504,7 +504,7 @@ public class TestUtils {
         Optional.ofNullable(userIn)
                 .map(u -> u.getOrg().getId())
                 .map(OrgFactory::lookupById)
-                .ifPresent(org -> OrgFactory.deleteOrg(org.getId(), userIn));
+                .ifPresent(org -> OrgFactory.deleteOrg(org));
     }
 
     /**
