@@ -1417,7 +1417,7 @@ SPDX-License-Identifier: GPL-2.0-only
         type="com.redhat.rhn.frontend.action.user.EditAddressAction"
         className="com.redhat.rhn.frontend.struts.RhnActionMapping">
       <set-property property="postRequired" value="true" />
-      <forward name="success" path="/account/Addresses.do"
+      <forward name="success" path="/manager/account/addresses"
                redirect="true" />
       <forward name="failure" path="/account/EditAddress.do" />
     </action>
@@ -1485,13 +1485,6 @@ SPDX-License-Identifier: GPL-2.0-only
       <set-property property="acls"
                     value="user_role(org_admin)"/>
       <forward name="default" path="/WEB-INF/pages/admin/users/useraddresses.jsp" />
-    </action>
-
-    <action path="/account/Addresses"
-            scope="request"
-            input="/WEB-INF/pages/admin/addresses.jsp"
-            type="com.redhat.rhn.frontend.action.user.AddressesAction">
-      <forward name="default" path="/WEB-INF/pages/admin/addresses.jsp" />
     </action>
 
     <action path="/users/UserList"
