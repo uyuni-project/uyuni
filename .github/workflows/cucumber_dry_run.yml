@@ -44,7 +44,7 @@ jobs:
       run: |
         cd testsuite
         status=0
-        # No --guess: it would hide ambiguous steps. --strict: undefined steps must fail.
-        bundle exec cucumber --no-profile --dry-run --strict --no-color -f progress -f json -o dry_run.json -r ext-tools/dry_run -r features/step_definitions features || status=$?
+        # No --guess: it would hide ambiguous steps. Since Cucumber 12 undefined steps fail without --strict.
+        bundle exec cucumber --no-profile --dry-run --no-color -f progress -f json -o dry_run.json -r ext-tools/dry_run -r features/step_definitions features || status=$?
         ruby ext-tools/dry_run_report.rb dry_run.json || status=1
         exit $status

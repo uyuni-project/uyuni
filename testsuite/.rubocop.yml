@@ -97,6 +97,9 @@ Style/FrozenStringLiteralComment:
 Style/GlobalVars:
   Enabled: false
 
+Style/OneClassPerFile:
+  Enabled: false
+
 Style/RedundantBegin:
   Enabled: false
 
@@ -110,6 +113,9 @@ Style/MethodCallWithArgsParentheses:
   Enabled: false
 
 Style/ModuleFunction:
+  Enabled: false
+
+Style/HashLookupMethod:
   Enabled: false
 
 Style/HashSyntax:

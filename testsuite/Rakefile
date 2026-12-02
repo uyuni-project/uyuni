@@ -159,9 +159,11 @@ namespace :cucumber do
       sh "mkdir -p #{File.dirname(path_export_file)} && echo '#{html_results}' > #{path_export_file}", verbose: false
       if File.exist?(html_results)
         html_content = File.read(html_results)
-        sort_call = 'i.sort(((e,t)=>(e.uri||"").localeCompare(t.uri||"")))'
+        sort_call = 't.sort((e,t)=>function(e,t){const n=e.split("/"),r=t.split("/"),a=Math.min(n.length,r.length);' \
+                    'for(let e=0;e<a;e++){const t=n[e],a=r[e];if(t!==a){const i=e===n.length-1,o=e===r.length-1;' \
+                    'return i&&!o?1:!i&&o?-1:t.localeCompare(a)}}return n.length-r.length}(e.uri||"",t.uri||""))'
         raise "Could not find sort patch target in #{html_results} - report ordering will be broken. Update sort_call if the formatter was upgraded." unless html_content.include?(sort_call)
-        patched = html_content.gsub(sort_call, "i#{' ' * (sort_call.length - 1)}")
+        patched = html_content.gsub(sort_call, "t#{' ' * (sort_call.length - 1)}")
         File.write(html_results, patched)
       end
       raise cucumber_error if cucumber_error

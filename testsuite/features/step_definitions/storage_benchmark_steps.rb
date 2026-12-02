@@ -107,7 +107,7 @@ end
 
 # Extract the last integer-only line from command output that may include shell banners.
 def reposync_benchmark_last_integer(output)
-  count_line = output.each_line.map(&:strip).reverse.find { |line| line.match?(/\A\d+\z/) }
+  count_line = output.each_line.map(&:strip).rfind { |line| line.match?(/\A\d+\z/) }
   count_line ? count_line.to_i : 0
 end
 

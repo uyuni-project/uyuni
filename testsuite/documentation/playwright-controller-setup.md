@@ -30,8 +30,8 @@ These three must stay aligned:
 | Component | Version | Why |
 | --- | --- | --- |
 | `capybara-playwright-driver` (gem) | `0.5.9` | declared in `testsuite/Gemfile` |
-| `playwright-ruby-client` (gem) | `1.60.0` | **explicitly pinned** in `testsuite/Gemfile`. The repo commits no `Gemfile.lock`, so an explicit pin is required to stop Bundler resolving a newer client than the installed Node driver |
-| `playwright` (npm) | `1.60.0` | **must equal** the `playwright-ruby-client` version — the Ruby client shells out to this exact Node driver |
+| `playwright-ruby-client` (gem) | `1.65.1` | **explicitly pinned** in `testsuite/Gemfile`. The repo commits no `Gemfile.lock`, so an explicit pin is required to stop Bundler resolving a newer client than the installed Node driver |
+| `playwright` (npm) | `1.65.1` | **must equal** the `playwright-ruby-client` version — the Ruby client shells out to this exact Node driver |
 
 If you bump the gem, bump the npm package to the matching version.
 
@@ -41,7 +41,7 @@ If you bump the gem, bump the npm package to the matching version.
 2. **The gems** — `bundle install` against `testsuite/Gemfile` installs `capybara-playwright-driver` (and drops
    `selenium-webdriver`). No change to how gems are installed.
 3. **Node.js + npm** — package `npm-default` (already used by the suite for the HTML reporter).
-4. **Playwright CLI (Node)** — `npm install -g playwright@1.60.0`. Installs the CLI to the global npm prefix
+4. **Playwright CLI (Node)** — `npm install -g playwright@1.65.1`. Installs the CLI to the global npm prefix
    (`/usr/local/bin/playwright` on openSUSE Leap).
 5. **A Playwright-managed Chromium** — `playwright install chromium`. Downloads a CDP-matched Chromium build into
    `~/.cache/ms-playwright` (i.e. `/root/.cache/ms-playwright` when the suite runs as `root`).
@@ -73,7 +73,7 @@ The OS libraries come from the distro `chromium` package (kept) instead.
 ## Quick verification on the controller
 
 ```bash
-playwright --version                       # -> Version 1.60.0
+playwright --version                       # -> Version 1.65.1
 ls ~/.cache/ms-playwright                   # -> chromium-XXXX directory present
 ruby -e 'require "capybara/playwright"; puts "gem ok"'   # from the testsuite dir, after bundle install
 ```
@@ -84,7 +84,7 @@ The real controllers are provisioned with Salt, in the SUSE CI / sumaform Salt t
 repository). The controller state installs the dependencies listed above, in short:
 
 1. keep the distro `chromium` package; remove `chromedriver` (Selenium-only);
-2. install the Node driver globally: `npm install -g playwright@1.60.0`;
+2. install the Node driver globally: `npm install -g playwright@1.65.1`;
 3. download the browser: `playwright install chromium` (never `--with-deps` on openSUSE — see above);
 4. export `PLAYWRIGHT_CLI_EXECUTABLE_PATH=/usr/local/bin/playwright`.
 
