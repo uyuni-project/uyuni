@@ -54,7 +54,7 @@ SPDX-License-Identifier: GPL-2.0-only
         </script>
       </li>
       <li>
-        <a href="/rhn/account/UserDetails.do"
+        <a href="/rhn/manager/account/user-details"
           title="${requestScope.session.user.login}">
             <rhn:icon type="header-user" /><span class="menu-link">${requestScope.session.user.login}</span>
         </a>
