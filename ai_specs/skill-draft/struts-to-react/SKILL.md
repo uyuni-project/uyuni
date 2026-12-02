@@ -1,0 +1,96 @@
+---
+name: struts-to-react
+description: Migrate one Struts form or detail page (a `*.do` URL) to a Spark controller plus React page, including RBAC schema, removal of the old Struts code, tests, Cucumber updates and changelogs. Use when the user gives a legacy page URL such as /rhn/account/UserDetails.do and asks to migrate it. Supports form and read-only detail pages only; list (rhn:list) and tabbed pages are out of scope.
+---
+
+# Migrate a Struts page to Spark + React
+
+Input: a legacy page URL, e.g. `/rhn/account/UserDetails.do`. No spec file is needed.
+Reference migration: the "My Account" page (`/rhn/manager/account/user-details`). Read its files
+as the template before planning:
+
+- Java: `java/core/src/main/java/com/suse/manager/webui/controllers/account/` (`UserDetailsController`, `UserDetailsService`, `UserDetailsJson`, `UserDetailsRequest`), jade template under `java/core/src/main/resources/com/suse/manager/webui/controllers/account/templates/`, test `java/core/src/test/java/com/suse/manager/webui/controllers/account/UserDetailsControllerTest.java`
+- React: `web/html/src/manager/account/` (`index.ts`, `UserDetails/user-details{,.renderer,.types,.test}.ts*`), registered in `web/html/src/manager/index.ts`
+- Style references: `admin/handlers/ServerSettingsController.java`, `web/html/src/manager/admin/server-settings/`
+
+Follow the root `AGENTS.md` (smallest complete change, no unrelated refactors, SPDX headers, changelog rules).
+
+## Workflow: plan first, then implement
+
+Work in plan mode. Ask the user about every doubt (scope, URL, behavior differences) before writing the plan; do not guess.
+Never ask "is the plan ok" in text: present it with ExitPlanMode.
+
+### 1. Explore (read-only)
+1. Find the mapping: `grep -n 'path="/<dir>/<Page>"' java/webapp/src/main/webapp/WEB-INF/struts-config.xml` (GET action and the `...Submit` POST action, form bean, forwards, `acls` property).
+2. Read the action classes, JSP, included `.jspf` fragments, form bean definition, validation XSD (`validation/<formName>.xsd`), and any helper (`*ActionHelper`).
+3. **Scope gate:** if the page uses `rhn:list`/`rhn:listdisplay` tables, tabs with sub-pages, or wizard flows, stop and tell the user it is out of scope.
+4. Find every reference to the URL: `grep -rn '<Page>.do\|<path>' java/core/src java/webapp web/html/src testsuite schema` (menu in `MenuTree.java` + `MenuTreeTest`, `header.jsp`, other JSPs/actions/forwards, `nav/*.xml`, RBAC data in `schema/spacewalk/common/data/endpoint*.sql`, acceptance features).
+5. **Shared code check:** for every class/JSP/fragment/form bean/XSD you might delete, grep for other users. Delete only what the migrated page alone uses. List kept shared code and why in the plan. Never delete shared code.
+6. Look up the English text of every message key in `java/core/src/main/resources/com/redhat/rhn/frontend/strings/{jsp,java,database}/StringResource_en_US.xml`.
+
+### 2. UI parity checklist (mandatory in the plan)
+Table with one row per element on the old page: label (exact English text), field/control, validation (min/max length, required), visibility/ACL rule (`rhn:require`, role checks), enabled/disabled conditions, links, buttons, messages, with the React component that replaces it.
+The new UI must match the old one; any intentional difference must be listed and approved. Ask the user to compare old/new in a browser at the end (you cannot render the app).
+
+### 3. Business logic parity
+Port the action logic into a `<Page>Service` (like `UserDetailsService`), keeping the same validations, ordering and messages. Reuse existing helpers and the existing validation XSD (`Validator` + `ValidatorService`) instead of re-implementing. Errors are localized server-side with `LocalizationService` and returned as `ResultJson.error(messages)` with HTTP 400. Call out any behavior that cannot be ported 1:1 (e.g. Struts form defaults) in the plan.
+
+### 4. Plan contents
+Context, UI parity table, logic parity notes, files to add/change/delete, shared code kept, RBAC and schema changes, tests, Cucumber impact, verification, open questions.
+Note that specs may use wrong paths: the Java sources are under `java/core/src/main/java`, not `java/code/src`; there is no React Router, pages are registered by key in `web/html/src/manager/<area>/index.ts`.
+
+## Implementation rules
+
+**Backend** (`com.suse.manager.webui.controllers.<area>`):
+- `<Page>Controller.initRoutes(JadeTemplateEngine jade)`: `get("/manager/<area>/<page>", withUserPreferences(withCsrfToken(withUser(...))), jade)` for the view and `post("/manager/api/<area>/<page>", withUser(...))` for the API. Use the matching `withOrgAdmin`/`withProductAdmin` wrapper if the old action had `acls`.
+- Gson with `ECMAScriptDateAdapter` for `Date`, `serializeNulls()`; beans for request/response; return `ResultJson.success(data, messages)` / `ResultJson.error(messages)`.
+- Jade template: copy `server-settings.jade`, change the element id, page key and renderer arguments.
+- Register in `java/core/src/main/java/com/suse/manager/webui/Router.java`.
+- Checkstyle: javadoc on public methods, lines at most 120 characters.
+
+**Frontend** (`web/html/src/manager/<area>/<Page>/`):
+- `index.ts` exports `{"<area>/<page>": () => import("./<Page>/<page>.renderer")}`; add the area to `web/html/src/manager/index.ts`.
+- `renderer.tsx` uses `SpaRenderer.renderNavigationReact`; component wrapped in `withPageWrapper`; use `TopPanel`, `Panel`, `Form`, `Text`, `Password`, `Check`, `Select`, `AsyncButton`, `Network.post`.
+- Strings: reuse the exact English text through `t()`. Markup goes in one string with rich-text tags: `t("... <strong>x</strong>", { strong: (s) => <strong>{s}</strong> })`; do not split sentences. List the new strings (they need `.po` translation) in the final report.
+- Keep field names, button text and success messages that Cucumber steps depend on.
+
+**Navigation / removal:**
+- Point `MenuTree.java`, `MenuTreeTest.java`, `header.jsp`, other JSPs and Struts forwards to the new URL (`/rhn/manager/<area>/<page>`).
+- Remove the Struts mappings, action, JSP and old tests only when not shared (see shared code check). Fix stale javadoc references.
+- Leave `StringResource_*.xml` entries alone (separate cleanup).
+
+**RBAC schema:**
+- In `schema/spacewalk/common/data/endpoint.sql` and `endpointNamespace.sql` replace the old `.do` endpoints with the new view (GET) and API (POST) endpoints, keeping the same namespace and access modes as the old ones.
+- Add `schema/spacewalk/upgrade/next/NNN-rbac-<topic>.sql` (idempotent inserts, then `DELETE FROM access.endpoint` for the old URLs; `endpointNamespace` cascades).
+- `schema/spacewalk/postgres/main.sql` is generated and untracked: do not edit it.
+
+**Changelogs / headers:**
+- User-visible change: `java/spacewalk-java.changes.<author>.<topic>` and `web/spacewalk-web.changes.<author>.<topic>` (one `- ` line, at most 67 characters per line). No fragment for schema-only/internal changes. Author from `git config user.name`/recent fragments.
+- SPDX headers (`2026 SUSE LLC`, license copied from neighbours) on every new file that allows comments; Jade files are covered by `REUSE.toml`.
+
+## Tests (mandatory)
+
+- Java: `<Page>ControllerTest extends BaseControllerTestCase` covering view model, successful update, each validation error, permission/role-dependent behavior, invalid body. Update tests of deleted/changed Struts classes and `MenuTreeTest`.
+- Jest: `<page>.test.tsx` covering render of every field, conditional elements, payload posted, error toastr, disabled states. Mock `Network.post` with `jest.spyOn(...).mockImplementation(() => Utils.cancelable(promise))` (create rejected promises lazily).
+- Cucumber (static only): grep `testsuite/features` and `testsuite/features/step_definitions` for the old URL, menu path, field names/ids and page texts. Update what changed, following `testsuite/AGENTS.md` and `testsuite/CODING_STANDARDS.md` (read both first; cite the rule section when relevant). Run a Cucumber `--dry-run` and RuboCop if available. **Never run acceptance tests locally.** In the final report, list the affected scenarios (file + scenario name) for the user to watch in CI.
+
+## Verification (report every check you could not run, with the reason)
+
+```bash
+# frontend (from repo root), after: npm --prefix web ci --ignore-scripts --save=false
+npm run tsc
+cd web && npx eslint --fix html/src/manager/<area> html/src/manager/index.ts
+cd web && BABEL_ENV=test npx jest --projects html/src/jest.config.js --testPathPattern <page>
+# java: needs the PostgreSQL test DB started by the user on the host
+mvn -f java/core test -DskipTests=false -Dtest='<Page>ControllerTest,MenuTreeTest'
+reuse lint   # if installed
+```
+
+Sandbox notes:
+- `npm run test -- <pattern>` passes the pattern as a Jest project; call `jest --projects ... --testPathPattern` as above.
+- `~/.npm` and `~/.m2` are read-only: use `npm ... --cache "$TMPDIR/npm-cache"`;
+- The user must start the DB on the host: `cd java && make -f Makefile.docker confighost podmanrun`.
+- Untracked dotfiles at the repo root (`.bashrc`, `.gitconfig`, ...) are sandbox mounts; ignore them.
+
+## Finish
+Stop at the working tree: no commit, no PR. Final report: what changed, the UI parity table result, behavior differences, shared code kept, new strings needing translation, checks run / not run, affected Cucumber scenarios, and a reminder the target base branch is uyuni master for opening a PR.
