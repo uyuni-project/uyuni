@@ -63,7 +63,12 @@ const UserDetails = (props: Props) => {
     <TopPanel title={t("My Account")} icon="fa-user" helpUrl="reference/home/user-account-my-account.html">
       <MessagesContainer />
       <Panel headingLevel="h4" title={t("Personal Info")}>
-        <p>{t("Please enter your information in the form provided below.")}</p>
+        <p>
+          {t(
+            "Please enter your information in the form provided below. Entries marked with an asterisk (*) are <strong>required</strong>.",
+            { strong: (text) => <strong>{text}</strong> }
+          )}
+        </p>
         <hr />
         <Form model={model} onChange={(newModel) => setModel({ ...newModel })}>
           {staticRow(t("Username"), details.login, "loginname")}
