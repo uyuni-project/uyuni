@@ -27,7 +27,6 @@ import com.redhat.rhn.testing.BaseTestCase;
 import com.redhat.rhn.testing.SaltTestCaseExtension;
 import com.redhat.rhn.testing.TestUtils;
 import com.redhat.rhn.testing.UserForTest;
-import com.redhat.rhn.testing.UserForTestCaseExtension;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -36,7 +35,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
  * ActionFormatterTest  - test the formatters associated with the Actions.
  */
 @ExtendWith(SaltTestCaseExtension.class)
-@ExtendWith(UserForTestCaseExtension.class)
 public class ActionFormatterTest extends BaseTestCase {
 
     @UserForTest

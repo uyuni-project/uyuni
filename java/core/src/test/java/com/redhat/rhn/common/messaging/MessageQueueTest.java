@@ -24,7 +24,6 @@ import com.redhat.rhn.common.conf.Config;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.testing.BaseTestCase;
 import com.redhat.rhn.testing.UserForTest;
-import com.redhat.rhn.testing.UserForTestCaseExtension;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -33,7 +32,6 @@ import org.hibernate.resource.transaction.spi.TransactionStatus;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.lang.reflect.Proxy;
 import java.util.concurrent.CountDownLatch;
@@ -41,7 +39,6 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
-@ExtendWith(UserForTestCaseExtension.class)
 public class MessageQueueTest extends BaseTestCase {
 
     private static Logger logger = LogManager.getLogger(MessageQueueTest.class);

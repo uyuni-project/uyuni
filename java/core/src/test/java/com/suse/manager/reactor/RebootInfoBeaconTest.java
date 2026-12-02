@@ -22,7 +22,6 @@ import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.testing.BaseTestCase;
 import com.redhat.rhn.testing.SaltTestCaseExtension;
 import com.redhat.rhn.testing.UserForTest;
-import com.redhat.rhn.testing.UserForTestCaseExtension;
 
 import com.suse.cloud.CloudPaygManager;
 import com.suse.cloud.TestCloudPaygManagerBuilder;
@@ -51,7 +50,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import java.util.Optional;
 
 @ExtendWith(SaltTestCaseExtension.class)
-@ExtendWith(UserForTestCaseExtension.class)
 public class RebootInfoBeaconTest extends BaseTestCase {
 
     private SaltReactor reactor;
