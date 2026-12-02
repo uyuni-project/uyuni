@@ -34,16 +34,20 @@ without password.
 
 ## The server
 
-At the first start, `uyuni-server-setup` prepares the Maven and npm
-dependencies of the checkout, installs the server with `mgradm`, then deploys
-the checkout on it ([Deploy your changes](#deploy-your-changes)). This takes
-several minutes. The output is in `~/.cache/uyuni-server-setup.log`, and the
-banner of each terminal says whether the server runs. To keep the stable
-release without your code, start VS Code with `UYUNI_SERVER_DEPLOY=false`.
+At the first start, `uyuni-server-setup` writes the configuration of the Java
+tests and prepares the Maven and npm dependencies of the checkout, then
+installs the server with `mgradm` and deploys the checkout on it
+([Deploy your changes](#deploy-your-changes)). This takes several minutes. The
+output is in `~/.cache/uyuni-server-setup.log`, and the banner of each
+terminal says whether the server runs. To start without the server, start VS
+Code with `UYUNI_SERVER_INSTALL=false`; in GitHub Codespaces, that is the
+default. To keep the stable release without your code,
+`UYUNI_SERVER_DEPLOY=false`.
 
 - Web UI: <https://localhost>, user `admin`, password `admin`.
-- After a failure, run the step again: `uyuni-server-setup dependencies`, or
-  `uyuni-server-setup server`, which deploys the checkout again.
+- After a failure, or to install a server that was skipped, run the step
+  again: `uyuni-server-setup dependencies`, or `uyuni-server-setup server`,
+  which deploys the checkout again.
 - `mgrctl` works without `sudo`: `mgrctl term` opens a shell in the server,
   `mgrctl exec -- <command>` runs a command there.
 - `/etc/uyuni-tools/uyuni-tools.yaml` holds the settings of `mgradm`, for
@@ -101,13 +105,29 @@ and the debug ports to `localhost`: the PORTS tab shows on which port.
 
 ## Java tests
 
-The test database is the `db` service, `db:5432` in the container. Write the
-test configuration for it:
-
-```bash
-make -C java -f Makefile.docker configlocal
-sed -i 's/^\(report_\)\?db_host = localhost/\1db_host = db/' java/buildconf/test/rhn.conf
-```
-
-Then follow the Maven steps of the `run-java-tests` skill
+The test database is the `db` service, `db:5432` in the container. The first
+start writes the test configuration for it, `java/buildconf/test/rhn.conf`;
+`uyuni-server-setup dependencies` writes it again when it names another
+database. Then follow the Maven steps of the `run-java-tests` skill
 (`.agents/skills/run-java-tests/SKILL.md`).
+
+## GitHub Codespaces
+
+Not tested there yet. Create the codespace from
+<https://codespaces.new/uyuni-project/uyuni?devcontainer_path=.devcontainer/server/devcontainer.json>,
+or from the Codespaces tab of the repository page: "New with options", then
+the configuration "Uyuni Dev Server (no agents)".
+
+- The server is not installed: the codespace has the toolchain and the test
+  database, for the Java tests. To install the server, run
+  `uyuni-server-setup server` on a machine with 8 cores and 32 GB of RAM; the
+  banner of the terminal gives the addresses of the web UI and of the debug
+  ports.
+- Codespaces does not forward the test database (`db:5432`): use it from the
+  container.
+- Codespaces bills your GitHub account, unless the organization pays for it:
+  the free quota of a personal account is 120 core hours a month, which is 30
+  hours on 4 cores and 15 on 8.
+- GitHub stops a codespace after 30 minutes without input or output in a
+  terminal: run long tests in a terminal, or raise the idle timeout in your
+  settings (up to 4 hours).
