@@ -345,6 +345,9 @@ After('@install_mlm_on_rke2') do |scenario|
   localhost = get_target('localhost')
   localhost.run("sed -i '/^export UYUNI_NOT_INSTALLED=/d' #{bashrc_file}")
   localhost.run("echo 'export UYUNI_NOT_INSTALLED=false' >> #{bashrc_file}")
+
+  # The server node was created before the install, as not deployed: rebuild it now that MLM runs in the pod.
+  get_target('server', refresh: true)
 end
 
 # get the Cobbler log output when it fails
