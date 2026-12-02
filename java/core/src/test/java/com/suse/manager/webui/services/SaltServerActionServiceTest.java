@@ -30,6 +30,7 @@ import com.redhat.rhn.domain.action.ansible.PlaybookActionDetails;
 import com.redhat.rhn.domain.action.channel.SubscribeChannelsAction;
 import com.redhat.rhn.domain.action.channel.SubscribeChannelsActionDetails;
 import com.redhat.rhn.domain.action.config.ConfigAction;
+import com.redhat.rhn.domain.action.salt.ApplyStatesAction;
 import com.redhat.rhn.domain.action.script.ScriptActionDetails;
 import com.redhat.rhn.domain.action.script.ScriptRunAction;
 import com.redhat.rhn.domain.action.server.ServerAction;
@@ -51,6 +52,7 @@ import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.domain.server.ServerConstants;
 import com.redhat.rhn.domain.server.ServerFactory;
 import com.redhat.rhn.domain.server.ServerFactoryTest;
+import com.redhat.rhn.domain.server.TransactionalMode;
 import com.redhat.rhn.manager.action.ActionChainManager;
 import com.redhat.rhn.manager.action.ActionManager;
 import com.redhat.rhn.manager.system.SystemManager;
@@ -628,6 +630,50 @@ public class SaltServerActionServiceTest extends JMockBaseTestCaseWithUser {
         JsonParser<Event> eventsJsonParser = new JsonParser<>(new TypeToken<>() {
         });
         return eventsJsonParser.parse(eventString);
+    }
+
+    /**
+     * A chunk on a transactional minion already runs in one transaction, so its states must be plain
+     * state.apply calls with all requested states, not nested transactional_update.apply calls.
+     */
+    @Test
+    public void testExecuteActionChainOnTransactionalMinion() throws Exception {
+        List<MinionSummary> generatedFor = new ArrayList<>();
+        SaltActionChainGeneratorService generatorService = new SaltActionChainGeneratorService() {
+            @Override
+            public Map<MinionSummary, Integer> createActionChainSLSFiles(ActionChain actionChain,
+                        MinionSummary minionServer, List<SaltState> states, Optional<String> extraFileRefs) {
+                assertEquals(2, states.size());
+                SaltModuleRun applyStates = (SaltModuleRun) states.get(0);
+                assertTrue(states.get(1) instanceof SaltSystemReboot);
+
+                assertEquals("state.apply", applyStates.getName());
+                assertEquals(Map.of("mods", List.of("packages", "mystate")), applyStates.getArgs());
+                assertTrue(minionServer.isTransactionalUpdate());
+                generatedFor.add(minionServer);
+                return Map.of(minionServer, 1);
+            }
+        };
+        saltServerActionService.setSaltActionChainGeneratorService(generatorService);
+        ActionChainFactory.setTaskomaticApi(taskomaticMock);
+        context().checking(new Expectations() { {
+            allowing(taskomaticMock).scheduleActionChainExecution(with(any(ActionChain.class)));
+        } });
+
+        MinionServer transactionalMinion = MinionServerFactoryTest.createTestMinionServer(user);
+        transactionalMinion.setTransactionalMode(TransactionalMode.TRANSACTIONAL);
+        TestUtils.saveAndFlush(transactionalMinion);
+        ActionChain chain = ActionChainFactory.createActionChain(TestUtils.randomString(), user);
+        Date earliest = new Date();
+        // "packages" runs in the transactional phase and "mystate" live after the reboot when scheduled alone
+        ApplyStatesAction applyStates = ActionManager.scheduleApplyStates(user, List.of(transactionalMinion.getId()),
+                List.of("packages", "mystate"), Optional.empty(), earliest, Optional.empty(), false, false, false);
+        ActionChainFactory.queueActionChainEntry(applyStates, chain, transactionalMinion);
+        ActionChainManager.scheduleRebootActions(user, Set.of(transactionalMinion.getId()), earliest, chain);
+        ActionChainFactory.schedule(chain, earliest);
+
+        saltServerActionService.executeActionChain(chain.getId());
+        assertEquals(1, generatedFor.size());
     }
 
     @Test

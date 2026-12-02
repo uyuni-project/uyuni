@@ -1,0 +1,3 @@
+- Fix action chains on transactional systems failing with "Cannot
+  call transactional-update from within transactional-update
+  environment"

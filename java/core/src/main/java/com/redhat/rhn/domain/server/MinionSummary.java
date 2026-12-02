@@ -93,6 +93,16 @@ public class MinionSummary {
         return transactionalUpdate;
     }
 
+    /**
+     * Copy of this summary that is not marked as transactional update. Use it to build Salt calls that
+     * already run inside a transaction, so that they do not start a transaction of their own.
+     *
+     * @return the copy; it equals this summary, because {@link #equals(Object)} and {@link #hashCode()} do not
+     * include the transactional flag
+     */
+    public MinionSummary withoutTransactionalUpdate() {
+        return new MinionSummary(serverId, minionId, digitalServerId, machineId, contactMethodLabel, os, false);
+    }
 
     /**
      * @return the minion os
