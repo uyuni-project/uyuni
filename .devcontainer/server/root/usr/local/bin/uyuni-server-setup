@@ -5,12 +5,15 @@
 # SPDX-License-Identifier: Apache-2.0
 
 # Runs once after the container is created (postCreateCommand), and by hand to
-# retry: prepares the Maven and npm dependencies of the workspace, installs the
-# stable Uyuni server with mgradm and deploys the workspace on it. Failures are
-# reported, not fatal, so that the container can be used anyway.
+# retry: writes the configuration of the Java tests and prepares the Maven and
+# npm dependencies of the workspace, then installs the stable Uyuni server with
+# mgradm and deploys the workspace on it. Failures are reported, not fatal, so
+# that the container can be used anyway.
 #
 # Usage: uyuni-server-setup [all|server|dependencies] [workspace]
 #
+# all skips the server when UYUNI_SERVER_INSTALL is false, the default in
+# GitHub Codespaces, where the server needs a bigger machine than the tests.
 # UYUNI_SERVER_DEPLOY=false keeps the stable release, without the workspace.
 
 steps=${1:-all}
@@ -86,6 +89,17 @@ deploy_workspace() {
     fi
 }
 
+# For the test database named by DB_HOST, as devcontainer.json sets it
+write_test_config() {
+    local config="$workspace/java/buildconf/test/rhn.conf"
+    if [ -z "${DB_HOST:-}" ] || grep --quiet "^db_host = $DB_HOST$" "$config" 2>/dev/null; then
+        return 0
+    fi
+    echo "Writing the configuration of the Java tests, for the database on $DB_HOST..."
+    sed "s/^\(report_\)\?db_host = localhost/\1db_host = $DB_HOST/" \
+        "$workspace/java/buildconf/test/rhn.conf.postgresql-example" >"$config"
+}
+
 prepare_dependencies() {
     local marker="$HOME/.cache/uyuni-server-setup/dependencies-ready"
     if [ -e "$marker" ]; then
@@ -107,10 +121,20 @@ case "$steps" in
         exit 1
         ;;
 esac
+if [ -z "${UYUNI_SERVER_INSTALL:-}" ]; then
+    if [ "${CODESPACES:-}" = true ]; then
+        UYUNI_SERVER_INSTALL=false
+    else
+        UYUNI_SERVER_INSTALL=true
+    fi
+fi
 if [ "$steps" != server ]; then
+    write_test_config
     prepare_dependencies
 fi
-if [ "$steps" != dependencies ]; then
+if [ "$steps" = all ] && [ "$UYUNI_SERVER_INSTALL" = false ]; then
+    echo "Not installing the server (UYUNI_SERVER_INSTALL=false): '$me server' installs it."
+elif [ "$steps" != dependencies ]; then
     wait_for_systemd && install_server && wait_for_web_ui && deploy_workspace
 fi
 exit 0

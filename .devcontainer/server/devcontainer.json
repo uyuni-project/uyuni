@@ -8,12 +8,23 @@
 
   "containerEnv": {
     "DB_HOST": "db",
+    // false skips the server, the default in GitHub Codespaces
+    "UYUNI_SERVER_INSTALL": "${localEnv:UYUNI_SERVER_INSTALL}",
     // false keeps the stable release, without the code of the checkout
     "UYUNI_SERVER_DEPLOY": "${localEnv:UYUNI_SERVER_DEPLOY}"
   },
 
-  // Prepares the build dependencies, installs the stable server and deploys
-  // the checkout on it, once: uyuni-server-setup can be run again by hand
+  // Codespaces offers the machines that meet these: enough for the tests,
+  // the server needs 8 cores and 32 GB there
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb",
+    "storage": "32gb"
+  },
+
+  // Writes the configuration of the Java tests and prepares the build
+  // dependencies, then installs the stable server and deploys the checkout on
+  // it, once: uyuni-server-setup can be run again by hand
   "postCreateCommand": "/usr/local/bin/uyuni-server-setup all ${containerWorkspaceFolder}",
 
   "forwardPorts": [443, "db:5432", 8001, 8002, 8003],
