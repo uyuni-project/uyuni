@@ -105,13 +105,16 @@ def check_reboot_required(target_sls):
         # only if there's a reboot action or a salt upgrade. If there's no action that perform a reboot, schedule_next_chunk
         # it's not present.
         return False
-    if "mgrcompat.module_run" not in current_state_info["schedule_next_chunk"]:
+    schedule_next_chunk = current_state_info["schedule_next_chunk"]
+    # SLS files written by older servers use mgrcompat.module_run
+    list_param = schedule_next_chunk.get("module.run") or schedule_next_chunk.get(
+        "mgrcompat.module_run"
+    )
+    if list_param is None:
         log.error(
             'Cannot check if reboot is needed as "schedule_next_chunk" is not containing expected attributes.'
         )
         return False
-
-    list_param = current_state_info["schedule_next_chunk"]["mgrcompat.module_run"]
 
     for dic in list_param:
         if "reboot_required" in dic:
