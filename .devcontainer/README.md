@@ -183,8 +183,8 @@ CLI, add `--remove-existing-container` to `devcontainer up` after you change a
 ## server
 
 A privileged devcontainer with systemd and podman. At its first start it
-installs the latest stable Uyuni server, and you deploy the code of your
-checkout on it. For people only. Details: [`server/README.md`](server/README.md).
+installs the latest stable Uyuni server and deploys the code of your checkout
+on it. For people only. Details: [`server/README.md`](server/README.md).
 
 ### Use cases
 
@@ -198,9 +198,10 @@ checkout on it. For people only. Details: [`server/README.md`](server/README.md)
 ### Features
 
 - The toolchain and the VS Code extensions of the sandbox.
-- The latest stable Uyuni server, installed with `mgradm` at the first start.
-  Its images stay in a volume, so a rebuild installs it again without
-  downloading them.
+- The latest stable Uyuni server, installed with `mgradm` at the first start,
+  with your checkout deployed on it (`UYUNI_SERVER_DEPLOY=false` keeps the
+  stable release). Its images stay in a volume, so a rebuild installs it again
+  without downloading them.
 - `deploy.sh --mode container` deploys Java, the frontend and the Salt states;
   the `deploy-to-server` skill gives the commands for the other parts.
 - The Java test database, in a second container.
@@ -229,9 +230,9 @@ devcontainer up --workspace-folder . --config .devcontainer/server/devcontainer.
 devcontainer exec --workspace-folder . --config .devcontainer/server/devcontainer.json bash
 ```
 
-The first start installs the server, in several minutes
-(`~/.cache/uyuni-server-setup.log`). Then open <https://localhost> (user
-`admin`, password `admin`), and deploy your changes:
+The first start installs the server and deploys your checkout, in several
+minutes (`~/.cache/uyuni-server-setup.log`). Then open <https://localhost>
+(user `admin`, password `admin`). To deploy new changes:
 
 ```bash
 java/scripts/maven/deploy.sh all --mode container -R -r

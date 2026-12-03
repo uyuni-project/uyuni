@@ -5,11 +5,13 @@
 # SPDX-License-Identifier: Apache-2.0
 
 # Runs once after the container is created (postCreateCommand), and by hand to
-# retry: installs the stable Uyuni server with mgradm, then prepares the Maven
-# and npm dependencies of the workspace. Failures are reported, not fatal, so
-# that the container can be used anyway.
+# retry: prepares the Maven and npm dependencies of the workspace, installs the
+# stable Uyuni server with mgradm and deploys the workspace on it. Failures are
+# reported, not fatal, so that the container can be used anyway.
 #
 # Usage: uyuni-server-setup [all|server|dependencies] [workspace]
+#
+# UYUNI_SERVER_DEPLOY=false keeps the stable release, without the workspace.
 
 steps=${1:-all}
 workspace=${2:-/workspaces/uyuni}
@@ -72,6 +74,18 @@ wait_for_web_ui() {
     return 1
 }
 
+deploy_workspace() {
+    if [ "${UYUNI_SERVER_DEPLOY:-}" = false ]; then
+        echo "Not deploying the workspace (UYUNI_SERVER_DEPLOY=false)."
+        return 0
+    fi
+    echo "Deploying the workspace on the server, this takes several minutes..."
+    if ! "$workspace/java/scripts/maven/deploy.sh" all --mode container -R -r </dev/null; then
+        warn "The deploy failed, see above; run it again: java/scripts/maven/deploy.sh all --mode container -R -r"
+        return 1
+    fi
+}
+
 prepare_dependencies() {
     local marker="$HOME/.cache/uyuni-server-setup/dependencies-ready"
     if [ -e "$marker" ]; then
@@ -93,10 +107,10 @@ case "$steps" in
         exit 1
         ;;
 esac
-if [ "$steps" != dependencies ]; then
-    wait_for_systemd && install_server && wait_for_web_ui
-fi
 if [ "$steps" != server ]; then
     prepare_dependencies
+fi
+if [ "$steps" != dependencies ]; then
+    wait_for_systemd && install_server && wait_for_web_ui && deploy_workspace
 fi
 exit 0

@@ -34,14 +34,16 @@ without password.
 
 ## The server
 
-At the first start, `uyuni-server-setup` installs the server with `mgradm`,
-then prepares the Maven and npm dependencies of the checkout. This takes
+At the first start, `uyuni-server-setup` prepares the Maven and npm
+dependencies of the checkout, installs the server with `mgradm`, then deploys
+the checkout on it ([Deploy your changes](#deploy-your-changes)). This takes
 several minutes. The output is in `~/.cache/uyuni-server-setup.log`, and the
-banner of each terminal says whether the server runs.
+banner of each terminal says whether the server runs. To keep the stable
+release without your code, start VS Code with `UYUNI_SERVER_DEPLOY=false`.
 
 - Web UI: <https://localhost>, user `admin`, password `admin`.
-- After a failure, run the step again: `uyuni-server-setup server` or
-  `uyuni-server-setup dependencies`.
+- After a failure, run the step again: `uyuni-server-setup dependencies`, or
+  `uyuni-server-setup server`, which deploys the checkout again.
 - `mgrctl` works without `sudo`: `mgrctl term` opens a shell in the server,
   `mgrctl exec -- <command>` runs a command there.
 - `/etc/uyuni-tools/uyuni-tools.yaml` holds the settings of `mgradm`, for
@@ -57,8 +59,8 @@ volume keeps. To start from nothing, close the container and remove the volume.
 
 ## Deploy your changes
 
-The server runs the stable release. To try your code, deploy it from the
-checkout:
+The server runs the stable release, with the code of your checkout deployed at
+the first start. To try new changes, deploy them again from the checkout:
 
 ```bash
 java/scripts/maven/deploy.sh all --mode container -R -r
@@ -76,7 +78,9 @@ for each part, the copy command, what to restart and the check that every
 file arrived. In the sandbox, an agent prepares these commands for you.
 
 The deploy does not migrate the database: the server keeps the schema of the
-stable release.
+stable release. Code that needs a newer schema does not start, and the health
+check of the server then puts the stable release back (see
+`schema/spacewalk/upgrade/next` and the `deploy-to-server` skill).
 
 ## Debugging
 
