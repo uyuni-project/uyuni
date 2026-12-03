@@ -21,6 +21,9 @@ state="$HOME/.cache/uyuni-sandbox/workspaces$workspace"
 # The Bedrock credentials (see README.md), empty when Bedrock is not used
 mkdir --parents "$HOME/.config/uyuni-sandbox/bedrock/.aws"
 
+# The Weblate key (see README.md), empty when there is none
+mkdir --parents "$HOME/.config/uyuni-sandbox/weblate"
+
 # The files the user gives the agents (see README.md), read-only at /inputs
 inputs=${UYUNI_INPUTS:-$HOME/uyuni-inputs}
 mkdir --parents "$inputs"

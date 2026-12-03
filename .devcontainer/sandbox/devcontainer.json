@@ -47,6 +47,9 @@
     // Replaces the one of the image: keep its network options (Containerfile)
     "NODE_OPTIONS": "--max-old-space-size=4096 --dns-result-order=ipv4first --no-network-family-autoselection",
     "OPENCODE_CONFIG_DIR": "/home/node/.opencode",
+    // Where wlc finds the Weblate server and the key, if there is one (README.md)
+    "WLC_URL": "https://l10n.opensuse.org/api/",
+    "XDG_CONFIG_DIRS": "/etc/xdg:/home/node/.weblate",
     // For the repositories cloned in the container: there are no keys or
     // credentials, so do not sign, do not use the credential helpers editors
     // forward, and fetch GitHub over HTTPS
@@ -126,6 +129,8 @@
     "source=uyuni-sandbox-m2,target=/home/node/.m2,type=volume",
     "source=uyuni-sandbox-sonarlint,target=/home/node/.sonarlint,type=volume",
     "source=${localEnv:HOME}/.config/uyuni-sandbox/bedrock/.aws,target=/home/node/.aws,type=bind,readonly",
+    // The Weblate key of the user, empty when there is none (README.md)
+    "source=${localEnv:HOME}/.config/uyuni-sandbox/weblate,target=/home/node/.weblate,type=bind,readonly",
     // The files the user gives the agents (README.md)
     "source=${localEnv:HOME}/.cache/uyuni-sandbox/workspaces${localWorkspaceFolder}/inputs,target=/inputs,type=bind,readonly",
     // The AWS sign-in endpoints of the Bedrock profile, for the firewall (prepare-host.sh)

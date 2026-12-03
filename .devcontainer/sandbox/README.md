@@ -116,9 +116,9 @@ same way, with one worktree per branch.
 ### Network
 
 By default the agents reach only the domains of `allowlist` and their
-subdomains: the registries, GitHub, the VS Code marketplace, SonarQube Cloud
-and Bedrock, and the AWS sign-in endpoints (SSO, STS) of the regions your
-Bedrock profile names. Other names do not resolve. The variables of the
+subdomains: the registries, GitHub, the VS Code marketplace, SonarQube Cloud,
+Weblate and Bedrock, and the AWS sign-in endpoints (SSO, STS) of the regions
+your Bedrock profile names. Other names do not resolve. The variables of the
 firewall apply when the container is created: set them in the environment of
 the host (in VS Code, the environment VS Code starts from), then recreate the
 container. `devcontainer up` reuses an existing container and its old
@@ -210,6 +210,22 @@ on Bedrock.
 The region and the models are build options ([Configuration](#configuration)).
 The AWS sign-in endpoints of the regions in the profile are allowed in the
 firewall when the container is created: recreate it after you change them.
+
+### Weblate key
+
+For the `uyuni-translations` skill, `wlc` (the Weblate client) is installed
+and `l10n.opensuse.org` is allowed. The key is optional: without it the agent
+hands over the `wlc` commands. To give it one, copy your `wlc` configuration
+(see the skill) into the directory of its own, which is mounted read-only at
+`/home/node/.weblate`, and recreate the container:
+
+```bash
+install -m 600 ~/.config/weblate ~/.config/uyuni-sandbox/weblate/weblate
+```
+
+The agents cannot read the file, but `wlc` can: a hijacked agent can lock
+components and commit, push or pull translations as you, so give the key only
+when you run that skill, and remove the file afterwards.
 
 ### Other providers for opencode
 
@@ -344,7 +360,7 @@ Set these in the environment of the host before the container is created
 | File | Purpose |
 | --- | --- |
 | `Containerfile` | stages `toolchain`, `sandbox` (this devcontainer) and `server` (`../server`) |
-| `prepare-host.sh` | runs on the host before the start: the Bedrock and inputs directories, the AWS sign-in endpoints for the firewall, the read-only git mounts |
+| `prepare-host.sh` | runs on the host before the start: the Bedrock, Weblate and inputs directories, the AWS sign-in endpoints for the firewall, the read-only git mounts |
 | `sandbox-start` | the command of the container, run as root: the firewall, dnsmasq, and the removal of the SSH agent sockets of VS Code |
 | `init-firewall.sh` | the firewall and the dnsmasq configuration |
 | `access.sh` | the checks at start |
