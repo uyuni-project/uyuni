@@ -49,17 +49,21 @@ jobs:
           echo "analyze=true" >>"$GITHUB_OUTPUT"
           exit 0
         fi
-        files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" --jq '.[].filename')
+        files="$RUNNER_TEMP/pr-files.json"
+        gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" | jq -s 'add // []' >"$files"
         # The API lists at most 3000 files: analyze anyway if the list is incomplete.
-        listed=$(printf '%s\n' "$files" | grep -c . || true)
+        listed=$(jq length "$files")
         if [ "$listed" -lt "$CHANGED_FILES" ]; then
           echo "::warning::Only $listed of $CHANGED_FILES changed files could be listed, analyzing anyway"
           echo "analyze=true" >>"$GITHUB_OUTPUT"
           exit 0
         fi
         # Non-java code is included since this triggers the sonarcloud scanner after.
+        # Renamed files also count by their previous name.
         # Keep in sync with ANALYZED_FILES in sonarcloud.yml.
-        if printf '%s\n' "$files" | grep -qE '^(.*\.py|web/html/src/.*\.tsx?|java/.*\.(java|xml)|\.github/workflows/java-checkstyle\.yml)$'; then
+        # grep reads all input (no -q) so that jq never fails writing to a closed pipe.
+        if jq -r '.[] | .filename, (.previous_filename // empty)' "$files" \
+            | grep -E '^(.*\.py|web/html/src/.*\.tsx?|java/.*\.(java|xml)|\.github/workflows/java-checkstyle\.yml)$' >/dev/null; then
           echo "analyze=true" >>"$GITHUB_OUTPUT"
         else
           echo "analyze=false" >>"$GITHUB_OUTPUT"

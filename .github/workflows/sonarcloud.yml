@@ -74,7 +74,10 @@ jobs:
             core.setOutput('number', pr.number);
             core.setOutput('base', pr.base.ref);
             core.setOutput('truncated', truncated);
-            core.setOutput('analyze', truncated || files.some((f) => ANALYZED_FILES.test(f.filename)));
+            // Renamed files also count by their previous name
+            const analyzed = files.some((f) =>
+              [f.filename, f.previous_filename].some((name) => name && ANALYZED_FILES.test(name)));
+            core.setOutput('analyze', truncated || analyzed);
 
   sonarcloud-scan:
     runs-on: ubuntu-latest
