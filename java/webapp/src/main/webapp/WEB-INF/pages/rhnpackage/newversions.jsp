@@ -32,7 +32,7 @@ SPDX-License-Identifier: GPL-2.0-only
     </rhn:column>
 
     <rhn:column header="newversions.jsp.providingchannel">
-    <a href="/rhn/channels/ChannelDetail.do?cid=${current.channel_id}"><c:out value="${current.channel_name}" /></a>
+    <a href="/rhn/manager/channels/details?cid=${current.channel_id}"><c:out value="${current.channel_name}" /></a>
     </rhn:column>
 
     <rhn:column header="newversions.jsp.relatederrata">

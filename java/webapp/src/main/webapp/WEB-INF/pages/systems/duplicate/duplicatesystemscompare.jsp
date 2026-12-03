@@ -189,13 +189,13 @@ SPDX-License-Identifier: GPL-2.0-only
         <tr class="list-row-odd" id = "baseChannelRow">
                 <c:set var ="key" value="kickstart.channel.label.jsp"/>
                 <c:set var ="items_list" value="${requestScope.systems.baseChannels}"/>
-                <c:set var ="href" value="/rhn/channels/ChannelDetail.do?cid="/>
+                <c:set var ="href" value="/rhn/manager/channels/details?cid="/>
                 <%@ include file="/WEB-INF/pages/common/fragments/systems/duplicates/render-item-list.jspf" %>
         </tr>
         <tr class="list-row-even" id="childChannelsRow">
                 <c:set var ="key" value="Child Software Channels"/>
                 <c:set var ="items_list" value="${requestScope.systems.childChannels}"/>
-                <c:set var ="href" value="/rhn/channels/ChannelDetail.do?cid="/>
+                <c:set var ="href" value="/rhn/manager/channels/details?cid="/>
                 <%@ include file="/WEB-INF/pages/common/fragments/systems/duplicates/render-item-list-list.jspf" %>
         </tr>
         <tr class="list-row-odd"  id="configChannelsRow">

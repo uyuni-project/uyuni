@@ -49,7 +49,7 @@ SPDX-License-Identifier: GPL-2.0-only
                     <tr>
                         <td>&nbsp;</td>
                         <td width="35%">
-                            <a href="/rhn/channels/ChannelDetail.do?cid=${child.id}">${child.name}</a>
+                            <a href="/rhn/manager/channels/details?cid=${child.id}">${child.name}</a>
                         </td>
                         <td nowrap>
                             <input type="radio" name="${child.id}" value="subscribe" align="center"/> <bean:message key="ssmchildsubs.jsp.subscribe"/>

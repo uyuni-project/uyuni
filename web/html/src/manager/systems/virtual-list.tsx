@@ -116,7 +116,7 @@ export function VirtualSystems(props: Props) {
           header={t("Base Software Channel")}
           cell={(item) => {
             if (!DEPRECATED_unsafeEquals(item.channelId, null)) {
-              return <a href={`/rhn/channels/ChannelDetail.do?cid=${item.channelId}`}>{item.channelLabels}</a>;
+              return <a href={`/rhn/manager/channels/details?cid=${item.channelId}`}>{item.channelLabels}</a>;
             }
             return item.channelLabels;
           }}

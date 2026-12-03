@@ -72,7 +72,7 @@ SPDX-License-Identifier: GPL-2.0-only
 <rhn:list pageList="${requestScope.pageList}" noDataText="errata.publish.nochannels">
   <rhn:listdisplay set="${requestScope.set}" hiddenvars="${requestScope.newset}">
     <rhn:set value="${current.id}" />
-    <rhn:column header="errata.publish.channelname" url="/rhn/channels/ChannelDetail.do?cid=${current.id}">
+    <rhn:column header="errata.publish.channelname" url="/rhn/manager/channels/details?cid=${current.id}">
         <c:out value="${current.name}"/>
     </rhn:column>
 

@@ -55,7 +55,7 @@ SPDX-License-Identifier: GPL-2.0-only
                     <rl:column bound="false"
                         sortable="false"
                         headerkey="basesub.jsp.confirm.header.oldChannel">
-                        <a href="/rhn/channels/ChannelDetail.do?cid=${current.oldChannelId}">
+                        <a href="/rhn/manager/channels/details?cid=${current.oldChannelId}">
                             ${current.oldChannelName}
                         </a>
                     </rl:column>
@@ -64,7 +64,7 @@ SPDX-License-Identifier: GPL-2.0-only
                         sortable="false"
                         attr="otherChannelName"
                         headerkey="basesub.jsp.confirm.header.parentChannel">
-                        <a href="/rhn/channels/ChannelDetail.do?cid=${current.otherChannelId}">
+                        <a href="/rhn/manager/channels/details?cid=${current.otherChannelId}">
                             ${current.otherChannelName}
                         </a>
                     </rl:column>
@@ -107,7 +107,7 @@ SPDX-License-Identifier: GPL-2.0-only
                 <rl:column bound="false"
                     sortable="false"
                     headerkey="basesub.jsp.confirm.header.oldChannel">
-                    <a href="/rhn/channels/ChannelDetail.do?cid=${current.oldChannelId}">
+                    <a href="/rhn/manager/channels/details?cid=${current.oldChannelId}">
                         ${current.oldChannelName}
                     </a>
                 </rl:column>
@@ -116,7 +116,7 @@ SPDX-License-Identifier: GPL-2.0-only
                     sortable="false"
                     attr="otherChannelName"
                     headerkey="basesub.jsp.confirm.header.newChannel">
-                    <a href="/rhn/channels/ChannelDetail.do?cid=${current.otherChannelId}">
+                    <a href="/rhn/manager/channels/details?cid=${current.otherChannelId}">
                         ${current.otherChannelName}
                     </a>
                 </rl:column>

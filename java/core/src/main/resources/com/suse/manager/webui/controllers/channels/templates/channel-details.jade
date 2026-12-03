@@ -1,0 +1,22 @@
+include /templates/common.jade
+
+.spacewalk-toolbar-h1
+  if canManageChannel
+    .spacewalk-toolbar
+      a(href="/rhn/channels/manage/Edit.do?cid=#{channelId}")
+        i.fa.fa-edit
+        | #{l.t("Manage Channel")}
+  h1
+    i.fa.spacewalk-icon-software-channels
+    | #{' ' + channelName}
+!{tabs}
+#channel-details
+
+script(type='text/javascript').
+    window.csrfToken = "#{csrf_token}";
+
+script(type='text/javascript').
+    spaImportReactPage('channels/details')
+        .then(function (module) {
+            module.renderer('channel-details', !{channel}, !{flashMessage})
+        });

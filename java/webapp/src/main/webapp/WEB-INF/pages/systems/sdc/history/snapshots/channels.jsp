@@ -35,7 +35,7 @@ SPDX-License-Identifier: GPL-2.0-only
         <c:choose>
             <c:when test="${empty current.snapshot_channel_id}">
                 <rl:column headerkey="system.history.snapshot.channel.list">
-                    <a href="/rhn/channels/ChannelDetail.do?cid=${current.current_channel_id}">
+                    <a href="/rhn/manager/channels/details?cid=${current.current_channel_id}">
                         ${current.current_channel_label}
                    </a>
                 </rl:column>
@@ -46,7 +46,7 @@ SPDX-License-Identifier: GPL-2.0-only
 
             <c:when test="${empty current.current_channel_id}">
                 <rl:column headerkey="system.history.snapshot.channel.list">
-                    <a href="/rhn/channels/ChannelDetail.do?cid=${current.current_channel_id}">
+                    <a href="/rhn/manager/channels/details?cid=${current.current_channel_id}">
                         ${current.snapshot_channel_label}
                     </a>
                 </rl:column>

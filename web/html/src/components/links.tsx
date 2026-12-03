@@ -21,13 +21,13 @@ const targetProps = (props: LinkProps): Partial<HTMLProps<HTMLAnchorElement>> =>
 };
 
 const ChannelAnchorLink = (props: LinkProps) => (
-  <a className="channel-anchor-link" href={`/rhn/channels/ChannelDetail.do?cid=${props.id}`} {...targetProps(props)}>
+  <a className="channel-anchor-link" href={`/rhn/manager/channels/details?cid=${props.id}`} {...targetProps(props)}>
     <i className="fa fa-link fa-right"></i>
   </a>
 );
 
 const ChannelLink = (props: LinkProps) => (
-  <a href={`/rhn/channels/ChannelDetail.do?cid=${props.id}`} title={props.title} {...targetProps(props)}>
+  <a href={`/rhn/manager/channels/details?cid=${props.id}`} title={props.title} {...targetProps(props)}>
     {props.children}
   </a>
 );

@@ -44,7 +44,7 @@ SPDX-License-Identifier: GPL-2.0-only
                                 <bean:message key="none.message"/>
                         </c:when>
                         <c:otherwise>
-                                <a class="js-spa" href="/rhn/channels/ChannelDetail.do?cid=${current.channelId}">
+                                <a class="js-spa" href="/rhn/manager/channels/details?cid=${current.channelId}">
                                         <c:out value = "${current.channelLabels}"/>
                                 </a>
                         </c:otherwise>

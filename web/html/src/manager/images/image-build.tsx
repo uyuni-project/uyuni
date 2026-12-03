@@ -331,7 +331,7 @@ class BuildImage extends Component<Props, State> {
                             <ul className="list-unstyled">
                               <li>
                                 <a
-                                  href={"/rhn/channels/ChannelDetail.do?cid=" + p.channels.base.id}
+                                  href={"/rhn/manager/channels/details?cid=" + p.channels.base.id}
                                   title={p.channels.base.name}
                                 >
                                   {p.channels.base.name}
@@ -341,7 +341,7 @@ class BuildImage extends Component<Props, State> {
                                 <ul>
                                   {p.channels.children.map((ch) => (
                                     <li key={ch.id}>
-                                      <a href={"/rhn/channels/ChannelDetail.do?cid=" + ch.id} title={ch.name}>
+                                      <a href={"/rhn/manager/channels/details?cid=" + ch.id} title={ch.name}>
                                         {ch.name}
                                       </a>
                                     </li>

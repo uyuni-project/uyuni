@@ -61,7 +61,7 @@ SPDX-License-Identifier: GPL-2.0-only
                         <bean:message key="none.message"/>
                 </c:when>
                 <c:otherwise>
-                        <a href="/rhn/channels/ChannelDetail.do?cid=${current.channelId}">
+                        <a href="/rhn/manager/channels/details?cid=${current.channelId}">
                                 ${fn:escapeXml(current.channelLabels)}
                         </a>
                 </c:otherwise>

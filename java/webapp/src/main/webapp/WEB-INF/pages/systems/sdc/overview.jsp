@@ -285,7 +285,7 @@ SPDX-License-Identifier: GPL-2.0-only
             <h4>Base Channel</h4>
             <ul class="channel-list">
               <li>
-                <a href="/rhn/channels/ChannelDetail.do?cid=${baseChannel['id']}"><c:out value="${baseChannel['name']}" /></a>
+                <a href="/rhn/manager/channels/details?cid=${baseChannel['id']}"><c:out value="${baseChannel['name']}" /></a>
               </li>
             </ul>
 
@@ -293,7 +293,7 @@ SPDX-License-Identifier: GPL-2.0-only
             <ul class="channel-list">
               <c:forEach items="${childChannels}" var="childChannel">
               <li class="child-channel">
-                <a href="/rhn/channels/ChannelDetail.do?cid=${childChannel['id']}"><c:out value="${childChannel['name']}" /></a>
+                <a href="/rhn/manager/channels/details?cid=${childChannel['id']}"><c:out value="${childChannel['name']}" /></a>
               </li>
               </c:forEach>
             </ul>

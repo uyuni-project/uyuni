@@ -28,7 +28,7 @@ SPDX-License-Identifier: GPL-2.0-only
             <c:forEach items="${channels}" var="current">
                 <div class="page-summary">
                     <b>
-                        <a href="/rhn/channels/ChannelDetail.do?cid=${current.id}">
+                        <a href="/rhn/manager/channels/details?cid=${current.id}">
                             <c:out value="${current.name}"/>
                         </a>
                     </b>

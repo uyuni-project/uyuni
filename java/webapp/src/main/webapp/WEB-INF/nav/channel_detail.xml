@@ -10,7 +10,7 @@ SPDX-License-Identifier: GPL-2.0-only
 <rhn-navi-tree label="channel_detail" invisible="1" formvar="cid" title-depth="1"
         acl_mixins="com.redhat.rhn.common.security.acl.ChannelAclHandler">
   <rhn-tab name="Details">
-    <rhn-tab-url>/rhn/channels/ChannelDetail.do</rhn-tab-url>
+    <rhn-tab-url>/rhn/manager/channels/details</rhn-tab-url>
   </rhn-tab>
   <rhn-tab name="Subscribers" acl="org_channel_setting(not_globally_subscribable);authorized_for(software.details.overview) or user_can_admin_channel()">
     <rhn-tab-url>/rhn/channels/Subscribers.do</rhn-tab-url>

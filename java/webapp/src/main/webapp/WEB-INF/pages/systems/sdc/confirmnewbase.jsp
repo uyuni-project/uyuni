@@ -25,7 +25,7 @@ SPDX-License-Identifier: GPL-2.0-only
             </c:when>
             <c:otherwise>
                 <ul class="channel-list">
-                    <li><a href="/rhn/channels/ChannelDetail.do?cid=${current_base_channel.id}">${current_base_channel.name}</a></li>
+                    <li><a href="/rhn/manager/channels/details?cid=${current_base_channel.id}">${current_base_channel.name}</a></li>
                     <c:forEach items="${current_preserved_child_channels}" var="current">
                         <li class="child-channel">${current.name}</li>
                     </c:forEach>
@@ -44,7 +44,7 @@ SPDX-License-Identifier: GPL-2.0-only
             </c:when>
             <c:otherwise>
                 <ul class="channel-list">
-                    <li><a href="/rhn/channels/ChannelDetail.do?cid=${new_base_channel.id}">${new_base_channel.name}</a></li>
+                    <li><a href="/rhn/manager/channels/details?cid=${new_base_channel.id}">${new_base_channel.name}</a></li>
                     <c:forEach items="${preserved_child_channels}" var="current">
                         <li class="child-channel">${current.name}</li>
                     </c:forEach>

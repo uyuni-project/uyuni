@@ -66,7 +66,7 @@ SPDX-License-Identifier: GPL-2.0-only
                    headerkey="channel.edit.jsp.label"
                    sortattr="channel.label"
                    >
-                   <a href="/rhn/channels/ChannelDetail.do?cid=${current.channel.id}">
+                   <a href="/rhn/manager/channels/details?cid=${current.channel.id}">
                     ${current.channel.label}
                    </a>
                 </rl:column>

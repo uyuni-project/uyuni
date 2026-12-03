@@ -400,7 +400,7 @@ class ImageInfo extends Component<ImageInfoProps, ImageInfoState> {
                   <ul className="list-unstyled">
                     <li>
                       <a
-                        href={"/rhn/channels/ChannelDetail.do?cid=" + data.channels.base.id}
+                        href={"/rhn/manager/channels/details?cid=" + data.channels.base.id}
                         title={data.channels.base.name}
                       >
                         {data.channels.base.name}
@@ -410,7 +410,7 @@ class ImageInfo extends Component<ImageInfoProps, ImageInfoState> {
                       <ul>
                         {data.channels.children.map((ch) => (
                           <li key={ch.id}>
-                            <a href={"/rhn/channels/ChannelDetail.do?cid=" + ch.id} title={ch.name}>
+                            <a href={"/rhn/manager/channels/details?cid=" + ch.id} title={ch.name}>
                               {ch.name}
                             </a>
                           </li>

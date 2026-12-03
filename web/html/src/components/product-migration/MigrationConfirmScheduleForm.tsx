@@ -82,13 +82,13 @@ export const MigrationConfirmScheduleForm: FC<Props> = ({
           <div className="form-control-static col-md-6">
             <ul className="channels-tree">
               <li>
-                <a href={`/rhn/channels/ChannelDetails.do?cid=${migrationChannels.base.id}`}>
+                <a href={`/rhn/manager/channels/details?cid=${migrationChannels.base.id}`}>
                   {migrationChannels.base.name}
                 </a>
                 <ul>
                   {migrationChannels.children.map((child) => (
                     <li key={`child-${child.id}`}>
-                      <a href={`/rhn/channels/ChannelDetails.do?cid=${child.id}`}>{child.name}</a>
+                      <a href={`/rhn/manager/channels/details?cid=${child.id}`}>{child.name}</a>
                     </li>
                   ))}
                 </ul>

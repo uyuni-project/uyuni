@@ -56,7 +56,7 @@ SPDX-License-Identifier: GPL-2.0-only
                     </label>
                     <div class="col-lg-6">
                         <c:forEach items="${channels}" var="channel">
-                            <a href="/rhn/channels/ChannelDetail.do?cid=${channel.id}">
+                            <a href="/rhn/manager/channels/details?cid=${channel.id}">
                                 ${channel.name}
                             </a><br/>
                         </c:forEach>

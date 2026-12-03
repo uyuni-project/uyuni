@@ -40,7 +40,7 @@ SPDX-License-Identifier: GPL-2.0-only
                    sortattr="name"
                    >
             <c:if test="${current.id > 0}">
-          <a href="/rhn/channels/ChannelDetail.do?cid=${current.id}">
+          <a href="/rhn/manager/channels/details?cid=${current.id}">
             <c:out value="${current.name}" escapeXml="true" />
           </a>
             </c:if>

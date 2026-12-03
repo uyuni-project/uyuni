@@ -54,12 +54,12 @@ SPDX-License-Identifier: GPL-2.0-only
     <div id="channels-tree">
       <ul class="list-channel">
         <li>
-          <a href="/rhn/channels/ChannelDetail.do?cid=${baseChannel.id}"><c:out value="${baseChannel.name}" /></a>
+          <a href="/rhn/manager/channels/details?cid=${baseChannel.id}"><c:out value="${baseChannel.name}" /></a>
           <ul>
             <c:forEach items="${childChannels}" var="current">
               <li>
                 <input type="checkbox" disabled="disabled" checked="checked" style="display: none;" />
-                <a href="/rhn/channels/ChannelDetail.do?cid=${current.id}"><c:out value="${current.name}" /></a>
+                <a href="/rhn/manager/channels/details?cid=${current.id}"><c:out value="${current.name}" /></a>
               </li>
             </c:forEach>
           </ul>

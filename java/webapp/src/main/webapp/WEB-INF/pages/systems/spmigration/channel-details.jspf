@@ -25,7 +25,7 @@ SPDX-License-Identifier: GPL-2.0-only
           <c:if test="${channel.mandatory}">
             <li>
               <input disabled="true" alt="disabled" name="child_channel" value="${channel.id}" checked="1" type="checkbox" id="checked" />
-              <a href="/rhn/channels/ChannelDetail.do?cid=${channel.id}"><c:out value="${channel.name}" /></a>
+              <a href="/rhn/manager/channels/details?cid=${channel.id}"><c:out value="${channel.name}" /></a>
             </li>
           </c:if>
         </c:forEach>
@@ -52,7 +52,7 @@ SPDX-License-Identifier: GPL-2.0-only
 
             <li>
               <input ${disabledChannel} name="child_channel" value="${channel.id}" type="checkbox" id="unchecked" />
-              <a href="/rhn/channels/ChannelDetail.do?cid=${channel.id}"><c:out value="${channel.name}" /></a>
+              <a href="/rhn/manager/channels/details?cid=${channel.id}"><c:out value="${channel.name}" /></a>
             </li>
           </c:if>
         </c:forEach>
