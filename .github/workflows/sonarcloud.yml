@@ -12,22 +12,65 @@ on:
 permissions:
   contents: read
   actions: read
+  pull-requests: read
+  statuses: write
 
 jobs:
 
   sonarcloud-scan:
     runs-on: ubuntu-latest
-    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request' }}
+    if: ${{ github.event.workflow_run.event == 'pull_request' }}
 
     steps:
 
+      # The PR data is resolved here rather than taken from the triggering run,
+      # since that run executes code from the (possibly forked) PR branch.
+      - name: Resolve pull request
+        id: pr
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd #v8.0.0
+        with:
+          script: |
+            // Keep in sync with the changes job in java-checkstyle.yml
+            const ANALYZED_FILES = /^(.*\.py|web\/html\/src\/.*\.tsx?|java\/.*\.(java|xml)|\.github\/workflows\/java-checkstyle\.yml)$/;
+            const run = context.payload.workflow_run;
+            const pulls = await github.paginate(github.rest.pulls.list, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              head: `${run.head_repository.owner.login}:${run.head_branch}`,
+            });
+            const pr = pulls.find((p) => p.head.sha == run.head_sha);
+            if (!pr) {
+              core.setFailed(`No open pull request found for ${run.head_repository.full_name}@${run.head_sha}`);
+              return;
+            }
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: pr.number,
+            });
+            core.exportVariable('PR_NUMBER', pr.number);
+            core.exportVariable('PR_BASE', pr.base.ref);
+            core.setOutput('analyze', files.some((f) => ANALYZED_FILES.test(f.filename)));
+
+      - name: Check Java checkstyle result
+        env:
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          if [ "$CONCLUSION" != "success" ]; then
+            echo "::error::Java checkstyle workflow concluded with '$CONCLUSION'"
+            exit 1
+          fi
+
       - name: Checkout repository
+        if: ${{ steps.pr.outputs.analyze == 'true' }}
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 #v5.0.0
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
           fetch-depth: 0
 
       - name: Download Java built artifact
+        if: ${{ steps.pr.outputs.analyze == 'true' }}
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd #v8.0.0
         with:
           script: |
@@ -39,6 +82,10 @@ jobs:
             let matchArtifact = allArtifacts.data.artifacts.filter((artifact) => {
               return artifact.name == "java-built-files"
             })[0];
+            if (!matchArtifact) {
+              core.setFailed('Artifact java-built-files not found: the Java checkstyle job did not run');
+              return;
+            }
             let download = await github.rest.actions.downloadArtifact({
                owner: context.repo.owner,
                repo: context.repo.repo,
@@ -49,16 +96,16 @@ jobs:
             fs.writeFileSync(`${process.env.GITHUB_WORKSPACE}/java-built-files.zip`, Buffer.from(download.data));
 
       - name: Unzip java built artifact
+        if: ${{ steps.pr.outputs.analyze == 'true' }}
         run: |
           unzip java-built-files.zip
 
       - name: Unpacking the build results
+        if: ${{ steps.pr.outputs.analyze == 'true' }}
         run: tar xf java-build.tar.gz
 
-      - name: Read the PR data file
-        run: cat pr_data >>"$GITHUB_ENV"
-
       - name: SonarCloud Scan
+        if: ${{ steps.pr.outputs.analyze == 'true' }}
         uses: SonarSource/sonarqube-scan-action@fd88b7d7ccbaefd23d8f36f73b59db7a3d246602 # v6.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -72,3 +119,33 @@ jobs:
             -Dsonar.pullrequest.key=${{ env.PR_NUMBER }}
             -Dsonar.pullrequest.branch=${{ env.PR_BRANCH }}
             -Dsonar.pullrequest.base=${{ env.PR_BASE }}
+            -Dsonar.qualitygate.wait=true
+
+      # This status is the check to require in the branch rules: it is reported
+      # for every pull request, whether or not there was something to analyze.
+      - name: Report status to pull request
+        if: ${{ always() }}
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd #v8.0.0
+        env:
+          JOB_STATUS: ${{ job.status }}
+          ANALYZE: ${{ steps.pr.outputs.analyze }}
+        with:
+          script: |
+            const success = process.env.JOB_STATUS == 'success';
+            let description;
+            if (!success) {
+              description = 'Sonarcloud scan failed or quality gate not passed';
+            } else if (process.env.ANALYZE == 'true') {
+              description = 'Quality gate passed';
+            } else {
+              description = 'No files to analyze';
+            }
+            await github.rest.repos.createCommitStatus({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              sha: context.payload.workflow_run.head_sha,
+              state: success ? 'success' : 'failure',
+              context: 'sonarcloud/quality-gate',
+              description: description,
+              target_url: `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+            });

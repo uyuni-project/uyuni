@@ -12,25 +12,49 @@ on:
       - 'java/**.java'
       - 'java/**.xml'
       - '.github/workflows/java-checkstyle.yml'
+  # Runs on every pull request, so that the Sonarcloud scan workflow always
+  # reports its required status; the changes job decides if there is work to do.
   pull_request:
     types:
       - opened
       - reopened
       - synchronize
-    paths:
-      # We also trigger on non-java code changes since this triggers sonarcloud scanner after
-      - '**.py'
-      - 'web/html/src/**.ts'
-      - 'web/html/src/**.tsx'
-      - 'java/**.java'
-      - 'java/**.xml'
-      - '.github/workflows/java-checkstyle.yml'
 
 permissions:
   contents: read
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      analyze: ${{ steps.filter.outputs.analyze }}
+
+    steps:
+    - name: Check for files to analyze
+      id: filter
+      env:
+        GH_TOKEN: ${{ github.token }}
+        EVENT_NAME: ${{ github.event_name }}
+        PR_NUMBER: ${{ github.event.number }}
+      run: |
+        if [ "$EVENT_NAME" != "pull_request" ]; then
+          echo "analyze=true" >>"$GITHUB_OUTPUT"
+          exit 0
+        fi
+        # Non-java code is included since this triggers the sonarcloud scanner after.
+        # Keep in sync with ANALYZED_FILES in sonarcloud.yml.
+        files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" --jq '.[].filename')
+        if printf '%s\n' "$files" | grep -qE '^(.*\.py|web/html/src/.*\.tsx?|java/.*\.(java|xml)|\.github/workflows/java-checkstyle\.yml)$'; then
+          echo "analyze=true" >>"$GITHUB_OUTPUT"
+        else
+          echo "analyze=false" >>"$GITHUB_OUTPUT"
+        fi
+
   checkstyle:
+    needs: changes
+    if: ${{ needs.changes.outputs.analyze == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     container: registry.opensuse.org/systemsmanagement/uyuni/master/docker/containers/uyuni-master-pgsql:latest
@@ -56,15 +80,8 @@ jobs:
     - name: Compress build results
       run: tar cf java-build.tar.gz java/build java/lib
 
-    - name: Save PR data to file
-      run: |
-        echo "PR_NUMBER=${{ github.event.number }}" >>pr_data
-        echo "PR_BASE=${{ github.event.pull_request.base.ref }}" >>pr_data
-
     - name: Archive Java build artifacts
       uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 #v5.0.0
       with:
         name: java-built-files
-        path: |
-          java-build.tar.gz
-          pr_data
+        path: java-build.tar.gz
