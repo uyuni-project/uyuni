@@ -3,16 +3,12 @@
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#: ../html/src/components/input/range/Range.tsx:58
-#: ../html/src/components/input/range/Range.tsx:59
-#: ../html/src/components/input/range/Range.tsx:71
-#: ../html/src/components/input/range/Range.tsx:72
 #: ../html/src/core/intl/index.test.tsx:17
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 13:26+0100\n"
+"POT-Creation-Date: 2026-12-03 21:39+0100\n"
 "PO-Revision-Date: 2026-11-20 08:13+0000\n"
 "Last-Translator: Seeun Lee <selee@e4net.net>\n"
 "Language-Team: Korean <https://l10n.opensuse.org/projects/uyuni/web/ko/>\n"
@@ -30,6 +26,16 @@ msgstr "남음"
 #: ../html/javascript/spacewalk-essentials.js:450
 msgid "The browser Internet Explorer is not supported. Try using Firefox, Chrome or Edge"
 msgstr "Internet Explorer 브라우저는 지원되지 않습니다. Firefox, Chrome 또는 Edge를 사용하십시오."
+
+#: ../html/src/components/CoCoScansList.tsx:86
+#: ../html/src/components/package/PackageListActionScheduler.tsx:93
+#: ../html/src/components/product-migration/utils.tsx:101
+#: ../html/src/manager/appstreams/appstreams.tsx:67
+#: ../html/src/manager/state/highstate.tsx:71
+#: ../html/src/manager/systems/appstreams/ssm-appstreams-configure.tsx:66
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:79
+msgid "Action has been successfully added to the action chain <link>\"{name}\"</link>."
+msgstr "작업이 작업 체인 <link>\"{name}\"</link>에 추가되었습니다."
 
 #: ../html/src/components/CoCoScansList.tsx:93
 #: ../html/src/components/package/PackageListActionScheduler.tsx:100
@@ -56,7 +62,7 @@ msgstr "증명 실행 확인"
 #: ../html/src/manager/maintenance/ssm/schedule-picker.tsx:132
 #: ../html/src/manager/minion/ansible/schedule-playbook.tsx:165
 #: ../html/src/manager/minion/details/support-data.tsx:151
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:280
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:317
 #: ../html/src/manager/systems/coco/ssm-schedule.tsx:122
 msgid "Schedule"
 msgstr "일정"
@@ -65,7 +71,7 @@ msgstr "일정"
 #: ../html/src/components/CoCoScansList.tsx:210
 #: ../html/src/components/package/PackageListActionScheduler.tsx:200
 #: ../html/src/manager/admin/hub/peripheral-details.tsx:49
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:290
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:327
 msgid "Back to list"
 msgstr "목록으로 돌아가기"
 
@@ -88,6 +94,10 @@ msgstr "스캔 없음"
 #: ../html/src/components/FormulaForm.tsx:30
 msgid "Formula saved. Applying the highstate is not needed for this formula."
 msgstr "수식이 저장되었습니다. 이 수식에는 highstate를 적용할 필요가 없습니다."
+
+#: ../html/src/components/FormulaForm.tsx:144
+msgid "Multiple Group formulas detected. Only one formula for \"{name}\" can be used on each system!"
+msgstr "여러 그룹 수식이 감지되었습니다. 각 시스템에서 \"{name}\"에 대한 1개의 수식만 사용할 수 있습니다."
 
 #: ../html/src/components/FormulaForm.tsx:175
 msgid "Please input required fields: {fields}"
@@ -189,7 +199,7 @@ msgstr "SCAP 컨텐트는 필수입니다."
 
 #: ../html/src/components/audit/schedule-scap-scan-form.tsx:235
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:202
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:331
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:585
 msgid "XCCDF Profile"
 msgstr "XCCDF 프로파일"
 
@@ -270,6 +280,10 @@ msgstr "반복 생성"
 msgid "Attestations"
 msgstr "증명"
 
+#: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:47
+msgid "No attestation report available. Schedule an execution to create one."
+msgstr "인증 보고서가 없습니다. 생성하려면 실행을 예약하십시오."
+
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:54
 msgid "Attestation"
 msgstr "증명"
@@ -321,6 +335,7 @@ msgstr "마지막으로 수정된 날짜"
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:63
 #: ../html/src/manager/images/image-view-runtime.tsx:144
 #: ../html/src/manager/images/image-view.tsx:735
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:361
 #: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:177
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:790
 #: ../html/src/manager/systems/virtual-list.tsx:99
@@ -346,7 +361,7 @@ msgstr "증명 시간"
 #: ../html/src/manager/images/image-view.tsx:748
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:71
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:53
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:220
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:234
 #: ../html/src/manager/salt/keys/key-management.tsx:219
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:77
 msgid "Actions"
@@ -361,7 +376,7 @@ msgstr "작업"
 #: ../html/src/manager/images/image-view.tsx:754
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:76
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:58
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:225
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:239
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:392
 #: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:175
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:83
@@ -614,9 +629,9 @@ msgstr "취소"
 #: ../html/src/manager/notifications/notifications-list.tsx:121
 #: ../html/src/manager/packages/list.tsx:78
 #: ../html/src/manager/packages/list.tsx:131
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:256
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:259
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:242
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:490
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:493
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:256
 #: ../html/src/manager/salt/keys/key-management.tsx:60
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:132
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:134
@@ -915,8 +930,8 @@ msgstr "마이그레이션할 ISSv1 슬레이브가 없습니다."
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:58
 #: ../html/src/manager/minion/ansible/ansible-var-yaml-editor.tsx:275
 #: ../html/src/manager/minion/ansible/schedule-playbook.tsx:157
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:241
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:243
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:469
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:471
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:111
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:113
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:192
@@ -969,9 +984,9 @@ msgstr "정의되지 않음"
 #: ../html/src/manager/maintenance/details/maintenance-windows-details.tsx:44
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:85
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:67
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:248
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:251
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:233
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:476
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:479
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:247
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:125
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:127
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:91
@@ -1641,6 +1656,18 @@ msgstr "패키지 이름"
 msgid "Items {from} - {to} of {total}"
 msgstr "항목 {from} - {to} / {total}"
 
+#: ../html/src/components/pagination.tsx:145
+msgid ""
+"{total, plural,\n"
+"            one {<dropdown></dropdown> of # page}\n"
+"            other {<dropdown></dropdown> of # pages}\n"
+"        }"
+msgstr ""
+"{total, plural,\n"
+"            one {<dropdown></dropdown> / #페이지}\n"
+"            other {<dropdown></dropdown> / #페이지}\n"
+"        }"
+
 #: ../html/src/components/picker/recurring-event-picker.tsx:62
 msgid "Sunday"
 msgstr "일요일"
@@ -1672,7 +1699,7 @@ msgstr "토요일"
 #: ../html/src/components/picker/recurring-event-picker.tsx:335
 #: ../html/src/manager/maintenance/edit/schedule-edit.tsx:102
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:37
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:182
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:188
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:23
 msgid "Schedule Name"
 msgstr "일정 이름"
@@ -1704,6 +1731,10 @@ msgstr "모든 달에 반복 일정을 사용할 수 있도록 일수는 28일�
 #: ../html/src/components/picker/recurring-event-picker.tsx:487
 msgid "Custom Quartz format:"
 msgstr "사용자 정의 Quartz 형식:"
+
+#: ../html/src/components/picker/recurring-event-picker.tsx:497
+msgid "e.g. \"0 15 2 ? * 7\""
+msgstr "예: \"0 15 2 ? * 7\""
 
 #: ../html/src/components/picker/recurring-event-picker.tsx:516
 msgid "Select a Schedule"
@@ -1737,12 +1768,12 @@ msgid "Search"
 msgstr "검색"
 
 #: ../html/src/components/policies-picker.tsx:181
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:326
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:580
 msgid "Policy Name"
 msgstr "정책 이름"
 
 #: ../html/src/components/policies-picker.tsx:182
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:330
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:584
 msgid "Data Stream"
 msgstr "데이터 스트림"
 
@@ -1767,8 +1798,8 @@ msgstr "데이터 스트림"
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:49
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-form.tsx:40
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-view.tsx:51
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:307
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:335
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:561
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:589
 #: ../html/src/manager/systems/details/snapshots.tsx:169
 msgid "Description"
 msgstr "설명"
@@ -1970,7 +2001,7 @@ msgid "Reorder"
 msgstr "다시 정렬"
 
 #: ../html/src/components/states-picker.tsx:474
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:271
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:308
 msgid "Use transactional update"
 msgstr "트랜잭션 업데이트 사용"
 
@@ -2003,12 +2034,12 @@ msgid "There are no states assigned."
 msgstr "상태가 지정되지 않았습니다."
 
 #: ../html/src/components/states-picker.tsx:528
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:290
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:544
 msgid "State Name"
 msgstr "상태 이름"
 
 #: ../html/src/components/states-picker.tsx:529
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:303
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:557
 msgid "State Label"
 msgstr "상태 레이블"
 
@@ -2183,6 +2214,10 @@ msgstr "이 채널 필요"
 #: ../html/src/core/intl/index.stories.tsx:30
 msgid "Please see <link>Format.JS docs</link> for the message syntax."
 msgstr "메시지 구문은 <link>Format.JS docs</link>를 참조하십시오."
+
+#: ../html/src/core/intl/index.stories.tsx:50
+msgid "{itemCount, plural, one {# item selected} other {# items selected}}"
+msgstr ""
 
 #: ../html/src/core/intl/index.test.tsx:15
 msgid "foo"
@@ -2617,11 +2652,13 @@ msgid "Hub Details"
 msgstr "허브 상세 정보"
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:86
-msgid "No hub is currently configured for this server. "
-msgstr "현재 이 서버에 허브가 구성되어 있지 않습니다. "
+msgid "No hub is currently configured for this server. Refresh this page after configuring this server as a peripheral, to see the hub details"
+msgstr "현재 이 서버에 구성된 허브가 없습니다. 허브 상세 정보를 확인하려면 이 서버를 주변기기로 구성한 후 이 페이지를 새로 고치십시오."
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:95
-msgid "This server is currently registered as peripheral of hub {fqdn}. "
+#, fuzzy
+#| msgid "This server is currently registered as peripheral of hub {fqdn}. "
+msgid "This server is currently registered as peripheral of hub {fqdn}. This page shows the details of the hub server."
 msgstr "이 서버는 현재 허브 {fqdn}의 주변 기기로 등록되어 있습니다. "
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:114
@@ -2645,7 +2682,9 @@ msgid "{fqdn} - Peripheral Details"
 msgstr "{fqdn} - 주변 장치 세부 정보"
 
 #: ../html/src/manager/admin/hub/peripheral-details.tsx:57
-msgid "The server {fqdn} is currently registered as peripheral of this hub. "
+#, fuzzy
+#| msgid "The server {fqdn} is currently registered as peripheral of this hub. "
+msgid "The server {fqdn} is currently registered as peripheral of this hub. This page shows the details of the peripheral server."
 msgstr "{fqdn} 서버는 현재 이 허브의 주변 기기로 등록되어 있습니다. "
 
 #: ../html/src/manager/admin/hub/peripherals.tsx:30
@@ -2787,10 +2826,6 @@ msgstr "속성을 편집하는 중..."
 msgid "Last Status Update"
 msgstr "최신 상태 업데이트"
 
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-edit.tsx:56
-msgid "Edit "
-msgstr "편집 "
-
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-edit.tsx:71
 msgid "Editing ssh connection data.."
 msgstr "SSH 연결 데이터 편집 중..."
@@ -2807,6 +2842,7 @@ msgstr "SSH 포트"
 
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:75
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:27
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:424
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:519
 #: ../html/src/manager/systems/details/snapshots.tsx:161
 msgid "User"
@@ -2932,6 +2968,10 @@ msgstr "다음 제품 설치에 실패했습니다. 로그 파일을 확인하�
 msgid "Selected channels were scheduled successfully for syncing."
 msgstr "선택한 채널의 동기화가 예정되었습니다."
 
+#: ../html/src/manager/admin/setup/products/products.tsx:325
+msgid "The following channel installations for \"{product}\" failed. Please check log files."
+msgstr "\"{product}\"에 대한 다음 채널 설치에 실패했습니다. 로그 파일을 확인하십시오."
+
 #: ../html/src/manager/admin/setup/products/products.tsx:356
 msgid "A refresh of the product data is currently running in the background. Please try again later."
 msgstr "제품 데이터 새로 고침이 현재 백그라운드에서 실행 중입니다. 나중에 다시 시도하십시오."
@@ -2985,18 +3025,6 @@ msgstr "채널"
 #: ../html/src/manager/admin/setup/products/products.tsx:679
 msgid "Recommended"
 msgstr "권장"
-
-#: ../html/src/manager/admin/setup/products/products.tsx:860
-msgid " channels sync failed"
-msgstr " 채널을 동기화하지 못함"
-
-#: ../html/src/manager/admin/setup/products/products.tsx:868
-msgid " channels sync in progress"
-msgstr " 채널 동기화 진행 중"
-
-#: ../html/src/manager/admin/setup/products/products.tsx:876
-msgid " channels synced"
-msgstr " 채널 동기화됨"
 
 #: ../html/src/manager/admin/setup/products/products.tsx:900
 msgid "To enable this product, the parent product should be selected first"
@@ -3277,14 +3305,16 @@ msgid "Affected, patches available in channels which are not assigned"
 msgstr "할당되지 않은 채널에서 사용 가능한 패치가 적용됨"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:51
-#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:59
-#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:95
-msgid "The client is affected by a vulnerability and we have a patch for it,"
-msgstr "이 클라이언트는 취약점의 영향을 받으며, 이에 대한 패치가 있습니다."
+msgid "The client is affected by a vulnerability and we have a patch for it, but the channel(s) offering the patch are not assigned to the client."
+msgstr "클라이언트가 취약점의 영향을 받으며 이에 대한 패치가 있지만, 패치를 제공하는 채널이 클라이언트에 할당되지 않았습니다."
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:57
 msgid "Affected, patches available in a Product Migration target"
 msgstr "제품 마이그레이션 대상에서 사용 가능한 패치가 적용됨"
+
+#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:59
+msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch requires migrating the product to a newer version."
+msgstr "클라이언트가 취약점의 영향을 받으며 이에 대한 패치가 있지만, 패치를 적용하려면 제품을 최신 버전으로 마이그레이션해야 합니다."
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:65
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:66
@@ -3320,12 +3350,16 @@ msgid "Affected, patch is unavailable in relevant channels"
 msgstr "영향을 받음, 관련 채널에서 패치를 사용할 수 없음"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:87
-msgid "The client is affected by a vulnerability for which a patch has been released,"
-msgstr "이 클라이언트는 패치가 배포된 취약점의 영향을 받습니다."
+msgid "The client is affected by a vulnerability for which a patch has been released, but the patch can't be found in the relevant channels."
+msgstr "클라이언트가 패치가 릴리스된 취약점의 영향을 받지만, 관련 채널에서 패치를 찾을 수 없습니다."
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:93
 msgid "Affected, partial patch available in assigned channel"
 msgstr "영향을 받음, 할당된 채널에서 부분 패치 사용 가능"
+
+#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:95
+msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch will only update some of the vulnerable packages."
+msgstr "클라이언트가 취약점의 영향을 받으며 이에 대한 패치가 있지만, 패치를 적용하면 취약한 패키지 중 일부만 업데이트됩니다."
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:101
 msgid "Unknown, CVE metadata not available"
@@ -3444,10 +3478,6 @@ msgstr "SCAP 컨텐트를 업로드하는 동안 오류가 발생했습니다."
 msgid "An unexpected error occurred."
 msgstr "예기치 않은 오류가 발생했습니다."
 
-#: ../html/src/manager/audit/scap/create-scap-content.tsx:97
-msgid "Edit SCAP Content"
-msgstr "SCAP 컨텐트 편집"
-
 #: ../html/src/manager/audit/scap/create-scap-content.tsx:114
 msgid "SCAP Datastream File"
 msgstr "SCAP Datastream 파일"
@@ -3473,15 +3503,6 @@ msgstr "XCCDF 파일"
 #: ../html/src/manager/audit/scap/create-scap-content.tsx:139
 msgid "Upload the XCCDF file (*-xccdf.xml)"
 msgstr "XCCDF 파일(*-xccdf.xml) 업로드"
-
-#: ../html/src/manager/audit/scap/create-scap-content.tsx:151
-#: ../html/src/manager/audit/scap/create-scap-policy.tsx:319
-#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:145
-#: ../html/src/manager/images/image-profile-edit.tsx:501
-#: ../html/src/manager/images/image-store-edit.tsx:218
-#: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:205
-msgid "Update"
-msgstr "업데이트"
 
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:131
 msgid "SCAP Content is required"
@@ -3520,21 +3541,20 @@ msgstr "이 작업을 위해서는 인터넷 연결과 상당한 메모리 용�
 msgid "Back to List"
 msgstr "목록으로 돌아가기"
 
+#: ../html/src/manager/audit/scap/create-scap-policy.tsx:319
+#: ../html/src/manager/images/image-profile-edit.tsx:501
+#: ../html/src/manager/images/image-store-edit.tsx:218
+#: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:205
+msgid "Update"
+msgstr "업데이트"
+
 #: ../html/src/manager/audit/scap/create-tailoring-file.tsx:89
 msgid "An error occurred while saving the tailoring file."
 msgstr "맞춤 설정 파일을 저장하는 동안 오류가 발생했습니다."
 
-#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:100
-msgid "Edit Tailoring File"
-msgstr "맞춤 설정 파일 편집"
-
 #: ../html/src/manager/audit/scap/create-tailoring-file.tsx:119
 msgid "Current File"
 msgstr "현재 파일"
-
-#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:128
-msgid "Replace File (optional)"
-msgstr "파일 바꾸기(선택 사항)"
 
 #: ../html/src/manager/audit/scap/list-scap-content.tsx:48
 msgid "SCAP content has been deleted."
@@ -3678,6 +3698,7 @@ msgstr "통과함"
 #: ../html/src/manager/audit/scap/scap-policy-details.tsx:241
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:38
 #: ../html/src/manager/images/image-view-overview.tsx:93
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:224
 msgid "Failed"
 msgstr "실패"
 
@@ -3774,6 +3795,7 @@ msgid "Please review warning and information messages below."
 msgstr "아래 경고 및 정보 메시지를 검토하십시오."
 
 #: ../html/src/manager/audit/subscription-matching/subscription-matching-messages.tsx:114
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:426
 msgid "Message"
 msgstr "메시지"
 
@@ -4101,6 +4123,7 @@ msgstr "에포크"
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties.utils.ts:10
 #: ../html/src/manager/images/image-build.tsx:407
 #: ../html/src/manager/images/image-view.tsx:708
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:399
 #: ../html/src/manager/systems/details/mgr-server-info.tsx:93
 msgid "Version"
 msgstr "버전"
@@ -4571,6 +4594,7 @@ msgstr "빌드됨"
 
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:57
 #: ../html/src/manager/content-management/shared/components/panels/promote/promote.tsx:91
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:290
 msgid "not built"
 msgstr "빌드되지 않음"
 
@@ -4772,19 +4796,25 @@ msgid "The page you requested, {currentUrl}, was not found."
 msgstr "요청한 페이지 {currentUrl}을(를) 찾을 수 없습니다."
 
 #: ../html/src/manager/errors/not-found.tsx:16
-msgid "If you typed this address into your browser, double-check the spelling and capitalization."
+#, fuzzy
+#| msgid "If you typed this address into your browser, double-check the spelling and capitalization."
+msgid "If you typed this address into your browser, double-check the spelling and capitalization. The address you are copying may also be outdated."
 msgstr "이 주소를 브라우저에 직접 입력한 경우 철자와 대/소문자를 다시 확인하십시오."
 
 #: ../html/src/manager/errors/not-found.tsx:22
-msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your "
+#, fuzzy
+#| msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your "
+msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your browser to try a different link, or use the top (or left) navigation bars to find the page you are looking for."
 msgstr "링크를 따라온 경우 해당 링크가 잘못되었거나 오래되었을 수 있습니다. 다음의 뒤로 버튼을 클릭하십시오. "
 
 #: ../html/src/manager/errors/not-found.tsx:29
-msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was "
-msgstr "책갈피를 사용한 경우, 책갈피가 이전에 사용된 이후 페이지가 다른 위치로 이동했을 수 있습니다. "
+msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was created. Use the top (or left) navigation bars to find the page you are looking for, and if you find the document be sure to update your bookmark."
+msgstr "책갈피를 사용한 경우 책갈피가 생성된 후 해당 페이지가 다른 위치로 이동되었을 수 있습니다. 상단(또는 왼쪽)에 있는 탐색 모음을 사용하여 찾고 있는 페이지를 찾으십시오. 문서를 찾으면 책갈피를 업데이트해야 합니다."
 
 #: ../html/src/manager/errors/not-found.tsx:36
-msgid "If you feel you've reached this page in error, please contact us with details of how you received "
+#, fuzzy
+#| msgid "If you feel you've reached this page in error, please contact us with details of how you received "
+msgid "If you feel you've reached this page in error, please contact us with details of how you received this message."
 msgstr "실수로 인해 이 페이지에 방문하게 되었다고 생각되는 경우, 수신한 방법에 대한 자세한 내용과 함께 문의해 주십시오. "
 
 #: ../html/src/manager/groups/config-channels/group-config-channels.tsx:35
@@ -4982,10 +5012,6 @@ msgid "Create additional custom info keys"
 msgstr "추가 사용자 정의 정보 키 만들기"
 
 #: ../html/src/manager/images/image-profile-edit.tsx:523
-msgid "Edit Image Profile: '"
-msgstr "이미지 프로파일 편집: '"
-
-#: ../html/src/manager/images/image-profile-edit.tsx:523
 #: ../html/src/manager/images/image-profiles.tsx:153
 #: ../html/src/manager/images/image-profiles.tsx:154
 msgid "Create Image Profile"
@@ -5051,10 +5077,6 @@ msgstr "선택한 프로파일을 삭제하시겠습니까?({count}개 프로파
 #: ../html/src/manager/images/image-store-edit.tsx:171
 msgid "Use credentials"
 msgstr "자격 증명 사용"
-
-#: ../html/src/manager/images/image-store-edit.tsx:240
-msgid "Edit Image Store: '"
-msgstr "이미지 저장소 편집: '"
 
 #: ../html/src/manager/images/image-store-edit.tsx:240
 msgid "Create Image Store"
@@ -5138,29 +5160,13 @@ msgstr "큐에 추가됨"
 msgid "Go to event"
 msgstr "이벤트로 이동"
 
-#: ../html/src/manager/images/image-view-overview.tsx:62
-msgid " is queued"
-msgstr " 이(가) 큐에 추가됨"
-
 #: ../html/src/manager/images/image-view-overview.tsx:69
 msgid "In progress"
 msgstr "진행 중"
 
-#: ../html/src/manager/images/image-view-overview.tsx:74
-msgid " in progress"
-msgstr " 진행 중"
-
 #: ../html/src/manager/images/image-view-overview.tsx:81
 msgid "Successful"
 msgstr "성공"
-
-#: ../html/src/manager/images/image-view-overview.tsx:86
-msgid " is successful"
-msgstr " 성공"
-
-#: ../html/src/manager/images/image-view-overview.tsx:98
-msgid " has failed"
-msgstr " 실패"
 
 #: ../html/src/manager/images/image-view-overview.tsx:105
 #: ../html/src/manager/images/image-view-overview.tsx:106
@@ -5180,10 +5186,6 @@ msgstr "정보 없음"
 #: ../html/src/manager/images/image-view.tsx:540
 msgid "Built externally"
 msgstr "외부에서 빌드됨"
-
-#: ../html/src/manager/images/image-view-overview.tsx:140
-msgid " Status"
-msgstr " 상태"
 
 #: ../html/src/manager/images/image-view-overview.tsx:145
 msgid "Picked Up"
@@ -5232,6 +5234,11 @@ msgstr "프로파일 편집"
 msgid "Edit store"
 msgstr "저장소 편집"
 
+#: ../html/src/manager/images/image-view-overview.tsx:475
+#: ../html/src/manager/images/image-view.tsx:807
+msgid "Instance Details for \"{name}\""
+msgstr "\"{name}\"용 인스턴스 세부 사항"
+
 #: ../html/src/manager/images/image-view-overview.tsx:530
 #: ../html/src/manager/images/image-view-overview.tsx:531
 #: ../html/src/manager/images/image-view.tsx:498
@@ -5266,6 +5273,7 @@ msgid "Image Info"
 msgstr "이미지 정보"
 
 #: ../html/src/manager/images/image-view-overview.tsx:634
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:294
 msgid "Build Status"
 msgstr "빌드 상태"
 
@@ -5602,7 +5610,7 @@ msgstr "유지보수 달력 삭제"
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:51
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:109
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:91
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:256
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:270
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:113
 msgid "Are you sure you want to delete the selected item?"
 msgstr "선택한 항목을 삭제하시겠습니까?"
@@ -5670,7 +5678,7 @@ msgid "Multi"
 msgstr "다중"
 
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:106
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:164
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:166
 msgid "Schedule Details"
 msgstr "일정 세부 사항"
 
@@ -5693,6 +5701,10 @@ msgstr "검색 시스템"
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:229
 msgid "Current Schedule"
 msgstr "현재 일정"
+
+#: ../html/src/manager/maintenance/edit/calendar-edit.tsx:123
+msgid "Url \"{url}\" is invalid"
+msgstr "\"{url}\" URL이 잘못됨"
 
 #: ../html/src/manager/maintenance/edit/calendar-edit.tsx:148
 msgid "Calendar data"
@@ -5723,12 +5735,12 @@ msgid "Refreshing the calendar will reschedule all affected actions."
 msgstr "달력을 새로 고치면 영향을 받는 모든 작업의 일정이 조정됩니다."
 
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:46
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:280
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:317
 msgid "Update "
 msgstr "업데이트 "
 
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:46
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:280
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:317
 msgid "Create "
 msgstr "만들기 "
 
@@ -5781,10 +5793,6 @@ msgstr "아래는 현재 사용자가 사용할 수 있는 유지보수 일정 �
 msgid "Below is a list of Maintenance Calendars available to the current user."
 msgstr "아래는 현재 사용자가 사용할 수 있는 유지보수 달력 목록입니다."
 
-#: ../html/src/manager/maintenance/list/maintenance-windows-list.tsx:54
-msgid "schedule"
-msgstr "일정"
-
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:35
 msgid "No schedules created. Use Create to add a schedule."
 msgstr "일정이 생성되지 않았습니다. 일정을 추가하려면 생성을 사용하십시오."
@@ -5792,14 +5800,6 @@ msgstr "일정이 생성되지 않았습니다. 일정을 추가하려면 생성
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:92
 msgid "This will remove the schedule from all the systems assigned to it."
 msgstr "이 작업을 수행하면 할당된 모든 시스템에서 일정이 제거됩니다."
-
-#: ../html/src/manager/maintenance/maintenance-windows.tsx:150
-msgid "successfully"
-msgstr "성공"
-
-#: ../html/src/manager/maintenance/maintenance-windows.tsx:183
-msgid "Error when deleting the "
-msgstr "다음 삭제 중 오류 발생: "
 
 #: ../html/src/manager/maintenance/maintenance-windows.tsx:196
 msgid "Calendar successfully refreshed"
@@ -5926,7 +5926,7 @@ msgstr "변수 추가"
 
 #: ../html/src/manager/minion/ansible/ansible-var-yaml-editor.tsx:228
 #: ../html/src/manager/minion/ansible/variables/boolean-editor.tsx:54
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:175
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:179
 msgid "True"
 msgstr "참"
 
@@ -5948,7 +5948,7 @@ msgid "Loading playbook contents.."
 msgstr "플레이북 컨텐츠를 로드하는 중..."
 
 #: ../html/src/manager/minion/ansible/schedule-playbook.tsx:153
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:264
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:300
 #: ../html/src/manager/state/highstate.tsx:129
 msgid "Test mode"
 msgstr "테스트 모드"
@@ -5973,6 +5973,10 @@ msgstr "다른 플레이북 선택"
 #: ../html/src/manager/minion/ansible/schedule-playbook.tsx:181
 msgid "Save the current Playbook"
 msgstr "현재 플레이북 저장"
+
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:191
+msgid "Playbook \"{name}\""
+msgstr "\"{name}\" 플레이북"
 
 #: ../html/src/manager/minion/ansible/schedule-playbook.tsx:200
 msgid "Schedule Playbook Execution"
@@ -6373,10 +6377,6 @@ msgstr "고급"
 msgid "Registry URL"
 msgstr "등록 URL"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:338
-msgid "e.g., "
-msgstr "예: "
-
 #: ../html/src/manager/minion/proxy/proxy-config.tsx:345
 msgid "Containers Tag"
 msgstr "컨테이너 태그"
@@ -6464,8 +6464,8 @@ msgid "Install Program Temporary Fixes (PTFs)"
 msgstr "프로그램 임시 수정(PTF) 설치"
 
 #: ../html/src/manager/minion/ptf/ptf-install.renderer.tsx:33
-msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. "
-msgstr "이 시스템에 설치할 수 있는 프로그램 임시 수정(PTF)은 다음과 같습니다. "
+msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. These packages are only meant to address a specific open issue. Please follow the instructions from customer support before proceeding with the installation."
+msgstr "이 시스템에 설치할 수 있는 프로그램 임시 수정(PTF)은 다음과 같습니다. 이 패키지의 용도는 특정 미해결 문제를 해결하는 것입니다. 설치를 진행하기 전에 고객 지원팀의 안내를 따르십시오."
 
 #: ../html/src/manager/minion/ptf/ptf-install.renderer.tsx:37
 msgid "No Program Temporary Fixes (PTFs) available."
@@ -6484,8 +6484,8 @@ msgid "Remove Program Temporary Fixes (PTFs)"
 msgstr "프로그램 임시 수정(PTF) 제거"
 
 #: ../html/src/manager/minion/ptf/ptf-list-remove.renderer.tsx:33
-msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. "
-msgstr "이 시스템에 현재 설치된 프로그램 임시 수정(PTF)은 다음과 같습니다. "
+msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. These PTFs may be scheduled for removal by selecting them and clicking \"Remove PTF\" below. Please note that removing any non-obsolete PTF will result in the installation of the most recent versions of the packages that are part of the PTF."
+msgstr "현재 이 시스템에는 다음 프로그램 임시 수정(PTF)이 설치되어 있습니다. 이러한 PTF를 선택하고 아래 \"PTF 제거\"를 클릭하여 제거를 예약할 수 있습니다. 유효한 PTF를 제거하면 해당 PTF에 포함된 패키지의 최신 버전이 설치됨에 유의하세요."
 
 #: ../html/src/manager/minion/ptf/ptf-list-remove.renderer.tsx:38
 msgid "No Program Temporary Fixes (PTFs) installed."
@@ -6750,160 +6750,319 @@ msgstr "PEM 형식의 CA 파일"
 msgid "In PEM format"
 msgstr "PEM 형식"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:103
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:105
 msgid "Execution time"
 msgstr "실행 시간"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:169
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:171
 msgid "State:"
 msgstr "상태:"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:170
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:169
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:173
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:175
 msgid "Active"
 msgstr "활성"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:170
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:173
 msgid "Inactive"
 msgstr "비활성"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:174
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:178
 msgid "Test"
 msgstr "테스트"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:179
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:183
 msgid "Action type"
 msgstr "작업 유형"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:183
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:187
 msgid "Target type"
 msgstr "대상 유형"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:187
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:191
 msgid "Target name"
 msgstr "대상 이름"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:191
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:203
 msgid "Created by"
 msgstr "생성자"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:196
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:208
 msgid "Created at"
 msgstr "생성 시간"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:202
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:215
+#, fuzzy
+#| msgid "Last Execution Times"
+msgid "Last execution status"
+msgstr "마지막 실행 시간"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:219
+#, fuzzy
+#| msgid "Successful"
+msgid "Success"
+msgstr "성공"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:234
+#, fuzzy
+#| msgid "Executions"
+msgid "Next execution"
+msgstr "실행"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:244
+#, fuzzy
+#| msgid "No schedules created."
+msgid "None (schedule is inactive)"
+msgstr "일정이 생성되지 않았습니다."
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:251
 msgid "Quartz format string"
 msgstr "Quartz 형식 문자열"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:214
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:271
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:120
+#, fuzzy
+#| msgid "Content Provider"
+msgid "Content Project"
+msgstr "컨텐트 제공자"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:282
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:315
+#, fuzzy
+#| msgid "Target environment"
+msgid "Target Environment"
+msgstr "대상 환경"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:286
+#, fuzzy
+#| msgid "Version"
+msgid "Deployed Version"
+msgstr "버전"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:297
+#, fuzzy
+#| msgid "Build failed"
+msgid "Last build failed"
+msgstr "빌드 실패"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:304
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:162
+#, fuzzy
+#| msgid "Add Environment"
+msgid "Source Environment"
+msgstr "환경 추가"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:330
+#, fuzzy
+#| msgid "Last modified"
+msgid "Last promotion failed"
+msgstr "마지막으로 수정된 날짜"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:341
+msgid "In sync (version {v})"
+msgstr ""
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:348
+msgid "Ready to promote ({count} version(s) ahead)"
+msgstr ""
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:354
+#, fuzzy
+#| msgid "Update"
+msgid "Up to date"
+msgstr "업데이트"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:357
+#, fuzzy
+#| msgid "not built"
+msgid "Not built yet"
+msgstr "빌드되지 않음"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:367
+#, fuzzy
+#| msgid "Promote"
+msgid "Last Promoted"
+msgstr "승격"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:374
+#, fuzzy
+#| msgid "Content Lifecycle Filters"
+msgid "Content Lifecycle Details"
+msgstr "컨텐트 라이프싸이클 필터"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:391
+#, fuzzy
+#| msgid "Instance Details for \"{name}\""
+msgid "Recent project builds for {name}"
+msgstr "\"{name}\"용 인스턴스 세부 사항"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:404
+#, fuzzy
+#| msgid "Current file"
+msgid "Current"
+msgstr "현재 파일"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:408
+#, fuzzy
+#| msgid "Build date"
+msgid "Build Date"
+msgstr "빌드 날짜"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:410
+#, fuzzy
+#| msgid "Target Type"
+msgid "Trigger Type"
+msgstr "대상 유형"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:415
+#, fuzzy
+#| msgid "Autostart"
+msgid "Automated"
+msgstr "자동 시작"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:419
+#, fuzzy
+#| msgid "Manual Filter"
+msgid "Manual"
+msgstr "수동 필터"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:437
 #: ../html/src/manager/recurring/recurring-playbook-picker.tsx:107
 msgid "Playbook details"
 msgstr "플레이북 세부 정보"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:219
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:442
 msgid "Playbook path"
 msgstr "플레이북 경로"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:223
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:446
 msgid "Inventory path"
 msgstr "인벤토리 경로"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:227
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:450
 msgid "Flush fact cache"
 msgstr "팩트 캐시 플러시"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:228
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:451
 #: ../html/src/manager/recurring/recurring-playbook-picker.tsx:126
 msgid "true"
 msgstr "true"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:228
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:451
 #: ../html/src/manager/recurring/recurring-playbook-picker.tsx:126
 msgid "false"
 msgstr "false"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:272
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:255
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:512
+msgid "The last execution of this recurring schedule failed{time}. Please check Taskomatic logs for details."
+msgstr ""
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:526
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:269
 msgid "Delete Recurring Action Schedule"
 msgstr "반복 작업 일정 삭제"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:273
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:527
 msgid "Are you sure you want to delete this schedule?"
 msgstr "이 일정을 삭제하시겠습니까?"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:281
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:535
 msgid "State configuration for {name}"
 msgstr "{name}에 대한 상태 구성"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:288
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:542
 msgid "Order"
 msgstr "주문"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:318
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:572
 msgid "SCAP Policy for {name}"
 msgstr "{name}에 대한 SCAP 정책"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:341
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:595
 msgid "No description"
 msgstr "설명 없음"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:87
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:88
 #: ../html/src/manager/recurring/recurring-actions-list.tsx:110
 msgid "Schedule successfully updated."
 msgstr "일정을 업데이트했습니다."
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:87
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:88
 msgid "Schedule successfully created."
 msgstr "일정을 생성했습니다."
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:98
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:99
 msgid "Action scheduled on selected minions"
 msgstr "선택한 미니언에 예정된 작업"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:298
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:162
+#, fuzzy
+#| msgid "Last Build"
+msgid "CLM Build"
+msgstr "마지막 빌드"
+
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:163
+#, fuzzy
+#| msgid "Promote"
+msgid "CLM Promote"
+msgstr "승격"
+
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:335
 msgid "Schedule Recurring Action"
 msgstr "반복 작업 예약"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:307
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:213
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:344
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:227
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:41
 msgid "Action Type"
 msgstr "작업 유형"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:330
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:367
 msgid "Configure states to execute"
 msgstr "실행할 상태 구성"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:345
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:382
 msgid "SCAP Policies"
 msgstr "SCAP 정책"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:131
-msgid "Create Recurring Action"
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:401
+#, fuzzy
+#| msgid "Content Lifecycle Filters"
+msgid "Content Lifecycle Configuration"
+msgstr "컨텐트 라이프싸이클 필터"
+
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:128
+#, fuzzy
+#| msgid "Create Recurring Action"
+msgid "Content Lifecycle Recurring Actions"
 msgstr "반복 작업 만들기"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:142
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:128
 msgid " Recurring Actions "
 msgstr " 반복 작업 "
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:145
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:137
+msgid "Create Recurring Action"
+msgstr "반복 작업 만들기"
+
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:151
 msgid "The following recurring actions have been created."
 msgstr "다음 반복 작업이 생성되었습니다."
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:149
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:155
 msgid "To create new recurring actions head to the system, group or organization you want to create the action for."
 msgstr "새 반복 작업을 생성하려면 작업을 생성할 시스템, 그룹 또는 조직으로 이동하십시오."
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:189
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:195
 msgid "Frequency"
 msgstr "빈도"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:197
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:203
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:35
 msgid "Target Type"
 msgstr "대상 유형"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:205
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:211
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:29
 msgid "Target Name"
 msgstr "대상 이름"
@@ -6918,6 +7077,12 @@ msgstr "Minion"
 msgid "Group"
 msgstr "그룹"
 
+#: ../html/src/manager/recurring/recurring-actions-utils.tsx:17
+#, fuzzy
+#| msgid "Content Lifecycle Filters"
+msgid "Content Lifecycle"
+msgstr "컨텐트 라이프싸이클 필터"
+
 #: ../html/src/manager/recurring/recurring-actions.tsx:167
 msgid "Error when deleting the action. Check if Taskomatic is running"
 msgstr "작업을 삭제하는 동안 오류가 발생했습니다. Taskomatic이 실행 중인지 확인하십시오."
@@ -6925,6 +7090,44 @@ msgstr "작업을 삭제하는 동안 오류가 발생했습니다. Taskomatic�
 #: ../html/src/manager/recurring/recurring-actions.tsx:182
 msgid "The below times are displayed in the server time zone {timeZone}. The scheduled time will be the server time."
 msgstr "아래 시간은 서버 시간대 {timeZone}에 표시됩니다. 예약된 시간은 서버 시간이 됩니다."
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:129
+#, fuzzy
+#| msgid "Promoting project.."
+msgid "Loading projects..."
+msgstr "프로젝트를 승격하는 중..."
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:129
+#, fuzzy
+#| msgid "Delete Project"
+msgid "-- Select a Project --"
+msgstr "프로젝트 삭제"
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:137
+#, fuzzy
+#| msgid "Promote environment"
+msgid "no promotable environments"
+msgstr "환경 승격"
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:142
+#, fuzzy
+#| msgid "New base channel"
+msgid "no base channel"
+msgstr "새 기본 채널"
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:145
+#, fuzzy
+#| msgid "Promote environment"
+msgid "no environments"
+msgstr "환경 승격"
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:171
+msgid "-- Select an Environment --"
+msgstr ""
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:180
+msgid "This project has no promotable environments (requires at least 2 lifecycle stages)."
+msgstr ""
 
 #: ../html/src/manager/recurring/recurring-playbook-picker.tsx:93
 msgid "Select a Playbook"
@@ -7184,14 +7387,6 @@ msgstr "하위 채널 로드 중.."
 msgid "Base Channel:"
 msgstr "기본 채널:"
 
-#: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:139
-msgid "${defaultChannelName}"
-msgstr "${defaultChannelName}"
-
-#: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:149
-msgid "${this.getDefaultBase().name}"
-msgstr "${this.getDefaultBase().name}"
-
 #: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:159
 msgid "Child Channels:"
 msgstr "하위 채널:"
@@ -7277,10 +7472,6 @@ msgstr "({count}개 AppStreams)"
 #: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:129
 msgid "Don't change"
 msgstr "변경 금지"
-
-#: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:132
-msgid " (No system to disable)"
-msgstr " (비활성화할 시스템 없음)"
 
 #: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:141
 msgid "Enable "
@@ -8033,9 +8224,89 @@ msgstr "인증 오류입니다. 페이지를 다시 로드하거나 로그아웃
 msgid "Resource not found."
 msgstr "리소스를 찾을 수 없음"
 
-#: ../html/src/utils/network.ts:112
-msgid "HTTP Error code "
-msgstr "HTTP 오류 코드 "
+#~ msgid "No hub is currently configured for this server. "
+#~ msgstr "현재 이 서버에 허브가 구성되어 있지 않습니다. "
+
+#~ msgid "Edit "
+#~ msgstr "편집 "
+
+#~ msgid " channels sync failed"
+#~ msgstr " 채널을 동기화하지 못함"
+
+#~ msgid " channels sync in progress"
+#~ msgstr " 채널 동기화 진행 중"
+
+#~ msgid " channels synced"
+#~ msgstr " 채널 동기화됨"
+
+#~ msgid "The client is affected by a vulnerability and we have a patch for it,"
+#~ msgstr "이 클라이언트는 취약점의 영향을 받으며, 이에 대한 패치가 있습니다."
+
+#~ msgid "The client is affected by a vulnerability for which a patch has been released,"
+#~ msgstr "이 클라이언트는 패치가 배포된 취약점의 영향을 받습니다."
+
+#~ msgid "Edit SCAP Content"
+#~ msgstr "SCAP 컨텐트 편집"
+
+#~ msgid "Edit Tailoring File"
+#~ msgstr "맞춤 설정 파일 편집"
+
+#~ msgid "Replace File (optional)"
+#~ msgstr "파일 바꾸기(선택 사항)"
+
+#~ msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was "
+#~ msgstr "책갈피를 사용한 경우, 책갈피가 이전에 사용된 이후 페이지가 다른 위치로 이동했을 수 있습니다. "
+
+#~ msgid "Edit Image Profile: '"
+#~ msgstr "이미지 프로파일 편집: '"
+
+#~ msgid "Edit Image Store: '"
+#~ msgstr "이미지 저장소 편집: '"
+
+#~ msgid " is queued"
+#~ msgstr " 이(가) 큐에 추가됨"
+
+#~ msgid " in progress"
+#~ msgstr " 진행 중"
+
+#~ msgid " is successful"
+#~ msgstr " 성공"
+
+#~ msgid " has failed"
+#~ msgstr " 실패"
+
+#~ msgid " Status"
+#~ msgstr " 상태"
+
+#~ msgid "schedule"
+#~ msgstr "일정"
+
+#~ msgid "successfully"
+#~ msgstr "성공"
+
+#~ msgid "Error when deleting the "
+#~ msgstr "다음 삭제 중 오류 발생: "
+
+#~ msgid "e.g., "
+#~ msgstr "예: "
+
+#~ msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. "
+#~ msgstr "이 시스템에 설치할 수 있는 프로그램 임시 수정(PTF)은 다음과 같습니다. "
+
+#~ msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. "
+#~ msgstr "이 시스템에 현재 설치된 프로그램 임시 수정(PTF)은 다음과 같습니다. "
+
+#~ msgid "${defaultChannelName}"
+#~ msgstr "${defaultChannelName}"
+
+#~ msgid "${this.getDefaultBase().name}"
+#~ msgstr "${this.getDefaultBase().name}"
+
+#~ msgid " (No system to disable)"
+#~ msgstr " (비활성화할 시스템 없음)"
+
+#~ msgid "HTTP Error code "
+#~ msgstr "HTTP 오류 코드 "
 
 #~ msgid "Delete project"
 #~ msgstr "프로젝트 삭제"
@@ -8130,29 +8401,6 @@ msgstr "HTTP 오류 코드 "
 #~ msgid "This is a hidden page used by developers, if you found it by accident, good job!"
 #~ msgstr "개발자들이 사용하는 숨겨진 페이지입니다. 이 페이지를 우연히 발견하셨다면 대단하시네요!"
 
-#~ msgid "Action has been successfully added to the action chain <link>\"{name}\"</link>."
-#~ msgstr "작업이 작업 체인 <link>\"{name}\"</link>에 추가되었습니다."
-
-#~ msgid "Multiple Group formulas detected. Only one formula for \"{name}\" can be used on each system!"
-#~ msgstr "여러 그룹 수식이 감지되었습니다. 각 시스템에서 \"{name}\"에 대한 1개의 수식만 사용할 수 있습니다."
-
-#~ msgid "No attestation report available. Schedule an execution to create one."
-#~ msgstr "인증 보고서가 없습니다. 생성하려면 실행을 예약하십시오."
-
-#~ msgid ""
-#~ "{total, plural,\n"
-#~ "            one {<dropdown></dropdown> of # page}\n"
-#~ "            other {<dropdown></dropdown> of # pages}\n"
-#~ "        }"
-#~ msgstr ""
-#~ "{total, plural,\n"
-#~ "            one {<dropdown></dropdown> / #페이지}\n"
-#~ "            other {<dropdown></dropdown> / #페이지}\n"
-#~ "        }"
-
-#~ msgid "e.g. \"0 15 2 ? * 7\""
-#~ msgstr "예: \"0 15 2 ? * 7\""
-
 #~ msgid ""
 #~ "Always use plural forms for numbers: {fooCount, plural,\n"
 #~ "            one {only one item}\n"
@@ -8163,42 +8411,6 @@ msgstr "HTTP 오류 코드 "
 #~ "            one {1개 항목}\n"
 #~ "            other {{fooCount}개 항목}\n"
 #~ "          }."
-
-#~ msgid "No hub is currently configured for this server. Refresh this page after configuring this server as a peripheral, to see the hub details"
-#~ msgstr "현재 이 서버에 구성된 허브가 없습니다. 허브 상세 정보를 확인하려면 이 서버를 주변기기로 구성한 후 이 페이지를 새로 고치십시오."
-
-#~ msgid "The following channel installations for \"{product}\" failed. Please check log files."
-#~ msgstr "\"{product}\"에 대한 다음 채널 설치에 실패했습니다. 로그 파일을 확인하십시오."
-
-#~ msgid "The client is affected by a vulnerability and we have a patch for it, but the channel(s) offering the patch are not assigned to the client."
-#~ msgstr "클라이언트가 취약점의 영향을 받으며 이에 대한 패치가 있지만, 패치를 제공하는 채널이 클라이언트에 할당되지 않았습니다."
-
-#~ msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch requires migrating the product to a newer version."
-#~ msgstr "클라이언트가 취약점의 영향을 받으며 이에 대한 패치가 있지만, 패치를 적용하려면 제품을 최신 버전으로 마이그레이션해야 합니다."
-
-#~ msgid "The client is affected by a vulnerability for which a patch has been released, but the patch can't be found in the relevant channels."
-#~ msgstr "클라이언트가 패치가 릴리스된 취약점의 영향을 받지만, 관련 채널에서 패치를 찾을 수 없습니다."
-
-#~ msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch will only update some of the vulnerable packages."
-#~ msgstr "클라이언트가 취약점의 영향을 받으며 이에 대한 패치가 있지만, 패치를 적용하면 취약한 패키지 중 일부만 업데이트됩니다."
-
-#~ msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was created. Use the top (or left) navigation bars to find the page you are looking for, and if you find the document be sure to update your bookmark."
-#~ msgstr "책갈피를 사용한 경우 책갈피가 생성된 후 해당 페이지가 다른 위치로 이동되었을 수 있습니다. 상단(또는 왼쪽)에 있는 탐색 모음을 사용하여 찾고 있는 페이지를 찾으십시오. 문서를 찾으면 책갈피를 업데이트해야 합니다."
-
-#~ msgid "Instance Details for \"{name}\""
-#~ msgstr "\"{name}\"용 인스턴스 세부 사항"
-
-#~ msgid "Url \"{url}\" is invalid"
-#~ msgstr "\"{url}\" URL이 잘못됨"
-
-#~ msgid "Playbook \"{name}\""
-#~ msgstr "\"{name}\" 플레이북"
-
-#~ msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. These packages are only meant to address a specific open issue. Please follow the instructions from customer support before proceeding with the installation."
-#~ msgstr "이 시스템에 설치할 수 있는 프로그램 임시 수정(PTF)은 다음과 같습니다. 이 패키지의 용도는 특정 미해결 문제를 해결하는 것입니다. 설치를 진행하기 전에 고객 지원팀의 안내를 따르십시오."
-
-#~ msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. These PTFs may be scheduled for removal by selecting them and clicking \"Remove PTF\" below. Please note that removing any non-obsolete PTF will result in the installation of the most recent versions of the packages that are part of the PTF."
-#~ msgstr "현재 이 시스템에는 다음 프로그램 임시 수정(PTF)이 설치되어 있습니다. 이러한 PTF를 선택하고 아래 \"PTF 제거\"를 클릭하여 제거를 예약할 수 있습니다. 유효한 PTF를 제거하면 해당 PTF에 포함된 패키지의 최신 버전이 설치됨에 유의하세요."
 
 #~ msgid "Toggle section visibility"
 #~ msgstr "섹션 표시 여부 전환"
@@ -8520,9 +8732,6 @@ msgstr "HTTP 오류 코드 "
 
 #~ msgid "This is a list of virtual networks which are configured to run on this host."
 #~ msgstr "이 호스트에서 실행하도록 구성된 가상 네트워크 목록입니다."
-
-#~ msgid "Autostart"
-#~ msgstr "자동 시작"
 
 #~ msgid "Bridge"
 #~ msgstr "브리지"
@@ -9026,9 +9235,6 @@ msgstr "HTTP 오류 코드 "
 
 #~ msgid "Organization name"
 #~ msgstr "조직 이름"
-
-#~ msgid "No schedules created."
-#~ msgstr "일정이 생성되지 않았습니다."
 
 #~ msgid "shortly"
 #~ msgstr "곧"
