@@ -84,9 +84,8 @@ public class SCCClientUtilTest extends MockObjectTestCase {
         } });
 
         // get reader
-        BufferedReader reader =
-                SCCClientUtils.getLoggingReader(uri, mockResponse, TEST_USER_NAME,
-                        System.getProperty("java.io.tmpdir"), false);
+        BufferedReader reader = SCCClientUtils.getLoggingReader(uri, mockResponse, TEST_USER_NAME,
+                        System.getProperty("java.io.tmpdir"));
 
         // expect to read fake data from reader
         assertEquals(expected, reader.readLine());

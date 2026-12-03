@@ -162,7 +162,6 @@ public class SaltTestCaseExtension extends TestCaseExtension implements BeforeEa
         }
 
         private void setupTemporaryConfiguration() {
-            SaltStateGeneratorService.INSTANCE.setSkipSetOwner(true);
             SaltStateGeneratorService.INSTANCE.setSuseManagerStatesFilesRoot(saltRoot.toAbsolutePath());
             ConfigChannelSaltManager.getInstance().setBaseDirPath(saltRoot.toAbsolutePath().toString());
             GlobalInstanceHolder.SALT_UTILS.setScriptsDir(saltRoot.resolve(SCRIPTS_DIR));
@@ -186,7 +185,6 @@ public class SaltTestCaseExtension extends TestCaseExtension implements BeforeEa
         }
 
         private static void restoreDefaultConfiguration() {
-            SaltStateGeneratorService.INSTANCE.setSkipSetOwner(false);
             SaltStateGeneratorService.INSTANCE.setSuseManagerStatesFilesRoot(Paths.get(SUMA_STATE_FILES_ROOT_PATH));
             ConfigChannelSaltManager.getInstance().setBaseDirPath(SUMA_STATE_FILES_ROOT_PATH);
             GlobalInstanceHolder.SALT_UTILS.setScriptsDir(Paths.get(SUMA_STATE_FILES_ROOT_PATH, SCRIPTS_DIR));

@@ -39,7 +39,6 @@ public class SCCConfigBuilder {
     private String password = null;
     private String uuid = null;
     private String loggingDir = SCCConfig.DEFAULT_LOGGING_DIR;
-    private boolean skipOwner = false;
     private Map<String, String> additionalHeaders = null;
     private List<Certificate> additionalCerts;
 
@@ -104,16 +103,6 @@ public class SCCConfigBuilder {
     }
 
     /**
-     * Option to skip file owner changes (only used during tests)
-     * @param skipOwnerIn flag to skip file owner changes
-     * @return the builder
-     */
-    public SCCConfigBuilder setSkipOwner(boolean skipOwnerIn) {
-        this.skipOwner = skipOwnerIn;
-        return this;
-    }
-
-    /**
      * Set the additional http headers to use
      * @param additionalHeadersIn map of headers
      * @return the builder
@@ -128,7 +117,6 @@ public class SCCConfigBuilder {
      * @return the resulting SCC config
      */
     public SCCConfig createSCCConfig() {
-        return new SCCConfig(url, username, password, uuid, loggingDir, skipOwner, additionalHeaders,
-                additionalCerts);
+        return new SCCConfig(url, username, password, uuid, loggingDir, additionalHeaders, additionalCerts);
     }
 }
