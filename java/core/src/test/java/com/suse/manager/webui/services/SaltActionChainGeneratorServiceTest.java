@@ -91,7 +91,6 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
 
         SaltActionChainGeneratorService service = new SaltActionChainGeneratorService();
         service.setSuseManagerStatesFilesRoot(stateFilesRoot);
-        service.setSkipSetOwner(true);
         service.createActionChainSLSFiles(actionChain, minionSummary1, states, Optional.empty());
 
         String fileContent = FileUtils
@@ -167,7 +166,6 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
 
         SaltActionChainGeneratorService service = new SaltActionChainGeneratorService();
         service.setSuseManagerStatesFilesRoot(stateFilesRoot);
-        service.setSkipSetOwner(true);
         service.createActionChainSLSFiles(actionChain, minionSummary1, states, Optional.empty());
 
         String fileContent = FileUtils
@@ -252,7 +250,6 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
 
         SaltActionChainGeneratorService service = new SaltActionChainGeneratorService();
         service.setSuseManagerStatesFilesRoot(stateFilesRoot);
-        service.setSkipSetOwner(true);
         service.createActionChainSLSFiles(actionChain, minionSummary1, states, Optional.empty());
 
         String fileContent = FileUtils
@@ -325,7 +322,6 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
 
         SaltActionChainGeneratorService service = new SaltActionChainGeneratorService();
         service.setSuseManagerStatesFilesRoot(stateFilesRoot);
-        service.setSkipSetOwner(true);
         service.createActionChainSLSFiles(actionChain, minionSummary1, states, Optional.empty());
 
         String fileContent = FileUtils
@@ -400,7 +396,6 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
 
         SaltActionChainGeneratorService service = new SaltActionChainGeneratorService();
         service.setSuseManagerStatesFilesRoot(stateFilesRoot);
-        service.setSkipSetOwner(true);
         service.createActionChainSLSFiles(actionChain, minionSummary1, states, Optional.empty());
 
         String fileContent = FileUtils
@@ -472,7 +467,6 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
         Path stateFilesRoot = Files.createTempDirectory("actionchaingentest");
         SaltActionChainGeneratorService service = new SaltActionChainGeneratorService();
         service.setSuseManagerStatesFilesRoot(stateFilesRoot);
-        service.setSkipSetOwner(true);
 
         List<SaltState> states = new ArrayList<>();
         states.add(new SaltModuleRun(
@@ -580,7 +574,6 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
 
         SaltActionChainGeneratorService service = new SaltActionChainGeneratorService();
         service.setSuseManagerStatesFilesRoot(stateFilesRoot);
-        service.setSkipSetOwner(true);
         service.createActionChainSLSFiles(actionChain, minionSummary1, states, Optional.empty());
 
         String fileContent = FileUtils
@@ -643,7 +636,6 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
 
         SaltActionChainGeneratorService service = new SaltActionChainGeneratorService();
         service.setSuseManagerStatesFilesRoot(statesFileRoot);
-        service.setSkipSetOwner(true);
 
         List<SaltState> states = new ArrayList<>();
         states.add(new SaltModuleRun(

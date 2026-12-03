@@ -33,13 +33,7 @@ import java.io.OutputStream;
 import java.io.Reader;
 import java.lang.reflect.Type;
 import java.net.URI;
-import java.nio.file.FileSystem;
-import java.nio.file.FileSystems;
-import java.nio.file.Files;
-import java.nio.file.LinkOption;
 import java.nio.file.Path;
-import java.nio.file.attribute.UserPrincipal;
-import java.nio.file.attribute.UserPrincipalLookupService;
 import java.util.List;
 import java.util.zip.GZIPInputStream;
 
@@ -81,12 +75,11 @@ public class SCCClientUtils {
      * @param response the HTTP response
      * @param user the user name
      * @param logDir where to save the log file
-     * @param setOwner false to skip owner setting
      * @return the logging reader
      * @throws IOException Signals that an I/O exception has occurred.
      */
-    public static BufferedReader getLoggingReader(URI requestUri, HttpResponse response,
-            String user, String logDir, boolean setOwner) throws IOException {
+    public static BufferedReader getLoggingReader(URI requestUri, HttpResponse response, String user, String logDir)
+        throws IOException {
         InputStream inputStream = null;
         try {
             if (response.getEntity() == null) {
@@ -106,22 +99,11 @@ public class SCCClientUtils {
             throw e;
         }
 
-        UserPrincipal tomcatUser = null;
-        UserPrincipal rootUser = null;
-        if (setOwner) {
-            FileSystem fileSystem = FileSystems.getDefault();
-            UserPrincipalLookupService service = fileSystem.getUserPrincipalLookupService();
-            tomcatUser = service.lookupPrincipalByName("tomcat");
-            rootUser = service.lookupPrincipalByName("root");
-        }
-
         File logDirFile = new File(logDir);
         if (!logDirFile.exists()) {
             FileUtils.forceMkdir(logDirFile);
             Path logDirPath = logDirFile.toPath();
-            if (setOwner && Files.getOwner(logDirPath, LinkOption.NOFOLLOW_LINKS).equals(rootUser)) {
-                Files.setOwner(logDirPath, tomcatUser);
-            }
+            com.redhat.rhn.common.util.FileUtils.modifyOwner(logDirPath, "root", "tomcat");
         }
 
         String logFilename = getLogFilename(requestUri, user);
@@ -130,9 +112,7 @@ public class SCCClientUtils {
             FileUtils.touch(logFile);
         }
         Path logPath = logFile.toPath();
-        if (setOwner && Files.getOwner(logPath, LinkOption.NOFOLLOW_LINKS).equals(rootUser)) {
-            Files.setOwner(logPath, tomcatUser);
-        }
+        com.redhat.rhn.common.util.FileUtils.modifyOwner(logPath, "root", "tomcat");
 
         OutputStream fileOutputStream = new FileOutputStream(logFile);
         TeeInputStream tis = new TeeInputStream(inputStream, fileOutputStream);

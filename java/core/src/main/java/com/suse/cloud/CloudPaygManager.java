@@ -168,8 +168,11 @@ public class CloudPaygManager {
      */
     protected boolean isSCCCredentials(SCCCredentials c) {
         try {
-            SCCClient scc = new SCCContentSyncSource(c)
-                    .getClient(ContentSyncManager.getUUID(), Paths.get(SCCConfig.DEFAULT_LOGGING_DIR), false);
+            SCCContentSyncSource contentSyncSource = new SCCContentSyncSource(c);
+
+            Path loggingDir = Paths.get(SCCConfig.DEFAULT_LOGGING_DIR);
+            SCCClient scc = contentSyncSource.getClient(ContentSyncManager.getUUID(), loggingDir);
+
             scc.listOrders();
         }
         catch (SCCClientException | ContentSyncSourceException e) {

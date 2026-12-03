@@ -19,6 +19,7 @@ package com.suse.manager.webui.services;
 import static com.suse.manager.webui.services.SaltConstants.SALT_FS_PREFIX;
 import static com.suse.manager.webui.services.SaltConstants.SUMA_STATE_FILES_ROOT_PATH;
 
+import com.redhat.rhn.common.util.FileUtils;
 import com.redhat.rhn.domain.action.ActionChain;
 import com.redhat.rhn.domain.server.MinionServerFactory;
 import com.redhat.rhn.domain.server.MinionSummary;
@@ -46,13 +47,9 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.Writer;
 import java.nio.file.DirectoryStream;
-import java.nio.file.FileSystem;
-import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.nio.file.attribute.UserPrincipal;
-import java.nio.file.attribute.UserPrincipalLookupService;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -92,7 +89,6 @@ public class SaltActionChainGeneratorService {
             Pattern.compile("(" + SALT_FS_PREFIX + "|topfn:\\s*)([a-zA-Z0-9_\\./]+)");
 
     private Path suseManagerStatesFilesRoot;
-    private boolean skipSetOwner;
 
     /**
      * Default constructor.
@@ -637,13 +633,6 @@ public class SaltActionChainGeneratorService {
     }
 
     /**
-     * @param skipSetOwenerIn to set
-     */
-    public void setSkipSetOwner(boolean skipSetOwenerIn) {
-        this.skipSetOwner = skipSetOwenerIn;
-    }
-
-    /**
      * Return the path of the action chain specific top file.
      * @param actionChainId - action chain id
      * @param applyHighstateActionId - the id of the apply highstate action
@@ -683,12 +672,7 @@ public class SaltActionChainGeneratorService {
         if (!Files.exists(targetDir)) {
             try {
                 Files.createDirectories(targetDir);
-                if (!skipSetOwner) {
-                    FileSystem fileSystem = FileSystems.getDefault();
-                    UserPrincipalLookupService service = fileSystem.getUserPrincipalLookupService();
-                    UserPrincipal tomcatUser = service.lookupPrincipalByName("tomcat");
-                    Files.setOwner(targetDir, tomcatUser);
-                }
+                FileUtils.setOwner(targetDir, "tomcat");
             }
             catch (IOException e) {
                 LOG.error("Could not create action chain directory {}", targetDir, e);

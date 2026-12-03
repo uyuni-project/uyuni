@@ -153,3 +153,6 @@ java.disable_remote_commands_from_ui = false
 
 # disable ChannelSyncFinished for a test
 java.notifications_type_disabled = ChannelSyncFinished
+
+# Skip setting ownership of files during test
+java.skip_set_owner = true

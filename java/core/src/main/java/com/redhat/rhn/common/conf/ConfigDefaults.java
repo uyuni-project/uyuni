@@ -454,6 +454,8 @@ public class ConfigDefaults {
     public static final String OIDC_JWT_AUDIENCE = "web.oidc.jwt.audience";
     public static final String OIDC_JWT_USERNAME_CLAIM = "web.oidc.jwt.username_claim";
 
+    public static final String SKIP_SET_OWNER = "java.skip_set_owner";
+
     /**
      * Returns true if OIDC authorization is enabled
      * @return true if OIDC authorization is enabled
@@ -1451,4 +1453,14 @@ public class ConfigDefaults {
         return Config.get().getString(SCAP_XCCDF_RESUME_XSL, DEFAULT_SCAP_XCCDF_RESUME_XSL);
     }
 
+
+    /**
+     * Check if logic handling filesystem objects should not attept to set the
+     * ownership of the files.
+     * @return {@code true} if the code should not modify the ownership of files
+     * and directories. {@code false} otherwise (default value).
+     */
+    public boolean isSkipSetOwner() {
+        return Config.get().getBoolean(SKIP_SET_OWNER, false);
+    }
 }

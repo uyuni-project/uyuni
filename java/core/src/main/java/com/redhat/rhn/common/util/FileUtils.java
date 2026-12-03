@@ -18,6 +18,7 @@
 package com.redhat.rhn.common.util;
 
 import com.redhat.rhn.common.RhnRuntimeException;
+import com.redhat.rhn.common.conf.ConfigDefaults;
 
 import org.apache.commons.collections.buffer.CircularFifoBuffer;
 import org.apache.logging.log4j.LogManager;
@@ -35,6 +36,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.nio.file.attribute.PosixFileAttributeView;
 import java.nio.file.attribute.PosixFilePermission;
+import java.nio.file.attribute.UserPrincipal;
 import java.nio.file.attribute.UserPrincipalLookupService;
 import java.util.Set;
 import java.util.stream.Stream;
@@ -90,24 +92,73 @@ public class FileUtils {
     }
 
     /**
-     * convenient method to set user/group and permissions of a file in one go.
+     * convenient method to set the owner of a path. This method is no-op if the property
+     * {@link ConfigDefaults#SKIP_SET_OWNER} is set in the configuration.
+     *
+     * @param path path to file
+     * @param user username
+     * @throws IOException when any of the file operations fail
+     */
+    public static void setOwner(Path path, String user) throws IOException {
+        // Do nothing if the setting the owner of files is disabled in the configuration (unit tests)
+        if (ConfigDefaults.get().isSkipSetOwner()) {
+            return;
+        }
+
+        var service = FileSystems.getDefault().getUserPrincipalLookupService();
+        UserPrincipal userPrincipal = service.lookupPrincipalByName(user);
+        if (!Files.getOwner(path, LinkOption.NOFOLLOW_LINKS).equals(userPrincipal)) {
+            Files.setOwner(path, userPrincipal);
+        }
+    }
+
+    /**
+     * convenient method to set user/group and permissions of a file in one go. This method is no-op if the property
+     * {@link ConfigDefaults#SKIP_SET_OWNER} is set in the configuration.
      *
      * @param path path to file
      * @param user username
      * @param group groupname
-     * @param permissions set of permissions
+     * @param perms set of permissions
      * @throws IOException when any of the file operations fail
      */
-    public static void setAttributes(Path path, String user, String group, Set<PosixFilePermission> permissions)
+    public static void setOwnerAndAttributes(Path path, String user, String group, Set<PosixFilePermission> perms)
             throws IOException {
-        PosixFileAttributeView view = Files.getFileAttributeView(
-            path, PosixFileAttributeView.class, LinkOption.NOFOLLOW_LINKS
-        );
+        // Do nothing if the setting the owner of files is disabled in the configuration (unit tests)
+        if (ConfigDefaults.get().isSkipSetOwner()) {
+            return;
+        }
+
+        var view = Files.getFileAttributeView(path, PosixFileAttributeView.class, LinkOption.NOFOLLOW_LINKS);
         UserPrincipalLookupService service = FileSystems.getDefault().getUserPrincipalLookupService();
 
         view.setOwner(service.lookupPrincipalByName(user));
         view.setGroup(service.lookupPrincipalByGroupName(group));
-        view.setPermissions(permissions);
+        view.setPermissions(perms);
+    }
+
+    /**
+     * Change the ownership of a path from the specified user to the target one. Nothing happens if the path
+     * does not belong to the {@code fromUser}. This method is no-op if the property
+     * {@link ConfigDefaults#SKIP_SET_OWNER} is set in the configuration.
+     * @param path path to the file
+     * @param fromUser the source user
+     * @param toUser the target user
+     * @throws IOException when any of the file operations fail
+     */
+    public static void modifyOwner(Path path, String fromUser, String toUser) throws IOException {
+        // Do nothing if the setting the owner of files is disabled in the configuration (unit tests)
+        if (ConfigDefaults.get().isSkipSetOwner()) {
+            return;
+        }
+
+        var service = FileSystems.getDefault().getUserPrincipalLookupService();
+
+        UserPrincipal sourceUserPrincipal = service.lookupPrincipalByName(fromUser);
+        if (Files.getOwner(path, LinkOption.NOFOLLOW_LINKS).equals(sourceUserPrincipal)) {
+            UserPrincipal targetUserPrincipal = service.lookupPrincipalByName(toUser);
+            Files.setOwner(path, targetUserPrincipal);
+        }
     }
 
     /**

@@ -97,17 +97,9 @@ public enum SaltStateGeneratorService {
     private static final Logger LOG = LogManager.getLogger(SaltStateGeneratorService.class);
 
     private Path suseManagerStatesFilesRoot;
-    private boolean skipSetOwner = false;
 
     SaltStateGeneratorService() {
         suseManagerStatesFilesRoot = Paths.get(SUMA_STATE_FILES_ROOT_PATH);
-    }
-
-    /**
-     * @param skip set skip set owner - used for testsuite
-     */
-    public void setSkipSetOwner(boolean skip) {
-        skipSetOwner = skip;
     }
 
     /**
@@ -509,18 +501,14 @@ public enum SaltStateGeneratorService {
     private void generateStateAssignmentFile(String fileName, List<String> stateNames, Path baseDir) {
         try {
             Files.createDirectories(baseDir);
-            if (!skipSetOwner) {
-                FileUtils.setAttributes(baseDir, "tomcat", "susemanager",
+            FileUtils.setOwnerAndAttributes(baseDir, "tomcat", "susemanager",
                         Set.of(OWNER_READ, OWNER_WRITE, OWNER_EXECUTE, GROUP_READ, GROUP_EXECUTE));
-            }
             Path filePath = baseDir.resolve(defaultExtension(fileName));
             com.suse.manager.webui.utils.SaltStateGenerator saltStateGenerator =
                     new com.suse.manager.webui.utils.SaltStateGenerator(filePath.toFile());
             saltStateGenerator.generate(new SaltConfigChannelState(stateNames));
-            if (!skipSetOwner) {
-                FileUtils.setAttributes(filePath, "tomcat", "susemanager",
-                        Set.of(OWNER_READ, OWNER_WRITE, GROUP_READ, GROUP_WRITE));
-            }
+            FileUtils.setOwnerAndAttributes(filePath, "tomcat", "susemanager",
+                    Set.of(OWNER_READ, OWNER_WRITE, GROUP_READ, GROUP_WRITE));
         }
         catch (IOException e) {
             LOG.error(e.getMessage(), e);
@@ -681,10 +669,8 @@ public enum SaltStateGeneratorService {
             for (Path serverSls : saltDirStream) {
                 Path target = tempCustomPath.resolve(serverSls.getFileName());
                 Files.copy(serverSls, target);
-                if (!skipSetOwner) {
-                    FileUtils.setAttributes(target, "tomcat", "susemanager",
-                        Set.of(OWNER_READ, OWNER_WRITE, GROUP_READ, GROUP_WRITE));
-                }
+                FileUtils.setOwnerAndAttributes(target, "tomcat", "susemanager",
+                    Set.of(OWNER_READ, OWNER_WRITE, GROUP_READ, GROUP_WRITE));
             }
         }
     }
@@ -699,10 +685,8 @@ public enum SaltStateGeneratorService {
         if (Files.exists(tempCustomPath)) {
             // this condition is needed only at setup time when there are no orgs yet
             Files.move(tempCustomPath, saltPath, StandardCopyOption.ATOMIC_MOVE);
-            if (!skipSetOwner) {
-                FileUtils.setAttributes(saltPath, "tomcat", "susemanager",
+            FileUtils.setOwnerAndAttributes(saltPath, "tomcat", "susemanager",
                 Set.of(OWNER_READ, OWNER_WRITE, OWNER_EXECUTE, GROUP_READ, GROUP_EXECUTE));
-        }
         }
     }
 }
