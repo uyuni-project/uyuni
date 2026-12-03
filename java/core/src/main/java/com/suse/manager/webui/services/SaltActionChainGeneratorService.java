@@ -36,6 +36,7 @@ import com.suse.manager.webui.utils.SaltStateGenerator;
 import com.suse.manager.webui.utils.SaltSystemReboot;
 import com.suse.manager.webui.utils.SaltTop;
 
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.logging.log4j.LogManager;
@@ -270,8 +271,10 @@ public class SaltActionChainGeneratorService {
             paramPillar.get("param_pkgs").stream()
                     .filter(entry -> entry.size() == 3)
                     .forEach(entry -> {
-                        // name arch version
-                        pkgInstalled.addPackageNameArchVersion(entry.get(0), entry.get(1), entry.get(2));
+                        // name arch version, the last two are empty if the package has no architecture or version
+                        String arch = StringUtils.defaultIfEmpty(entry.get(1), null);
+                        String version = StringUtils.defaultIfEmpty(entry.get(2), null);
+                        pkgInstalled.addPackageNameArchVersion(entry.get(0), arch, version);
                     });
             retState = pkgInstalled;
         }

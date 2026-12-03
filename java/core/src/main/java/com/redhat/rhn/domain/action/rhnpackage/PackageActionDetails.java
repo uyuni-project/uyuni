@@ -26,6 +26,7 @@ import com.redhat.rhn.domain.rhnpackage.PackageName;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import jakarta.persistence.Column;
@@ -115,6 +116,18 @@ public class PackageActionDetails extends BaseDomainHelper {
      */
     public PackageEvr getEvr() {
         return evr;
+    }
+
+    /**
+     * The package as the Salt package states take it: name, architecture and version. The architecture and
+     * the version are empty if the action does not set them.
+     * @return the name, the architecture and the version
+     */
+    public List<String> toSaltPackage() {
+        return List.of(
+                packageName.getName(),
+                arch == null ? "" : arch.toUniversalArchString(),
+                evr == null ? "" : evr.toUniversalEvrString());
     }
 
     /**

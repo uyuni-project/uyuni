@@ -18,9 +18,12 @@ import com.redhat.rhn.domain.action.ActionTypeEnum;
 import com.redhat.rhn.domain.rhnpackage.PackageArch;
 import com.redhat.rhn.domain.rhnpackage.PackageEvrFactory;
 import com.redhat.rhn.domain.rhnpackage.PackageFactory;
+import com.redhat.rhn.domain.rhnpackage.PackageType;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.manager.action.ActionChainManager;
 import com.redhat.rhn.taskomatic.TaskomaticApiException;
+
+import com.suse.manager.webui.services.SaltParameters;
 
 import org.apache.commons.lang3.StringUtils;
 
@@ -31,15 +34,18 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Step installing, removing or updating packages. Installing and removing use concrete package versions: the
- * Salt package states need name, architecture and version of every package. The latest mode takes names and an
- * optional architecture only.
+ * Step installing, removing or updating packages. Installing and removing take a package name and optionally
+ * an architecture and a version (with release and epoch); without them the package is installed or removed as
+ * it is, whatever its architecture or version. The latest mode takes names and an optional architecture only.
  * @param mode whether the packages are installed, removed or brought to their latest version
  * @param packages the packages, at least one
  */
 public record PackagesPayload(Mode mode, List<PackageItem> packages) implements StepPayload {
 
     public static final String TYPE = "packages";
+
+    private static final String DEB_SUFFIX = "-deb";
+    private static final String DUMMY_RELEASE = "X";
 
     /**
      * What the step does with the packages.
@@ -51,12 +57,12 @@ public record PackagesPayload(Mode mode, List<PackageItem> packages) implements 
     }
 
     /**
-     * A package, with a concrete version unless the step brings packages to their latest version.
+     * A package. The architecture and the version are optional; the latest mode takes no version.
      * @param name the package name
-     * @param arch the architecture label, e.g. x86_64 or amd64-deb; optional for the latest mode
-     * @param epoch the epoch, null for none
-     * @param version the version, null for the latest mode
-     * @param release the release, null for the latest mode
+     * @param arch the architecture label, e.g. x86_64 or amd64 (or amd64-deb), null for any
+     * @param epoch the epoch, null for none; needs a version
+     * @param version the version, null for any version
+     * @param release the release, null for none; needs a version
      */
     public record PackageItem(String name, String arch, String epoch, String version, String release) {
 
@@ -65,8 +71,8 @@ public record PackagesPayload(Mode mode, List<PackageItem> packages) implements 
          * @param name the package name
          * @param arch the architecture label, null or empty for none
          * @param epoch the epoch, null or empty for none
-         * @param version the version
-         * @param release the release
+         * @param version the version, null or empty for none
+         * @param release the release, null or empty for none
          */
         public PackageItem {
             if (StringUtils.isBlank(name)) {
@@ -74,16 +80,26 @@ public record PackagesPayload(Mode mode, List<PackageItem> packages) implements 
             }
             arch = StringUtils.isBlank(arch) ? null : arch;
             epoch = StringUtils.isBlank(epoch) ? null : epoch;
+            version = StringUtils.isBlank(version) ? null : version;
+            release = StringUtils.isBlank(release) ? null : release;
         }
 
-        private void requireVersion() {
-            if (arch == null || StringUtils.isBlank(version) || release == null) {
-                throw new IllegalArgumentException("Name, architecture, version and release of a package are required");
+        private void requireConsistentVersion() {
+            if (version == null && (epoch != null || release != null)) {
+                throw new IllegalArgumentException("The epoch and the release of a package need a version");
+            }
+        }
+
+        private void requireVersionForSaltMinion() {
+            // Installing a package that is there changes nothing, so only a concrete version can be an upgrade,
+            // which action chains handle in a chunk of its own.
+            if (version == null && SaltParameters.SALT_MINION_PACKAGES.contains(name)) {
+                throw new IllegalArgumentException("The package " + name + " needs a version to be installed");
             }
         }
 
         private void requireNoVersion() {
-            if (epoch != null || StringUtils.isNotBlank(version) || StringUtils.isNotBlank(release)) {
+            if (epoch != null || version != null || release != null) {
                 throw new IllegalArgumentException("Packages of a latest step must not have epoch, version or release");
             }
         }
@@ -100,18 +116,31 @@ public record PackagesPayload(Mode mode, List<PackageItem> packages) implements 
         private PackageArch lookupArch() {
             PackageArch packageArch = PackageFactory.lookupPackageArchByLabel(arch);
             if (packageArch == null) {
+                // Debian architectures are stored with a -deb suffix, but Salt and users write amd64
+                packageArch = PackageFactory.lookupPackageArchByLabel(arch + DEB_SUFFIX);
+            }
+            if (packageArch == null) {
                 throw new IllegalArgumentException("Unknown package architecture: " + arch);
             }
             return packageArch;
         }
 
         private Map<String, Long> toPackageMap() {
-            PackageArch packageArch = lookupArch();
-            return Map.of(
-                    "name_id", PackageFactory.lookupOrCreatePackageByName(name).getId(),
-                    "evr_id", PackageEvrFactory.lookupOrCreatePackageEvr(epoch, version, release,
-                            packageArch.getArchType().getPackageType()).getId(),
-                    "arch_id", packageArch.getId());
+            Map<String, Long> packageMap = new HashMap<>();
+            packageMap.put("name_id", PackageFactory.lookupOrCreatePackageByName(name).getId());
+            PackageArch packageArch = arch == null ? null : lookupArch();
+            if (packageArch != null) {
+                packageMap.put("arch_id", packageArch.getId());
+            }
+            if (version != null) {
+                // The package type is known from the architecture only; without it the version is looked up as
+                // an RPM version, which has the same epoch, version and release fields.
+                PackageType type = packageArch == null ? PackageType.RPM : packageArch.getArchType().getPackageType();
+                // a missing release is stored as the dummy release X, which is not sent to the minion
+                packageMap.put("evr_id", PackageEvrFactory.lookupOrCreatePackageEvr(epoch, version,
+                        release == null ? DUMMY_RELEASE : release, type).getId());
+            }
+            return packageMap;
         }
     }
 
@@ -128,7 +157,10 @@ public record PackagesPayload(Mode mode, List<PackageItem> packages) implements 
             throw new IllegalArgumentException("A package step needs at least one package");
         }
         packages = List.copyOf(packages);
-        packages.forEach(mode == Mode.LATEST ? PackageItem::requireNoVersion : PackageItem::requireVersion);
+        packages.forEach(mode == Mode.LATEST ? PackageItem::requireNoVersion : PackageItem::requireConsistentVersion);
+        if (mode == Mode.INSTALLED) {
+            packages.forEach(PackageItem::requireVersionForSaltMinion);
+        }
     }
 
     @Override

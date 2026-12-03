@@ -83,8 +83,8 @@ const StepFields = ({ step, index }: { step: FormStep; index: number }) => {
             required
             placeholder={
               step.mode === "latest"
-                ? t("One package per line: name [architecture]")
-                : t("One package per line: name architecture version release [epoch]")
+                ? t("One package per line: name[:arch]")
+                : t("One package per line: name[:arch] [[epoch:]version[ release]]")
             }
           />
         </>

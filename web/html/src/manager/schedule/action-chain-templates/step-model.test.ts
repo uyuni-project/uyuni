@@ -26,6 +26,9 @@ const steps: Step[] = [
     packages: [
       { name: "vim", arch: "x86_64", version: "9.1", release: "1.1" },
       { name: "libfoo", arch: "amd64-deb", version: "1.2-3", release: "0ubuntu1", epoch: "2" },
+      { name: "curl" },
+      { name: "wget", arch: "x86_64" },
+      { name: "git", version: "2.4" },
     ],
   },
 ];
@@ -49,11 +52,28 @@ describe("Action chain template steps", () => {
     expect(() => toStep({ ...emptyFormStep("apply_states"), pillar: "[1]" })).toThrow("must be a JSON object");
     expect(() => toStep({ ...emptyFormStep("script"), timeout: "0" })).toThrow("timeout");
     expect(() => toStep({ ...emptyFormStep("script"), timeout: "ten" })).toThrow("timeout");
-    expect(() => toStep({ ...emptyFormStep("packages"), packages: "vim x86_64 9.1" })).toThrow("Package line 1");
+    expect(() => toStep({ ...emptyFormStep("packages"), packages: "vim 9.1 1.1 extra" })).toThrow("Package line 1");
+    expect(() => toStep({ ...emptyFormStep("packages"), packages: ":x86_64" })).toThrow("Package line 1");
+    expect(() => toStep({ ...emptyFormStep("packages"), packages: "vim:" })).toThrow("Package line 1");
+  });
+
+  test("parses package lines with optional architecture, epoch, version and release", () => {
+    const parse = (packages: string) => {
+      const step = toStep({ ...emptyFormStep("packages"), mode: "installed", packages });
+      return step.type === "packages" ? step.packages : [];
+    };
+
+    expect(parse("vim\ncurl:x86_64\ngit 2.4\ngit:x86_64 2.4 1.1\nlibfoo 2:1.2-3 0ubuntu1")).toEqual([
+      { name: "vim" },
+      { name: "curl", arch: "x86_64" },
+      { name: "git", version: "2.4" },
+      { name: "git", arch: "x86_64", version: "2.4", release: "1.1" },
+      { name: "libfoo", epoch: "2", version: "1.2-3", release: "0ubuntu1" },
+    ]);
   });
 
   test("converts the latest package mode with optional architectures", () => {
-    const latest = { ...emptyFormStep("packages"), mode: "latest" as const, packages: "vim\ncurl x86_64\n" };
+    const latest = { ...emptyFormStep("packages"), mode: "latest" as const, packages: "vim\ncurl:x86_64\n" };
 
     const step = toStep(latest);
 
@@ -62,9 +82,9 @@ describe("Action chain template steps", () => {
       mode: "latest",
       packages: [{ name: "vim" }, { name: "curl", arch: "x86_64" }],
     });
-    expect(toFormStep(step)).toEqual({ ...latest, packages: "vim\ncurl x86_64" });
+    expect(toFormStep(step)).toEqual({ ...latest, packages: "vim\ncurl:x86_64" });
     expect(describeStep(step)).toBe("Install or update packages to the latest version: vim, curl");
-    expect(() => toStep({ ...latest, packages: "vim x86_64 1.0" })).toThrow("expected name and optional architecture");
+    expect(() => toStep({ ...latest, packages: "vim 1.0" })).toThrow("expected name and optional architecture");
   });
 
   test("detects steps in different transactional modes without a reboot in between", () => {
@@ -82,7 +102,7 @@ describe("Action chain template steps", () => {
 
   test("describes steps", () => {
     expect(describeStep(steps[0])).toBe("Apply states: certs, motd");
-    expect(describeStep(steps[4])).toBe("Remove packages: vim, libfoo");
+    expect(describeStep(steps[4])).toBe("Remove packages: vim, libfoo, curl, wget, git");
     expect(describeStep(steps[3])).toBe("Reboot");
   });
 });
