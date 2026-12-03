@@ -32,6 +32,7 @@ import com.redhat.rhn.domain.action.ActionChainFactory;
 import com.redhat.rhn.domain.action.ActionFactory;
 import com.redhat.rhn.domain.action.ansible.PlaybookAction;
 import com.redhat.rhn.domain.action.ansible.PlaybookActionDetails;
+import com.redhat.rhn.domain.action.rhnpackage.PackageAction;
 import com.redhat.rhn.domain.action.script.ScriptActionDetails;
 import com.redhat.rhn.domain.action.script.ScriptRunAction;
 import com.redhat.rhn.domain.errata.Errata;
@@ -110,6 +111,25 @@ public class ActionChainManagerTest extends JMockBaseTestCaseWithUser {
             assertNotNull(retrievedAction);
             assertEquals(action, retrievedAction);
         }
+    }
+
+    @Test
+    public void testSchedulePackageVerifyInActionChain() throws Exception {
+        user.addPermanentRole(RoleFactory.ORG_ADMIN);
+        Server server = ServerFactoryTest.createTestServer(user, true);
+        Package p = PackageTest.createTestPackage(user.getOrg());
+        Map<String, Long> packageMap = new HashMap<>();
+        packageMap.put("name_id", p.getPackageName().getId());
+        packageMap.put("evr_id", p.getPackageEvr().getId());
+        packageMap.put("arch_id", p.getPackageArch().getId());
+        ActionChain chain = ActionChainFactory.createActionChain(TestUtils.randomString(), user);
+
+        PackageAction verify = ActionChainManager.schedulePackageVerify(
+                user, server, singletonList(packageMap), new Date(), chain);
+
+        assertNotNull(verify.getId());
+        assertEquals(1, chain.getEntries().size());
+        assertEquals(verify, chain.getEntries().iterator().next().getAction());
     }
 
     @Test

@@ -24,6 +24,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.redhat.rhn.domain.action.ActionFactoryTest;
 import com.redhat.rhn.domain.action.ActionTypeEnum;
 import com.redhat.rhn.domain.action.channel.SubscribeChannelsAction;
+import com.redhat.rhn.domain.action.salt.ApplyStatesAction;
 import com.redhat.rhn.domain.action.server.ServerAction;
 import com.redhat.rhn.domain.rhnpackage.PackageArch;
 import com.redhat.rhn.domain.rhnpackage.PackageEvr;
@@ -33,6 +34,7 @@ import com.redhat.rhn.domain.server.InstalledPackage;
 import com.redhat.rhn.domain.server.MinionServer;
 import com.redhat.rhn.domain.server.MinionServerFactoryTest;
 import com.redhat.rhn.domain.server.TransactionalMode;
+import com.redhat.rhn.manager.action.ActionManager;
 import com.redhat.rhn.testing.BaseTestCaseWithUser;
 import com.redhat.rhn.testing.TestUtils;
 
@@ -257,5 +259,22 @@ public class SaltUtilsTest extends BaseTestCaseWithUser {
 
         assertTrue(serverAction.isStatusFailed());
         assertTrue(serverAction.getResultMsg().contains("Failed to apply state"));
+    }
+
+    /**
+     * A state of an action chain whose requisite failed returns no changes, so its result is null.
+     */
+    @Test
+    public void testUpdateServerActionForApplyStatesWithoutResult() throws Exception {
+        MinionServer minion = MinionServerFactoryTest.createTestMinionServer(user);
+        ApplyStatesAction action = ActionManager.scheduleApplyStates(user, List.of(minion.getId()),
+                List.of("mystate"), new Date());
+        ServerAction serverAction = action.getServerActions().iterator().next();
+
+        new SaltUtils(null, null).updateServerAction(serverAction, -1L, false, "test-jid-requisite",
+                null, Optional.of(Xor.right("state.apply")), new Date());
+
+        assertTrue(serverAction.isStatusFailed());
+        assertEquals("Failed to apply state(s): [mystate]", serverAction.getResultMsg());
     }
 }

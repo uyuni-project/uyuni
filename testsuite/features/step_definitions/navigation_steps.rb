@@ -1448,7 +1448,7 @@ end
 
 Given(/^"([^"]*)" is not already registered$/) do |host|
   system_name = get_system_name(host)
-  pending if $api_test.system.search_by_name(system_name).any?
+  skip_this_scenario if $api_test.system.search_by_name(system_name).any?
 end
 
 When(/^I drag the ranking item "([^"]*)" below "([^"]*)"$/) do |item, target|

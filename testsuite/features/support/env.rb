@@ -97,7 +97,7 @@ end
 # NOT support wait: 0 / wait: false: it requires wait > 0, and a 0 maps to Playwright's "disable
 # timeout" which means wait forever. Never use wait: 0 with the Playwright driver - use this instead.
 IMMEDIATE_WAIT = ENV['IMMEDIATE_WAIT'] ? ENV['IMMEDIATE_WAIT'].to_i : 1
-$is_cloud_provider = ENV['PROVIDER'].include? 'aws'
+$is_cloud_provider = ENV['PROVIDER'].match?(/aws|azure/)
 $is_gh_validation = ENV['PROVIDER'].include? 'podman'
 $is_containerized_server = %w[k3s podman rke2].include? ENV.fetch('CONTAINER_RUNTIME', '')
 $is_rke2 = ENV.fetch('CONTAINER_RUNTIME', '').include? 'rke2'
@@ -345,6 +345,9 @@ After('@install_mlm_on_rke2') do |scenario|
   localhost = get_target('localhost')
   localhost.run("sed -i '/^export UYUNI_NOT_INSTALLED=/d' #{bashrc_file}")
   localhost.run("echo 'export UYUNI_NOT_INSTALLED=false' >> #{bashrc_file}")
+
+  # The server node was created before the install, as not deployed: rebuild it now that MLM runs in the pod.
+  get_target('server', refresh: true)
 end
 
 # get the Cobbler log output when it fails

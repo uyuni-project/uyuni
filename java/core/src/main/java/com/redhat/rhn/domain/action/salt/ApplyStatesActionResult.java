@@ -151,9 +151,12 @@ public class ApplyStatesActionResult implements Serializable {
         try {
             @SuppressWarnings("unchecked")
             Map<String, Map<String, Object>> payload = YamlHelper.loadAs(getOutputContents(), Map.class);
-            payload.entrySet().forEach(e -> result.add(new StateResult(e)));
+            // an action that never ran (e.g. a failed requisite) has no output
+            if (payload != null) {
+                payload.entrySet().forEach(e -> result.add(new StateResult(e)));
+            }
         }
-        catch (ConstructorException ce) {
+        catch (ConstructorException | ClassCastException ce) {
             return Optional.empty();
         }
         return Optional.of(result);

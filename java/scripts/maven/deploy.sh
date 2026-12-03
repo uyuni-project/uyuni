@@ -357,7 +357,8 @@ deploy_backend() {
     print_detailed "  Webapp found: $SOURCE_WEBAPP_DIR"
 
     print "Deploying webapp on Tomcat and Taskomatic..."
-    deploy_directory "$SOURCE_WEBAPP_DIR" "$TARGET_DIR" "--delete --exclude=log4j2.xml"
+    # the build can leave jars with mode 600, which Tomcat cannot read; make everything world-readable
+    deploy_directory "$SOURCE_WEBAPP_DIR" "$TARGET_DIR" "--delete --exclude=log4j2.xml --chmod=u+rwX,go+rX"
 
     print "Linking branding jar..."
     deploy_execute mv "${TARGET_DIR}/WEB-INF/lib/branding-${BRANDING_VERSION}.jar" /usr/share/rhn/lib/java-branding.jar
@@ -410,12 +411,12 @@ deploy_salt() {
 restart_services() {
     if [ "$RESTART_TOMCAT" = true ]; then
         print "Launching Tomcat restart..."
-        deploy_execute nohup rctomcat restart
+        deploy_execute nohup systemctl restart tomcat.service
     fi
 
     if [ "$RESTART_TASKOMATIC" = true ]; then
         print "Launching Taskomatic restart..."
-        deploy_execute nohup rctaskomatic restart
+        deploy_execute nohup systemctl restart taskomatic.service
     fi
 }
 

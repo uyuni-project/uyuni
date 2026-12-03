@@ -7,7 +7,7 @@ inherit_from: .rubocop_todo.yml
 AllCops:
   EnabledByDefault: true
   SuggestExtensions: false
-  TargetRubyVersion: 3.3
+  TargetRubyVersion: 4.0
 
 Style/MissingElse:
   Enabled: false
@@ -97,6 +97,9 @@ Style/FrozenStringLiteralComment:
 Style/GlobalVars:
   Enabled: false
 
+Style/OneClassPerFile:
+  Enabled: false
+
 Style/RedundantBegin:
   Enabled: false
 
@@ -110,6 +113,9 @@ Style/MethodCallWithArgsParentheses:
   Enabled: false
 
 Style/ModuleFunction:
+  Enabled: false
+
+Style/HashLookupMethod:
   Enabled: false
 
 Style/HashSyntax:
