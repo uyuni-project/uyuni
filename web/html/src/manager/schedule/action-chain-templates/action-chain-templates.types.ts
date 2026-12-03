@@ -8,12 +8,13 @@
 
 export type PackageItem = {
   name: string;
-  /** Required unless the mode is latest */
+  /** Any architecture if missing */
   arch?: string;
+  /** Needs a version */
   epoch?: string;
-  /** Not used in the latest mode */
+  /** Any version if missing; not used in the latest mode */
   version?: string;
-  /** Not used in the latest mode */
+  /** Needs a version; not used in the latest mode */
   release?: string;
 };
 

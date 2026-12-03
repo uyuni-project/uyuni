@@ -29,12 +29,16 @@ import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplateFactory;
 import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplateStep;
 import com.redhat.rhn.domain.action.rhnpackage.PackageAction;
 import com.redhat.rhn.domain.action.rhnpackage.PackageActionDetails;
+import com.redhat.rhn.domain.action.rhnpackage.PackageRemoveAction;
+import com.redhat.rhn.domain.action.rhnpackage.PackageUpdateAction;
 import com.redhat.rhn.domain.action.salt.ApplyStatesAction;
 import com.redhat.rhn.domain.action.salt.ApplyStatesActionDetails;
 import com.redhat.rhn.domain.action.script.ScriptRunAction;
 import com.redhat.rhn.domain.server.MinionServer;
 import com.redhat.rhn.domain.server.MinionServerFactoryTest;
+import com.redhat.rhn.domain.server.MinionSummary;
 import com.redhat.rhn.manager.action.ActionChainManager;
+import com.redhat.rhn.manager.action.ActionManager;
 import com.redhat.rhn.manager.action.chaintemplate.PackagesPayload.Mode;
 import com.redhat.rhn.manager.action.chaintemplate.PackagesPayload.PackageItem;
 import com.redhat.rhn.manager.system.SystemManager;
@@ -50,6 +54,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * Tests for the action chain template step payloads.
@@ -121,11 +126,21 @@ public class StepPayloadsTest extends BaseTestCaseWithUser {
         assertThrows(IllegalArgumentException.class, () -> new PackagesPayload(Mode.REMOVED, List.of()));
         assertThrows(IllegalArgumentException.class, () -> new PackagesPayload(null, List.of(RPM)));
         assertThrows(IllegalArgumentException.class, () -> new PackageItem(" ", null, null, null, null));
-        assertThrows(IllegalArgumentException.class,
-                () -> new PackagesPayload(Mode.INSTALLED, List.of(new PackageItem("name", null, null, "1.0", "1"))));
+        // the architecture, the version and the release are optional, a release and an epoch need a version
+        new PackagesPayload(Mode.INSTALLED, List.of(new PackageItem("name", null, null, "1.0", "1"),
+                new PackageItem("other", "x86_64", null, null, null),
+                new PackageItem("third", null, "1", "1.0", null)));
+        new PackagesPayload(Mode.REMOVED, List.of(new PackageItem("name", null, null, null, null)));
         assertThrows(IllegalArgumentException.class,
                 () -> new PackagesPayload(Mode.REMOVED, List.of(new PackageItem("name", "x86_64", null, "", "1"))));
+        assertThrows(IllegalArgumentException.class,
+                () -> new PackagesPayload(Mode.INSTALLED, List.of(new PackageItem("name", null, "1", null, null))));
         assertNull(new PackageItem("name", "x86_64", "", "1.0", "1").epoch());
+        assertNull(new PackageItem("name", "x86_64", null, " ", null).version());
+        // an installed salt minion package stays as it is, so only a version can upgrade it
+        assertThrows(IllegalArgumentException.class,
+                () -> new PackagesPayload(Mode.INSTALLED, List.of(new PackageItem("salt", null, null, null, null))));
+        new PackagesPayload(Mode.REMOVED, List.of(new PackageItem("salt", null, null, null, null)));
         assertNull(new PackageItem("name", " ", null, null, null).arch());
         // a latest step takes names and optional architectures only
         new PackagesPayload(Mode.LATEST, List.of(new PackageItem("name", null, null, null, null),
@@ -217,6 +232,51 @@ public class StepPayloadsTest extends BaseTestCaseWithUser {
         assertNull(details.getEvr().getEpoch());
         assertEquals("1.0", details.getEvr().getVersion());
         assertEquals("1", details.getEvr().getRelease());
+    }
+
+    @Test
+    public void testSchedulePackagesWithoutArchitectureAndVersion() throws Exception {
+        MinionServer minion = MinionServerFactoryTest.createTestMinionServer(user);
+        ActionChain chain = createChain();
+
+        Action install = new PackagesPayload(Mode.INSTALLED, List.of(new PackageItem("vim", null, null, null, null),
+                new PackageItem("curl", "amd64", null, "8.0", null),
+                new PackageItem("git", "x86_64", null, null, null)))
+                .schedule(user, List.of(minion.getId()), new Date(), chain).iterator().next();
+        HibernateFactory.getSession().flush();
+        HibernateFactory.getSession().clear();
+
+        Map<String, PackageActionDetails> details = ((PackageAction) ActionFactory.lookupById(install.getId()))
+                .getDetails().stream().collect(Collectors.toMap(d -> d.getPackageName().getName(), d -> d));
+        assertNull(details.get("vim").getArch());
+        assertNull(details.get("vim").getEvr());
+        assertEquals(List.of("vim", "", ""), details.get("vim").toSaltPackage());
+        // a missing release is stored as the dummy release
+        assertEquals("X", details.get("curl").getEvr().getRelease());
+        assertEquals(List.of("curl", "amd64", "8.0"), details.get("curl").toSaltPackage());
+        assertEquals(List.of("git", "x86_64", ""), details.get("git").toSaltPackage());
+        assertNull(details.get("git").getEvr());
+
+        // the Salt calls and the history of the action cope with the missing values
+        PackageUpdateAction updateAction = (PackageUpdateAction) ActionFactory.lookupById(install.getId());
+        assertEquals(1, updateAction.getSaltCalls(List.of(new MinionSummary(minion))).size());
+        assertTrue(updateAction.getHistoryDetails(minion, user).contains("<li>vim</li>"));
+        assertEquals(List.of("vim"), ActionManager.getPackageList(install.getId(), null).stream()
+                .map(row -> (String) row.get("nvre")).filter(nvre -> nvre.startsWith("vim")).toList());
+        assertEquals(3, ActionManager.getPackageList(install.getId(), null).size());
+    }
+
+    @Test
+    public void testScheduleRemoveWithoutArchitectureAndVersion() throws Exception {
+        MinionServer minion = MinionServerFactoryTest.createTestMinionServer(user);
+
+        Action remove = new PackagesPayload(Mode.REMOVED, List.of(new PackageItem("vim", null, null, null, null)))
+                .schedule(user, List.of(minion.getId()), new Date(), createChain()).iterator().next();
+        HibernateFactory.getSession().flush();
+        HibernateFactory.getSession().clear();
+
+        PackageRemoveAction removeAction = (PackageRemoveAction) ActionFactory.lookupById(remove.getId());
+        assertEquals(1, removeAction.getSaltCalls(List.of(new MinionSummary(minion))).size());
     }
 
     @Test
