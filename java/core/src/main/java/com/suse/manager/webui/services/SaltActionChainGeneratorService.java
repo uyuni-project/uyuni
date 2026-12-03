@@ -55,6 +55,7 @@ import java.nio.file.Paths;
 import java.nio.file.attribute.UserPrincipal;
 import java.nio.file.attribute.UserPrincipalLookupService;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.LinkedList;
@@ -80,6 +81,7 @@ public class SaltActionChainGeneratorService {
     public static final String ACTION_STATE_ID_PREFIX = "mgr_actionchain_";
     public static final String ACTION_STATE_ID_ACTION_PREFIX = "_action_";
     public static final String ACTION_STATE_ID_CHUNK_PREFIX = "_chunk_";
+    private static final String CHECK_SALT_UPGRADE_STATE_ID = "check_salt_upgrade";
     public static final String ACTIONCHAIN_SLS_FOLDER = "actionchains";
 
     private static final String ACTIONCHAIN_SLS_FILE_PREFIX = "actionchain_";
@@ -290,6 +292,13 @@ public class SaltActionChainGeneratorService {
             }
             retState = patchInstalled;
         }
+        else if (mods.isPresent() && saltUpdateByLatestState(moduleRun).isPresent()) {
+            // the packages have no version to check, so apply the state again to finish an interrupted update
+            Map<String, ?> args = Collections.singletonMap("mods",
+                    List.of(saltUpdateByLatestState(moduleRun).orElseThrow()));
+            retState = new SaltModuleRun(CHECK_SALT_UPGRADE_STATE_ID, moduleRun.getName(), 0L, args,
+                    moduleRun.getKwargs());
+        }
         return retState;
     }
 
@@ -327,8 +336,9 @@ public class SaltActionChainGeneratorService {
                 if (moduleRun.getKwargs() != null) {
                     Map<String, List<List<String>>> paramPillar =
                             (Map<String, List<List<String>>>) moduleRun.getKwargs().get("pillar");
+                    // without a version nothing is updated, as the installed package is already there
                     if (paramPillar.get("param_pkgs").stream()
-                            .filter(e -> !e.isEmpty())
+                            .filter(e -> !e.isEmpty() && (e.size() < 3 || !e.get(2).isEmpty()))
                             .map(e -> e.get(0)).anyMatch(SaltParameters.SALT_MINION_PACKAGES::contains)) {
                         return true;
                     }
@@ -343,8 +353,32 @@ public class SaltActionChainGeneratorService {
                     }
                 }
             }
+            else if (mods.isPresent() && saltUpdateByLatestState(moduleRun).isPresent()) {
+                return true;
+            }
         }
         return false;
+    }
+
+    /**
+     * Find the state that brings the salt minion to its latest version: the state "update-salt", or the state
+     * installing the latest version of packages including a salt minion package.
+     */
+    private Optional<String> saltUpdateByLatestState(SaltModuleRun moduleRun) {
+        List<String> mods = getModsString(moduleRun).map(m -> Arrays.asList(m.split(","))).orElse(List.of());
+        if (mods.contains(SaltParameters.UPDATE_SALT)) {
+            return Optional.of(SaltParameters.UPDATE_SALT);
+        }
+        if (mods.contains(SaltParameters.PACKAGES_PKGLATEST) && moduleRun.getKwargs() != null) {
+            Map<String, List<List<String>>> paramPillar =
+                    (Map<String, List<List<String>>>) moduleRun.getKwargs().get("pillar");
+            if (paramPillar.get(SaltParameters.PARAM_PKGS).stream()
+                    .filter(e -> !e.isEmpty())
+                    .map(e -> e.get(0)).anyMatch(SaltParameters.SALT_MINION_PACKAGES::contains)) {
+                return Optional.of(SaltParameters.PACKAGES_PKGLATEST);
+            }
+        }
+        return Optional.empty();
     }
 
     private boolean isRebootAction(SaltState state) {

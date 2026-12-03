@@ -30,6 +30,7 @@ public class SaltParameters {
     public static final String PACKAGES_PATCHDOWNLOAD = "packages.patchdownload";
     public static final String PACKAGES_PKGREMOVE = "packages.pkgremove";
     public static final String PACKAGES_PKGLOCK = "packages.pkglock";
+    public static final String UPDATE_SALT = "update-salt";
     public static final String CONFIG_DEPLOY_FILES = "configuration.deploy_files";
     public static final String CONFIG_DIFF_FILES = "configuration.diff_files";
     public static final String PARAM_PKGS = "param_pkgs";
