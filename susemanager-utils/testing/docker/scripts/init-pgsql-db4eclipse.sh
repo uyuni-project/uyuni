@@ -6,6 +6,17 @@
 
 set -e
 
+# A container that is started again (restart policy, docker restart, reboot of the host) has its database
+# already. The initialization below cannot run a second time: the schema build finds the copy of the first
+# run in /tmp/schema and fails, and the test organization would be created again. Only start PostgreSQL.
+INITIALIZED_MARKER=/var/lib/pgsql/data/.db4eclipse-initialized
+if [ -f "$INITIALIZED_MARKER" ]; then
+    echo "The database is initialized already, starting PostgreSQL"
+    # the PostgreSQL of the former run is gone, its pid file would only be in the way
+    rm -f /var/lib/pgsql/data/postmaster.pid
+    exec su - postgres -c '/usr/lib/postgresql/bin/postgres -D /var/lib/pgsql/data'
+fi
+
 # Check if the schema package is using the new directory structure, otherwise the upgrade files are in the old
 # place and so we need a symlink to make the schema upgrade script able to pick them up
 if [ ! -d /usr/share/susemanager/db ]; then
@@ -86,6 +97,8 @@ if ! /manager/schema/spacewalk/spacewalk-schema-upgrade -y --reportdb; then
     su - postgres -c "/usr/lib/postgresql/bin/pg_ctl -D /var/lib/pgsql/data stop" ||:
     exit 1
 fi
+
+su - postgres -c "touch $INITIALIZED_MARKER"
 
 su - postgres -c "/usr/lib/postgresql/bin/pg_ctl -D /var/lib/pgsql/data stop" ||:
 su - postgres -c '/usr/lib/postgresql/bin/postgres -D /var/lib/pgsql/data'
