@@ -1,6 +1,6 @@
 ---
 name: struts-to-react
-description: Migrate one Struts form or detail page (a `*.do` URL) to a Spark controller plus React page, including RBAC schema, removal of the old Struts code, tests, Cucumber updates and changelogs. Use when the user gives a legacy page URL such as /rhn/account/UserDetails.do and asks to migrate it. Supports form and read-only detail pages only; list (rhn:list) and tabbed pages are out of scope.
+description: Migrate one Struts form or detail page (a `*.do` URL) to a Spark controller plus React page, including RBAC schema, removal of the old Struts code, tests, Cucumber updates and changelogs. Use when the user gives a legacy page URL such as /rhn/account/UserDetails.do and asks to migrate it. Supports form and read-only detail pages, and one tab of a tabbed page at a time (see TABBED_PAGES.md); list (rhn:list) pages and wizards are out of scope.
 disable-model-invocation: true
 argument-hint: "[/rhn/path/Page.do]"
 allowed-tools: Read Grep Glob Edit Write Bash(npm *) Bash(npx *) Bash(mvn *) Bash(git status*) Bash(git diff*) Bash(reuse lint*)
@@ -29,8 +29,8 @@ Never ask "is the plan ok" in text: present it with ExitPlanMode.
 ### 1. Explore (read-only)
 1. Find the mapping: `grep -n 'path="/<dir>/<Page>"' java/webapp/src/main/webapp/WEB-INF/struts-config.xml` (GET action and the `...Submit` POST action, form bean, forwards, `acls` property).
 2. Read the action classes, JSP, included `.jspf` fragments, form bean definition, validation XSD (`validation/<formName>.xsd`), and any helper (`*ActionHelper`).
-3. **Scope gate:** if the page uses `rhn:list`/`rhn:listdisplay` tables, tabs with sub-pages, or wizard flows, stop and tell the user it is out of scope.
-4. Find every reference to the URL: `grep -rn '<Page>.do\|<path>' java/core/src java/webapp web/html/src testsuite schema` (menu in `MenuTree.java` + `MenuTreeTest`, `header.jsp`, other JSPs/actions/forwards, `nav/*.xml`, RBAC data in `schema/spacewalk/common/data/endpoint*.sql`, acceptance features). Links from already-migrated sibling pages must point to the new URL; drop query parameters and JSON fields that only existed for the old URL (e.g. `?uid=`).
+3. **Scope gate:** if the page uses `rhn:list`/`rhn:listdisplay` tables or wizard flows, stop and tell the user it is out of scope. If the URL is a tab of a navigation tree (`java/webapp/src/main/webapp/WEB-INF/nav/*.xml`), read [TABBED_PAGES.md](TABBED_PAGES.md) and follow it in addition to this file; migrate only that one tab.
+4. Find every reference to the URL: `grep -rn '<Page>.do\|<path>' java/core/src java/webapp web/html/src testsuite schema` (menu in `MenuTree.java` + `MenuTreeTest`, `header.jsp`, other JSPs/actions/forwards, `nav/*.xml`, shared React links such as `web/html/src/components/links.tsx`, RBAC data in `schema/spacewalk/common/data/endpoint*.sql`, acceptance features). Also check the `StringResource_en_US.xml` message sources, which can contain links to the old URL. Links from already-migrated sibling pages must point to the new URL; drop query parameters and JSON fields that only existed for the old URL (e.g. `?uid=`).
 5. **Shared code and sibling pages:** for every action class/JSP/fragment/form bean/XSD the page uses, grep for other users (other `<action>` mappings in `struts-config.xml` with the same `type`, `name` or validation XSD, JSP includes, Java references). Group them into: the target page, other legacy pages (e.g. `/users/EditAddress.do` uses the same actions as `/account/EditAddress.do`), and non-page code (helpers, tests).
    - If other legacy pages use the same code, **stop and ask the user** (`AskUserQuestion`): list each sibling URL and the shared classes, with the options "migrate them too (same plan)" and "migrate only the target page, keep the shared code". Wait for the reply before continuing the exploration or writing the plan. Apply the scope gate (step 3) to every sibling the user adds.
    - Never delete code that a page still on Struts uses. Delete shared code only once every page using it is migrated. If siblings stay on Struts, list the kept shared code and those pages, and why, in the plan.
@@ -55,7 +55,8 @@ Note that specs may use wrong paths: the Java sources are under `java/core/src/m
 - Gson with `serializeNulls()`, plus `ECMAScriptDateAdapter` only if the payload has `Date` fields; beans for request/response; return `ResultJson.success(data, messages)` / `ResultJson.error(messages)`.
 - Jade template: copy `server-settings.jade`, change the element id, page key and renderer arguments.
 - Register in `java/core/src/main/java/com/suse/manager/webui/Router.java`.
-- If the old action redirected to another page with a success message, use `FlashScopeHelper`: the POST calls `FlashScopeHelper.flash(request, message)` and returns `ResultJson.successMessage(message)`; the target controller adds `FlashScopeHelper.flash(request)` to the jade model as `flashMessage`. If the target page is not migrated, ask the user how to show the message.
+- For a tab page, the header is rendered in jade instead of `TopPanel` (see TABBED_PAGES.md).
+- If the old action redirected to another page with a success message, use `FlashScopeHelper`: the POST calls `FlashScopeHelper.flash(request, message)` and returns `ResultJson.successMessage(message)`. When the message needs data (e.g. a channel name) the flashed value may be a small record that React turns into a localized string (see `ChannelDetailsController.UpdateMessage`). The target controller adds `FlashScopeHelper.flash(request)` to the jade model as `flashMessage`. If the target page is not migrated, ask the user how to show the message.
 - Checkstyle: javadoc on public methods, lines at most 120 characters.
 
 **Frontend** (`web/html/src/manager/<area>/<Page>/`):
@@ -66,17 +67,20 @@ Note that specs may use wrong paths: the Java sources are under `java/core/src/m
 - Keep field names, button text and success messages that Cucumber steps depend on.
 
 **Navigation / removal:**
-- Point `MenuTree.java`, `MenuTreeTest.java`, `header.jsp`, other JSPs and Struts forwards to the new URL (`/rhn/manager/<area>/<page>`).
+- Point `MenuTree.java`, `header.jsp`, other JSPs and Struts forwards to the new URL (`/rhn/manager/<area>/<page>`).
+- Always grep `MenuTreeTest.java` for the old URL (`grep -n '<Page>.do' java/core/src/test/java/com/suse/manager/webui/menu/MenuTreeTest.java`). Update every match; if nothing matches, say so explicitly in the final report.
 - Remove the Struts mappings, action, JSP and old tests only when no page still on Struts uses them (see "Shared code and sibling pages"). Fix stale javadoc references.
-- Leave `StringResource_*.xml` entries alone (separate cleanup).
+- Leave `StringResource_*.xml` entries alone (separate cleanup), except links to the old URL inside message sources of `StringResource_en_US.xml` (e.g. `<a href="/rhn/...Page.do?...">`): point them to the new URL. Leave translations of those strings to the translation workflow.
+- After the removal, grep for the deleted action, JSP and form-bean names to catch stale javadoc and comments.
 
 **RBAC schema:**
 - In `schema/spacewalk/common/data/endpoint.sql` and `endpointNamespace.sql` replace the old `.do` endpoints with the new view (GET) and API (POST) endpoints, keeping the same namespace and access modes as the old ones.
-- Add `schema/spacewalk/upgrade/next/NNN-rbac-<topic>.sql`: list `next/`, use the highest number + 1 (never reuse a number) and copy the structure of a sibling `*-rbac-*.sql` (idempotent inserts, then `DELETE FROM access.endpoint` for the old URLs; `endpointNamespace` cascades).
+- Add `schema/spacewalk/upgrade/next/NNN-rbac-<topic>.sql`: list `next/`, use the highest number + 1 (never reuse a number, and note that the directory may already hold duplicates) and copy the structure of a sibling `*-rbac-*.sql` (idempotent inserts, then `DELETE FROM access.endpoint` for the old URLs; `endpointNamespace` cascades).
 - `schema/spacewalk/postgres/main.sql` is generated and untracked: do not edit it.
 
 **Changelogs / headers:**
 - User-visible change: `java/spacewalk-java.changes.<author>.<topic>` and `web/spacewalk-web.changes.<author>.<topic>` (one `- ` line, at most 67 characters per line). Author from `git config user.name`/recent fragments.
+- The three fragments (java, web, schema) may have identical or near-identical text; that is acceptable.
 - Schema: because the migration adds an `upgrade/next` script, also add `schema/spacewalk/susemanager-schema.changes.<author>.<topic>` with the same `<author>.<topic>` as the other two fragments (e.g. `- Update RBAC endpoints of the Edit Address page`; same 67-character limit).
 - SPDX headers (`<current year> SUSE LLC`, license copied from neighbours) on every new file that allows comments; Jade files are covered by `REUSE.toml`.
 
@@ -84,7 +88,7 @@ Note that specs may use wrong paths: the Java sources are under `java/core/src/m
 
 - Java: `<Page>ControllerTest extends BaseControllerTestCase` covering view model, successful update, each validation error, permission/role-dependent behavior, invalid body, and the flash message on the target view if one is used. Update tests of deleted/changed Struts classes and `MenuTreeTest`.
 - Jest: `<page>.test.tsx` covering render of every field, conditional elements, payload posted, redirect (`window.location.href`) after success, flash toastr, error toastr, disabled states. Mock `Network.post` with `jest.spyOn(...).mockImplementation(() => Utils.cancelable(promise))` (create rejected promises lazily).
-- Cucumber (static only): grep `testsuite/features` and `testsuite/features/step_definitions` for the old URL, menu path, field names/ids and page texts. Update what changed, following `testsuite/AGENTS.md` and `testsuite/CODING_STANDARDS.md` (read both first; cite the rule section when relevant). Run a Cucumber `--dry-run` and RuboCop if available. **Never run acceptance tests locally.** In the final report, list the affected scenarios (file + scenario name) for the user to watch in CI.
+- Cucumber (static only): grep `testsuite/features` and `testsuite/features/step_definitions` for the old URL, menu path, field names/ids and page texts. If nothing matches, say so explicitly in the final report. Update what changed, following `testsuite/AGENTS.md` and `testsuite/CODING_STANDARDS.md` (read both first; cite the rule section when relevant). Run a Cucumber `--dry-run` and RuboCop if available. **Never run acceptance tests locally.** In the final report, list the affected scenarios (file + scenario name) for the user to watch in CI.
 
 ## Verification (report every check you could not run, with the reason)
 
@@ -95,6 +99,7 @@ cd web && npx eslint html/src/manager/<area> html/src/manager/index.ts   # add -
 cd web && BABEL_ENV=test npx jest --projects html/src/jest.config.js --testPathPattern <page>
 # java: needs the PostgreSQL test DB started by the user on the host
 mvn -f java/core test -DskipTests=false -Dtest='<Page>ControllerTest,MenuTreeTest'
+ant -f java/manager-build.xml checkstyle   # as in CI (.github/workflows/java-checkstyle.yml): javadoc, 120-char lines
 reuse lint   # if installed
 ```
 
@@ -104,4 +109,4 @@ Sandbox notes:
 - The user must start the DB on the host: `cd java && make -f Makefile.docker confighost podmanrun`.
 
 ## Finish
-Stop at the working tree: no commit, no PR. Final report: what changed, the new schema migration file and that its number is unique, the three changelog fragments, the UI parity table result, behavior differences, sibling pages migrated or left on Struts, shared code kept, new strings needing translation, checks run / not run, affected Cucumber scenarios, and a reminder to confirm the target base branch with the user before opening a PR.
+Stop at the working tree: no commit, no PR. Final report: what changed, the new schema migration file and that its number is unique, the three changelog fragments, the UI parity table result, behavior differences, sibling pages migrated or left on Struts, shared code kept, new strings needing translation, checks run / not run (including checkstyle), the `MenuTreeTest` grep result (updated or "no matches"), the Cucumber grep result (affected scenarios, or the line "Cucumber grep: no matches"), and a reminder to confirm the target base branch with the user before opening a PR.
