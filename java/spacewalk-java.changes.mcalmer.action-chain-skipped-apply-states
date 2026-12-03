@@ -1,0 +1,2 @@
+- Fix handling of action chain results when an apply states step
+  was skipped because a previous step failed

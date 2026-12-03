@@ -1,0 +1,2 @@
+- Reboot transactional systems after the first chunk of an action
+  chain that contains a reboot
