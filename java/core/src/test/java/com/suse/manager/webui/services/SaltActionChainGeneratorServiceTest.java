@@ -528,6 +528,97 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
     }
 
     @Test
+    public void testSaltLatestUpgradeAppliesTheStateAgainInTheNextChunk() throws Exception {
+        ActionChain actionChain = ActionChainFactory.createActionChain(TestUtils.randomString(), user);
+        MinionSummary minionSummary = new MinionSummary(MinionServerFactoryTest.createTestMinionServer(user));
+        SaltModuleRun latest = new SaltModuleRun(
+                ACTION_STATE_ID_PREFIX + actionChain.getId() + "_action_" + 1, "state.apply", 1,
+                singletonMap("mods", Arrays.asList("packages.pkglatest")),
+                singletonMap("pillar", singletonMap("param_pkgs",
+                        Arrays.asList(Arrays.asList("vim", ""), Arrays.asList("venv-salt-minion", "")))));
+
+        Path stateFilesRoot = generateChunks(actionChain, minionSummary, List.<SaltState>of(latest));
+
+        assertTrue(readChunk(stateFilesRoot, actionChain, minionSummary, 1).contains("force_restart_if_needed"));
+        assertEquals("""
+                check_salt_upgrade:
+                    module.run:
+                    -   name: state.apply
+                    -   mods:
+                        - packages.pkglatest
+                    -   kwargs:
+                            pillar:
+                                param_pkgs:
+                                -   - vim
+                                    - ''
+                                -   - venv-salt-minion
+                                    - ''
+                """, readChunk(stateFilesRoot, actionChain, minionSummary, 2));
+    }
+
+    @Test
+    public void testUpdateSaltAppliesTheStateAgainInTheNextChunk() throws Exception {
+        ActionChain actionChain = ActionChainFactory.createActionChain(TestUtils.randomString(), user);
+        MinionSummary minionSummary = new MinionSummary(MinionServerFactoryTest.createTestMinionServer(user));
+        // another state is not applied again, and a state after the update waits for the check
+        SaltModuleRun updateSalt = new SaltModuleRun(
+                ACTION_STATE_ID_PREFIX + actionChain.getId() + "_action_" + 1, "state.apply", 1,
+                singletonMap("mods", Arrays.asList("update-salt", "other")), null);
+        SaltModuleRun next = new SaltModuleRun(
+                ACTION_STATE_ID_PREFIX + actionChain.getId() + "_action_" + 2, "state.apply", 2,
+                singletonMap("mods", Arrays.asList("other")), null);
+
+        Path stateFilesRoot = generateChunks(actionChain, minionSummary, List.<SaltState>of(updateSalt, next));
+
+        assertTrue(readChunk(stateFilesRoot, actionChain, minionSummary, 1).contains("force_restart_if_needed"));
+        String secondChunk = readChunk(stateFilesRoot, actionChain, minionSummary, 2);
+        assertTrue(secondChunk.startsWith("""
+                check_salt_upgrade:
+                    module.run:
+                    -   name: state.apply
+                    -   mods:
+                        - update-salt
+                """));
+        assertFalse(secondChunk.split("mgr_actionchain")[0].contains("other"));
+        assertTrue(secondChunk.contains("-   module: check_salt_upgrade"));
+    }
+
+    @Test
+    public void testInstallOfSaltWithoutVersionDoesNotSplit() throws Exception {
+        ActionChain actionChain = ActionChainFactory.createActionChain(TestUtils.randomString(), user);
+        MinionSummary minionSummary = new MinionSummary(MinionServerFactoryTest.createTestMinionServer(user));
+        SaltModuleRun install = new SaltModuleRun(
+                ACTION_STATE_ID_PREFIX + actionChain.getId() + "_action_" + 1, "state.apply", 1,
+                singletonMap("mods", Arrays.asList("packages.pkginstall")),
+                singletonMap("pillar", singletonMap("param_pkgs",
+                        Arrays.asList(Arrays.asList("salt", "", "")))));
+
+        Path stateFilesRoot = generateChunks(actionChain, minionSummary, List.<SaltState>of(install));
+
+        assertFalse(readChunk(stateFilesRoot, actionChain, minionSummary, 1).contains("force_restart_if_needed"));
+        assertFalse(stateFilesRoot.resolve(ACTIONCHAIN_SLS_FOLDER).resolve(
+                SaltActionChainGeneratorService.getActionChainSLSFileName(actionChain.getId(), minionSummary, 2))
+                .toFile().exists());
+    }
+
+    private Path generateChunks(ActionChain actionChain, MinionSummary minionSummary, List<SaltState> states)
+            throws Exception {
+        Path stateFilesRoot = Files.createTempDirectory("actionchaingentest");
+        SaltActionChainGeneratorService service = new SaltActionChainGeneratorService();
+        service.setSuseManagerStatesFilesRoot(stateFilesRoot);
+        service.setSkipSetOwner(true);
+        service.createActionChainSLSFiles(actionChain, minionSummary, states, Optional.empty());
+        return stateFilesRoot;
+    }
+
+    private String readChunk(Path stateFilesRoot, ActionChain actionChain, MinionSummary minionSummary, int chunk)
+            throws Exception {
+        return FileUtils.readFileToString(stateFilesRoot.resolve(ACTIONCHAIN_SLS_FOLDER).resolve(
+                SaltActionChainGeneratorService.getActionChainSLSFileName(actionChain.getId(), minionSummary, chunk))
+                .toFile());
+    }
+
+    @Test
     public void testSaltUpgradeCheckWithoutArchitectureAndVersion() throws Exception {
         ActionChain actionChain = ActionChainFactory.createActionChain(TestUtils.randomString(), user);
         MinionSummary minionSummary = new MinionSummary(MinionServerFactoryTest.createTestMinionServer(user));

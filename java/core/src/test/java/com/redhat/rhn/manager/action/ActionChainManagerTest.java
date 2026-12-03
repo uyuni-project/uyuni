@@ -207,17 +207,9 @@ public class ActionChainManagerTest extends JMockBaseTestCaseWithUser {
         MinionServer minion = MinionServerFactoryTest.createTestMinionServer(user);
         List<Long> sids = List.of(minion.getId());
         Long vim = PackageFactory.lookupOrCreatePackageByName("vim").getId();
-        Long salt = PackageFactory.lookupOrCreatePackageByName("salt").getId();
-        Long venvSalt = PackageFactory.lookupOrCreatePackageByName("venv-salt-minion").getId();
 
         assertThrows(IllegalArgumentException.class,
                 () -> ActionChainManager.schedulePackageLatest(user, sids, List.of(), new Date(), null));
-        assertThrows(IllegalArgumentException.class,
-                () -> ActionChainManager.schedulePackageLatest(user, sids, List.of(Map.of("name_id", salt)),
-                        new Date(), null));
-        assertThrows(IllegalArgumentException.class,
-                () -> ActionChainManager.schedulePackageLatest(user, sids, List.of(Map.of("name_id", venvSalt)),
-                        new Date(), null));
         assertThrows(IllegalArgumentException.class,
                 () -> ActionChainManager.schedulePackageLatest(user, sids, List.of(Map.of("name_id", -1L)),
                         new Date(), null));
