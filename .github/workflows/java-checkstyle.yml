@@ -38,14 +38,22 @@ jobs:
         GH_TOKEN: ${{ github.token }}
         EVENT_NAME: ${{ github.event_name }}
         PR_NUMBER: ${{ github.event.number }}
+        CHANGED_FILES: ${{ github.event.pull_request.changed_files }}
       run: |
         if [ "$EVENT_NAME" != "pull_request" ]; then
           echo "analyze=true" >>"$GITHUB_OUTPUT"
           exit 0
         fi
+        files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" --jq '.[].filename')
+        # The API lists at most 3000 files: analyze anyway if the list is incomplete.
+        listed=$(printf '%s\n' "$files" | grep -c . || true)
+        if [ "$listed" -lt "$CHANGED_FILES" ]; then
+          echo "::warning::Only $listed of $CHANGED_FILES changed files could be listed, analyzing anyway"
+          echo "analyze=true" >>"$GITHUB_OUTPUT"
+          exit 0
+        fi
         # Non-java code is included since this triggers the sonarcloud scanner after.
         # Keep in sync with ANALYZED_FILES in sonarcloud.yml.
-        files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" --jq '.[].filename')
         if printf '%s\n' "$files" | grep -qE '^(.*\.py|web/html/src/.*\.tsx?|java/.*\.(java|xml)|\.github/workflows/java-checkstyle\.yml)$'; then
           echo "analyze=true" >>"$GITHUB_OUTPUT"
         else

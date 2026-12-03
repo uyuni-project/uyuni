@@ -26,6 +26,7 @@ jobs:
       number: ${{ steps.pr.outputs.number }}
       base: ${{ steps.pr.outputs.base }}
       analyze: ${{ steps.pr.outputs.analyze }}
+      truncated: ${{ steps.pr.outputs.truncated }}
 
     steps:
 
@@ -53,9 +54,21 @@ jobs:
               repo: context.repo.repo,
               pull_number: pr.number,
             });
+            // The API lists at most 3000 files: analyze anyway if the list is incomplete.
+            // The changed files count is only returned when getting a single PR.
+            const { data: details } = await github.rest.pulls.get({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: pr.number,
+            });
+            const truncated = files.length < details.changed_files;
+            if (truncated) {
+              core.warning(`Only ${files.length} of ${details.changed_files} changed files could be listed, analyzing anyway`);
+            }
             core.setOutput('number', pr.number);
             core.setOutput('base', pr.base.ref);
-            core.setOutput('analyze', files.some((f) => ANALYZED_FILES.test(f.filename)));
+            core.setOutput('truncated', truncated);
+            core.setOutput('analyze', truncated || files.some((f) => ANALYZED_FILES.test(f.filename)));
 
   sonarcloud-scan:
     runs-on: ubuntu-latest
@@ -156,6 +169,7 @@ jobs:
           CHECKSTYLE_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
           ANALYZE: ${{ needs.resolve-pr.outputs.analyze }}
           SCAN_RESULT: ${{ needs.sonarcloud-scan.result }}
+          TRUNCATED: ${{ needs.resolve-pr.outputs.truncated }}
         with:
           script: |
             const env = process.env;
@@ -173,6 +187,9 @@ jobs:
               description = 'Quality gate passed';
             } else {
               description = 'Sonarcloud scan failed or quality gate not passed';
+            }
+            if (env.TRUNCATED == 'true') {
+              description += ' (file list truncated, analyzed anyway)';
             }
             await github.rest.repos.createCommitStatus({
               owner: context.repo.owner,
