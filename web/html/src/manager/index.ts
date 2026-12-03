@@ -42,6 +42,7 @@ import Shared from "./shared";
 import Highstate from "./state";
 import Systems from "./systems";
 import ActivationKeys from "./systems/activation-key";
+import Users from "./users";
 
 const pages = {
   ...Account,
@@ -68,6 +69,7 @@ const pages = {
   ...ScheduleOptions,
   ...Shared,
   ...Systems,
+  ...Users,
 };
 
 window.spaImportReactPage = function spaImportReactPage(pageName) {

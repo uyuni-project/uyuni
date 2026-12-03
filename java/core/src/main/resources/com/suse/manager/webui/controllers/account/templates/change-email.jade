@@ -1,0 +1,12 @@
+include /templates/common.jade
+
+#change-email
+
+script(type='text/javascript').
+    window.csrfToken = "#{csrf_token}";
+
+script(type='text/javascript').
+    spaImportReactPage('account/change-email')
+        .then(function (module) {
+            module.renderer('change-email', !{details})
+        });

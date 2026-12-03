@@ -644,10 +644,10 @@ INSERT INTO access.endpoint (class_method, endpoint, http_method, scope, auth_re
     VALUES ('', '/manager/api/account/edit-address', 'POST', 'W', True)
     ON CONFLICT (endpoint, http_method) DO NOTHING;
 INSERT INTO access.endpoint (class_method, endpoint, http_method, scope, auth_required)
-    VALUES ('', '/account/ChangeEmail.do', 'GET', 'W', True)
+    VALUES ('', '/manager/account/change-email', 'GET', 'W', True)
     ON CONFLICT (endpoint, http_method) DO NOTHING;
 INSERT INTO access.endpoint (class_method, endpoint, http_method, scope, auth_required)
-    VALUES ('', '/account/ChangeEmailSubmit.do', 'POST', 'W', True)
+    VALUES ('', '/manager/api/account/change-email', 'POST', 'W', True)
     ON CONFLICT (endpoint, http_method) DO NOTHING;
 INSERT INTO access.endpoint (class_method, endpoint, http_method, scope, auth_required)
     VALUES ('', '/account/AccountDeactivation.do', 'GET', 'W', True)
@@ -3290,10 +3290,10 @@ INSERT INTO access.endpoint (class_method, endpoint, http_method, scope, auth_re
     VALUES ('', '/users/UserDetailsSubmit.do', 'POST', 'W', True)
     ON CONFLICT (endpoint, http_method) DO NOTHING;
 INSERT INTO access.endpoint (class_method, endpoint, http_method, scope, auth_required)
-    VALUES ('', '/users/ChangeEmail.do', 'GET', 'W', True)
+    VALUES ('', '/manager/users/change-email', 'GET', 'W', True)
     ON CONFLICT (endpoint, http_method) DO NOTHING;
 INSERT INTO access.endpoint (class_method, endpoint, http_method, scope, auth_required)
-    VALUES ('', '/users/ChangeEmailSubmit.do', 'POST', 'W', True)
+    VALUES ('', '/manager/api/users/change-email', 'POST', 'W', True)
     ON CONFLICT (endpoint, http_method) DO NOTHING;
 INSERT INTO access.endpoint (class_method, endpoint, http_method, scope, auth_required)
     VALUES ('', '/users/DisableUser.do', 'GET', 'W', True)

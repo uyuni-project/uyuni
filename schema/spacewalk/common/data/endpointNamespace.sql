@@ -871,12 +871,12 @@ INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
 INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
     WHERE ns.namespace = 'home.account.email' AND ns.access_mode = 'W'
-    AND ep.endpoint = '/account/ChangeEmail.do' AND ep.http_method = 'GET'
+    AND ep.endpoint = '/manager/account/change-email' AND ep.http_method = 'GET'
     ON CONFLICT DO NOTHING;
 INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
     WHERE ns.namespace = 'home.account.email' AND ns.access_mode = 'W'
-    AND ep.endpoint = '/account/ChangeEmailSubmit.do' AND ep.http_method = 'POST'
+    AND ep.endpoint = '/manager/api/account/change-email' AND ep.http_method = 'POST'
     ON CONFLICT DO NOTHING;
 INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
@@ -5373,12 +5373,12 @@ INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
 INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
     WHERE ns.namespace = 'users.details' AND ns.access_mode = 'W'
-    AND ep.endpoint = '/users/ChangeEmail.do' AND ep.http_method = 'GET'
+    AND ep.endpoint = '/manager/users/change-email' AND ep.http_method = 'GET'
     ON CONFLICT DO NOTHING;
 INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
     WHERE ns.namespace = 'users.details' AND ns.access_mode = 'W'
-    AND ep.endpoint = '/users/ChangeEmailSubmit.do' AND ep.http_method = 'POST'
+    AND ep.endpoint = '/manager/api/users/change-email' AND ep.http_method = 'POST'
     ON CONFLICT DO NOTHING;
 INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep

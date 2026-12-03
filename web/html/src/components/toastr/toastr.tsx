@@ -84,6 +84,11 @@ export function showInfoToastr(message: ReactNode, optionalParams: OptionalParam
   show(message, notify);
 }
 
+/** Remove all the toasts that are currently shown */
+export function clearToastr() {
+  toast.dismiss();
+}
+
 export const MessagesContainer = (props: MessagesContainerProps) => {
   return (
     <ToastContainer

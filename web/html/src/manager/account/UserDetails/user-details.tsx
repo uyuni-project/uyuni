@@ -19,7 +19,7 @@ import Network, { JsonResult } from "utils/network";
 import { UserDetailsData, UserDetailsModel } from "./user-details.types";
 
 const ENDPOINT = "/rhn/manager/api/account/user-details";
-const CHANGE_EMAIL_URL = "/rhn/account/ChangeEmail.do";
+const CHANGE_EMAIL_URL = "/rhn/manager/account/change-email";
 // Same limit as the user details form validation
 const NAME_MAX_LENGTH = 128;
 

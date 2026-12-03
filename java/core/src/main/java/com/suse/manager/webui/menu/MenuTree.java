@@ -132,7 +132,7 @@ public class MenuTree {
                                 .withAltUrl("/rhn/manager/account/edit-address"))
                         .addChild(new MenuItem("Change Email")
                                 .withVisibility(isUserAuthorizedFor(user, "home.account.email"))
-                                .withPrimaryUrl("/rhn/account/ChangeEmail.do"))
+                                .withPrimaryUrl("/rhn/manager/account/change-email"))
                         .addChild(new MenuItem("Account Deactivation")
                                 .withVisibility(isUserAuthorizedFor(user, "home.account.deactivate"))
                                 .withPrimaryUrl("/rhn/account/AccountDeactivation.do")))
@@ -358,7 +358,7 @@ public class MenuTree {
 
     private MenuItem getSoftwareNode(User user, Map<String, Boolean> adminRoles) {
         return new MenuItem("Software").withIcon("spacewalk-icon-software-channels")
-            .addChild(new MenuItem("Channel List").withDir("/rhn/channels")
+            .addChild(new MenuItem("Channel List").withDir("/rhn/channels").withDir("/rhn/manager/channels")
                     .addChild(new MenuItem("channel.nav.all").withPrimaryUrl("/rhn/software/channels/All.do"))
                     .addChild(new MenuItem("channel.nav.vendor").withPrimaryUrl("/rhn/software/channels/Vendor.do"))
                     .addChild(new MenuItem("channel.nav.popular").withPrimaryUrl("/rhn/software/channels/Popular.do"))
@@ -811,13 +811,13 @@ public class MenuTree {
     public String getTitlePage(PageContext pageContext) {
         String title = "";
         Optional<MenuItem> activeItem = getMenuTree(pageContext).stream()
-                .filter(MenuItem::getActive).findFirst();
+                .filter(com.suse.manager.webui.menu.MenuItem::getActive).findFirst();
         while (activeItem.isPresent()) {
           title += " - " + activeItem.get().getLabel();
           activeItem = activeItem.get().getSubmenu() == null ?
                   Optional.empty() :
                   activeItem.get().getSubmenu().stream()
-                      .filter(MenuItem::getActive).findFirst();
+                      .filter(com.suse.manager.webui.menu.MenuItem::getActive).findFirst();
         }
         return title;
     }
