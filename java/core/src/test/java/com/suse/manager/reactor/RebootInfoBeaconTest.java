@@ -132,8 +132,7 @@ public class RebootInfoBeaconTest extends BaseTestCase {
 
     private SaltServerActionService createSaltServerActionService(SystemQuery systemQuery, SaltApi saltApi) {
         SaltUtils saltUtils = new SaltUtils(systemQuery, saltApi);
-        SaltServerActionService service = new SaltServerActionService(saltApi, saltUtils, new SaltKeyUtils(saltApi));
-        return service;
+        return new SaltServerActionService(saltApi, saltUtils, new SaltKeyUtils(saltApi));
     }
 }
 
