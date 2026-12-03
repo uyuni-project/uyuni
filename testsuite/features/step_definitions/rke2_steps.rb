@@ -109,7 +109,7 @@ When('I configure the salt bundle pillar on the RKE2 server') do
     mgr_force_venv_salt_minion: True
     SALT_BUNDLE_CONFIG
   SH
-  get_target('server').run("mgrctl exec -- sh -c #{Shellwords.escape(script)}", runs_in_container: false)
+  get_target('server').run(script)
 end
 
 # The podman server gets this from sumaform (server_containerized/testsuite.sls); on RKE2 the server is
@@ -121,7 +121,7 @@ When('I enable remote access to the Cobbler API on the RKE2 server') do
     grep -q 'redhat_management_permissive: true' /etc/cobbler/settings.yaml
     systemctl restart cobblerd
   SH
-  get_target('server').run("mgrctl exec -- sh -c #{Shellwords.escape(script)}", runs_in_container: false)
+  get_target('server').run(script)
 end
 
 # The podman server gets this from sumaform (server_containerized/testsuite.sls); on RKE2 the server is
@@ -418,20 +418,19 @@ end
 When(/^I configure the certificate in the controller$/) do
   server = get_target('server')
   controller = get_target('localhost')
-  remote_file = '/tmp/tls.crt'
   local_file = '/etc/pki/trust/anchors/tls.crt'
   nssdb = 'sql:/root/.pki/nssdb'
   nickname = 'susemanager'
 
+  ca_cert = ''
   repeat_until_timeout(timeout: 300, message: 'uyuni-ca configmap was not populated') do
-    server.run("kubectl get cm -n $SERVER_NAMESPACE uyuni-ca -o 'jsonpath={.data.ca\\.crt}' > #{remote_file}", check_errors: false)
-    out, _code = server.run("test -s #{remote_file} && echo present", check_errors: false)
-    break if out.strip == 'present'
+    ca_cert, _err, _code = server.run_local("kubectl get cm -n $SERVER_NAMESPACE uyuni-ca -o 'jsonpath={.data.ca\\.crt}'", separated_results: true, check_errors: false)
+    break unless ca_cert.strip.empty?
 
     sleep 5
   end
 
-  file_extract(server, remote_file, local_file)
+  File.write(local_file, ca_cert)
   raise ScriptError, 'Failed to update CA certificates' unless system('update-ca-certificates')
 
   # Chrome/Selenium reads the NSS db, not the system OpenSSL bundle - import there too.
