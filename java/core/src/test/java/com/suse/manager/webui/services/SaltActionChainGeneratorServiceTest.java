@@ -528,6 +528,41 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
     }
 
     @Test
+    public void testSaltUpgradeCheckWithoutArchitectureAndVersion() throws Exception {
+        ActionChain actionChain = ActionChainFactory.createActionChain(TestUtils.randomString(), user);
+        MinionSummary minionSummary = new MinionSummary(MinionServerFactoryTest.createTestMinionServer(user));
+        List<SaltState> states = new ArrayList<>();
+        states.add(new SaltModuleRun(
+                ACTION_STATE_ID_PREFIX + actionChain.getId() + "_action_" + 1,
+                "state.apply",
+                1,
+                singletonMap("mods", Arrays.asList("packages.pkginstall")),
+                singletonMap("pillar", singletonMap("param_pkgs", Arrays.asList(
+                        Arrays.asList("salt", "", "3006.0-1.1"),
+                        Arrays.asList("vim", "", ""),
+                        Arrays.asList("curl", "x86_64", ""))))));
+
+        Path stateFilesRoot = Files.createTempDirectory("actionchaingentest");
+        SaltActionChainGeneratorService service = new SaltActionChainGeneratorService();
+        service.setSuseManagerStatesFilesRoot(stateFilesRoot);
+        service.setSkipSetOwner(true);
+        service.createActionChainSLSFiles(actionChain, minionSummary, states, Optional.empty());
+
+        // the check after the restart installs the packages without architecture or version as they are
+        String checkChunk = FileUtils.readFileToString(stateFilesRoot.resolve(ACTIONCHAIN_SLS_FOLDER)
+                .resolve(service.getActionChainSLSFileName(actionChain.getId(), minionSummary, 2)).toFile());
+        assertEquals("""
+                pkg_installed:
+                    pkg.installed:
+                    -   refresh: true
+                    -   pkgs:
+                        -   salt: 3006.0-1.1
+                        - vim
+                        - curl.x86_64
+                """, checkChunk);
+    }
+
+    @Test
     public void testRemoveAllActionChainSLSFilesForMinion() throws Exception {
         String label = TestUtils.randomString();
         ActionChain actionChain = ActionChainFactory.createActionChain(label, user);

@@ -43,26 +43,43 @@ export const emptyFormStep = (type: StepType): FormStep => ({
   packages: "",
 });
 
-// One package per line: name arch version release [epoch]; for the latest mode: name [arch]
+// One package per line: name[:arch] [[epoch:]version[ release]]; for the latest mode: name[:arch]
 const formatPackage = (item: PackageItem) =>
-  [item.name, item.arch, item.version, item.release, item.epoch].filter((part) => part).join(" ");
+  [
+    item.arch ? `${item.name}:${item.arch}` : item.name,
+    item.version ? `${item.epoch ? `${item.epoch}:` : ""}${item.version}` : undefined,
+    item.release,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
 const parsePackage = (line: string, index: number, mode: FormStep["mode"]): PackageItem => {
   const parts = line.trim().split(/\s+/);
-  if (mode === "latest") {
-    if (parts.length > 2) {
-      throw new Error(t("Package line {line}: expected name and optional architecture", { line: index + 1 }));
-    }
-    const [latestName, latestArch] = parts;
-    return latestArch ? { name: latestName, arch: latestArch } : { name: latestName };
-  }
-  if (parts.length < 4 || parts.length > 5) {
+  const maxParts = mode === "latest" ? 1 : 3;
+  if (parts.length > maxParts) {
     throw new Error(
-      t("Package line {line}: expected name, architecture, version, release and optional epoch", { line: index + 1 })
+      mode === "latest"
+        ? t("Package line {line}: expected name and optional architecture, as name[:arch]", { line: index + 1 })
+        : t("Package line {line}: expected name[:arch] [[epoch:]version[ release]]", { line: index + 1 })
     );
   }
-  const [name, arch, version, release, epoch] = parts;
-  return epoch ? { name, arch, version, release, epoch } : { name, arch, version, release };
+  const [nameAndArch, versionAndEpoch, release] = parts;
+  const separator = nameAndArch.indexOf(":");
+  const name = separator < 0 ? nameAndArch : nameAndArch.substring(0, separator);
+  const arch = separator < 0 ? undefined : nameAndArch.substring(separator + 1);
+  if (!name || arch === "") {
+    throw new Error(t("Package line {line}: expected name[:arch] [[epoch:]version[ release]]", { line: index + 1 }));
+  }
+  const epochMatch = versionAndEpoch?.match(/^(\d+):(.+)$/);
+  const epoch = epochMatch ? epochMatch[1] : undefined;
+  const version = epochMatch ? epochMatch[2] : versionAndEpoch;
+
+  const item: PackageItem = { name };
+  if (arch) item.arch = arch;
+  if (epoch) item.epoch = epoch;
+  if (version) item.version = version;
+  if (release) item.release = release;
+  return item;
 };
 
 const splitList = (text: string) =>
