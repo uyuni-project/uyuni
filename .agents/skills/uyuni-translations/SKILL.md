@@ -55,9 +55,14 @@ https://l10n.opensuse.org/api/ = <the key>
   ask for the key: `wlc` reads it.
 - Act only on components, `uyuni/<component>`, never on the project `uyuni`:
   it also holds the documentation and the other branches.
-- Without `wlc` or a key, hand over the same commands, or the buttons "Lock",
-  "Commit", "Push", "Pull" and "Unlock" of the Weblate repository page of the
-  component.
+- In the Uyuni sandbox, `wlc` is installed and the key is the file
+  `~/.config/uyuni-sandbox/weblate/weblate` of the host (its README).
+- Check this before any other step: `wlc repo uyuni/<one of the components>`
+  must print `needs_commit`. If `wlc` is missing or the key is rejected, stop
+  and say so first: the user sets the key up as above, or locks, commits and
+  pushes the components in the Weblate buttons themselves, and for steps 6 and
+  8 presses "Pull" and "Unlock". Never go on with the git steps while Weblate
+  is not locked.
 
 The components of a pair are those that use its repository and Weblate
 branch (`main`), and those linked to them (`linked`), which share their
