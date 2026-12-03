@@ -38,19 +38,20 @@ jobs:
             // Keep in sync with the changes job in java-checkstyle.yml
             const ANALYZED_FILES = /^(.*\.py|web\/html\/src\/.*\.tsx?|java\/.*\.(java|xml)|\.github\/workflows\/java-checkstyle\.yml)$/;
             const run = context.payload.workflow_run;
+            // Look at every open PR, as PRs from other branches or forks can
+            // share the head commit, and with it the commit status.
             const pulls = await github.paginate(github.rest.pulls.list, {
               owner: context.repo.owner,
               repo: context.repo.repo,
               state: 'open',
-              head: `${run.head_repository.owner.login}:${run.head_branch}`,
+              per_page: 100,
             });
-            const matching = pulls.filter((p) =>
-              p.head.sha == run.head_sha && p.head.repo?.full_name == run.head_repository.full_name);
+            const matching = pulls.filter((p) => p.head.sha == run.head_sha);
             if (matching.length != 1) {
               core.setFailed(matching.length == 0
                 ? `No open pull request found for ${run.head_repository.full_name}@${run.head_sha}`
                 : `Pull requests ${matching.map((p) => '#' + p.number).join(', ')} share head commit ${run.head_sha}; `
-                  + 'the Sonarcloud status is per commit, so open them from different branches');
+                  + 'the Sonarcloud status is per commit, so each pull request needs its own head commit');
               return;
             }
             const pr = matching[0];
