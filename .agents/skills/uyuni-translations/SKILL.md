@@ -1,6 +1,6 @@
 ---
 name: uyuni-translations
-description: Prepare the Weblate translation pull requests of Uyuni and uyuni-tools, for master and main and for the Manager-5.1 and Manager-5.2 branches - lock and commit in Weblate with wlc, merge the branch into its Weblate branch in a worktree, regenerate the strings, and hand over the push and the pull request. Use when asked to "update the translations", "merge the translations with Weblate", "sync master-weblate", or when Weblate reports a merge conflict.
+description: Prepare the Weblate translation pull requests of Uyuni and uyuni-tools, for master and main and for the Manager-5.1 and Manager-5.2 branches - lock and commit in Weblate with wlc, merge the branch into its Weblate branch in a worktree, regenerate the strings, hand over the push, and open the pull request. Use when asked to "update the translations", "merge the translations with Weblate", "sync master-weblate", or when Weblate reports a merge conflict.
 ---
 
 # Translations and Weblate
@@ -161,9 +161,26 @@ It finds nothing for a branch that does not exist: stop, then.
      version. This repository is not reachable from here: tell the user.
    - In uyuni-tools, the user merges the conflict by hand.
 
-7. **The pull request, by the user**, from the Weblate branch to the target.
-   When its tests pass, merge it with "Create a merge commit": never squash or
-   rebase, the Weblate history depends on it.
+7. **Open the pull request**, from the Weblate branch to the target, once the
+   push of step 5 reached the remote (the commits are the same) and Weblate
+   pulled (step 6). The body is the template of the target branch, because the
+   repositories and branches differ. Create one pull request for each pair,
+   and write down its link. If one is already open, use its link. The user
+   merges it, when its tests pass, with "Create a merge commit": never
+   squash or rebase, the Weblate history depends on it.
+
+   ```bash
+   [ "$(git ls-remote "$remote" "refs/heads/$weblate" | cut -f1)" = "$(git rev-parse HEAD)" ] || echo "not pushed yet"
+   gh pr list --repo "$repo" --head "$weblate" --base "$target" --json url --jq '.[].url'
+   git show "$remote/$target:.github/PULL_REQUEST_TEMPLATE.md" | sed \
+     -e 's/^\*\*add description\*\*$/Translation update/' \
+     -e 's/^- \[ \] \*\*DONE\*\*$/- [x] **DONE**/' \
+     -e 's/^- \[ \] No changelog needed$/- [x] No changelog needed/' > "${TMPDIR:-/tmp}/pr-body.md"
+   gh pr create --repo "$repo" --base "$target" --head "$weblate" --title "Weblate $target" --body-file "${TMPDIR:-/tmp}/pr-body.md"
+   ```
+
+   Where `gh` is not signed in, as in the sandbox, hand over the title, the
+   body and this command.
 
 8. **Unlock**, once the pull request is merged. First check that it is a merge
    commit; if it is not, do not unlock: the history of the Weblate branch must
@@ -178,8 +195,6 @@ It finds nothing for a branch that does not exist: stop, then.
 
 ## Hand over
 
-End with the push command of step 5 with the real values, and the pull
-request, in one fenced `markdown` block: the title `Weblate <target>`, then
-`.github/PULL_REQUEST_TEMPLATE.md` filled in, saying to merge it with a merge
-commit, with every `- [ ] **DONE**` and "No changelog needed" ticked. Say what
-is still locked in Weblate, and remind the user of steps 6 to 8.
+End with the link of every pull request opened (repository, target and link),
+the push command of step 5 for the pairs not pushed yet, what is still locked
+in Weblate, and a reminder of steps 6 and 8 (and of the merge in step 7).
