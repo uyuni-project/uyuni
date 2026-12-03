@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 13:26+0100\n"
+"POT-Creation-Date: 2026-12-03 21:39+0100\n"
 "PO-Revision-Date: 2026-11-20 20:13+0000\n"
 "Last-Translator: Ferdinand Galko <galko.ferdinand@gmail.com>\n"
 "Language-Team: Slovak <https://l10n.opensuse.org/projects/uyuni/spacecmd/sk/>\n"
@@ -50,91 +50,91 @@ msgstr "activationkey_removegroups: Odstrániť skupiny z aktivačného kľúča
 msgid "usage: activationkey_removegroups KEY <GROUP ...>"
 msgstr "použitie: activationkey_removegroups KĽÚČ <SKUPINA ...>"
 
-#: ../src/spacecmd/activationkey.py:224
+#: ../src/spacecmd/activationkey.py:228
 msgid "activationkey_addentitlements: Add entitlements to an activation key"
 msgstr "activationkey_addentitlements: Pridať oprávnenia k aktivačnému kľúču"
 
-#: ../src/spacecmd/activationkey.py:226
+#: ../src/spacecmd/activationkey.py:230
 msgid "usage: activationkey_addentitlements KEY <ENTITLEMENT ...>"
 msgstr "použitie: activationkey_addentitlements KĽÚČ <OPRÁVNENIE ...>"
 
-#: ../src/spacecmd/activationkey.py:264
+#: ../src/spacecmd/activationkey.py:268
 msgid "activationkey_removeentitlements: Remove entitlements from an activation key"
 msgstr "activationkey_removeentitlements: Odstrániť oprávnenia z aktivačného kľúča"
 
-#: ../src/spacecmd/activationkey.py:268
+#: ../src/spacecmd/activationkey.py:272
 msgid "usage: activationkey_removeentitlements KEY <ENTITLEMENT ...>"
 msgstr "použitie: activationkey_removeentitlements KĽÚČ <OPRÁVNENIE ...>"
 
-#: ../src/spacecmd/activationkey.py:308
+#: ../src/spacecmd/activationkey.py:312
 msgid "activationkey_addchildchannels: Add child channels to an activation key"
 msgstr "activationkey_addchildchannels: Pridať kanály potomkov k aktivačnému kľúču"
 
-#: ../src/spacecmd/activationkey.py:312
+#: ../src/spacecmd/activationkey.py:316
 msgid "usage: activationkey_addchildchannels KEY <CHANNEL ...>"
 msgstr "použitie: activationkey_addchildchannels KĽÚČ <KANÁL ...>"
 
-#: ../src/spacecmd/activationkey.py:365
+#: ../src/spacecmd/activationkey.py:369
 msgid "activationkey_removechildchannels: Remove child channels from an activation key"
 msgstr "activationkey_removechildchannels: Odstrániť kanály potomkov z aktivačného kľúča"
 
-#: ../src/spacecmd/activationkey.py:369
+#: ../src/spacecmd/activationkey.py:373
 msgid "usage: activationkey_removechildchannels KEY <CHANNEL ...>"
 msgstr "použitie: activationkey_removechildchannels KĽÚČ <KANÁL ...>"
 
-#: ../src/spacecmd/activationkey.py:408
+#: ../src/spacecmd/activationkey.py:412
 msgid "activationkey_listchildchannels: List the child channels for an activation key"
 msgstr "activationkey_listchildchannels: Vypísať zoznam kanálov potomkov pre aktivačný kľúč"
 
-#: ../src/spacecmd/activationkey.py:412
+#: ../src/spacecmd/activationkey.py:416
 msgid "usage: activationkey_listchildchannels KEY"
 msgstr "použitie: activationkey_listchildchannels KĽÚČ"
 
-#: ../src/spacecmd/activationkey.py:445
+#: ../src/spacecmd/activationkey.py:449
 msgid "activationkey_listbasechannel: List the base channels for an activation key"
 msgstr "activationkey_listbasechannel: Vypísať zoznam základných kanálov pre aktivačný kľúč"
 
-#: ../src/spacecmd/activationkey.py:449
+#: ../src/spacecmd/activationkey.py:453
 msgid "usage: activationkey_listbasechannel KEY"
 msgstr "použitie: activationkey_listbasechannel KĽÚČ"
 
-#: ../src/spacecmd/activationkey.py:479
+#: ../src/spacecmd/activationkey.py:483
 msgid "activationkey_listgroups: List the groups for an activation key"
 msgstr "activationkey_listgroups: Vypísať zoznam skupín pre aktivačný kľúč"
 
-#: ../src/spacecmd/activationkey.py:480
+#: ../src/spacecmd/activationkey.py:484
 msgid "usage: activationkey_listgroups KEY"
 msgstr "použitie: activationkey_listgroups KĽÚČ"
 
-#: ../src/spacecmd/activationkey.py:514
+#: ../src/spacecmd/activationkey.py:518
 msgid "activationkey_listentitlements: List the entitlements for an activation key"
 msgstr "activationkey_listentitlements: Vypísať zoznam oprávnení pre aktivačný kľúč"
 
-#: ../src/spacecmd/activationkey.py:518
+#: ../src/spacecmd/activationkey.py:522
 msgid "usage: activationkey_listentitlements KEY"
 msgstr "použitie: activationkey_listentitlements KĽÚČ"
 
-#: ../src/spacecmd/activationkey.py:549
+#: ../src/spacecmd/activationkey.py:553
 msgid "activationkey_listpackages: List the packages for an activation key"
 msgstr "activationkey_listpackages: Vypísať zoznam balíkov pre aktivačný kľúč"
 
-#: ../src/spacecmd/activationkey.py:550
+#: ../src/spacecmd/activationkey.py:554
 msgid "usage: activationkey_listpackages KEY"
 msgstr "použitie: activationkey_listpackages KĽÚČ"
 
-#: ../src/spacecmd/activationkey.py:589
+#: ../src/spacecmd/activationkey.py:593
 msgid "activationkey_listconfigchannels: List the configuration channels for an activation key"
 msgstr "activationkey_listconfigchannels: Vypísať zoznam konfiguračných kanálov pre aktivačný kľúč"
 
-#: ../src/spacecmd/activationkey.py:593
+#: ../src/spacecmd/activationkey.py:597
 msgid "usage: activationkey_listconfigchannels KEY"
 msgstr "použitie: activationkey_listconfigchannels KĽÚČ"
 
-#: ../src/spacecmd/activationkey.py:628
+#: ../src/spacecmd/activationkey.py:632
 msgid "activationkey_addconfigchannels: Add config channels to an activation key"
 msgstr "activationkey_addconfigchannels: Pridať konfiguračné kanály k aktivačnému kľúču"
 
-#: ../src/spacecmd/activationkey.py:632
+#: ../src/spacecmd/activationkey.py:636
 msgid ""
 "usage: activationkey_addconfigchannels KEY <CHANNEL ...> [options])\n"
 "\n"
@@ -148,31 +148,31 @@ msgstr ""
 "  -t pridá kanály na začiatok zoznamu\n"
 "  -b pridá kanály na koniec zoznamu"
 
-#: ../src/spacecmd/activationkey.py:689
+#: ../src/spacecmd/activationkey.py:693
 msgid "activationkey_removeconfigchannels: Remove config channels from an activation key"
 msgstr "activationkey_removeconfigchannels: Odstrániť konfiguračné kanály z aktivačného kľúča"
 
-#: ../src/spacecmd/activationkey.py:693
+#: ../src/spacecmd/activationkey.py:697
 msgid "usage: activationkey_removeconfigchannels KEY <CHANNEL ...>"
 msgstr "použitie: activationkey_removeconfigchannels KĽÚČ <KANÁL ...>"
 
-#: ../src/spacecmd/activationkey.py:736
+#: ../src/spacecmd/activationkey.py:740
 msgid "activationkey_setconfigchannelorder: Set the ranked order of configuration channels"
 msgstr "activationkey_setconfigchannelorder: Nastaviť poradie podľa hodnotenia konfiguračných kanálov"
 
-#: ../src/spacecmd/activationkey.py:740
+#: ../src/spacecmd/activationkey.py:744
 msgid "usage: activationkey_setconfigchannelorder KEY"
 msgstr "použitie: activationkey_setconfigchannelorder KĽÚČ"
 
-#: ../src/spacecmd/activationkey.py:769
+#: ../src/spacecmd/activationkey.py:773
 msgid "New Configuration Channels:"
 msgstr "Nové konfiguračné kanály:"
 
-#: ../src/spacecmd/activationkey.py:783
+#: ../src/spacecmd/activationkey.py:787
 msgid "activationkey_create: Create an activation key"
 msgstr "activationkey_create: Vytvoriť aktivačný kľúč"
 
-#: ../src/spacecmd/activationkey.py:784
+#: ../src/spacecmd/activationkey.py:788
 msgid ""
 "usage: activationkey_create [options])\n"
 "\n"
@@ -192,133 +192,133 @@ msgstr ""
 "  -u nastaviť kľúč ako univerzálny predvolený\n"
 "  -e [podnikový_oprávnený,virtualizačný_hostiteľ]"
 
-#: ../src/spacecmd/activationkey.py:805
+#: ../src/spacecmd/activationkey.py:809
 msgid "Name (blank to autogenerate):"
 msgstr "Názov (prázdne na automatické vygenerovanie):"
 
-#: ../src/spacecmd/activationkey.py:806
+#: ../src/spacecmd/activationkey.py:810
 msgid "Description [None]:"
 msgstr "Popis [Žiadny]:"
 
-#: ../src/spacecmd/activationkey.py:809 ../src/spacecmd/distribution.py:101
+#: ../src/spacecmd/activationkey.py:813 ../src/spacecmd/distribution.py:101
 #: ../src/spacecmd/softwarechannel.py:993
 msgid "Base Channels"
 msgstr "Základné kanály"
 
-#: ../src/spacecmd/activationkey.py:814
+#: ../src/spacecmd/activationkey.py:818
 msgid "Base Channel (blank for default):"
 msgstr "Základný kanál (prázdne pre predvolený):"
 
-#: ../src/spacecmd/activationkey.py:822
+#: ../src/spacecmd/activationkey.py:826
 #, python-format
 msgid "%s Entitlement [y/N]:"
 msgstr "%s Oprávnenie [a/N]:"
 
-#: ../src/spacecmd/activationkey.py:826
+#: ../src/spacecmd/activationkey.py:830
 msgid "Universal Default [y/N]:"
 msgstr "Univerzálny predvolený [a/N]:"
 
-#: ../src/spacecmd/activationkey.py:855
+#: ../src/spacecmd/activationkey.py:859
 #, python-format
 msgid "Created activation key %s"
 msgstr "Vytvorený aktivačný kľúč %s"
 
-#: ../src/spacecmd/activationkey.py:864
+#: ../src/spacecmd/activationkey.py:868
 msgid "activationkey_delete: Delete an activation key"
 msgstr "activationkey_delete: Vymazať aktivačný kľúč"
 
-#: ../src/spacecmd/activationkey.py:865
+#: ../src/spacecmd/activationkey.py:869
 msgid "usage: activationkey_delete KEY"
 msgstr "použitie: activationkey_delete KĽÚČ"
 
-#: ../src/spacecmd/activationkey.py:888 ../src/spacecmd/cryptokey.py:190
+#: ../src/spacecmd/activationkey.py:892 ../src/spacecmd/cryptokey.py:190
 #: ../src/spacecmd/cryptokey.py:252 ../src/spacecmd/custominfo.py:100
 #, python-format
 msgid "No keys matched argument %s"
 msgstr "Žiadne kľúče sa nezhodujú s argumentom %s"
 
-#: ../src/spacecmd/activationkey.py:894
+#: ../src/spacecmd/activationkey.py:898
 msgid "Delete activation key(s) [y/N]:"
 msgstr "Vymazať aktivačný kľúč(e) [a/N]:"
 
-#: ../src/spacecmd/activationkey.py:909
+#: ../src/spacecmd/activationkey.py:913
 msgid "activationkey_list: List all activation keys"
 msgstr "activationkey_list: Vypísať zoznam všetkých aktivačných kľúčov"
 
-#: ../src/spacecmd/activationkey.py:910
+#: ../src/spacecmd/activationkey.py:914
 msgid "usage: activationkey_list"
 msgstr "použitie: activationkey_list"
 
-#: ../src/spacecmd/activationkey.py:935
+#: ../src/spacecmd/activationkey.py:939
 msgid "activationkey_listsystems: List systems registered with a key"
 msgstr "activationkey_listsystems: Vypísať zoznam systémov registrovaných s kľúčom"
 
-#: ../src/spacecmd/activationkey.py:936
+#: ../src/spacecmd/activationkey.py:940
 msgid "usage: activationkey_listsystems KEY"
 msgstr "použitie: activationkey_listsystems KĹÚČ"
 
-#: ../src/spacecmd/activationkey.py:958 ../src/spacecmd/activationkey.py:1008
+#: ../src/spacecmd/activationkey.py:962 ../src/spacecmd/activationkey.py:1012
 #, python-format
 msgid "%s is not a valid activation key"
 msgstr "%s nie je platný aktivačný kľúč"
 
-#: ../src/spacecmd/activationkey.py:973
+#: ../src/spacecmd/activationkey.py:977
 msgid "activationkey_details: Show the details of an activation key"
 msgstr "activationkey_details: Zobraziť podrobnosti aktivačného kľúča"
 
-#: ../src/spacecmd/activationkey.py:974
+#: ../src/spacecmd/activationkey.py:978
 msgid "usage: activationkey_details KEY ..."
 msgstr "použitie: activationkey_details KĽÚČ ..."
 
-#: ../src/spacecmd/activationkey.py:1020
+#: ../src/spacecmd/activationkey.py:1024
 #, python-format
 msgid "Key:                    %s"
 msgstr "Kľúč:                    %s"
 
-#: ../src/spacecmd/activationkey.py:1021
+#: ../src/spacecmd/activationkey.py:1025
 #, python-format
 msgid "Description:            %s"
 msgstr "Popis:            %s"
 
-#: ../src/spacecmd/activationkey.py:1023
+#: ../src/spacecmd/activationkey.py:1027
 #, python-format
 msgid "Universal Default:      %s"
 msgstr "Univerzálny predvolený:      %s"
 
-#: ../src/spacecmd/activationkey.py:1025
+#: ../src/spacecmd/activationkey.py:1029
 #, python-format
 msgid "Usage Limit:            %s"
 msgstr "Limit použitia:            %s"
 
-#: ../src/spacecmd/activationkey.py:1026
+#: ../src/spacecmd/activationkey.py:1030
 #, python-format
 msgid "Deploy Config Channels: %s"
 msgstr "Nasadiť konfiguračné kanály: %s"
 
-#: ../src/spacecmd/activationkey.py:1029
+#: ../src/spacecmd/activationkey.py:1033
 #, python-format
 msgid "Contact Method:         %s"
 msgstr "Kontaktná metóda:         %s"
 
-#: ../src/spacecmd/activationkey.py:1033 ../src/spacecmd/kickstart.py:470
+#: ../src/spacecmd/activationkey.py:1037 ../src/spacecmd/kickstart.py:470
 #: ../src/spacecmd/system.py:3105
 msgid "Software Channels"
 msgstr "Softvérové kanály"
 
-#: ../src/spacecmd/activationkey.py:1042 ../src/spacecmd/configchannel.py:864
+#: ../src/spacecmd/activationkey.py:1046 ../src/spacecmd/configchannel.py:864
 #: ../src/spacecmd/configchannel.py:982 ../src/spacecmd/system.py:3115
 msgid "Configuration Channels"
 msgstr "Konfiguračné kanály"
 
-#: ../src/spacecmd/activationkey.py:1048 ../src/spacecmd/system.py:3120
+#: ../src/spacecmd/activationkey.py:1052 ../src/spacecmd/system.py:3120
 msgid "Entitlements"
 msgstr "Oprávnenia"
 
-#: ../src/spacecmd/activationkey.py:1053 ../src/spacecmd/system.py:3126
+#: ../src/spacecmd/activationkey.py:1057 ../src/spacecmd/system.py:3126
 msgid "System Groups"
 msgstr "Systémové skupiny"
 
-#: ../src/spacecmd/activationkey.py:1058 ../src/spacecmd/package.py:249
+#: ../src/spacecmd/activationkey.py:1062 ../src/spacecmd/package.py:249
 #: ../src/spacecmd/softwarechannel.py:1513
 #: ../src/spacecmd/softwarechannel.py:1626
 #: ../src/spacecmd/softwarechannel.py:1718
@@ -326,60 +326,60 @@ msgstr "Systémové skupiny"
 msgid "Packages"
 msgstr "Balíky"
 
-#: ../src/spacecmd/activationkey.py:1081
+#: ../src/spacecmd/activationkey.py:1085
 msgid "activationkey_enableconfigdeployment: Enable config channel deployment"
 msgstr "activationkey_enableconfigdeployment: Povoliť nasadenie konfiguračného kanála"
 
-#: ../src/spacecmd/activationkey.py:1083
+#: ../src/spacecmd/activationkey.py:1087
 msgid "usage: activationkey_enableconfigdeployment KEY"
 msgstr "použitie: activationkey_enableconfigdeployment KĽÚČ"
 
-#: ../src/spacecmd/activationkey.py:1114
+#: ../src/spacecmd/activationkey.py:1118
 msgid "activationkey_disableconfigdeployment: Disable config channel deployment"
 msgstr "activationkey_disableconfigdeployment: Zakázať nasadenie konfiguračného kanála"
 
-#: ../src/spacecmd/activationkey.py:1118
+#: ../src/spacecmd/activationkey.py:1122
 msgid "usage: activationkey_disableconfigdeployment KEY"
 msgstr "použitie: activationkey_disableconfigdeployment KĽÚČ"
 
-#: ../src/spacecmd/activationkey.py:1149
+#: ../src/spacecmd/activationkey.py:1153
 msgid "activationkey_setbasechannel: Set the base channel of an activation key"
 msgstr "activationkey_setbasechannel: Nastaviť základný kanál aktivačného kľúča"
 
-#: ../src/spacecmd/activationkey.py:1153
+#: ../src/spacecmd/activationkey.py:1157
 msgid "usage: activationkey_setbasechannel KEY CHANNEL"
 msgstr "použitie: activationkey_setbasechannel KĽÚČ KANÁL"
 
-#: ../src/spacecmd/activationkey.py:1206
+#: ../src/spacecmd/activationkey.py:1210
 msgid "activationkey_setusagelimit: Set the usage limit of an activation key, can be a number or \"unlimited\""
 msgstr "activationkey_setusagelimit: Nastavte limit použitia aktivačného kľúča, môže byť číslo alebo \"unlimited\""
 
-#: ../src/spacecmd/activationkey.py:1210
+#: ../src/spacecmd/activationkey.py:1214
 msgid "usage: activationkey_setusagelimit KEY <usage limit>"
 msgstr "usage: activationkey_setusagelimit KĽÚČ <limit použitia>"
 
-#: ../src/spacecmd/activationkey.py:1211
+#: ../src/spacecmd/activationkey.py:1215
 msgid "usage: activationkey_setusagelimit KEY unlimited "
 msgstr "použitie: activationkey_setusagelimit KĽÚČ unlimited "
 
-#: ../src/spacecmd/activationkey.py:1246
+#: ../src/spacecmd/activationkey.py:1250
 #, python-format
 msgid "Couldn't convert argument %s to an integer"
 msgstr "Nepodarilo sa previesť argument %s na celé číslo"
 
-#: ../src/spacecmd/activationkey.py:1269
+#: ../src/spacecmd/activationkey.py:1273
 msgid "activationkey_setuniversaldefault: Set this key as the universal default"
 msgstr "activationkey_setuniversaldefault: Nastaviť tento kľúč ako univerzálny predvolený"
 
-#: ../src/spacecmd/activationkey.py:1273
+#: ../src/spacecmd/activationkey.py:1277
 msgid "usage: activationkey_setuniversaldefault KEY"
 msgstr "použitie: activationkey_setuniversaldefault KĽÚČ"
 
-#: ../src/spacecmd/activationkey.py:1316
+#: ../src/spacecmd/activationkey.py:1320
 msgid "activationkey_export: Export activation key(s) to JSON format file"
 msgstr "activationkey_export: Exportovať aktivačné kľúč(e) do súboru vo formáte JSON"
 
-#: ../src/spacecmd/activationkey.py:1317
+#: ../src/spacecmd/activationkey.py:1321
 msgid ""
 "usage: activationkey_export [options] [<KEY> ...])\n"
 "\n"
@@ -401,71 +401,72 @@ msgstr ""
 
 #. Get the key details
 #. pylint: disable-next=consider-using-f-string
-#: ../src/spacecmd/activationkey.py:1334
+#: ../src/spacecmd/activationkey.py:1338
 #, python-format
 msgid "Getting activation key details for %s"
 msgstr "Získanie podrobností aktivačného kľúča pre %s"
 
-#: ../src/spacecmd/activationkey.py:1393
+#: ../src/spacecmd/activationkey.py:1397
 #, python-format
 msgid "Exporting ALL activation keys to %s"
 msgstr "Exportovanie VŠETKÝCH aktivačných kľúčov do %s"
 
-#: ../src/spacecmd/activationkey.py:1405
+#: ../src/spacecmd/activationkey.py:1409
 msgid "Invalid activation key passed"
 msgstr "Zadaný neplatný aktivačný kľúč"
 
-#: ../src/spacecmd/activationkey.py:1421
+#: ../src/spacecmd/activationkey.py:1425
 #, python-format
 msgid "Exporting key %s to %s"
 msgstr "Exportovanie kľúča %s do %s"
 
-#: ../src/spacecmd/activationkey.py:1431
+#: ../src/spacecmd/activationkey.py:1435
 #, python-format
 msgid "File %s exists, confirm overwrite file? (y/n)"
 msgstr "Súbor %s existuje, potvrďte prepísanie súboru? (a/n)"
 
-#: ../src/spacecmd/activationkey.py:1436
+#: ../src/spacecmd/activationkey.py:1440
+#, python-brace-format
 msgid "Failed to save exported keys to file: {}"
 msgstr "Zlyhalo uloženie exportovaných kľúčov do súboru: {}"
 
-#: ../src/spacecmd/activationkey.py:1446
+#: ../src/spacecmd/activationkey.py:1450
 msgid "activationkey_import: import activation key(s) from JSON file(s)"
 msgstr "activationkey_import: importovať aktivačné kľúč(e) zo súboru(ov) JSON"
 
-#: ../src/spacecmd/activationkey.py:1447
+#: ../src/spacecmd/activationkey.py:1451
 msgid "usage: activationkey_import <JSONFILE ...>"
 msgstr "použitie: activationkey_import <SÚBORY_JSON ...>"
 
-#: ../src/spacecmd/activationkey.py:1457
+#: ../src/spacecmd/activationkey.py:1461
 msgid "No filename passed"
 msgstr "Nebol zadaný žiadny názov súboru"
 
-#: ../src/spacecmd/activationkey.py:1467
+#: ../src/spacecmd/activationkey.py:1471
 #, python-format
 msgid "Could not read json data from %s"
 msgstr "Nepodarilo sa prečítať dáta json z %s"
 
-#: ../src/spacecmd/activationkey.py:1472 ../src/spacecmd/activationkey.py:1520
+#: ../src/spacecmd/activationkey.py:1476 ../src/spacecmd/activationkey.py:1524
 #, python-format
 msgid "Failed to import key %s"
 msgstr "Nepodarilo sa importovať kľúč %s"
 
-#: ../src/spacecmd/activationkey.py:1486
+#: ../src/spacecmd/activationkey.py:1490
 #, python-format
 msgid "%s already exists! Skipping!"
 msgstr "%s už existuje! Preskakuje sa!"
 
-#: ../src/spacecmd/activationkey.py:1544
+#: ../src/spacecmd/activationkey.py:1548
 #, python-format
 msgid "System group %s doesn't exist, creating"
 msgstr "Systémová skupina %s neexistuje, vytvorenie"
 
-#: ../src/spacecmd/activationkey.py:1566
+#: ../src/spacecmd/activationkey.py:1570
 msgid "activationkey_clone: Clone an activation key"
 msgstr "activationkey_clone: Klonovať aktivačný kľúč"
 
-#: ../src/spacecmd/activationkey.py:1567
+#: ../src/spacecmd/activationkey.py:1571
 msgid ""
 "usage examples:\n"
 "                 activationkey_clone foo_key -c bar_key\n"
@@ -493,119 +494,119 @@ msgstr ""
 "                   v popise klonu, označení základného kanála, označení kanálov\n"
 "                   potomkov, názvoch konfiguračných kanálov "
 
-#: ../src/spacecmd/activationkey.py:1595 ../src/spacecmd/kickstart.py:507
+#: ../src/spacecmd/activationkey.py:1599 ../src/spacecmd/kickstart.py:507
 #: ../src/spacecmd/system.py:3100
 msgid "Activation Keys"
 msgstr "Aktivačné kľúče"
 
-#: ../src/spacecmd/activationkey.py:1601
+#: ../src/spacecmd/activationkey.py:1605
 #, python-format
 msgid "Key to clone: %s"
 msgstr "Kľúč na klonovanie: %s"
 
-#: ../src/spacecmd/activationkey.py:1605
+#: ../src/spacecmd/activationkey.py:1609
 msgid "Original Key:"
 msgstr "Originálny kľúč:"
 
-#: ../src/spacecmd/activationkey.py:1607
+#: ../src/spacecmd/activationkey.py:1611
 msgid "Cloned Key:"
 msgstr "Klonovaný kľúč:"
 
-#: ../src/spacecmd/activationkey.py:1610 ../src/spacecmd/configchannel.py:1549
+#: ../src/spacecmd/activationkey.py:1614 ../src/spacecmd/configchannel.py:1549
 msgid "Error - must specify either -c or -x options!"
 msgstr "Chyba - musia sa zadať voľby -c alebo -x!"
 
-#: ../src/spacecmd/activationkey.py:1615
+#: ../src/spacecmd/activationkey.py:1619
 #, python-format
 msgid "Key %s already exists"
 msgstr "Kľúč %s už existuje"
 
-#: ../src/spacecmd/activationkey.py:1619
+#: ../src/spacecmd/activationkey.py:1623
 msgid "Error no activationkey to clone passed!"
 msgstr "Chyba, nebol zadaný žiadny aktivačný kľúč na klonovanie!"
 
-#: ../src/spacecmd/activationkey.py:1685
+#: ../src/spacecmd/activationkey.py:1689
 #, python-format
 msgid "Found child channel %s key %s, %s"
 msgstr "Nájdený kľúč %s kanála potomka %s, %s"
 
-#: ../src/spacecmd/activationkey.py:1687
+#: ../src/spacecmd/activationkey.py:1691
 msgid " does not exist, skipping!"
 msgstr " neexistuje, preskakuje sa!"
 
-#: ../src/spacecmd/activationkey.py:1700
+#: ../src/spacecmd/activationkey.py:1704
 #, python-format
 msgid "Regex-replacement results in new base-channel %s which does not exist!"
 msgstr "Výsledkom nahradenia regulárneho výrazu je nový základný kanál %s, ktorý neexistuje!"
 
-#: ../src/spacecmd/activationkey.py:1723
+#: ../src/spacecmd/activationkey.py:1727
 #, python-format
 msgid "Found config channel %s for key %s, %s "
 msgstr "Nájdený konfiguračný kanál %s pre kľúč %s, %s "
 
-#: ../src/spacecmd/activationkey.py:1725
+#: ../src/spacecmd/activationkey.py:1729
 msgid "does not exist, skipping!"
 msgstr "neexistuje, preskakuje sa!"
 
-#: ../src/spacecmd/activationkey.py:1748
+#: ../src/spacecmd/activationkey.py:1752
 #, python-format
 msgid "Cloning key %s as %s"
 msgstr "Klonovanie kľúča %s ako %s"
 
-#: ../src/spacecmd/activationkey.py:1752 ../src/spacecmd/configchannel.py:1614
+#: ../src/spacecmd/activationkey.py:1756 ../src/spacecmd/configchannel.py:1614
 #, python-format
 msgid "Failed to clone %s to %s"
 msgstr "Nepodarilo sa klonovať %s do %s"
 
-#: ../src/spacecmd/activationkey.py:1770
+#: ../src/spacecmd/activationkey.py:1774
 msgid "no activationkey label given"
 msgstr "nie je dané označenie aktivačného kľúča"
 
-#: ../src/spacecmd/activationkey.py:1773
+#: ../src/spacecmd/activationkey.py:1777
 msgid "invalid activationkey label "
 msgstr "neplatné označenie aktivačného kľúča "
 
-#: ../src/spacecmd/activationkey.py:1791
+#: ../src/spacecmd/activationkey.py:1795
 msgid "activationkey_diff: Diff activation keys"
 msgstr "activationkey_diff: Porovnať aktivačné kľúče"
 
-#: ../src/spacecmd/activationkey.py:1793
+#: ../src/spacecmd/activationkey.py:1797
 msgid "usage: activationkey_diff SOURCE_KEY TARGET_KEY"
 msgstr "použitie: activationkey_diff ZDROJOVÝ_KĽÚČ CIEĽOVÝ_KĽÚČ"
 
-#: ../src/spacecmd/activationkey.py:1847
+#: ../src/spacecmd/activationkey.py:1851
 msgid "activationkey_disable: Disable an activation key"
 msgstr "activationkey_disable: Zakázať aktivačný kľúč"
 
-#: ../src/spacecmd/activationkey.py:1849
+#: ../src/spacecmd/activationkey.py:1853
 msgid "usage: activationkey_disable KEY [KEY ...]"
 msgstr "použitie: activationkey_disable KĽÚČ [KĽÚČ ...]"
 
-#: ../src/spacecmd/activationkey.py:1885
+#: ../src/spacecmd/activationkey.py:1889
 msgid "activationkey_enable: Enable an activation key"
 msgstr "activationkey_enable: Povoliť aktivačný kľúč"
 
-#: ../src/spacecmd/activationkey.py:1887
+#: ../src/spacecmd/activationkey.py:1891
 msgid "usage: activationkey_enable KEY [KEY ...]"
 msgstr "použitie: activationkey_enable KĽÚČ [KĽÚČ ...]"
 
-#: ../src/spacecmd/activationkey.py:1923
+#: ../src/spacecmd/activationkey.py:1927
 msgid "activationkey_setdescription: Set the activation key description"
 msgstr "activationkey_setdescription: Nastaviť popis aktivačného kľúča"
 
-#: ../src/spacecmd/activationkey.py:1925
+#: ../src/spacecmd/activationkey.py:1929
 msgid "usage: activationkey_setdescription KEY DESCRIPTION"
 msgstr "použitie: activationkey_setdescription KĽÚČ POPIS"
 
-#: ../src/spacecmd/activationkey.py:1963
+#: ../src/spacecmd/activationkey.py:1967
 msgid "activationkey_setcontactmethod: Set the contact method to use for systems registered with this key."
 msgstr "activationkey_setcontactmethod: Nastaviť kontaktnú metódu, ktorá sa má použiť pre systémy registrované s týmto kľúčom."
 
-#: ../src/spacecmd/activationkey.py:1967 ../src/spacecmd/system.py:4565
+#: ../src/spacecmd/activationkey.py:1971 ../src/spacecmd/system.py:4565
 msgid "Available contact methods: "
 msgstr "Dostupné kontaktné metódy: "
 
-#: ../src/spacecmd/activationkey.py:1968
+#: ../src/spacecmd/activationkey.py:1972
 msgid "usage: activationkey_setcontactmethod KEY CONTACT_METHOD"
 msgstr "použitie: activationkey_setcontactmethod KĽÚČ KONTAKTNÁ_METÓDA"
 
@@ -1265,6 +1266,7 @@ msgid "Exporting cc %s to %s"
 msgstr "Exportovanie cc %s do %s"
 
 #: ../src/spacecmd/configchannel.py:1352
+#, python-brace-format
 msgid "File '{}' exists, confirm overwrite file? (y/n)"
 msgstr "Súbor '{}' existuje, potvrďte prepísanie súboru? (a/n)"
 
@@ -1586,6 +1588,7 @@ msgid "usage: custominfo_details KEY ..."
 msgstr "použitie: custominfo_details KĽÚČ ..."
 
 #: ../src/spacecmd/custominfo.py:167
+#, python-brace-format
 msgid "No keys matched argument '{}'."
 msgstr "Žiadne kľúče sa nezhodujú s argumentom '{}'."
 
@@ -3648,6 +3651,7 @@ msgstr "Pre názov %s nebola nájdená žiadna organizácia"
 #: ../src/spacecmd/org.py:229 ../src/spacecmd/org.py:264
 #: ../src/spacecmd/org.py:300 ../src/spacecmd/org.py:338
 #: ../src/spacecmd/org.py:460 ../src/spacecmd/org.py:497
+#, python-brace-format
 msgid "Organisation '{}' was not found"
 msgstr "Organizácia '{}' nebola nájdená"
 
@@ -3677,6 +3681,7 @@ msgid "No trust organisation found for the name %s"
 msgstr "Pre názov %s nebola nájdená žiadna dôveryhodná organizácia"
 
 #: ../src/spacecmd/org.py:304 ../src/spacecmd/org.py:342
+#, python-brace-format
 msgid "Organisation '{}' to trust for, was not found"
 msgstr "Organizácia '{}', ktorej možno dôverovať, nebola nájdená"
 
@@ -3710,6 +3715,7 @@ msgid "No trusted organisation found for the name %s"
 msgstr "Pre názov %s nebola nájdená žiadna dôveryhodná organizácia"
 
 #: ../src/spacecmd/org.py:388
+#, python-brace-format
 msgid "Trusted organisation '{}' was not found"
 msgstr "Dôveryhodná organizácia '{}' nebola nájdená"
 
@@ -4025,7 +4031,6 @@ msgid "proxy_container_config: create a proxy system and return its configuratio
 msgstr "proxy_container_config: vytvoriť systém proxy a vrátiť jeho konfiguračný súbor"
 
 #: ../src/spacecmd/proxy.py:46
-#, python-format
 msgid ""
 "usage: proxy_container_config [options] PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL ROOT_CA CRT KEY\n"
 "\n"
@@ -4072,7 +4077,6 @@ msgid "proxy_container_config_nossl: create a proxy system and return its config
 msgstr "proxy_container_config_nossl: vytvoriť proxy systém a vrátiť jeho konfiguračný súbor bez SSL certifikátu"
 
 #: ../src/spacecmd/proxy.py:119
-#, python-format
 msgid ""
 "usage: proxy_container_config_nossl [options] PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL\n"
 "\n"
@@ -4109,7 +4113,6 @@ msgid "proxy_container_config_generate_cert: create a proxy system and return it
 msgstr "proxy_container_config_generate_cert: vytvoriť systém proxy a vrátiť jeho konfiguračný súbor"
 
 #: ../src/spacecmd/proxy.py:174
-#, python-format
 msgid ""
 "usage: proxy_container_config_generate_cert PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL\n"
 "\n"
@@ -4212,6 +4215,7 @@ msgid "Repository SSL Client Key:         %s"
 msgstr "Kľúč klienta SSL repozitára:         %s"
 
 #: ../src/spacecmd/repo.py:116
+#, python-brace-format
 msgid "No repositories found for '{}' query"
 msgstr "Pre dopyt '{}' neboli nájdené žiadne repozitáre"
 
@@ -4432,6 +4436,7 @@ msgid "%s  # Systems"
 msgstr "%s  # Systémy"
 
 #: ../src/spacecmd/report.py:197
+#, python-brace-format
 msgid "No errata found for '{}'"
 msgstr "Nenašli sa žiadne opravy chýb pre '{}'"
 
@@ -4856,6 +4861,7 @@ msgid "If no date is provided it will delete all archived actions"
 msgstr "Ak nie je zadaný žiadny dátum, vymažú sa všetky archivované akcie"
 
 #: ../src/spacecmd/schedule.py:537
+#, python-brace-format
 msgid "Do you want to delete ({}) archived actions? [y/N]"
 msgstr "Chcete vymazať všetky ({}) archivované akcie? [a/N]"
 
@@ -4876,6 +4882,7 @@ msgid "If no date is provided it will archive all completed actions"
 msgstr "Ak nie je zadaný žiadny dátum, archivujú sa všetky dokončené akcie"
 
 #: ../src/spacecmd/schedule.py:619
+#, python-brace-format
 msgid "Do you want to archive ({}) completed actions? [y/N]"
 msgstr "Chcete archivovať všetky ({}) dokončené akcie? [a/N]"
 
@@ -6157,10 +6164,12 @@ msgid "merging errata from softwarechannel "
 msgstr "zlúčenie opráv chýb zo softvérového kanála "
 
 #: ../src/spacecmd/softwarechannel.py:2900
+#, python-brace-format
 msgid "{} contains no errata which is not already present in {}"
 msgstr "{} neobsahuje žiadne opravy chýb, ktoré nie sú už prítomné v {}"
 
 #: ../src/spacecmd/softwarechannel.py:2908
+#, python-brace-format
 msgid "errata to add to channel {}: "
 msgstr "opravy chýb na pridanie do kanála {}: "
 
@@ -6174,6 +6183,7 @@ msgid " errata to  "
 msgstr " opravy chýb do  "
 
 #: ../src/spacecmd/softwarechannel.py:2924
+#, python-brace-format
 msgid "Perform these changes to channel {} [y/N]:"
 msgstr "Vykonať tieto zmeny v kanáli {} [a/N]:"
 
@@ -8057,6 +8067,7 @@ msgstr "Server nepodporuje reaktivačné kľúče v čase zavádzania"
 
 #. pylint: disable-next=consider-using-f-string
 #: ../src/spacecmd/system.py:4968
+#, python-brace-format
 msgid "Bootstrapping '{}'. This may take a while."
 msgstr "Zavádzanie '{}'. To môže chvíľu trvať."
 
@@ -8070,11 +8081,13 @@ msgstr "system_needrebootafterupdate: Zobrazuje, či by bolo potrebné reštarto
 
 #. pylint: disable-next=consider-using-f-string
 #: ../src/spacecmd/system.py:5058
+#, python-brace-format
 msgid "System '{}' needs to be rebooted after update"
 msgstr "Systém '{}' je potrebné po aktualizácii reštartovať"
 
 #. pylint: disable-next=consider-using-f-string
 #: ../src/spacecmd/system.py:5067
+#, python-brace-format
 msgid "No reboot needed for system '{}' after applying available updates"
 msgstr "Po aplikovaní dostupných aktualizácií nie je potrebné reštartovať systém '{}'"
 
@@ -8426,6 +8439,7 @@ msgid "Skipping usage of common strings: number of substrings differ"
 msgstr "Preskočenie použitia spoločných reťazcov: počet podreťazcov sa líši"
 
 #: ../src/spacecmd/utils.py:992
+#, python-brace-format
 msgid "Parameter {} not a string type, but {}."
 msgstr "Parameter {} nie je typ reťazca, ale {}."
 
