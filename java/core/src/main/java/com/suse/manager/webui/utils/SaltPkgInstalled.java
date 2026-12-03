@@ -65,12 +65,23 @@ public class SaltPkgInstalled extends AbstractSaltRequisites implements SaltStat
     }
 
     private final Map<String, SaltPkgInstalled.Package> packages;
+    private final boolean debianArchSyntax;
 
     /**
      * Constructor.
      */
     public SaltPkgInstalled() {
+        this(false);
+    }
+
+    /**
+     * Constructor.
+     *
+     * @param debianArchSyntaxIn true to write the architecture as name:arch, as Debian expects, instead of name.arch
+     */
+    public SaltPkgInstalled(boolean debianArchSyntaxIn) {
         this.packages = new LinkedHashMap<>();
+        this.debianArchSyntax = debianArchSyntaxIn;
     }
 
     /**
@@ -125,7 +136,9 @@ public class SaltPkgInstalled extends AbstractSaltRequisites implements SaltStat
         // The list of packages
         List<Object> pkgsList = new ArrayList<>();
         for (SaltPkgInstalled.Package pkg : packages.values()) {
-            String name = StringUtils.isEmpty(pkg.getArch()) ? pkg.getName() : pkg.getName() + "." + pkg.getArch();
+            String archSeparator = debianArchSyntax ? ":" : ".";
+            String name = StringUtils.isEmpty(pkg.getArch()) ?
+                    pkg.getName() : pkg.getName() + archSeparator + pkg.getArch();
             if (pkg.getVersion() != null) {
                 StringBuilder version = new StringBuilder();
                 if (pkg.getOperator() != null) {

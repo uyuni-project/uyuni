@@ -671,8 +671,7 @@ public class ActionChainManager {
      * @param earliest the earliest execution date
      * @param actionChain the action chain or null
      * @return scheduled actions
-     * @throws IllegalArgumentException if there are no packages, a package or architecture is unknown, or a
-     * package cannot be updated this way
+     * @throws IllegalArgumentException if there are no packages, or a package or architecture is unknown
      * @throws TaskomaticApiException if there was a Taskomatic error
      * (typically: Taskomatic is down)
      */
@@ -687,7 +686,6 @@ public class ActionChainManager {
             if (name == null) {
                 throw new IllegalArgumentException("Unknown package id: " + packageMap.get("name_id"));
             }
-            validateLatestPackageName(name.getName());
             Long archId = packageMap.get("arch_id");
             PackageArch arch = archId == null ? null : PackageFactory.lookupPackageArchById(archId);
             if (archId != null && arch == null) {
@@ -698,21 +696,6 @@ public class ActionChainManager {
 
         return scheduleApplyStates(user, new ArrayList<>(serverIds), List.of(SaltParameters.PACKAGES_PKGLATEST),
                 Optional.of(Map.of(SaltParameters.PARAM_PKGS, pkgs)), false, earliest, actionChain);
-    }
-
-    /**
-     * Check that a package can be brought to its latest version with {@link #schedulePackageLatest}.
-     * @param name the package name
-     * @throws IllegalArgumentException if the package cannot be updated this way
-     */
-    public static void validateLatestPackageName(String name) {
-        // Updating the salt minion itself needs the handling of a salt upgrade in action chains (a chunk of its
-        // own, and a check of the installed version), which is only done for installing a concrete version.
-        // It may be implemented for the latest mode later.
-        if (SaltParameters.SALT_MINION_PACKAGES.contains(name)) {
-            throw new IllegalArgumentException("The package " + name +
-                    " cannot be updated with the latest version state");
-        }
     }
 
     /**

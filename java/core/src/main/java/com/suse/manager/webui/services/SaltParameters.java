@@ -30,11 +30,12 @@ public class SaltParameters {
     public static final String PACKAGES_PATCHDOWNLOAD = "packages.patchdownload";
     public static final String PACKAGES_PKGREMOVE = "packages.pkgremove";
     public static final String PACKAGES_PKGLOCK = "packages.pkglock";
+    public static final String UPDATE_SALT = "update-salt";
     public static final String CONFIG_DEPLOY_FILES = "configuration.deploy_files";
     public static final String CONFIG_DIFF_FILES = "configuration.diff_files";
     public static final String PARAM_PKGS = "param_pkgs";
     /** The packages of the Salt minion itself. Upgrading them restarts the minion. */
-    public static final Set<String> SALT_MINION_PACKAGES = Set.of("salt", "venv-salt-minion");
+    public static final Set<String> SALT_MINION_PACKAGES = Set.of("salt", "salt-minion", "venv-salt-minion");
     public static final String PARAM_PATCHES = "param_patches";
     public static final String PARAM_FILES = "param_files";
     public static final String REMOTE_COMMANDS = "remotecommands";

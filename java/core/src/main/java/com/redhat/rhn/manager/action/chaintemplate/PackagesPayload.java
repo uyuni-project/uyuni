@@ -23,7 +23,6 @@ import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.manager.action.ActionChainManager;
 import com.redhat.rhn.taskomatic.TaskomaticApiException;
 
-import com.suse.manager.webui.services.SaltParameters;
 
 import org.apache.commons.lang3.StringUtils;
 
@@ -90,14 +89,6 @@ public record PackagesPayload(Mode mode, List<PackageItem> packages) implements 
             }
         }
 
-        private void requireVersionForSaltMinion() {
-            // Installing a package that is there changes nothing, so only a concrete version can be an upgrade,
-            // which action chains handle in a chunk of its own.
-            if (version == null && SaltParameters.SALT_MINION_PACKAGES.contains(name)) {
-                throw new IllegalArgumentException("The package " + name + " needs a version to be installed");
-            }
-        }
-
         private void requireNoVersion() {
             if (epoch != null || version != null || release != null) {
                 throw new IllegalArgumentException("Packages of a latest step must not have epoch, version or release");
@@ -158,9 +149,6 @@ public record PackagesPayload(Mode mode, List<PackageItem> packages) implements 
         }
         packages = List.copyOf(packages);
         packages.forEach(mode == Mode.LATEST ? PackageItem::requireNoVersion : PackageItem::requireConsistentVersion);
-        if (mode == Mode.INSTALLED) {
-            packages.forEach(PackageItem::requireVersionForSaltMinion);
-        }
     }
 
     @Override
@@ -180,9 +168,6 @@ public record PackagesPayload(Mode mode, List<PackageItem> packages) implements 
     @Override
     public void validateReferences() {
         packages.stream().filter(item -> item.arch() != null).forEach(PackageItem::lookupArch);
-        if (mode == Mode.LATEST) {
-            packages.forEach(item -> ActionChainManager.validateLatestPackageName(item.name()));
-        }
     }
 
     @Override

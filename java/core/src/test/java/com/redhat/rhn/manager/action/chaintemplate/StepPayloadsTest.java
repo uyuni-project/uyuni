@@ -137,10 +137,6 @@ public class StepPayloadsTest extends BaseTestCaseWithUser {
                 () -> new PackagesPayload(Mode.INSTALLED, List.of(new PackageItem("name", null, "1", null, null))));
         assertNull(new PackageItem("name", "x86_64", "", "1.0", "1").epoch());
         assertNull(new PackageItem("name", "x86_64", null, " ", null).version());
-        // an installed salt minion package stays as it is, so only a version can upgrade it
-        assertThrows(IllegalArgumentException.class,
-                () -> new PackagesPayload(Mode.INSTALLED, List.of(new PackageItem("salt", null, null, null, null))));
-        new PackagesPayload(Mode.REMOVED, List.of(new PackageItem("salt", null, null, null, null)));
         assertNull(new PackageItem("name", " ", null, null, null).arch());
         // a latest step takes names and optional architectures only
         new PackagesPayload(Mode.LATEST, List.of(new PackageItem("name", null, null, null, null),
@@ -149,13 +145,6 @@ public class StepPayloadsTest extends BaseTestCaseWithUser {
                 () -> new PackagesPayload(Mode.LATEST, List.of(new PackageItem("name", null, null, "1.0", null))));
         assertThrows(IllegalArgumentException.class,
                 () -> new PackagesPayload(Mode.LATEST, List.of(new PackageItem("name", null, "1", null, null))));
-        // the salt minion needs the handling of a salt upgrade, which is not available for the latest mode
-        assertThrows(IllegalArgumentException.class,
-                () -> new PackagesPayload(Mode.LATEST, List.of(new PackageItem("salt", null, null, null, null)))
-                        .validateReferences());
-        assertThrows(IllegalArgumentException.class,
-                () -> new PackagesPayload(Mode.LATEST,
-                        List.of(new PackageItem("venv-salt-minion", null, null, null, null))).validateReferences());
 
         PackagesPayload unknownArch = new PackagesPayload(Mode.INSTALLED,
                 List.of(new PackageItem("name", "no-such-arch", null, "1.0", "1")));

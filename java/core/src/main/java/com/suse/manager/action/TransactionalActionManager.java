@@ -96,7 +96,7 @@ public class TransactionalActionManager {
             SaltParameters.PACKAGES_PKGLOCK,
             SaltParameters.PACKAGES_PKGREMOVE,
             SaltParameters.PACKAGES_PKGUPDATE,
-            "update-salt",
+            SaltParameters.UPDATE_SALT,
             "uptodate",
             "util.mgr_switch_to_venv_minion");
 
