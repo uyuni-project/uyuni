@@ -140,7 +140,7 @@ public class SaltActionChainGeneratorService {
             }
             Optional<Long> nextActionId = nextActionId(states, i);
 
-            if (isSaltUpgrade(state)) {
+            if (needsSaltUpgradeSplit(state, minion)) {
                 fileStates.add(
                         endChunk(actionChain, chunk, nextActionId,
                                 prevRequisiteRef(fileStates), sshExtraFileRefs, Optional.empty(),
@@ -357,27 +357,17 @@ public class SaltActionChainGeneratorService {
         return false;
     }
 
-    private boolean isUpgradeWithRebootRequired(SaltState state, MinionSummary minion) {
-        if (state instanceof SaltModuleRun moduleRun) {
-            Optional<String> mods = getModsString(moduleRun);
-
-            if (mods.isPresent() && mods.get().contains(SaltParameters.PACKAGES_PKGINSTALL) &&
-                    isSaltUpgrade(state) && !minion.isSshPush()) {
-                // split only for regular minions, salt-ssh minions don't have a
-                // salt-minion process
-                return true;
-            }
-            else if (mods.isPresent() && mods.get().contains(SaltParameters.PACKAGES_PATCHINSTALL) &&
-                    isSaltUpgrade(state)) {
-                return true;
-            }
-
-        }
-        return false;
+    /**
+     * A salt upgrade needs a chunk of its own only if it can restart the salt-minion which runs the chain.
+     * Salt-ssh minions do not run the chain with the salt-minion process, and on transactional systems the
+     * upgrade happens in a snapshot and does not affect the running service.
+     */
+    private boolean needsSaltUpgradeSplit(SaltState state, MinionSummary minion) {
+        return isSaltUpgrade(state) && !minion.isSshPush() && !minion.isTransactionalUpdate();
     }
 
     private boolean mustSplit(SaltState state, MinionSummary minion) {
-        return isUpgradeWithRebootRequired(state, minion) || isRebootAction(state);
+        return needsSaltUpgradeSplit(state, minion) || isRebootAction(state);
     }
 
     private Optional<String> getModsString(SaltModuleRun moduleRun) {
