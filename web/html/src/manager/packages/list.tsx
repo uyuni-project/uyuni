@@ -8,8 +8,8 @@ import { useEffect, useRef, useState } from "react";
 
 import { AsyncButton } from "components/buttons";
 import { ActionConfirm } from "components/dialog/ActionConfirm";
-import { IconTag } from "components/icontag";
 import { DEPRECATED_Select, Form, Radio } from "components/input";
+import { TopPanel } from "components/panels/TopPanel";
 import { Column } from "components/table/Column";
 import { SearchField } from "components/table/SearchField";
 import { Table, TableRef } from "components/table/Table";
@@ -18,7 +18,6 @@ import { MessagesContainer, showSuccessToastr } from "components/toastr/toastr";
 import { Utils } from "utils/functions";
 import { DEPRECATED_unsafeEquals } from "utils/legacy";
 import Network from "utils/network";
-import { TopPanel } from "components/panels/TopPanel";
 
 type Props = {
   /** Locale of the help links */

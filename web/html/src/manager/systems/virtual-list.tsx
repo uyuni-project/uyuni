@@ -7,7 +7,7 @@
 import { useState } from "react";
 
 import { LinkButton } from "components/buttons";
-import { IconTag } from "components/icontag";
+import { TopPanel } from "components/panels/TopPanel";
 import * as Systems from "components/systems";
 import { Column } from "components/table/Column";
 import { Table } from "components/table/Table";
@@ -17,7 +17,6 @@ import { DEPRECATED_unsafeEquals } from "utils/legacy";
 import Network from "utils/network";
 
 import { VirtualSystemsListFilter } from "./list-filter";
-import { TopPanel } from "components/panels/TopPanel";
 
 // See java/core/src/main/resources/com/suse/manager/webui/templates/systems/virtual-list.jade
 type Props = {
@@ -41,11 +40,7 @@ export function VirtualSystems(props: Props) {
   };
 
   return (
-      <TopPanel
-        title={t("Virtual Systems")}
-        iconType="header-system"
-        helpUrl={`/reference/systems/systems-list.html`}
-      >
+    <TopPanel title={t("Virtual Systems")} iconType="header-system" helpUrl={`/reference/systems/systems-list.html`}>
       <Table
         data="/rhn/manager/api/systems/list/virtual"
         identifier={(item) => item.virtualSystemId || item.uuid}

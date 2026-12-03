@@ -371,12 +371,12 @@ class RecurringActionsDetails extends Component<RecurringActionsDetailsProps, Re
     }
 
     return (
-      <BootstrapPanel title={t("Content Lifecycle Details")}>
+      <Panel title={t("Content Lifecycle Details")}>
         <Table data={rows} identifier={(row) => row.label} hideHeaderFooter="both">
           <Column columnKey="label" cell={(row) => row.label} />
           <Column columnKey="value" cell={(row) => row.value} />
         </Table>
-      </BootstrapPanel>
+      </Panel>
     );
   }
 

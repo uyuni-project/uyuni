@@ -316,8 +316,7 @@ class RecurringActionsEdit extends Component<Props, State> {
           defaultType="btn-primary"
           text={(this.isEdit() ? t("Update ") : t("Create ")) + t("Schedule")}
         />
-      </div>
-      
+      </div>,
     ];
 
     const buttonsLeft = [

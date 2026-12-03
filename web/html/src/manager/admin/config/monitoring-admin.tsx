@@ -6,21 +6,20 @@
 
 import { useEffect } from "react";
 
-import { docsLocale, isUyuni, productName } from "core/user-preferences";
+import { docsLocale, productName } from "core/user-preferences";
 
 import { AsyncButton, Button } from "components/buttons";
 import withPageWrapper from "components/general/with-page-wrapper";
 import { IconTag as Icon } from "components/icontag";
 import { Messages, Utils as MessagesUtils } from "components/messages/messages";
 import { Panel } from "components/panels/Panel";
-import { HelpLink } from "components/utils/HelpLink";
+import { TopPanel } from "components/panels/TopPanel";
 
 import { Utils } from "utils/functions";
 import Network from "utils/network";
 
 import styles from "./monitoring-admin.module.scss";
 import useMonitoringApi from "./use-monitoring-api";
-import { TopPanel } from "components/panels/TopPanel";
 
 const { capitalize } = Utils;
 
@@ -322,9 +321,9 @@ const MonitoringAdmin = () => {
   }
 
   return (
-    <div className="responsive-wizard">   
+    <div className="responsive-wizard">
       <TopPanel
-        title={t("{productName} Configuration - Monitoring", {productName,})}
+        title={t("{productName} Configuration - Monitoring", { productName })}
         icon="fa-info-circle"
         helpUrl={`/administration/monitoring.html`}
       >
