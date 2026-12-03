@@ -491,6 +491,43 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
     }
 
     @Test
+    public void testSaltUpgradeDoesNotSplitSaltSshMinion() throws Exception {
+        assertEquals(1, chunksOfSaltUpgrade("ssh-push", false));
+    }
+
+    @Test
+    public void testSaltUpgradeDoesNotSplitTransactionalMinion() throws Exception {
+        assertEquals(1, chunksOfSaltUpgrade("default", true));
+    }
+
+    @Test
+    public void testSaltUpgradeSplitsRegularMinion() throws Exception {
+        assertEquals(2, chunksOfSaltUpgrade("default", false));
+    }
+
+    private int chunksOfSaltUpgrade(String contactMethod, boolean transactional) throws Exception {
+        ActionChain actionChain = ActionChainFactory.createActionChain(TestUtils.randomString(), user);
+        MinionSummary minionSummary = new MinionSummary(1L, "minion", "1000010000", "machine", contactMethod,
+                "os", transactional);
+        List<SaltState> states = new ArrayList<>();
+        states.add(new SaltModuleRun(
+                ACTION_STATE_ID_PREFIX + actionChain.getId() + "_action_" + 1,
+                "state.apply",
+                1,
+                singletonMap("mods", Arrays.asList("packages.pkginstall")),
+                singletonMap("pillar", singletonMap("param_pkgs",
+                        Arrays.asList(Arrays.asList("salt", "x86_64", "3006.0-1.1"))))));
+
+        SaltActionChainGeneratorService service = new SaltActionChainGeneratorService();
+        service.setSuseManagerStatesFilesRoot(Files.createTempDirectory("actionchaingentest"));
+        service.setSkipSetOwner(true);
+        int chunks = service.createActionChainSLSFiles(actionChain, minionSummary, states, Optional.empty())
+                .get(minionSummary);
+        assertEquals(chunks, service.getChunksPerMinion(singletonMap(minionSummary, states)).get(minionSummary));
+        return chunks;
+    }
+
+    @Test
     public void testRemoveAllActionChainSLSFilesForMinion() throws Exception {
         String label = TestUtils.randomString();
         ActionChain actionChain = ActionChainFactory.createActionChain(label, user);
