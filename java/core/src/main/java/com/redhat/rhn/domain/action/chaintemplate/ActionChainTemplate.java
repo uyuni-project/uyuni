@@ -69,6 +69,7 @@ public class ActionChainTemplate extends BaseDomainHelper {
 
     @OneToMany(mappedBy = "template", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("sortOrder")
+    @SuppressWarnings("java:S1948") // Hibernate association; Java serialization is not its persistence contract.
     private List<ActionChainTemplateStep> steps = new ArrayList<>();
 
     /**
