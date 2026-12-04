@@ -20,9 +20,7 @@ import com.redhat.rhn.domain.user.legacy.UserImpl;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -39,7 +37,7 @@ import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 
 /**
- * A reusable action chain definition: ordered steps and the systems and groups they target.
+ * A reusable action chain definition: ordered steps. The target systems are chosen when the template is run.
  * Running a template creates a normal {@link com.redhat.rhn.domain.action.ActionChain}.
  */
 @Entity
@@ -72,9 +70,6 @@ public class ActionChainTemplate extends BaseDomainHelper {
     @OneToMany(mappedBy = "template", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("sortOrder")
     private List<ActionChainTemplateStep> steps = new ArrayList<>();
-
-    @OneToMany(mappedBy = "template", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<ActionChainTemplateTarget> targets = new HashSet<>();
 
     /**
      * Constructor for Hibernate.
@@ -169,28 +164,6 @@ public class ActionChainTemplate extends BaseDomainHelper {
             step.setTemplate(this);
             step.setSortOrder(i);
             steps.add(step);
-        }
-    }
-
-    /**
-     * @return the target systems and groups
-     */
-    public Set<ActionChainTemplateTarget> getTargets() {
-        return targets;
-    }
-
-    /**
-     * Replace all targets. Existing targets that are also in the new set are kept: removing and adding them
-     * again would insert the new row before the old one is deleted and violate the unique index.
-     * @param targetsIn the new targets
-     */
-    public void replaceTargets(Set<ActionChainTemplateTarget> targetsIn) {
-        targets.removeIf(existing -> targetsIn.stream().noneMatch(existing::isSameTarget));
-        for (ActionChainTemplateTarget target : targetsIn) {
-            if (targets.stream().noneMatch(target::isSameTarget)) {
-                target.setTemplate(this);
-                targets.add(target);
-            }
         }
     }
 

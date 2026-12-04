@@ -19,13 +19,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.domain.org.Org;
-import com.redhat.rhn.domain.server.ManagedServerGroup;
-import com.redhat.rhn.domain.server.Server;
-import com.redhat.rhn.domain.server.ServerFactoryTest;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.domain.user.UserFactory;
 import com.redhat.rhn.testing.BaseTestCaseWithUser;
-import com.redhat.rhn.testing.ServerGroupTestUtils;
 import com.redhat.rhn.testing.TestUtils;
 import com.redhat.rhn.testing.UserTestUtils;
 
@@ -34,7 +30,6 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 /**
  * Tests for {@link ActionChainTemplateFactory}.
@@ -43,15 +38,11 @@ public class ActionChainTemplateFactoryTest extends BaseTestCaseWithUser {
 
     @Test
     public void testSaveAndLookup() throws Exception {
-        Server server = ServerFactoryTest.createTestServer(user);
-        ManagedServerGroup group = ServerGroupTestUtils.createManaged(user);
         ActionChainTemplate template = new ActionChainTemplate(user.getOrg(), "my-template", user);
         template.replaceSteps(List.of(
                 new ActionChainTemplateStep("states.apply", Map.of("mods", List.of("mystate"),
                         "pillar", Map.of("key", "value"))),
                 new ActionChainTemplateStep("reboot.reboot", Map.of())));
-        template.replaceTargets(Set.of(ActionChainTemplateTarget.forServer(server),
-                ActionChainTemplateTarget.forGroup(group)));
         ActionChainTemplateFactory.save(template);
         HibernateFactory.getSession().flush();
         HibernateFactory.getSession().clear();
@@ -67,9 +58,6 @@ public class ActionChainTemplateFactoryTest extends BaseTestCaseWithUser {
         Map<String, Object> payload = loaded.getSteps().get(0).getPayload();
         assertEquals(List.of("mystate"), payload.get("mods"));
         assertEquals(Map.of("key", "value"), payload.get("pillar"));
-        assertEquals(2, loaded.getTargets().size());
-        assertTrue(loaded.getTargets().stream().anyMatch(t -> server.equals(t.getServer())));
-        assertTrue(loaded.getTargets().stream().anyMatch(t -> group.equals(t.getGroup())));
 
         assertEquals(loaded, ActionChainTemplateFactory.lookupById(user.getOrg(), loaded.getId()).orElseThrow());
         assertEquals(List.of(loaded), ActionChainTemplateFactory.listByOrg(user.getOrg()));
@@ -116,31 +104,6 @@ public class ActionChainTemplateFactoryTest extends BaseTestCaseWithUser {
     }
 
     @Test
-    public void testReplaceTargetsKeepsUnchangedTargets() throws Exception {
-        Server kept = ServerFactoryTest.createTestServer(user);
-        Server removed = ServerFactoryTest.createTestServer(user);
-        ManagedServerGroup added = ServerGroupTestUtils.createManaged(user);
-        ActionChainTemplate template = new ActionChainTemplate(user.getOrg(), "my-template", user);
-        template.replaceTargets(Set.of(ActionChainTemplateTarget.forServer(kept),
-                ActionChainTemplateTarget.forServer(removed)));
-        ActionChainTemplateFactory.save(template);
-        HibernateFactory.getSession().flush();
-        Long keptTargetId = template.getTargets().stream().filter(t -> kept.equals(t.getServer())).findFirst()
-                .orElseThrow().getId();
-
-        template.replaceTargets(Set.of(ActionChainTemplateTarget.forServer(kept),
-                ActionChainTemplateTarget.forGroup(added)));
-        HibernateFactory.getSession().flush();
-        HibernateFactory.getSession().clear();
-
-        ActionChainTemplate loaded = ActionChainTemplateFactory.lookupById(user.getOrg(), template.getId())
-                .orElseThrow();
-        assertEquals(2, loaded.getTargets().size());
-        assertTrue(loaded.getTargets().stream().anyMatch(t -> keptTargetId.equals(t.getId())));
-        assertTrue(loaded.getTargets().stream().anyMatch(t -> added.equals(t.getGroup())));
-    }
-
-    @Test
     public void testVersionIsIncrementedOnChange() {
         ActionChainTemplate template = new ActionChainTemplate(user.getOrg(), "my-template", user);
         ActionChainTemplateFactory.save(template);
@@ -154,11 +117,9 @@ public class ActionChainTemplateFactoryTest extends BaseTestCaseWithUser {
     }
 
     @Test
-    public void testDeleteRemovesStepsAndTargets() throws Exception {
-        Server server = ServerFactoryTest.createTestServer(user);
+    public void testDeleteRemovesSteps() {
         ActionChainTemplate template = new ActionChainTemplate(user.getOrg(), "my-template", user);
         template.replaceSteps(List.of(new ActionChainTemplateStep("reboot.reboot", Map.of())));
-        template.replaceTargets(Set.of(ActionChainTemplateTarget.forServer(server)));
         ActionChainTemplateFactory.save(template);
         HibernateFactory.getSession().flush();
 
@@ -167,7 +128,6 @@ public class ActionChainTemplateFactoryTest extends BaseTestCaseWithUser {
 
         assertTrue(ActionChainTemplateFactory.lookupById(user.getOrg(), template.getId()).isEmpty());
         assertEquals(0L, countRows("suseActionChainTemplateStep", template.getId()));
-        assertEquals(0L, countRows("suseActionChainTemplateTarget", template.getId()));
     }
 
     @Test

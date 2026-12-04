@@ -83,7 +83,7 @@ public class ActionChainTemplateFactory extends HibernateFactory {
     }
 
     /**
-     * Save a template with its steps and targets.
+     * Save a template with its steps.
      * @param template the template
      */
     public static void save(ActionChainTemplate template) {
@@ -98,7 +98,7 @@ public class ActionChainTemplateFactory extends HibernateFactory {
     }
 
     /**
-     * Delete a template with its steps and targets.
+     * Delete a template with its steps.
      * @param template the template
      */
     public static void delete(ActionChainTemplate template) {
