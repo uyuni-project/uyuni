@@ -19,6 +19,7 @@ package com.redhat.rhn.domain.recurringactions;
 
 import com.redhat.rhn.common.db.datasource.DataResult;
 import com.redhat.rhn.common.hibernate.HibernateFactory;
+import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplate;
 import com.redhat.rhn.domain.config.ConfigChannel;
 import com.redhat.rhn.domain.contentmgmt.ContentEnvironment;
 import com.redhat.rhn.domain.contentmgmt.ContentProject;
@@ -138,6 +139,22 @@ public class RecurringActionFactory extends HibernateFactory {
                          ORDER BY clm.recurringAction.id DESC
                         """, RecurringAction.class)
                 .setParameter("project", project)
+                .list();
+    }
+
+    /**
+     * List all recurring actions that run an action chain template
+     *
+     * @param template the action chain template
+     * @return list of recurring actions
+     */
+    public static List<RecurringAction> listActionsForChainTemplate(ActionChainTemplate template) {
+        return getSession().createQuery("""
+                        SELECT rct.recurringAction FROM RecurringChainTemplate rct
+                         WHERE rct.template = :template
+                         ORDER BY rct.recurringAction.id DESC
+                        """, RecurringAction.class)
+                .setParameter("template", template)
                 .list();
     }
 
