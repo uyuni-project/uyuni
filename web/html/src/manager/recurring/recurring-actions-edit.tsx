@@ -8,6 +8,7 @@ import { Component } from "react";
 
 import _isEqual from "lodash/isEqual";
 
+import { RecurringChainTemplatePicker } from "manager/recurring/recurring-chain-template-picker";
 import { RecurringClmPicker } from "manager/recurring/recurring-clm-picker";
 import { RecurringPlaybookPicker } from "manager/recurring/recurring-playbook-picker";
 
@@ -122,6 +123,9 @@ class RecurringActionsEdit extends Component<Props, State> {
     if (actionType === "Ansible Playbook") {
       actionType = "Playbook";
     }
+    if (actionType === "Action Chain Template") {
+      return "CHAIN_TEMPLATE";
+    }
     if (actionType === "CLM Build") {
       return "CLM_BUILD";
     }
@@ -163,7 +167,11 @@ class RecurringActionsEdit extends Component<Props, State> {
         { label: t("CLM Promote"), value: "CLM Promote" },
       ];
     }
-    let types = ["Highstate", "Custom state"];
+    let types: any[] = [
+      "Highstate",
+      "Custom state",
+      { label: t("Action Chain Template"), value: "Action Chain Template" },
+    ];
     if (window.entityType === "MINION") {
       types.push("Scap Policy");
     }
@@ -264,6 +272,10 @@ class RecurringActionsEdit extends Component<Props, State> {
     }));
   };
 
+  onSelectTemplate = (templateId?: number) => {
+    this.setState((prevState) => ({ details: { ...prevState.details, templateId } }));
+  };
+
   toggleTestState = () => {
     const { details } = this.state;
     details.test = !this.state.details.test;
@@ -287,6 +299,7 @@ class RecurringActionsEdit extends Component<Props, State> {
     if (!this.state.details.type && this.isEdit()) {
       return false;
     }
+    const isChainTemplate = this.state.actionTypeDescription === "Action Chain Template";
     const isClm =
       window.entityType === "CLM" ||
       this.state.actionTypeDescription === "CLM Build" ||
@@ -295,7 +308,7 @@ class RecurringActionsEdit extends Component<Props, State> {
 
     const buttons = [
       <div className="btn-group pull-right" key="buttons-right">
-        {!isClm && (
+        {!isClm && !isChainTemplate && (
           <Toggler
             text={t("Test mode")}
             value={this.state.details.test}
@@ -393,6 +406,13 @@ class RecurringActionsEdit extends Component<Props, State> {
             flushCache={this.state.details.flushCache}
             variables={this.state.details.extraVars}
             onSelectPlaybook={this.onSelectPlaybook}
+          />
+        )}
+        {isChainTemplate && (
+          <RecurringChainTemplatePicker
+            templateId={this.state.details.templateId}
+            disabled={this.isEdit()}
+            onSelectTemplate={this.onSelectTemplate}
           />
         )}
         {(this.state.actionTypeDescription === "CLM Build" || this.state.actionTypeDescription === "CLM Promote") && (
