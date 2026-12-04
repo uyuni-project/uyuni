@@ -1,0 +1,31 @@
+include /templates/common.jade
+
+.spacewalk-toolbar-h1
+  .spacewalk-toolbar
+    a.btn.btn-danger(href="/rhn/users/DeleteUser.do?uid=#{uid}")
+      i.fa.fa-trash-o
+      | #{l.t("Delete User")}
+    if disabled
+      a.btn.btn-default(href="/rhn/users/EnableUser.do?uid=#{uid}")
+        i.fa.fa-plus-circle
+        | #{l.t("Reactivate User")}
+    else
+      a.btn.btn-default(href="/rhn/users/DisableUser.do?uid=#{uid}")
+        i.fa.fa-minus-circle
+        | #{l.t("Deactivate User")}
+  h1
+    i.fa.fa-user
+    | #{' ' + login + ' '}
+    a(href="/docs/#{docsLocale}/reference/users/user-details.html", target="_blank")
+      i.fa.fa-question-circle.spacewalk-help-link
+!{tabs}
+#user-details
+
+script(type='text/javascript').
+    window.csrfToken = "#{csrf_token}";
+
+script(type='text/javascript').
+    spaImportReactPage('users/user-details')
+        .then(function (module) {
+            module.renderer('user-details', !{details}, !{flashMessage})
+        });

@@ -116,7 +116,7 @@ SPDX-License-Identifier: GPL-2.0-only
           </rhn:column>
 
           <rhn:column header="configoverview.jsp.scheduledBy"
-                      url="/rhn/users/UserDetails.do?uid=${current.scheduledById}"
+                      url="/rhn/manager/users/user-details?uid=${current.scheduledById}"
                       renderUrl="${requestScope.is_admin}">
             <rhn:icon type="header-user" title="user.common.userAlt" />
             ${fn:escapeXml(current.scheduledByName)}

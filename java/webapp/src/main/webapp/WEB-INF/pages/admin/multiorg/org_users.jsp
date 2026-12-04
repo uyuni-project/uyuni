@@ -69,7 +69,7 @@ SPDX-License-Identifier: GPL-2.0-only
                    sortattr="login">
             <c:choose>
               <c:when test="${canModify == 1}">
-<c:out value="<a href=\"/rhn/users/UserDetails.do?uid=${current.id}\" class=\"js-spa\">${current.login}</a>" escapeXml="false" />
+<c:out value="<a href=\"/rhn/manager/users/user-details?uid=${current.id}\" class=\"js-spa\">${current.login}</a>" escapeXml="false" />
               </c:when>
               <c:otherwise>
           ${current.login}

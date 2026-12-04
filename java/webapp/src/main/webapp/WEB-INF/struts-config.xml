@@ -68,23 +68,6 @@ SPDX-License-Identifier: GPL-2.0-only
             <form-property name="timezone" type="java.lang.Integer"/>
             <form-property name="readonly" type="java.lang.Boolean"/>
         </form-bean>
-        <form-bean name="userDetailsForm"
-            type="com.redhat.rhn.frontend.struts.ScrubbingDynaActionForm">
-            <form-property name="uid" type="java.lang.Long"/>
-            <form-property name="firstNames" type="java.lang.String"/>
-            <form-property name="lastName" type="java.lang.String"/>
-            <form-property name="title" type="java.lang.String"/>
-            <form-property name="prefix" type="java.lang.String"/>
-            <form-property name="desiredpassword" type="java.lang.String"/>
-            <form-property name="desiredpasswordConfirm" type="java.lang.String"/>
-            <form-property name="possibleRoles"
-                           type="org.apache.struts.util.LabelValueBean[]"/>
-            <form-property name="selectedRoles" type="java.lang.String[]"/>
-            <form-property name="usersRoles" type="java.lang.String[]"/>
-            <form-property name="readonly" type="java.lang.Boolean"/>
-            <form-property name="usepam" type="java.lang.Boolean"/>
-            <form-property name="no_scrub" type="java.lang.String" initial="desiredpassword, desiredpasswordConfirm"/>
-        </form-bean>
         <form-bean name="orgCreateForm"
             type="com.redhat.rhn.frontend.struts.ScrubbingDynaActionForm">
             <form-property name="orgName" type="java.lang.String"/>
@@ -1285,34 +1268,6 @@ SPDX-License-Identifier: GPL-2.0-only
     </action>
 
 
-    <action path="/users/UserDetails"
-        name="userDetailsForm"
-        scope="request"
-        input="/WEB-INF/pages/admin/users/userdetails.jsp"
-        type="com.redhat.rhn.frontend.action.user.UserEditSetupAction"
-        className="com.redhat.rhn.frontend.struts.RhnActionMapping">
-      <set-property property="acls"
-                    value="user_role(org_admin)"/>
-      <forward name="default" path="/WEB-INF/pages/admin/users/userdetails.jsp" />
-    </action>
-
-    <action path="/users/UserDetailsSubmit"
-        name="userDetailsForm"
-        scope="request"
-        input="/WEB-INF/pages/admin/users/userdetails.jsp"
-        type="com.redhat.rhn.frontend.action.user.AdminUserEditAction"
-        className="com.redhat.rhn.frontend.struts.RhnActionMapping">
-      <set-property property="postRequired" value="true" />
-      <set-property property="acls"
-                    value="user_role(org_admin)"/>
-      <forward name="success" path="/users/UserDetails.do"
-               redirect="true" />
-      <!-- noaccess forward is used when a user takes roles away from himself and then
-           doesn't have access to the UserDetails page anymore -->
-      <forward name="noaccess" path="/manager/account/user-details" redirect="true"/>
-      <forward name="failure" path="/users/UserDetails.do" />
-    </action>
-
 <!-- ===============================================  User Preferences -->
     <action path="/users/UserPreferences"
         name="userPrefForm"
@@ -1543,7 +1498,7 @@ SPDX-License-Identifier: GPL-2.0-only
        <set-property property="acls"
                     value="user_role(org_admin)"/>
        <forward name="success" path="/users/ActiveList.do" redirect="true"/>
-       <forward name="failure" path="/users/UserDetails.do" redirect="false"/>
+       <forward name="failure" path="/manager/users/user-details" redirect="true"/>
      </action>
 
     <action path="/users/DisableUser"
@@ -1565,7 +1520,7 @@ SPDX-License-Identifier: GPL-2.0-only
        <set-property property="acls"
                     value="user_role(org_admin)"/>
        <forward name="success" path="/users/ActiveList.do" redirect="true"/>
-       <forward name="failure" path="/users/UserDetails.do" redirect="false"/>
+       <forward name="failure" path="/manager/users/user-details" redirect="true"/>
      </action>
 
     <action path="/account/AccountDeactivation"
@@ -1611,7 +1566,7 @@ SPDX-License-Identifier: GPL-2.0-only
        <set-property property="acls"
                     value="user_role(org_admin)"/>
        <forward name="success" path="/users/ActiveList.do" redirect="true"/>
-       <forward name="failure" path="/users/UserDetails.do" redirect="false"/>
+       <forward name="failure" path="/manager/users/user-details" redirect="true"/>
      </action>
 
     <!-- ================================= Scheduled Actions -->

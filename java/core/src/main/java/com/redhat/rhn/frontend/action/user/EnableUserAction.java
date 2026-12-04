@@ -25,8 +25,9 @@ import com.redhat.rhn.frontend.struts.RhnAction;
 import com.redhat.rhn.manager.acl.AclManager;
 import com.redhat.rhn.manager.user.UserManager;
 
+import com.suse.manager.webui.utils.FlashScopeHelper;
+
 import org.apache.commons.text.StringEscapeUtils;
-import org.apache.struts.action.ActionErrors;
 import org.apache.struts.action.ActionForm;
 import org.apache.struts.action.ActionForward;
 import org.apache.struts.action.ActionMapping;
@@ -77,12 +78,10 @@ public class EnableUserAction extends RhnAction {
             return mapping.findForward("success");
         }
         catch (StateChangeException e) {
-            ActionErrors errors = new ActionErrors();
-            errors.add(ActionMessages.GLOBAL_MESSAGE,
-                    new ActionMessage(e.getMessage()));
+            String message = LocalizationService.getInstance().getMessage(e.getMessage());
             Map<String, Object> params = new HashMap<>();
             params.put("uid", uid);
-            addErrors(request, errors);
+            FlashScopeHelper.flash(request, message);
             return getStrutsDelegate().forwardParams(mapping.findForward("failure"),
                     params);
         }

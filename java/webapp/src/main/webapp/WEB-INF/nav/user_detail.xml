@@ -9,7 +9,7 @@ SPDX-License-Identifier: GPL-2.0-only
 
 <rhn-navi-tree label="user_detail" invisible="1" formvar="uid" title-depth="1">
   <rhn-tab name="Details">
-    <rhn-tab-url>/rhn/users/UserDetails.do</rhn-tab-url>
+    <rhn-tab-url>/rhn/manager/users/user-details</rhn-tab-url>
   </rhn-tab>
   <rhn-tab name="System Groups">
     <rhn-tab-url>/rhn/users/AssignedSystemGroups.do</rhn-tab-url>

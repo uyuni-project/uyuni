@@ -59,7 +59,7 @@ SPDX-License-Identifier: GPL-2.0-only
             filterattr="login"
             defaultsort="asc" >
 
-            <a class="js-spa" href="/rhn/users/UserDetails.do?uid=${current.id}">
+            <a class="js-spa" href="/rhn/manager/users/user-details?uid=${current.id}">
                 ${current.login}
             </a>
          </rl:column>

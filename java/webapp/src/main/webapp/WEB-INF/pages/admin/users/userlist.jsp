@@ -45,7 +45,7 @@ SPDX-License-Identifier: GPL-2.0-only
                         sortable="true"
                         headerkey="username.nopunc.displayname"
                         sortattr="userLogin">
-                        <c:out value="<a class=\"js-spa\" href=\"UserDetails.do?uid=${current.id}\">${current.userLogin}</a>" escapeXml="false" />
+                        <c:out value="<a class=\"js-spa\" href=\"/rhn/manager/users/user-details?uid=${current.id}\">${current.userLogin}</a>" escapeXml="false" />
                 </rl:column>
 
 

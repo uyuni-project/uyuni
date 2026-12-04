@@ -93,7 +93,7 @@ public class UserDetailsService {
         return errors;
     }
 
-    private static List<String> validateNames(UserDetailsRequest request) {
+    static List<String> validateNames(UserDetailsRequest request) {
         try {
             Validator validator = Validator.getInstance(UserDetailsService.class.getResource(VALIDATION_XSD));
             return ValidatorService.getInstance().validateObject(request, validator).getErrors().stream()

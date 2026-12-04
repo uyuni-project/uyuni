@@ -17,6 +17,8 @@
 
 package com.suse.manager.webui.utils;
 
+import jakarta.servlet.http.HttpServletRequest;
+
 import spark.Request;
 import spark.Response;
 import spark.Session;
@@ -42,6 +44,16 @@ public class FlashScopeHelper {
      */
     public static void flash(Request request, Object object) {
         request.session(true).attribute(FLASH, object);
+    }
+
+    /**
+     * Puts object to the flash scope from a servlet request, for the pages not served by Spark.
+     *
+     * @param request - request with the session into which the flash data will be inserted
+     * @param object - object to be added to the flash scope
+     */
+    public static void flash(HttpServletRequest request, Object object) {
+        request.getSession(true).setAttribute(FLASH, object);
     }
 
     /**

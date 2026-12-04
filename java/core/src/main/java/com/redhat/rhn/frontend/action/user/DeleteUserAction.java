@@ -26,7 +26,8 @@ import com.redhat.rhn.manager.acl.AclManager;
 import com.redhat.rhn.manager.user.DeleteSatAdminException;
 import com.redhat.rhn.manager.user.UserManager;
 
-import org.apache.struts.action.ActionErrors;
+import com.suse.manager.webui.utils.FlashScopeHelper;
+
 import org.apache.struts.action.ActionForm;
 import org.apache.struts.action.ActionForward;
 import org.apache.struts.action.ActionMapping;
@@ -65,24 +66,21 @@ public class DeleteUserAction extends RhnAction {
         }
         Long uid = requestContext.getRequiredParam("uid");
         User loggedInUser = requestContext.getCurrentUser();
-        ActionErrors errors = new ActionErrors();
         if (loggedInUser.getId().equals(uid)) {
-            errors.add(ActionMessages.GLOBAL_MESSAGE,
-                    new ActionMessage("user.deleteself"));
+            String message = LocalizationService.getInstance().getMessage("user.deleteself");
             Map<String, Object> params = new HashMap<>();
             params.put("uid", uid);
-            addErrors(request, errors);
+            FlashScopeHelper.flash(request, message);
             return getStrutsDelegate().forwardParams(mapping.findForward("failure"),
                     params);
         }
         User user = UserManager.lookupUser(loggedInUser, uid);
 
         if (user.getPermanentRoles().contains(RoleFactory.lookupByLabel("org_admin"))) {
-            errors.add(ActionMessages.GLOBAL_MESSAGE,
-                    new ActionMessage("user.deleteadmin"));
+            String message = LocalizationService.getInstance().getMessage("user.deleteadmin");
             Map<String, Object> params = new HashMap<>();
             params.put("uid", uid);
-            addErrors(request, errors);
+            FlashScopeHelper.flash(request, message);
             return getStrutsDelegate().forwardParams(mapping.findForward("failure"),
                     params);
         }
@@ -91,11 +89,10 @@ public class DeleteUserAction extends RhnAction {
             UserManager.deleteUser(loggedInUser, uid);
         }
         catch (DeleteSatAdminException e) {
-            errors.add(ActionMessages.GLOBAL_MESSAGE,
-                    new ActionMessage("user.cannot.delete.last.sat.admin"));
+            String message = LocalizationService.getInstance().getMessage("user.cannot.delete.last.sat.admin");
             Map<String, Object> params = new HashMap<>();
             params.put("uid", uid);
-            addErrors(request, errors);
+            FlashScopeHelper.flash(request, message);
             return getStrutsDelegate().forwardParams(mapping.findForward("failure"),
                     params);
         }

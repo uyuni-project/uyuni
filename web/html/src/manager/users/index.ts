@@ -6,4 +6,5 @@
 
 export default {
   "users/change-email": () => import("./ChangeEmail/users-change-email.renderer"),
+  "users/user-details": () => import("./UserDetails/users-user-details.renderer"),
 };

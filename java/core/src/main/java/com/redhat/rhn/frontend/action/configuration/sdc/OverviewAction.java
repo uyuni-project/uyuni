@@ -95,7 +95,7 @@ public class OverviewAction extends RhnAction {
         "/rhn/systems/details/history/Event.do";
 
     private static final String USER_DETAILS_URL =
-                                            "/rhn/users/UserDetails.do";
+                                            "/rhn/manager/users/user-details";
     private static final String CONFIG_CHANNELS_URL =
                     "/rhn/systems/details/configuration/ConfigChannelList.do";
 
