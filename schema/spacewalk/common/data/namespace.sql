@@ -2204,6 +2204,12 @@ INSERT INTO access.namespace (namespace, access_mode, description)
     VALUES ('api.recurring.clm.list_by_project', 'R', 'List all recurring actions associated with a Content Project.')
     ON CONFLICT (namespace, access_mode) DO NOTHING;
 INSERT INTO access.namespace (namespace, access_mode, description)
+    VALUES ('api.recurring.actionchaintemplate.create', 'W', 'Create a new recurring run of an action chain template.')
+    ON CONFLICT (namespace, access_mode) DO NOTHING;
+INSERT INTO access.namespace (namespace, access_mode, description)
+    VALUES ('api.recurring.actionchaintemplate.update', 'W', 'Update the properties of a recurring run of an action chain template.')
+    ON CONFLICT (namespace, access_mode) DO NOTHING;
+INSERT INTO access.namespace (namespace, access_mode, description)
     VALUES ('api.saltkey.accept', 'W', 'Accept a minion key')
     ON CONFLICT (namespace, access_mode) DO NOTHING;
 INSERT INTO access.namespace (namespace, access_mode, description)

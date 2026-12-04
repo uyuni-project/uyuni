@@ -8233,6 +8233,16 @@ INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     ON CONFLICT DO NOTHING;
 INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'api.recurring.actionchaintemplate.create' AND ns.access_mode = 'W'
+    AND ep.endpoint = '/manager/api/recurring/actionchaintemplate/create' AND ep.http_method = 'POST'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'api.recurring.actionchaintemplate.update' AND ns.access_mode = 'W'
+    AND ep.endpoint = '/manager/api/recurring/actionchaintemplate/update' AND ep.http_method = 'POST'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
     WHERE ns.namespace = 'api.saltkey.accept' AND ns.access_mode = 'W'
     AND ep.endpoint = '/manager/api/saltkey/accept' AND ep.http_method = 'POST'
     ON CONFLICT DO NOTHING;
