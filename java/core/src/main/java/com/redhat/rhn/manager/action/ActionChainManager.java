@@ -47,6 +47,9 @@ import com.redhat.rhn.domain.image.ImageInfo;
 import com.redhat.rhn.domain.image.ImageInfoFactory;
 import com.redhat.rhn.domain.image.ImageProfile;
 import com.redhat.rhn.domain.org.OrgFactory;
+import com.redhat.rhn.domain.rhnpackage.PackageArch;
+import com.redhat.rhn.domain.rhnpackage.PackageFactory;
+import com.redhat.rhn.domain.rhnpackage.PackageName;
 import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.domain.server.ServerFactory;
 import com.redhat.rhn.domain.user.User;
@@ -56,6 +59,7 @@ import com.redhat.rhn.taskomatic.TaskomaticApi;
 import com.redhat.rhn.taskomatic.TaskomaticApiException;
 
 import com.suse.manager.utils.MinionServerUtils;
+import com.suse.manager.webui.services.SaltParameters;
 
 import org.apache.commons.io.FileUtils;
 
@@ -333,6 +337,39 @@ public class ActionChainManager {
     public static Set<Action> scheduleApplyStates(User user, List<Long> sids, Optional<Boolean> test,
                                                    Date earliest, ActionChain actionChain)
             throws TaskomaticApiException {
+        String summary = "Apply highstate" + (test.orElse(false) ? " in test-mode" : "");
+        return scheduleApplyStates(user, sids, Collections.emptyList(), Optional.empty(), test, false, summary,
+                earliest, actionChain);
+    }
+
+    /**
+     * Schedules the application of the given states to minions. Salt applies the highstate if the list
+     * of states is empty.
+     * @param user the requesting user
+     * @param sids list of system IDs
+     * @param mods list of state modules to apply
+     * @param pillar optional pillar map
+     * @param useTransactionalUpdate whether transactional systems apply the states through transactional-update
+     * @param earliest earliest execution date
+     * @param actionChain Action Chain instance or null
+     * @return a set of Actions
+     * @throws TaskomaticApiException if there was a Taskomatic error
+     * (typically: Taskomatic is down)
+     */
+    public static Set<Action> scheduleApplyStates(User user, List<Long> sids, List<String> mods,
+                                                   Optional<Map<String, Object>> pillar,
+                                                   boolean useTransactionalUpdate, Date earliest,
+                                                   ActionChain actionChain)
+            throws TaskomaticApiException {
+        return scheduleApplyStates(user, sids, mods, pillar, Optional.empty(), useTransactionalUpdate,
+                ActionManager.defineStatesActionName(mods, false), earliest, actionChain);
+    }
+
+    private static Set<Action> scheduleApplyStates(User user, List<Long> sids, List<String> mods,
+                                                    Optional<Map<String, Object>> pillar, Optional<Boolean> test,
+                                                    boolean useTransactionalUpdate, String summary, Date earliest,
+                                                    ActionChain actionChain)
+            throws TaskomaticApiException {
 
         if (sids.stream().map(ServerFactory::lookupById)
                 .anyMatch(server -> !MinionServerUtils.isMinionServer(server))) {
@@ -341,13 +378,17 @@ public class ActionChainManager {
 
         Set<Long> sidSet = new HashSet<>(sids);
 
-        String summary = "Apply highstate" + (test.orElse(false) ? " in test-mode" : "");
         Set<Action> result = createActions(user, ActionTypeEnum.TYPE_APPLY_STATES, summary,
                 earliest, actionChain, null, sidSet);
         for (Action action : result) {
             ApplyStatesActionDetails applyState = new ApplyStatesActionDetails();
             applyState.setParentAction(action);
+            applyState.setMods(mods);
+            applyState.setPillarsMap(pillar);
             test.ifPresent(applyState::setTest);
+            // a direct call cannot be converted into an action chain state
+            applyState.setDirect(false);
+            applyState.setUseTransactionalUpdate(useTransactionalUpdate);
             ((ApplyStatesAction)action).setDetails(applyState);
             ActionFactory.save(action);
         }
@@ -618,6 +659,43 @@ public class ActionChainManager {
         ActionChain actionChain) throws TaskomaticApiException {
         return schedulePackageActionsByOs(user, serverIds, packages, earliest, actionChain,
                 ActionTypeEnum.TYPE_PACKAGES_REMOVE);
+    }
+
+    /**
+     * Schedules the installation of the latest version of packages on minions: installs missing packages and
+     * updates installed ones. It is an apply-states action of the packages.pkglatest state.
+     * @param user the user scheduling actions
+     * @param serverIds the affected minions' IDs
+     * @param packages a list of "package maps" with the package name ID as name_id and optionally the
+     * architecture ID as arch_id
+     * @param earliest the earliest execution date
+     * @param actionChain the action chain or null
+     * @return scheduled actions
+     * @throws IllegalArgumentException if there are no packages, or a package or architecture is unknown
+     * @throws TaskomaticApiException if there was a Taskomatic error
+     * (typically: Taskomatic is down)
+     */
+    public static Set<Action> schedulePackageLatest(User user, List<Long> serverIds,
+        List<Map<String, Long>> packages, Date earliest, ActionChain actionChain) throws TaskomaticApiException {
+        if (packages.isEmpty()) {
+            throw new IllegalArgumentException("At least one package is required");
+        }
+        // pairs of name and architecture as Salt writes it, the architecture is empty if it does not matter
+        List<List<String>> pkgs = packages.stream().map(packageMap -> {
+            PackageName name = PackageFactory.lookupPackageName(packageMap.get("name_id"));
+            if (name == null) {
+                throw new IllegalArgumentException("Unknown package id: " + packageMap.get("name_id"));
+            }
+            Long archId = packageMap.get("arch_id");
+            PackageArch arch = archId == null ? null : PackageFactory.lookupPackageArchById(archId);
+            if (archId != null && arch == null) {
+                throw new IllegalArgumentException("Unknown package architecture id: " + archId);
+            }
+            return List.of(name.getName(), arch == null ? "" : arch.toUniversalArchString());
+        }).toList();
+
+        return scheduleApplyStates(user, new ArrayList<>(serverIds), List.of(SaltParameters.PACKAGES_PKGLATEST),
+                Optional.of(Map.of(SaltParameters.PARAM_PKGS, pkgs)), false, earliest, actionChain);
     }
 
     /**

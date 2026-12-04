@@ -36,6 +36,7 @@ import com.suse.manager.webui.utils.SaltStateGenerator;
 import com.suse.manager.webui.utils.SaltSystemReboot;
 import com.suse.manager.webui.utils.SaltTop;
 
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.logging.log4j.LogManager;
@@ -54,6 +55,7 @@ import java.nio.file.Paths;
 import java.nio.file.attribute.UserPrincipal;
 import java.nio.file.attribute.UserPrincipalLookupService;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.LinkedList;
@@ -79,6 +81,7 @@ public class SaltActionChainGeneratorService {
     public static final String ACTION_STATE_ID_PREFIX = "mgr_actionchain_";
     public static final String ACTION_STATE_ID_ACTION_PREFIX = "_action_";
     public static final String ACTION_STATE_ID_CHUNK_PREFIX = "_chunk_";
+    private static final String CHECK_SALT_UPGRADE_STATE_ID = "check_salt_upgrade";
     public static final String ACTIONCHAIN_SLS_FOLDER = "actionchains";
 
     private static final String ACTIONCHAIN_SLS_FILE_PREFIX = "actionchain_";
@@ -140,7 +143,7 @@ public class SaltActionChainGeneratorService {
             }
             Optional<Long> nextActionId = nextActionId(states, i);
 
-            if (isSaltUpgrade(state)) {
+            if (needsSaltUpgradeSplit(state, minion)) {
                 fileStates.add(
                         endChunk(actionChain, chunk, nextActionId,
                                 prevRequisiteRef(fileStates), sshExtraFileRefs, Optional.empty(),
@@ -270,8 +273,10 @@ public class SaltActionChainGeneratorService {
             paramPillar.get("param_pkgs").stream()
                     .filter(entry -> entry.size() == 3)
                     .forEach(entry -> {
-                        // name arch version
-                        pkgInstalled.addPackageNameArchVersion(entry.get(0), entry.get(1), entry.get(2));
+                        // name arch version, the last two are empty if the package has no architecture or version
+                        String arch = StringUtils.defaultIfEmpty(entry.get(1), null);
+                        String version = StringUtils.defaultIfEmpty(entry.get(2), null);
+                        pkgInstalled.addPackageNameArchVersion(entry.get(0), arch, version);
                     });
             retState = pkgInstalled;
         }
@@ -286,6 +291,13 @@ public class SaltActionChainGeneratorService {
                 patchInstalled.addPatch(patch);
             }
             retState = patchInstalled;
+        }
+        else if (mods.isPresent() && saltUpdateByLatestState(moduleRun).isPresent()) {
+            // the packages have no version to check, so apply the state again to finish an interrupted update
+            Map<String, ?> args = Collections.singletonMap("mods",
+                    List.of(saltUpdateByLatestState(moduleRun).orElseThrow()));
+            retState = new SaltModuleRun(CHECK_SALT_UPGRADE_STATE_ID, moduleRun.getName(), 0L, args,
+                    moduleRun.getKwargs());
         }
         return retState;
     }
@@ -324,9 +336,10 @@ public class SaltActionChainGeneratorService {
                 if (moduleRun.getKwargs() != null) {
                     Map<String, List<List<String>>> paramPillar =
                             (Map<String, List<List<String>>>) moduleRun.getKwargs().get("pillar");
+                    // without a version nothing is updated, as the installed package is already there
                     if (paramPillar.get("param_pkgs").stream()
-                            .filter(e -> !e.isEmpty())
-                            .map(e -> e.get(0)).anyMatch("salt"::equals)) {
+                            .filter(e -> !e.isEmpty() && (e.size() < 3 || !e.get(2).isEmpty()))
+                            .map(e -> e.get(0)).anyMatch(SaltParameters.SALT_MINION_PACKAGES::contains)) {
                         return true;
                     }
                 }
@@ -340,8 +353,32 @@ public class SaltActionChainGeneratorService {
                     }
                 }
             }
+            else if (mods.isPresent() && saltUpdateByLatestState(moduleRun).isPresent()) {
+                return true;
+            }
         }
         return false;
+    }
+
+    /**
+     * Find the state that brings the salt minion to its latest version: the state "update-salt", or the state
+     * installing the latest version of packages including a salt minion package.
+     */
+    private Optional<String> saltUpdateByLatestState(SaltModuleRun moduleRun) {
+        List<String> mods = getModsString(moduleRun).map(m -> Arrays.asList(m.split(","))).orElse(List.of());
+        if (mods.contains(SaltParameters.UPDATE_SALT)) {
+            return Optional.of(SaltParameters.UPDATE_SALT);
+        }
+        if (mods.contains(SaltParameters.PACKAGES_PKGLATEST) && moduleRun.getKwargs() != null) {
+            Map<String, List<List<String>>> paramPillar =
+                    (Map<String, List<List<String>>>) moduleRun.getKwargs().get("pillar");
+            if (paramPillar.get(SaltParameters.PARAM_PKGS).stream()
+                    .filter(e -> !e.isEmpty())
+                    .map(e -> e.get(0)).anyMatch(SaltParameters.SALT_MINION_PACKAGES::contains)) {
+                return Optional.of(SaltParameters.PACKAGES_PKGLATEST);
+            }
+        }
+        return Optional.empty();
     }
 
     private boolean isRebootAction(SaltState state) {
@@ -357,27 +394,17 @@ public class SaltActionChainGeneratorService {
         return false;
     }
 
-    private boolean isUpgradeWithRebootRequired(SaltState state, MinionSummary minion) {
-        if (state instanceof SaltModuleRun moduleRun) {
-            Optional<String> mods = getModsString(moduleRun);
-
-            if (mods.isPresent() && mods.get().contains(SaltParameters.PACKAGES_PKGINSTALL) &&
-                    isSaltUpgrade(state) && !minion.isSshPush()) {
-                // split only for regular minions, salt-ssh minions don't have a
-                // salt-minion process
-                return true;
-            }
-            else if (mods.isPresent() && mods.get().contains(SaltParameters.PACKAGES_PATCHINSTALL) &&
-                    isSaltUpgrade(state)) {
-                return true;
-            }
-
-        }
-        return false;
+    /**
+     * A salt upgrade needs a chunk of its own only if it can restart the salt-minion which runs the chain.
+     * Salt-ssh minions do not run the chain with the salt-minion process, and on transactional systems the
+     * upgrade happens in a snapshot and does not affect the running service.
+     */
+    private boolean needsSaltUpgradeSplit(SaltState state, MinionSummary minion) {
+        return isSaltUpgrade(state) && !minion.isSshPush() && !minion.isTransactionalUpdate();
     }
 
     private boolean mustSplit(SaltState state, MinionSummary minion) {
-        return isUpgradeWithRebootRequired(state, minion) || isRebootAction(state);
+        return needsSaltUpgradeSplit(state, minion) || isRebootAction(state);
     }
 
     private Optional<String> getModsString(SaltModuleRun moduleRun) {

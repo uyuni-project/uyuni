@@ -46,7 +46,8 @@ public abstract class RecurringActionType implements Serializable {
         PLAYBOOK("Ansible Playbook"),
         SCAPPOLICY("Scap Policy"),
         CLM_BUILD("CLM Build"),
-        CLM_PROMOTE("CLM Promote");
+        CLM_PROMOTE("CLM Promote"),
+        CHAIN_TEMPLATE("Action Chain Template");
         private final String description;
         ActionType(String descriptionIn) {
             this.description = descriptionIn;

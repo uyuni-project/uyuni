@@ -48,6 +48,7 @@ export enum RecurringActionType {
   SCAPPOLICY = "SCAPPOLICY",
   CLM_BUILD = "CLM_BUILD",
   CLM_PROMOTE = "CLM_PROMOTE",
+  CHAIN_TEMPLATE = "CHAIN_TEMPLATE",
 }
 
 type RecurringActionsDetailsProps = {
@@ -432,6 +433,25 @@ class RecurringActionsDetails extends Component<RecurringActionsDetailsProps, Re
     );
   }
 
+  showChainTemplateDetails() {
+    return (
+      <BootstrapPanel title={t("Action chain template")}>
+        <div className="table-responsive">
+          <table className="table">
+            <tbody>
+              <tr>
+                <td>{t("Template")}:</td>
+                <td>
+                  <a href="/rhn/manager/schedule/action-chain-templates">{this.state.details.templateLabel}</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </BootstrapPanel>
+    );
+  }
+
   showPlaybookDetails() {
     return (
       <BootstrapPanel title={t("Playbook details")}>
@@ -602,6 +622,9 @@ class RecurringActionsDetails extends Component<RecurringActionsDetailsProps, Re
         {!(this.props.data.actionType === RecurringActionType.PLAYBOOK && this.state.details)
           ? null
           : this.showPlaybookDetails()}
+        {!(this.props.data.actionType === RecurringActionType.CHAIN_TEMPLATE && this.state.details)
+          ? null
+          : this.showChainTemplateDetails()}
       </TopPanel>
     );
   }

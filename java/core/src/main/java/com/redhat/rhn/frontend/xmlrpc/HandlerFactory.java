@@ -32,6 +32,7 @@ import com.redhat.rhn.frontend.xmlrpc.api.ApiHandler;
 import com.redhat.rhn.frontend.xmlrpc.audit.CVEAuditHandler;
 import com.redhat.rhn.frontend.xmlrpc.auth.AuthHandler;
 import com.redhat.rhn.frontend.xmlrpc.chain.ActionChainHandler;
+import com.redhat.rhn.frontend.xmlrpc.chaintemplate.ActionChainTemplateHandler;
 import com.redhat.rhn.frontend.xmlrpc.channel.ChannelHandler;
 import com.redhat.rhn.frontend.xmlrpc.channel.access.ChannelAccessHandler;
 import com.redhat.rhn.frontend.xmlrpc.channel.appstreams.ChannelAppStreamHandler;
@@ -63,6 +64,7 @@ import com.redhat.rhn.frontend.xmlrpc.packages.search.PackagesSearchHandler;
 import com.redhat.rhn.frontend.xmlrpc.preferences.locale.PreferencesLocaleHandler;
 import com.redhat.rhn.frontend.xmlrpc.proxy.ProxyHandler;
 import com.redhat.rhn.frontend.xmlrpc.recurringaction.RecurringActionHandler;
+import com.redhat.rhn.frontend.xmlrpc.recurringaction.RecurringChainTemplateHandler;
 import com.redhat.rhn.frontend.xmlrpc.recurringaction.RecurringContentLifecycleHandler;
 import com.redhat.rhn.frontend.xmlrpc.recurringaction.RecurringCustomStateHandler;
 import com.redhat.rhn.frontend.xmlrpc.recurringaction.RecurringHighstateHandler;
@@ -187,6 +189,7 @@ public class HandlerFactory {
 
         factory.addHandler("access", new AccessHandler(accessGroupManager));
         factory.addHandler("actionchain", new ActionChainHandler());
+        factory.addHandler("actionchaintemplate", new ActionChainTemplateHandler());
         factory.addHandler("activationkey", activationKeyHandler);
         factory.addHandler("admin.configuration", adminConfigurationHandler);
         factory.addHandler("admin.monitoring", new AdminMonitoringHandler());
@@ -233,6 +236,7 @@ public class HandlerFactory {
         factory.addHandler("recurring.custom", new RecurringCustomStateHandler());
         factory.addHandler("recurring.playbook", new RecurringPlaybookHandler());
         factory.addHandler("recurring.clm", new RecurringContentLifecycleHandler());
+        factory.addHandler("recurring.actionchaintemplate", new RecurringChainTemplateHandler());
         factory.addHandler("saltkey", new SaltKeyHandler(saltKeyUtils));
         factory.addHandler("schedule", new ScheduleHandler());
         factory.addHandler("subscriptionmatching.pinnedsubscription", new PinnedSubscriptionHandler());

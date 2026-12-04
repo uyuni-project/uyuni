@@ -21,10 +21,12 @@ import static java.util.Optional.empty;
 import static java.util.Optional.of;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 import com.redhat.rhn.domain.action.ActionFactory;
+import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplate;
 import com.redhat.rhn.domain.action.salt.ApplyStatesAction;
 import com.redhat.rhn.domain.org.OrgFactory;
 import com.redhat.rhn.domain.recurringactions.RecurringAction;
@@ -35,6 +37,8 @@ import com.redhat.rhn.domain.server.MinionServer;
 import com.redhat.rhn.domain.server.MinionServerFactoryTest;
 import com.redhat.rhn.domain.server.ServerGroupFactory;
 import com.redhat.rhn.domain.user.User;
+import com.redhat.rhn.manager.action.chaintemplate.ActionChainTemplateManager;
+import com.redhat.rhn.manager.action.chaintemplate.RebootPayload;
 import com.redhat.rhn.manager.recurringactions.RecurringActionManager;
 import com.redhat.rhn.taskomatic.TaskomaticApi;
 import com.redhat.rhn.testing.RhnMockHttpServletResponse;
@@ -366,6 +370,48 @@ public class RecurringActionControllerTest extends BaseControllerTestCase {
 
         list = listRecurringActions("MINION", minionServer.getId());
         assertTrue(list.isEmpty());
+    }
+
+    @Test
+    public void testCreateChainTemplateAction() throws Exception {
+        ActionChainTemplate template = new ActionChainTemplateManager().create(user,
+                "template " + TestUtils.randomString(), List.of(new RebootPayload()));
+        RecurringActionController.save(makeChainTemplateSaveRequest("template-1", template.getId()), response, user);
+
+        var list = listRecurringActions("MINION", minionServer.getId());
+        assertEquals(1, list.size());
+        var action = list.get(0);
+        assertEquals("CHAIN_TEMPLATE", action.get("actionType"));
+        var details = getDetails(action);
+        assertEquals(template.getId(), details.getTemplateId());
+        assertEquals(template.getLabel(), details.getTemplateLabel());
+    }
+
+    @Test
+    public void testCreateChainTemplateActionWithoutTemplateFails() throws Exception {
+        var saveRequest = makeChainTemplateSaveRequest("template-2", 0L);
+        assertThrows(HaltException.class, () -> RecurringActionController.save(saveRequest, response, user));
+
+        assertTrue(listRecurringActions("MINION", minionServer.getId()).isEmpty());
+    }
+
+    @Test
+    public void testListAllContainsTheTemplateLabel() throws Exception {
+        ActionChainTemplate template = new ActionChainTemplateManager().create(user,
+                "template " + TestUtils.randomString(), List.of(new RebootPayload()));
+        RecurringActionController.save(makeChainTemplateSaveRequest("template-3", template.getId()), response, user);
+
+        var listRequest = getRequestWithCsrf("/manager/api/recurringactions", "");
+        String result = RecurringActionController.listAll(listRequest, response, user);
+        assertTrue(result.contains("\"templateLabel\":\"" + template.getLabel() + "\""), result);
+    }
+
+    private Request makeChainTemplateSaveRequest(String name, Long templateId) throws UnsupportedEncodingException {
+        String json = "{'scheduleName': '" + name + "','targetId': " + minionServer.getId() + "," +
+                "'targetType': 'minion','actionType': 'CHAIN_TEMPLATE'," +
+                "'details': {'templateId': " + templateId + ",'type': 'hourly'," +
+                "'cronTimes': {'minute': '0','hour': '0','dayOfWeek': '0','dayOfMonth': '0'}}}";
+        return getPostRequestWithCsrfAndBody("/manager/api/recurringactions/save", json);
     }
 
     private Request makeSaveRequest(

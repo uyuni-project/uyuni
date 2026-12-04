@@ -19,6 +19,7 @@ package com.redhat.rhn.domain.recurringactions;
 
 import com.redhat.rhn.common.db.datasource.DataResult;
 import com.redhat.rhn.common.hibernate.HibernateFactory;
+import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplate;
 import com.redhat.rhn.domain.config.ConfigChannel;
 import com.redhat.rhn.domain.contentmgmt.ContentEnvironment;
 import com.redhat.rhn.domain.contentmgmt.ContentProject;
@@ -142,6 +143,22 @@ public class RecurringActionFactory extends HibernateFactory {
     }
 
     /**
+     * List all recurring actions that run an action chain template
+     *
+     * @param template the action chain template
+     * @return list of recurring actions
+     */
+    public static List<RecurringAction> listActionsForChainTemplate(ActionChainTemplate template) {
+        return getSession().createQuery("""
+                        SELECT rct.recurringAction FROM RecurringChainTemplate rct
+                         WHERE rct.template = :template
+                         ORDER BY rct.recurringAction.id DESC
+                        """, RecurringAction.class)
+                .setParameter("template", template)
+                .list();
+    }
+
+    /**
      * List all recurring actions associated with a Content Environment
      *
      * @param environment the Content Environment
@@ -191,6 +208,7 @@ public class RecurringActionFactory extends HibernateFactory {
             "case" +
             "  when ra.target_type = 'no-entity' then rca_cp.label " +
             "end as project_label, " +
+            "rct_tmpl.label as template_label, " +
             "case" +
             "  when ra.target_type = 'organization' then 'ORG' " +
             "  else UPPER(ra.target_type) " +
@@ -206,7 +224,9 @@ public class RecurringActionFactory extends HibernateFactory {
             "left join web_customer org on org.id = ra.org_id " +
             "left join suseRecurringContentAction rca on rca.rec_id = ra.id " +
             "left join suseContentProject rca_cp on rca_cp.id = rca.project_id " +
-            "left join suseContentEnvironment rca_env on rca_env.id = rca.env_id" +
+            "left join suseContentEnvironment rca_env on rca_env.id = rca.env_id " +
+            "left join suseRecurringChainTemplate rct on rct.rec_id = ra.id " +
+            "left join suseActionChainTemplate rct_tmpl on rct_tmpl.id = rct.template_id" +
             ") ra ";
         List<Org> orgs = user.hasRole(RoleFactory.SAT_ADMIN) ? OrgFactory.lookupAllOrgs() : List.of(user.getOrg());
         Map<String, Object> params = Map.of("orgsIds", orgs.stream().map(Org::getId).collect(Collectors.toList()));

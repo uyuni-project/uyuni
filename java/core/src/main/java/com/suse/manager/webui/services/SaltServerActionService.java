@@ -48,6 +48,7 @@ import com.suse.manager.utils.SaltKeyUtils;
 import com.suse.manager.utils.SaltUtils;
 import com.suse.manager.webui.services.iface.SaltApi;
 import com.suse.manager.webui.services.impl.SaltSSHService;
+import com.suse.manager.webui.utils.IdentifiableSaltState;
 import com.suse.manager.webui.utils.SaltModuleRun;
 import com.suse.manager.webui.utils.SaltState;
 import com.suse.manager.webui.utils.SaltSystemReboot;
@@ -348,10 +349,14 @@ public class SaltServerActionService {
      * @param actionChain the action chain to execute
      * @param targetMinions a list containing target minions
      */
-    private void startActionChainExecution(ActionChain actionChain, Set<MinionSummary> targetMinions) {
+    private void startActionChainExecution(ActionChain actionChain, Set<MinionSummary> targetMinions,
+                                           Map<MinionSummary, List<SaltState>> statesPerMinion) {
         // prepare the start action chain call
         Map<Boolean, ? extends Collection<MinionSummary>> results =
                 callAsyncActionChainStart(actionChain, targetMinions);
+
+        results.get(true).forEach(minionSummary ->
+                setFirstChunkPickedUp(actionChain, minionSummary, statesPerMinion.get(minionSummary)));
 
         results.get(false).forEach(minionSummary -> {
             LOG.warn("Failed to schedule action chain for minion: {}", minionSummary.getMinionId());
@@ -363,6 +368,27 @@ public class SaltServerActionService {
             failActionChain(minionSummary.getMinionId(), Optional.of(actionChain.getId()), firstActionId,
                     Optional.of("Got empty result."));
         });
+    }
+
+    /**
+     * The first chunk of an action chain runs as soon as the start call is accepted by the minion, so its
+     * actions are picked up. Actions of later chunks stay queued until their chunk starts. Actions that already
+     * completed or failed are not changed.
+     */
+    private void setFirstChunkPickedUp(ActionChain actionChain, MinionSummary minion, List<SaltState> states) {
+        Set<String> firstChunkStateIds = states.stream()
+                .filter(IdentifiableSaltState.class::isInstance)
+                .map(state -> ((IdentifiableSaltState) state).getId())
+                .collect(Collectors.toSet());
+
+        actionChain.getEntries().stream()
+                .map(ActionChainEntry::getAction)
+                .distinct()
+                .filter(action -> firstChunkStateIds.contains(
+                        SaltActionChainGeneratorService.createStateId(actionChain.getId(), action.getId()) +
+                                SaltActionChainGeneratorService.ACTION_STATE_ID_CHUNK_PREFIX + 1))
+                .forEach(action -> ServerActionFactory.updateServerActions(action, List.of(minion.getServerId()),
+                        ActionFactory.STATUS_PICKED_UP));
     }
 
     private void startSSHActionChain(ActionChain actionChain, Set<MinionSummary> sshMinions,
@@ -768,7 +794,7 @@ public class SaltServerActionService {
 
         // start the execution
         if (!regularMinionIds.isEmpty()) {
-            startActionChainExecution(actionChain, regularMinionIds);
+            startActionChainExecution(actionChain, regularMinionIds, statesPerMinion);
         }
 
         if (!sshMinionIds.isEmpty()) {
@@ -1360,7 +1386,9 @@ public class SaltServerActionService {
                                 Optional<ServerAction> serverAction = action.get()
                                         .getServerActions()
                                         .stream()
-                                        .filter(sa -> sa.getServer().equals(minionServer)).findFirst();
+                                        .filter(sa -> sa.getServer().equals(minionServer))
+                                        .filter(ServerAction::isStatusQueued)
+                                        .findFirst();
 
                                 serverAction.ifPresent(this::setActionAsPickedUp);
                             });
@@ -1389,9 +1417,7 @@ public class SaltServerActionService {
             ac.getEntries().stream()
                     .flatMap(ace -> ace.getAction().getServerActions().stream())
                     .forEach(HibernateFactory::reload);
-            if (ac.isDone()) {
-                ActionChainFactory.delete(ac);
-            }
+            ActionChainFactory.deleteIfDone(ac);
         });
     }
 

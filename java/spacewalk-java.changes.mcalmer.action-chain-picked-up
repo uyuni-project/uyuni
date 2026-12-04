@@ -1,0 +1,2 @@
+- Fix the status of running action chain actions: set them
+  to picked up instead of keeping them queued

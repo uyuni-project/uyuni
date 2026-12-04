@@ -39,6 +39,8 @@ import com.redhat.rhn.domain.action.ansible.PlaybookAction;
 import com.redhat.rhn.domain.action.ansible.PlaybookActionDetails;
 import com.redhat.rhn.domain.action.appstream.AppStreamAction;
 import com.redhat.rhn.domain.action.appstream.AppStreamActionDetails;
+import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplate;
+import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplateStep;
 import com.redhat.rhn.domain.action.channel.SubscribeChannelsAction;
 import com.redhat.rhn.domain.action.channel.SubscribeChannelsActionDetails;
 import com.redhat.rhn.domain.action.config.ActivationScheduleDeployAction;
@@ -253,6 +255,7 @@ import com.redhat.rhn.domain.recurringactions.OrgRecurringAction;
 import com.redhat.rhn.domain.recurringactions.state.InternalState;
 import com.redhat.rhn.domain.recurringactions.state.RecurringConfigChannel;
 import com.redhat.rhn.domain.recurringactions.state.RecurringInternalState;
+import com.redhat.rhn.domain.recurringactions.type.RecurringChainTemplate;
 import com.redhat.rhn.domain.recurringactions.type.RecurringContentLifecycleType;
 import com.redhat.rhn.domain.recurringactions.type.RecurringHighstate;
 import com.redhat.rhn.domain.recurringactions.type.RecurringPlaybook;
@@ -422,6 +425,8 @@ public class AnnotationRegistry {
             ActionArchType.class,
             ActionChain.class,
             ActionChainEntry.class,
+            ActionChainTemplate.class,
+            ActionChainTemplateStep.class,
             ActionPackageDetails.class,
             ActionStatus.class,
             ActionType.class,
@@ -682,6 +687,7 @@ public class AnnotationRegistry {
             RepoMetadata.class,
             RhnConfiguration.class,
             RecurringConfigChannel.class,
+            RecurringChainTemplate.class,
             RecurringContentLifecycleType.class,
             RecurringHighstate.class,
             RecurringInternalState.class,
