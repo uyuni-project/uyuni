@@ -875,6 +875,7 @@ INSERT INTO access.accessGroupNamespace
 -- Namespace: recurring.custom
 -- Namespace: recurring.highstate
 -- Namespace: recurring.playbook
+-- Namespace: recurring.actionchaintemplate
 -- Permit to all
 INSERT INTO access.accessGroupNamespace
     SELECT ag.id, ns.id
@@ -894,7 +895,9 @@ INSERT INTO access.accessGroupNamespace
         'api.recurring.clm.update_build',
         'api.recurring.clm.create_promote',
         'api.recurring.clm.update_promote',
-        'api.recurring.clm.list_by_project'
+        'api.recurring.clm.list_by_project',
+        'api.recurring.actionchaintemplate.create',
+        'api.recurring.actionchaintemplate.update'
     )
     ON CONFLICT DO NOTHING;
 
