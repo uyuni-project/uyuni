@@ -20,7 +20,6 @@ import com.redhat.rhn.domain.action.ActionChainFactory;
 import com.redhat.rhn.domain.action.ActionFactory;
 import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplate;
 import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplateFactory;
-import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplateTarget;
 import com.redhat.rhn.domain.server.ManagedServerGroup;
 import com.redhat.rhn.domain.server.MinionServer;
 import com.redhat.rhn.domain.server.MinionServerFactory;
@@ -45,7 +44,6 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -104,7 +102,7 @@ public class ActionChainTemplateManager {
 
     /**
      * @param user the user
-     * @return the minions the user can choose as targets of a template
+     * @return the minions the user can choose as targets of a run
      */
     public List<MinionServer> listTargetSystems(User user) {
         return MinionServerFactory.lookupVisibleToUser(user).toList();
@@ -112,7 +110,7 @@ public class ActionChainTemplateManager {
 
     /**
      * @param user the user
-     * @return the system groups the user can choose as targets of a template
+     * @return the system groups the user can choose as targets of a run
      */
     public List<ManagedServerGroup> listTargetGroups(User user) {
         return ServerGroupFactory.listManagedGroups(user.getOrg());
@@ -123,43 +121,36 @@ public class ActionChainTemplateManager {
      * @param user the user creating the template
      * @param label the label, unique in the organization
      * @param steps the steps in execution order
-     * @param serverIds ids of target systems; they must be minions
-     * @param groupIds ids of target system groups
      * @return the new template
-     * @throws PermissionException if the user cannot access all target systems
      * @throws IllegalArgumentException if a value is invalid
      * @throws EntityExistsException if the label is already used
      */
-    public ActionChainTemplate create(User user, String label, List<StepPayload> steps, Set<Long> serverIds,
-                                      Set<Long> groupIds) {
+    public ActionChainTemplate create(User user, String label, List<StepPayload> steps) {
         ActionChainTemplate template = new ActionChainTemplate(user.getOrg(), validateLabel(user, label, null),
                 user);
-        setStepsAndTargets(user, template, steps, serverIds, groupIds);
+        setSteps(template, steps);
         ActionChainTemplateFactory.save(template);
         ActionChainTemplateFactory.flush();
         return template;
     }
 
     /**
-     * Replace label, steps and targets of a template. Runs created before are not affected.
+     * Replace label and steps of a template. Runs created before are not affected.
      * @param user the user changing the template
      * @param template the template
      * @param expectedVersion the version of the template the user's change is based on
      * @param label the label, unique in the organization
      * @param steps the steps in execution order
-     * @param serverIds ids of target systems; they must be minions
-     * @param groupIds ids of target system groups
      * @throws OptimisticLockException if the template was changed in the meantime
-     * @throws PermissionException if the user cannot access all current or new target systems
      * @throws IllegalArgumentException if a value is invalid
      * @throws EntityExistsException if the label is used by another template
      */
     public void update(User user, ActionChainTemplate template, long expectedVersion, String label,
-                       List<StepPayload> steps, Set<Long> serverIds, Set<Long> groupIds) {
+                       List<StepPayload> steps) {
         checkCanChange(user, template, expectedVersion);
         template.setLabel(validateLabel(user, label, template));
         template.setModifiedBy(user);
-        setStepsAndTargets(user, template, steps, serverIds, groupIds);
+        setSteps(template, steps);
         ActionChainTemplateFactory.flush();
     }
 
@@ -169,7 +160,6 @@ public class ActionChainTemplateManager {
      * @param template the template
      * @param expectedVersion the version of the template the user's change is based on
      * @throws OptimisticLockException if the template was changed in the meantime
-     * @throws PermissionException if the user cannot access all target systems
      */
     public void delete(User user, ActionChainTemplate template, long expectedVersion) {
         checkCanChange(user, template, expectedVersion);
@@ -184,10 +174,13 @@ public class ActionChainTemplateManager {
 
     private static void checkCanChange(User user, ActionChainTemplate template, long expectedVersion) {
         checkOrg(user, template);
+        checkVersion(template, expectedVersion);
+    }
+
+    private static void checkVersion(ActionChainTemplate template, long expectedVersion) {
         if (template.getVersion() != expectedVersion) {
             throw new OptimisticLockException("The action chain template was changed by another user");
         }
-        checkAccess(user, resolveTemplateTargets(template, new ArrayList<>()).keySet());
     }
 
     private static String validateLabel(User user, String label, ActionChainTemplate template) {
@@ -203,54 +196,53 @@ public class ActionChainTemplateManager {
         return trimmed;
     }
 
-    private static void setStepsAndTargets(User user, ActionChainTemplate template, List<StepPayload> steps,
-                                           Set<Long> serverIds, Set<Long> groupIds) {
-        steps.forEach(StepPayload::validateReferences);
-        Set<ActionChainTemplateTarget> targets = new HashSet<>();
-        lookupOverrideTargets(user, serverIds).values()
-                .forEach(server -> targets.add(ActionChainTemplateTarget.forServer(server)));
-        for (Long groupId : groupIds) {
-            ManagedServerGroup group = ServerGroupFactory.lookupByIdAndOrg(groupId, user.getOrg());
-            if (group == null) {
-                throw new IllegalArgumentException("No system group with id " + groupId);
-            }
-            targets.add(ActionChainTemplateTarget.forGroup(group));
+    private static void setSteps(ActionChainTemplate template, List<StepPayload> steps) {
+        if (steps.isEmpty()) {
+            throw new IllegalArgumentException("The action chain template needs at least one step");
         }
+        steps.forEach(StepPayload::validateReferences);
         template.replaceSteps(steps.stream().map(StepPayloads::toStep).toList());
-        template.replaceTargets(targets);
-        checkAccess(user, resolveTemplateTargets(template, new ArrayList<>()).keySet());
     }
 
     /**
-     * Run a template: create a new action chain with the steps of the template for all target systems and
+     * Run a template: create a new action chain with the steps of the template for the target systems and
      * schedule it. Nothing is created if any check fails. Systems outside of their maintenance window are
      * left out of the run completely and get a history entry; if all systems are left out, no chain is
      * created.
      *
      * @param user the user running the template, who becomes the scheduler of all actions
      * @param template the template
+     * @param serverIds ids of the target systems; they must be minions
+     * @param groupIds ids of the target system groups; their members are expanded now, members that are not
+     *        minions are reported as skipped
      * @param earliest the earliest execution date
-     * @param targetOverride system ids to use instead of the targets of the template
+     * @param expectedVersion the version of the template the caller has seen; the run is refused if the
+     *        template was changed since
      * @return the result with the created chain and the skipped systems
+     * @throws OptimisticLockException if the template was changed since the expected version
      * @throws PermissionException if the user cannot access all target systems
-     * @throws IllegalArgumentException if the template has no steps, no target systems, or an explicit target
-     *         is not a minion
+     * @throws IllegalArgumentException if the template has no steps, no target is given or resolves to a
+     *         system, or an explicit target is not a minion
      * @throws TaskomaticApiException if the chain could not be scheduled; the caller must roll back
      */
-    public ActionChainTemplateRunResult run(User user, ActionChainTemplate template, Date earliest,
-                                            Optional<Set<Long>> targetOverride) throws TaskomaticApiException {
+    public ActionChainTemplateRunResult run(User user, ActionChainTemplate template, Set<Long> serverIds,
+                                            Set<Long> groupIds, Date earliest, Optional<Long> expectedVersion)
+            throws TaskomaticApiException {
         checkOrg(user, template);
+        expectedVersion.ifPresent(version -> checkVersion(template, version));
         List<StepPayload> steps = template.getSteps().stream().map(StepPayloads::fromStep).toList();
         if (steps.isEmpty()) {
             throw new IllegalArgumentException("The action chain template has no steps");
         }
+        if (serverIds.isEmpty() && groupIds.isEmpty()) {
+            throw new IllegalArgumentException("No target systems or system groups given");
+        }
 
         List<SkippedSystem> skipped = new ArrayList<>();
-        Map<Long, Server> targets = targetOverride
-                .map(ids -> lookupOverrideTargets(user, ids))
-                .orElseGet(() -> resolveTemplateTargets(template, skipped));
+        Map<Long, Server> targets = lookupSystems(user, serverIds);
+        targets.putAll(resolveGroups(user, groupIds, skipped));
         if (targets.isEmpty() && skipped.isEmpty()) {
-            throw new IllegalArgumentException("The action chain template has no target systems");
+            throw new IllegalArgumentException("The target system groups have no systems");
         }
         checkAccess(user, targets.keySet());
         skipSystemsOutsideMaintenanceWindow(template, steps.get(0), targets, earliest, skipped);
@@ -263,15 +255,15 @@ public class ActionChainTemplateManager {
         ActionChain chain = ActionChainFactory.createActionChain(chainLabel(template), user);
         chain.setDispatched(true);
         chain.setTemplate(template);
-        List<Long> serverIds = List.copyOf(targets.keySet());
+        List<Long> scheduledIds = List.copyOf(targets.keySet());
         for (StepPayload step : steps) {
-            step.schedule(user, serverIds, earliest, chain);
+            step.schedule(user, scheduledIds, earliest, chain);
         }
         ActionChainFactory.schedule(chain, earliest);
         return new ActionChainTemplateRunResult(Optional.of(chain), scheduled, skipped);
     }
 
-    private static Map<Long, Server> lookupOverrideTargets(User user, Set<Long> serverIds) {
+    private static Map<Long, Server> lookupSystems(User user, Set<Long> serverIds) {
         Map<Long, Server> targets = new TreeMap<>();
         Set<Long> unknown = new TreeSet<>();
         for (Long serverId : serverIds) {
@@ -289,26 +281,25 @@ public class ActionChainTemplateManager {
         return targets;
     }
 
-    private static Map<Long, Server> resolveTemplateTargets(ActionChainTemplate template,
-                                                            List<SkippedSystem> skipped) {
+    private static Map<Long, Server> resolveGroups(User user, Set<Long> groupIds, List<SkippedSystem> skipped) {
         Map<Long, Server> targets = new TreeMap<>();
         Map<Long, Server> nonMinionMembers = new TreeMap<>();
-        for (ActionChainTemplateTarget target : template.getTargets()) {
-            if (target.getServer() != null) {
-                targets.put(target.getServer().getId(), requireMinion(target.getServer()));
+        for (Long groupId : groupIds) {
+            ManagedServerGroup group = ServerGroupFactory.lookupByIdAndOrg(groupId, user.getOrg());
+            if (group == null) {
+                throw new IllegalArgumentException("No system group with id " + groupId);
             }
-            else {
-                for (Server member : ServerGroupFactory.listServers(target.getGroup())) {
-                    if (MinionServerUtils.isMinionServer(member)) {
-                        targets.put(member.getId(), member);
-                    }
-                    else {
-                        nonMinionMembers.put(member.getId(), member);
-                    }
+            for (Server member : ServerGroupFactory.listServers(group)) {
+                if (MinionServerUtils.isMinionServer(member)) {
+                    targets.put(member.getId(), member);
+                }
+                else {
+                    nonMinionMembers.put(member.getId(), member);
                 }
             }
         }
-        nonMinionMembers.values()
+        nonMinionMembers.values().stream()
+                .filter(member -> !targets.containsKey(member.getId()))
                 .forEach(server -> skipped.add(new SkippedSystem(server, SkipReason.NOT_A_MINION)));
         return targets;
     }
