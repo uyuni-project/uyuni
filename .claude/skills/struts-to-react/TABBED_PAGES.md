@@ -26,6 +26,11 @@ The old JSP gets the title, toolbar and tabs from the nav tree. In the new page:
   `renderTabs(Request)` method so the controller test can stub it.
 - Port header-only ACLs (for example the "Manage Channel" link shown to channel admins)
   into the jade model as booleans computed in the service.
+- Port the old toolbar and help link into the jade header too: buttons (e.g. Delete,
+  Deactivate/Reactivate) that point to Struts actions that stay keep their old URL, and
+  conditional buttons (e.g. depending on a disabled user) get their booleans from the model.
+  The help link uses `docsLocale` (see `users-user-details.jade`). When those actions
+  forward back to the page with errors, see "Navigation / removal" in `SKILL.md`.
 - Reference: `ChannelDetailsController`, `ChannelDetailsService` and
   `channels/templates/channel-details.jade` under
   `java/core/src/{main/java,main/resources}/com/suse/manager/webui/controllers/channels/`;
