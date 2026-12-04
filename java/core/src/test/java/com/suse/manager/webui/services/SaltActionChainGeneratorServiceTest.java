@@ -463,6 +463,71 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
     }
 
     @Test
+    public void testCreateActionChainSLSFilesVenvSaltMinionUpgrade() throws Exception {
+        ActionChain actionChain = ActionChainFactory.createActionChain(TestUtils.randomString(), user);
+        MinionSummary minionSummary = new MinionSummary(MinionServerFactoryTest.createTestMinionServer(user));
+        List<SaltState> states = new ArrayList<>();
+        states.add(new SaltModuleRun(
+                ACTION_STATE_ID_PREFIX + actionChain.getId() + "_action_" + 1,
+                "state.apply",
+                1,
+                singletonMap("mods", Arrays.asList("packages.pkginstall")),
+                singletonMap("pillar", singletonMap("param_pkgs",
+                        Arrays.asList(Arrays.asList("venv-salt-minion", "x86_64", "3006.0-1.1"))))));
+
+        Path stateFilesRoot = Files.createTempDirectory("actionchaingentest");
+        SaltActionChainGeneratorService service = new SaltActionChainGeneratorService();
+        service.setSuseManagerStatesFilesRoot(stateFilesRoot);
+        service.setSkipSetOwner(true);
+        service.createActionChainSLSFiles(actionChain, minionSummary, states, Optional.empty());
+
+        // like for salt: the upgrade ends its chunk with a restart of the minion, and a chunk checks the result
+        String firstChunk = FileUtils.readFileToString(stateFilesRoot.resolve(ACTIONCHAIN_SLS_FOLDER)
+                .resolve(service.getActionChainSLSFileName(actionChain.getId(), minionSummary, 1)).toFile());
+        assertTrue(firstChunk.contains("force_restart_if_needed"));
+        assertTrue(stateFilesRoot.resolve(ACTIONCHAIN_SLS_FOLDER)
+                .resolve(service.getActionChainSLSFileName(actionChain.getId(), minionSummary, 2)).toFile()
+                .exists());
+    }
+
+    @Test
+    public void testSaltUpgradeDoesNotSplitSaltSshMinion() throws Exception {
+        assertEquals(1, chunksOfSaltUpgrade("ssh-push", false));
+    }
+
+    @Test
+    public void testSaltUpgradeDoesNotSplitTransactionalMinion() throws Exception {
+        assertEquals(1, chunksOfSaltUpgrade("default", true));
+    }
+
+    @Test
+    public void testSaltUpgradeSplitsRegularMinion() throws Exception {
+        assertEquals(2, chunksOfSaltUpgrade("default", false));
+    }
+
+    private int chunksOfSaltUpgrade(String contactMethod, boolean transactional) throws Exception {
+        ActionChain actionChain = ActionChainFactory.createActionChain(TestUtils.randomString(), user);
+        MinionSummary minionSummary = new MinionSummary(1L, "minion", "1000010000", "machine", contactMethod,
+                "os", transactional);
+        List<SaltState> states = new ArrayList<>();
+        states.add(new SaltModuleRun(
+                ACTION_STATE_ID_PREFIX + actionChain.getId() + "_action_" + 1,
+                "state.apply",
+                1,
+                singletonMap("mods", Arrays.asList("packages.pkginstall")),
+                singletonMap("pillar", singletonMap("param_pkgs",
+                        Arrays.asList(Arrays.asList("salt", "x86_64", "3006.0-1.1"))))));
+
+        SaltActionChainGeneratorService service = new SaltActionChainGeneratorService();
+        service.setSuseManagerStatesFilesRoot(Files.createTempDirectory("actionchaingentest"));
+        service.setSkipSetOwner(true);
+        int chunks = service.createActionChainSLSFiles(actionChain, minionSummary, states, Optional.empty())
+                .get(minionSummary);
+        assertEquals(chunks, service.getChunksPerMinion(singletonMap(minionSummary, states)).get(minionSummary));
+        return chunks;
+    }
+
+    @Test
     public void testRemoveAllActionChainSLSFilesForMinion() throws Exception {
         String label = TestUtils.randomString();
         ActionChain actionChain = ActionChainFactory.createActionChain(label, user);
