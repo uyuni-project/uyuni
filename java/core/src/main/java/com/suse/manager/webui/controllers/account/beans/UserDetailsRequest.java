@@ -11,7 +11,7 @@
  * SPDX-License-Identifier: GPL-2.0-only
  */
 
-package com.suse.manager.webui.controllers.account;
+package com.suse.manager.webui.controllers.account.beans;
 
 /**
  * The changes submitted from the user details page

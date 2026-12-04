@@ -11,7 +11,7 @@
  * SPDX-License-Identifier: GPL-2.0-only
  */
 
-package com.suse.manager.webui.controllers.account;
+package com.suse.manager.webui.controllers.account.beans;
 
 import com.redhat.rhn.domain.role.RoleFactory;
 import com.redhat.rhn.domain.user.User;

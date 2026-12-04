@@ -23,6 +23,7 @@ import com.redhat.rhn.testing.TestStatics;
 import com.redhat.rhn.testing.UserTestUtils;
 
 import com.suse.manager.webui.controllers.BaseControllerTestCase;
+import com.suse.manager.webui.controllers.account.service.UserDetailsService;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
