@@ -255,6 +255,7 @@ import com.redhat.rhn.domain.recurringactions.OrgRecurringAction;
 import com.redhat.rhn.domain.recurringactions.state.InternalState;
 import com.redhat.rhn.domain.recurringactions.state.RecurringConfigChannel;
 import com.redhat.rhn.domain.recurringactions.state.RecurringInternalState;
+import com.redhat.rhn.domain.recurringactions.type.RecurringChainTemplate;
 import com.redhat.rhn.domain.recurringactions.type.RecurringContentLifecycleType;
 import com.redhat.rhn.domain.recurringactions.type.RecurringHighstate;
 import com.redhat.rhn.domain.recurringactions.type.RecurringPlaybook;
@@ -686,6 +687,7 @@ public class AnnotationRegistry {
             RepoMetadata.class,
             RhnConfiguration.class,
             RecurringConfigChannel.class,
+            RecurringChainTemplate.class,
             RecurringContentLifecycleType.class,
             RecurringHighstate.class,
             RecurringInternalState.class,

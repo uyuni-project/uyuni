@@ -9596,6 +9596,12 @@ Alternatively, you will want to download &lt;strong&gt;Incremental Channel Conte
       <trans-unit id="recurring_action.empty_playbook_path" xml:space="preserve">
         <source>No Playbook selected</source>
       </trans-unit>
+      <trans-unit id="recurring_action.empty_chain_template" xml:space="preserve">
+        <source>No Action Chain Template selected</source>
+      </trans-unit>
+      <trans-unit id="recurring_action.chain_template_other_org" xml:space="preserve">
+        <source>The Action Chain Template belongs to another organization than the target</source>
+      </trans-unit>
       <trans-unit id="recurring_action.empty_clm_project" xml:space="preserve">
         <source>No Content Project selected</source>
       </trans-unit>
