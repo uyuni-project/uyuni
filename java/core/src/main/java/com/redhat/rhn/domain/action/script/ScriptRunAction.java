@@ -81,15 +81,6 @@ public class ScriptRunAction extends ScriptAction {
     /* Logger for this class */
     private static final Logger LOG = LogManager.getLogger(ScriptRunAction.class);
 
-    private static boolean skipCommandScriptPerms = false;
-    /**
-     * Only used in unit tests.
-     * @param skipCommandScriptPermsIn to set
-     */
-    public static void setSkipCommandScriptPerms(boolean skipCommandScriptPermsIn) {
-        skipCommandScriptPerms = skipCommandScriptPermsIn;
-    }
-
     @Transient
     private final transient SaltUtils saltUtils;
 
@@ -175,9 +166,7 @@ public class ScriptRunAction extends ScriptAction {
                 // make sure correct user is set
             }
 
-            if (!skipCommandScriptPerms) {
-                setFileOwner(scriptFile.getParent());
-            }
+            FileUtils.setOwner(scriptFile.getParent(), "tomcat");
 
             // In case of action retry, the files script files will be already created.
             if (!Files.exists(scriptFile)) {
@@ -188,9 +177,7 @@ public class ScriptRunAction extends ScriptAction {
                         script.replace("\r\n", "\n"), StandardCharsets.UTF_8);
             }
 
-            if (!skipCommandScriptPerms) {
-                setFileOwner(scriptFile);
-            }
+            FileUtils.setOwner(scriptFile, "tomcat");
 
             // state.apply remotecommands
             Map<String, Object> pillar = new HashMap<>();

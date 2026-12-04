@@ -18,6 +18,7 @@ package com.suse.scc.client;
 
 import com.redhat.rhn.common.conf.Config;
 import com.redhat.rhn.common.conf.ConfigDefaults;
+import com.redhat.rhn.common.util.FileUtils;
 import com.redhat.rhn.common.util.http.HttpClientAdapter;
 import com.redhat.rhn.manager.content.ProductTreeEntry;
 
@@ -57,14 +58,9 @@ import java.io.Reader;
 import java.lang.reflect.Type;
 import java.net.NoRouteToHostException;
 import java.net.URI;
-import java.nio.file.FileSystem;
-import java.nio.file.FileSystems;
 import java.nio.file.Files;
-import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.nio.file.attribute.UserPrincipal;
-import java.nio.file.attribute.UserPrincipalLookupService;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Date;
@@ -157,27 +153,13 @@ public class SCCWebClient implements SCCClient {
     private <T> T writeCache(T value, String name) {
         Path credentialCache = getCacheDir();
         try {
-
-            UserPrincipal tomcatUser = null;
-            UserPrincipal rootUser = null;
-            if (!config.isSkipOwner()) {
-                FileSystem fileSystem = FileSystems.getDefault();
-                UserPrincipalLookupService service = fileSystem.getUserPrincipalLookupService();
-                tomcatUser = service.lookupPrincipalByName("tomcat");
-                rootUser = service.lookupPrincipalByName("root");
-            }
-
             Files.createDirectories(credentialCache);
-            if (!config.isSkipOwner() && Files.getOwner(credentialCache, LinkOption.NOFOLLOW_LINKS).equals(rootUser)) {
-                Files.setOwner(credentialCache, tomcatUser);
-            }
+            FileUtils.modifyOwner(credentialCache, "root", "tomcat");
 
             Path jsonFilePath = credentialCache.resolve(name + ".json");
             try (BufferedWriter file = Files.newBufferedWriter(jsonFilePath)) {
                 gson.toJson(value, file);
-                if (!config.isSkipOwner() && Files.getOwner(jsonFilePath, LinkOption.NOFOLLOW_LINKS).equals(rootUser)) {
-                    Files.setOwner(jsonFilePath, tomcatUser);
-                }
+                FileUtils.modifyOwner(jsonFilePath, "root", "tomcat");
             }
         }
         catch (IOException e) {
@@ -342,7 +324,7 @@ public class SCCWebClient implements SCCClient {
             if (responseCode != HttpStatus.SC_NO_CONTENT) {
                 // Request was not successful
                 streamReader = SCCClientUtils.getLoggingReader(request.getURI(), response,
-                        username, config.getLoggingDir(), !config.isSkipOwner());
+                        username, config.getLoggingDir());
                 throw new SCCClientException(responseCode, request.getURI().toString(),
                         String.format("Got response code %s connecting to %s: %s", responseCode,
                                 request.getURI(), streamReader.lines().collect(Collectors.joining("\n"))));
@@ -567,7 +549,7 @@ public class SCCWebClient implements SCCClient {
     private <T> PaginatedResult<T> parseSuccessfulResponse(URI requestUri, HttpResponse response, Type resultType)
             throws IOException {
         try (Reader streamReader = SCCClientUtils.getLoggingReader(requestUri, response,
-                config.getUsername(), config.getLoggingDir(), !config.isSkipOwner())) {
+                config.getUsername(), config.getLoggingDir())) {
 
             // Parse result type from JSON
             T result = gson.fromJson(streamReader, resultType);

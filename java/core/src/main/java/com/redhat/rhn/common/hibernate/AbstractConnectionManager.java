@@ -32,6 +32,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Properties;
+import java.util.Set;
+import java.util.concurrent.CopyOnWriteArraySet;
 
 /**
  * Manages the lifecycle of Hibernate SessionFactory and associated
@@ -45,7 +47,7 @@ abstract class AbstractConnectionManager implements ConnectionManager {
 
     private final List<Configurator> configurators;
     private final ThreadLocal<SessionInfo> sessionInfoThreadLocal;
-    private static List<HibernateCommitListener> commitListeners = new ArrayList<>();
+    private static Set<HibernateCommitListener> commitListeners = new CopyOnWriteArraySet<>();
 
     /**
      * Set up the connection manager.

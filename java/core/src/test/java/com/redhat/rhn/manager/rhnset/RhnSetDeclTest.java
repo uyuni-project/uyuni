@@ -28,7 +28,6 @@ import com.redhat.rhn.domain.user.UserFactory;
 import com.redhat.rhn.testing.BaseTestCase;
 import com.redhat.rhn.testing.SaltTestCaseExtension;
 import com.redhat.rhn.testing.UserForTest;
-import com.redhat.rhn.testing.UserForTestCaseExtension;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -42,10 +41,9 @@ import org.junit.jupiter.api.extension.ExtendWith;
  *
  */
 @ExtendWith(SaltTestCaseExtension.class)
-@ExtendWith(UserForTestCaseExtension.class)
 public class RhnSetDeclTest extends BaseTestCase {
 
-    @UserForTest(useClassNameForOrg = true)
+    @UserForTest
     protected User user;
 
     @Test

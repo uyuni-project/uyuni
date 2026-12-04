@@ -30,7 +30,6 @@ import com.redhat.rhn.testing.BaseTestCase;
 import com.redhat.rhn.testing.SaltTestCaseExtension;
 import com.redhat.rhn.testing.TestUtils;
 import com.redhat.rhn.testing.UserForTest;
-import com.redhat.rhn.testing.UserForTestCaseExtension;
 
 import com.suse.manager.maintenance.MaintenanceTestUtils;
 
@@ -46,11 +45,10 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
 
-@ExtendWith(UserForTestCaseExtension.class)
 @ExtendWith(SaltTestCaseExtension.class)
 public class ServerActionFactoryTest extends BaseTestCase {
 
-    @UserForTest(useClassNameForOrg = true)
+    @UserForTest
     protected User user;
 
     private Server testServer;
