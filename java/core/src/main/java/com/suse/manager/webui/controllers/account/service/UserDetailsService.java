@@ -11,7 +11,7 @@
  * SPDX-License-Identifier: GPL-2.0-only
  */
 
-package com.suse.manager.webui.controllers.account;
+package com.suse.manager.webui.controllers.account.service;
 
 import com.redhat.rhn.common.localization.LocalizationService;
 import com.redhat.rhn.common.util.validation.password.PasswordPolicyCheckFail;
@@ -24,6 +24,9 @@ import com.redhat.rhn.domain.role.RoleFactory;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.frontend.action.user.UserActionHelper;
 import com.redhat.rhn.manager.user.UserManager;
+
+import com.suse.manager.webui.controllers.account.beans.UserDetailsJson;
+import com.suse.manager.webui.controllers.account.beans.UserDetailsRequest;
 
 import org.apache.commons.lang3.StringUtils;
 

@@ -24,6 +24,9 @@ import com.redhat.rhn.common.localization.LocalizationService;
 import com.redhat.rhn.domain.user.User;
 
 import com.suse.manager.webui.controllers.ECMAScriptDateAdapter;
+import com.suse.manager.webui.controllers.account.beans.UserDetailsJson;
+import com.suse.manager.webui.controllers.account.beans.UserDetailsRequest;
+import com.suse.manager.webui.controllers.account.service.UserDetailsService;
 import com.suse.manager.webui.utils.gson.ResultJson;
 
 import com.google.gson.Gson;
