@@ -3,16 +3,12 @@
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#: ../html/src/components/input/range/Range.tsx:58
-#: ../html/src/components/input/range/Range.tsx:59
-#: ../html/src/components/input/range/Range.tsx:71
-#: ../html/src/components/input/range/Range.tsx:72
 #: ../html/src/core/intl/index.test.tsx:17
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 13:26+0100\n"
+"POT-Creation-Date: 2026-12-03 21:39+0100\n"
 "PO-Revision-Date: 2026-05-05 09:04+0000\n"
 "Last-Translator: sorau <sorau@proton.me>\n"
 "Language-Team: French <https://l10n.opensuse.org/projects/uyuni/web/fr/>\n"
@@ -30,6 +26,18 @@ msgstr "restant(e)"
 #: ../html/javascript/spacewalk-essentials.js:450
 msgid "The browser Internet Explorer is not supported. Try using Firefox, Chrome or Edge"
 msgstr "Le navigateur Internet Explorer n’est pas pris en charge. Essayez d’utiliser Firefox, Chrome ou Edge"
+
+#: ../html/src/components/CoCoScansList.tsx:86
+#: ../html/src/components/package/PackageListActionScheduler.tsx:93
+#: ../html/src/components/product-migration/utils.tsx:101
+#: ../html/src/manager/appstreams/appstreams.tsx:67
+#: ../html/src/manager/state/highstate.tsx:71
+#: ../html/src/manager/systems/appstreams/ssm-appstreams-configure.tsx:66
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:79
+#, fuzzy
+#| msgid "Action has been successfully added to the Action Chain "
+msgid "Action has been successfully added to the action chain <link>\"{name}\"</link>."
+msgstr "Action a été ajoutée avec succès à la chaîne d'actions. "
 
 #: ../html/src/components/CoCoScansList.tsx:93
 #: ../html/src/components/package/PackageListActionScheduler.tsx:100
@@ -56,7 +64,7 @@ msgstr "Confirmer l’exécution de l’attestation"
 #: ../html/src/manager/maintenance/ssm/schedule-picker.tsx:132
 #: ../html/src/manager/minion/ansible/schedule-playbook.tsx:165
 #: ../html/src/manager/minion/details/support-data.tsx:151
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:280
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:317
 #: ../html/src/manager/systems/coco/ssm-schedule.tsx:122
 msgid "Schedule"
 msgstr "Planifier"
@@ -65,7 +73,7 @@ msgstr "Planifier"
 #: ../html/src/components/CoCoScansList.tsx:210
 #: ../html/src/components/package/PackageListActionScheduler.tsx:200
 #: ../html/src/manager/admin/hub/peripheral-details.tsx:49
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:290
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:327
 msgid "Back to list"
 msgstr "Retour à la liste"
 
@@ -88,6 +96,10 @@ msgstr ""
 #: ../html/src/components/FormulaForm.tsx:30
 msgid "Formula saved. Applying the highstate is not needed for this formula."
 msgstr "Recette sauvegardée. L'application du highstate n'est pas nécessaire pour cette recette."
+
+#: ../html/src/components/FormulaForm.tsx:144
+msgid "Multiple Group formulas detected. Only one formula for \"{name}\" can be used on each system!"
+msgstr ""
 
 #: ../html/src/components/FormulaForm.tsx:175
 msgid "Please input required fields: {fields}"
@@ -189,7 +201,7 @@ msgstr ""
 
 #: ../html/src/components/audit/schedule-scap-scan-form.tsx:235
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:202
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:331
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:585
 msgid "XCCDF Profile"
 msgstr ""
 
@@ -270,6 +282,10 @@ msgstr "Créer une tâche récurrente"
 msgid "Attestations"
 msgstr "Attestations"
 
+#: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:47
+msgid "No attestation report available. Schedule an execution to create one."
+msgstr ""
+
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:54
 msgid "Attestation"
 msgstr "Attestation"
@@ -321,6 +337,7 @@ msgstr "Dernière modification"
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:63
 #: ../html/src/manager/images/image-view-runtime.tsx:144
 #: ../html/src/manager/images/image-view.tsx:735
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:361
 #: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:177
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:790
 #: ../html/src/manager/systems/virtual-list.tsx:99
@@ -346,7 +363,7 @@ msgstr "Période d'attestation"
 #: ../html/src/manager/images/image-view.tsx:748
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:71
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:53
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:220
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:234
 #: ../html/src/manager/salt/keys/key-management.tsx:219
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:77
 msgid "Actions"
@@ -361,7 +378,7 @@ msgstr "Actions"
 #: ../html/src/manager/images/image-view.tsx:754
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:76
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:58
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:225
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:239
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:392
 #: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:175
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:83
@@ -622,9 +639,9 @@ msgstr "Annuler"
 #: ../html/src/manager/notifications/notifications-list.tsx:121
 #: ../html/src/manager/packages/list.tsx:78
 #: ../html/src/manager/packages/list.tsx:131
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:256
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:259
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:242
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:490
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:493
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:256
 #: ../html/src/manager/salt/keys/key-management.tsx:60
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:132
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:134
@@ -925,8 +942,8 @@ msgstr "Il n’y a pas d’esclaves ISSv1 à migrer."
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:58
 #: ../html/src/manager/minion/ansible/ansible-var-yaml-editor.tsx:275
 #: ../html/src/manager/minion/ansible/schedule-playbook.tsx:157
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:241
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:243
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:469
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:471
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:111
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:113
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:192
@@ -979,9 +996,9 @@ msgstr "Non défini(e)"
 #: ../html/src/manager/maintenance/details/maintenance-windows-details.tsx:44
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:85
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:67
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:248
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:251
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:233
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:476
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:479
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:247
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:125
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:127
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:91
@@ -1651,6 +1668,14 @@ msgstr "Nom du paquet"
 msgid "Items {from} - {to} of {total}"
 msgstr "Éléments {from} - {to} de {total}"
 
+#: ../html/src/components/pagination.tsx:145
+msgid ""
+"{total, plural,\n"
+"            one {<dropdown></dropdown> of # page}\n"
+"            other {<dropdown></dropdown> of # pages}\n"
+"        }"
+msgstr ""
+
 #: ../html/src/components/picker/recurring-event-picker.tsx:62
 msgid "Sunday"
 msgstr "Dimanche"
@@ -1682,7 +1707,7 @@ msgstr "Samedi"
 #: ../html/src/components/picker/recurring-event-picker.tsx:335
 #: ../html/src/manager/maintenance/edit/schedule-edit.tsx:102
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:37
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:182
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:188
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:23
 msgid "Schedule Name"
 msgstr "Nom du planificateur"
@@ -1714,6 +1739,10 @@ msgstr "Les jours sont limités à 28 pour avoir un planning récurrent disponib
 #: ../html/src/components/picker/recurring-event-picker.tsx:487
 msgid "Custom Quartz format:"
 msgstr "Format Quartz personnalisé :"
+
+#: ../html/src/components/picker/recurring-event-picker.tsx:497
+msgid "e.g. \"0 15 2 ? * 7\""
+msgstr ""
 
 #: ../html/src/components/picker/recurring-event-picker.tsx:516
 msgid "Select a Schedule"
@@ -1747,14 +1776,14 @@ msgid "Search"
 msgstr "Recherche"
 
 #: ../html/src/components/policies-picker.tsx:181
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:326
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:580
 #, fuzzy
 #| msgid "Channel Name"
 msgid "Policy Name"
 msgstr "Nom canal"
 
 #: ../html/src/components/policies-picker.tsx:182
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:330
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:584
 msgid "Data Stream"
 msgstr ""
 
@@ -1779,8 +1808,8 @@ msgstr ""
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:49
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-form.tsx:40
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-view.tsx:51
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:307
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:335
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:561
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:589
 #: ../html/src/manager/systems/details/snapshots.tsx:169
 msgid "Description"
 msgstr "Description"
@@ -1991,7 +2020,7 @@ msgid "Reorder"
 msgstr "Réorganiser"
 
 #: ../html/src/components/states-picker.tsx:474
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:271
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:308
 msgid "Use transactional update"
 msgstr ""
 
@@ -2024,12 +2053,12 @@ msgid "There are no states assigned."
 msgstr "Aucun état n'est assigné."
 
 #: ../html/src/components/states-picker.tsx:528
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:290
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:544
 msgid "State Name"
 msgstr "Nom de l'état"
 
 #: ../html/src/components/states-picker.tsx:529
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:303
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:557
 msgid "State Label"
 msgstr "Label d'état"
 
@@ -2203,6 +2232,10 @@ msgstr "Requiert ce canal"
 
 #: ../html/src/core/intl/index.stories.tsx:30
 msgid "Please see <link>Format.JS docs</link> for the message syntax."
+msgstr ""
+
+#: ../html/src/core/intl/index.stories.tsx:50
+msgid "{itemCount, plural, one {# item selected} other {# items selected}}"
 msgstr ""
 
 #: ../html/src/core/intl/index.test.tsx:15
@@ -2654,11 +2687,11 @@ msgid "Hub Details"
 msgstr ""
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:86
-msgid "No hub is currently configured for this server. "
+msgid "No hub is currently configured for this server. Refresh this page after configuring this server as a peripheral, to see the hub details"
 msgstr ""
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:95
-msgid "This server is currently registered as peripheral of hub {fqdn}. "
+msgid "This server is currently registered as peripheral of hub {fqdn}. This page shows the details of the hub server."
 msgstr ""
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:114
@@ -2682,7 +2715,7 @@ msgid "{fqdn} - Peripheral Details"
 msgstr ""
 
 #: ../html/src/manager/admin/hub/peripheral-details.tsx:57
-msgid "The server {fqdn} is currently registered as peripheral of this hub. "
+msgid "The server {fqdn} is currently registered as peripheral of this hub. This page shows the details of the peripheral server."
 msgstr ""
 
 #: ../html/src/manager/admin/hub/peripherals.tsx:30
@@ -2824,12 +2857,6 @@ msgstr "Modifier les propriétés.."
 msgid "Last Status Update"
 msgstr "Dernière mise à jour"
 
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-edit.tsx:56
-#, fuzzy
-#| msgid "Edit"
-msgid "Edit "
-msgstr "Éditer"
-
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-edit.tsx:71
 msgid "Editing ssh connection data.."
 msgstr "Modification des données de connexion ssh.."
@@ -2846,6 +2873,7 @@ msgstr "Port SSH"
 
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:75
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:27
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:424
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:519
 #: ../html/src/manager/systems/details/snapshots.tsx:161
 msgid "User"
@@ -2971,6 +2999,12 @@ msgstr "Les installations de produits suivantes ont échoué. Veuillez vérifier
 msgid "Selected channels were scheduled successfully for syncing."
 msgstr "Les canaux sélectionnés ont été programmés avec succès pour la synchronisation."
 
+#: ../html/src/manager/admin/setup/products/products.tsx:325
+#, fuzzy
+#| msgid "The following product installations failed. Please check log files."
+msgid "The following channel installations for \"{product}\" failed. Please check log files."
+msgstr "Les installations de produits suivantes ont échoué. Veuillez vérifier les fichiers journaux."
+
 #: ../html/src/manager/admin/setup/products/products.tsx:356
 msgid "A refresh of the product data is currently running in the background. Please try again later."
 msgstr "Une mise à jour des données du produit est en cours d'exécution en arrière-plan. Veuillez réessayer plus tard."
@@ -3024,18 +3058,6 @@ msgstr "Canaux"
 #: ../html/src/manager/admin/setup/products/products.tsx:679
 msgid "Recommended"
 msgstr "Recommandé"
-
-#: ../html/src/manager/admin/setup/products/products.tsx:860
-msgid " channels sync failed"
-msgstr " Synchronisation des canaux échouée"
-
-#: ../html/src/manager/admin/setup/products/products.tsx:868
-msgid " channels sync in progress"
-msgstr " Synchronisation des chaînes en cours"
-
-#: ../html/src/manager/admin/setup/products/products.tsx:876
-msgid " channels synced"
-msgstr " chaînes synchronisées"
 
 #: ../html/src/manager/admin/setup/products/products.tsx:900
 msgid "To enable this product, the parent product should be selected first"
@@ -3316,16 +3338,20 @@ msgid "Affected, patches available in channels which are not assigned"
 msgstr "Affectés, les correctifs disponibles sur les canaux non attribués"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:51
-#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:59
-#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:95
 #, fuzzy
-#| msgid "The client is affected by a vulnerability for which a patch has been released,"
-msgid "The client is affected by a vulnerability and we have a patch for it,"
-msgstr "Le client est affecté par une vulnérabilité pour laquelle un correctif a été publié,"
+#| msgid "The client is affected by a vulnerability and we have a patch for it,"
+msgid "The client is affected by a vulnerability and we have a patch for it, but the channel(s) offering the patch are not assigned to the client."
+msgstr "Le client est affecté par une vulnérabilité et nous avons un correctif pour cela,"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:57
 msgid "Affected, patches available in a Product Migration target"
 msgstr "Les correctifs concernés sont disponibles dans une cible de migration de produit"
+
+#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:59
+#, fuzzy
+#| msgid "The client is affected by a vulnerability and we have a patch for it,"
+msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch requires migrating the product to a newer version."
+msgstr "Le client est affecté par une vulnérabilité et nous avons un correctif pour cela,"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:65
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:66
@@ -3361,12 +3387,20 @@ msgid "Affected, patch is unavailable in relevant channels"
 msgstr "Affecté, le correctif n'est pas disponible dans les canaux concernés"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:87
-msgid "The client is affected by a vulnerability for which a patch has been released,"
-msgstr "Le client est affecté par une vulnérabilité pour laquelle un correctif a été publié,"
+#, fuzzy
+#| msgid "The client is affected by a vulnerability for which a patch has not yet been released."
+msgid "The client is affected by a vulnerability for which a patch has been released, but the patch can't be found in the relevant channels."
+msgstr "Le client est affecté par une vulnérabilité pour laquelle aucun correctif n'a encore été publié."
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:93
 msgid "Affected, partial patch available in assigned channel"
 msgstr "Affecté, patch partiel disponible dans le canal assigné"
+
+#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:95
+#, fuzzy
+#| msgid "The client is affected by a vulnerability and we have a patch for it,"
+msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch will only update some of the vulnerable packages."
+msgstr "Le client est affecté par une vulnérabilité et nous avons un correctif pour cela,"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:101
 msgid "Unknown, CVE metadata not available"
@@ -3485,12 +3519,6 @@ msgstr ""
 msgid "An unexpected error occurred."
 msgstr ""
 
-#: ../html/src/manager/audit/scap/create-scap-content.tsx:97
-#, fuzzy
-#| msgid "Delete Project"
-msgid "Edit SCAP Content"
-msgstr "Supprimer projet"
-
 #: ../html/src/manager/audit/scap/create-scap-content.tsx:114
 msgid "SCAP Datastream File"
 msgstr ""
@@ -3516,15 +3544,6 @@ msgstr ""
 #: ../html/src/manager/audit/scap/create-scap-content.tsx:139
 msgid "Upload the XCCDF file (*-xccdf.xml)"
 msgstr ""
-
-#: ../html/src/manager/audit/scap/create-scap-content.tsx:151
-#: ../html/src/manager/audit/scap/create-scap-policy.tsx:319
-#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:145
-#: ../html/src/manager/images/image-profile-edit.tsx:501
-#: ../html/src/manager/images/image-store-edit.tsx:218
-#: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:205
-msgid "Update"
-msgstr "Mise à jour"
 
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:131
 msgid "SCAP Content is required"
@@ -3565,12 +3584,15 @@ msgstr ""
 msgid "Back to List"
 msgstr "Retour à la liste"
 
+#: ../html/src/manager/audit/scap/create-scap-policy.tsx:319
+#: ../html/src/manager/images/image-profile-edit.tsx:501
+#: ../html/src/manager/images/image-store-edit.tsx:218
+#: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:205
+msgid "Update"
+msgstr "Mise à jour"
+
 #: ../html/src/manager/audit/scap/create-tailoring-file.tsx:89
 msgid "An error occurred while saving the tailoring file."
-msgstr ""
-
-#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:100
-msgid "Edit Tailoring File"
 msgstr ""
 
 #: ../html/src/manager/audit/scap/create-tailoring-file.tsx:119
@@ -3578,10 +3600,6 @@ msgstr ""
 #| msgid "Create Filter"
 msgid "Current File"
 msgstr "Créer filtre"
-
-#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:128
-msgid "Replace File (optional)"
-msgstr ""
 
 #: ../html/src/manager/audit/scap/list-scap-content.tsx:48
 msgid "SCAP content has been deleted."
@@ -3739,6 +3757,7 @@ msgstr "Mot de passe"
 #: ../html/src/manager/audit/scap/scap-policy-details.tsx:241
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:38
 #: ../html/src/manager/images/image-view-overview.tsx:93
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:224
 msgid "Failed"
 msgstr "Échec"
 
@@ -3837,6 +3856,7 @@ msgid "Please review warning and information messages below."
 msgstr "Veuillez consulter les messages d'avertissement et d'information ci-dessous."
 
 #: ../html/src/manager/audit/subscription-matching/subscription-matching-messages.tsx:114
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:426
 msgid "Message"
 msgstr "Message"
 
@@ -4168,6 +4188,7 @@ msgstr "Heure UNIX"
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties.utils.ts:10
 #: ../html/src/manager/images/image-build.tsx:407
 #: ../html/src/manager/images/image-view.tsx:708
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:399
 #: ../html/src/manager/systems/details/mgr-server-info.tsx:93
 msgid "Version"
 msgstr "Version"
@@ -4646,6 +4667,7 @@ msgstr "Construction"
 
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:57
 #: ../html/src/manager/content-management/shared/components/panels/promote/promote.tsx:91
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:290
 msgid "not built"
 msgstr "non construit"
 
@@ -4851,23 +4873,23 @@ msgstr "La page que vous avez demandée, {currentUrl}, n'a pas été trouvée."
 #: ../html/src/manager/errors/not-found.tsx:16
 #, fuzzy
 #| msgid "If you typed this address into your browser, double-check the spelling and capitalization."
-msgid "If you typed this address into your browser, double-check the spelling and capitalization."
+msgid "If you typed this address into your browser, double-check the spelling and capitalization. The address you are copying may also be outdated."
 msgstr "Si vous avez tapé cette adresse dans votre navigateur, vérifiez l'orthographe et les majuscules."
 
 #: ../html/src/manager/errors/not-found.tsx:22
 #, fuzzy
 #| msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your "
-msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your "
+msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your browser to try a different link, or use the top (or left) navigation bars to find the page you are looking for."
 msgstr "Si vous avez suivi un lien, il peut être incorrect ou obsolète. Cliquez sur le bouton retour dans votre "
 
 #: ../html/src/manager/errors/not-found.tsx:29
-msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was "
-msgstr "Si vous avez utilisé un signet, la page a peut-être été déplacée à un autre endroit puisque le signet était "
+msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was created. Use the top (or left) navigation bars to find the page you are looking for, and if you find the document be sure to update your bookmark."
+msgstr ""
 
 #: ../html/src/manager/errors/not-found.tsx:36
 #, fuzzy
 #| msgid "If you feel you've reached this page in error, please contact us with details of how you received "
-msgid "If you feel you've reached this page in error, please contact us with details of how you received "
+msgid "If you feel you've reached this page in error, please contact us with details of how you received this message."
 msgstr "Si vous pensez être arrivé à cette page par erreur, veuillez nous contacter pour nous donner les détails de votre réception "
 
 #: ../html/src/manager/groups/config-channels/group-config-channels.tsx:35
@@ -5065,10 +5087,6 @@ msgid "Create additional custom info keys"
 msgstr "Créez des clés d'information personnalisées supplémentaires"
 
 #: ../html/src/manager/images/image-profile-edit.tsx:523
-msgid "Edit Image Profile: '"
-msgstr "Modifier le profil d'image : '"
-
-#: ../html/src/manager/images/image-profile-edit.tsx:523
 #: ../html/src/manager/images/image-profiles.tsx:153
 #: ../html/src/manager/images/image-profiles.tsx:154
 msgid "Create Image Profile"
@@ -5134,10 +5152,6 @@ msgstr "Êtes-vous sûr de vouloir supprimer certains profils ? ({count} profi
 #: ../html/src/manager/images/image-store-edit.tsx:171
 msgid "Use credentials"
 msgstr "Utiliser les identifiants"
-
-#: ../html/src/manager/images/image-store-edit.tsx:240
-msgid "Edit Image Store: '"
-msgstr "Modifier le magasin d'images : '"
 
 #: ../html/src/manager/images/image-store-edit.tsx:240
 msgid "Create Image Store"
@@ -5221,29 +5235,13 @@ msgstr "En attente"
 msgid "Go to event"
 msgstr "Rendez-vous à l'événement"
 
-#: ../html/src/manager/images/image-view-overview.tsx:62
-msgid " is queued"
-msgstr " est en file d'attente"
-
 #: ../html/src/manager/images/image-view-overview.tsx:69
 msgid "In progress"
 msgstr "En cours"
 
-#: ../html/src/manager/images/image-view-overview.tsx:74
-msgid " in progress"
-msgstr " En cours"
-
 #: ../html/src/manager/images/image-view-overview.tsx:81
 msgid "Successful"
 msgstr "Succès"
-
-#: ../html/src/manager/images/image-view-overview.tsx:86
-msgid " is successful"
-msgstr " est réussi"
-
-#: ../html/src/manager/images/image-view-overview.tsx:98
-msgid " has failed"
-msgstr " a échoué"
 
 #: ../html/src/manager/images/image-view-overview.tsx:105
 #: ../html/src/manager/images/image-view-overview.tsx:106
@@ -5263,10 +5261,6 @@ msgstr "Aucune information"
 #: ../html/src/manager/images/image-view.tsx:540
 msgid "Built externally"
 msgstr "Construit à l'extérieur"
-
-#: ../html/src/manager/images/image-view-overview.tsx:140
-msgid " Status"
-msgstr " Statut"
 
 #: ../html/src/manager/images/image-view-overview.tsx:145
 msgid "Picked Up"
@@ -5315,6 +5309,13 @@ msgstr "Modifier le profil"
 msgid "Edit store"
 msgstr "Mémoire de l'édition"
 
+#: ../html/src/manager/images/image-view-overview.tsx:475
+#: ../html/src/manager/images/image-view.tsx:807
+#, fuzzy
+#| msgid "Instance is outdated"
+msgid "Instance Details for \"{name}\""
+msgstr "L'instance est obsolète"
+
 #: ../html/src/manager/images/image-view-overview.tsx:530
 #: ../html/src/manager/images/image-view-overview.tsx:531
 #: ../html/src/manager/images/image-view.tsx:498
@@ -5349,6 +5350,7 @@ msgid "Image Info"
 msgstr "Informations sur l'image"
 
 #: ../html/src/manager/images/image-view-overview.tsx:634
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:294
 msgid "Build Status"
 msgstr "Statut de la construction"
 
@@ -5689,7 +5691,7 @@ msgstr "Supprimer le calendrier de maintenance"
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:51
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:109
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:91
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:256
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:270
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:113
 msgid "Are you sure you want to delete the selected item?"
 msgstr "Êtes-vous sûr de vouloir supprimer l'élément sélectionné ?"
@@ -5757,7 +5759,7 @@ msgid "Multi"
 msgstr "Multi"
 
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:106
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:164
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:166
 msgid "Schedule Details"
 msgstr "Détails du calendrier"
 
@@ -5780,6 +5782,10 @@ msgstr "Systèmes de recherche"
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:229
 msgid "Current Schedule"
 msgstr "Programme actuel"
+
+#: ../html/src/manager/maintenance/edit/calendar-edit.tsx:123
+msgid "Url \"{url}\" is invalid"
+msgstr ""
 
 #: ../html/src/manager/maintenance/edit/calendar-edit.tsx:148
 msgid "Calendar data"
@@ -5810,12 +5816,12 @@ msgid "Refreshing the calendar will reschedule all affected actions."
 msgstr "Rafraîchir le calendrier reprogrammera toutes les actions concernées."
 
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:46
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:280
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:317
 msgid "Update "
 msgstr "Mise à jour "
 
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:46
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:280
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:317
 msgid "Create "
 msgstr "Créer "
 
@@ -5868,10 +5874,6 @@ msgstr "Vous trouverez ci-dessous une liste des plannings de maintenance disponi
 msgid "Below is a list of Maintenance Calendars available to the current user."
 msgstr "Voici une liste des calendriers de maintenance disponibles pour l'utilisateur actuel."
 
-#: ../html/src/manager/maintenance/list/maintenance-windows-list.tsx:54
-msgid "schedule"
-msgstr "planifier"
-
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:35
 msgid "No schedules created. Use Create to add a schedule."
 msgstr "Aucun planning n'a été créé. Utilisez Create pour ajouter un planning."
@@ -5879,14 +5881,6 @@ msgstr "Aucun planning n'a été créé. Utilisez Create pour ajouter un plannin
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:92
 msgid "This will remove the schedule from all the systems assigned to it."
 msgstr "Cela supprimera le planning de tous les systèmes qui lui sont assignés."
-
-#: ../html/src/manager/maintenance/maintenance-windows.tsx:150
-msgid "successfully"
-msgstr "avec succès"
-
-#: ../html/src/manager/maintenance/maintenance-windows.tsx:183
-msgid "Error when deleting the "
-msgstr "Erreur lors de la suppression du "
 
 #: ../html/src/manager/maintenance/maintenance-windows.tsx:196
 msgid "Calendar successfully refreshed"
@@ -6013,7 +6007,7 @@ msgstr ""
 
 #: ../html/src/manager/minion/ansible/ansible-var-yaml-editor.tsx:228
 #: ../html/src/manager/minion/ansible/variables/boolean-editor.tsx:54
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:175
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:179
 msgid "True"
 msgstr "Vrai"
 
@@ -6037,7 +6031,7 @@ msgid "Loading playbook contents.."
 msgstr "Chargement du contenu du playbook..."
 
 #: ../html/src/manager/minion/ansible/schedule-playbook.tsx:153
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:264
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:300
 #: ../html/src/manager/state/highstate.tsx:129
 msgid "Test mode"
 msgstr "Mode test"
@@ -6062,6 +6056,12 @@ msgstr ""
 #: ../html/src/manager/minion/ansible/schedule-playbook.tsx:181
 msgid "Save the current Playbook"
 msgstr ""
+
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:191
+#, fuzzy
+#| msgid "Playbook File Name"
+msgid "Playbook \"{name}\""
+msgstr "Nom du fichier Playbook"
 
 #: ../html/src/manager/minion/ansible/schedule-playbook.tsx:200
 msgid "Schedule Playbook Execution"
@@ -6476,12 +6476,6 @@ msgstr ""
 msgid "Registry URL"
 msgstr ""
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:338
-#, fuzzy
-#| msgid "e.g., 2048"
-msgid "e.g., "
-msgstr "par exemple, 2048"
-
 #: ../html/src/manager/minion/proxy/proxy-config.tsx:345
 msgid "Containers Tag"
 msgstr ""
@@ -6569,8 +6563,8 @@ msgid "Install Program Temporary Fixes (PTFs)"
 msgstr "Corrections temporaires du programme d'installation (PTF)"
 
 #: ../html/src/manager/minion/ptf/ptf-install.renderer.tsx:33
-msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. "
-msgstr "Les correctifs temporaires de programme (PTF) suivants sont disponibles pour installation sur ce système. "
+msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. These packages are only meant to address a specific open issue. Please follow the instructions from customer support before proceeding with the installation."
+msgstr ""
 
 #: ../html/src/manager/minion/ptf/ptf-install.renderer.tsx:37
 msgid "No Program Temporary Fixes (PTFs) available."
@@ -6589,8 +6583,8 @@ msgid "Remove Program Temporary Fixes (PTFs)"
 msgstr "Supprimer les correctifs temporaires de programme (PTF)"
 
 #: ../html/src/manager/minion/ptf/ptf-list-remove.renderer.tsx:33
-msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. "
-msgstr "Les correctifs temporaires de programme (PTF) suivants sont actuellement installés sur ce système. "
+msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. These PTFs may be scheduled for removal by selecting them and clicking \"Remove PTF\" below. Please note that removing any non-obsolete PTF will result in the installation of the most recent versions of the packages that are part of the PTF."
+msgstr ""
 
 #: ../html/src/manager/minion/ptf/ptf-list-remove.renderer.tsx:38
 msgid "No Program Temporary Fixes (PTFs) installed."
@@ -6855,162 +6849,319 @@ msgstr "Fichier CA au format PEM"
 msgid "In PEM format"
 msgstr "Au format PEM"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:103
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:105
 msgid "Execution time"
 msgstr "Temps d'exécution"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:169
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:171
 msgid "State:"
 msgstr "État :"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:170
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:169
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:173
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:175
 msgid "Active"
 msgstr "Actif"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:170
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:173
 msgid "Inactive"
 msgstr "Inactif"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:174
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:178
 msgid "Test"
 msgstr "Test"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:179
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:183
 msgid "Action type"
 msgstr "Type d'action"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:183
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:187
 msgid "Target type"
 msgstr "Type de cible"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:187
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:191
 msgid "Target name"
 msgstr "Nom de la cible"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:191
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:203
 msgid "Created by"
 msgstr "Créé par"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:196
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:208
 msgid "Created at"
 msgstr "Crée à"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:202
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:215
+#, fuzzy
+#| msgid "Last Execution Times"
+msgid "Last execution status"
+msgstr "Temps de la dernière exécution"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:219
+#, fuzzy
+#| msgid "Successful"
+msgid "Success"
+msgstr "Succès"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:234
+#, fuzzy
+#| msgid "Executions"
+msgid "Next execution"
+msgstr "Exécutions"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:244
+#, fuzzy
+#| msgid "Reschedule the inspect"
+msgid "None (schedule is inactive)"
+msgstr "Reprogrammez l'inspection"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:251
 msgid "Quartz format string"
 msgstr "Chaîne au format Quartz"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:214
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:271
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:120
+#, fuzzy
+#| msgid "Content Provider"
+msgid "Content Project"
+msgstr "Fournisseur de contenu"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:282
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:315
+#, fuzzy
+#| msgid "Target environment"
+msgid "Target Environment"
+msgstr "Environnement cible"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:286
+#, fuzzy
+#| msgid "Version"
+msgid "Deployed Version"
+msgstr "Version"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:297
+#, fuzzy
+#| msgid " failed"
+msgid "Last build failed"
+msgstr " en échec"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:304
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:162
+#, fuzzy
+#| msgid "Add Environment"
+msgid "Source Environment"
+msgstr "Ajouter l'environnement"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:330
+#, fuzzy
+#| msgid "Last modified"
+msgid "Last promotion failed"
+msgstr "Dernière modification"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:341
+msgid "In sync (version {v})"
+msgstr ""
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:348
+msgid "Ready to promote ({count} version(s) ahead)"
+msgstr ""
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:354
+#, fuzzy
+#| msgid "Update"
+msgid "Up to date"
+msgstr "Mise à jour"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:357
+#, fuzzy
+#| msgid "not built"
+msgid "Not built yet"
+msgstr "non construit"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:367
+#, fuzzy
+#| msgid "Promote"
+msgid "Last Promoted"
+msgstr "Promotion"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:374
+#, fuzzy
+#| msgid "Content Lifecycle Filters"
+msgid "Content Lifecycle Details"
+msgstr "Filtres du cycle de vie du contenu"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:391
+#, fuzzy
+#| msgid "Instance is outdated"
+msgid "Recent project builds for {name}"
+msgstr "L'instance est obsolète"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:404
+#, fuzzy
+#| msgid "Create Filter"
+msgid "Current"
+msgstr "Créer filtre"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:408
+#, fuzzy
+#| msgid "Build date"
+msgid "Build Date"
+msgstr "Date de création"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:410
+#, fuzzy
+#| msgid "Target Type"
+msgid "Trigger Type"
+msgstr "Type de cible"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:415
+msgid "Automated"
+msgstr ""
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:419
+#, fuzzy
+#| msgid "Use a manual filter"
+msgid "Manual"
+msgstr "Utilisez un filtre manuel"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:437
 #: ../html/src/manager/recurring/recurring-playbook-picker.tsx:107
 msgid "Playbook details"
 msgstr ""
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:219
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:442
 msgid "Playbook path"
 msgstr ""
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:223
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:446
 msgid "Inventory path"
 msgstr ""
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:227
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:450
 msgid "Flush fact cache"
 msgstr ""
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:228
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:451
 #: ../html/src/manager/recurring/recurring-playbook-picker.tsx:126
 msgid "true"
 msgstr ""
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:228
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:451
 #: ../html/src/manager/recurring/recurring-playbook-picker.tsx:126
 msgid "false"
 msgstr ""
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:272
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:255
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:512
+msgid "The last execution of this recurring schedule failed{time}. Please check Taskomatic logs for details."
+msgstr ""
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:526
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:269
 msgid "Delete Recurring Action Schedule"
 msgstr "Supprimer un calendrier d'actions récurrentes"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:273
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:527
 msgid "Are you sure you want to delete this schedule?"
 msgstr "Êtes-vous sûr de vouloir supprimer ce planning ?"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:281
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:535
 msgid "State configuration for {name}"
 msgstr "Configuration de l'état pour {name}"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:288
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:542
 msgid "Order"
 msgstr "Ordre"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:318
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:572
 msgid "SCAP Policy for {name}"
 msgstr ""
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:341
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:595
 #, fuzzy
 #| msgid "Description:"
 msgid "No description"
 msgstr "Description :"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:87
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:88
 #: ../html/src/manager/recurring/recurring-actions-list.tsx:110
 msgid "Schedule successfully updated."
 msgstr "Le calendrier a été mis à jour avec succès."
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:87
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:88
 msgid "Schedule successfully created."
 msgstr "Le calendrier a été créé avec succès."
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:98
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:99
 msgid "Action scheduled on selected minions"
 msgstr "Action programmée sur des minions sélectionnés"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:298
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:162
+#, fuzzy
+#| msgid "Last Build"
+msgid "CLM Build"
+msgstr "Dernière construction"
+
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:163
+#, fuzzy
+#| msgid "Promote"
+msgid "CLM Promote"
+msgstr "Promotion"
+
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:335
 msgid "Schedule Recurring Action"
 msgstr "Planifier une action récurrente"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:307
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:213
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:344
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:227
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:41
 msgid "Action Type"
 msgstr "Type d'action"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:330
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:367
 msgid "Configure states to execute"
 msgstr "Configurer les états à exécuter"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:345
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:382
 msgid "SCAP Policies"
 msgstr ""
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:131
-msgid "Create Recurring Action"
-msgstr ""
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:401
+#, fuzzy
+#| msgid "Content Lifecycle Filters"
+msgid "Content Lifecycle Configuration"
+msgstr "Filtres du cycle de vie du contenu"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:142
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:128
+#, fuzzy
+#| msgid "Content Lifecycle Projects"
+msgid "Content Lifecycle Recurring Actions"
+msgstr "Projets de cycle de vie de contenu"
+
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:128
 msgid " Recurring Actions "
 msgstr " Actions Récurrentes "
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:145
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:137
+msgid "Create Recurring Action"
+msgstr ""
+
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:151
 msgid "The following recurring actions have been created."
 msgstr "Les actions récurrentes suivantes ont été créées."
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:149
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:155
 msgid "To create new recurring actions head to the system, group or organization you want to create the action for."
 msgstr "Pour créer de nouvelles actions récurrentes, accédez au système, au groupe ou à l'organisation pour lequel vous souhaitez créer l'action."
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:189
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:195
 msgid "Frequency"
 msgstr "Fréquence"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:197
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:203
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:35
 msgid "Target Type"
 msgstr "Type de cible"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:205
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:211
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:29
 msgid "Target Name"
 msgstr "Nom de la cible"
@@ -7025,6 +7176,12 @@ msgstr "Minion"
 msgid "Group"
 msgstr "Groupe"
 
+#: ../html/src/manager/recurring/recurring-actions-utils.tsx:17
+#, fuzzy
+#| msgid "Content Lifecycle Filters"
+msgid "Content Lifecycle"
+msgstr "Filtres du cycle de vie du contenu"
+
 #: ../html/src/manager/recurring/recurring-actions.tsx:167
 msgid "Error when deleting the action. Check if Taskomatic is running"
 msgstr "Erreur lors de la suppression de l'action. Vérifiez si Taskomatic est en cours d'exécution"
@@ -7032,6 +7189,44 @@ msgstr "Erreur lors de la suppression de l'action. Vérifiez si Taskomatic est e
 #: ../html/src/manager/recurring/recurring-actions.tsx:182
 msgid "The below times are displayed in the server time zone {timeZone}. The scheduled time will be the server time."
 msgstr "Les heures indiquées ci-dessous sont affichées dans le fuseau horaire du serveur {timeZone}. L'heure prévue correspondra à l'heure du serveur."
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:129
+#, fuzzy
+#| msgid "Promoting project.."
+msgid "Loading projects..."
+msgstr "Promotion du projet..."
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:129
+#, fuzzy
+#| msgid "Delete Project"
+msgid "-- Select a Project --"
+msgstr "Supprimer projet"
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:137
+#, fuzzy
+#| msgid "Promote environment"
+msgid "no promotable environments"
+msgstr "Promouvoir l'environnement"
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:142
+#, fuzzy
+#| msgid "New base channel"
+msgid "no base channel"
+msgstr "Nouveau canal de base"
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:145
+#, fuzzy
+#| msgid "Promote environment"
+msgid "no environments"
+msgstr "Promouvoir l'environnement"
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:171
+msgid "-- Select an Environment --"
+msgstr ""
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:180
+msgid "This project has no promotable environments (requires at least 2 lifecycle stages)."
+msgstr ""
 
 #: ../html/src/manager/recurring/recurring-playbook-picker.tsx:93
 msgid "Select a Playbook"
@@ -7291,14 +7486,6 @@ msgstr "Chargement des chaînes secondaires..."
 msgid "Base Channel:"
 msgstr "Chaîne de base :"
 
-#: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:139
-msgid "${defaultChannelName}"
-msgstr "${defaultChannelName}"
-
-#: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:149
-msgid "${this.getDefaultBase().name}"
-msgstr "${this.getDefaultBase().name}"
-
 #: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:159
 msgid "Child Channels:"
 msgstr "Canaux enfants :"
@@ -7390,12 +7577,6 @@ msgstr ""
 #: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:129
 msgid "Don't change"
 msgstr ""
-
-#: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:132
-#, fuzzy
-#| msgid " (system default)"
-msgid " (No system to disable)"
-msgstr " (paramètre par défaut du système)"
 
 #: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:141
 msgid "Enable "
@@ -8170,9 +8351,90 @@ msgstr "Erreur d’autorisation, veuillez recharger la page ou essayer de vous d
 msgid "Resource not found."
 msgstr "Ressource non trouvée."
 
-#: ../html/src/utils/network.ts:112
-msgid "HTTP Error code "
-msgstr "Code d'erreur HTTP­ "
+#, fuzzy
+#~| msgid "Edit"
+#~ msgid "Edit "
+#~ msgstr "Éditer"
+
+#~ msgid " channels sync failed"
+#~ msgstr " Synchronisation des canaux échouée"
+
+#~ msgid " channels sync in progress"
+#~ msgstr " Synchronisation des chaînes en cours"
+
+#~ msgid " channels synced"
+#~ msgstr " chaînes synchronisées"
+
+#, fuzzy
+#~| msgid "The client is affected by a vulnerability for which a patch has been released,"
+#~ msgid "The client is affected by a vulnerability and we have a patch for it,"
+#~ msgstr "Le client est affecté par une vulnérabilité pour laquelle un correctif a été publié,"
+
+#~ msgid "The client is affected by a vulnerability for which a patch has been released,"
+#~ msgstr "Le client est affecté par une vulnérabilité pour laquelle un correctif a été publié,"
+
+#, fuzzy
+#~| msgid "Delete Project"
+#~ msgid "Edit SCAP Content"
+#~ msgstr "Supprimer projet"
+
+#~ msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was "
+#~ msgstr "Si vous avez utilisé un signet, la page a peut-être été déplacée à un autre endroit puisque le signet était "
+
+#~ msgid "Edit Image Profile: '"
+#~ msgstr "Modifier le profil d'image : '"
+
+#~ msgid "Edit Image Store: '"
+#~ msgstr "Modifier le magasin d'images : '"
+
+#~ msgid " is queued"
+#~ msgstr " est en file d'attente"
+
+#~ msgid " in progress"
+#~ msgstr " En cours"
+
+#~ msgid " is successful"
+#~ msgstr " est réussi"
+
+#~ msgid " has failed"
+#~ msgstr " a échoué"
+
+#~ msgid " Status"
+#~ msgstr " Statut"
+
+#~ msgid "schedule"
+#~ msgstr "planifier"
+
+#~ msgid "successfully"
+#~ msgstr "avec succès"
+
+#~ msgid "Error when deleting the "
+#~ msgstr "Erreur lors de la suppression du "
+
+#, fuzzy
+#~| msgid "e.g., 2048"
+#~ msgid "e.g., "
+#~ msgstr "par exemple, 2048"
+
+#~ msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. "
+#~ msgstr "Les correctifs temporaires de programme (PTF) suivants sont disponibles pour installation sur ce système. "
+
+#~ msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. "
+#~ msgstr "Les correctifs temporaires de programme (PTF) suivants sont actuellement installés sur ce système. "
+
+#~ msgid "${defaultChannelName}"
+#~ msgstr "${defaultChannelName}"
+
+#~ msgid "${this.getDefaultBase().name}"
+#~ msgstr "${this.getDefaultBase().name}"
+
+#, fuzzy
+#~| msgid " (system default)"
+#~ msgid " (No system to disable)"
+#~ msgstr " (paramètre par défaut du système)"
+
+#~ msgid "HTTP Error code "
+#~ msgstr "Code d'erreur HTTP­ "
 
 #~ msgid "Delete project"
 #~ msgstr "Supprimer projet"
@@ -8253,46 +8515,6 @@ msgstr "Code d'erreur HTTP­ "
 
 #~ msgid "This is a hidden page used by developers, if you found it by accident, good job!"
 #~ msgstr "Il s'agit d'une page cachée réservée aux développeurs. Si vous êtes tombé dessus par hasard, bravo !"
-
-#, fuzzy
-#~| msgid "Action has been successfully added to the Action Chain "
-#~ msgid "Action has been successfully added to the action chain <link>\"{name}\"</link>."
-#~ msgstr "Action a été ajoutée avec succès à la chaîne d'actions. "
-
-#, fuzzy
-#~| msgid "The following product installations failed. Please check log files."
-#~ msgid "The following channel installations for \"{product}\" failed. Please check log files."
-#~ msgstr "Les installations de produits suivantes ont échoué. Veuillez vérifier les fichiers journaux."
-
-#, fuzzy
-#~| msgid "The client is affected by a vulnerability and we have a patch for it,"
-#~ msgid "The client is affected by a vulnerability and we have a patch for it, but the channel(s) offering the patch are not assigned to the client."
-#~ msgstr "Le client est affecté par une vulnérabilité et nous avons un correctif pour cela,"
-
-#, fuzzy
-#~| msgid "The client is affected by a vulnerability and we have a patch for it,"
-#~ msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch requires migrating the product to a newer version."
-#~ msgstr "Le client est affecté par une vulnérabilité et nous avons un correctif pour cela,"
-
-#, fuzzy
-#~| msgid "The client is affected by a vulnerability for which a patch has not yet been released."
-#~ msgid "The client is affected by a vulnerability for which a patch has been released, but the patch can't be found in the relevant channels."
-#~ msgstr "Le client est affecté par une vulnérabilité pour laquelle aucun correctif n'a encore été publié."
-
-#, fuzzy
-#~| msgid "The client is affected by a vulnerability and we have a patch for it,"
-#~ msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch will only update some of the vulnerable packages."
-#~ msgstr "Le client est affecté par une vulnérabilité et nous avons un correctif pour cela,"
-
-#, fuzzy
-#~| msgid "Instance is outdated"
-#~ msgid "Instance Details for \"{name}\""
-#~ msgstr "L'instance est obsolète"
-
-#, fuzzy
-#~| msgid "Playbook File Name"
-#~ msgid "Playbook \"{name}\""
-#~ msgstr "Nom du fichier Playbook"
 
 #~ msgid "Toggle section visibility"
 #~ msgstr "Bascule visibilité section"

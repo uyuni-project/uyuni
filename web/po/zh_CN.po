@@ -3,16 +3,12 @@
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#: ../html/src/components/input/range/Range.tsx:58
-#: ../html/src/components/input/range/Range.tsx:59
-#: ../html/src/components/input/range/Range.tsx:71
-#: ../html/src/components/input/range/Range.tsx:72
 #: ../html/src/core/intl/index.test.tsx:17
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 13:26+0100\n"
+"POT-Creation-Date: 2026-12-03 21:39+0100\n"
 "PO-Revision-Date: 2026-11-18 12:13+0000\n"
 "Last-Translator: Grace Yu <grace.yu@excel-gits.com>\n"
 "Language-Team: Chinese (China) <https://l10n.opensuse.org/projects/uyuni/web/zh_CN/>\n"
@@ -30,6 +26,16 @@ msgstr "剩余"
 #: ../html/javascript/spacewalk-essentials.js:450
 msgid "The browser Internet Explorer is not supported. Try using Firefox, Chrome or Edge"
 msgstr "不支持 Internet Explorer 浏览器。请尝试使用 Firefox、Chrome 或 Edge"
+
+#: ../html/src/components/CoCoScansList.tsx:86
+#: ../html/src/components/package/PackageListActionScheduler.tsx:93
+#: ../html/src/components/product-migration/utils.tsx:101
+#: ../html/src/manager/appstreams/appstreams.tsx:67
+#: ../html/src/manager/state/highstate.tsx:71
+#: ../html/src/manager/systems/appstreams/ssm-appstreams-configure.tsx:66
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:79
+msgid "Action has been successfully added to the action chain <link>\"{name}\"</link>."
+msgstr "操作已成功添加到操作链 <link>\"{name}\"</link>。"
 
 #: ../html/src/components/CoCoScansList.tsx:93
 #: ../html/src/components/package/PackageListActionScheduler.tsx:100
@@ -56,7 +62,7 @@ msgstr "确认认证执行"
 #: ../html/src/manager/maintenance/ssm/schedule-picker.tsx:132
 #: ../html/src/manager/minion/ansible/schedule-playbook.tsx:165
 #: ../html/src/manager/minion/details/support-data.tsx:151
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:280
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:317
 #: ../html/src/manager/systems/coco/ssm-schedule.tsx:122
 msgid "Schedule"
 msgstr "日程安排"
@@ -65,7 +71,7 @@ msgstr "日程安排"
 #: ../html/src/components/CoCoScansList.tsx:210
 #: ../html/src/components/package/PackageListActionScheduler.tsx:200
 #: ../html/src/manager/admin/hub/peripheral-details.tsx:49
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:290
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:327
 msgid "Back to list"
 msgstr "返回列表"
 
@@ -88,6 +94,10 @@ msgstr "无扫描记录"
 #: ../html/src/components/FormulaForm.tsx:30
 msgid "Formula saved. Applying the highstate is not needed for this formula."
 msgstr "公式已保存。无需对此公式应用 highstate。"
+
+#: ../html/src/components/FormulaForm.tsx:144
+msgid "Multiple Group formulas detected. Only one formula for \"{name}\" can be used on each system!"
+msgstr "检测到多个组公式。每个系统上仅可使用 \"{name}\" 的一个公式！"
 
 #: ../html/src/components/FormulaForm.tsx:175
 msgid "Please input required fields: {fields}"
@@ -189,7 +199,7 @@ msgstr "必须提供 SCAP 内容。"
 
 #: ../html/src/components/audit/schedule-scap-scan-form.tsx:235
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:202
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:331
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:585
 msgid "XCCDF Profile"
 msgstr "XCCDF 配置文件"
 
@@ -270,6 +280,10 @@ msgstr "创建重复性"
 msgid "Attestations"
 msgstr "认证"
 
+#: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:47
+msgid "No attestation report available. Schedule an execution to create one."
+msgstr "无可用认证报告。请安排执行以创建报告。"
+
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:54
 msgid "Attestation"
 msgstr "认证"
@@ -321,6 +335,7 @@ msgstr "上次修改时间"
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:63
 #: ../html/src/manager/images/image-view-runtime.tsx:144
 #: ../html/src/manager/images/image-view.tsx:735
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:361
 #: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:177
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:790
 #: ../html/src/manager/systems/virtual-list.tsx:99
@@ -346,7 +361,7 @@ msgstr "认证时间"
 #: ../html/src/manager/images/image-view.tsx:748
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:71
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:53
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:220
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:234
 #: ../html/src/manager/salt/keys/key-management.tsx:219
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:77
 msgid "Actions"
@@ -361,7 +376,7 @@ msgstr "操作"
 #: ../html/src/manager/images/image-view.tsx:754
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:76
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:58
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:225
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:239
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:392
 #: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:175
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:83
@@ -614,9 +629,9 @@ msgstr "取消"
 #: ../html/src/manager/notifications/notifications-list.tsx:121
 #: ../html/src/manager/packages/list.tsx:78
 #: ../html/src/manager/packages/list.tsx:131
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:256
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:259
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:242
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:490
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:493
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:256
 #: ../html/src/manager/salt/keys/key-management.tsx:60
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:132
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:134
@@ -915,8 +930,8 @@ msgstr "没有需要迁移的 ISSv1 从属服务器。"
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:58
 #: ../html/src/manager/minion/ansible/ansible-var-yaml-editor.tsx:275
 #: ../html/src/manager/minion/ansible/schedule-playbook.tsx:157
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:241
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:243
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:469
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:471
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:111
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:113
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:192
@@ -969,9 +984,9 @@ msgstr "未定义"
 #: ../html/src/manager/maintenance/details/maintenance-windows-details.tsx:44
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:85
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:67
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:248
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:251
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:233
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:476
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:479
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:247
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:125
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:127
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:91
@@ -1641,6 +1656,18 @@ msgstr "软件包名称"
 msgid "Items {from} - {to} of {total}"
 msgstr "第 {from} - {to} 项，共 {total} 项"
 
+#: ../html/src/components/pagination.tsx:145
+msgid ""
+"{total, plural,\n"
+"            one {<dropdown></dropdown> of # page}\n"
+"            other {<dropdown></dropdown> of # pages}\n"
+"        }"
+msgstr ""
+"{total, plural,\n"
+"            one {第 <dropdown></dropdown> 页，共 # 页}\n"
+"            other {第 <dropdown></dropdown> 页，共 # 页}\n"
+"        }"
+
 #: ../html/src/components/picker/recurring-event-picker.tsx:62
 msgid "Sunday"
 msgstr "星期日"
@@ -1672,7 +1699,7 @@ msgstr "星期六"
 #: ../html/src/components/picker/recurring-event-picker.tsx:335
 #: ../html/src/manager/maintenance/edit/schedule-edit.tsx:102
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:37
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:182
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:188
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:23
 msgid "Schedule Name"
 msgstr "日程安排名称"
@@ -1704,6 +1731,10 @@ msgstr "天数限制为 28，使所有月份都可使用重复性日程安排"
 #: ../html/src/components/picker/recurring-event-picker.tsx:487
 msgid "Custom Quartz format:"
 msgstr "自定义 Quartz 格式："
+
+#: ../html/src/components/picker/recurring-event-picker.tsx:497
+msgid "e.g. \"0 15 2 ? * 7\""
+msgstr "例如 \"0 15 2 ? * 7\""
 
 #: ../html/src/components/picker/recurring-event-picker.tsx:516
 msgid "Select a Schedule"
@@ -1737,12 +1768,12 @@ msgid "Search"
 msgstr "搜索"
 
 #: ../html/src/components/policies-picker.tsx:181
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:326
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:580
 msgid "Policy Name"
 msgstr "策略名称"
 
 #: ../html/src/components/policies-picker.tsx:182
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:330
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:584
 msgid "Data Stream"
 msgstr "数据流"
 
@@ -1767,8 +1798,8 @@ msgstr "数据流"
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:49
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-form.tsx:40
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-view.tsx:51
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:307
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:335
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:561
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:589
 #: ../html/src/manager/systems/details/snapshots.tsx:169
 msgid "Description"
 msgstr "说明"
@@ -1970,7 +2001,7 @@ msgid "Reorder"
 msgstr "重新排序"
 
 #: ../html/src/components/states-picker.tsx:474
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:271
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:308
 msgid "Use transactional update"
 msgstr "使用事务更新"
 
@@ -2003,12 +2034,12 @@ msgid "There are no states assigned."
 msgstr "未指派任何状态。"
 
 #: ../html/src/components/states-picker.tsx:528
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:290
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:544
 msgid "State Name"
 msgstr "状态名称"
 
 #: ../html/src/components/states-picker.tsx:529
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:303
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:557
 msgid "State Label"
 msgstr "状态标签"
 
@@ -2183,6 +2214,10 @@ msgstr "需要此通道"
 #: ../html/src/core/intl/index.stories.tsx:30
 msgid "Please see <link>Format.JS docs</link> for the message syntax."
 msgstr "请参见 <link>Format.JS 文档</link>了解消息语法。"
+
+#: ../html/src/core/intl/index.stories.tsx:50
+msgid "{itemCount, plural, one {# item selected} other {# items selected}}"
+msgstr ""
 
 #: ../html/src/core/intl/index.test.tsx:15
 msgid "foo"
@@ -2617,11 +2652,13 @@ msgid "Hub Details"
 msgstr "中心详情"
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:86
-msgid "No hub is currently configured for this server. "
-msgstr "目前未为此服务器配置中心。 "
+msgid "No hub is currently configured for this server. Refresh this page after configuring this server as a peripheral, to see the hub details"
+msgstr "此服务器目前未配置 Hub。将此服务器配置为外设后，请刷新此页面以查看 Hub 详细信息"
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:95
-msgid "This server is currently registered as peripheral of hub {fqdn}. "
+#, fuzzy
+#| msgid "This server is currently registered as peripheral of hub {fqdn}. "
+msgid "This server is currently registered as peripheral of hub {fqdn}. This page shows the details of the hub server."
 msgstr "此服务器目前注册为中心 {fqdn} 的外围。 "
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:114
@@ -2645,7 +2682,9 @@ msgid "{fqdn} - Peripheral Details"
 msgstr "{fqdn} - 外围详细信息"
 
 #: ../html/src/manager/admin/hub/peripheral-details.tsx:57
-msgid "The server {fqdn} is currently registered as peripheral of this hub. "
+#, fuzzy
+#| msgid "The server {fqdn} is currently registered as peripheral of this hub. "
+msgid "The server {fqdn} is currently registered as peripheral of this hub. This page shows the details of the peripheral server."
 msgstr "服务器 {fqdn} 目前注册为此中心的外围。 "
 
 #: ../html/src/manager/admin/hub/peripherals.tsx:30
@@ -2787,10 +2826,6 @@ msgstr "正在编辑属性..."
 msgid "Last Status Update"
 msgstr "上次状态更新"
 
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-edit.tsx:56
-msgid "Edit "
-msgstr "编辑 "
-
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-edit.tsx:71
 msgid "Editing ssh connection data.."
 msgstr "正在编辑 SSH 连接数据..."
@@ -2807,6 +2842,7 @@ msgstr "SSH 端口"
 
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:75
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:27
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:424
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:519
 #: ../html/src/manager/systems/details/snapshots.tsx:161
 msgid "User"
@@ -2932,6 +2968,10 @@ msgstr "以下产品安装失败。请检查日志文件。"
 msgid "Selected channels were scheduled successfully for syncing."
 msgstr "已成功安排同步选定的通道。"
 
+#: ../html/src/manager/admin/setup/products/products.tsx:325
+msgid "The following channel installations for \"{product}\" failed. Please check log files."
+msgstr "\"{product}\" 的下列通道安装失败。请查看日志文件。"
+
 #: ../html/src/manager/admin/setup/products/products.tsx:356
 msgid "A refresh of the product data is currently running in the background. Please try again later."
 msgstr "当前正在后台运行产品数据刷新。请稍后重试。"
@@ -2985,18 +3025,6 @@ msgstr "通道"
 #: ../html/src/manager/admin/setup/products/products.tsx:679
 msgid "Recommended"
 msgstr "推荐"
-
-#: ../html/src/manager/admin/setup/products/products.tsx:860
-msgid " channels sync failed"
-msgstr " 通道同步失败"
-
-#: ../html/src/manager/admin/setup/products/products.tsx:868
-msgid " channels sync in progress"
-msgstr " 通道同步正在进行"
-
-#: ../html/src/manager/admin/setup/products/products.tsx:876
-msgid " channels synced"
-msgstr " 通道已同步"
 
 #: ../html/src/manager/admin/setup/products/products.tsx:900
 msgid "To enable this product, the parent product should be selected first"
@@ -3277,14 +3305,16 @@ msgid "Affected, patches available in channels which are not assigned"
 msgstr "受影响，通道中有可用补丁，但未指派"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:51
-#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:59
-#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:95
-msgid "The client is affected by a vulnerability and we have a patch for it,"
-msgstr "该客户端受到某个漏洞的影响，我们已针对它提供了一个补丁，"
+msgid "The client is affected by a vulnerability and we have a patch for it, but the channel(s) offering the patch are not assigned to the client."
+msgstr "客户端存在漏洞且已有对应补丁，但提供该补丁的通道未分配给此客户端。"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:57
 msgid "Affected, patches available in a Product Migration target"
 msgstr "受影响，产品迁移目标中有可用补丁"
+
+#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:59
+msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch requires migrating the product to a newer version."
+msgstr "客户端存在漏洞且已有对应补丁，但应用补丁需要将产品升级至更新版本。"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:65
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:66
@@ -3320,12 +3350,16 @@ msgid "Affected, patch is unavailable in relevant channels"
 msgstr "受影响，相关通道中未提供补丁"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:87
-msgid "The client is affected by a vulnerability for which a patch has been released,"
-msgstr "该客户端受到某个漏洞的影响，已针对该漏洞发布补丁，"
+msgid "The client is affected by a vulnerability for which a patch has been released, but the patch can't be found in the relevant channels."
+msgstr "客户端存在漏洞且对应补丁已发布，但在相关通道中未找到该补丁。"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:93
 msgid "Affected, partial patch available in assigned channel"
 msgstr "受影响，指派的通道中提供了局部补丁"
+
+#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:95
+msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch will only update some of the vulnerable packages."
+msgstr "客户端存在漏洞且已有对应补丁，但应用该补丁仅能更新部分存在漏洞的软件包。"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:101
 msgid "Unknown, CVE metadata not available"
@@ -3444,10 +3478,6 @@ msgstr "上载 SCAP 内容时发生错误。"
 msgid "An unexpected error occurred."
 msgstr "发生意外错误。"
 
-#: ../html/src/manager/audit/scap/create-scap-content.tsx:97
-msgid "Edit SCAP Content"
-msgstr "编辑 SCAP 内容"
-
 #: ../html/src/manager/audit/scap/create-scap-content.tsx:114
 msgid "SCAP Datastream File"
 msgstr "SCAP 数据流文件"
@@ -3473,15 +3503,6 @@ msgstr "XCCDF 文件"
 #: ../html/src/manager/audit/scap/create-scap-content.tsx:139
 msgid "Upload the XCCDF file (*-xccdf.xml)"
 msgstr "上载 XCCDF 文件 (*-xccdf.xml)"
-
-#: ../html/src/manager/audit/scap/create-scap-content.tsx:151
-#: ../html/src/manager/audit/scap/create-scap-policy.tsx:319
-#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:145
-#: ../html/src/manager/images/image-profile-edit.tsx:501
-#: ../html/src/manager/images/image-store-edit.tsx:218
-#: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:205
-msgid "Update"
-msgstr "更新"
 
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:131
 msgid "SCAP Content is required"
@@ -3520,21 +3541,20 @@ msgstr "这需要连接互联网并占用大量内存。在应用前，请确保
 msgid "Back to List"
 msgstr "返回列表"
 
+#: ../html/src/manager/audit/scap/create-scap-policy.tsx:319
+#: ../html/src/manager/images/image-profile-edit.tsx:501
+#: ../html/src/manager/images/image-store-edit.tsx:218
+#: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:205
+msgid "Update"
+msgstr "更新"
+
 #: ../html/src/manager/audit/scap/create-tailoring-file.tsx:89
 msgid "An error occurred while saving the tailoring file."
 msgstr "保存剪裁文件时发生错误。"
 
-#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:100
-msgid "Edit Tailoring File"
-msgstr "编辑剪裁文件"
-
 #: ../html/src/manager/audit/scap/create-tailoring-file.tsx:119
 msgid "Current File"
 msgstr "当前文件"
-
-#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:128
-msgid "Replace File (optional)"
-msgstr "替换文件（可选）"
 
 #: ../html/src/manager/audit/scap/list-scap-content.tsx:48
 msgid "SCAP content has been deleted."
@@ -3678,6 +3698,7 @@ msgstr "通过"
 #: ../html/src/manager/audit/scap/scap-policy-details.tsx:241
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:38
 #: ../html/src/manager/images/image-view-overview.tsx:93
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:224
 msgid "Failed"
 msgstr "失败"
 
@@ -3774,6 +3795,7 @@ msgid "Please review warning and information messages below."
 msgstr "请查看下面的警告和信息消息。"
 
 #: ../html/src/manager/audit/subscription-matching/subscription-matching-messages.tsx:114
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:426
 msgid "Message"
 msgstr "消息"
 
@@ -4101,6 +4123,7 @@ msgstr "纪元"
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties.utils.ts:10
 #: ../html/src/manager/images/image-build.tsx:407
 #: ../html/src/manager/images/image-view.tsx:708
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:399
 #: ../html/src/manager/systems/details/mgr-server-info.tsx:93
 msgid "Version"
 msgstr "版本"
@@ -4571,6 +4594,7 @@ msgstr "已构建"
 
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:57
 #: ../html/src/manager/content-management/shared/components/panels/promote/promote.tsx:91
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:290
 msgid "not built"
 msgstr "未构建"
 
@@ -4772,19 +4796,25 @@ msgid "The page you requested, {currentUrl}, was not found."
 msgstr "未找到您请求的页面 {currentUrl}。"
 
 #: ../html/src/manager/errors/not-found.tsx:16
-msgid "If you typed this address into your browser, double-check the spelling and capitalization."
+#, fuzzy
+#| msgid "If you typed this address into your browser, double-check the spelling and capitalization."
+msgid "If you typed this address into your browser, double-check the spelling and capitalization. The address you are copying may also be outdated."
 msgstr "如果您是手动在浏览器中输入的地址，请核对拼写和大小写。"
 
 #: ../html/src/manager/errors/not-found.tsx:22
-msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your "
+#, fuzzy
+#| msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your "
+msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your browser to try a different link, or use the top (or left) navigation bars to find the page you are looking for."
 msgstr "如果您是通过链接跳转至此，则表明链接可能不正确或已过期。请单击浏览器的后退按钮 "
 
 #: ../html/src/manager/errors/not-found.tsx:29
-msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was "
-msgstr "如果您使用的是书签，该页面可能自创建书签以来已移到其他位置 "
+msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was created. Use the top (or left) navigation bars to find the page you are looking for, and if you find the document be sure to update your bookmark."
+msgstr "如果您使用的是书签，该页面可能自创建书签以来已移到其他位置。请使用顶部（或左侧）导航栏找到所需的页面；如果您要查找文档，请务必更新书签。"
 
 #: ../html/src/manager/errors/not-found.tsx:36
-msgid "If you feel you've reached this page in error, please contact us with details of how you received "
+#, fuzzy
+#| msgid "If you feel you've reached this page in error, please contact us with details of how you received "
+msgid "If you feel you've reached this page in error, please contact us with details of how you received this message."
 msgstr "如果您认为误进入此页面，请联系我们并详细说明访问路径 "
 
 #: ../html/src/manager/groups/config-channels/group-config-channels.tsx:35
@@ -4982,10 +5012,6 @@ msgid "Create additional custom info keys"
 msgstr "创建更多自定义信息键"
 
 #: ../html/src/manager/images/image-profile-edit.tsx:523
-msgid "Edit Image Profile: '"
-msgstr "编辑映像配置文件：'"
-
-#: ../html/src/manager/images/image-profile-edit.tsx:523
 #: ../html/src/manager/images/image-profiles.tsx:153
 #: ../html/src/manager/images/image-profiles.tsx:154
 msgid "Create Image Profile"
@@ -5051,10 +5077,6 @@ msgstr "您确定要删除选定的配置文件吗？（已选择 {count} 个配
 #: ../html/src/manager/images/image-store-edit.tsx:171
 msgid "Use credentials"
 msgstr "使用身份凭证"
-
-#: ../html/src/manager/images/image-store-edit.tsx:240
-msgid "Edit Image Store: '"
-msgstr "编辑映像存储区：'"
 
 #: ../html/src/manager/images/image-store-edit.tsx:240
 msgid "Create Image Store"
@@ -5138,29 +5160,13 @@ msgstr "已排队"
 msgid "Go to event"
 msgstr "转到事件"
 
-#: ../html/src/manager/images/image-view-overview.tsx:62
-msgid " is queued"
-msgstr " 已排队"
-
 #: ../html/src/manager/images/image-view-overview.tsx:69
 msgid "In progress"
 msgstr "正在进行"
 
-#: ../html/src/manager/images/image-view-overview.tsx:74
-msgid " in progress"
-msgstr " 正在进行"
-
 #: ../html/src/manager/images/image-view-overview.tsx:81
 msgid "Successful"
 msgstr "成功"
-
-#: ../html/src/manager/images/image-view-overview.tsx:86
-msgid " is successful"
-msgstr " 成功"
-
-#: ../html/src/manager/images/image-view-overview.tsx:98
-msgid " has failed"
-msgstr " 失败"
 
 #: ../html/src/manager/images/image-view-overview.tsx:105
 #: ../html/src/manager/images/image-view-overview.tsx:106
@@ -5180,10 +5186,6 @@ msgstr "无信息"
 #: ../html/src/manager/images/image-view.tsx:540
 msgid "Built externally"
 msgstr "已在外部构建"
-
-#: ../html/src/manager/images/image-view-overview.tsx:140
-msgid " Status"
-msgstr " 状态"
 
 #: ../html/src/manager/images/image-view-overview.tsx:145
 msgid "Picked Up"
@@ -5232,6 +5234,11 @@ msgstr "编辑配置文件"
 msgid "Edit store"
 msgstr "编辑存储区"
 
+#: ../html/src/manager/images/image-view-overview.tsx:475
+#: ../html/src/manager/images/image-view.tsx:807
+msgid "Instance Details for \"{name}\""
+msgstr "\"{name}\" 的实例详细信息"
+
 #: ../html/src/manager/images/image-view-overview.tsx:530
 #: ../html/src/manager/images/image-view-overview.tsx:531
 #: ../html/src/manager/images/image-view.tsx:498
@@ -5266,6 +5273,7 @@ msgid "Image Info"
 msgstr "映像信息"
 
 #: ../html/src/manager/images/image-view-overview.tsx:634
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:294
 msgid "Build Status"
 msgstr "构建状态"
 
@@ -5602,7 +5610,7 @@ msgstr "删除维护日历"
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:51
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:109
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:91
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:256
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:270
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:113
 msgid "Are you sure you want to delete the selected item?"
 msgstr "您确定要删除选定项吗？"
@@ -5670,7 +5678,7 @@ msgid "Multi"
 msgstr "多"
 
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:106
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:164
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:166
 msgid "Schedule Details"
 msgstr "日程安排细节"
 
@@ -5693,6 +5701,10 @@ msgstr "搜索系统"
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:229
 msgid "Current Schedule"
 msgstr "当前日程安排"
+
+#: ../html/src/manager/maintenance/edit/calendar-edit.tsx:123
+msgid "Url \"{url}\" is invalid"
+msgstr "URL \"{url}\" 无效"
 
 #: ../html/src/manager/maintenance/edit/calendar-edit.tsx:148
 msgid "Calendar data"
@@ -5723,12 +5735,12 @@ msgid "Refreshing the calendar will reschedule all affected actions."
 msgstr "刷新日历会重安排所有受影响的操作。"
 
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:46
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:280
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:317
 msgid "Update "
 msgstr "更新 "
 
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:46
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:280
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:317
 msgid "Create "
 msgstr "创建 "
 
@@ -5781,10 +5793,6 @@ msgstr "以下是当前用户可使用的维护日程安排列表。"
 msgid "Below is a list of Maintenance Calendars available to the current user."
 msgstr "以下是当前用户可使用的维护日历列表。"
 
-#: ../html/src/manager/maintenance/list/maintenance-windows-list.tsx:54
-msgid "schedule"
-msgstr "日程安排"
-
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:35
 msgid "No schedules created. Use Create to add a schedule."
 msgstr "未创建日程安排。请使用 \"创建\" 添加日程安排。"
@@ -5792,14 +5800,6 @@ msgstr "未创建日程安排。请使用 \"创建\" 添加日程安排。"
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:92
 msgid "This will remove the schedule from all the systems assigned to it."
 msgstr "这会从指派到该项的所有系统中去除日程安排。"
-
-#: ../html/src/manager/maintenance/maintenance-windows.tsx:150
-msgid "successfully"
-msgstr "成功"
-
-#: ../html/src/manager/maintenance/maintenance-windows.tsx:183
-msgid "Error when deleting the "
-msgstr "删除以下项时出错： "
 
 #: ../html/src/manager/maintenance/maintenance-windows.tsx:196
 msgid "Calendar successfully refreshed"
@@ -5926,7 +5926,7 @@ msgstr "添加变量"
 
 #: ../html/src/manager/minion/ansible/ansible-var-yaml-editor.tsx:228
 #: ../html/src/manager/minion/ansible/variables/boolean-editor.tsx:54
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:175
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:179
 msgid "True"
 msgstr "True"
 
@@ -5948,7 +5948,7 @@ msgid "Loading playbook contents.."
 msgstr "正在加载剧本内容..."
 
 #: ../html/src/manager/minion/ansible/schedule-playbook.tsx:153
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:264
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:300
 #: ../html/src/manager/state/highstate.tsx:129
 msgid "Test mode"
 msgstr "测试模式"
@@ -5973,6 +5973,10 @@ msgstr "选择其他剧本"
 #: ../html/src/manager/minion/ansible/schedule-playbook.tsx:181
 msgid "Save the current Playbook"
 msgstr "保存当前剧本"
+
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:191
+msgid "Playbook \"{name}\""
+msgstr "剧本 \"{name}\""
 
 #: ../html/src/manager/minion/ansible/schedule-playbook.tsx:200
 msgid "Schedule Playbook Execution"
@@ -6373,10 +6377,6 @@ msgstr "高级"
 msgid "Registry URL"
 msgstr "仓库 URL"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:338
-msgid "e.g., "
-msgstr "例如 "
-
 #: ../html/src/manager/minion/proxy/proxy-config.tsx:345
 msgid "Containers Tag"
 msgstr "容器标记"
@@ -6464,8 +6464,8 @@ msgid "Install Program Temporary Fixes (PTFs)"
 msgstr "安装程序临时修复 (PTF)"
 
 #: ../html/src/manager/minion/ptf/ptf-install.renderer.tsx:33
-msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. "
-msgstr "以下程序临时修复 (PTF) 现可安装在此系统上。 "
+msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. These packages are only meant to address a specific open issue. Please follow the instructions from customer support before proceeding with the installation."
+msgstr "以下程序临时修复 (PTF) 可安装至此系统。此类软件包仅用于解决特定已知问题。请先按照客户支持提供的说明操作，然后再进行安装。"
 
 #: ../html/src/manager/minion/ptf/ptf-install.renderer.tsx:37
 msgid "No Program Temporary Fixes (PTFs) available."
@@ -6484,8 +6484,8 @@ msgid "Remove Program Temporary Fixes (PTFs)"
 msgstr "去除程序临时修复 (PTF)"
 
 #: ../html/src/manager/minion/ptf/ptf-list-remove.renderer.tsx:33
-msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. "
-msgstr "此系统上目前已安装以下程序临时修复 (PTF)。 "
+msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. These PTFs may be scheduled for removal by selecting them and clicking \"Remove PTF\" below. Please note that removing any non-obsolete PTF will result in the installation of the most recent versions of the packages that are part of the PTF."
+msgstr "该系统目前已安装以下程序临时修复 (PTF)。可选中需要去除的 PTF 并单击下方 \"去除 PTF\" 以安排去除操作。请注意，去除任何非过时的 PTF 将导致安装该 PTF 所包含软件包的最新版本。"
 
 #: ../html/src/manager/minion/ptf/ptf-list-remove.renderer.tsx:38
 msgid "No Program Temporary Fixes (PTFs) installed."
@@ -6750,160 +6750,319 @@ msgstr "PEM 格式的 CA 文件"
 msgid "In PEM format"
 msgstr "PEM 格式"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:103
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:105
 msgid "Execution time"
 msgstr "执行时间"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:169
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:171
 msgid "State:"
 msgstr "状态："
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:170
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:169
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:173
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:175
 msgid "Active"
 msgstr "活动"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:170
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:173
 msgid "Inactive"
 msgstr "非活动"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:174
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:178
 msgid "Test"
 msgstr "测试"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:179
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:183
 msgid "Action type"
 msgstr "操作类型"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:183
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:187
 msgid "Target type"
 msgstr "目标类型"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:187
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:191
 msgid "Target name"
 msgstr "目标名称"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:191
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:203
 msgid "Created by"
 msgstr "创建者"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:196
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:208
 msgid "Created at"
 msgstr "创建时间"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:202
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:215
+#, fuzzy
+#| msgid "Last Execution Times"
+msgid "Last execution status"
+msgstr "上次执行时间"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:219
+#, fuzzy
+#| msgid "Successful"
+msgid "Success"
+msgstr "成功"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:234
+#, fuzzy
+#| msgid "Executions"
+msgid "Next execution"
+msgstr "执行作业"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:244
+#, fuzzy
+#| msgid "No schedules created."
+msgid "None (schedule is inactive)"
+msgstr "未创建日程安排。"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:251
 msgid "Quartz format string"
 msgstr "Quartz 格式字符串"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:214
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:271
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:120
+#, fuzzy
+#| msgid "Content Provider"
+msgid "Content Project"
+msgstr "内容提供者"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:282
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:315
+#, fuzzy
+#| msgid "Target environment"
+msgid "Target Environment"
+msgstr "目标环境"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:286
+#, fuzzy
+#| msgid "Version"
+msgid "Deployed Version"
+msgstr "版本"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:297
+#, fuzzy
+#| msgid "Build failed"
+msgid "Last build failed"
+msgstr "构建失败"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:304
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:162
+#, fuzzy
+#| msgid "Add Environment"
+msgid "Source Environment"
+msgstr "添加环境"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:330
+#, fuzzy
+#| msgid "Last modified"
+msgid "Last promotion failed"
+msgstr "上次修改时间"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:341
+msgid "In sync (version {v})"
+msgstr ""
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:348
+msgid "Ready to promote ({count} version(s) ahead)"
+msgstr ""
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:354
+#, fuzzy
+#| msgid "Update"
+msgid "Up to date"
+msgstr "更新"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:357
+#, fuzzy
+#| msgid "not built"
+msgid "Not built yet"
+msgstr "未构建"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:367
+#, fuzzy
+#| msgid "Promote"
+msgid "Last Promoted"
+msgstr "升级"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:374
+#, fuzzy
+#| msgid "Content Lifecycle Filters"
+msgid "Content Lifecycle Details"
+msgstr "内容生命周期过滤器"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:391
+#, fuzzy
+#| msgid "Instance Details for \"{name}\""
+msgid "Recent project builds for {name}"
+msgstr "\"{name}\" 的实例详细信息"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:404
+#, fuzzy
+#| msgid "Current file"
+msgid "Current"
+msgstr "当前文件"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:408
+#, fuzzy
+#| msgid "Build date"
+msgid "Build Date"
+msgstr "构建日期"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:410
+#, fuzzy
+#| msgid "Target Type"
+msgid "Trigger Type"
+msgstr "目标类型"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:415
+#, fuzzy
+#| msgid "Autostart"
+msgid "Automated"
+msgstr "自动启动"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:419
+#, fuzzy
+#| msgid "Manual Filter"
+msgid "Manual"
+msgstr "手动过滤器"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:437
 #: ../html/src/manager/recurring/recurring-playbook-picker.tsx:107
 msgid "Playbook details"
 msgstr "剧本详细信息"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:219
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:442
 msgid "Playbook path"
 msgstr "剧本路径"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:223
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:446
 msgid "Inventory path"
 msgstr "清单路径"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:227
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:450
 msgid "Flush fact cache"
 msgstr "刷新事实缓存"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:228
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:451
 #: ../html/src/manager/recurring/recurring-playbook-picker.tsx:126
 msgid "true"
 msgstr "True"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:228
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:451
 #: ../html/src/manager/recurring/recurring-playbook-picker.tsx:126
 msgid "false"
 msgstr "False"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:272
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:255
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:512
+msgid "The last execution of this recurring schedule failed{time}. Please check Taskomatic logs for details."
+msgstr ""
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:526
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:269
 msgid "Delete Recurring Action Schedule"
 msgstr "删除重复性操作日程安排"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:273
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:527
 msgid "Are you sure you want to delete this schedule?"
 msgstr "您确定要删除此日程安排吗？"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:281
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:535
 msgid "State configuration for {name}"
 msgstr "{name} 的状态配置"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:288
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:542
 msgid "Order"
 msgstr "排序"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:318
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:572
 msgid "SCAP Policy for {name}"
 msgstr "{name} 的 SCAP 策略"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:341
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:595
 msgid "No description"
 msgstr "无说明"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:87
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:88
 #: ../html/src/manager/recurring/recurring-actions-list.tsx:110
 msgid "Schedule successfully updated."
 msgstr "成功更新日程安排。"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:87
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:88
 msgid "Schedule successfully created."
 msgstr "成功创建日程安排。"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:98
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:99
 msgid "Action scheduled on selected minions"
 msgstr "安排要对选定受控端执行的操作"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:298
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:162
+#, fuzzy
+#| msgid "Last Build"
+msgid "CLM Build"
+msgstr "上次构建"
+
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:163
+#, fuzzy
+#| msgid "Promote"
+msgid "CLM Promote"
+msgstr "升级"
+
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:335
 msgid "Schedule Recurring Action"
 msgstr "安排重复性操作"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:307
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:213
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:344
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:227
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:41
 msgid "Action Type"
 msgstr "操作类型"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:330
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:367
 msgid "Configure states to execute"
 msgstr "配置要执行的状态"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:345
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:382
 msgid "SCAP Policies"
 msgstr "SCAP 策略"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:131
-msgid "Create Recurring Action"
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:401
+#, fuzzy
+#| msgid "Content Lifecycle Filters"
+msgid "Content Lifecycle Configuration"
+msgstr "内容生命周期过滤器"
+
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:128
+#, fuzzy
+#| msgid "Create Recurring Action"
+msgid "Content Lifecycle Recurring Actions"
 msgstr "创建重复性操作"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:142
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:128
 msgid " Recurring Actions "
 msgstr " 重复性操作 "
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:145
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:137
+msgid "Create Recurring Action"
+msgstr "创建重复性操作"
+
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:151
 msgid "The following recurring actions have been created."
 msgstr "已创建以下重复操作。"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:149
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:155
 msgid "To create new recurring actions head to the system, group or organization you want to create the action for."
 msgstr "要创建新的重复操作，请转到您要为其创建操作的系统、组或组织。"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:189
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:195
 msgid "Frequency"
 msgstr "频率"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:197
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:203
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:35
 msgid "Target Type"
 msgstr "目标类型"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:205
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:211
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:29
 msgid "Target Name"
 msgstr "目标名称"
@@ -6918,6 +7077,12 @@ msgstr "受控端"
 msgid "Group"
 msgstr "组"
 
+#: ../html/src/manager/recurring/recurring-actions-utils.tsx:17
+#, fuzzy
+#| msgid "Content Lifecycle Filters"
+msgid "Content Lifecycle"
+msgstr "内容生命周期过滤器"
+
 #: ../html/src/manager/recurring/recurring-actions.tsx:167
 msgid "Error when deleting the action. Check if Taskomatic is running"
 msgstr "删除操作时出错。请检查 Taskomatic 是否正在运行"
@@ -6925,6 +7090,44 @@ msgstr "删除操作时出错。请检查 Taskomatic 是否正在运行"
 #: ../html/src/manager/recurring/recurring-actions.tsx:182
 msgid "The below times are displayed in the server time zone {timeZone}. The scheduled time will be the server time."
 msgstr "系统会按照服务器时区 {timeZone} 显示以下时间。安排的时间将会是服务器时间。"
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:129
+#, fuzzy
+#| msgid "Promoting project.."
+msgid "Loading projects..."
+msgstr "正在升级项目..."
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:129
+#, fuzzy
+#| msgid "Delete Project"
+msgid "-- Select a Project --"
+msgstr "删除项目"
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:137
+#, fuzzy
+#| msgid "Promote environment"
+msgid "no promotable environments"
+msgstr "升级环境"
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:142
+#, fuzzy
+#| msgid "New base channel"
+msgid "no base channel"
+msgstr "新基础通道"
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:145
+#, fuzzy
+#| msgid "Promote environment"
+msgid "no environments"
+msgstr "升级环境"
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:171
+msgid "-- Select an Environment --"
+msgstr ""
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:180
+msgid "This project has no promotable environments (requires at least 2 lifecycle stages)."
+msgstr ""
 
 #: ../html/src/manager/recurring/recurring-playbook-picker.tsx:93
 msgid "Select a Playbook"
@@ -7184,14 +7387,6 @@ msgstr "正在加载子通道..."
 msgid "Base Channel:"
 msgstr "基础通道："
 
-#: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:139
-msgid "${defaultChannelName}"
-msgstr "${defaultChannelName}"
-
-#: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:149
-msgid "${this.getDefaultBase().name}"
-msgstr "${this.getDefaultBase().name}"
-
 #: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:159
 msgid "Child Channels:"
 msgstr "子通道："
@@ -7277,10 +7472,6 @@ msgstr "（{count} 个 AppStream）"
 #: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:129
 msgid "Don't change"
 msgstr "不更改"
-
-#: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:132
-msgid " (No system to disable)"
-msgstr " （无可禁用的系统）"
 
 #: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:141
 msgid "Enable "
@@ -8033,9 +8224,89 @@ msgstr "授权错误，请重新加载页面或重试注销/登录。"
 msgid "Resource not found."
 msgstr "未找到资源。"
 
-#: ../html/src/utils/network.ts:112
-msgid "HTTP Error code "
-msgstr "HTTP 错误代码 "
+#~ msgid "No hub is currently configured for this server. "
+#~ msgstr "目前未为此服务器配置中心。 "
+
+#~ msgid "Edit "
+#~ msgstr "编辑 "
+
+#~ msgid " channels sync failed"
+#~ msgstr " 通道同步失败"
+
+#~ msgid " channels sync in progress"
+#~ msgstr " 通道同步正在进行"
+
+#~ msgid " channels synced"
+#~ msgstr " 通道已同步"
+
+#~ msgid "The client is affected by a vulnerability and we have a patch for it,"
+#~ msgstr "该客户端受到某个漏洞的影响，我们已针对它提供了一个补丁，"
+
+#~ msgid "The client is affected by a vulnerability for which a patch has been released,"
+#~ msgstr "该客户端受到某个漏洞的影响，已针对该漏洞发布补丁，"
+
+#~ msgid "Edit SCAP Content"
+#~ msgstr "编辑 SCAP 内容"
+
+#~ msgid "Edit Tailoring File"
+#~ msgstr "编辑剪裁文件"
+
+#~ msgid "Replace File (optional)"
+#~ msgstr "替换文件（可选）"
+
+#~ msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was "
+#~ msgstr "如果您使用的是书签，该页面可能自创建书签以来已移到其他位置 "
+
+#~ msgid "Edit Image Profile: '"
+#~ msgstr "编辑映像配置文件：'"
+
+#~ msgid "Edit Image Store: '"
+#~ msgstr "编辑映像存储区：'"
+
+#~ msgid " is queued"
+#~ msgstr " 已排队"
+
+#~ msgid " in progress"
+#~ msgstr " 正在进行"
+
+#~ msgid " is successful"
+#~ msgstr " 成功"
+
+#~ msgid " has failed"
+#~ msgstr " 失败"
+
+#~ msgid " Status"
+#~ msgstr " 状态"
+
+#~ msgid "schedule"
+#~ msgstr "日程安排"
+
+#~ msgid "successfully"
+#~ msgstr "成功"
+
+#~ msgid "Error when deleting the "
+#~ msgstr "删除以下项时出错： "
+
+#~ msgid "e.g., "
+#~ msgstr "例如 "
+
+#~ msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. "
+#~ msgstr "以下程序临时修复 (PTF) 现可安装在此系统上。 "
+
+#~ msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. "
+#~ msgstr "此系统上目前已安装以下程序临时修复 (PTF)。 "
+
+#~ msgid "${defaultChannelName}"
+#~ msgstr "${defaultChannelName}"
+
+#~ msgid "${this.getDefaultBase().name}"
+#~ msgstr "${this.getDefaultBase().name}"
+
+#~ msgid " (No system to disable)"
+#~ msgstr " （无可禁用的系统）"
+
+#~ msgid "HTTP Error code "
+#~ msgstr "HTTP 错误代码 "
 
 #~ msgid "Delete project"
 #~ msgstr "删除项目"
@@ -8130,29 +8401,6 @@ msgstr "HTTP 错误代码 "
 #~ msgid "This is a hidden page used by developers, if you found it by accident, good job!"
 #~ msgstr "这是开发人员使用的隐藏页面，如果您无意间发现了该页面，那么为您点赞！"
 
-#~ msgid "Action has been successfully added to the action chain <link>\"{name}\"</link>."
-#~ msgstr "操作已成功添加到操作链 <link>\"{name}\"</link>。"
-
-#~ msgid "Multiple Group formulas detected. Only one formula for \"{name}\" can be used on each system!"
-#~ msgstr "检测到多个组公式。每个系统上仅可使用 \"{name}\" 的一个公式！"
-
-#~ msgid "No attestation report available. Schedule an execution to create one."
-#~ msgstr "无可用认证报告。请安排执行以创建报告。"
-
-#~ msgid ""
-#~ "{total, plural,\n"
-#~ "            one {<dropdown></dropdown> of # page}\n"
-#~ "            other {<dropdown></dropdown> of # pages}\n"
-#~ "        }"
-#~ msgstr ""
-#~ "{total, plural,\n"
-#~ "            one {第 <dropdown></dropdown> 页，共 # 页}\n"
-#~ "            other {第 <dropdown></dropdown> 页，共 # 页}\n"
-#~ "        }"
-
-#~ msgid "e.g. \"0 15 2 ? * 7\""
-#~ msgstr "例如 \"0 15 2 ? * 7\""
-
 #~ msgid ""
 #~ "Always use plural forms for numbers: {fooCount, plural,\n"
 #~ "            one {only one item}\n"
@@ -8163,42 +8411,6 @@ msgstr "HTTP 错误代码 "
 #~ "            one {仅 1 项}\n"
 #~ "            other {{fooCount} 项}\n"
 #~ "          }。"
-
-#~ msgid "No hub is currently configured for this server. Refresh this page after configuring this server as a peripheral, to see the hub details"
-#~ msgstr "此服务器目前未配置 Hub。将此服务器配置为外设后，请刷新此页面以查看 Hub 详细信息"
-
-#~ msgid "The following channel installations for \"{product}\" failed. Please check log files."
-#~ msgstr "\"{product}\" 的下列通道安装失败。请查看日志文件。"
-
-#~ msgid "The client is affected by a vulnerability and we have a patch for it, but the channel(s) offering the patch are not assigned to the client."
-#~ msgstr "客户端存在漏洞且已有对应补丁，但提供该补丁的通道未分配给此客户端。"
-
-#~ msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch requires migrating the product to a newer version."
-#~ msgstr "客户端存在漏洞且已有对应补丁，但应用补丁需要将产品升级至更新版本。"
-
-#~ msgid "The client is affected by a vulnerability for which a patch has been released, but the patch can't be found in the relevant channels."
-#~ msgstr "客户端存在漏洞且对应补丁已发布，但在相关通道中未找到该补丁。"
-
-#~ msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch will only update some of the vulnerable packages."
-#~ msgstr "客户端存在漏洞且已有对应补丁，但应用该补丁仅能更新部分存在漏洞的软件包。"
-
-#~ msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was created. Use the top (or left) navigation bars to find the page you are looking for, and if you find the document be sure to update your bookmark."
-#~ msgstr "如果您使用的是书签，该页面可能自创建书签以来已移到其他位置。请使用顶部（或左侧）导航栏找到所需的页面；如果您要查找文档，请务必更新书签。"
-
-#~ msgid "Instance Details for \"{name}\""
-#~ msgstr "\"{name}\" 的实例详细信息"
-
-#~ msgid "Url \"{url}\" is invalid"
-#~ msgstr "URL \"{url}\" 无效"
-
-#~ msgid "Playbook \"{name}\""
-#~ msgstr "剧本 \"{name}\""
-
-#~ msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. These packages are only meant to address a specific open issue. Please follow the instructions from customer support before proceeding with the installation."
-#~ msgstr "以下程序临时修复 (PTF) 可安装至此系统。此类软件包仅用于解决特定已知问题。请先按照客户支持提供的说明操作，然后再进行安装。"
-
-#~ msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. These PTFs may be scheduled for removal by selecting them and clicking \"Remove PTF\" below. Please note that removing any non-obsolete PTF will result in the installation of the most recent versions of the packages that are part of the PTF."
-#~ msgstr "该系统目前已安装以下程序临时修复 (PTF)。可选中需要去除的 PTF 并单击下方 \"去除 PTF\" 以安排去除操作。请注意，去除任何非过时的 PTF 将导致安装该 PTF 所包含软件包的最新版本。"
 
 #~ msgid "Toggle section visibility"
 #~ msgstr "切换部分可见性"
@@ -8520,9 +8732,6 @@ msgstr "HTTP 错误代码 "
 
 #~ msgid "This is a list of virtual networks which are configured to run on this host."
 #~ msgstr "这是配置为在此主机上运行的虚拟网络列表。"
-
-#~ msgid "Autostart"
-#~ msgstr "自动启动"
 
 #~ msgid "Bridge"
 #~ msgstr "网桥"
@@ -9026,9 +9235,6 @@ msgstr "HTTP 错误代码 "
 
 #~ msgid "Organization name"
 #~ msgstr "组织名称"
-
-#~ msgid "No schedules created."
-#~ msgstr "未创建日程安排。"
 
 #~ msgid "shortly"
 #~ msgstr "中"

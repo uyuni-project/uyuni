@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 13:26+0100\n"
+"POT-Creation-Date: 2026-12-03 21:39+0100\n"
 "PO-Revision-Date: 2026-11-20 05:14+0000\n"
 "Last-Translator: Seeun Lee <selee@e4net.net>\n"
 "Language-Team: Korean <https://l10n.opensuse.org/projects/uyuni/spacecmd/ko/>\n"
@@ -50,91 +50,91 @@ msgstr "activationkey_removegroups: 활성화 키에서 그룹 제거"
 msgid "usage: activationkey_removegroups KEY <GROUP ...>"
 msgstr "사용법: activationkey_removegroups KEY <GROUP ...>"
 
-#: ../src/spacecmd/activationkey.py:224
+#: ../src/spacecmd/activationkey.py:228
 msgid "activationkey_addentitlements: Add entitlements to an activation key"
 msgstr "activationkey_addentitlements: 활성화 키에 권한 부여 추가"
 
-#: ../src/spacecmd/activationkey.py:226
+#: ../src/spacecmd/activationkey.py:230
 msgid "usage: activationkey_addentitlements KEY <ENTITLEMENT ...>"
 msgstr "사용법: activationkey_addentitlements KEY <ENTITLEMENT ...>"
 
-#: ../src/spacecmd/activationkey.py:264
+#: ../src/spacecmd/activationkey.py:268
 msgid "activationkey_removeentitlements: Remove entitlements from an activation key"
 msgstr "activationkey_removeentitlements: 활성화 키에서 권한 부여 제거"
 
-#: ../src/spacecmd/activationkey.py:268
+#: ../src/spacecmd/activationkey.py:272
 msgid "usage: activationkey_removeentitlements KEY <ENTITLEMENT ...>"
 msgstr "사용법: activationkey_removeentitlements KEY <ENTITLEMENT ...>"
 
-#: ../src/spacecmd/activationkey.py:308
+#: ../src/spacecmd/activationkey.py:312
 msgid "activationkey_addchildchannels: Add child channels to an activation key"
 msgstr "activationkey_addchildchannels: 활성화 키에 하위 채널 추가"
 
-#: ../src/spacecmd/activationkey.py:312
+#: ../src/spacecmd/activationkey.py:316
 msgid "usage: activationkey_addchildchannels KEY <CHANNEL ...>"
 msgstr "사용법: activationkey_addchildchannels KEY <CHANNEL ...>"
 
-#: ../src/spacecmd/activationkey.py:365
+#: ../src/spacecmd/activationkey.py:369
 msgid "activationkey_removechildchannels: Remove child channels from an activation key"
 msgstr "activationkey_removechildchannels: 활성화 키에서 하위 채널 제거"
 
-#: ../src/spacecmd/activationkey.py:369
+#: ../src/spacecmd/activationkey.py:373
 msgid "usage: activationkey_removechildchannels KEY <CHANNEL ...>"
 msgstr "사용법: activationkey_removechildchannels KEY <CHANNEL ...>"
 
-#: ../src/spacecmd/activationkey.py:408
+#: ../src/spacecmd/activationkey.py:412
 msgid "activationkey_listchildchannels: List the child channels for an activation key"
 msgstr "activationkey_listchildchannels: 활성화 키에 대한 하위 채널 나열"
 
-#: ../src/spacecmd/activationkey.py:412
+#: ../src/spacecmd/activationkey.py:416
 msgid "usage: activationkey_listchildchannels KEY"
 msgstr "사용법: activationkey_listchildchannels KEY"
 
-#: ../src/spacecmd/activationkey.py:445
+#: ../src/spacecmd/activationkey.py:449
 msgid "activationkey_listbasechannel: List the base channels for an activation key"
 msgstr "activationkey_listbasechannel: 활성화 키에 대한 기본 채널 나열"
 
-#: ../src/spacecmd/activationkey.py:449
+#: ../src/spacecmd/activationkey.py:453
 msgid "usage: activationkey_listbasechannel KEY"
 msgstr "사용법: activationkey_listbasechannel KEY"
 
-#: ../src/spacecmd/activationkey.py:479
+#: ../src/spacecmd/activationkey.py:483
 msgid "activationkey_listgroups: List the groups for an activation key"
 msgstr "activationkey_listgroups: 활성화 키에 대한 그룹 나열"
 
-#: ../src/spacecmd/activationkey.py:480
+#: ../src/spacecmd/activationkey.py:484
 msgid "usage: activationkey_listgroups KEY"
 msgstr "사용법: activationkey_listgroups KEY"
 
-#: ../src/spacecmd/activationkey.py:514
+#: ../src/spacecmd/activationkey.py:518
 msgid "activationkey_listentitlements: List the entitlements for an activation key"
 msgstr "activationkey_listentitlements: 활성화 키에 대한 권한 부여 나열"
 
-#: ../src/spacecmd/activationkey.py:518
+#: ../src/spacecmd/activationkey.py:522
 msgid "usage: activationkey_listentitlements KEY"
 msgstr "사용법: activationkey_listentitlements KEY"
 
-#: ../src/spacecmd/activationkey.py:549
+#: ../src/spacecmd/activationkey.py:553
 msgid "activationkey_listpackages: List the packages for an activation key"
 msgstr "activationkey_listpackages: 활성화 키에 대한 패키지 나열"
 
-#: ../src/spacecmd/activationkey.py:550
+#: ../src/spacecmd/activationkey.py:554
 msgid "usage: activationkey_listpackages KEY"
 msgstr "사용법: activationkey_listpackages KEY"
 
-#: ../src/spacecmd/activationkey.py:589
+#: ../src/spacecmd/activationkey.py:593
 msgid "activationkey_listconfigchannels: List the configuration channels for an activation key"
 msgstr "activationkey_listconfigchannels: 활성화 키에 대한 구성 채널 나열"
 
-#: ../src/spacecmd/activationkey.py:593
+#: ../src/spacecmd/activationkey.py:597
 msgid "usage: activationkey_listconfigchannels KEY"
 msgstr "사용법: activationkey_listconfigchannels KEY"
 
-#: ../src/spacecmd/activationkey.py:628
+#: ../src/spacecmd/activationkey.py:632
 msgid "activationkey_addconfigchannels: Add config channels to an activation key"
 msgstr "activationkey_addconfigchannels: 활성화 키에 구성 채널 추가"
 
-#: ../src/spacecmd/activationkey.py:632
+#: ../src/spacecmd/activationkey.py:636
 msgid ""
 "usage: activationkey_addconfigchannels KEY <CHANNEL ...> [options])\n"
 "\n"
@@ -148,31 +148,31 @@ msgstr ""
 "  -t 목록의 상단에 채널 추가\n"
 "  -b 목록의 하단에 채널 추가"
 
-#: ../src/spacecmd/activationkey.py:689
+#: ../src/spacecmd/activationkey.py:693
 msgid "activationkey_removeconfigchannels: Remove config channels from an activation key"
 msgstr "activationkey_removeconfigchannels: 활성화 키에서 구성 채널 제거"
 
-#: ../src/spacecmd/activationkey.py:693
+#: ../src/spacecmd/activationkey.py:697
 msgid "usage: activationkey_removeconfigchannels KEY <CHANNEL ...>"
 msgstr "사용법: activationkey_removeconfigchannels KEY <CHANNEL ...>"
 
-#: ../src/spacecmd/activationkey.py:736
+#: ../src/spacecmd/activationkey.py:740
 msgid "activationkey_setconfigchannelorder: Set the ranked order of configuration channels"
 msgstr "activationkey_setconfigchannelorder: 순위가 지정된 구성 채널의 순서 설정"
 
-#: ../src/spacecmd/activationkey.py:740
+#: ../src/spacecmd/activationkey.py:744
 msgid "usage: activationkey_setconfigchannelorder KEY"
 msgstr "사용법: activationkey_setconfigchannelorder KEY"
 
-#: ../src/spacecmd/activationkey.py:769
+#: ../src/spacecmd/activationkey.py:773
 msgid "New Configuration Channels:"
 msgstr "새 구성 채널:"
 
-#: ../src/spacecmd/activationkey.py:783
+#: ../src/spacecmd/activationkey.py:787
 msgid "activationkey_create: Create an activation key"
 msgstr "activationkey_create: 활성화 키 생성"
 
-#: ../src/spacecmd/activationkey.py:784
+#: ../src/spacecmd/activationkey.py:788
 msgid ""
 "usage: activationkey_create [options])\n"
 "\n"
@@ -192,133 +192,133 @@ msgstr ""
 "  -u 키를 범용 기본값으로 설정\n"
 "  -e [enterprise_entitled,virtualization_host]"
 
-#: ../src/spacecmd/activationkey.py:805
+#: ../src/spacecmd/activationkey.py:809
 msgid "Name (blank to autogenerate):"
 msgstr "이름(자동으로 생성하려면 비워 둠):"
 
-#: ../src/spacecmd/activationkey.py:806
+#: ../src/spacecmd/activationkey.py:810
 msgid "Description [None]:"
 msgstr "설명 [없음]:"
 
-#: ../src/spacecmd/activationkey.py:809 ../src/spacecmd/distribution.py:101
+#: ../src/spacecmd/activationkey.py:813 ../src/spacecmd/distribution.py:101
 #: ../src/spacecmd/softwarechannel.py:993
 msgid "Base Channels"
 msgstr "기본 채널"
 
-#: ../src/spacecmd/activationkey.py:814
+#: ../src/spacecmd/activationkey.py:818
 msgid "Base Channel (blank for default):"
 msgstr "기본 채널(기본값을 사용하려면 비워 둠):"
 
-#: ../src/spacecmd/activationkey.py:822
+#: ../src/spacecmd/activationkey.py:826
 #, python-format
 msgid "%s Entitlement [y/N]:"
 msgstr "%s 권한 부여 [y/N]:"
 
-#: ../src/spacecmd/activationkey.py:826
+#: ../src/spacecmd/activationkey.py:830
 msgid "Universal Default [y/N]:"
 msgstr "범용 기본값 [y/N]:"
 
-#: ../src/spacecmd/activationkey.py:855
+#: ../src/spacecmd/activationkey.py:859
 #, python-format
 msgid "Created activation key %s"
 msgstr "생성된 활성화 키 %s"
 
-#: ../src/spacecmd/activationkey.py:864
+#: ../src/spacecmd/activationkey.py:868
 msgid "activationkey_delete: Delete an activation key"
 msgstr "activationkey_delete: 활성화 키 삭제"
 
-#: ../src/spacecmd/activationkey.py:865
+#: ../src/spacecmd/activationkey.py:869
 msgid "usage: activationkey_delete KEY"
 msgstr "사용법: activationkey_delete KEY"
 
-#: ../src/spacecmd/activationkey.py:888 ../src/spacecmd/cryptokey.py:190
+#: ../src/spacecmd/activationkey.py:892 ../src/spacecmd/cryptokey.py:190
 #: ../src/spacecmd/cryptokey.py:252 ../src/spacecmd/custominfo.py:100
 #, python-format
 msgid "No keys matched argument %s"
 msgstr "%s 인수와 일치하는 키 없음"
 
-#: ../src/spacecmd/activationkey.py:894
+#: ../src/spacecmd/activationkey.py:898
 msgid "Delete activation key(s) [y/N]:"
 msgstr "활성화 키 삭제 [y/N]:"
 
-#: ../src/spacecmd/activationkey.py:909
+#: ../src/spacecmd/activationkey.py:913
 msgid "activationkey_list: List all activation keys"
 msgstr "activationkey_list: 모든 활성화 키 나열"
 
-#: ../src/spacecmd/activationkey.py:910
+#: ../src/spacecmd/activationkey.py:914
 msgid "usage: activationkey_list"
 msgstr "사용법: activationkey_list"
 
-#: ../src/spacecmd/activationkey.py:935
+#: ../src/spacecmd/activationkey.py:939
 msgid "activationkey_listsystems: List systems registered with a key"
 msgstr "activationkey_listsystems: 키로 등록된 시스템 나열"
 
-#: ../src/spacecmd/activationkey.py:936
+#: ../src/spacecmd/activationkey.py:940
 msgid "usage: activationkey_listsystems KEY"
 msgstr "사용법: activationkey_listsystems KEY"
 
-#: ../src/spacecmd/activationkey.py:958 ../src/spacecmd/activationkey.py:1008
+#: ../src/spacecmd/activationkey.py:962 ../src/spacecmd/activationkey.py:1012
 #, python-format
 msgid "%s is not a valid activation key"
 msgstr "%s은(는) 유효한 활성화 키가 아닙니다."
 
-#: ../src/spacecmd/activationkey.py:973
+#: ../src/spacecmd/activationkey.py:977
 msgid "activationkey_details: Show the details of an activation key"
 msgstr "activationkey_details: 활성화 키의 세부 사항 표시"
 
-#: ../src/spacecmd/activationkey.py:974
+#: ../src/spacecmd/activationkey.py:978
 msgid "usage: activationkey_details KEY ..."
 msgstr "사용법: activationkey_details KEY ..."
 
-#: ../src/spacecmd/activationkey.py:1020
+#: ../src/spacecmd/activationkey.py:1024
 #, python-format
 msgid "Key:                    %s"
 msgstr "키:                    %s"
 
-#: ../src/spacecmd/activationkey.py:1021
+#: ../src/spacecmd/activationkey.py:1025
 #, python-format
 msgid "Description:            %s"
 msgstr "설명:            %s"
 
-#: ../src/spacecmd/activationkey.py:1023
+#: ../src/spacecmd/activationkey.py:1027
 #, python-format
 msgid "Universal Default:      %s"
 msgstr "범용 기본값:      %s"
 
-#: ../src/spacecmd/activationkey.py:1025
+#: ../src/spacecmd/activationkey.py:1029
 #, python-format
 msgid "Usage Limit:            %s"
 msgstr "사용 제한:            %s"
 
-#: ../src/spacecmd/activationkey.py:1026
+#: ../src/spacecmd/activationkey.py:1030
 #, python-format
 msgid "Deploy Config Channels: %s"
 msgstr "구성 채널 배포: %s"
 
-#: ../src/spacecmd/activationkey.py:1029
+#: ../src/spacecmd/activationkey.py:1033
 #, python-format
 msgid "Contact Method:         %s"
 msgstr "연락 방법:         %s"
 
-#: ../src/spacecmd/activationkey.py:1033 ../src/spacecmd/kickstart.py:470
+#: ../src/spacecmd/activationkey.py:1037 ../src/spacecmd/kickstart.py:470
 #: ../src/spacecmd/system.py:3105
 msgid "Software Channels"
 msgstr "소프트웨어 채널"
 
-#: ../src/spacecmd/activationkey.py:1042 ../src/spacecmd/configchannel.py:864
+#: ../src/spacecmd/activationkey.py:1046 ../src/spacecmd/configchannel.py:864
 #: ../src/spacecmd/configchannel.py:982 ../src/spacecmd/system.py:3115
 msgid "Configuration Channels"
 msgstr "구성 채널"
 
-#: ../src/spacecmd/activationkey.py:1048 ../src/spacecmd/system.py:3120
+#: ../src/spacecmd/activationkey.py:1052 ../src/spacecmd/system.py:3120
 msgid "Entitlements"
 msgstr "권한 부여"
 
-#: ../src/spacecmd/activationkey.py:1053 ../src/spacecmd/system.py:3126
+#: ../src/spacecmd/activationkey.py:1057 ../src/spacecmd/system.py:3126
 msgid "System Groups"
 msgstr "시스템 그룹"
 
-#: ../src/spacecmd/activationkey.py:1058 ../src/spacecmd/package.py:249
+#: ../src/spacecmd/activationkey.py:1062 ../src/spacecmd/package.py:249
 #: ../src/spacecmd/softwarechannel.py:1513
 #: ../src/spacecmd/softwarechannel.py:1626
 #: ../src/spacecmd/softwarechannel.py:1718
@@ -326,60 +326,60 @@ msgstr "시스템 그룹"
 msgid "Packages"
 msgstr "패키지"
 
-#: ../src/spacecmd/activationkey.py:1081
+#: ../src/spacecmd/activationkey.py:1085
 msgid "activationkey_enableconfigdeployment: Enable config channel deployment"
 msgstr "activationkey_enableconfigdeployment: 구성 채널 배포 활성화"
 
-#: ../src/spacecmd/activationkey.py:1083
+#: ../src/spacecmd/activationkey.py:1087
 msgid "usage: activationkey_enableconfigdeployment KEY"
 msgstr "사용법: activationkey_enableconfigdeployment KEY"
 
-#: ../src/spacecmd/activationkey.py:1114
+#: ../src/spacecmd/activationkey.py:1118
 msgid "activationkey_disableconfigdeployment: Disable config channel deployment"
 msgstr "activationkey_disableconfigdeployment: 구성 채널 배포 비활성화"
 
-#: ../src/spacecmd/activationkey.py:1118
+#: ../src/spacecmd/activationkey.py:1122
 msgid "usage: activationkey_disableconfigdeployment KEY"
 msgstr "사용법: activationkey_disableconfigdeployment KEY"
 
-#: ../src/spacecmd/activationkey.py:1149
+#: ../src/spacecmd/activationkey.py:1153
 msgid "activationkey_setbasechannel: Set the base channel of an activation key"
 msgstr "activationkey_setbasechannel: 활성화 키의 기본 채널 설정"
 
-#: ../src/spacecmd/activationkey.py:1153
+#: ../src/spacecmd/activationkey.py:1157
 msgid "usage: activationkey_setbasechannel KEY CHANNEL"
 msgstr "사용법: activationkey_setbasechannel KEY CHANNEL"
 
-#: ../src/spacecmd/activationkey.py:1206
+#: ../src/spacecmd/activationkey.py:1210
 msgid "activationkey_setusagelimit: Set the usage limit of an activation key, can be a number or \"unlimited\""
 msgstr "activationkey_setusagelimit: 활성화 키의 사용 제한 설정, 숫자 또는 \"무제한\"일 수 있음"
 
-#: ../src/spacecmd/activationkey.py:1210
+#: ../src/spacecmd/activationkey.py:1214
 msgid "usage: activationkey_setusagelimit KEY <usage limit>"
 msgstr "사용법: activationkey_setusagelimit KEY <usage limit>"
 
-#: ../src/spacecmd/activationkey.py:1211
+#: ../src/spacecmd/activationkey.py:1215
 msgid "usage: activationkey_setusagelimit KEY unlimited "
 msgstr "사용법: activationkey_setusagelimit KEY 무제한 "
 
-#: ../src/spacecmd/activationkey.py:1246
+#: ../src/spacecmd/activationkey.py:1250
 #, python-format
 msgid "Couldn't convert argument %s to an integer"
 msgstr "인수 %s을(를) 정수로 변환할 수 없음"
 
-#: ../src/spacecmd/activationkey.py:1269
+#: ../src/spacecmd/activationkey.py:1273
 msgid "activationkey_setuniversaldefault: Set this key as the universal default"
 msgstr "activationkey_setuniversaldefault: 이 값을 범용 기본값으로 설정"
 
-#: ../src/spacecmd/activationkey.py:1273
+#: ../src/spacecmd/activationkey.py:1277
 msgid "usage: activationkey_setuniversaldefault KEY"
 msgstr "사용법: activationkey_setuniversaldefault KEY"
 
-#: ../src/spacecmd/activationkey.py:1316
+#: ../src/spacecmd/activationkey.py:1320
 msgid "activationkey_export: Export activation key(s) to JSON format file"
 msgstr "activationkey_export: 활성화 키를 JSON 형식 파일로 엑스포트"
 
-#: ../src/spacecmd/activationkey.py:1317
+#: ../src/spacecmd/activationkey.py:1321
 msgid ""
 "usage: activationkey_export [options] [<KEY> ...])\n"
 "\n"
@@ -401,71 +401,72 @@ msgstr ""
 
 #. Get the key details
 #. pylint: disable-next=consider-using-f-string
-#: ../src/spacecmd/activationkey.py:1334
+#: ../src/spacecmd/activationkey.py:1338
 #, python-format
 msgid "Getting activation key details for %s"
 msgstr "%s에 대한 키 기본값 가져오기"
 
-#: ../src/spacecmd/activationkey.py:1393
+#: ../src/spacecmd/activationkey.py:1397
 #, python-format
 msgid "Exporting ALL activation keys to %s"
 msgstr "모든 활성화 키를 %s(으)로 엑스포트"
 
-#: ../src/spacecmd/activationkey.py:1405
+#: ../src/spacecmd/activationkey.py:1409
 msgid "Invalid activation key passed"
 msgstr "유효하지 않은 활성화 키 전달됨"
 
-#: ../src/spacecmd/activationkey.py:1421
+#: ../src/spacecmd/activationkey.py:1425
 #, python-format
 msgid "Exporting key %s to %s"
 msgstr "%s 키를 %s(으)로 엑스포트"
 
-#: ../src/spacecmd/activationkey.py:1431
+#: ../src/spacecmd/activationkey.py:1435
 #, python-format
 msgid "File %s exists, confirm overwrite file? (y/n)"
 msgstr "%s 파일이 있습니다. 파일을 덮어쓰시겠습니까? (y/n)"
 
-#: ../src/spacecmd/activationkey.py:1436
+#: ../src/spacecmd/activationkey.py:1440
+#, python-brace-format
 msgid "Failed to save exported keys to file: {}"
 msgstr "엑스포트한 키를 파일에 저장하지 못함: {}"
 
-#: ../src/spacecmd/activationkey.py:1446
+#: ../src/spacecmd/activationkey.py:1450
 msgid "activationkey_import: import activation key(s) from JSON file(s)"
 msgstr "activationkey_import: JSON 파일에서 활성화 키 가져오기"
 
-#: ../src/spacecmd/activationkey.py:1447
+#: ../src/spacecmd/activationkey.py:1451
 msgid "usage: activationkey_import <JSONFILE ...>"
 msgstr "사용법: activationkey_import <JSONFILE ...>"
 
-#: ../src/spacecmd/activationkey.py:1457
+#: ../src/spacecmd/activationkey.py:1461
 msgid "No filename passed"
 msgstr "전달된 파일 이름 없음"
 
-#: ../src/spacecmd/activationkey.py:1467
+#: ../src/spacecmd/activationkey.py:1471
 #, python-format
 msgid "Could not read json data from %s"
 msgstr "%s에서 json 데이터를 읽을 수 없음"
 
-#: ../src/spacecmd/activationkey.py:1472 ../src/spacecmd/activationkey.py:1520
+#: ../src/spacecmd/activationkey.py:1476 ../src/spacecmd/activationkey.py:1524
 #, python-format
 msgid "Failed to import key %s"
 msgstr "%s 키를 가져오지 못함"
 
-#: ../src/spacecmd/activationkey.py:1486
+#: ../src/spacecmd/activationkey.py:1490
 #, python-format
 msgid "%s already exists! Skipping!"
 msgstr "%s이(가) 이미 있습니다! 건너뜁니다!"
 
-#: ../src/spacecmd/activationkey.py:1544
+#: ../src/spacecmd/activationkey.py:1548
 #, python-format
 msgid "System group %s doesn't exist, creating"
 msgstr "시스템 그룹 %s이(가) 없습니다. 다음을 생성:"
 
-#: ../src/spacecmd/activationkey.py:1566
+#: ../src/spacecmd/activationkey.py:1570
 msgid "activationkey_clone: Clone an activation key"
 msgstr "activationkey_clone: 활성화 키 복제"
 
-#: ../src/spacecmd/activationkey.py:1567
+#: ../src/spacecmd/activationkey.py:1571
 msgid ""
 "usage examples:\n"
 "                 activationkey_clone foo_key -c bar_key\n"
@@ -493,119 +494,119 @@ msgstr ""
 "                   기본 채널 레이블, 하위 채널 레이블, \n"
 "                   구성 채널 이름에서 foo를 bar로 대체 "
 
-#: ../src/spacecmd/activationkey.py:1595 ../src/spacecmd/kickstart.py:507
+#: ../src/spacecmd/activationkey.py:1599 ../src/spacecmd/kickstart.py:507
 #: ../src/spacecmd/system.py:3100
 msgid "Activation Keys"
 msgstr "활성화 키"
 
-#: ../src/spacecmd/activationkey.py:1601
+#: ../src/spacecmd/activationkey.py:1605
 #, python-format
 msgid "Key to clone: %s"
 msgstr "복제할 키: %s"
 
-#: ../src/spacecmd/activationkey.py:1605
+#: ../src/spacecmd/activationkey.py:1609
 msgid "Original Key:"
 msgstr "원래 키:"
 
-#: ../src/spacecmd/activationkey.py:1607
+#: ../src/spacecmd/activationkey.py:1611
 msgid "Cloned Key:"
 msgstr "복제된 키:"
 
-#: ../src/spacecmd/activationkey.py:1610 ../src/spacecmd/configchannel.py:1549
+#: ../src/spacecmd/activationkey.py:1614 ../src/spacecmd/configchannel.py:1549
 msgid "Error - must specify either -c or -x options!"
 msgstr "오류 - -c 또는 -x 옵션을 지정해야 합니다!"
 
-#: ../src/spacecmd/activationkey.py:1615
+#: ../src/spacecmd/activationkey.py:1619
 #, python-format
 msgid "Key %s already exists"
 msgstr "%s 키가 이미 있음"
 
-#: ../src/spacecmd/activationkey.py:1619
+#: ../src/spacecmd/activationkey.py:1623
 msgid "Error no activationkey to clone passed!"
 msgstr "복제할 활성화 키 전달 안 됨 오류입니다!"
 
-#: ../src/spacecmd/activationkey.py:1685
+#: ../src/spacecmd/activationkey.py:1689
 #, python-format
 msgid "Found child channel %s key %s, %s"
 msgstr "하위 채널 %s 키 %s, %s 찾음"
 
-#: ../src/spacecmd/activationkey.py:1687
+#: ../src/spacecmd/activationkey.py:1691
 msgid " does not exist, skipping!"
 msgstr " 이(가) 없습니다. 건너뜁니다!"
 
-#: ../src/spacecmd/activationkey.py:1700
+#: ../src/spacecmd/activationkey.py:1704
 #, python-format
 msgid "Regex-replacement results in new base-channel %s which does not exist!"
 msgstr "정규식 대체가 존재하지 않는 새 기본 채널 %s에서 수행됩니다!"
 
-#: ../src/spacecmd/activationkey.py:1723
+#: ../src/spacecmd/activationkey.py:1727
 #, python-format
 msgid "Found config channel %s for key %s, %s "
 msgstr "%s, %s 키를 위한 구성 채널 %s 찾음 "
 
-#: ../src/spacecmd/activationkey.py:1725
+#: ../src/spacecmd/activationkey.py:1729
 msgid "does not exist, skipping!"
 msgstr "없습니다. 건너뜁니다!"
 
-#: ../src/spacecmd/activationkey.py:1748
+#: ../src/spacecmd/activationkey.py:1752
 #, python-format
 msgid "Cloning key %s as %s"
 msgstr "%s 키를 %s(으)로 복제"
 
-#: ../src/spacecmd/activationkey.py:1752 ../src/spacecmd/configchannel.py:1614
+#: ../src/spacecmd/activationkey.py:1756 ../src/spacecmd/configchannel.py:1614
 #, python-format
 msgid "Failed to clone %s to %s"
 msgstr "%s을(를) %s(으)로 복제하지 못함"
 
-#: ../src/spacecmd/activationkey.py:1770
+#: ../src/spacecmd/activationkey.py:1774
 msgid "no activationkey label given"
 msgstr "활성화 레이블이 지정되지 않음"
 
-#: ../src/spacecmd/activationkey.py:1773
+#: ../src/spacecmd/activationkey.py:1777
 msgid "invalid activationkey label "
 msgstr "유효하지 않은 활성화 키 레이블 "
 
-#: ../src/spacecmd/activationkey.py:1791
+#: ../src/spacecmd/activationkey.py:1795
 msgid "activationkey_diff: Diff activation keys"
 msgstr "activationkey_diff: 다른 활성화 키"
 
-#: ../src/spacecmd/activationkey.py:1793
+#: ../src/spacecmd/activationkey.py:1797
 msgid "usage: activationkey_diff SOURCE_KEY TARGET_KEY"
 msgstr "사용법: activationkey_diff SOURCE_KEY TARGET_KEY"
 
-#: ../src/spacecmd/activationkey.py:1847
+#: ../src/spacecmd/activationkey.py:1851
 msgid "activationkey_disable: Disable an activation key"
 msgstr "activationkey_disable: 활성화 키 비활성화"
 
-#: ../src/spacecmd/activationkey.py:1849
+#: ../src/spacecmd/activationkey.py:1853
 msgid "usage: activationkey_disable KEY [KEY ...]"
 msgstr "사용법: activationkey_disable KEY [KEY ...]"
 
-#: ../src/spacecmd/activationkey.py:1885
+#: ../src/spacecmd/activationkey.py:1889
 msgid "activationkey_enable: Enable an activation key"
 msgstr "activationkey_enable: 활성화 키 활성화"
 
-#: ../src/spacecmd/activationkey.py:1887
+#: ../src/spacecmd/activationkey.py:1891
 msgid "usage: activationkey_enable KEY [KEY ...]"
 msgstr "사용법: activationkey_enable KEY [KEY ...]"
 
-#: ../src/spacecmd/activationkey.py:1923
+#: ../src/spacecmd/activationkey.py:1927
 msgid "activationkey_setdescription: Set the activation key description"
 msgstr "activationkey_setdescription: 활성화 키 설명 설정"
 
-#: ../src/spacecmd/activationkey.py:1925
+#: ../src/spacecmd/activationkey.py:1929
 msgid "usage: activationkey_setdescription KEY DESCRIPTION"
 msgstr "사용법: activationkey_setdescription KEY DESCRIPTION"
 
-#: ../src/spacecmd/activationkey.py:1963
+#: ../src/spacecmd/activationkey.py:1967
 msgid "activationkey_setcontactmethod: Set the contact method to use for systems registered with this key."
 msgstr "activationkey_setcontactmethod: 이 키로 등록된 시스템에서 사용할 연락 방법을 설정합니다."
 
-#: ../src/spacecmd/activationkey.py:1967 ../src/spacecmd/system.py:4565
+#: ../src/spacecmd/activationkey.py:1971 ../src/spacecmd/system.py:4565
 msgid "Available contact methods: "
 msgstr "사용할 수 있는 연락 방법: "
 
-#: ../src/spacecmd/activationkey.py:1968
+#: ../src/spacecmd/activationkey.py:1972
 msgid "usage: activationkey_setcontactmethod KEY CONTACT_METHOD"
 msgstr "사용법: activationkey_setcontactmethod KEY CONTACT_METHOD"
 
@@ -1265,6 +1266,7 @@ msgid "Exporting cc %s to %s"
 msgstr "cc %s을(를) %s(으)로 엑스포트하는 중"
 
 #: ../src/spacecmd/configchannel.py:1352
+#, python-brace-format
 msgid "File '{}' exists, confirm overwrite file? (y/n)"
 msgstr "'{}' 파일이 있습니다. 덮어쓰시겠습니까? (y/n)"
 
@@ -1586,6 +1588,7 @@ msgid "usage: custominfo_details KEY ..."
 msgstr "사용법: custominfo_details KEY ..."
 
 #: ../src/spacecmd/custominfo.py:167
+#, python-brace-format
 msgid "No keys matched argument '{}'."
 msgstr "'{}' 인수와 일치하는 키가 없습니다."
 
@@ -3665,6 +3668,7 @@ msgstr "이름이 %s인 조직을 찾지 못함"
 #: ../src/spacecmd/org.py:229 ../src/spacecmd/org.py:264
 #: ../src/spacecmd/org.py:300 ../src/spacecmd/org.py:338
 #: ../src/spacecmd/org.py:460 ../src/spacecmd/org.py:497
+#, python-brace-format
 msgid "Organisation '{}' was not found"
 msgstr "'{}' 조직을 찾지 못함"
 
@@ -3694,6 +3698,7 @@ msgid "No trust organisation found for the name %s"
 msgstr "이름이 %s인 트러스트 조직을 찾지 못함"
 
 #: ../src/spacecmd/org.py:304 ../src/spacecmd/org.py:342
+#, python-brace-format
 msgid "Organisation '{}' to trust for, was not found"
 msgstr "트러스트 대상인 '{}' 조직을 찾지 못함"
 
@@ -3727,6 +3732,7 @@ msgid "No trusted organisation found for the name %s"
 msgstr "이름이 %s인 트러스트된 조직을 찾지 못함"
 
 #: ../src/spacecmd/org.py:388
+#, python-brace-format
 msgid "Trusted organisation '{}' was not found"
 msgstr "트러스트된 조직 '{}'을(를) 찾지 못함"
 
@@ -4053,7 +4059,6 @@ msgid "proxy_container_config: create a proxy system and return its configuratio
 msgstr "proxy_container_config: 프록시 시스템을 생성하고 구성 파일을 반환합니다."
 
 #: ../src/spacecmd/proxy.py:46
-#, python-format
 msgid ""
 "usage: proxy_container_config [options] PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL ROOT_CA CRT KEY\n"
 "\n"
@@ -4100,7 +4105,6 @@ msgid "proxy_container_config_nossl: create a proxy system and return its config
 msgstr "proxy_container_config_nossl: 프록시 시스템을 생성하고 SSL 인증서를 제외한 구성 파일을 반환합니다."
 
 #: ../src/spacecmd/proxy.py:119
-#, python-format
 msgid ""
 "usage: proxy_container_config_nossl [options] PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL\n"
 "\n"
@@ -4137,7 +4141,6 @@ msgid "proxy_container_config_generate_cert: create a proxy system and return it
 msgstr "proxy_container_config_generate_cert: 프록시 시스템을 생성하고 구성 파일을 반환합니다."
 
 #: ../src/spacecmd/proxy.py:174
-#, python-format
 msgid ""
 "usage: proxy_container_config_generate_cert PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL\n"
 "\n"
@@ -4240,6 +4243,7 @@ msgid "Repository SSL Client Key:         %s"
 msgstr "저장소 SSL 클라이언트 키:         %s"
 
 #: ../src/spacecmd/repo.py:116
+#, python-brace-format
 msgid "No repositories found for '{}' query"
 msgstr "'{}' 쿼리에 대한 저장소를 찾지 못함"
 
@@ -4460,6 +4464,7 @@ msgid "%s  # Systems"
 msgstr "%s  # 시스템"
 
 #: ../src/spacecmd/report.py:197
+#, python-brace-format
 msgid "No errata found for '{}'"
 msgstr "'{}'에 대한 오류를 찾지 못함"
 
@@ -4884,6 +4889,7 @@ msgid "If no date is provided it will delete all archived actions"
 msgstr "날짜가 제공되지 않으면 보관된 모든 작업이 삭제됩니다."
 
 #: ../src/spacecmd/schedule.py:537
+#, python-brace-format
 msgid "Do you want to delete ({}) archived actions? [y/N]"
 msgstr "보관된 작업({})을 삭제하시겠습니까? [예/아니요]"
 
@@ -4904,6 +4910,7 @@ msgid "If no date is provided it will archive all completed actions"
 msgstr "날짜가 제공되지 않으면 완료된 모든 작업을 보관합니다."
 
 #: ../src/spacecmd/schedule.py:619
+#, python-brace-format
 msgid "Do you want to archive ({}) completed actions? [y/N]"
 msgstr "완료된 작업({})을 보관하시겠습니까? [예/아니요]"
 
@@ -6183,10 +6190,12 @@ msgid "merging errata from softwarechannel "
 msgstr "소프트웨어 채널의 오류 병합 "
 
 #: ../src/spacecmd/softwarechannel.py:2900
+#, python-brace-format
 msgid "{} contains no errata which is not already present in {}"
 msgstr "{}에는 {}에 없는 오류가 포함되지 않음"
 
 #: ../src/spacecmd/softwarechannel.py:2908
+#, python-brace-format
 msgid "errata to add to channel {}: "
 msgstr "{} 채널에 추가할 오류: "
 
@@ -6200,6 +6209,7 @@ msgid " errata to  "
 msgstr " 오류 대상  "
 
 #: ../src/spacecmd/softwarechannel.py:2924
+#, python-brace-format
 msgid "Perform these changes to channel {} [y/N]:"
 msgstr "{} 채널에 이 변경 수행 [y/N]:"
 
@@ -8083,6 +8093,7 @@ msgstr "부트스트랩 시점에 서버는 재활성화 키를 지원하지 않
 
 #. pylint: disable-next=consider-using-f-string
 #: ../src/spacecmd/system.py:4968
+#, python-brace-format
 msgid "Bootstrapping '{}'. This may take a while."
 msgstr "'{}'을(를) 부트스트랩하는 중입니다. 잠시 시간이 걸릴 수 있습니다."
 
@@ -8096,11 +8107,13 @@ msgstr "system_needrebootafterupdate: 사용 가능한 패치가 적용된 경�
 
 #. pylint: disable-next=consider-using-f-string
 #: ../src/spacecmd/system.py:5058
+#, python-brace-format
 msgid "System '{}' needs to be rebooted after update"
 msgstr "시스템 '{}'은(는) 업데이트 후 재부팅해야 합니다."
 
 #. pylint: disable-next=consider-using-f-string
 #: ../src/spacecmd/system.py:5067
+#, python-brace-format
 msgid "No reboot needed for system '{}' after applying available updates"
 msgstr "사용 가능한 업데이트를 적용한 후 시스템 '{}'을(를) 재부팅할 필요 없습니다."
 
@@ -8452,6 +8465,7 @@ msgid "Skipping usage of common strings: number of substrings differ"
 msgstr "공통 문자열 사용 건너뛰기: 하위 문자열의 수가 다름"
 
 #: ../src/spacecmd/utils.py:992
+#, python-brace-format
 msgid "Parameter {} not a string type, but {}."
 msgstr "{} 파라미터가 문자열 유형이 아니라 {}입니다."
 

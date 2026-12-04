@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 13:26+0100\n"
-"PO-Revision-Date: 2026-11-20 17:14+0000\n"
+"POT-Creation-Date: 2026-12-03 21:39+0100\n"
+"PO-Revision-Date: 2026-11-30 12:14+0000\n"
 "Last-Translator: David Medina <medipas@gmail.com>\n"
 "Language-Team: Catalan <https://l10n.opensuse.org/projects/uyuni/spacecmd/ca/>\n"
 "Language: ca\n"
@@ -50,91 +50,91 @@ msgstr "activationkeyremovegroups: Elimina els grups d'una clau d'activació"
 msgid "usage: activationkey_removegroups KEY <GROUP ...>"
 msgstr "ús: clau activationkeyremovegroups <GROUP ...>"
 
-#: ../src/spacecmd/activationkey.py:224
+#: ../src/spacecmd/activationkey.py:228
 msgid "activationkey_addentitlements: Add entitlements to an activation key"
 msgstr "activationkeyaddentitlements: Afegeix drets a una clau d'activació"
 
-#: ../src/spacecmd/activationkey.py:226
+#: ../src/spacecmd/activationkey.py:230
 msgid "usage: activationkey_addentitlements KEY <ENTITLEMENT ...>"
 msgstr "ús: clau d'activationkeyaddentitlements <ENTITLEMENT ...>"
 
-#: ../src/spacecmd/activationkey.py:264
+#: ../src/spacecmd/activationkey.py:268
 msgid "activationkey_removeentitlements: Remove entitlements from an activation key"
 msgstr "activationkeyremoveentitlements: Elimina els drets d'una clau d'activació"
 
-#: ../src/spacecmd/activationkey.py:268
+#: ../src/spacecmd/activationkey.py:272
 msgid "usage: activationkey_removeentitlements KEY <ENTITLEMENT ...>"
 msgstr "ús: clau activationkeyremoveentitlements <ENTITLEMENT ...>"
 
-#: ../src/spacecmd/activationkey.py:308
+#: ../src/spacecmd/activationkey.py:312
 msgid "activationkey_addchildchannels: Add child channels to an activation key"
 msgstr "activationkeyaddchildchannels: afegeix canals fills a una clau d'activació"
 
-#: ../src/spacecmd/activationkey.py:312
+#: ../src/spacecmd/activationkey.py:316
 msgid "usage: activationkey_addchildchannels KEY <CHANNEL ...>"
 msgstr "ús: clau d'activacióaddchildchannels <CHANNEL ...>"
 
-#: ../src/spacecmd/activationkey.py:365
+#: ../src/spacecmd/activationkey.py:369
 msgid "activationkey_removechildchannels: Remove child channels from an activation key"
 msgstr "activationkeyremovechildchannels: Elimina els canals fills d'una clau d'activació"
 
-#: ../src/spacecmd/activationkey.py:369
+#: ../src/spacecmd/activationkey.py:373
 msgid "usage: activationkey_removechildchannels KEY <CHANNEL ...>"
 msgstr "ús: clau activationkeyremovechildchannels <CHANNEL ...>"
 
-#: ../src/spacecmd/activationkey.py:408
+#: ../src/spacecmd/activationkey.py:412
 msgid "activationkey_listchildchannels: List the child channels for an activation key"
 msgstr "activationkeylistchildchannels: Llista els canals fills per a una clau d'activació"
 
-#: ../src/spacecmd/activationkey.py:412
+#: ../src/spacecmd/activationkey.py:416
 msgid "usage: activationkey_listchildchannels KEY"
 msgstr "ús: clau d'activaciókeylistchildchannels"
 
-#: ../src/spacecmd/activationkey.py:445
+#: ../src/spacecmd/activationkey.py:449
 msgid "activationkey_listbasechannel: List the base channels for an activation key"
 msgstr "activationkeylistbasechannel: Llista els canals base per a una clau d'activació"
 
-#: ../src/spacecmd/activationkey.py:449
+#: ../src/spacecmd/activationkey.py:453
 msgid "usage: activationkey_listbasechannel KEY"
 msgstr "ús: clau d'activaciókeylistbasechannel"
 
-#: ../src/spacecmd/activationkey.py:479
+#: ../src/spacecmd/activationkey.py:483
 msgid "activationkey_listgroups: List the groups for an activation key"
 msgstr "activationkeylistgroups: Llista els grups per a una clau d'activació"
 
-#: ../src/spacecmd/activationkey.py:480
+#: ../src/spacecmd/activationkey.py:484
 msgid "usage: activationkey_listgroups KEY"
 msgstr "ús: clau d'activationkeylistgroups"
 
-#: ../src/spacecmd/activationkey.py:514
+#: ../src/spacecmd/activationkey.py:518
 msgid "activationkey_listentitlements: List the entitlements for an activation key"
 msgstr "activationkeylistentitlements: Llista els drets d'una clau d'activació"
 
-#: ../src/spacecmd/activationkey.py:518
+#: ../src/spacecmd/activationkey.py:522
 msgid "usage: activationkey_listentitlements KEY"
 msgstr "ús: clau d'activaciókeylistentitlements"
 
-#: ../src/spacecmd/activationkey.py:549
+#: ../src/spacecmd/activationkey.py:553
 msgid "activationkey_listpackages: List the packages for an activation key"
 msgstr "activationkeylistpackages: Llista els paquets per a una clau d'activació"
 
-#: ../src/spacecmd/activationkey.py:550
+#: ../src/spacecmd/activationkey.py:554
 msgid "usage: activationkey_listpackages KEY"
 msgstr "ús: clau d'activaciókeylistpackages"
 
-#: ../src/spacecmd/activationkey.py:589
+#: ../src/spacecmd/activationkey.py:593
 msgid "activationkey_listconfigchannels: List the configuration channels for an activation key"
 msgstr "activationkeylistconfigchannels: Llista els canals de configuració per a una clau d'activació"
 
-#: ../src/spacecmd/activationkey.py:593
+#: ../src/spacecmd/activationkey.py:597
 msgid "usage: activationkey_listconfigchannels KEY"
 msgstr "ús: clau d'activaciókeylistconfigchannels"
 
-#: ../src/spacecmd/activationkey.py:628
+#: ../src/spacecmd/activationkey.py:632
 msgid "activationkey_addconfigchannels: Add config channels to an activation key"
 msgstr "activationkeyaddconfigchannels: afegeix els canals de configuració a una clau d'activació"
 
-#: ../src/spacecmd/activationkey.py:632
+#: ../src/spacecmd/activationkey.py:636
 msgid ""
 "usage: activationkey_addconfigchannels KEY <CHANNEL ...> [options])\n"
 "\n"
@@ -148,31 +148,31 @@ msgstr ""
 "  -t afegeix canals a la part superior de la llista\n"
 "  -b afegeix canals a la part inferior de la llista"
 
-#: ../src/spacecmd/activationkey.py:689
+#: ../src/spacecmd/activationkey.py:693
 msgid "activationkey_removeconfigchannels: Remove config channels from an activation key"
 msgstr "activationkeyremoveconfigchannels: Elimina els canals de configuració d'una clau d'activació"
 
-#: ../src/spacecmd/activationkey.py:693
+#: ../src/spacecmd/activationkey.py:697
 msgid "usage: activationkey_removeconfigchannels KEY <CHANNEL ...>"
 msgstr "ús: clau d'activaciókeyremoveconfigchannels <CHANNEL ...>"
 
-#: ../src/spacecmd/activationkey.py:736
+#: ../src/spacecmd/activationkey.py:740
 msgid "activationkey_setconfigchannelorder: Set the ranked order of configuration channels"
 msgstr "activationkeysetconfigchannelorder: estableix l'ordre dels canals de configuració"
 
-#: ../src/spacecmd/activationkey.py:740
+#: ../src/spacecmd/activationkey.py:744
 msgid "usage: activationkey_setconfigchannelorder KEY"
 msgstr "ús: clau d'activaciókeysetconfigchannelorder"
 
-#: ../src/spacecmd/activationkey.py:769
+#: ../src/spacecmd/activationkey.py:773
 msgid "New Configuration Channels:"
 msgstr "Canals de configuració nous:"
 
-#: ../src/spacecmd/activationkey.py:783
+#: ../src/spacecmd/activationkey.py:787
 msgid "activationkey_create: Create an activation key"
 msgstr "activationkeycreate: crea una clau d'activació"
 
-#: ../src/spacecmd/activationkey.py:784
+#: ../src/spacecmd/activationkey.py:788
 msgid ""
 "usage: activationkey_create [options])\n"
 "\n"
@@ -192,133 +192,133 @@ msgstr ""
 "  -u estableix la clau com a predeterminada universal\n"
 "  -e [empresa titulada,virtualizationhost]"
 
-#: ../src/spacecmd/activationkey.py:805
+#: ../src/spacecmd/activationkey.py:809
 msgid "Name (blank to autogenerate):"
 msgstr "Nom (en blanc a autogenerar):"
 
-#: ../src/spacecmd/activationkey.py:806
+#: ../src/spacecmd/activationkey.py:810
 msgid "Description [None]:"
 msgstr "Descripció [Cap]:"
 
-#: ../src/spacecmd/activationkey.py:809 ../src/spacecmd/distribution.py:101
+#: ../src/spacecmd/activationkey.py:813 ../src/spacecmd/distribution.py:101
 #: ../src/spacecmd/softwarechannel.py:993
 msgid "Base Channels"
 msgstr "Canals base"
 
-#: ../src/spacecmd/activationkey.py:814
+#: ../src/spacecmd/activationkey.py:818
 msgid "Base Channel (blank for default):"
 msgstr "Canal base (en blanc per defecte):"
 
-#: ../src/spacecmd/activationkey.py:822
+#: ../src/spacecmd/activationkey.py:826
 #, python-format
 msgid "%s Entitlement [y/N]:"
 msgstr "%s Títol [y/N]:"
 
-#: ../src/spacecmd/activationkey.py:826
+#: ../src/spacecmd/activationkey.py:830
 msgid "Universal Default [y/N]:"
 msgstr "Per defecte universal [y/N]:"
 
-#: ../src/spacecmd/activationkey.py:855
+#: ../src/spacecmd/activationkey.py:859
 #, python-format
 msgid "Created activation key %s"
 msgstr "Clau d'activació %s creada"
 
-#: ../src/spacecmd/activationkey.py:864
+#: ../src/spacecmd/activationkey.py:868
 msgid "activationkey_delete: Delete an activation key"
 msgstr "activationkeydelete: Elimina una clau d'activació"
 
-#: ../src/spacecmd/activationkey.py:865
+#: ../src/spacecmd/activationkey.py:869
 msgid "usage: activationkey_delete KEY"
 msgstr "ús: clau d'activació"
 
-#: ../src/spacecmd/activationkey.py:888 ../src/spacecmd/cryptokey.py:190
+#: ../src/spacecmd/activationkey.py:892 ../src/spacecmd/cryptokey.py:190
 #: ../src/spacecmd/cryptokey.py:252 ../src/spacecmd/custominfo.py:100
 #, python-format
 msgid "No keys matched argument %s"
 msgstr "No hi ha cap clau que coincideixi amb l'argument %s"
 
-#: ../src/spacecmd/activationkey.py:894
+#: ../src/spacecmd/activationkey.py:898
 msgid "Delete activation key(s) [y/N]:"
 msgstr "Suprimeix les claus d'activació [y/N]:"
 
-#: ../src/spacecmd/activationkey.py:909
+#: ../src/spacecmd/activationkey.py:913
 msgid "activationkey_list: List all activation keys"
 msgstr "llista de tecles d'activació: Llista totes les claus d'activació"
 
-#: ../src/spacecmd/activationkey.py:910
+#: ../src/spacecmd/activationkey.py:914
 msgid "usage: activationkey_list"
 msgstr "ús: llistaclauactivació"
 
-#: ../src/spacecmd/activationkey.py:935
+#: ../src/spacecmd/activationkey.py:939
 msgid "activationkey_listsystems: List systems registered with a key"
 msgstr "activationkeylistsystems: Llista els sistemes registrats amb una clau"
 
-#: ../src/spacecmd/activationkey.py:936
+#: ../src/spacecmd/activationkey.py:940
 msgid "usage: activationkey_listsystems KEY"
 msgstr "ús: clau d'activationkeylistsystems"
 
-#: ../src/spacecmd/activationkey.py:958 ../src/spacecmd/activationkey.py:1008
+#: ../src/spacecmd/activationkey.py:962 ../src/spacecmd/activationkey.py:1012
 #, python-format
 msgid "%s is not a valid activation key"
 msgstr "%s no és una clau d'activació vàlida"
 
-#: ../src/spacecmd/activationkey.py:973
+#: ../src/spacecmd/activationkey.py:977
 msgid "activationkey_details: Show the details of an activation key"
 msgstr "activationkeydetails: mostra els detalls d'una clau d'activació"
 
-#: ../src/spacecmd/activationkey.py:974
+#: ../src/spacecmd/activationkey.py:978
 msgid "usage: activationkey_details KEY ..."
 msgstr "ús: clau d'activationkeydetails..."
 
-#: ../src/spacecmd/activationkey.py:1020
+#: ../src/spacecmd/activationkey.py:1024
 #, python-format
 msgid "Key:                    %s"
 msgstr "Clau: %s"
 
-#: ../src/spacecmd/activationkey.py:1021
+#: ../src/spacecmd/activationkey.py:1025
 #, python-format
 msgid "Description:            %s"
 msgstr "Descripció: %s"
 
-#: ../src/spacecmd/activationkey.py:1023
+#: ../src/spacecmd/activationkey.py:1027
 #, python-format
 msgid "Universal Default:      %s"
 msgstr "Per defecte universal: %s"
 
-#: ../src/spacecmd/activationkey.py:1025
+#: ../src/spacecmd/activationkey.py:1029
 #, python-format
 msgid "Usage Limit:            %s"
 msgstr "Límit d'ús: %s"
 
-#: ../src/spacecmd/activationkey.py:1026
+#: ../src/spacecmd/activationkey.py:1030
 #, python-format
 msgid "Deploy Config Channels: %s"
 msgstr "Desplega els canals de configuració: %s"
 
-#: ../src/spacecmd/activationkey.py:1029
+#: ../src/spacecmd/activationkey.py:1033
 #, python-format
 msgid "Contact Method:         %s"
 msgstr "Mètode de contacte: %s"
 
-#: ../src/spacecmd/activationkey.py:1033 ../src/spacecmd/kickstart.py:470
+#: ../src/spacecmd/activationkey.py:1037 ../src/spacecmd/kickstart.py:470
 #: ../src/spacecmd/system.py:3105
 msgid "Software Channels"
 msgstr "Canals de programari"
 
-#: ../src/spacecmd/activationkey.py:1042 ../src/spacecmd/configchannel.py:864
+#: ../src/spacecmd/activationkey.py:1046 ../src/spacecmd/configchannel.py:864
 #: ../src/spacecmd/configchannel.py:982 ../src/spacecmd/system.py:3115
 msgid "Configuration Channels"
 msgstr "Canals de configuració"
 
-#: ../src/spacecmd/activationkey.py:1048 ../src/spacecmd/system.py:3120
+#: ../src/spacecmd/activationkey.py:1052 ../src/spacecmd/system.py:3120
 msgid "Entitlements"
 msgstr "Títols"
 
-#: ../src/spacecmd/activationkey.py:1053 ../src/spacecmd/system.py:3126
+#: ../src/spacecmd/activationkey.py:1057 ../src/spacecmd/system.py:3126
 msgid "System Groups"
 msgstr "Grups del sistema"
 
-#: ../src/spacecmd/activationkey.py:1058 ../src/spacecmd/package.py:249
+#: ../src/spacecmd/activationkey.py:1062 ../src/spacecmd/package.py:249
 #: ../src/spacecmd/softwarechannel.py:1513
 #: ../src/spacecmd/softwarechannel.py:1626
 #: ../src/spacecmd/softwarechannel.py:1718
@@ -326,60 +326,60 @@ msgstr "Grups del sistema"
 msgid "Packages"
 msgstr "Paquets"
 
-#: ../src/spacecmd/activationkey.py:1081
+#: ../src/spacecmd/activationkey.py:1085
 msgid "activationkey_enableconfigdeployment: Enable config channel deployment"
 msgstr "activationkeyenableconfigdeployment: Habilita el desplegament del canal de configuració"
 
-#: ../src/spacecmd/activationkey.py:1083
+#: ../src/spacecmd/activationkey.py:1087
 msgid "usage: activationkey_enableconfigdeployment KEY"
 msgstr "ús: clau d'activaciókeyenableconfigdeployment"
 
-#: ../src/spacecmd/activationkey.py:1114
+#: ../src/spacecmd/activationkey.py:1118
 msgid "activationkey_disableconfigdeployment: Disable config channel deployment"
 msgstr "activationkeydisableconfigdeployment: Desactiva el desplegament del canal de configuració"
 
-#: ../src/spacecmd/activationkey.py:1118
+#: ../src/spacecmd/activationkey.py:1122
 msgid "usage: activationkey_disableconfigdeployment KEY"
 msgstr "ús: clau d'activaciódisableconfigdeployment"
 
-#: ../src/spacecmd/activationkey.py:1149
+#: ../src/spacecmd/activationkey.py:1153
 msgid "activationkey_setbasechannel: Set the base channel of an activation key"
 msgstr "activationkeysetbasechannel: estableix el canal base d'una clau d'activació"
 
-#: ../src/spacecmd/activationkey.py:1153
+#: ../src/spacecmd/activationkey.py:1157
 msgid "usage: activationkey_setbasechannel KEY CHANNEL"
 msgstr "ús: activationkeysetbasechannel KEY CHANNEL"
 
-#: ../src/spacecmd/activationkey.py:1206
+#: ../src/spacecmd/activationkey.py:1210
 msgid "activationkey_setusagelimit: Set the usage limit of an activation key, can be a number or \"unlimited\""
 msgstr "activationkeysetusagelimit: estableix el límit d'ús d'una clau d'activació, pot ser un nombre o \"il·limitat\""
 
-#: ../src/spacecmd/activationkey.py:1210
+#: ../src/spacecmd/activationkey.py:1214
 msgid "usage: activationkey_setusagelimit KEY <usage limit>"
 msgstr "ús: clau activationkeysetusagelimit <usage limit>"
 
-#: ../src/spacecmd/activationkey.py:1211
+#: ../src/spacecmd/activationkey.py:1215
 msgid "usage: activationkey_setusagelimit KEY unlimited "
 msgstr "ús: clau d'activaciókeysetusagelimit il·limitada "
 
-#: ../src/spacecmd/activationkey.py:1246
+#: ../src/spacecmd/activationkey.py:1250
 #, python-format
 msgid "Couldn't convert argument %s to an integer"
 msgstr "No s'ha pogut convertir l'argument %s a un enter"
 
-#: ../src/spacecmd/activationkey.py:1269
+#: ../src/spacecmd/activationkey.py:1273
 msgid "activationkey_setuniversaldefault: Set this key as the universal default"
 msgstr "activationkeysetuniversaldefault: estableix aquesta clau com a predeterminada universal"
 
-#: ../src/spacecmd/activationkey.py:1273
+#: ../src/spacecmd/activationkey.py:1277
 msgid "usage: activationkey_setuniversaldefault KEY"
 msgstr "ús: clau activationkeysetuniversaldefault"
 
-#: ../src/spacecmd/activationkey.py:1316
+#: ../src/spacecmd/activationkey.py:1320
 msgid "activationkey_export: Export activation key(s) to JSON format file"
 msgstr "activationkeyexport: exporta les claus d'activació al fitxer de format JSON"
 
-#: ../src/spacecmd/activationkey.py:1317
+#: ../src/spacecmd/activationkey.py:1321
 msgid ""
 "usage: activationkey_export [options] [<KEY> ...])\n"
 "\n"
@@ -401,71 +401,72 @@ msgstr ""
 
 #. Get the key details
 #. pylint: disable-next=consider-using-f-string
-#: ../src/spacecmd/activationkey.py:1334
+#: ../src/spacecmd/activationkey.py:1338
 #, python-format
 msgid "Getting activation key details for %s"
 msgstr "S'estan obtenint els detalls de la clau d'activació per a %s"
 
-#: ../src/spacecmd/activationkey.py:1393
+#: ../src/spacecmd/activationkey.py:1397
 #, python-format
 msgid "Exporting ALL activation keys to %s"
 msgstr "S'estan exportant totes les claus d'activació a %s"
 
-#: ../src/spacecmd/activationkey.py:1405
+#: ../src/spacecmd/activationkey.py:1409
 msgid "Invalid activation key passed"
 msgstr "S'ha passat una clau d'activació no vàlida"
 
-#: ../src/spacecmd/activationkey.py:1421
+#: ../src/spacecmd/activationkey.py:1425
 #, python-format
 msgid "Exporting key %s to %s"
 msgstr "S'està exportant la clau %s a %s"
 
-#: ../src/spacecmd/activationkey.py:1431
+#: ../src/spacecmd/activationkey.py:1435
 #, python-format
 msgid "File %s exists, confirm overwrite file? (y/n)"
 msgstr "El fitxer %s existeix, confirmeu la sobreescriptura del fitxer? (s/n)"
 
-#: ../src/spacecmd/activationkey.py:1436
+#: ../src/spacecmd/activationkey.py:1440
+#, python-brace-format
 msgid "Failed to save exported keys to file: {}"
 msgstr "No s'han pogut desar les claus exportades al fitxer: {}"
 
-#: ../src/spacecmd/activationkey.py:1446
+#: ../src/spacecmd/activationkey.py:1450
 msgid "activationkey_import: import activation key(s) from JSON file(s)"
 msgstr "activationkeyimport: importa les claus d'activació des d'un fitxer JSON"
 
-#: ../src/spacecmd/activationkey.py:1447
+#: ../src/spacecmd/activationkey.py:1451
 msgid "usage: activationkey_import <JSONFILE ...>"
 msgstr "ús: activationkeyimport <JSONFILE ...>"
 
-#: ../src/spacecmd/activationkey.py:1457
+#: ../src/spacecmd/activationkey.py:1461
 msgid "No filename passed"
 msgstr "No s'ha passat el nom de fitxer"
 
-#: ../src/spacecmd/activationkey.py:1467
+#: ../src/spacecmd/activationkey.py:1471
 #, python-format
 msgid "Could not read json data from %s"
 msgstr "No s'han pogut llegir les dades json de %s"
 
-#: ../src/spacecmd/activationkey.py:1472 ../src/spacecmd/activationkey.py:1520
+#: ../src/spacecmd/activationkey.py:1476 ../src/spacecmd/activationkey.py:1524
 #, python-format
 msgid "Failed to import key %s"
 msgstr "No s'ha pogut importar la clau %s"
 
-#: ../src/spacecmd/activationkey.py:1486
+#: ../src/spacecmd/activationkey.py:1490
 #, python-format
 msgid "%s already exists! Skipping!"
 msgstr "%s ja existeix! Salta!"
 
-#: ../src/spacecmd/activationkey.py:1544
+#: ../src/spacecmd/activationkey.py:1548
 #, python-format
 msgid "System group %s doesn't exist, creating"
 msgstr "El grup de sistema %s no existeix, s'està creant"
 
-#: ../src/spacecmd/activationkey.py:1566
+#: ../src/spacecmd/activationkey.py:1570
 msgid "activationkey_clone: Clone an activation key"
 msgstr "activationkeyclone: Clona una clau d'activació"
 
-#: ../src/spacecmd/activationkey.py:1567
+#: ../src/spacecmd/activationkey.py:1571
 msgid ""
 "usage examples:\n"
 "                 activationkey_clone foo_key -c bar_key\n"
@@ -493,119 +494,119 @@ msgstr ""
 "                   descripció del clon, etiqueta del canal base, canal fill\n"
 "                   etiquetes, noms del canal de configuració "
 
-#: ../src/spacecmd/activationkey.py:1595 ../src/spacecmd/kickstart.py:507
+#: ../src/spacecmd/activationkey.py:1599 ../src/spacecmd/kickstart.py:507
 #: ../src/spacecmd/system.py:3100
 msgid "Activation Keys"
 msgstr "Claus d'activació"
 
-#: ../src/spacecmd/activationkey.py:1601
+#: ../src/spacecmd/activationkey.py:1605
 #, python-format
 msgid "Key to clone: %s"
 msgstr "Clau per clonar: %s"
 
-#: ../src/spacecmd/activationkey.py:1605
+#: ../src/spacecmd/activationkey.py:1609
 msgid "Original Key:"
 msgstr "Clau original:"
 
-#: ../src/spacecmd/activationkey.py:1607
+#: ../src/spacecmd/activationkey.py:1611
 msgid "Cloned Key:"
 msgstr "Clau clonada:"
 
-#: ../src/spacecmd/activationkey.py:1610 ../src/spacecmd/configchannel.py:1549
+#: ../src/spacecmd/activationkey.py:1614 ../src/spacecmd/configchannel.py:1549
 msgid "Error - must specify either -c or -x options!"
 msgstr "Error - ha d'especificar les opcions -c o -x!"
 
-#: ../src/spacecmd/activationkey.py:1615
+#: ../src/spacecmd/activationkey.py:1619
 #, python-format
 msgid "Key %s already exists"
 msgstr "La clau %s ja existeix"
 
-#: ../src/spacecmd/activationkey.py:1619
+#: ../src/spacecmd/activationkey.py:1623
 msgid "Error no activationkey to clone passed!"
 msgstr "Error en no haver passat cap clau d'activació per clonar!"
 
-#: ../src/spacecmd/activationkey.py:1685
+#: ../src/spacecmd/activationkey.py:1689
 #, python-format
 msgid "Found child channel %s key %s, %s"
 msgstr "S'ha trobat la clau %s del canal fill %s, %s"
 
-#: ../src/spacecmd/activationkey.py:1687
+#: ../src/spacecmd/activationkey.py:1691
 msgid " does not exist, skipping!"
 msgstr " no existeix, s'omet!"
 
-#: ../src/spacecmd/activationkey.py:1700
+#: ../src/spacecmd/activationkey.py:1704
 #, python-format
 msgid "Regex-replacement results in new base-channel %s which does not exist!"
 msgstr "Regex-replacement resulta en un canal base nou %s que no existeix!"
 
-#: ../src/spacecmd/activationkey.py:1723
+#: ../src/spacecmd/activationkey.py:1727
 #, python-format
 msgid "Found config channel %s for key %s, %s "
 msgstr "S'ha trobat el canal de configuració %s per a la clau %s, %s "
 
-#: ../src/spacecmd/activationkey.py:1725
+#: ../src/spacecmd/activationkey.py:1729
 msgid "does not exist, skipping!"
 msgstr "no existeix, s'omet!"
 
-#: ../src/spacecmd/activationkey.py:1748
+#: ../src/spacecmd/activationkey.py:1752
 #, python-format
 msgid "Cloning key %s as %s"
 msgstr "S'està clonant la clau %s com a %s"
 
-#: ../src/spacecmd/activationkey.py:1752 ../src/spacecmd/configchannel.py:1614
+#: ../src/spacecmd/activationkey.py:1756 ../src/spacecmd/configchannel.py:1614
 #, python-format
 msgid "Failed to clone %s to %s"
 msgstr "No s'ha pogut clonar %s a %s"
 
-#: ../src/spacecmd/activationkey.py:1770
+#: ../src/spacecmd/activationkey.py:1774
 msgid "no activationkey label given"
 msgstr "no s'ha indicat cap etiqueta d'activació"
 
-#: ../src/spacecmd/activationkey.py:1773
+#: ../src/spacecmd/activationkey.py:1777
 msgid "invalid activationkey label "
 msgstr "l'etiqueta de la clau d'activació no és vàlida "
 
-#: ../src/spacecmd/activationkey.py:1791
+#: ../src/spacecmd/activationkey.py:1795
 msgid "activationkey_diff: Diff activation keys"
 msgstr "activationkeydiff: claus d'activació de Diff"
 
-#: ../src/spacecmd/activationkey.py:1793
+#: ../src/spacecmd/activationkey.py:1797
 msgid "usage: activationkey_diff SOURCE_KEY TARGET_KEY"
 msgstr "ús: «activationkeydiff SOURCEKEY TARGETKEY»"
 
-#: ../src/spacecmd/activationkey.py:1847
+#: ../src/spacecmd/activationkey.py:1851
 msgid "activationkey_disable: Disable an activation key"
 msgstr "activekeydisable: Inhabilita una clau d'activació"
 
-#: ../src/spacecmd/activationkey.py:1849
+#: ../src/spacecmd/activationkey.py:1853
 msgid "usage: activationkey_disable KEY [KEY ...]"
 msgstr "ús: clau d'activacióinhabilitada [CLAU ...]"
 
-#: ../src/spacecmd/activationkey.py:1885
+#: ../src/spacecmd/activationkey.py:1889
 msgid "activationkey_enable: Enable an activation key"
 msgstr "activekeyenable: Activa una clau d'activació"
 
-#: ../src/spacecmd/activationkey.py:1887
+#: ../src/spacecmd/activationkey.py:1891
 msgid "usage: activationkey_enable KEY [KEY ...]"
 msgstr "ús: clau d'activaciókeyenable [CLAU ...]"
 
-#: ../src/spacecmd/activationkey.py:1923
+#: ../src/spacecmd/activationkey.py:1927
 msgid "activationkey_setdescription: Set the activation key description"
 msgstr "activationkeysetdescription: estableix la descripció de la clau d'activació"
 
-#: ../src/spacecmd/activationkey.py:1925
+#: ../src/spacecmd/activationkey.py:1929
 msgid "usage: activationkey_setdescription KEY DESCRIPTION"
 msgstr "ús: ACTIVATIONkeysetdescription KEY DESCRIPTION"
 
-#: ../src/spacecmd/activationkey.py:1963
+#: ../src/spacecmd/activationkey.py:1967
 msgid "activationkey_setcontactmethod: Set the contact method to use for systems registered with this key."
 msgstr "activationkeysetcontactmethod: estableix el mètode de contacte a utilitzar per als sistemes registrats amb aquesta clau."
 
-#: ../src/spacecmd/activationkey.py:1967 ../src/spacecmd/system.py:4565
+#: ../src/spacecmd/activationkey.py:1971 ../src/spacecmd/system.py:4565
 msgid "Available contact methods: "
 msgstr "Mètodes de contacte disponibles: "
 
-#: ../src/spacecmd/activationkey.py:1968
+#: ../src/spacecmd/activationkey.py:1972
 msgid "usage: activationkey_setcontactmethod KEY CONTACT_METHOD"
 msgstr "ús: activatkeysetcontactmethod CLAU CONTACTMETHOD"
 
@@ -1265,6 +1266,7 @@ msgid "Exporting cc %s to %s"
 msgstr "S'està exportant el cc %s a %s"
 
 #: ../src/spacecmd/configchannel.py:1352
+#, python-brace-format
 msgid "File '{}' exists, confirm overwrite file? (y/n)"
 msgstr "El fitxer «{}» existeix, confirmeu la sobreescriptura del fitxer? (s/n)"
 
@@ -1586,6 +1588,7 @@ msgid "usage: custominfo_details KEY ..."
 msgstr "ús: clau custominfodetails..."
 
 #: ../src/spacecmd/custominfo.py:167
+#, python-brace-format
 msgid "No keys matched argument '{}'."
 msgstr "No hi ha cap clau que coincideixi amb l'argument «{}»."
 
@@ -3648,6 +3651,7 @@ msgstr "No s'ha trobat cap organització per al nom %s"
 #: ../src/spacecmd/org.py:229 ../src/spacecmd/org.py:264
 #: ../src/spacecmd/org.py:300 ../src/spacecmd/org.py:338
 #: ../src/spacecmd/org.py:460 ../src/spacecmd/org.py:497
+#, python-brace-format
 msgid "Organisation '{}' was not found"
 msgstr "No s'ha trobat l'organització «{}»"
 
@@ -3677,6 +3681,7 @@ msgid "No trust organisation found for the name %s"
 msgstr "No s'ha trobat cap organització de confiança per al nom %s"
 
 #: ../src/spacecmd/org.py:304 ../src/spacecmd/org.py:342
+#, python-brace-format
 msgid "Organisation '{}' to trust for, was not found"
 msgstr "No s'ha trobat l'organització «{}» per a la qual confiar"
 
@@ -3710,6 +3715,7 @@ msgid "No trusted organisation found for the name %s"
 msgstr "No s'ha trobat cap organització de confiança per al nom %s"
 
 #: ../src/spacecmd/org.py:388
+#, python-brace-format
 msgid "Trusted organisation '{}' was not found"
 msgstr "No s'ha trobat l'organització de confiança «{}»"
 
@@ -3962,7 +3968,7 @@ msgstr "ús: package_listorphans [LIMIT] [OFFSET]"
 
 #: ../src/spacecmd/package.py:278
 msgid "       note: when no limit nor offset are provided, all orphan packages will be listed"
-msgstr "       nota: quan no s'especifiquen ni límit ni desplaçament, es llistaran tots els paquets orfes"
+msgstr "       Nota: quan no s'especifiquen ni límit ni desplaçament, es llistaran tots els paquets orfes"
 
 #: ../src/spacecmd/package.py:315
 msgid "package_removeorphans: Remove packages that are not in a channel"
@@ -3974,25 +3980,25 @@ msgstr "ús: package_removeorphans [MIDA_DEL_LOT]"
 
 #: ../src/spacecmd/package.py:319
 msgid "       optional: BATCH_SIZE size of the batch in which orphan packages will be removed in, default 1000"
-msgstr "       opcional: BATCH_SIZE, mida del lot en què s'eliminaran els paquets orfes; valor per defecte: 1000"
+msgstr "       opcional: BATCH_SIZE, mida del lot en què se suprimiran els paquets orfes; valor per defecte: 1000"
 
 #: ../src/spacecmd/package.py:343
 msgid "No orphan packages have been found"
-msgstr "No s'ha trobat cap paquet orfe"
+msgstr "No s'ha trobat cap paquet orfe."
 
 #: ../src/spacecmd/package.py:344
 msgid "No orphan packages"
-msgstr "No hi ha paquets orfes"
+msgstr "No hi ha paquets orfes."
 
 #: ../src/spacecmd/package.py:357
 #, python-format
 msgid "There are %i orphan packages to be removed (use package_listorphans to see the list)"
-msgstr "Hi ha %i paquets orfes per eliminar (useu package_listorphans per veure'n la llista)"
+msgstr "Hi ha %i paquets orfes per suprimir (useu package_listorphans per veure'n la llista)"
 
 #: ../src/spacecmd/package.py:363
 #, python-format
 msgid "Remove these %i orphan packages [y/N]:"
-msgstr "Voleu eliminar aquests %i paquets orfes [y/N]:"
+msgstr "Voleu suprimir aquests %i paquets orfes? [s/N]:"
 
 #: ../src/spacecmd/package.py:365
 msgid "No packages were removed"
@@ -4025,7 +4031,6 @@ msgid "proxy_container_config: create a proxy system and return its configuratio
 msgstr "proxycontainerconfig: crea un sistema proxy i retorna el seu fitxer de configuració"
 
 #: ../src/spacecmd/proxy.py:46
-#, python-format
 msgid ""
 "usage: proxy_container_config [options] PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL ROOT_CA CRT KEY\n"
 "\n"
@@ -4072,7 +4077,6 @@ msgid "proxy_container_config_nossl: create a proxy system and return its config
 msgstr "proxy_container_config_nossl: crea un sistema d'intermediari i retorna el fitxer de configuració sense certificat SSL"
 
 #: ../src/spacecmd/proxy.py:119
-#, python-format
 msgid ""
 "usage: proxy_container_config_nossl [options] PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL\n"
 "\n"
@@ -4109,7 +4113,6 @@ msgid "proxy_container_config_generate_cert: create a proxy system and return it
 msgstr "proxycontainerconfiggeneratecert: crea un sistema proxy i retorna el seu fitxer de configuració"
 
 #: ../src/spacecmd/proxy.py:174
-#, python-format
 msgid ""
 "usage: proxy_container_config_generate_cert PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL\n"
 "\n"
@@ -4212,6 +4215,7 @@ msgid "Repository SSL Client Key:         %s"
 msgstr "Clau del client SSL del repositori: %s"
 
 #: ../src/spacecmd/repo.py:116
+#, python-brace-format
 msgid "No repositories found for '{}' query"
 msgstr "No s'ha trobat cap repositori per a la consulta «{}»"
 
@@ -4432,6 +4436,7 @@ msgid "%s  # Systems"
 msgstr "%s   Sistemes"
 
 #: ../src/spacecmd/report.py:197
+#, python-brace-format
 msgid "No errata found for '{}'"
 msgstr "No s'ha trobat cap errata per a «{}»"
 
@@ -4856,6 +4861,7 @@ msgid "If no date is provided it will delete all archived actions"
 msgstr "Si no es proporciona cap data, es suprimiran totes les accions arxivades"
 
 #: ../src/spacecmd/schedule.py:537
+#, python-brace-format
 msgid "Do you want to delete ({}) archived actions? [y/N]"
 msgstr "Voleu suprimir ({}) accions arxivades? [s/N]"
 
@@ -4876,6 +4882,7 @@ msgid "If no date is provided it will archive all completed actions"
 msgstr "Si no es proporciona cap data, s'arxivaran totes les accions completades"
 
 #: ../src/spacecmd/schedule.py:619
+#, python-brace-format
 msgid "Do you want to archive ({}) completed actions? [y/N]"
 msgstr "Voleu arxivar ({}) accions completades? [s/N]"
 
@@ -5564,7 +5571,7 @@ msgid ""
 "Patches already cloned in the organization are reused as they are, so\n"
 "changes to the original patches since then, are not included."
 msgstr ""
-"Els pedaços que ja s'han clonat a l'organització es reutilitzen tal com estan; per tant, \n"
+"Els pedaços que ja s'han clonat a l'organització es reutilitzen tal com estan; per tant,\n"
 "els canvis que s'hagin fet als pedaços originals des d'aleshores no s'hi inclouen."
 
 #: ../src/spacecmd/softwarechannel.py:1143
@@ -6157,10 +6164,12 @@ msgid "merging errata from softwarechannel "
 msgstr "fusionant errata des del canal de programari "
 
 #: ../src/spacecmd/softwarechannel.py:2900
+#, python-brace-format
 msgid "{} contains no errata which is not already present in {}"
 msgstr "{} no conté cap errata que no estigui present a {}"
 
 #: ../src/spacecmd/softwarechannel.py:2908
+#, python-brace-format
 msgid "errata to add to channel {}: "
 msgstr "errata a afegir al canal {}: "
 
@@ -6174,6 +6183,7 @@ msgid " errata to  "
 msgstr " errata a  "
 
 #: ../src/spacecmd/softwarechannel.py:2924
+#, python-brace-format
 msgid "Perform these changes to channel {} [y/N]:"
 msgstr "Realitza aquests canvis al canal {} [y/N]:"
 
@@ -8057,6 +8067,7 @@ msgstr "El servidor no admet claus de reactivació en temps d'arrencada"
 
 #. pylint: disable-next=consider-using-f-string
 #: ../src/spacecmd/system.py:4968
+#, python-brace-format
 msgid "Bootstrapping '{}'. This may take a while."
 msgstr "S'està arrencant «{}». Això pot trigar una estona."
 
@@ -8070,11 +8081,13 @@ msgstr "system_needrebootafterupdate: mostra si caldria reiniciar si s'apliquess
 
 #. pylint: disable-next=consider-using-f-string
 #: ../src/spacecmd/system.py:5058
+#, python-brace-format
 msgid "System '{}' needs to be rebooted after update"
 msgstr "Cal reiniciar el sistema {} després de l'actualització"
 
 #. pylint: disable-next=consider-using-f-string
 #: ../src/spacecmd/system.py:5067
+#, python-brace-format
 msgid "No reboot needed for system '{}' after applying available updates"
 msgstr "No cal reiniciar el sistema {} després d'aplicar-hi les actualitzacions disponibles"
 
@@ -8426,6 +8439,7 @@ msgid "Skipping usage of common strings: number of substrings differ"
 msgstr "S'omet l'ús de cadenes comunes: el nombre de subcadenes difereix"
 
 #: ../src/spacecmd/utils.py:992
+#, python-brace-format
 msgid "Parameter {} not a string type, but {}."
 msgstr "El paràmetre {} no és un tipus de cadena, sinó {}."
 
