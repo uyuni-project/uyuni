@@ -60,10 +60,12 @@ jobs:
         fi
         # Non-java code is included since this triggers the sonarcloud scanner after.
         # Renamed files also count by their previous name.
+        # Files are matched by extension anywhere, so this must cover the
+        # languages analyzed with sonar-project.properties.
         # Keep in sync with ANALYZED_FILES in sonarcloud.yml.
         # grep reads all input (no -q) so that jq never fails writing to a closed pipe.
         if jq -r '.[] | .filename, (.previous_filename // empty)' "$files" \
-            | grep -E '^(.*\.py|web/html/src/.*\.tsx?|java/.*\.(java|xml)|\.github/workflows/java-checkstyle\.yml)$' >/dev/null; then
+            | grep -E '^(.*\.(py|java|jsx?|tsx?|s?css|html?)|java/.*\.xml|\.github/workflows/java-checkstyle\.yml)$' >/dev/null; then
           echo "analyze=true" >>"$GITHUB_OUTPUT"
         else
           echo "analyze=false" >>"$GITHUB_OUTPUT"

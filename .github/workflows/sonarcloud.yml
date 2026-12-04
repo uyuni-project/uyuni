@@ -35,8 +35,10 @@ jobs:
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd #v8.0.0
         with:
           script: |
+            // Files are matched by extension anywhere, so this must cover the
+            // languages analyzed with sonar-project.properties.
             // Keep in sync with the changes job in java-checkstyle.yml
-            const ANALYZED_FILES = /^(.*\.py|web\/html\/src\/.*\.tsx?|java\/.*\.(java|xml)|\.github\/workflows\/java-checkstyle\.yml)$/;
+            const ANALYZED_FILES = /^(.*\.(py|java|jsx?|tsx?|s?css|html?)|java\/.*\.xml|\.github\/workflows\/java-checkstyle\.yml)$/;
             const run = context.payload.workflow_run;
             // Look at every open PR, as PRs from other branches or forks can
             // share the head commit, and with it the commit status.
