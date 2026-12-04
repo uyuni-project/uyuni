@@ -306,7 +306,7 @@ public class ActionChainTemplateController {
         catch (OptimisticLockException e) {
             return badRequest(response, ls.getMessage("actionchaintemplate.error.changed"));
         }
-        catch (IllegalArgumentException | JsonParseException | DateTimeParseException e) {
+        catch (IllegalArgumentException | IllegalStateException | JsonParseException | DateTimeParseException e) {
             return badRequest(response, e.getMessage());
         }
     }

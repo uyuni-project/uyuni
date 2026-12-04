@@ -20,6 +20,8 @@ import com.redhat.rhn.domain.action.ActionChainFactory;
 import com.redhat.rhn.domain.action.ActionFactory;
 import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplate;
 import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplateFactory;
+import com.redhat.rhn.domain.recurringactions.RecurringAction;
+import com.redhat.rhn.domain.recurringactions.RecurringActionFactory;
 import com.redhat.rhn.domain.server.ManagedServerGroup;
 import com.redhat.rhn.domain.server.MinionServer;
 import com.redhat.rhn.domain.server.MinionServerFactory;
@@ -142,12 +144,21 @@ public class ActionChainTemplateManager {
      * @param label the label, unique in the organization
      * @param steps the steps in execution order
      * @throws OptimisticLockException if the template was changed in the meantime
+     * @throws PermissionException if recurring actions run the template and the user cannot change one of them
      * @throws IllegalArgumentException if a value is invalid
      * @throws EntityExistsException if the label is used by another template
      */
     public void update(User user, ActionChainTemplate template, long expectedVersion, String label,
                        List<StepPayload> steps) {
         checkCanChange(user, template, expectedVersion);
+        // recurring actions run the current steps with the rights of their creator, so changing the steps
+        // counts as changing these actions
+        for (RecurringAction action : RecurringActionFactory.listActionsForChainTemplate(template)) {
+            if (!action.canAccess(user)) {
+                throw new PermissionException("The action chain template is used by the recurring action " +
+                        action.getName() + ", which you cannot change");
+            }
+        }
         template.setLabel(validateLabel(user, label, template));
         template.setModifiedBy(user);
         setSteps(template, steps);
@@ -160,9 +171,16 @@ public class ActionChainTemplateManager {
      * @param template the template
      * @param expectedVersion the version of the template the user's change is based on
      * @throws OptimisticLockException if the template was changed in the meantime
+     * @throws IllegalStateException if recurring actions run the template
      */
     public void delete(User user, ActionChainTemplate template, long expectedVersion) {
         checkCanChange(user, template, expectedVersion);
+        List<RecurringAction> recurringActions = RecurringActionFactory.listActionsForChainTemplate(template);
+        if (!recurringActions.isEmpty()) {
+            throw new IllegalStateException("The action chain template is used by the recurring actions: " +
+                    recurringActions.stream().map(RecurringAction::getName).collect(Collectors.joining(", ")) +
+                    ". Delete them first.");
+        }
         ActionChainTemplateFactory.delete(template);
     }
 
