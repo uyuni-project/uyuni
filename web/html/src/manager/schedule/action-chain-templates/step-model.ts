@@ -50,7 +50,7 @@ const formatPackage = (item: PackageItem) =>
     item.version ? `${item.epoch ? `${item.epoch}:` : ""}${item.version}` : undefined,
     item.release,
   ]
-    .filter((part) => part)
+    .filter(Boolean)
     .join(" ");
 
 const parsePackage = (line: string, index: number, mode: FormStep["mode"]): PackageItem => {
