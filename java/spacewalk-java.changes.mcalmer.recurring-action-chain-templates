@@ -1,2 +1,4 @@
 - Add the recurring.actionchaintemplate API namespace to run action
   chain templates as recurring actions
+- Allow scheduling action chain templates as recurring actions in the
+  web UI backend
