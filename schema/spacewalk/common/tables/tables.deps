@@ -311,6 +311,7 @@ suseUserNotification               :: suseNotificationMessage web_contact
 suseRecurringAction                :: web_customer web_contact rhnServerGroup suseMinionInfo
 suseRecurringScapPolicy            :: suseRecurringAction suseScapPolicy
 suseRecurringContentAction         :: suseRecurringAction suseContentProject suseContentEnvironment
+suseRecurringChainTemplate         :: suseRecurringAction suseActionChainTemplate
 suseAnsiblePath                    :: rhnServer
 rhnActionPlaybook                  :: rhnAction
 susePaygDimensionResult            :: billing_dimension_t susePaygDimensionComputation
