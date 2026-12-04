@@ -24,13 +24,10 @@ INSERT INTO access.namespace (namespace, access_mode, description)
     VALUES ('api.actionchaintemplate.list_templates', 'R', 'List the action chain templates of the organization.')
     ON CONFLICT (namespace, access_mode) DO NOTHING;
 INSERT INTO access.namespace (namespace, access_mode, description)
-    VALUES ('api.actionchaintemplate.run', 'W', 'Run an action chain template on its target systems.')
+    VALUES ('api.actionchaintemplate.run', 'W', 'Run an action chain template on the given systems and system groups.')
     ON CONFLICT (namespace, access_mode) DO NOTHING;
 INSERT INTO access.namespace (namespace, access_mode, description)
-    VALUES ('api.actionchaintemplate.run_on_systems', 'W', 'Run an action chain template on the given systems.')
-    ON CONFLICT (namespace, access_mode) DO NOTHING;
-INSERT INTO access.namespace (namespace, access_mode, description)
-    VALUES ('api.actionchaintemplate.update', 'W', 'Replace label, steps and targets of an action chain template.')
+    VALUES ('api.actionchaintemplate.update', 'W', 'Replace label and steps of an action chain template.')
     ON CONFLICT (namespace, access_mode) DO NOTHING;
 
 INSERT INTO access.endpoint (class_method, endpoint, http_method, scope, auth_required)
@@ -47,9 +44,6 @@ INSERT INTO access.endpoint (class_method, endpoint, http_method, scope, auth_re
     ON CONFLICT (endpoint, http_method) DO NOTHING;
 INSERT INTO access.endpoint (class_method, endpoint, http_method, scope, auth_required)
     VALUES ('com.redhat.rhn.frontend.xmlrpc.chaintemplate.ActionChainTemplateHandler.run', '/manager/api/actionchaintemplate/run', 'POST', 'A', True)
-    ON CONFLICT (endpoint, http_method) DO NOTHING;
-INSERT INTO access.endpoint (class_method, endpoint, http_method, scope, auth_required)
-    VALUES ('com.redhat.rhn.frontend.xmlrpc.chaintemplate.ActionChainTemplateHandler.runOnSystems', '/manager/api/actionchaintemplate/runOnSystems', 'POST', 'A', True)
     ON CONFLICT (endpoint, http_method) DO NOTHING;
 INSERT INTO access.endpoint (class_method, endpoint, http_method, scope, auth_required)
     VALUES ('com.redhat.rhn.frontend.xmlrpc.chaintemplate.ActionChainTemplateHandler.update', '/manager/api/actionchaintemplate/update', 'POST', 'A', True)
@@ -82,27 +76,9 @@ INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     ON CONFLICT DO NOTHING;
 INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
-    WHERE ns.namespace = 'api.actionchaintemplate.run_on_systems' AND ns.access_mode = 'W'
-    AND ep.endpoint = '/manager/api/actionchaintemplate/runOnSystems' AND ep.http_method = 'POST'
-    ON CONFLICT DO NOTHING;
-INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
-    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
     WHERE ns.namespace = 'api.actionchaintemplate.update' AND ns.access_mode = 'W'
     AND ep.endpoint = '/manager/api/actionchaintemplate/update' AND ep.http_method = 'POST'
     ON CONFLICT DO NOTHING;
 
 -- Namespace: actionchaintemplate
 -- Permit to all
-INSERT INTO access.accessGroupNamespace
-    SELECT ag.id, ns.id
-    FROM access.accessGroup ag, access.namespace ns
-    WHERE ns.namespace IN (
-        'api.actionchaintemplate.create',
-        'api.actionchaintemplate.delete',
-        'api.actionchaintemplate.get_details',
-        'api.actionchaintemplate.list_templates',
-        'api.actionchaintemplate.run',
-        'api.actionchaintemplate.run_on_systems',
-        'api.actionchaintemplate.update'
-    )
-    ON CONFLICT DO NOTHING;

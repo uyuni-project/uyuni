@@ -5998,11 +5998,6 @@ INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     ON CONFLICT DO NOTHING;
 INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
-    WHERE ns.namespace = 'api.actionchaintemplate.run_on_systems' AND ns.access_mode = 'W'
-    AND ep.endpoint = '/manager/api/actionchaintemplate/runOnSystems' AND ep.http_method = 'POST'
-    ON CONFLICT DO NOTHING;
-INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
-    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
     WHERE ns.namespace = 'api.actionchaintemplate.update' AND ns.access_mode = 'W'
     AND ep.endpoint = '/manager/api/actionchaintemplate/update' AND ep.http_method = 'POST'
     ON CONFLICT DO NOTHING;

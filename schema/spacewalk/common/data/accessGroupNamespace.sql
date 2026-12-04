@@ -237,7 +237,6 @@ INSERT INTO access.accessGroupNamespace
         'api.actionchaintemplate.get_details',
         'api.actionchaintemplate.list_templates',
         'api.actionchaintemplate.run',
-        'api.actionchaintemplate.run_on_systems',
         'api.actionchaintemplate.update'
     )
     ON CONFLICT DO NOTHING;
