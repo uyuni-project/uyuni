@@ -73,31 +73,29 @@ public class ActionChainTemplateControllerTest extends BaseControllerTestCase {
     @Test
     public void testSaveListRunAndDelete() throws Exception {
         JsonObject created = save("""
-                {"label": "my template", "steps": [{"type": "highstate"}, {"type": "reboot"}],
-                 "systemIds": [%d], "groupIds": []}
-                """.formatted(minion.getId()));
+                {"label": "my template", "steps": [{"type": "highstate"}, {"type": "reboot"}]}
+                """);
         assertTrue(created.get("success").getAsBoolean(), created.toString());
         long id = created.getAsJsonObject("data").get("id").getAsLong();
         long version = created.getAsJsonObject("data").get("version").getAsLong();
 
         JsonObject updated = save("""
-                {"id": %d, "version": %d, "label": "renamed", "steps": [{"type": "reboot"}],
-                 "systemIds": [%d], "groupIds": []}
-                """.formatted(id, version, minion.getId()));
+                {"id": %d, "version": %d, "label": "renamed", "steps": [{"type": "reboot"}]}
+                """.formatted(id, version));
         assertTrue(updated.get("success").getAsBoolean(), updated.toString());
 
         JsonObject list = parse(ActionChainTemplateController.list(getRequestWithCsrf(BASE), response, user));
         JsonObject listed = list.getAsJsonArray("data").get(0).getAsJsonObject();
         assertEquals("renamed", listed.get("label").getAsString());
         assertEquals(1, listed.getAsJsonArray("steps").size());
-        assertEquals(minion.getId(), listed.getAsJsonArray("systemIds").get(0).getAsLong());
         // the web UI parses the modification time as ISO 8601
         if (listed.has("modified")) {
             Instant.parse(listed.get("modified").getAsString());
         }
 
         JsonObject run = parse(ActionChainTemplateController.run(getPostRequestWithCsrfAndBody(BASE + "/:id/run",
-                "{\"earliest\": \"2026-11-30T10:00:00Z\"}", id), response, user));
+                "{\"earliest\": \"2026-11-30T10:00:00Z\", \"systemIds\": [" + minion.getId() + "]}", id),
+                response, user));
         assertTrue(run.get("success").getAsBoolean(), run.toString());
         assertTrue(run.getAsJsonObject("data").has("actionChainId"));
         assertEquals(1, run.getAsJsonObject("data").get("scheduledSystems").getAsInt());
@@ -125,9 +123,21 @@ public class ActionChainTemplateControllerTest extends BaseControllerTestCase {
         assertFalse(invalid.get("success").getAsBoolean());
         assertEquals(400, response.status());
 
-        JsonObject staleVersion = save("{\"id\": " + ActionChainTemplateFactory.lookupByLabel(user.getOrg(), "taken")
-                .orElseThrow().getId() + ", \"version\": 99, \"label\": \"taken\", \"steps\": []}");
+        long templateId = ActionChainTemplateFactory.lookupByLabel(user.getOrg(), "taken").orElseThrow().getId();
+        JsonObject staleVersion = save("{\"id\": " + templateId +
+                ", \"version\": 99, \"label\": \"taken\", \"steps\": []}");
         assertFalse(staleVersion.get("success").getAsBoolean());
+        assertEquals(400, response.status());
+
+        JsonObject noTargets = parse(ActionChainTemplateController.run(getPostRequestWithCsrfAndBody(
+                BASE + "/:id/run", "{\"earliest\": \"2026-11-30T10:00:00Z\"}", templateId), response, user));
+        assertFalse(noTargets.get("success").getAsBoolean());
+        assertEquals(400, response.status());
+
+        JsonObject staleRun = parse(ActionChainTemplateController.run(getPostRequestWithCsrfAndBody(
+                BASE + "/:id/run", "{\"earliest\": \"2026-11-30T10:00:00Z\", \"version\": 99, " +
+                "\"systemIds\": [" + minion.getId() + "]}", templateId), response, user));
+        assertFalse(staleRun.get("success").getAsBoolean());
         assertEquals(400, response.status());
 
         JsonObject notFound = parse(ActionChainTemplateController.run(getPostRequestWithCsrfAndBody(

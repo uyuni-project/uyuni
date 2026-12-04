@@ -27,9 +27,6 @@ import com.redhat.rhn.common.hibernate.LookupException;
 import com.redhat.rhn.common.localization.LocalizationService;
 import com.redhat.rhn.common.security.PermissionException;
 import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplate;
-import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplateTarget;
-import com.redhat.rhn.domain.server.Server;
-import com.redhat.rhn.domain.server.ServerGroup;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.manager.EntityExistsException;
 import com.redhat.rhn.manager.action.chaintemplate.ActionChainTemplateManager;
@@ -53,7 +50,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Supplier;
 
@@ -81,13 +77,11 @@ public class ActionChainTemplateController {
      * @param label the label
      * @param version the version for optimistic locking
      * @param steps the steps, in the format of {@link StepPayloadMapper}
-     * @param systemIds the target systems
-     * @param groupIds the target system groups
      * @param modified the last modification time as ISO 8601 instant, null if not loaded yet
      * @param modifiedBy the login of the last user who changed it, null if unknown
      */
     public record TemplateJson(long id, String label, long version, List<Map<String, Object>> steps,
-                               List<Long> systemIds, List<Long> groupIds, String modified, String modifiedBy) {
+                               String modified, String modifiedBy) {
     }
 
     /**
@@ -96,22 +90,17 @@ public class ActionChainTemplateController {
      * @param version the version the change is based on, null to create a template
      * @param label the label
      * @param steps the steps, in the format of {@link StepPayloadMapper}
-     * @param systemIds the target systems
-     * @param groupIds the target system groups
      */
-    public record SaveRequest(Long id, Long version, String label, List<Map<String, Object>> steps,
-                              List<Long> systemIds, List<Long> groupIds) {
+    public record SaveRequest(Long id, Long version, String label, List<Map<String, Object>> steps) {
 
         /**
-         * Validating constructor: an update needs the version, missing lists are empty.
+         * Validating constructor: an update needs the version, missing steps are empty.
          */
         public SaveRequest {
             if (id != null && version == null) {
                 throw new IllegalArgumentException("The version is required to update a template");
             }
             steps = steps == null ? List.of() : steps;
-            systemIds = systemIds == null ? List.of() : systemIds;
-            groupIds = groupIds == null ? List.of() : groupIds;
         }
     }
 
@@ -125,8 +114,19 @@ public class ActionChainTemplateController {
     /**
      * A request to run a template.
      * @param earliest the earliest execution date as ISO instant
+     * @param systemIds the target systems
+     * @param groupIds the target system groups
+     * @param version the version of the template the user has seen, null to skip the check
      */
-    public record RunRequest(String earliest) {
+    public record RunRequest(String earliest, List<Long> systemIds, List<Long> groupIds, Long version) {
+
+        /**
+         * Validating constructor: missing lists are empty.
+         */
+        public RunRequest {
+            systemIds = systemIds == null ? List.of() : systemIds;
+            groupIds = groupIds == null ? List.of() : groupIds;
+        }
     }
 
     /**
@@ -211,14 +211,12 @@ public class ActionChainTemplateController {
             }
             ActionChainTemplate template;
             if (save.id() == null) {
-                template = MANAGER.create(user, save.label(), StepPayloadMapper.toPayloads(save.steps()),
-                        new HashSet<>(save.systemIds()), new HashSet<>(save.groupIds()));
+                template = MANAGER.create(user, save.label(), StepPayloadMapper.toPayloads(save.steps()));
             }
             else {
                 template = MANAGER.lookup(user, save.id());
                 MANAGER.update(user, template, save.version(), save.label(),
-                        StepPayloadMapper.toPayloads(save.steps()), new HashSet<>(save.systemIds()),
-                        new HashSet<>(save.groupIds()));
+                        StepPayloadMapper.toPayloads(save.steps()));
             }
             return json(Json.GSON, response, ResultJson.success(toJson(template)), new TypeToken<>() { });
         });
@@ -243,7 +241,7 @@ public class ActionChainTemplateController {
     }
 
     /**
-     * Run a template on its targets.
+     * Run a template on the given systems and system groups.
      * @param request the request with a {@link RunRequest} body
      * @param response the response
      * @param user the user
@@ -258,8 +256,9 @@ public class ActionChainTemplateController {
             Date earliest = Date.from(Instant.parse(run.earliest()));
             ActionChainTemplateRunResult result;
             try {
-                result = MANAGER.run(user, MANAGER.lookup(user, Long.parseLong(request.params("id"))), earliest,
-                        Optional.empty());
+                result = MANAGER.run(user, MANAGER.lookup(user, Long.parseLong(request.params("id"))),
+                        new HashSet<>(run.systemIds()), new HashSet<>(run.groupIds()), earliest,
+                        Optional.ofNullable(run.version()));
             }
             catch (TaskomaticApiException e) {
                 return internalServerError(response,
@@ -282,10 +281,6 @@ public class ActionChainTemplateController {
         return new TemplateJson(template.getId(), template.getLabel(), template.getVersion(),
                 template.getSteps().stream().map(step -> StepPayloadMapper.toMap(StepPayloads.fromStep(step)))
                         .toList(),
-                template.getTargets().stream().map(ActionChainTemplateTarget::getServer).filter(Objects::nonNull)
-                        .map(Server::getId).sorted().toList(),
-                template.getTargets().stream().map(ActionChainTemplateTarget::getGroup).filter(Objects::nonNull)
-                        .map(ServerGroup::getId).sorted().toList(),
                 template.getModified() == null ? null : template.getModified().toInstant().toString(),
                 template.getModifiedBy() == null ? null : template.getModifiedBy().getLogin());
     }
