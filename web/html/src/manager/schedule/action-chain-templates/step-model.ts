@@ -86,7 +86,7 @@ const splitList = (text: string) =>
   text
     .split(/[\s,]+/)
     .map((item) => item.trim())
-    .filter((item) => item);
+    .filter(Boolean);
 
 export const toFormStep = (step: Step): FormStep => {
   const formStep = emptyFormStep(step.type);
