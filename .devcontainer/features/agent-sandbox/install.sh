@@ -24,7 +24,9 @@ id "$user" > /dev/null 2>&1 || {
 
 # Without gpg, VS Code does not forward the GPG agent of the host
 zypper -n install --no-recommends bind-utils curl dnsmasq gh gzip iproute2 ipset iptables jq python3 sudo tar
-command -v npm > /dev/null || zypper -n install --no-recommends nodejs22 npm22
+# Node 22 where it exists (Leap), otherwise the current one (Tumbleweed)
+command -v npm > /dev/null || zypper -n install --no-recommends nodejs22 npm22 ||
+    zypper -n install --no-recommends nodejs-default npm-default
 zypper -n clean -a
 if rpm -q gpg2 > /dev/null; then rpm --erase --nodeps gpg2; fi
 
