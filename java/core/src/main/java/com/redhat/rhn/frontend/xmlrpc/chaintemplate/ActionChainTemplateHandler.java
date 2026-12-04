@@ -20,6 +20,7 @@ import com.redhat.rhn.frontend.xmlrpc.BaseHandler;
 import com.redhat.rhn.frontend.xmlrpc.EntityExistsFaultException;
 import com.redhat.rhn.frontend.xmlrpc.EntityNotExistsFaultException;
 import com.redhat.rhn.frontend.xmlrpc.InvalidArgsException;
+import com.redhat.rhn.frontend.xmlrpc.InvalidOperationException;
 import com.redhat.rhn.frontend.xmlrpc.InvalidParameterException;
 import com.redhat.rhn.frontend.xmlrpc.PermissionCheckFailureException;
 import com.redhat.rhn.frontend.xmlrpc.TaskomaticApiException;
@@ -49,7 +50,9 @@ import jakarta.persistence.OptimisticLockException;
  * @apidoc.doc Provides methods to manage reusable action chain templates. A template is shared within the
  * organization. Running it creates and schedules a new action chain for the systems and system groups
  * given at the run; the template itself is not changed by a run. Running a template requires access to all
- * target systems, including the current members of the target groups.
+ * target systems, including the current members of the target groups. A template that is run by recurring
+ * actions cannot be deleted before these actions are deleted, and it can only be changed by users who can
+ * change these recurring actions.
  */
 public class ActionChainTemplateHandler extends BaseHandler {
 
@@ -266,6 +269,9 @@ public class ActionChainTemplateHandler extends BaseHandler {
         }
         catch (IllegalArgumentException e) {
             throw new InvalidArgsException(e.getMessage());
+        }
+        catch (IllegalStateException e) {
+            throw new InvalidOperationException(e.getMessage());
         }
     }
 }
