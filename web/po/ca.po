@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-03 21:39+0100\n"
-"PO-Revision-Date: 2026-11-30 12:13+0000\n"
+"PO-Revision-Date: 2026-12-04 12:13+0000\n"
 "Last-Translator: David Medina <medipas@gmail.com>\n"
 "Language-Team: Catalan <https://l10n.opensuse.org/projects/uyuni/web/ca/>\n"
 "Language: ca\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12\n"
 
 #: ../html/javascript/spacewalk-essentials.js:431
 msgid "remaining"
@@ -2213,7 +2213,7 @@ msgstr "Si voleu saber la sintaxi del missatge, consulteu la <link>documentació
 
 #: ../html/src/core/intl/index.stories.tsx:50
 msgid "{itemCount, plural, one {# item selected} other {# items selected}}"
-msgstr ""
+msgstr "{itemCount, plural, one {# element seleccionat} other {# elements seleccionats}}"
 
 #: ../html/src/core/intl/index.test.tsx:15
 msgid "foo"
@@ -2650,10 +2650,8 @@ msgid "No hub is currently configured for this server. Refresh this page after c
 msgstr "Actualment no hi ha cap concentrador configurat per a aquest servidor. Actualitzeu aquesta pàgina després de configurar aquest servidor com a perifèric per veure els detalls del concentrador."
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:95
-#, fuzzy
-#| msgid "This server is currently registered as peripheral of hub {fqdn}. "
 msgid "This server is currently registered as peripheral of hub {fqdn}. This page shows the details of the hub server."
-msgstr "Actualment, aquest servidor està registrat com a perifèric del concentrador {fqdn}. "
+msgstr "Actualment, aquest servidor està registrat com a perifèric del concentrador {fqdn}. Aquesta pàgina mostra els detalls del servidor concentrador."
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:114
 msgid "Successfully scheduled a channels synchronization."
@@ -2676,10 +2674,8 @@ msgid "{fqdn} - Peripheral Details"
 msgstr "{fqdn} - Detalls del perifèric"
 
 #: ../html/src/manager/admin/hub/peripheral-details.tsx:57
-#, fuzzy
-#| msgid "The server {fqdn} is currently registered as peripheral of this hub. "
 msgid "The server {fqdn} is currently registered as peripheral of this hub. This page shows the details of the peripheral server."
-msgstr "El servidor {fqdn} està actualment registrat com a perifèric d'aquest concentrador. "
+msgstr "El servidor {fqdn} està actualment registrat com a perifèric d'aquest concentrador. Aquesta pàgina mostra els detalls del servidor perifèric."
 
 #: ../html/src/manager/admin/hub/peripherals.tsx:30
 msgid "Peripherals Configuration"
@@ -4780,26 +4776,20 @@ msgid "The page you requested, {currentUrl}, was not found."
 msgstr "No s'ha trobat la pàgina que heu sol·licitat, {currentUrl}."
 
 #: ../html/src/manager/errors/not-found.tsx:16
-#, fuzzy
-#| msgid "If you typed this address into your browser, double-check the spelling and capitalization."
 msgid "If you typed this address into your browser, double-check the spelling and capitalization. The address you are copying may also be outdated."
-msgstr "Si heu escrit aquesta adreça al navegador, comproveu-ne l'ortografia i l'ús de majúscules."
+msgstr "Si heu escrit aquesta adreça al navegador, comproveu-ne l'ortografia i l'ús de majúscules. També és possible que l'adreça que esteu copiant hagi quedat obsoleta."
 
 #: ../html/src/manager/errors/not-found.tsx:22
-#, fuzzy
-#| msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your "
 msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your browser to try a different link, or use the top (or left) navigation bars to find the page you are looking for."
-msgstr "Si heu seguit un enllaç, és possible que sigui incorrecte o que estigui obsolet. Feu clic al botó enrere al "
+msgstr "Si heu seguit un enllaç, és possible que sigui incorrecte o que estigui obsolet. Feu clic al botó enrere del vostre navegador per provar un altre enllaç, o utilitzeu les barres de navegació superiors (o laterals) per trobar la pàgina que busqueu."
 
 #: ../html/src/manager/errors/not-found.tsx:29
 msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was created. Use the top (or left) navigation bars to find the page you are looking for, and if you find the document be sure to update your bookmark."
 msgstr "Si heu fet servir un marcador, és possible que la pàgina s'hagi mogut a una ubicació diferent des que es va crear. Feu servir les barres de navegació superiors (o esquerra) per trobar la pàgina que busqueu i, si trobeu el document, assegureu-vos d'actualitzar el marcador."
 
 #: ../html/src/manager/errors/not-found.tsx:36
-#, fuzzy
-#| msgid "If you feel you've reached this page in error, please contact us with details of how you received "
 msgid "If you feel you've reached this page in error, please contact us with details of how you received this message."
-msgstr "Si creieu que heu arribat a aquesta pàgina per error, poseu-vos en contacte amb nosaltres i indiqueu-nos com heu rebut "
+msgstr "Si creieu que heu arribat a aquesta pàgina per error, poseu-vos en contacte amb nosaltres i indiqueu-nos com heu rebut aquest missatge."
 
 #: ../html/src/manager/groups/config-channels/group-config-channels.tsx:35
 msgid "Applying the config channels has been scheduled for each minion server in this group"
@@ -6776,28 +6766,20 @@ msgid "Created at"
 msgstr "Creat a"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:215
-#, fuzzy
-#| msgid "Last Execution Times"
 msgid "Last execution status"
-msgstr "Últims temps d'execució"
+msgstr "Estat de l'última execució"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:219
-#, fuzzy
-#| msgid "Successful"
 msgid "Success"
-msgstr "Èxit"
+msgstr "Correcte"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:234
-#, fuzzy
-#| msgid "Executions"
 msgid "Next execution"
-msgstr "Execucions"
+msgstr "Execució següent"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:244
-#, fuzzy
-#| msgid "Reschedule the inspect"
 msgid "None (schedule is inactive)"
-msgstr "Torna a planificar la inspecció"
+msgstr "Cap (la programació està inactiva)"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:251
 msgid "Quartz format string"
@@ -6805,108 +6787,78 @@ msgstr "Cadena de format quars"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:271
 #: ../html/src/manager/recurring/recurring-clm-picker.tsx:120
-#, fuzzy
-#| msgid "Content Provider"
 msgid "Content Project"
-msgstr "Proveïdor de continguts"
+msgstr "Projecte de continguts"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:282
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:315
-#, fuzzy
-#| msgid "Target environment"
 msgid "Target Environment"
-msgstr "Entorn objectiu"
+msgstr "Entorn de destinació"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:286
-#, fuzzy
-#| msgid "Version"
 msgid "Deployed Version"
-msgstr "Versió"
+msgstr "Versió desplegada"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:297
-#, fuzzy
-#| msgid "Build failed"
 msgid "Last build failed"
-msgstr "ha fallat"
+msgstr "L'última compilació ha fallat"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:304
 #: ../html/src/manager/recurring/recurring-clm-picker.tsx:162
-#, fuzzy
-#| msgid "Add Environment"
 msgid "Source Environment"
-msgstr "Afegeix un entorn"
+msgstr "Entorn d'origen"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:330
-#, fuzzy
-#| msgid "Last modified"
 msgid "Last promotion failed"
-msgstr "Darrera modificació"
+msgstr "L'última promoció ha fallat"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:341
 msgid "In sync (version {v})"
-msgstr ""
+msgstr "Sincronitzat (versió {v})"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:348
 msgid "Ready to promote ({count} version(s) ahead)"
-msgstr ""
+msgstr "A punt per promocionar ({count} versió/ons per davant)"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:354
-#, fuzzy
-#| msgid "Update"
 msgid "Up to date"
-msgstr "Actualitza"
+msgstr "Actualitzat"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:357
-#, fuzzy
-#| msgid "not built"
 msgid "Not built yet"
-msgstr "no construït"
+msgstr "Encara no construït"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:367
-#, fuzzy
-#| msgid "Promote"
 msgid "Last Promoted"
-msgstr "Promou"
+msgstr "Darrera promoció"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:374
-#, fuzzy
-#| msgid "Content Lifecycle Filters"
 msgid "Content Lifecycle Details"
-msgstr "Filtres de cicle de vida del contingut"
+msgstr "Detalls del cicle de vida del contingut"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:391
-#, fuzzy
-#| msgid "Instance Details for \"{name}\""
 msgid "Recent project builds for {name}"
-msgstr "Detalls de la instància per a {name}"
+msgstr "Compilacions recents del projecte per a {name}"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:404
-#, fuzzy
-#| msgid "Current file"
 msgid "Current"
-msgstr "Fitxer actual"
+msgstr "Actual"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:408
-#, fuzzy
-#| msgid "Build date"
 msgid "Build Date"
 msgstr "Data de construcció"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:410
-#, fuzzy
-#| msgid "Target Type"
 msgid "Trigger Type"
-msgstr "Tipus de destinació"
+msgstr "Tipus de disparador"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:415
 msgid "Automated"
-msgstr ""
+msgstr "Automatitzat"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:419
-#, fuzzy
-#| msgid "Manual Filter"
 msgid "Manual"
-msgstr "Utilitza un filtre manual"
+msgstr "Manual"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:437
 #: ../html/src/manager/recurring/recurring-playbook-picker.tsx:107
@@ -6937,7 +6889,7 @@ msgstr "fals"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:512
 msgid "The last execution of this recurring schedule failed{time}. Please check Taskomatic logs for details."
-msgstr ""
+msgstr "L'última execució d'aquesta programació periòdica ha fallat {time}. Si us plau, consulteu els registres de Taskomatic per obtenir-ne més detalls."
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:526
 #: ../html/src/manager/recurring/recurring-actions-list.tsx:269
@@ -6978,16 +6930,12 @@ msgid "Action scheduled on selected minions"
 msgstr "Acció programada en els minions seleccionats"
 
 #: ../html/src/manager/recurring/recurring-actions-edit.tsx:162
-#, fuzzy
-#| msgid "Last Build"
 msgid "CLM Build"
-msgstr "Darrera construcció"
+msgstr "Construcció de CLM"
 
 #: ../html/src/manager/recurring/recurring-actions-edit.tsx:163
-#, fuzzy
-#| msgid "Promote"
 msgid "CLM Promote"
-msgstr "Promou"
+msgstr "Promoció de CLM"
 
 #: ../html/src/manager/recurring/recurring-actions-edit.tsx:335
 msgid "Schedule Recurring Action"
@@ -7008,16 +6956,12 @@ msgid "SCAP Policies"
 msgstr "Polítiques d'SCAP"
 
 #: ../html/src/manager/recurring/recurring-actions-edit.tsx:401
-#, fuzzy
-#| msgid "Content Lifecycle Filters"
 msgid "Content Lifecycle Configuration"
-msgstr "Filtres de cicle de vida del contingut"
+msgstr "Configuració del cicle de vida del contingut"
 
 #: ../html/src/manager/recurring/recurring-actions-list.tsx:128
-#, fuzzy
-#| msgid "Create Recurring Action"
 msgid "Content Lifecycle Recurring Actions"
-msgstr "Crea una acció recurrent"
+msgstr "Accions periòdiques del cicle de vida del contingut"
 
 #: ../html/src/manager/recurring/recurring-actions-list.tsx:128
 msgid " Recurring Actions "
@@ -7060,10 +7004,8 @@ msgid "Group"
 msgstr "Grup"
 
 #: ../html/src/manager/recurring/recurring-actions-utils.tsx:17
-#, fuzzy
-#| msgid "Content Lifecycle Filters"
 msgid "Content Lifecycle"
-msgstr "Filtres de cicle de vida del contingut"
+msgstr "Cicle de vida del contingut"
 
 #: ../html/src/manager/recurring/recurring-actions.tsx:167
 msgid "Error when deleting the action. Check if Taskomatic is running"
@@ -7074,42 +7016,32 @@ msgid "The below times are displayed in the server time zone {timeZone}. The sch
 msgstr "Les hores següents es mostren a la zona horària del servidor {timeZone}. L'hora programada serà l'hora del servidor."
 
 #: ../html/src/manager/recurring/recurring-clm-picker.tsx:129
-#, fuzzy
-#| msgid "Promoting project.."
 msgid "Loading projects..."
-msgstr "Promovent projecte.."
+msgstr "Carregant els projectes..."
 
 #: ../html/src/manager/recurring/recurring-clm-picker.tsx:129
-#, fuzzy
-#| msgid "Delete Project"
 msgid "-- Select a Project --"
-msgstr "Suprimeix el projecte"
+msgstr "-- Seleccioneu un projecte --"
 
 #: ../html/src/manager/recurring/recurring-clm-picker.tsx:137
-#, fuzzy
-#| msgid "Promote environment"
 msgid "no promotable environments"
-msgstr "Promou l'entorn"
+msgstr "entorns no promocionables"
 
 #: ../html/src/manager/recurring/recurring-clm-picker.tsx:142
-#, fuzzy
-#| msgid "New base channel"
 msgid "no base channel"
-msgstr "Nou canal base"
+msgstr "sense canal base"
 
 #: ../html/src/manager/recurring/recurring-clm-picker.tsx:145
-#, fuzzy
-#| msgid "Promote environment"
 msgid "no environments"
-msgstr "Promou l'entorn"
+msgstr "sense entorns"
 
 #: ../html/src/manager/recurring/recurring-clm-picker.tsx:171
 msgid "-- Select an Environment --"
-msgstr ""
+msgstr "-- Seleccioneu un entorn --"
 
 #: ../html/src/manager/recurring/recurring-clm-picker.tsx:180
 msgid "This project has no promotable environments (requires at least 2 lifecycle stages)."
-msgstr ""
+msgstr "Aquest projecte no té entorns promocionables (requereix almenys 2 etapes del cicle de vida)."
 
 #: ../html/src/manager/recurring/recurring-playbook-picker.tsx:93
 msgid "Select a Playbook"
