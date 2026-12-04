@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-03 21:39+0100\n"
-"PO-Revision-Date: 2026-10-11 01:13+0000\n"
+"PO-Revision-Date: 2026-12-04 08:13+0000\n"
 "Last-Translator: Ettore Atalan <atalanttore@googlemail.com>\n"
 "Language-Team: German <https://l10n.opensuse.org/projects/uyuni/web/de/>\n"
 "Language: de\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10.1\n"
+"X-Generator: Weblate 2026.12\n"
 
 #: ../html/javascript/spacewalk-essentials.js:431
 msgid "remaining"
@@ -7068,13 +7068,11 @@ msgstr "Filtertype"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:415
 msgid "Automated"
-msgstr ""
+msgstr "Automatisiert"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:419
-#, fuzzy
-#| msgid "Manual Filter"
 msgid "Manual"
-msgstr "Manueller Filter"
+msgstr "Manuell"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:437
 #: ../html/src/manager/recurring/recurring-playbook-picker.tsx:107
@@ -7238,16 +7236,12 @@ msgid "The below times are displayed in the server time zone {timeZone}. The sch
 msgstr ""
 
 #: ../html/src/manager/recurring/recurring-clm-picker.tsx:129
-#, fuzzy
-#| msgid "Loading..."
 msgid "Loading projects..."
-msgstr "Laden..."
+msgstr "Projekte werden geladen..."
 
 #: ../html/src/manager/recurring/recurring-clm-picker.tsx:129
-#, fuzzy
-#| msgid "Delete Project"
 msgid "-- Select a Project --"
-msgstr "Projekt löschen"
+msgstr "-- Projekt auswählen --"
 
 #: ../html/src/manager/recurring/recurring-clm-picker.tsx:137
 msgid "no promotable environments"
@@ -7260,14 +7254,12 @@ msgid "no base channel"
 msgstr "Diesen Kanal erfordern"
 
 #: ../html/src/manager/recurring/recurring-clm-picker.tsx:145
-#, fuzzy
-#| msgid "Environment Type"
 msgid "no environments"
-msgstr "Umgebungstyp"
+msgstr "keine Umgebungen"
 
 #: ../html/src/manager/recurring/recurring-clm-picker.tsx:171
 msgid "-- Select an Environment --"
-msgstr ""
+msgstr "-- Umgebung auswählen --"
 
 #: ../html/src/manager/recurring/recurring-clm-picker.tsx:180
 msgid "This project has no promotable environments (requires at least 2 lifecycle stages)."
