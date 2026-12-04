@@ -21,6 +21,7 @@ import com.redhat.rhn.domain.recurringactions.MinionRecurringAction;
 import com.redhat.rhn.domain.recurringactions.OrgRecurringAction;
 import com.redhat.rhn.domain.recurringactions.RecurringAction;
 import com.redhat.rhn.domain.recurringactions.type.RecurringActionType;
+import com.redhat.rhn.domain.recurringactions.type.RecurringChainTemplate;
 import com.redhat.rhn.domain.recurringactions.type.RecurringContentLifecycleType;
 import com.redhat.rhn.frontend.dto.BaseTupleDto;
 
@@ -57,6 +58,9 @@ public class RecurringActionScheduleJson extends BaseTupleDto {
                 setProjectLabel(clmType.getProject().getLabel());
             }
         }
+        else if (recurringActionIn.getRecurringActionType() instanceof RecurringChainTemplate chainTemplateType) {
+            setTemplateLabel(chainTemplateType.getTemplate().getLabel());
+        }
     }
 
     /**
@@ -76,6 +80,7 @@ public class RecurringActionScheduleJson extends BaseTupleDto {
         setCron(getTupleValue(tuple, "cron", String.class).orElse("-"));
         setActionType(getTupleValue(tuple, "action_type", String.class).orElse("-"));
         setProjectLabel(getTupleValue(tuple, "project_label", String.class).orElse(null));
+        setTemplateLabel(getTupleValue(tuple, "template_label", String.class).orElse(null));
     }
 
     private Long recurringActionId;
@@ -85,6 +90,9 @@ public class RecurringActionScheduleJson extends BaseTupleDto {
 
     /** Project label if CLM recurring action */
     private String projectLabel;
+
+    /** Label of the action chain template if the recurring action runs a template */
+    private String templateLabel;
 
     /** Ids of the entities members */
     private List<Long> memberIds;
@@ -162,6 +170,20 @@ public class RecurringActionScheduleJson extends BaseTupleDto {
      */
     public void setProjectLabel(String projectLabelIn) {
         this.projectLabel = projectLabelIn;
+    }
+
+    /**
+     * @return the label of the action chain template
+     */
+    public String getTemplateLabel() {
+        return templateLabel;
+    }
+
+    /**
+     * @param templateLabelIn the label of the action chain template
+     */
+    public void setTemplateLabel(String templateLabelIn) {
+        this.templateLabel = templateLabelIn;
     }
 
     /**

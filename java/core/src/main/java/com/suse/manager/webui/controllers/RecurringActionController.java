@@ -31,6 +31,7 @@ import static spark.Spark.post;
 
 import com.redhat.rhn.common.db.datasource.DataResult;
 import com.redhat.rhn.common.hibernate.HibernateFactory;
+import com.redhat.rhn.common.hibernate.LookupException;
 import com.redhat.rhn.common.localization.LocalizationService;
 import com.redhat.rhn.common.util.RecurringEventPicker;
 import com.redhat.rhn.common.validator.ValidatorException;
@@ -47,6 +48,7 @@ import com.redhat.rhn.domain.recurringactions.RecurringAction.TargetType;
 import com.redhat.rhn.domain.recurringactions.RecurringActionFactory;
 import com.redhat.rhn.domain.recurringactions.state.RecurringStateConfig;
 import com.redhat.rhn.domain.recurringactions.type.RecurringActionType;
+import com.redhat.rhn.domain.recurringactions.type.RecurringChainTemplate;
 import com.redhat.rhn.domain.recurringactions.type.RecurringContentLifecycleType;
 import com.redhat.rhn.domain.recurringactions.type.RecurringHighstate;
 import com.redhat.rhn.domain.recurringactions.type.RecurringPlaybook;
@@ -56,6 +58,7 @@ import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.frontend.context.Context;
 import com.redhat.rhn.frontend.listview.PageControl;
 import com.redhat.rhn.manager.action.ActionManager;
+import com.redhat.rhn.manager.action.chaintemplate.ActionChainTemplateManager;
 import com.redhat.rhn.manager.configuration.ConfigurationManager;
 import com.redhat.rhn.manager.contentmgmt.ContentManager;
 import com.redhat.rhn.manager.recurringactions.RecurringActionManager;
@@ -383,6 +386,10 @@ public class RecurringActionController {
             dto.setExtraVars(HibernateFactory.getByteArrayContents(
                     ((RecurringPlaybook) action.getRecurringActionType()).getExtraVars()));
         }
+        else if (action.getRecurringActionType() instanceof RecurringChainTemplate chainTemplateType) {
+            dto.setTemplateId(chainTemplateType.getTemplate().getId());
+            dto.setTemplateLabel(chainTemplateType.getTemplate().getLabel());
+        }
         else if (action.getRecurringActionType() instanceof RecurringContentLifecycleType clmType) {
             ContentProject project = clmType.getProject();
             if (project != null) {
@@ -703,6 +710,21 @@ public class RecurringActionController {
         return stateConfig;
     }
 
+    private static void setChainTemplateDetails(RecurringChainTemplate chainTemplateType,
+                                                RecurringActionDetailsDto details, User creator) {
+        if (details.getTemplateId() == null) {
+            throw new ValidatorException(LocalizationService.getInstance()
+                    .getMessage("recurring_action.empty_chain_template"));
+        }
+        try {
+            chainTemplateType.setTemplate(new ActionChainTemplateManager().lookup(creator, details.getTemplateId()));
+        }
+        catch (LookupException e) {
+            throw new ValidatorException(LocalizationService.getInstance()
+                    .getMessage("recurring_action.empty_chain_template"));
+        }
+    }
+
     private static void setPlaybookDetails(RecurringPlaybook playbookType, RecurringActionDetailsDto details) {
         if (details.getPlaybookPath() == null || details.getPlaybookPath().isEmpty()) {
             throw new ValidatorException(LocalizationService.getInstance()
@@ -749,6 +771,9 @@ public class RecurringActionController {
         }
         else if (action.getRecurringActionType() instanceof RecurringPlaybook playbookType) {
             setPlaybookDetails(playbookType, details);
+        }
+        else if (action.getRecurringActionType() instanceof RecurringChainTemplate chainTemplateType) {
+            setChainTemplateDetails(chainTemplateType, details, action.getCreator());
         }
         else if (action.getRecurringActionType() instanceof RecurringContentLifecycleType clmType) {
             if (RecurringActionType.ActionType.CLM_BUILD.equals(action.getActionType())) {
