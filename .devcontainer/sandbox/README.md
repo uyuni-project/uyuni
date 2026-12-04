@@ -115,8 +115,8 @@ same way, with one worktree per branch.
 
 ### Network
 
-By default the agents reach only the domains of `allowlist` and their
-subdomains: the registries, GitHub, the VS Code marketplace, SonarQube Cloud,
+By default the agents reach only the domains of `allowlist.d/uyuni` and of the
+[Feature](../features/agent-sandbox/README.md), and their subdomains: the registries, GitHub, the VS Code marketplace, SonarQube Cloud,
 Weblate and Bedrock, and the AWS sign-in endpoints (SSO, STS) of the regions
 your Bedrock profile names. Other names do not resolve. The variables of the
 firewall apply when the container is created: set them in the environment of
@@ -360,13 +360,10 @@ Set these in the environment of the host before the container is created
 | File | Purpose |
 | --- | --- |
 | `Containerfile` | stages `toolchain`, `sandbox` (this devcontainer) and `server` (`../server`) |
-| `prepare-host.sh` | runs on the host before the start: the Bedrock, Weblate and inputs directories, the AWS sign-in endpoints for the firewall, the read-only git mounts |
-| `sandbox-start` | the command of the container, run as root: the firewall, dnsmasq, and the removal of the SSH agent sockets of VS Code |
-| `init-firewall.sh` | the firewall and the dnsmasq configuration |
-| `access.sh` | the checks at start |
-| `allowlist` | the domains the agents reach by default |
-| `settings/` | the managed settings of Claude Code and opencode, and `secret-paths`, the files they must not read |
-| `sudoers` | replaces the openSUSE default, which lets every user run any command with the root password |
-| `trufflehog-exclude` | the paths the secret scan skips |
-| `SANDBOX.md` | the rules of the sandbox, in the instructions of the agents |
+| `devcontainer.json` | the Feature `../features/agent-sandbox` with its options, and what is Uyuni-specific: the toolchain, the Java tests database port, Weblate, the Maven cache |
+| `prepare-host.sh` | runs on the host before the start: the Weblate directory, then the script of the Feature |
+| `allowlist.d/uyuni` | the domains the Uyuni work needs, on top of those of the Feature |
+| `instructions.d/uyuni.md` | the Uyuni rules, added to the instructions of the agents |
 | `first-start.sh`, `initialize.sh` | prepare the Maven and npm dependencies once per container |
+
+The firewall, the access checks (`access.sh`), the agents and their managed settings, `sudoers` and the generic rules (`SANDBOX.md`) are in the Feature: see its [README](../features/agent-sandbox/README.md).
