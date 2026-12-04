@@ -1,0 +1,3 @@
+- Fix the OVAL based CVE audit for Debian and Ubuntu systems: match
+  the source packages referenced by OVAL data with the installed
+  binary packages built from them
