@@ -8,27 +8,22 @@ import { Button, SubmitButton } from "components/buttons";
 import { Field, Form } from "components/formik";
 import { Panel } from "components/panels/Panel";
 
-import { Step, StepType, Targets, Template } from "./action-chain-templates.types";
+import { Step, StepType, Template } from "./action-chain-templates.types";
 import { emptyFormStep, FormStep, mixesTransactionalModes, stepTypeLabels, toFormStep, toStep } from "./step-model";
 
 export type TemplateChanges = {
   label: string;
   steps: Step[];
-  systemIds: number[];
-  groupIds: number[];
 };
 
 type FormValues = {
   label: string;
   steps: FormStep[];
-  systemIds: number[];
-  groupIds: number[];
   newStepType: StepType;
 };
 
 type Props = {
   template?: Template;
-  targets: Targets;
   onSave: (changes: TemplateChanges) => Promise<unknown>;
   onCancel: () => void;
   onInvalid: (message: string) => void;
@@ -100,8 +95,6 @@ const TemplateEdit = (props: Props) => {
   const initialValues: FormValues = {
     label: props.template?.label ?? "",
     steps: props.template?.steps.map(toFormStep) ?? [],
-    systemIds: props.template?.systemIds ?? [],
-    groupIds: props.template?.groupIds ?? [],
     newStepType: "apply_states",
   };
 
@@ -113,12 +106,7 @@ const TemplateEdit = (props: Props) => {
       props.onInvalid((error as Error).message);
       return Promise.resolve();
     }
-    return props.onSave({
-      label: values.label,
-      steps,
-      systemIds: values.systemIds,
-      groupIds: values.groupIds,
-    });
+    return props.onSave({ label: values.label, steps });
   };
 
   return (
@@ -134,24 +122,6 @@ const TemplateEdit = (props: Props) => {
           <>
             <Panel headingLevel="h2" title={t("Template")}>
               <Field name="label" label={t("Label")} required />
-              <Field
-                name="systemIds"
-                label={t("Target systems")}
-                as={Field.Select}
-                isMulti
-                options={props.targets.systems.map((system) => ({ value: system.id, label: system.name }))}
-                placeholder={t("Search for systems...")}
-                emptyText={t("No Salt minions found")}
-              />
-              <Field
-                name="groupIds"
-                label={t("Target system groups")}
-                as={Field.Select}
-                isMulti
-                options={props.targets.groups.map((group) => ({ value: group.id, label: group.name }))}
-                placeholder={t("Search for system groups...")}
-                emptyText={t("No system groups found")}
-              />
             </Panel>
             {mixesTransactionalModes(values.steps) && (
               <div className="alert alert-warning" role="alert">

@@ -40,8 +40,6 @@ export type Template = {
   label: string;
   version: number;
   steps: Step[];
-  systemIds: number[];
-  groupIds: number[];
   modified: string;
   modifiedBy?: string;
 };

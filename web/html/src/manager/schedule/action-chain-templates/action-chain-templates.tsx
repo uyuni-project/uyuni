@@ -6,9 +6,9 @@
 
 import { useEffect, useState } from "react";
 
-import { AsyncButton, Button } from "components/buttons";
-import { DateTimePicker } from "components/datetime";
+import { Button, SubmitButton } from "components/buttons";
 import { DangerDialog } from "components/dialog/DangerDialog";
+import { Field, Form } from "components/formik";
 import { Panel } from "components/panels/Panel";
 import { TopPanel } from "components/panels/TopPanel";
 import { Column } from "components/table/Column";
@@ -16,6 +16,7 @@ import { Table } from "components/table/Table";
 import { MessagesContainer, showErrorToastr, showSuccessToastr } from "components/toastr/toastr";
 
 import { localizedMoment } from "utils";
+import { LocalizedMoment } from "utils/datetime";
 import Network, { JsonResult } from "utils/network";
 
 import { RunResult, Targets, Template } from "./action-chain-templates.types";
@@ -26,12 +27,22 @@ const ENDPOINT = "/rhn/manager/api/schedule/action-chain-templates";
 
 type View = { name: "list" } | { name: "edit"; template?: Template } | { name: "run"; template: Template };
 
-const RunTemplate = (props: { template: Template; onDone: () => void }) => {
-  const [earliest, setEarliest] = useState(localizedMoment());
+type RunValues = {
+  earliest: LocalizedMoment;
+  systemIds: number[];
+  groupIds: number[];
+};
+
+const RunTemplate = (props: { template: Template; targets: Targets; onDone: () => void }) => {
   const [result, setResult] = useState<RunResult | undefined>();
 
-  const run = () =>
-    Network.post(`${ENDPOINT}/${props.template.id}/run`, { earliest: earliest.toISOString() })
+  const run = (values: RunValues) =>
+    Network.post(`${ENDPOINT}/${props.template.id}/run`, {
+      earliest: values.earliest.toISOString(),
+      systemIds: values.systemIds,
+      groupIds: values.groupIds,
+      version: props.template.version,
+    })
       .then((response: JsonResult<RunResult>) => {
         setResult(response.data);
         if (response.data.actionChainId !== undefined) {
@@ -42,66 +53,88 @@ const RunTemplate = (props: { template: Template; onDone: () => void }) => {
       })
       .catch(Network.showResponseErrorToastr);
 
-  const hasTargets = props.template.systemIds.length > 0 || props.template.groupIds.length > 0;
-
   const reasonText = (reason: string) =>
     reason === "outside_maintenance_window"
       ? t("Outside of its maintenance window; see the system history")
       : t("Not a Salt minion");
 
+  const initialValues: RunValues = { earliest: localizedMoment(), systemIds: [], groupIds: [] };
+
   return (
     <Panel headingLevel="h2" title={t("Run {label}", { label: props.template.label })}>
-      {!hasTargets && (
-        <p className="text-warning">
-          {t("This template has no target systems or system groups. Edit the template to add targets.")}
-        </p>
-      )}
-      <div className="form-horizontal">
-        <div className="form-group">
-          <label className="col-md-3 control-label">{t("Earliest execution")}</label>
-          <div className="col-md-6">
-            <DateTimePicker value={earliest} onChange={setEarliest} />
-          </div>
-        </div>
-      </div>
-      {result && (
-        <div>
-          {result.actionChainId !== undefined && (
-            <p>
-              {t("The action chain runs on {count} systems. Its actions are listed under", {
-                count: result.scheduledSystems,
-              })}{" "}
-              <a href="/rhn/schedule/PendingActions.do">{t("Pending Actions")}</a>.
-            </p>
-          )}
-          {result.skippedSystems.length > 0 && (
-            <>
-              <p>{t("These systems were left out:")}</p>
-              <ul>
-                {result.skippedSystems.map((skipped) => (
-                  <li key={skipped.id}>
-                    <a href={`/rhn/systems/details/History.do?sid=${skipped.id}`}>{skipped.name}</a>:{" "}
-                    {reasonText(skipped.reason)}
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-        </div>
-      )}
-      <div className="clearfix">
-        <div className="btn-group pull-right">
-          <Button className="btn-default" text={t("Back")} handler={props.onDone} />
-          <AsyncButton
-            id="run-template"
-            className="btn-primary"
-            icon="fa-play"
-            text={t("Run")}
-            action={run}
-            disabled={!hasTargets}
-          />
-        </div>
-      </div>
+      <p>
+        {t(
+          "Running a template requires access to all chosen systems, including the current members of the chosen groups. To run a template regularly, create a recurring action on the system, system group or organization page."
+        )}
+      </p>
+      <ol>
+        {props.template.steps.map((step, index) => (
+          <li key={index}>{describeStep(step)}</li>
+        ))}
+      </ol>
+      {props.template.modifiedBy && <p>{t("Last modified by {user}", { user: props.template.modifiedBy })}</p>}
+      <Form initialValues={initialValues} onSubmit={run} labelClass="col-md-3" divClass="col-md-6">
+        {({ values, isSubmitting }) => (
+          <>
+            <Field name="earliest" label={t("Earliest execution")} as={Field.DateTimePicker} />
+            <Field
+              name="systemIds"
+              label={t("Systems")}
+              as={Field.Select}
+              isMulti
+              options={props.targets.systems.map((system) => ({ value: system.id, label: system.name }))}
+              placeholder={t("Search for systems...")}
+              emptyText={t("No Salt minions found")}
+            />
+            <Field
+              name="groupIds"
+              label={t("System groups")}
+              as={Field.Select}
+              isMulti
+              options={props.targets.groups.map((group) => ({ value: group.id, label: group.name }))}
+              placeholder={t("Search for system groups...")}
+              emptyText={t("No system groups found")}
+            />
+            {result && (
+              <div>
+                {result.actionChainId !== undefined && (
+                  <p>
+                    {t("The action chain runs on {count} systems. Its actions are listed under", {
+                      count: result.scheduledSystems,
+                    })}{" "}
+                    <a href="/rhn/schedule/PendingActions.do">{t("Pending Actions")}</a>.
+                  </p>
+                )}
+                {result.skippedSystems.length > 0 && (
+                  <>
+                    <p>{t("These systems were left out:")}</p>
+                    <ul>
+                      {result.skippedSystems.map((skipped) => (
+                        <li key={skipped.id}>
+                          <a href={`/rhn/systems/details/History.do?sid=${skipped.id}`}>{skipped.name}</a>:{" "}
+                          {reasonText(skipped.reason)}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </div>
+            )}
+            <div className="clearfix">
+              <div className="btn-group pull-right">
+                <Button className="btn-default" text={t("Back")} handler={props.onDone} />
+                <SubmitButton
+                  id="run-template"
+                  className="btn-primary"
+                  icon="fa-play"
+                  text={t("Run")}
+                  disabled={isSubmitting || (values.systemIds.length === 0 && values.groupIds.length === 0)}
+                />
+              </div>
+            </div>
+          </>
+        )}
+      </Form>
     </Panel>
   );
 };
@@ -141,12 +174,6 @@ const ActionChainTemplates = () => {
       })
       .catch(Network.showResponseErrorToastr);
 
-  const targetSummary = (template: Template) =>
-    t("{systems} systems, {groups} groups", {
-      systems: template.systemIds.length,
-      groups: template.groupIds.length,
-    });
-
   const createButton = view.name === "list" && (
     <div className="pull-right btn-group">
       <Button
@@ -164,7 +191,7 @@ const ActionChainTemplates = () => {
       <MessagesContainer />
       <p>
         {t(
-          "An action chain template is a reusable list of steps for a set of systems. Running it schedules a new action chain; the template stays unchanged. Changing, deleting and running a template requires access to all its target systems."
+          "An action chain template is a reusable list of steps. When you run it, you choose the systems and system groups; it schedules a new action chain and the template stays unchanged."
         )}
       </p>
       {view.name === "list" && (
@@ -187,7 +214,6 @@ const ActionChainTemplates = () => {
                 </ol>
               )}
             />
-            <Column columnKey="targets" header={t("Targets")} cell={targetSummary} />
             <Column
               columnKey="modified"
               header={t("Last Modified")}
@@ -242,13 +268,14 @@ const ActionChainTemplates = () => {
       {view.name === "edit" && (
         <TemplateEdit
           template={view.template}
-          targets={targets}
           onSave={(changes) => save(view.template, changes)}
           onCancel={() => setView({ name: "list" })}
           onInvalid={(message) => showErrorToastr(message)}
         />
       )}
-      {view.name === "run" && <RunTemplate template={view.template} onDone={() => setView({ name: "list" })} />}
+      {view.name === "run" && (
+        <RunTemplate template={view.template} targets={targets} onDone={() => setView({ name: "list" })} />
+      )}
     </TopPanel>
   );
 };

@@ -6,7 +6,7 @@
 
 import { Utils } from "utils/functions";
 import Network from "utils/network";
-import { click, render, screen, waitFor } from "utils/test-utils";
+import { click, render, screen, select, waitFor } from "utils/test-utils";
 
 import ActionChainTemplates from "./action-chain-templates";
 import { Targets, Template } from "./action-chain-templates.types";
@@ -18,8 +18,6 @@ const template: Template = {
   label: "patch web servers",
   version: 3,
   steps: [{ type: "highstate" }, { type: "reboot" }],
-  systemIds: [1000010000],
-  groupIds: [],
   modified: "2026-11-30T10:00:00Z",
   modifiedBy: "admin",
 };
@@ -43,10 +41,9 @@ describe("Action chain templates page", () => {
     await waitFor(() => expect(screen.getByText("patch web servers")).not.toBeNull());
     expect(screen.getByText("1. Apply highstate")).not.toBeNull();
     expect(screen.getByText("2. Reboot")).not.toBeNull();
-    expect(screen.getByText("1 systems, 0 groups")).not.toBeNull();
   });
 
-  test("runs a template with the chosen date", async () => {
+  test("runs a template on the chosen systems", async () => {
     const post = jest
       .spyOn(Network, "post")
       .mockReturnValue(ok({ actionChainId: 12, scheduledSystems: 1, skippedSystems: [] }));
@@ -54,25 +51,27 @@ describe("Action chain templates page", () => {
     await waitFor(() => expect(screen.getByText("patch web servers")).not.toBeNull());
 
     await click(screen.getByTitle("Run"));
+    await select(screen.getByLabelText("Systems"), "web1");
     await click(document.getElementById("run-template") as HTMLElement);
 
-    expect(post).toHaveBeenCalledWith(`${ENDPOINT}/7/run`, { earliest: expect.any(String) });
+    await waitFor(() =>
+      expect(post).toHaveBeenCalledWith(`${ENDPOINT}/7/run`, {
+        earliest: expect.any(String),
+        systemIds: [1000010000],
+        groupIds: [],
+        version: 3,
+      })
+    );
     await waitFor(() => expect(screen.getByText("Pending Actions")).not.toBeNull());
   });
 
-  test("cannot run a template without targets", async () => {
-    jest
-      .spyOn(Network, "get")
-      .mockImplementation((url: string) =>
-        ok(url.endsWith("/targets") ? targets : [{ ...template, systemIds: [], groupIds: [] }])
-      );
+  test("cannot run a template until a target is chosen", async () => {
     const post = jest.spyOn(Network, "post");
     render(<ActionChainTemplates />);
     await waitFor(() => expect(screen.getByText("patch web servers")).not.toBeNull());
 
     await click(screen.getByTitle("Run"));
 
-    expect(screen.getByText(/has no target systems or system groups/)).not.toBeNull();
     expect((document.getElementById("run-template") as HTMLButtonElement).disabled).toBe(true);
     expect(post).not.toHaveBeenCalled();
   });
@@ -103,8 +102,6 @@ describe("Action chain templates page", () => {
         version: 3,
         label: "patch web servers",
         steps: [{ type: "highstate" }, { type: "reboot" }],
-        systemIds: [1000010000],
-        groupIds: [],
       })
     );
   });
