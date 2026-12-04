@@ -13,6 +13,7 @@
 package com.redhat.rhn.frontend.xmlrpc.chaintemplate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -24,6 +25,7 @@ import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplate;
 import com.redhat.rhn.domain.server.ManagedServerGroup;
 import com.redhat.rhn.domain.server.MinionServer;
 import com.redhat.rhn.domain.server.MinionServerFactoryTest;
+import com.redhat.rhn.domain.server.ServerFactory;
 import com.redhat.rhn.frontend.xmlrpc.BaseHandlerTestCase;
 import com.redhat.rhn.frontend.xmlrpc.EntityExistsFaultException;
 import com.redhat.rhn.frontend.xmlrpc.EntityNotExistsFaultException;
@@ -43,6 +45,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Tests for {@link ActionChainTemplateHandler}.
@@ -76,8 +79,10 @@ public class ActionChainTemplateHandlerTest extends BaseHandlerTestCase {
         ManagedServerGroup group = ServerGroupTestUtils.createManaged(admin);
         List<Map<String, Object>> steps = allStepTypes();
 
-        int id = handler.create(admin, "my template", steps, List.of(minion.getId().intValue()),
-                List.of(group.getId().intValue()));
+        MinionServer member = MinionServerFactoryTest.createTestMinionServer(admin);
+        SystemManager.giveCapability(member.getId(), SystemManager.CAP_SCRIPT_RUN, 1L);
+        ServerFactory.addServerToGroup(member, group);
+        int id = handler.create(admin, "my template", steps);
         HibernateFactory.getSession().flush();
 
         ActionChainTemplate template = handler.getDetails(admin, id);
@@ -85,36 +90,26 @@ public class ActionChainTemplateHandlerTest extends BaseHandlerTestCase {
         assertEquals(List.of(template), handler.listTemplates(admin));
         Map<String, Object> serialized = serialize(template);
         assertEquals(steps, serialized.get("steps"));
-        assertEquals(List.of(minion.getId()), serialized.get("system_ids"));
-        assertEquals(List.of(group.getId()), serialized.get("group_ids"));
+        assertFalse(serialized.containsKey("system_ids"));
+        assertFalse(serialized.containsKey("group_ids"));
         assertEquals(admin.getLogin(), serialized.get("creator"));
 
-        Map<String, Object> result = handler.run(admin, id, new Date());
+        Map<String, Object> result = handler.run(admin, id, new Date(), List.of(minion.getId().intValue()),
+                List.of(group.getId().intValue()));
 
         assertTrue(result.containsKey("action_chain_id"));
-        assertEquals(List.of(minion.getId()), result.get("scheduled_system_ids"));
+        assertEquals(Set.of(minion.getId(), member.getId()),
+                Set.copyOf((List<?>) result.get("scheduled_system_ids")));
         assertEquals(List.of(), result.get("skipped_systems"));
     }
 
     @Test
-    public void testRunOnSystems() {
-        MinionServer other = MinionServerFactoryTest.createTestMinionServer(admin);
-        int id = handler.create(admin, "my template", List.of(Map.of("type", "reboot")),
-                List.of(minion.getId().intValue()), List.of());
-
-        Map<String, Object> result = handler.runOnSystems(admin, id, new Date(), List.of(other.getId().intValue()));
-
-        assertEquals(List.of(other.getId()), result.get("scheduled_system_ids"));
-    }
-
-    @Test
     public void testUpdateAndDelete() {
-        int id = handler.create(admin, "my template", List.of(Map.of("type", "reboot")), List.of(), List.of());
+        int id = handler.create(admin, "my template", List.of(Map.of("type", "reboot")));
         HibernateFactory.getSession().flush();
         int version = (int) handler.getDetails(admin, id).getVersion();
 
-        handler.update(admin, id, version, "renamed", List.of(Map.of("type", "highstate")),
-                List.of(minion.getId().intValue()), List.of());
+        handler.update(admin, id, version, "renamed", List.of(Map.of("type", "highstate")));
         HibernateFactory.getSession().flush();
 
         assertEquals("renamed", handler.getDetails(admin, id).getLabel());
@@ -126,19 +121,19 @@ public class ActionChainTemplateHandlerTest extends BaseHandlerTestCase {
     @Test
     public void testErrors() {
         List<Map<String, Object>> reboot = List.of(Map.of("type", "reboot"));
-        handler.create(admin, "taken", reboot, List.of(), List.of());
+        handler.create(admin, "taken", reboot);
 
-        assertThrows(EntityExistsFaultException.class, () -> handler.create(admin, "taken", reboot, List.of(),
-                List.of()));
+        assertThrows(EntityExistsFaultException.class, () -> handler.create(admin, "taken", reboot));
         assertThrows(EntityNotExistsFaultException.class, () -> handler.getDetails(admin, -1));
         assertThrows(InvalidArgsException.class, () -> handler.create(admin, "unknown type",
-                List.of(Map.of("type", "unknown")), List.of(), List.of()));
+                List.of(Map.of("type", "unknown"))));
         assertThrows(InvalidArgsException.class, () -> handler.create(admin, "no states",
-                List.of(Map.of("type", "apply_states")), List.of(), List.of()));
+                List.of(Map.of("type", "apply_states"))));
         assertThrows(InvalidArgsException.class, () -> handler.create(admin, "bad timeout",
                 List.of(Map.of("type", "script", "label", "l", "script", "#!/bin/sh", "username", "root",
-                        "groupname", "root", "timeout", "ten")), List.of(), List.of()));
-        assertThrows(PermissionCheckFailureException.class, () -> handler.create(regular, "no access", reboot,
+                        "groupname", "root", "timeout", "ten"))));
+        int id = handler.create(admin, "to run", reboot);
+        assertThrows(PermissionCheckFailureException.class, () -> handler.run(regular, id, new Date(),
                 List.of(minion.getId().intValue()), List.of()));
     }
 

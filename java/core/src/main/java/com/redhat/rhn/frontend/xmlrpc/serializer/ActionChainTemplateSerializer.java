@@ -13,17 +13,12 @@
 package com.redhat.rhn.frontend.xmlrpc.serializer;
 
 import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplate;
-import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplateTarget;
-import com.redhat.rhn.domain.server.Server;
-import com.redhat.rhn.domain.server.ServerGroup;
 import com.redhat.rhn.manager.action.chaintemplate.StepPayloadMapper;
 import com.redhat.rhn.manager.action.chaintemplate.StepPayloads;
 
 import com.suse.manager.api.ApiResponseSerializer;
 import com.suse.manager.api.SerializationBuilder;
 import com.suse.manager.api.SerializedApiResponse;
-
-import java.util.Objects;
 
 /**
  * Serializer for {@link ActionChainTemplate}.
@@ -42,8 +37,6 @@ import java.util.Objects;
  *       #prop("string", "type")
  *     #struct_end()
  *   #prop_array_end()
- *   #prop_array("system_ids", "int", "the target systems")
- *   #prop_array("group_ids", "int", "the target system groups")
  * #struct_end()
  */
 public class ActionChainTemplateSerializer extends ApiResponseSerializer<ActionChainTemplate> {
@@ -63,13 +56,7 @@ public class ActionChainTemplateSerializer extends ApiResponseSerializer<ActionC
                 .add("modified", src.getModified())
                 .add("steps", src.getSteps().stream()
                         .map(step -> StepPayloadMapper.toMap(StepPayloads.fromStep(step)))
-                        .toList())
-                .add("system_ids", src.getTargets().stream()
-                        .map(ActionChainTemplateTarget::getServer).filter(Objects::nonNull)
-                        .map(Server::getId).sorted().toList())
-                .add("group_ids", src.getTargets().stream()
-                        .map(ActionChainTemplateTarget::getGroup).filter(Objects::nonNull)
-                        .map(ServerGroup::getId).sorted().toList());
+                        .toList());
         if (src.getCreator() != null) {
             builder.add("creator", src.getCreator().getLogin());
         }

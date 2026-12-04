@@ -47,9 +47,9 @@ import jakarta.persistence.OptimisticLockException;
  *
  * @apidoc.namespace actionchaintemplate
  * @apidoc.doc Provides methods to manage reusable action chain templates. A template is shared within the
- * organization. Running it creates and schedules a new action chain for its target systems; the template
- * itself is not changed by a run. Creating, changing, deleting and running a template requires access to
- * all its target systems, including the current members of its target groups.
+ * organization. Running it creates and schedules a new action chain for the systems and system groups
+ * given at the run; the template itself is not changed by a run. Running a template requires access to all
+ * target systems, including the current members of the target groups.
  */
 public class ActionChainTemplateHandler extends BaseHandler {
 
@@ -110,8 +110,6 @@ public class ActionChainTemplateHandler extends BaseHandler {
      * @param loggedInUser the current user
      * @param label the label
      * @param steps the steps
-     * @param systemIds the target systems
-     * @param groupIds the target system groups
      * @return the template id
      *
      * @apidoc.doc Create an action chain template.
@@ -129,49 +127,42 @@ public class ActionChainTemplateHandler extends BaseHandler {
      *             transactional_update (boolean, optional)")
      *           #item_desc("reboot", "no additional keys")
      *           #item_desc("packages", "mode (string, installed, removed or latest), packages (array of struct
-     *             with name, arch, epoch (optional), version, release; for latest only name and arch
-     *             (optional), the salt package is not supported)")
+     *             with name (required), arch, epoch, version and release (all optional; epoch and
+     *             release need a version); for latest only name and arch (optional))")
      *         #options_end()
      *     #struct_end()
      *   #array_end()
-     * @apidoc.param #array_single_desc("int", "systemIds", "the target systems; they must be Salt minions")
-     * @apidoc.param #array_single_desc("int", "groupIds", "the target system groups")
      * @apidoc.returntype #param_desc("int", "id", "the id of the new template")
      */
-    public int create(User loggedInUser, String label, List<Map<String, Object>> steps, List<Integer> systemIds,
-                      List<Integer> groupIds) {
-        return translateErrors(() -> manager.create(loggedInUser, label, StepPayloadMapper.toPayloads(steps),
-                toLongs(systemIds), toLongs(groupIds))).getId().intValue();
+    public int create(User loggedInUser, String label, List<Map<String, Object>> steps) {
+        return translateErrors(() -> manager.create(loggedInUser, label, StepPayloadMapper.toPayloads(steps)))
+                .getId().intValue();
     }
 
     /**
-     * Replace label, steps and targets of an action chain template.
+     * Replace label and steps of an action chain template.
      *
      * @param loggedInUser the current user
      * @param templateId the template id
      * @param version the version the change is based on
      * @param label the label
      * @param steps the steps
-     * @param systemIds the target systems
-     * @param groupIds the target system groups
      * @return 1 on success
      *
-     * @apidoc.doc Replace label, steps and targets of an action chain template. Runs that were created
+     * @apidoc.doc Replace label and steps of an action chain template. Runs that were created
      * before are not changed. Fails if the template was changed since the given version was read.
      * @apidoc.param #session_key()
      * @apidoc.param #param("int", "templateId")
      * @apidoc.param #param_desc("int", "version", "the version returned by getDetails or listTemplates")
      * @apidoc.param #param_desc("string", "label", "unique in the organization, at most 200 characters")
      * @apidoc.param #array_single_desc("struct", "steps", "the steps, as described for create")
-     * @apidoc.param #array_single_desc("int", "systemIds", "the target systems; they must be Salt minions")
-     * @apidoc.param #array_single_desc("int", "groupIds", "the target system groups")
      * @apidoc.returntype #return_int_success()
      */
     public int update(User loggedInUser, Integer templateId, Integer version, String label,
-                      List<Map<String, Object>> steps, List<Integer> systemIds, List<Integer> groupIds) {
+                      List<Map<String, Object>> steps) {
         translateErrors(() -> {
             manager.update(loggedInUser, manager.lookup(loggedInUser, templateId), version, label,
-                    StepPayloadMapper.toPayloads(steps), toLongs(systemIds), toLongs(groupIds));
+                    StepPayloadMapper.toPayloads(steps));
             return null;
         });
         return 1;
@@ -200,20 +191,26 @@ public class ActionChainTemplateHandler extends BaseHandler {
     }
 
     /**
-     * Run an action chain template on its target systems.
+     * Run an action chain template on the given systems and system groups.
      *
      * @param loggedInUser the current user
      * @param templateId the template id
      * @param earliestOccurrence the earliest execution date
+     * @param systemIds the systems to run the template on
+     * @param groupIds the system groups to run the template on
      * @return the run result
      *
-     * @apidoc.doc Run an action chain template on its target systems: create a new action chain and schedule
-     * it. Systems outside of their maintenance window at the given date are left out of the run and get an
-     * entry in their history. If all systems are left out, no action chain is created. Fails if the template has
-     * no target systems.
+     * @apidoc.doc Run an action chain template on the given systems and system groups: create a new action
+     * chain and schedule it. The members of the groups are determined now. Systems outside of their
+     * maintenance window at the given date are left out of the run and get an entry in their history. If all
+     * systems are left out, no action chain is created. Fails if no system or group is given, if the groups
+     * have no systems, or if you cannot access all systems.
      * @apidoc.param #session_key()
      * @apidoc.param #param("int", "templateId")
      * @apidoc.param #param_desc("$date", "earliestOccurrence", "the earliest execution date")
+     * @apidoc.param #array_single_desc("int", "systemIds", "the systems; they must be Salt minions")
+     * @apidoc.param #array_single_desc("int", "groupIds", "the system groups; members that are not Salt
+     *   minions are skipped")
      * @apidoc.returntype #struct_begin("run result")
      *   #prop_desc("int", "action_chain_id", "the id of the new action chain, absent if no chain was created")
      *   #prop_array("scheduled_system_ids", "int", "the systems the chain runs on")
@@ -226,37 +223,12 @@ public class ActionChainTemplateHandler extends BaseHandler {
      *   #prop_array_end()
      * #struct_end()
      */
-    public Map<String, Object> run(User loggedInUser, Integer templateId, Date earliestOccurrence) {
-        return run(loggedInUser, templateId, earliestOccurrence, Optional.empty());
-    }
-
-    /**
-     * Run an action chain template on the given systems instead of its targets.
-     *
-     * @param loggedInUser the current user
-     * @param templateId the template id
-     * @param earliestOccurrence the earliest execution date
-     * @param systemIds the systems to run the template on
-     * @return the run result
-     *
-     * @apidoc.doc Run an action chain template on the given systems instead of its target systems. Otherwise
-     * like run.
-     * @apidoc.param #session_key()
-     * @apidoc.param #param("int", "templateId")
-     * @apidoc.param #param_desc("$date", "earliestOccurrence", "the earliest execution date")
-     * @apidoc.param #array_single_desc("int", "systemIds", "the systems; they must be Salt minions")
-     * @apidoc.returntype #struct_begin("run result, as for run")
-     * #struct_end()
-     */
-    public Map<String, Object> runOnSystems(User loggedInUser, Integer templateId, Date earliestOccurrence,
-                                            List<Integer> systemIds) {
-        return run(loggedInUser, templateId, earliestOccurrence, Optional.of(toLongs(systemIds)));
-    }
-
-    private Map<String, Object> run(User user, Integer templateId, Date earliest, Optional<Set<Long>> systemIds) {
+    public Map<String, Object> run(User loggedInUser, Integer templateId, Date earliestOccurrence,
+                                   List<Integer> systemIds, List<Integer> groupIds) {
         ActionChainTemplateRunResult result = translateErrors(() -> {
             try {
-                return manager.run(user, manager.lookup(user, templateId), earliest, systemIds);
+                return manager.run(loggedInUser, manager.lookup(loggedInUser, templateId), toLongs(systemIds),
+                        toLongs(groupIds), earliestOccurrence, Optional.empty());
             }
             catch (com.redhat.rhn.taskomatic.TaskomaticApiException e) {
                 throw new TaskomaticApiException(e.getMessage());
