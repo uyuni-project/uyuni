@@ -15,6 +15,7 @@ as the template before planning:
 - Java: `java/core/src/main/java/com/suse/manager/webui/controllers/account/` (`UserDetailsController`, `UserDetailsService`, `UserDetailsJson`, `UserDetailsRequest`), jade template under `java/core/src/main/resources/com/suse/manager/webui/controllers/account/templates/`, test `java/core/src/test/java/com/suse/manager/webui/controllers/account/UserDetailsControllerTest.java`
 - React: `web/html/src/manager/account/` (`index.ts`, `UserDetails/user-details{,.renderer,.types,.test}.ts*`), registered in `web/html/src/manager/index.ts`
 - Style references: `admin/handlers/ServerSettingsController.java`, `web/html/src/manager/admin/server-settings/`
+- Detail page + form page pair with redirect and flash message: `AddressesController`, `EditAddressController`, `EditAddressService`, `EditAddressRequest` and `web/html/src/manager/account/{Addresses,EditAddress}/` (form with `Select`/`Label` and conditional `required`)
 
 If a path above no longer exists, locate it with `grep -rl UserDetailsController java/core/src/main`.
 
