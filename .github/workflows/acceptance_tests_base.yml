@@ -149,6 +149,24 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-build-cache-uyuni-obs-to-maven-
 
+      - name: Cache ivy2
+        if: ${{ !inputs.skip_tests && needs.filters.outputs.require_acceptance_tests == 'true' }}
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 #v6.1.0
+        with:
+          path: ~/.ivy2/cache/
+          key: ${{ runner.os }}-build-cache-uyuni-ivy2-${{ hashFiles('**/java/buildconf/ivy/*.xml') }}
+          restore-keys: |
+            ${{ runner.os }}-build-cache-uyuni-ivy2-
+
+      - name: Cache local Maven repository
+        if: ${{ !inputs.skip_tests && needs.filters.outputs.require_acceptance_tests == 'true' }}
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 #v6.1.0
+        with:
+          path: ~/.m2/repository
+          key: ${{ runner.os }}-build-cache-maven-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            ${{ runner.os }}-build-cache-maven-
+
       # See https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching
       - name: Use cached NPM dependencies
         if: ${{ !inputs.skip_tests && needs.filters.outputs.require_acceptance_tests == 'true' }}
