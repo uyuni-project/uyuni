@@ -7,12 +7,15 @@ SPDX-License-Identifier: Apache-2.0
 # Devcontainers for Uyuni
 
 Two devcontainers with the same build toolchain (Java 17, Maven, Ant, Node 22,
-Python, the linters and the translation tools):
+Python, the linters and the translation tools), and one alternative with most
+of it:
 
 - [`sandbox`](sandbox/README.md): develop Uyuni in an isolated container,
   alone or with AI agents.
 - [`server`](server/README.md): try your code on a running Uyuni server. For
   people only, not for AI agents.
+- [`glaipnir`](glaipnir/README.md): run the AI agents in a microVM with
+  glaipnir, from a terminal.
 
 This page helps you choose, and gives the essentials of each one: use cases,
 features, prerequisites, how to run it, pros and cons, and what to do and not
@@ -24,27 +27,28 @@ to do. The README of each folder has the details.
 | --- | --- |
 | change the code, build it, run the unit tests and the linters | sandbox |
 | give a task to an AI agent: fix a bug, review a pull request, port a change, resolve translation conflicts | sandbox |
-| give an AI agent files to analyze, such as a supportconfig or logs | sandbox |
+| give an AI agent files to analyze, such as a supportconfig or logs | sandbox, or glaipnir |
 | run the Java tests | sandbox (test database on your host) or server (its own) |
 | see your change in the web UI, register a client, debug Tomcat or Taskomatic | server |
+| run AI agents behind a kernel of their own, without VS Code | glaipnir |
 | run the acceptance tests | none of them: they run in CI ([`testsuite/AGENTS.md`](../testsuite/AGENTS.md)) |
 
 ## At a glance
 
-| | sandbox | server |
-| --- | --- | --- |
-| For | developing, alone or with AI agents | trying your code on a running server |
-| AI agents | Claude Code on Bedrock; opencode 2 on Bedrock, another provider or Ollama | none |
-| Isolation | a container with a firewall, without privileges | none: privileged |
-| Network | the allowlisted domains | unrestricted |
-| What it can read of your accounts | a Bedrock directory of its own | what VS Code gives to any devcontainer |
-| Repository | your checkout, with `.git` read-only | your checkout |
-| Files to analyze | read-only in `/inputs` | no |
-| Who commits | you, on the host | you |
-| Editor | VS Code or a terminal | VS Code or a terminal |
-| Uyuni server | no | the stable release, with your code deployed |
-| Java tests | test database on your host | its own test database |
-| System | openSUSE Leap 16 | openSUSE Leap 16 |
+| | sandbox | server | glaipnir |
+| --- | --- | --- | --- |
+| For | developing, alone or with AI agents | trying your code on a running server | AI agents, from a terminal |
+| AI agents | Claude Code on Bedrock; opencode 2 on Bedrock, another provider or Ollama | none | Claude Code on Bedrock; opencode 1 on Bedrock or your providers |
+| Isolation | a container with a firewall, without privileges | none: privileged | a microVM, with a kernel of its own |
+| Network | the allowlisted domains | unrestricted | the internet, without your VPN |
+| What it can read of your accounts | a Bedrock directory of its own | what VS Code gives to any devcontainer | your `~/.aws`, and a copy of your Claude Code and opencode data |
+| Repository | your checkout, with `.git` read-only | your checkout | a clone that only the agents use |
+| Files to analyze | read-only in `/inputs` | no | read-only in `/inputs` |
+| Who commits | you, on the host | you | the agents, in the clone; you fetch |
+| Editor | VS Code or a terminal | VS Code or a terminal | a terminal |
+| Uyuni server | no | the stable release, with your code deployed | no |
+| Java tests | test database on your host | its own test database | no database |
+| System | openSUSE Leap 16 | openSUSE Leap 16 | openSUSE Tumbleweed |
 
 ## sandbox
 
@@ -271,10 +275,99 @@ java/scripts/maven/deploy.sh all --mode container -R -r
 - Don't expose it: `admin`/`admin` and the debug ports are for development.
 - Don't expect your schema changes on it.
 
+## glaipnir
+
+[glaipnir](https://github.com/val4oss/ai-agents-sandbox) runs AI agents with
+rootless podman in a microVM. `.devcontainer/glaipnir` runs it with Claude
+Code and opencode on Bedrock and most of the Uyuni toolchain, in a clone of
+your checkout. Details: [`glaipnir/README.md`](glaipnir/README.md).
+
+### Use cases
+
+- Run AI agents behind a kernel of their own, when you do not need VS Code.
+- Let the agents commit, in a clone that is not your checkout.
+
+### Features
+
+- A microVM: the agents run on a kernel of their own, not on the kernel of
+  your host.
+- Most of the Uyuni toolchain (no Ant, rpmlint, reuse or Ruby), installed in the
+  image of glaipnir at the first run.
+- Claude Code and opencode 1 on Bedrock, with the profile `bedrock` of
+  `~/.aws`; without it, opencode on the providers of your opencode
+  configuration.
+- The files you give the agents, read-only in `/inputs`.
+- A clone that only the agents use, created by the script: you fetch their
+  commits, and sign them in your checkout.
+- The configuration of glaipnir comes from your checkout, where the agents
+  cannot change it.
+
+### Prerequisites
+
+- glaipnir (OBS project `home:vlefebvre`), podman, passt, and crun with
+  libkrun 1.18 or later and libkrunfw 5 or later.
+- KVM, with your user in the `kvm` group.
+- For Claude Code, the Bedrock profile `bedrock` in `~/.aws`; without it,
+  opencode with the providers you set up for it on your host.
+- Disk for the image of glaipnir and for a second clone of the repository.
+
+### How to run
+
+From your checkout:
+
+```bash
+.devcontainer/glaipnir/run
+```
+
+The first time, the script creates `<checkout>-glaipnir` and builds the image.
+Then glaipnir opens a shell in the clone, where you start `claude` or
+`opencode`. To bring the commits into your checkout, see
+[Bring the work back](glaipnir/README.md#bring-the-work-back).
+
+### Pros
+
+- The strongest wall between the agents and the kernel of your host.
+- No VS Code, so none of its channels to the host.
+- Your checkout is never mounted, and the agents can commit.
+
+### Cons
+
+- The agents reach the whole internet (but not your VPN).
+- They can read every profile of `~/.aws`, and a copy of your Claude Code and opencode
+  configuration and data, with the logins and the sessions of all your
+  projects.
+- A terminal only, no test database, and a toolchain on Tumbleweed rather
+  than Leap.
+- A second clone: you fetch from it, and delete it to start again.
+- glaipnir shares its image, its container and the copies of the agent data
+  between all your projects.
+
+### Do
+
+- Run the script of your checkout.
+- Fetch the commits, review them with `git log -p`, and cherry-pick them,
+  which signs them.
+- Build the image again when `glaipnir.conf` changes.
+- Keep only the profiles you can share with the agents in `~/.aws`.
+- Keep files in `~/uyuni-inputs` only while you need them: nothing limits
+  where an agent can send them.
+
+### Don't
+
+- Don't run git in the clone on your host, don't open it in an editor, and
+  don't enter it with a shell whose prompt runs git: git would run what the
+  agents wrote in its `.git`.
+- Don't run the script of the clone: the agents can change it, and its
+  configuration.
+- Don't run plain `glaipnir` in a checkout an agent worked on: it reads the
+  `.glaipnir.conf` there, where an agent can add directories and commands of
+  your host.
+
 ## Shared by all
 
 - The toolchain is the `toolchain` stage of
-  [`sandbox/Containerfile`](sandbox/Containerfile).
+  [`sandbox/Containerfile`](sandbox/Containerfile); glaipnir installs most of
+  these tools from `glaipnir/glaipnir.conf` (no Ant, rpmlint, reuse or Ruby).
 - The "pre-built devcontainer" workflow publishes
   `ghcr.io/uyuni-project/uyuni/devcontainer-sandbox` and `devcontainer-server`.
   The sandbox is built on your machine with the first as a cache; the server
@@ -283,7 +376,8 @@ java/scripts/maven/deploy.sh all --mode container -R -r
   repository, not the ones for Docker and Kubernetes; the sandbox adds Claude
   Code and opencode, the server Container Tools.
 - The files you give the agents go in `~/uyuni-inputs` (`UYUNI_INPUTS` names
-  another directory): the sandbox mounts it read-only at `/inputs`.
+  another directory): the sandbox and glaipnir mount it read-only at
+  `/inputs`.
 - GitHub Codespaces: the sandbox refuses to start there; the server is not
   tested.
 

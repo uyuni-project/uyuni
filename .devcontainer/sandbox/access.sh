@@ -197,6 +197,11 @@ check_workspace() {
             pass "$dir is read-only"
         fi
     done
+    # glaipnir reads it from the workspace, which the agents can write: host
+    # directories and host commands for the next run. Uyuni passes
+    # .devcontainer/glaipnir/glaipnir.conf instead.
+    [ ! -e "$workspace/.glaipnir.conf" ] ||
+        info "$workspace/.glaipnir.conf exists: check who wrote it before running glaipnir here"
 }
 
 check_secrets() {
