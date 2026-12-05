@@ -1,0 +1,193 @@
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Built with .devcontainer/ as context, so that the stages can use files of the other folders.
+FROM registry.opensuse.org/opensuse/leap:16.0 AS toolchain
+
+# The Python modules line is what the Python unit tests import, one of which
+# needs the ja_JP locale; uyuni-stable only provides python313-urlgrabber.
+RUN zypper -n addrepo "https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Utils/openSUSE_Leap_16.0/" uyuni-utils && \
+    zypper -n addrepo --priority 150 "https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Stable/openSUSE_Leap_16.0/" uyuni-stable && \
+    zypper -n --gpg-auto-import-keys refresh && \
+    zypper -n install --no-recommends \
+        bash-completion curl expect fd gawk git git-lfs glibc-locale-base iputils less make man neovim openssh-clients procps ripgrep rsync sudo tar unzip vim wget which \
+        cpio gettext-tools intltool perl-XML-Parser \
+        java-17-openjdk-devel maven obs-to-maven ant ant-junit ant-junit5 apache-ivy servletapi5 \
+        nodejs22 npm22 \
+        python3 python3-pip python3-PyYAML python3-setuptools python313-black python313-pylint python313-pytest python313-uv \
+        libsolv-tools python3-libmodulemd python313-configobj python313-defusedxml python313-gobject python313-M2Crypto python313-pycurl python313-pyOpenSSL python313-python-dateutil python313-python-debian python313-requests python313-rpm python313-solv python313-urlgrabber \
+        postgresql rpmlint ruby ruby-devel ShellCheck && \
+    zypper -n install --no-recommends glibc-i18ndata && \
+    localedef -i ja_JP -f EUC-JP ja_JP && \
+    zypper -n remove glibc-i18ndata && \
+    zypper -n clean -a
+
+# reuse is not packaged for Leap 16; CI uses reuse 5 (fsfe/reuse-action v5)
+RUN python3 -m venv /opt/reuse && \
+    /opt/reuse/bin/pip install --no-cache-dir "reuse>=5,<6" && \
+    ln -s /opt/reuse/bin/reuse /usr/local/bin/reuse
+
+# The user of VS Code and of the agents in the devcontainers
+RUN groupadd --gid 1000 node && \
+    useradd --uid 1000 --gid node --create-home --shell /bin/bash node
+
+# Node drops a connection that takes over 250 ms for the next address, and on
+# Docker IPv6 networks without an IPv6 uplink the IPv6 ones hang (npm fails
+# with ETIMEDOUT on slow networks): connect to the first IPv4 address instead
+ENV NODE_OPTIONS="--dns-result-order=ipv4first --no-network-family-autoselection"
+
+ENV JAVA_HOME="/usr/lib64/jvm/java-17-openjdk" \
+    ANT_HOME="/usr/share/ant" \
+    LANG="en_US.UTF-8" \
+    LC_ALL="en_US.UTF-8"
+
+# A full Uyuni development server, for people, not for AI agents (see
+# .devcontainer/server): systemd as PID 1, podman, and the mgradm of the
+# stable release, which installs the stable server at the first start
+FROM toolchain AS server
+
+RUN zypper -n addrepo "https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Stable:/ContainerUtils/openSUSE_Leap_16.0/" uyuni-tools && \
+    zypper -n --gpg-auto-import-keys refresh && \
+    zypper -n install --no-recommends docker hostname iproute2 libxml2-tools mgradm mgrctl podman shadow systemd && \
+    zypper -n clean -a
+
+COPY --chown=root:root "server/root" "/"
+COPY --chmod=0555 "sandbox/initialize.sh" "/usr/local/lib/uyuni/initialize.sh"
+
+RUN cd /usr/lib/systemd/system/sysinit.target.wants && \
+    find . -mindepth 1 -not -name "systemd-tmpfiles-setup.service" -delete && \
+    rm -f /usr/lib/systemd/system/multi-user.target.wants/* \
+      /etc/systemd/system/*.wants/* \
+      /usr/lib/systemd/system/local-fs.target.wants/* \
+      /usr/lib/systemd/system/sockets.target.wants/*udev* \
+      /usr/lib/systemd/system/sockets.target.wants/*initctl* \
+      /usr/lib/systemd/system/basic.target.wants/* \
+      /usr/lib/systemd/system/anaconda.target.wants/* && \
+    echo "node ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/node && \
+    chmod 0440 /etc/sudoers.d/node && \
+    chmod +x /etc/update-motd.d/* && \
+    echo "if [ -x /etc/update-motd.d/00-header ]; then /etc/update-motd.d/00-header; fi" >> /etc/bash.bashrc.local && \
+    install --directory --owner=node --group=node /home/node/.m2
+
+VOLUME [ "/sys/fs/cgroup" ]
+CMD ["/usr/lib/systemd/systemd"]
+
+# The sandbox for AI agents
+FROM toolchain AS sandbox
+
+ARG TARGETARCH
+ARG SANDBOX_CLAUDE_CODE_VERSION=latest
+ARG SANDBOX_OPENCODE_VERSION=latest
+ARG SANDBOX_TRUFFLEHOG_VERSION=latest
+
+ENV NPM_CONFIG_PREFIX="/usr/local/share/npm-global" \
+    PATH="/usr/local/share/npm-global/bin:/home/node/.local/bin:${PATH}" \
+    HISTFILE="/commandhistory/.bash_history"
+
+USER root
+
+# Without gpg, VS Code does not forward the GPG agent of the host
+RUN zypper -n install --no-recommends bind-utils dnsmasq gh iproute2 ipset iptables jq && \
+    zypper -n clean -a && \
+    if rpm -q gpg2 >/dev/null; then rpm --erase --nodeps gpg2; fi
+
+# wlc, the Weblate client of the translations skill; the key is optional
+RUN python3 -m venv /opt/wlc && \
+    /opt/wlc/bin/pip install --no-cache-dir "wlc>=3,<4" && \
+    ln -s /opt/wlc/bin/wlc /usr/local/bin/wlc
+
+# Installed as root, so that node cannot change them
+RUN npm install --global \
+        "@anthropic-ai/claude-code@${SANDBOX_CLAUDE_CODE_VERSION}" \
+        "@opencode/cli@${SANDBOX_OPENCODE_VERSION}" && \
+    npm cache clean --force && \
+    version=${SANDBOX_TRUFFLEHOG_VERSION} && \
+    if [ "$version" = latest ]; then \
+      version=$(curl -fsSL https://api.github.com/repos/trufflesecurity/trufflehog/releases/latest | jq -r '.tag_name' | sed 's/^v//'); \
+    fi && \
+    curl -fsSL "https://github.com/trufflesecurity/trufflehog/releases/download/v${version}/trufflehog_${version}_linux_${TARGETARCH}.tar.gz" | \
+      tar xz --no-same-owner -C /usr/local/bin trufflehog
+
+# Claude Code and opencode use Amazon Bedrock with the AWS profile "bedrock".
+# The defaults are the settings "bedrock claude" of SUSE/bedrock-toolkit
+# prints. The settings and the rules of the sandbox are root-owned: Claude Code
+# reads them from /etc/claude-code, opencode 2 from its system configuration.
+ARG SANDBOX_AWS_REGION=eu-central-1
+ARG SANDBOX_CLAUDE_MODEL=eu.anthropic.claude-sonnet-5-5
+ARG SANDBOX_CLAUDE_OPUS_MODEL=eu.anthropic.claude-opus-5-5
+ARG SANDBOX_CLAUDE_HAIKU_MODEL=eu.anthropic.claude-haiku-5-5
+# Without Bedrock, opencode can use other providers: SANDBOX_OPENCODE_PROVIDERS
+# lists the ones it may use ("*" for all), SANDBOX_OLLAMA_MODELS declares models
+# of an Ollama on the host, and SANDBOX_OPENCODE_MODEL picks the default model
+ARG SANDBOX_OPENCODE_PROVIDERS=amazon-bedrock
+ARG SANDBOX_OPENCODE_MODEL=
+ARG SANDBOX_OLLAMA_MODELS=
+COPY "sandbox/settings" "/tmp/settings"
+COPY --chmod=0444 "sandbox/SANDBOX.md" "/usr/local/share/sandbox/SANDBOX.md"
+RUN mkdir --parents /etc/claude-code /etc/opencode && \
+    jq --arg region "${SANDBOX_AWS_REGION}" --arg sonnet "${SANDBOX_CLAUDE_MODEL}" \
+      --arg opus "${SANDBOX_CLAUDE_OPUS_MODEL}" --arg haiku "${SANDBOX_CLAUDE_HAIKU_MODEL}" \
+      --rawfile secrets /tmp/settings/secret-paths \
+      '($secrets | split("\n") | map(select(. != "" and (startswith("#") | not)))) as $paths | \
+       .env += {AWS_REGION: $region, ANTHROPIC_MODEL: $sonnet, ANTHROPIC_DEFAULT_SONNET_MODEL: $sonnet, \
+         ANTHROPIC_DEFAULT_OPUS_MODEL: $opus, ANTHROPIC_DEFAULT_HAIKU_MODEL: $haiku} | \
+       .permissions.deny = [$paths[] as $path | ("Read", "Edit", "Write") | "\(.)(\($path))"]' \
+      /tmp/settings/claude-code.json > /etc/claude-code/managed-settings.json && \
+    jq --arg region "${SANDBOX_AWS_REGION}" --arg sonnet "${SANDBOX_CLAUDE_MODEL}" \
+      --arg providers "${SANDBOX_OPENCODE_PROVIDERS}" --arg model "${SANDBOX_OPENCODE_MODEL}" \
+      --arg ollama "${SANDBOX_OLLAMA_MODELS}" --rawfile secrets /tmp/settings/secret-paths \
+      '($secrets | split("\n") | map(select(. != "" and (startswith("#") | not)))) as $paths | \
+       ($ollama | split(",") | map(select(. != ""))) as $ollama_models | \
+       (($providers | split(",") | map(select(. != ""))) + \
+         (if $ollama_models == [] then [] else ["ollama"] end)) as $allowed | \
+       .providers["amazon-bedrock"].settings.region = $region | \
+       .providers["amazon-bedrock"].models["claude-sonnet"].modelID = $sonnet | \
+       if $ollama_models == [] then . else \
+         .providers.ollama = {name: "Ollama", package: "@ai-sdk/openai-compatible", \
+           settings: {baseURL: "http://host.containers.internal:11434/v1"}, \
+           models: ($ollama_models | map({(.): {modelID: ., name: (. + " (Ollama)")}}) | add)} end | \
+       .policies = (if ($allowed | index("*")) then [] else \
+         [{action: "provider.use", resource: "*", effect: "deny"}] + \
+         ($allowed | unique | map({action: "provider.use", resource: ., effect: "allow"})) end) | \
+       .permissions += [("read", "edit", "glob", "grep", "list") as $action | $paths[] | \
+         {action: $action, resource: ., effect: "deny"}] | \
+       .model = (if $model != "" then $model \
+         elif $ollama_models != [] then "ollama/" + $ollama_models[0] else .model end)' \
+      /tmp/settings/opencode.json > /etc/opencode/opencode.json && \
+    ln --symbolic /usr/local/share/sandbox/SANDBOX.md /etc/claude-code/CLAUDE.md && \
+    chmod 0444 /etc/claude-code/managed-settings.json /etc/opencode/opencode.json && \
+    rm --recursive /tmp/settings
+
+# The firewall, set up by root when the container starts (sandbox-start). node
+# has no sudo, and no-new-privileges (devcontainer.json) keeps it from root.
+COPY --chmod=0440 "sandbox/sudoers" "/etc/sudoers"
+COPY --chmod=0500 "sandbox/sandbox-start" "/usr/local/sbin/sandbox-start"
+COPY --chmod=0500 "sandbox/init-firewall.sh" "/usr/local/sbin/init-firewall"
+COPY --chmod=0555 "sandbox/access.sh" "/usr/local/bin/access.sh"
+COPY --chmod=0444 "sandbox/allowlist" "/usr/local/share/sandbox/allowlist"
+COPY --chmod=0444 "sandbox/trufflehog-exclude" "/usr/local/share/sandbox/trufflehog-exclude"
+# COPY --chmod gives its mode to the directory it creates too
+RUN visudo --check && \
+    chmod 0755 /usr/local/share/sandbox && \
+    printf '%s\n' "bedrock-runtime.${SANDBOX_AWS_REGION}.amazonaws.com" "bedrock.${SANDBOX_AWS_REGION}.amazonaws.com" \
+      >> /usr/local/share/sandbox/allowlist
+
+# First start: the Maven and npm dependencies
+COPY --chmod=0555 "sandbox/initialize.sh" "/usr/local/lib/uyuni/initialize.sh"
+COPY --chmod=0555 "sandbox/first-start.sh" "/usr/local/bin/first-start.sh"
+
+# The PATH profile script is needed because /etc/profile resets PATH in login
+# shells, and VS Code reads its environment from one
+RUN mkdir --parents /commandhistory && \
+    touch /commandhistory/.bash_history && \
+    chown --recursive node:node /commandhistory && \
+    echo 'export PATH="/usr/local/share/npm-global/bin:${PATH}"' > /etc/profile.d/npm-global.sh
+
+# Owned by node, so that the volumes mounted here are too
+USER node
+RUN mkdir --parents /home/node/.claude /home/node/.opencode /home/node/.local/share/opencode /home/node/.m2 /home/node/.sonarlint
+WORKDIR /home/node
+
+USER root
+CMD ["/usr/local/sbin/sandbox-start"]

@@ -52,6 +52,9 @@ functional change, so the functional diff stays reviewable. Two ways:
    otherwise tell the user which hunks are formatting-only. A fixup/rebase
    on the user's side is also fine if the code was already committed.
 
+In the sandbox devcontainer, where git is read-only, use the first way and
+hand over the formatting commit before the change.
+
 Check the result with `git diff` before handing over: the formatting change
 must contain no functional changes, and the functional change must be
 already Black-clean (a second run of the script changes nothing).

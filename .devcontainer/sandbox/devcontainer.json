@@ -1,0 +1,154 @@
+{
+  "name": "Uyuni Sandbox",
+  "build": {
+    "dockerfile": "Containerfile",
+    "context": "..",
+    "target": "sandbox",
+    // Published by the "pre-built devcontainer" workflow: with docker, only the
+    // layers whose build options differ are built locally (podman ignores it)
+    "cacheFrom": "ghcr.io/uyuni-project/uyuni/devcontainer-sandbox",
+    "args": {
+      "SANDBOX_CLAUDE_CODE_VERSION": "${localEnv:SANDBOX_CLAUDE_CODE_VERSION:latest}",
+      "SANDBOX_OPENCODE_VERSION": "${localEnv:SANDBOX_OPENCODE_VERSION:latest}",
+      "SANDBOX_TRUFFLEHOG_VERSION": "${localEnv:SANDBOX_TRUFFLEHOG_VERSION:latest}",
+      "SANDBOX_AWS_REGION": "${localEnv:SANDBOX_AWS_REGION:eu-central-1}",
+      "SANDBOX_CLAUDE_MODEL": "${localEnv:SANDBOX_CLAUDE_MODEL:eu.anthropic.claude-sonnet-5-5}",
+      "SANDBOX_CLAUDE_OPUS_MODEL": "${localEnv:SANDBOX_CLAUDE_OPUS_MODEL:eu.anthropic.claude-opus-5-5}",
+      "SANDBOX_CLAUDE_HAIKU_MODEL": "${localEnv:SANDBOX_CLAUDE_HAIKU_MODEL:eu.anthropic.claude-haiku-5-5}",
+      "SANDBOX_OPENCODE_PROVIDERS": "${localEnv:SANDBOX_OPENCODE_PROVIDERS:amazon-bedrock}",
+      "SANDBOX_OPENCODE_MODEL": "${localEnv:SANDBOX_OPENCODE_MODEL}",
+      "SANDBOX_OLLAMA_MODELS": "${localEnv:SANDBOX_OLLAMA_MODELS}"
+    }
+  },
+  // Creates the Bedrock and inputs directories, and links them and the
+  // repository for the mounts below
+  "initializeCommand": ["bash", "${localWorkspaceFolder}/.devcontainer/sandbox/prepare-host.sh", "${localWorkspaceFolder}"],
+  // Root keeps only what sandbox-start needs (NET_ADMIN and NET_RAW for the
+  // firewall, FOWNER to remove the SSH agent sockets of VS Code);
+  // no-new-privileges keeps node from ever getting root, sudo included
+  "runArgs": [
+    "--add-host=host.containers.internal:host-gateway",
+    "--cap-drop=ALL",
+    "--cap-add=NET_ADMIN",
+    "--cap-add=NET_RAW",
+    "--cap-add=FOWNER",
+    "--security-opt=no-new-privileges",
+    "--pids-limit=8192"
+  ],
+  // The command of the image (sandbox-start) sets up the firewall as root
+  "overrideCommand": false,
+  "init": true,
+  // The policy of the firewall, applied when the container starts (README.md)
+  "containerEnv": {
+    "SANDBOX_ALLOW_INTERNET": "${localEnv:SANDBOX_ALLOW_INTERNET:false}",
+    "SANDBOX_ALLOW_DOMAINS": "${localEnv:SANDBOX_ALLOW_DOMAINS}",
+    "SANDBOX_HOST_PORTS": "${localEnv:SANDBOX_HOST_PORTS:5432}",
+    "SANDBOX_ALLOW_NETWORKS": "${localEnv:SANDBOX_ALLOW_NETWORKS}",
+    // Replaces the one of the image: keep its network options (Containerfile)
+    "NODE_OPTIONS": "--max-old-space-size=4096 --dns-result-order=ipv4first --no-network-family-autoselection",
+    "OPENCODE_CONFIG_DIR": "/home/node/.opencode",
+    // Where wlc finds the Weblate server and the key, if there is one (README.md)
+    "WLC_URL": "https://l10n.opensuse.org/api/",
+    "XDG_CONFIG_DIRS": "/etc/xdg:/home/node/.weblate",
+    // For the repositories cloned in the container: there are no keys or
+    // credentials, so do not sign, do not use the credential helpers editors
+    // forward, and fetch GitHub over HTTPS
+    "GIT_CONFIG_COUNT": "5",
+    "GIT_CONFIG_KEY_0": "commit.gpgSign",
+    "GIT_CONFIG_VALUE_0": "false",
+    "GIT_CONFIG_KEY_1": "tag.gpgSign",
+    "GIT_CONFIG_VALUE_1": "false",
+    "GIT_CONFIG_KEY_2": "credential.helper",
+    "GIT_CONFIG_VALUE_2": "",
+    "GIT_CONFIG_KEY_3": "url.https://github.com/.insteadOf",
+    "GIT_CONFIG_VALUE_3": "git@github.com:",
+    "GIT_CONFIG_KEY_4": "url.https://github.com/.insteadOf",
+    "GIT_CONFIG_VALUE_4": "ssh://git@github.com/"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code",
+        "sst-dev.opencode",
+        "vscjava.vscode-java-pack",
+        "shengchen.vscode-checkstyle",
+        "samuel-weinhardt.vscode-jsp-lang",
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.black-formatter",
+        "ms-python.pylint",
+        "bscan.perlnavigator",
+        "timonwong.shellcheck",
+        "ms-ossdata.vscode-pgsql",
+        "redhat.vscode-yaml",
+        "redhat.vscode-xml",
+        "korekontrol.saltstack",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "sonarsource.sonarlint-vscode",
+        "ian-h-chamberlain.rpm-specfile",
+        "lslezak.rpm-changes",
+        "coolbear.systemd-unit-file",
+        "mrorz.language-gettext",
+        "DavidAnson.vscode-markdownlint",
+        "CucumberOpen.cucumber-official",
+        "shopify.ruby-lsp"
+      ],
+      "settings": {
+        // Black and Pylint of the image, as python/linting/lint.sh -l runs them
+        "python.defaultInterpreterPath": "/usr/bin/python3",
+        "black-formatter.importStrategy": "fromEnvironment",
+        "pylint.importStrategy": "fromEnvironment",
+        // No git credentials from the editor in the terminals of the agents
+        "git.terminalAuthentication": false,
+        "github.gitAuthentication": false,
+        "files.watcherExclude": { "**/.worktrees/**": true },
+        "search.exclude": { "**/.worktrees": true },
+        "java.import.exclusions": [
+          "**/node_modules/**",
+          "**/.metadata/**",
+          "**/archetype-resources/**",
+          "**/META-INF/maven/**",
+          "**/.worktrees/**"
+        ]
+      }
+    }
+  },
+  // The container command runs as root, everything else as node
+  "containerUser": "root",
+  "remoteUser": "node",
+  "remoteEnv": {
+    "SSH_AUTH_SOCK": ""
+  },
+  "mounts": [
+    "source=uyuni-sandbox-bashhistory,target=/commandhistory,type=volume",
+    "source=uyuni-sandbox-claude-code-config,target=/home/node/.claude,type=volume",
+    "source=uyuni-sandbox-opencode-config,target=/home/node/.opencode,type=volume",
+    // The sessions and the sign-ins of opencode
+    "source=uyuni-sandbox-opencode-data,target=/home/node/.local/share/opencode,type=volume",
+    "source=uyuni-sandbox-m2,target=/home/node/.m2,type=volume",
+    "source=uyuni-sandbox-sonarlint,target=/home/node/.sonarlint,type=volume",
+    "source=${localEnv:HOME}/.config/uyuni-sandbox/bedrock/.aws,target=/home/node/.aws,type=bind,readonly",
+    // The Weblate key of the user, empty when there is none (README.md)
+    "source=${localEnv:HOME}/.config/uyuni-sandbox/weblate,target=/home/node/.weblate,type=bind,readonly",
+    // The files the user gives the agents (README.md)
+    "source=${localEnv:HOME}/.cache/uyuni-sandbox/workspaces${localWorkspaceFolder}/inputs,target=/inputs,type=bind,readonly",
+    // The AWS sign-in endpoints of the Bedrock profile, for the firewall (prepare-host.sh)
+    "source=${localEnv:HOME}/.cache/uyuni-sandbox/workspaces${localWorkspaceFolder}/aws-domains,target=/var/lib/sandbox/aws-domains,type=bind,readonly",
+    // Read-only, because git on the host runs what it finds in the repository,
+    // and the next rebuild runs .devcontainer; none of it shows in a diff. The
+    // repository is also the one of a linked worktree (see prepare-host.sh)
+    "source=${localEnv:HOME}/.cache/uyuni-sandbox/workspaces${localWorkspaceFolder}/dotgit,target=${containerWorkspaceFolder}/.git,type=bind,readonly",
+    "source=${localEnv:HOME}/.cache/uyuni-sandbox/workspaces${localWorkspaceFolder}/repository,target=/var/lib/sandbox/git,type=bind,readonly",
+    "source=${localWorkspaceFolder}/.devcontainer,target=${containerWorkspaceFolder}/.devcontainer,type=bind,readonly"
+  ],
+  // At the host path, so that the worktrees created on the host work here too
+  "workspaceMount": "source=${localWorkspaceFolder},target=${localWorkspaceFolder},type=bind,consistency=delegated",
+  "workspaceFolder": "${localWorkspaceFolder}",
+  "postStartCommand": [
+    "bash",
+    "-c",
+    "/usr/local/bin/access.sh ${containerWorkspaceFolder} && /usr/local/bin/first-start.sh ${containerWorkspaceFolder}"
+  ],
+  "waitFor": "postStartCommand"
+}
