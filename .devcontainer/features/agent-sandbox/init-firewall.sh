@@ -5,7 +5,8 @@
 # SPDX-License-Identifier: Apache-2.0
 
 # Firewall and DNS resolver of the sandbox, set up as root by sandbox-start. The
-# policy comes from containerEnv in devcontainer.json:
+# policy comes from containerEnv in devcontainer.json; the allowlist is the one
+# of the Feature plus the files of /etc/agent-sandbox/allowlist.d:
 #   SANDBOX_ALLOW_INTERNET  false: only the allowlisted domains; true: the internet
 #   SANDBOX_ALLOW_DOMAINS   more domains to allow, separated by commas
 #   SANDBOX_HOST_PORTS      ports of the host to allow, separated by commas
@@ -17,7 +18,7 @@ set -euo pipefail
 
 allow_internet=${SANDBOX_ALLOW_INTERNET:-false}
 allow_domains=${SANDBOX_ALLOW_DOMAINS:-}
-host_ports=${SANDBOX_HOST_PORTS-5432}
+host_ports=${SANDBOX_HOST_PORTS:-}
 allow_networks=${SANDBOX_ALLOW_NETWORKS:-}
 
 error() {
@@ -57,7 +58,8 @@ ipset flush sandbox-allowed
     if [ "$allow_internet" = false ]; then
         echo "address=/#/"
         {
-            grep -v -E '^\s*(#|$)' /usr/local/share/sandbox/allowlist
+            cat /usr/local/share/sandbox/allowlist /etc/agent-sandbox/allowlist.d/* 2>/dev/null |
+                grep -v -E '^\s*(#|$)' || true
             tr ',' '\n' <<< "$allow_domains"
         } |
             sed '/^$/d' | sort -u | while read -r name; do

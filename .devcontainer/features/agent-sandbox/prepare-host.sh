@@ -5,7 +5,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 # Runs on the host before the container starts (initializeCommand) and prepares
-# the mounts of devcontainer.json in ~/.cache/uyuni-sandbox.
+# the mounts of the Feature in ~/.cache/uyuni-sandbox.
 # It never runs git on the workspace: git runs what it finds in the repository.
 #
 # In a linked worktree, .git is a file that points to the repository outside the

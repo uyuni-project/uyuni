@@ -4,22 +4,14 @@
 
 # Domains the agents reach by default (SANDBOX_ALLOW_INTERNET=false), with
 # their subdomains; SANDBOX_ALLOW_DOMAINS adds more without a rebuild. The
-# domains of the AI provider are not here: add them there (README.md).
+# files of /etc/agent-sandbox/allowlist.d, which the repository adds, come on
+# top. The domains of the AI provider are not here: add them there.
 # Each domain is also a way out for data: add only what the work needs.
 
-# Maven Central and the openSUSE repository metadata of obs-to-maven. The RPMs
-# themselves come from the mirror download.opensuse.org picks: add it to
-# SANDBOX_ALLOW_DOMAINS, or start once with SANDBOX_ALLOW_INTERNET=true
-maven.org
-repo.maven.apache.org
-download.opensuse.org
-downloadcontent.opensuse.org
-
-# npm, PyPI and RubyGems
+# npm and PyPI
 registry.npmjs.org
 pypi.org
 files.pythonhosted.org
-rubygems.org
 
 # GitHub: public pull requests, releases and clones, without credentials
 github.com
@@ -34,10 +26,5 @@ update.code.visualstudio.com
 vscode.download.prss.microsoft.com
 vscode-cdn.net
 
-# SonarQube for IDE, connected to SonarQube Cloud
-sonarcloud.io
-binaries.sonarsource.com
-
-# The model catalog of opencode, and the Uyuni website (Storybook)
+# The model catalog of opencode
 models.dev
-uyuni-project.org

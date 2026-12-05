@@ -69,93 +69,26 @@ RUN cd /usr/lib/systemd/system/sysinit.target.wants && \
 VOLUME [ "/sys/fs/cgroup" ]
 CMD ["/usr/lib/systemd/systemd"]
 
-# The sandbox for AI agents
+# The sandbox for AI agents: the firewall, the agents and their settings come
+# from the agent-sandbox Feature (features/agent-sandbox), which devcontainer.json
+# installs on top of this stage. What Uyuni adds to it is here.
 FROM toolchain AS sandbox
 
-ARG TARGETARCH
-ARG SANDBOX_CLAUDE_CODE_VERSION=latest
-ARG SANDBOX_OPENCODE_VERSION=latest
-ARG SANDBOX_CODEX_VERSION=latest
-ARG SANDBOX_TRUFFLEHOG_VERSION=latest
-
-ENV NPM_CONFIG_PREFIX="/usr/local/share/npm-global" \
-    PATH="/usr/local/share/npm-global/bin:/home/dev/.local/bin:${PATH}" \
-    HISTFILE="/commandhistory/.bash_history"
+ENV PATH="/home/dev/.local/bin:${PATH}"
 
 USER root
 
-# Without gpg, VS Code does not forward the GPG agent of the host
-RUN zypper -n install --no-recommends bind-utils dnsmasq iproute2 ipset iptables jq && \
-    if rpm -q gpg2 >/dev/null; then rpm --erase --nodeps gpg2; fi && \
-    zypper -n clean -a
-
-# Installed as root, so that dev cannot change them
-RUN npm install --global \
-        "@anthropic-ai/claude-code@${SANDBOX_CLAUDE_CODE_VERSION}" \
-        "@opencode/cli@${SANDBOX_OPENCODE_VERSION}" \
-        "@openai/codex@${SANDBOX_CODEX_VERSION}" && \
-    npm cache clean --force && \
-    version=${SANDBOX_TRUFFLEHOG_VERSION} && \
-    if [ "$version" = latest ]; then \
-      version=$(curl -fsSL https://api.github.com/repos/trufflesecurity/trufflehog/releases/latest | jq -r '.tag_name' | sed 's/^v//'); \
-    fi && \
-    curl -fsSL "https://github.com/trufflesecurity/trufflehog/releases/download/v${version}/trufflehog_${version}_linux_${TARGETARCH}.tar.gz" | \
-      tar xz --no-same-owner -C /usr/local/bin trufflehog
-
-# The agents have no provider and no model: the developer picks them in the
-# container (README.md). root owns the settings, which only restrict the agents:
-# /etc/claude-code, /etc/opencode and /etc/codex.
-COPY "sandbox/settings" "/tmp/settings"
-COPY --chmod=0444 "sandbox/SANDBOX.md" "/usr/local/share/sandbox/SANDBOX.md"
-RUN mkdir --parents /etc/claude-code /etc/opencode /etc/codex && \
-    jq --rawfile secrets /tmp/settings/secret-paths \
-      '($secrets | split("\n") | map(select(. != "" and (startswith("#") | not)))) as $paths | \
-       .permissions.deny += [$paths[] as $path | ("Read", "Edit") | "\(.)(\($path))"]' \
-      /tmp/settings/claude-code.json > /etc/claude-code/managed-settings.json && \
-    jq --rawfile secrets /tmp/settings/secret-paths \
-      '($secrets | split("\n") | map(select(. != "" and (startswith("#") | not)))) as $paths | \
-       .permissions += [("read", "edit", "glob", "grep", "list") as $action | $paths[] | \
-         {action: $action, resource: ., effect: "deny"}]' \
-      /tmp/settings/opencode.json > /etc/opencode/opencode.json && \
-    ln --symbolic /usr/local/share/sandbox/SANDBOX.md /etc/claude-code/CLAUDE.md && \
-    { cat /tmp/settings/codex.toml; \
-      printf 'developer_instructions = %s\n' "$(jq --raw-input --slurp . /usr/local/share/sandbox/SANDBOX.md)"; \
-    } > /etc/codex/config.toml && \
-    cp /tmp/settings/codex-requirements.toml /etc/codex/requirements.toml && \
-    chmod 0444 /etc/claude-code/managed-settings.json /etc/opencode/opencode.json \
-      /etc/codex/config.toml /etc/codex/requirements.toml && \
-    rm --recursive /tmp/settings
-
-# The firewall, set up by root when the container starts (sandbox-start)
-COPY --chmod=0500 "sandbox/sandbox-start" "/usr/local/sbin/sandbox-start"
-COPY --chmod=0500 "sandbox/init-firewall.sh" "/usr/local/sbin/init-firewall"
-COPY --chmod=0444 "sandbox/allowlist" "/usr/local/share/sandbox/allowlist"
-# The checks of every start. dev cannot change them or the firewall: it has no
-# sudo, and no-new-privileges (devcontainer.json) keeps it from root.
-COPY --chmod=0555 "sandbox/access.sh" "/usr/local/bin/access.sh"
-COPY --chmod=0444 "sandbox/trufflehog-exclude" "/usr/local/share/sandbox/trufflehog-exclude"
-# COPY --chmod also sets the mode of the directory it creates
-RUN chmod 0755 /usr/local/share/sandbox
+# The domains and the rules the Feature adds to its own
+COPY --chmod=0444 "sandbox/allowlist.d" "/etc/agent-sandbox/allowlist.d"
+COPY --chmod=0444 "sandbox/instructions.d" "/etc/agent-sandbox/instructions.d"
 
 # First start: the Maven and npm dependencies
 COPY --chmod=0555 "sandbox/initialize.sh" "/usr/local/lib/uyuni/initialize.sh"
 COPY --chmod=0555 "sandbox/first-start.sh" "/usr/local/bin/first-start.sh"
 
-# /etc/profile resets PATH in login shells, and VS Code reads its environment
-# from one
-RUN mkdir --parents /commandhistory && \
-    touch /commandhistory/.bash_history && \
-    chown --recursive dev:dev /commandhistory && \
-    echo 'export PATH="/usr/local/share/npm-global/bin:${PATH}"' > /etc/profile.d/npm-global.sh
-
-# Created by dev, so that the volumes mounted here belong to dev. The AWS and
-# Google SDKs read ~/.aws and ~/.config/gcloud, which are in the credentials
-# directory of the host.
+# Created by dev, so that the volumes mounted here belong to dev
 USER dev
-RUN mkdir --parents /home/dev/.claude /home/dev/.codex /home/dev/.config /home/dev/.opencode /home/dev/.local/share/opencode /home/dev/.m2 /home/dev/.sonarlint && \
-    ln --symbolic .credentials/.aws /home/dev/.aws && \
-    ln --symbolic ../.credentials/gcloud /home/dev/.config/gcloud
+RUN mkdir --parents /home/dev/.m2 /home/dev/.sonarlint
 WORKDIR /home/dev
 
 USER root
-CMD ["/usr/local/sbin/sandbox-start"]
