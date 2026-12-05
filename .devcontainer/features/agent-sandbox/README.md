@@ -62,6 +62,24 @@ The Containerfile of the repository may copy, before the Feature is installed:
 | `/etc/agent-sandbox/allowlist.d/` | files of domains, one per line, allowed on top of `allowlist` |
 | `/etc/agent-sandbox/instructions.d/` | `*.md` files, added to the rules `SANDBOX.md` the agents read |
 
+## Use it from another repository
+
+The Feature is published to `ghcr.io/uyuni-project/uyuni/agent-sandbox` by the
+workflow "Publish the devcontainer Features" when `version` changes in
+`devcontainer-feature.json` (tags `0.1.0`, `0.1`, `0` and `latest`). Use the
+major version:
+
+```jsonc
+"features": { "ghcr.io/uyuni-project/uyuni/agent-sandbox:0": { "awsRegion": "eu-central-1" } }
+```
+
+The rest of the configuration above is the same, with one difference: the
+host cannot run `prepare-host.sh` from a published Feature, and it runs on the
+host before the container is built. Copy it from this folder into the
+repository and point `initializeCommand` at the copy. The first publication makes a
+private package: a maintainer sets its visibility to public in the package
+settings, and links it to the repository.
+
 ## Options
 
 | Option | Default | Effect |
