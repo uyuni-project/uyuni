@@ -71,12 +71,7 @@ If you uncheck the checkbox after the PR is created, you will need to re-run `ch
 If you need to re-run a test, please mark the related checkbox, it will be unchecked automatically once it has re-run:
 
 - [ ] Re-run test "changelog_test"
-- [ ] Re-run test "backend_unittests_pgsql"
-- [ ] Re-run test "java_pgsql_tests"
-- [ ] Re-run test "schema_migration_test_pgsql"
-- [ ] Re-run test "susemanager_unittests"
 - [ ] Re-run test "frontend_checks"
-- [ ] Re-run test "spacecmd_unittests"
 
 # Before you merge
 

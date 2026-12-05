@@ -1,0 +1,64 @@
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+name: Python backend unit tests with PostgreSQL
+
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - ready_for_review
+    paths:
+      - 'python/**'
+      - 'client/rhel/spacewalk-client-tools/**'
+      - 'susemanager-utils/testing/**'
+      - '.github/workflows/backend-unittests-pgsql.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend_unittests_pgsql:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 #v5.0.0
+        with:
+          persist-credentials: false
+      - name: Run the Python backend unit tests
+        run: |
+          set -o pipefail
+          script=susemanager-utils/testing/automation/backend-unittest-pgsql.sh
+          "$script" 2>&1 | tee "$RUNNER_TEMP/tests.log" && exit 0
+          # No test report: a download failed before any test ran, try once more
+          ls python/spacewalk/reports/*.xml > /dev/null 2>&1 && exit 1
+          echo "::warning::No test ran, probably a failed download: trying once more"
+          "$script" 2>&1 | tee "$RUNNER_TEMP/tests.log"
+      - name: Show the failed tests
+        if: always()
+        run: |
+          log="$RUNNER_TEMP/tests.log"
+          [ -f "$log" ] || exit 0
+          failures=$(grep -E '^(FAILED|ERROR) ' "$log" | sort -u || true)
+          {
+            echo "## Python backend unit tests"
+            echo
+            grep -E '^=+ .*(passed|failed|error).* =+$' "$log" | sed 's/^=* *//; s/ *=*$//; s/^/- /'
+            if [ -n "$failures" ]; then
+              echo
+              echo "Failed tests:"
+              echo
+              echo "$failures" | sed 's/^/- \x60/; s/$/\x60/'
+            fi
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "$failures" | head -10 | sed 's/%/%25/g; s/^\(.\)/::error title=Python backend unit tests::\1/'
