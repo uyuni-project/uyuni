@@ -17,9 +17,10 @@ have no root, no sudo and no capabilities, and reach only the allowlisted
 domains (see [What the sandbox protects](#what-the-sandbox-protects)). The
 design started from [agent-platform](https://github.com/szachovy/agent-platform).
 
-To choose between the sandbox and the [server](../server/README.md), and for
-the prerequisites, how to start each one, the pros, the cons and what to do and
-not to do, see [the overview](../README.md).
+To choose between the sandbox, the [server](../server/README.md) and
+[glaipnir](../glaipnir/README.md), and for the prerequisites, how to start each
+one, the pros, the cons and what to do and not to do, see
+[the overview](../README.md).
 
 ## How to use it
 
@@ -332,7 +333,7 @@ break outside the workspace.
   and `/inputs` read-only, so the sandbox does not start there: `access.sh`
   fails on purpose.
 - A container shares the kernel of the host, so a kernel bug can let a
-  process out.
+  process out; [glaipnir](../glaipnir/README.md) runs the agents in a microVM.
 
 ## Configuration
 
@@ -370,3 +371,4 @@ Set these in the environment of the host before the container is created
 | `trufflehog-exclude` | the paths the secret scan skips |
 | `SANDBOX.md` | the rules of the sandbox, in the instructions of the agents |
 | `first-start.sh`, `initialize.sh` | prepare the Maven and npm dependencies once per container |
+| [`../glaipnir/`](../glaipnir/README.md) | glaipnir, to run the agents in a microVM |
