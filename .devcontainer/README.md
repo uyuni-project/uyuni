@@ -25,7 +25,7 @@ to do. The README of each folder has the details.
 | change the code, build it, run the unit tests and the linters | sandbox |
 | give a task to an AI agent: fix a bug, review a pull request, port a change, resolve translation conflicts | sandbox |
 | give an AI agent files to analyze, such as a supportconfig or logs | sandbox |
-| run the Java tests | sandbox (test database on your host) or server (its own) |
+| run the Java tests | sandbox (test database on your host) or server (its own, also in GitHub Codespaces) |
 | see your change in the web UI, register a client, debug Tomcat or Taskomatic | server |
 | run the acceptance tests | none of them: they run in CI ([`testsuite/AGENTS.md`](../testsuite/AGENTS.md)) |
 
@@ -184,14 +184,16 @@ CLI, add `--remove-existing-container` to `devcontainer up` after you change a
 
 A privileged devcontainer with systemd and podman. At its first start it
 installs the latest stable Uyuni server and deploys the code of your checkout
-on it. For people only. Details: [`server/README.md`](server/README.md).
+on it; in GitHub Codespaces, it skips the server and runs the Java tests. For
+people only. Details: [`server/README.md`](server/README.md).
 
 ### Use cases
 
 - Try a change on a running server: in the web UI, through the API, in
   Taskomatic.
 - Debug Tomcat, Taskomatic or the search server from VS Code.
-- Run the Java tests against its own test database.
+- Run the Java tests against its own test database, also in GitHub
+  Codespaces.
 - Register a test client (the Salt ports are published).
 - Reproduce a bug of the stable release.
 
@@ -204,7 +206,10 @@ on it. For people only. Details: [`server/README.md`](server/README.md).
   without downloading them.
 - `deploy.sh --mode container` deploys Java, the frontend and the Salt states;
   the `deploy-to-server` skill gives the commands for the other parts.
-- The Java test database, in a second container.
+- The Java test database, in a second container, and the configuration of the
+  tests, written at the first start.
+- `UYUNI_SERVER_INSTALL=false` skips the server. It is the default in GitHub
+  Codespaces, where the machine has at least 4 cores and 16 GB of RAM.
 - Debug ports for Tomcat, Taskomatic and the search server, and `mgrctl`
   without sudo.
 - An image published by CI, `ghcr.io/uyuni-project/uyuni/devcontainer-server`.
@@ -219,6 +224,8 @@ on it. For people only. Details: [`server/README.md`](server/README.md).
   and disk for the images and the data of the server, much more if you
   synchronize repositories.
 - The ports 443, 80, 4505 and 4506 free on your host.
+- Or GitHub Codespaces: a machine with 4 cores for the tests, with 8 cores and
+  32 GB of RAM for the server.
 
 ### How to run
 
@@ -238,6 +245,10 @@ minutes (`~/.cache/uyuni-server-setup.log`). Then open <https://localhost>
 java/scripts/maven/deploy.sh all --mode container -R -r
 ```
 
+In GitHub Codespaces, create a codespace with the configuration "Uyuni Dev
+Server (no agents)" ([how](server/README.md#github-codespaces)): it starts
+without the server, and `uyuni-server-setup server` installs it.
+
 ### Pros
 
 - A running server with your code, without preparing a machine.
@@ -255,14 +266,15 @@ java/scripts/maven/deploy.sh all --mode container -R -r
 - `deploy.sh` does not cover every part: the others are copied by hand, with
   the commands of the `deploy-to-server` skill.
 - The ports 443, 80, 4505 and 4506 of your host must be free.
+- Not tested in GitHub Codespaces. There, the test database is not forwarded,
+  and the server needs a machine with 8 cores.
 
 ### Do
 
 - Deploy with `deploy.sh`, and with the `deploy-to-server` skill for the rest.
 - Read the banner of the terminal and the setup log after the first start; run
   `uyuni-server-setup server` again after a failure.
-- Point the Java tests to the `db` service
-  ([Java tests](server/README.md#java-tests)).
+- In Codespaces, stop the codespace when you are done.
 
 ### Don't
 
@@ -284,8 +296,8 @@ java/scripts/maven/deploy.sh all --mode container -R -r
   Code and opencode, the server Container Tools.
 - The files you give the agents go in `~/uyuni-inputs` (`UYUNI_INPUTS` names
   another directory): the sandbox mounts it read-only at `/inputs`.
-- GitHub Codespaces: the sandbox refuses to start there; the server is not
-  tested.
+- GitHub Codespaces: the sandbox refuses to start there; the server starts
+  there without its server (not tested).
 
 ## Coming from the old devcontainers
 
