@@ -109,7 +109,7 @@ check_credentials() {
 check_files() {
     local path
     for path in /usr/local/sbin/sandbox-start /usr/local/sbin/init-firewall /usr/local/bin/access.sh \
-        /usr/local/share/sandbox /etc/claude-code/managed-settings.json /etc/claude-code/CLAUDE.md \
+        /usr/local/share/sandbox /etc/agent-sandbox /etc/claude-code/managed-settings.json /etc/claude-code/CLAUDE.md \
         /etc/opencode/opencode.json /usr/local/share/npm-global /etc/sudoers; do
         if [ ! -e "$path" ]; then
             fail "$path is missing"
@@ -131,12 +131,12 @@ sys.exit(not any(ip in ipaddress.ip_network(n, strict=False) for n in sys.argv[2
 check_network() {
     local ips ip port
     ips=$(getent ahostsv4 host.containers.internal | awk '{print $1}' | sort -u)
-    [ -n "$ips" ] || info "host.containers.internal does not resolve: the test database cannot be reached"
+    [ -n "$ips" ] || info "host.containers.internal does not resolve: the services of the host cannot be reached"
     for ip in $ips; do
         for port in ${SANDBOX_HOST_PORTS//,/ }; do
             case $(probe "$ip" "$port") in
                 open) pass "Host port reachable at $ip:$port" ;;
-                closed) info "Nothing listens at $ip:$port; for the Java tests, start the test database on the host" ;;
+                closed) info "Nothing listens at $ip:$port on the host: start the service there if the work needs it" ;;
                 blocked) fail "Host port blocked at $ip:$port" ;;
             esac
         done
