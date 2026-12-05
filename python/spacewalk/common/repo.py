@@ -91,7 +91,9 @@ class DpkgRepo:
             """
             if not self.__repo.is_flat():
                 key = "/".join(
-                    parse.urlparse(self.__repo._url).path.strip("/").split("/")[-2:]
+                    parse.urlparse(self.__repo._url)
+                    .path.strip("/")
+                    .split("/")[-self.__repo._dists_depth :]
                     + [key]
                 )
             return self[key]
@@ -104,6 +106,10 @@ class DpkgRepo:
         timeout: typing.Optional[int] = None,
     ):
         self._url = url
+        path = parse.urlparse(url).path.strip("/").split("/")
+        self._dists_depth = (
+            len(path) - path.index("dists") - 2 if "dists" in path[:-2] else 2
+        )
         self._flat_checked: typing.Optional[int] = None
         self._flat: bool = False
         self._pkg_index: typing.Tuple[str, bytes] = (
@@ -353,13 +359,21 @@ class DpkgRepo:
         local_path = self._url.replace("file://", "")
         logger.debug("Reading release file from local filesystem: '%s'", local_path)
         release_file = None
-        if os.access(self._get_parent_url(local_path, 2, "InRelease"), os.R_OK):
-            release_file = self._get_parent_url(local_path, 2, "InRelease")
-            local_path = self._get_parent_url(local_path, 2)
+        if os.access(
+            self._get_parent_url(local_path, self._dists_depth, "InRelease"), os.R_OK
+        ):
+            release_file = self._get_parent_url(
+                local_path, self._dists_depth, "InRelease"
+            )
+            local_path = self._get_parent_url(local_path, self._dists_depth)
             self._flat = False
-        elif os.access(self._get_parent_url(local_path, 2, "Release"), os.R_OK):
-            release_file = self._get_parent_url(local_path, 2, "Release")
-            local_path = self._get_parent_url(local_path, 2)
+        elif os.access(
+            self._get_parent_url(local_path, self._dists_depth, "Release"), os.R_OK
+        ):
+            release_file = self._get_parent_url(
+                local_path, self._dists_depth, "Release"
+            )
+            local_path = self._get_parent_url(local_path, self._dists_depth)
             self._flat = False
         else:
             self._flat = True
@@ -434,13 +448,13 @@ class DpkgRepo:
         # InRelease files take precedence per uyuni-rfc 00057-deb-repo-sync-gpg-check
         logger.debug("Fetching release file from local http: %s", self._url)
         resp = requests.get(
-            self._get_parent_url(self._url, 2, "InRelease"),
+            self._get_parent_url(self._url, self._dists_depth, "InRelease"),
             proxies=self.proxies,
             timeout=self.timeout,
         )
         if resp.status_code != http.HTTPStatus.OK:
             resp = requests.get(
-                self._get_parent_url(self._url, 2, "Release"),
+                self._get_parent_url(self._url, self._dists_depth, "Release"),
                 proxies=self.proxies,
                 timeout=self.timeout,
             )
