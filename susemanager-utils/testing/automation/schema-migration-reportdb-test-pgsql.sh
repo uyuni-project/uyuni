@@ -33,21 +33,10 @@ echo "Loading ${VPRODUCT}"
 . ${HERE}/${VPRODUCT}
 GITROOT=`readlink -f ${HERE}/../../../`
 
-# File created by Gitarro with info about a PR, it only exists when we are testing a PR
-GITARRO_JSON="${GITROOT}/.gitarro_pr.json"
-GITARRO_JSON_CONTAINER="/manager/.gitarro_pr.json"
-
 # we need a special (old) baseimage to migrate to current schema
 $EXECUTOR pull $REGISTRY/$PGSQL_CONTAINER
 
-# Check if we run for PR or not
-if [ -f ${GITARRO_JSON} ]; then
-  echo "Running from PR"
-  IDEMPOTENCY_PARAMS=" -p ${GITARRO_JSON_CONTAINER}"
-else
-  echo "Running from Branch"
-  IDEMPOTENCY_PARAMS=" -v ${IDEMPOTENCY_REPORTDB_SCHEMA_BASE_VERSION}"
-fi
+IDEMPOTENCY_PARAMS=" -v ${IDEMPOTENCY_REPORTDB_SCHEMA_BASE_VERSION}"
 
 INITIAL_CMD="/manager/susemanager-utils/testing/automation/initial-objects.sh"
 DOCUMENTATION_CMD="/manager/susemanager-utils/testing/docker/scripts/generate-reportdb-docs.sh unittest"

@@ -1,0 +1,80 @@
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+name: Java unit tests with PostgreSQL
+
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - ready_for_review
+    paths:
+      - 'java/**'
+      - 'schema/**'
+      - 'susemanager-utils/testing/**'
+      - '.github/workflows/java-pgsql-tests.yml'
+  workflow_dispatch:
+    inputs:
+      tests:
+        description: 'Test classes, separated by commas, for example OrgFactoryTest,ChannelTest (empty: all)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  java_pgsql_tests:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 #v5.0.0
+        with:
+          persist-credentials: false
+      - name: Select the test classes
+        if: github.event_name == 'workflow_dispatch' && inputs.tests != ''
+        env:
+          TESTS: ${{ inputs.tests }}
+        run: |
+          : > java/buildconf/manager-test-includes
+          IFS=',' read -ra classes <<< "$TESTS"
+          for class in "${classes[@]}"; do
+            class=$(echo "$class" | tr -d '[:space:]')
+            [[ "$class" =~ ^[A-Za-z0-9_.]+$ ]] || { echo "::error::Not a class name: $class"; exit 1; }
+            echo "**/${class//.//}.class" >> java/buildconf/manager-test-includes
+          done
+          cat java/buildconf/manager-test-includes
+      # The script mounts these folders: created here, they stay owned by the runner user
+      - name: Create the cache folders of the tests
+        run: mkdir -p ~/.obs-to-maven-cache/repository java/.obs-to-maven-cache java/buildconf/ivy/repository
+      - name: Run the Java unit tests
+        run: |
+          script=susemanager-utils/testing/automation/java-unittests-pgsql.sh
+          "$script" && exit 0
+          # No test report: a download failed before any test ran, try once more
+          ls java/test-results/TEST-*.xml > /dev/null 2>&1 && exit 1
+          echo "::warning::No test ran, probably a failed download: trying once more"
+          "$script"
+      - name: Show the failed tests
+        if: always()
+        run: python3 .github/scripts/junit_failures.py "Java unit tests" "java/test-results/TEST-*.xml"
+      - name: Archive the test reports
+        if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 #v5.0.0
+        with:
+          name: java-test-results
+          path: |
+            java/test-results
+            !java/test-results/coverage
+            !java/test-results/TESTS-TestSuites.xml
+          retention-days: 7
+          if-no-files-found: warn

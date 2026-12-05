@@ -1,0 +1,65 @@
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+name: spacecmd unit tests
+
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - ready_for_review
+    paths:
+      - 'spacecmd/**'
+      - 'rel-eng/Makefile.python'
+      - 'susemanager-utils/testing/**'
+      - '.github/workflows/spacecmd-unittests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  spacecmd_unittests:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 #v5.0.0
+        with:
+          persist-credentials: false
+      - name: Run the spacecmd unit tests
+        run: |
+          set -o pipefail
+          script=susemanager-utils/testing/automation/spacecmd-unittest.sh
+          "$script" 2>&1 | tee "$RUNNER_TEMP/tests.log" && exit 0
+          # The tests ran on both Python versions: a real failure
+          [ "$(grep -a -c -E '^.*=+ .*(passed|failed|error).* =+' "$RUNNER_TEMP/tests.log")" -ge 2 ] && exit 1
+          echo "::warning::The tests did not run on both Python versions, probably a failed download: trying once more"
+          "$script" 2>&1 | tee "$RUNNER_TEMP/tests.log"
+      - name: Show the failed tests
+        if: always()
+        run: |
+          log="$RUNNER_TEMP/tests.log"
+          [ -f "$log" ] || exit 0
+          sed -i 's/\x1b\[[0-9;]*m//g' "$log"
+          failures=$(grep -a -E '^(FAILED|ERROR) ' "$log" | sort -u || true)
+          {
+            echo "## spacecmd unit tests"
+            echo
+            grep -a -E '^=+ .*(passed|failed|error).* =+$' "$log" | sed 's/^=* *//; s/ *=*$//; s/^/- /'
+            if [ -n "$failures" ]; then
+              echo
+              echo "Failed tests:"
+              echo
+              echo "$failures" | sed 's/^/- \x60/; s/$/\x60/'
+            fi
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "$failures" | head -10 | sed 's/%/%25/g; s/^\(.\)/::error title=spacecmd unit tests::\1/'

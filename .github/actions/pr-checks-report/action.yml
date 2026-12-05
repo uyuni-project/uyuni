@@ -1,0 +1,52 @@
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+name: Report the checks of a pull request
+description: >-
+  Comment on the pull request of a workflow run, once all its checks have finished: the ones that failed, with the
+  failed step and what it printed. For a workflow_run workflow on the default branch: it never runs code of the pull
+  request, it only reads the GitHub API.
+
+inputs:
+  repository:
+    description: The repository of the pull request
+    required: true
+  head-owner:
+    description: The owner of the repository the pull request comes from
+    required: true
+  head-branch:
+    description: The branch the pull request comes from
+    required: true
+  head-sha:
+    description: The commit the checks ran for
+    required: true
+  token:
+    description: A token that can read the runs and write comments
+    required: true
+  exclude:
+    description: The workflows that are not reported, separated by commas
+    required: false
+    default: ''
+  label:
+    description: >-
+      The label of the pull requests whose checks have all passed: set when they have, removed as soon as they are not
+      all green. Empty for none.
+    required: false
+    default: tests-passed
+
+runs:
+  using: composite
+  steps:
+    - name: Comment on the pull request when all its checks have finished
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        REPOSITORY: ${{ inputs.repository }}
+        HEAD_OWNER: ${{ inputs.head-owner }}
+        HEAD_BRANCH: ${{ inputs.head-branch }}
+        HEAD_SHA: ${{ inputs.head-sha }}
+        EXCLUDE: ${{ inputs.exclude }}
+        LABEL: ${{ inputs.label }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: python3 "$ACTION_PATH/pr_checks_report.py" "$REPOSITORY" "$HEAD_OWNER" "$HEAD_BRANCH" "$HEAD_SHA"

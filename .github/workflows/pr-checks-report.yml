@@ -1,0 +1,69 @@
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+name: Report the PR checks
+
+# Runs from the default branch with the right to comment, so it must never check out or run the code of the pull
+# request: the action only reads the GitHub API. The acceptance tests take an hour and have their own
+# feedback: they are not reported. A workflow that is new has to be added to this list.
+on:
+  workflow_run:  # zizmor: ignore[dangerous-triggers] it never runs code of the pull request
+    workflows:
+      - Changelogs
+      - Check Entrypoint Executable Bit
+      - Check if translation is required
+      - Checksum checks
+      - Cucumber dry run
+      - Frontend build
+      - Frontend lint
+      - Frontend Typescript compilation
+      - Frontend unit tests
+      - Git Checks
+      - Helm Chart CI
+      - Java checkstyle
+      - Java Microservices Maven Build
+      - Java unit tests with PostgreSQL
+      - Python backend unit tests with PostgreSQL
+      - Python checkstyle and unit tests
+      - REUSE Compliance Check
+      - RuboCop
+      - Run unit tests for susemanager-sls
+      - Schema migration tests with PostgreSQL
+      - Schema migration tests with PostgreSQL for reportdb
+      - Search server compile
+      - ShellCheck
+      - spacecmd unit tests
+      - susemanager unit tests
+      - Verify DONE checkboxes
+    types:
+      - completed
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: write
+
+# The checks of a commit can finish together: one report at a time
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+
+jobs:
+  report:
+    if: ${{ github.event.workflow_run.event == 'pull_request' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the default branch
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 #v5.0.0
+        with:
+          persist-credentials: false
+      - name: Comment on the pull request when all its checks have finished
+        uses: ./.github/actions/pr-checks-report
+        with:
+          repository: ${{ github.repository }}
+          head-owner: ${{ github.event.workflow_run.head_repository.owner.login }}
+          head-branch: ${{ github.event.workflow_run.head_branch }}
+          head-sha: ${{ github.event.workflow_run.head_sha }}
+          token: ${{ github.token }}
+          exclude: TestFlow, Acceptance tests feedback trigger, PR event trigger
