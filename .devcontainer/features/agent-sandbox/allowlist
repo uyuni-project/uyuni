@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Domains the agents reach by default (SANDBOX_ALLOW_INTERNET=false), with
+# their subdomains; SANDBOX_ALLOW_DOMAINS adds more without a rebuild. The
+# files of /etc/agent-sandbox/allowlist.d, which the repository adds, come on
+# top. The Bedrock endpoints of the awsRegion option are added when the image
+# is built, and the AWS sign-in endpoints of the Bedrock profile when the
+# container is created (prepare-host.sh).
+# Each domain is also a way out for data: add only what the work needs.
+
+# npm and PyPI
+registry.npmjs.org
+pypi.org
+files.pythonhosted.org
+
+# GitHub: public pull requests, releases and clones, without credentials
+github.com
+githubusercontent.com
+
+# VS Code, which installs the extensions in the container
+marketplace.visualstudio.com
+gallery.vsassets.io
+gallerycdn.vsassets.io
+vscode.blob.core.windows.net
+update.code.visualstudio.com
+vscode.download.prss.microsoft.com
+vscode-cdn.net
+
+# The model catalog of opencode
+models.dev

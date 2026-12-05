@@ -1,0 +1,115 @@
+{
+  "id": "agent-sandbox",
+  "version": "0.1.0",
+  "name": "Sandbox for AI agents",
+  "description": "Claude Code and opencode behind a firewall, without root, credentials or write access to .git. Needs an openSUSE image with the user node.",
+  "options": {
+    "awsRegion": {
+      "type": "string",
+      "default": "eu-central-1",
+      "description": "Region of Amazon Bedrock"
+    },
+    "claudeModel": {
+      "type": "string",
+      "default": "eu.anthropic.claude-sonnet-5-5",
+      "description": "Claude Code default model"
+    },
+    "claudeOpusModel": {
+      "type": "string",
+      "default": "eu.anthropic.claude-opus-5-5",
+      "description": "Claude Code Opus model"
+    },
+    "claudeHaikuModel": {
+      "type": "string",
+      "default": "eu.anthropic.claude-haiku-5-5",
+      "description": "Claude Code Haiku model"
+    },
+    "opencodeProviders": {
+      "type": "string",
+      "default": "amazon-bedrock",
+      "description": "Providers opencode may use, separated by commas (* for all)"
+    },
+    "opencodeModel": {
+      "type": "string",
+      "default": "",
+      "description": "Default model of opencode"
+    },
+    "ollamaModels": {
+      "type": "string",
+      "default": "",
+      "description": "Models of an Ollama on the host, separated by commas"
+    },
+    "claudeCodeVersion": {
+      "type": "string",
+      "default": "latest",
+      "description": "Version of Claude Code"
+    },
+    "opencodeVersion": {
+      "type": "string",
+      "default": "latest",
+      "description": "Version of opencode"
+    },
+    "trufflehogVersion": {
+      "type": "string",
+      "default": "latest",
+      "description": "Version of trufflehog"
+    }
+  },
+  "capAdd": [
+    "NET_ADMIN",
+    "NET_RAW",
+    "FOWNER"
+  ],
+  "securityOpt": [
+    "no-new-privileges"
+  ],
+  "init": true,
+  "entrypoint": "/usr/local/sbin/sandbox-start",
+  "containerEnv": {
+    "NODE_OPTIONS": "--max-old-space-size=4096 --dns-result-order=ipv4first --no-network-family-autoselection",
+    "OPENCODE_CONFIG_DIR": "/home/node/.opencode",
+    "HISTFILE": "/commandhistory/.bash_history",
+    "GIT_CONFIG_COUNT": "5",
+    "GIT_CONFIG_KEY_0": "commit.gpgSign",
+    "GIT_CONFIG_VALUE_0": "false",
+    "GIT_CONFIG_KEY_1": "tag.gpgSign",
+    "GIT_CONFIG_VALUE_1": "false",
+    "GIT_CONFIG_KEY_2": "credential.helper",
+    "GIT_CONFIG_VALUE_2": "",
+    "GIT_CONFIG_KEY_3": "url.https://github.com/.insteadOf",
+    "GIT_CONFIG_VALUE_3": "git@github.com:",
+    "GIT_CONFIG_KEY_4": "url.https://github.com/.insteadOf",
+    "GIT_CONFIG_VALUE_4": "ssh://git@github.com/"
+  },
+  "mounts": [
+    "source=uyuni-sandbox-bashhistory,target=/commandhistory,type=volume",
+    "source=uyuni-sandbox-claude-code-config,target=/home/node/.claude,type=volume",
+    "source=uyuni-sandbox-opencode-config,target=/home/node/.opencode,type=volume",
+    "source=uyuni-sandbox-opencode-data,target=/home/node/.local/share/opencode,type=volume",
+    "source=${localEnv:HOME}/.config/uyuni-sandbox/bedrock/.aws,target=/home/node/.aws,type=bind,readonly",
+    "source=${localEnv:HOME}/.cache/uyuni-sandbox/workspaces${localWorkspaceFolder}/inputs,target=/inputs,type=bind,readonly",
+    "source=${localEnv:HOME}/.cache/uyuni-sandbox/workspaces${localWorkspaceFolder}/aws-domains,target=/var/lib/sandbox/aws-domains,type=bind,readonly",
+    "source=${localEnv:HOME}/.cache/uyuni-sandbox/workspaces${localWorkspaceFolder}/dotgit,target=${containerWorkspaceFolder}/.git,type=bind,readonly",
+    "source=${localEnv:HOME}/.cache/uyuni-sandbox/workspaces${localWorkspaceFolder}/repository,target=/var/lib/sandbox/git,type=bind,readonly",
+    "source=${localWorkspaceFolder}/.devcontainer,target=${containerWorkspaceFolder}/.devcontainer,type=bind,readonly"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code",
+        "sst-dev.opencode"
+      ],
+      "settings": {
+        "git.terminalAuthentication": false,
+        "github.gitAuthentication": false,
+        "files.watcherExclude": {
+          "**/.worktrees/**": true
+        },
+        "search.exclude": {
+          "**/.worktrees": true
+        }
+      }
+    }
+  },
+  "postStartCommand": "/usr/local/bin/access.sh"
+}
