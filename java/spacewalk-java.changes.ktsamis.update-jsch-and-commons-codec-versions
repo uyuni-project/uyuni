@@ -1,0 +1,2 @@
+- Update jsch to 2.28.7 and commons-codec to 1.23.0, the
+  versions now published in the Uyuni package repository
