@@ -623,6 +623,8 @@ public class JobReturnEventMessageActionTest extends JMockBaseTestCaseWithUser {
         MinionServer minion = MinionServerFactoryTest.createTestMinionServer(user);
         minion.setServerArch(ServerFactory.lookupServerArchByLabel("amd64-debian-linux"));
         minion.setMinionId("minion.ubuntu.local");
+        // Registered before a release upgrade (gh#uyuni-project/uyuni#12968)
+        minion.setRelease("16.04");
         Action action = ActionFactoryTest.createAction(
                 user, ActionTypeEnum.TYPE_PACKAGES_REFRESH_LIST);
         action.addServerAction(ActionFactoryTest.createServerAction(minion, action));
@@ -661,8 +663,9 @@ public class JobReturnEventMessageActionTest extends JMockBaseTestCaseWithUser {
         assertNull(pkg.getEvr().getEpoch());
         assertEquals("amd64-deb", pkg.getArch().getLabel());
 
-        // Verify OS family
+        // Verify OS family and the release reported by the grains
         assertEquals("Debian", minion.getOsFamily());
+        assertEquals("18.04", minion.getRelease());
 
         // Verify the action status
         assertTrue(action.getServerActions().stream()
