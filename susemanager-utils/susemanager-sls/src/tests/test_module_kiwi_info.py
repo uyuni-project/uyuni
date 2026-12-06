@@ -10,6 +10,8 @@ from ..modules import kiwi_info
 
 from unittest.mock import MagicMock, patch
 
+import pytest
+
 
 def test_parse_profile():
     example_profile = """kiwi_align='1048576'
@@ -177,3 +179,29 @@ def test_inspect_bundles():
             assert ret is not None
             assert isinstance(ret, list)
             assert ret == expected_ret
+
+
+@pytest.mark.parametrize(
+    "built, expected",
+    [
+        ([".vmdk"], ".vmdk"),
+        # an OVA is built from a VMDK, so both files are there
+        ([".vmdk", ".ova"], ".ova"),
+    ],
+)
+def test_build_info_disk_image(built, expected):
+    basename = "SLES12-SP5-EXAMPLE.x86_64-1.0.20"
+    files = {"/dest/" + basename + suffix for suffix in built}
+    buildinfo = {"main": {"image.basename": basename, "image.type": "oem"}}
+    with patch.dict(
+        kiwi_info.__salt__,
+        {"file.file_exists": MagicMock(side_effect=lambda path: path in files)},
+    ), patch.multiple(
+        kiwi_info,
+        parse_buildinfo=MagicMock(return_value=buildinfo),
+        parse_kiwi_result=MagicMock(return_value={}),
+        get_md5=MagicMock(return_value={}),
+        inspect_sbom=MagicMock(return_value=None),
+    ):
+        ret = kiwi_info.build_info("/dest", 1)
+    assert ret["image"]["filename"] == basename + expected

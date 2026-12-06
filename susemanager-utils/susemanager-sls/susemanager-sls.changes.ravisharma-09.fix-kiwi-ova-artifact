@@ -1,0 +1,2 @@
+- Report the .ova file instead of the intermediate .vmdk as the
+  result of Kiwi OVA image builds (gh#uyuni-project/uyuni#12190)
