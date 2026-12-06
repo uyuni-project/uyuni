@@ -1,0 +1,2 @@
+- Fix duplicate system-profiles rows with --multival-on-rows when
+  a primary interface has multiple IPv4 or IPv6 addresses
