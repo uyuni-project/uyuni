@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-03 21:39+0100\n"
-"PO-Revision-Date: 2026-11-16 21:13+0000\n"
+"PO-Revision-Date: 2026-12-06 21:13+0000\n"
 "Last-Translator: Ferdinand Galko <galko.ferdinand@gmail.com>\n"
 "Language-Team: Slovak <https://l10n.opensuse.org/projects/uyuni/web/sk/>\n"
 "Language: sk\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: ../html/javascript/spacewalk-essentials.js:431
 msgid "remaining"
@@ -4796,10 +4796,8 @@ msgid "If you used a bookmark, the page may have moved to a different location s
 msgstr "Ak ste použili záložku, od vytvorenia záložky sa stránka mohla presunúť na iné miesto. Pomocou horných (alebo ľavých) navigačných panelov nájdite stránku, ktorú hľadáte, a ak dokument nájdete, nezabudnite aktualizovať svoju záložku."
 
 #: ../html/src/manager/errors/not-found.tsx:36
-#, fuzzy
-#| msgid "If you feel you've reached this page in error, please contact us with details of how you received "
 msgid "If you feel you've reached this page in error, please contact us with details of how you received this message."
-msgstr "Ak si myslíte, že ste sa na túto stránku dostali omylom, prosím, kontaktujte nás s podrobnosťami o tom, ako ste dostali "
+msgstr "Ak si myslíte, že ste sa na túto stránku dostali omylom, prosím, kontaktujte nás s podrobnosťami o tom, ako ste dostali túto správu."
 
 #: ../html/src/manager/groups/config-channels/group-config-channels.tsx:35
 msgid "Applying the config channels has been scheduled for each minion server in this group"
@@ -6794,10 +6792,8 @@ msgid "Next execution"
 msgstr "Vykonania"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:244
-#, fuzzy
-#| msgid "No schedules created."
 msgid "None (schedule is inactive)"
-msgstr "Nie sú vytvorené žiadne plány."
+msgstr "Žiadne (plán je neaktívny)"
 
 #: ../html/src/manager/recurring/recurring-actions-details.tsx:251
 msgid "Quartz format string"
