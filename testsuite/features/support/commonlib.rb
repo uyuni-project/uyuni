@@ -1353,19 +1353,67 @@ end
 # @param timeout [Integer] The maximum time to wait for the action to complete, in seconds. Defaults to `DEFAULT_TIMEOUT`.
 # @param mgr_server [String] The SUSE Manager server whose API to query for action status ('server', 'server2', 'server3'). Defaults to 'server'.
 def wait_action_complete(actionid, timeout: DEFAULT_TIMEOUT, mgr_server: 'server')
-  repeat_until_timeout(timeout: timeout, message: 'Action was not found among completed actions') do
-    failed = api_client_for(mgr_server).schedule.list_failed_actions
-    if failed.any? { |a| a['id'] == actionid }
-      failed_systems = api_client_for(mgr_server).schedule.list_failed_systems(actionid)
-      details = failed_systems.map { |s| "#{s['server_name']}: #{s['message']}" }.join('; ')
-      raise "Action #{actionid} failed: #{details}"
+  api = api_client_for(mgr_server)
+  begin
+    repeat_until_timeout(timeout: timeout) do
+      failed = api.schedule.list_failed_actions
+      if failed.any? { |a| a['id'] == actionid }
+        failed_systems = api.schedule.list_failed_systems(actionid)
+        details = failed_systems.map { |s| "#{s['server_name']}: #{s['message']}" }.join('; ')
+        raise "Action #{actionid} failed: #{details}"
+      end
+
+      list = api.schedule.list_completed_actions
+      break if list.any? { |a| a['id'] == actionid }
+
+      sleep 2
     end
-
-    list = api_client_for(mgr_server).schedule.list_completed_actions
-    break if list.any? { |a| a['id'] == actionid }
-
-    sleep 2
+  rescue Timeout::Error
+    raise "Action #{actionid} did not complete in #{timeout}s: #{with_diagnostic_deadline('state unavailable') { action_pending_state(actionid, api) }}"
   end
+end
+
+# Run diagnostics collection under a short deadline, so a failure report is not delayed by slow API calls
+#
+# @param fallback [String] The text returned if the block fails or does not finish in time
+# @param seconds [Integer] The deadline in seconds (default: 30)
+# @return [String] The result of the block, or the fallback
+def with_diagnostic_deadline(fallback, seconds = 30, &block)
+  Timeout.timeout(seconds, &block)
+rescue StandardError, ScriptError # the HTTP client raises ScriptError on non-200 answers
+  fallback
+end
+
+# List the in-progress (queued or picked up) actions matching a name on a given system.
+# Used when no event shows up in the system history: the action is then most likely still queued.
+#
+# @param host [String] The hostname of the requested system
+# @param summary [String] Part of the action name, e.g. 'Package List Refresh'
+# @return [String] The matching action ids, or a message saying none were found
+def queued_actions_summary(host, summary)
+  api = api_client_for('server')
+  name = get_system_name(host)
+  actions = api.schedule.list_in_progress_actions.select { |a| a['name'].include?(summary) }
+  actions = actions.select { |a| api.schedule.list_in_progress_systems(a['id']).any? { |s| s['server_name'] == name } }
+  ids = actions.map { |a| a['id'] }
+  ids.empty? ? "no '#{summary}' action in progress for #{name}, so it was probably never scheduled" : "'#{summary}' action(s) #{ids.join(', ')} still queued for #{name}, not yet picked up"
+rescue StandardError => e
+  "queue state unavailable (#{e.message})"
+end
+
+# Describe why an action is not completed: still pending/in progress on some systems, or unknown to the server
+#
+# @param actionid [Integer] The ID of the action
+# @param api [Object] The API client of the server
+# @return [String] A human readable state
+def action_pending_state(actionid, api)
+  action = api.schedule.list_in_progress_actions.find { |a| a['id'] == actionid }
+  return 'not in progress, completed or failed (unknown to the server?)' if action.nil?
+
+  systems = api.schedule.list_in_progress_systems(actionid).map { |s| s['server_name'] }.join(', ')
+  "'#{action['name']}' is still pending or in progress on: #{systems}"
+rescue StandardError => e
+  "state unavailable (#{e.message})"
 end
 
 # This function deletes channels matching one of the filters
@@ -1408,6 +1456,17 @@ def get_last_events(host, count = 1, mgr_server: 'server')
   node = get_target(host)
   system_id = get_system_id(node, mgr_server: mgr_server)
   api_client_for(mgr_server).system.get_event_history(system_id, 0, count)
+end
+
+# Function to describe the most recent events of a system, for error messages
+#
+# @param host [String] The hostname of the requested system
+# @param count [Integer] The number of recent events to describe (default: 3)
+# @return [String] The events as "id:summary:status" separated by commas
+def recent_events_summary(host, count = 3)
+  get_last_events(host, count).map { |e| "#{e['id']}:#{e['summary']}:#{e['status']}" }.join(', ')
+rescue StandardError => e
+  "unavailable (#{e.message})"
 end
 
 # Function to trigger the upgrade command
