@@ -54,6 +54,8 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
 import org.hibernate.type.YesNoConverter;
 
 import java.util.Collections;
@@ -171,6 +173,7 @@ public class UserImpl extends BaseDomainHelper implements User {
             joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "group_id")
     )
+    @Fetch(FetchMode.SUBSELECT)
     private Set<AccessGroup> accessGroups;
 
     @Transient
