@@ -113,21 +113,8 @@ public class PackageController {
     private static Object allPackages(PageControlHelper pch, Response response, User user, boolean source) {
         PageControl pc = pch.getPageControl();
 
-        // When getting ids for the select all we just get all package ID matching the filter, no paging
         if ("id".equals(pch.getFunction())) {
-            pc.setStart(1);
-            pc.setPageSize(0); // Setting to zero means getting them all
-
-            DataResult<PackageOverview> packages = new PagedSqlQueryBuilder("id")
-                    .select("id")
-                    .from(source ? "rhnPackageSource" : "rhnPackage")
-                    .where("org_id = :org_id")
-                    .run(Map.of("org_id", user.getOrg().getId()), pc,
-                            PagedSqlQueryBuilder::parseFilterAsText, PackageOverview.class);
-
-            return json(response, packages.stream()
-                    .map(PackageOverview::getId)
-                    .collect(Collectors.toList()), new TypeToken<>() { });
+            return packageIds(response, pc, source, false, "", Map.of("org_id", user.getOrg().getId()));
         }
 
         DataResult<PackageOverview> packages = PackageManager.listCustomPackages(user.getOrg().getId(), source, pc);
@@ -139,28 +126,9 @@ public class PackageController {
     private static Object orphanedPackages(PageControlHelper pch, Response response, User user, boolean source) {
         PageControl pc = pch.getPageControl();
 
-        // When getting ids for the select all we just get all package ID matching the filter, no paging
         if ("id".equals(pch.getFunction())) {
-            pc.setStart(1);
-            pc.setPageSize(0); // Setting to zero means getting them all
-
-            String packageSourceFrom = "rhnPackageSource PS " +
-                    "inner join rhnSourceRPM SRPM on PS.source_rpm_id = SRPM.id " +
-                    "left join rhnPackage P on SRPM.id = P.source_rpm_id " +
-                    "left join rhnChannelPackage CP on CP.package_id = P.id";
-
-            String packageFrom = "rhnPackage P left join rhnChannelPackage CP on CP.package_id = P.id";
-
-            DataResult<PackageOverview> packages = new PagedSqlQueryBuilder("id")
-                    .select("id")
-                    .from(source ? packageSourceFrom : packageFrom)
-                    .where("org_id = :org_id AND CP.package_id is null")
-                    .run(Map.of("org_id", user.getOrg().getId()), pc,
-                            PagedSqlQueryBuilder::parseFilterAsText, PackageOverview.class);
-
-            return json(response, packages.stream()
-                    .map(PackageOverview::getId)
-                    .collect(Collectors.toList()), new TypeToken<>() { });
+            return packageIds(response, pc, source, true, " AND CP.package_id is null",
+                    Map.of("org_id", user.getOrg().getId()));
         }
 
         DataResult<PackageOverview> packages = PackageManager.listOrphanPackages(user.getOrg().getId(), source, pc);
@@ -178,28 +146,9 @@ public class PackageController {
         try {
             Long cid = Long.parseLong(request.params(":cid"));
 
-            // When getting ids for the select all we just get all package ID matching the filter, no paging
             if ("id".equals(pageHelper.getFunction())) {
-                pc.setStart(1);
-                pc.setPageSize(0); // Setting to zero means getting them all
-
-                String packageSourceFrom = "rhnPackageSource PS " +
-                        "inner join rhnSourceRPM SRPM on PS.source_rpm_id = SRPM.id " +
-                        "left join rhnPackage P on SRPM.id = P.source_rpm_id " +
-                        "left join rhnChannelPackage CP on CP.package_id = P.id";
-
-                String packageFrom = "rhnPackage P left join rhnChannelPackage CP on CP.package_id = P.id";
-
-                DataResult<PackageOverview> packages = new PagedSqlQueryBuilder("id")
-                        .select("id")
-                        .from(source ? packageSourceFrom : packageFrom)
-                        .where("org_id = :org_id AND CP.channel_id = :cid")
-                        .run(Map.of("org_id", user.getOrg().getId(), "cid", cid), pc,
-                                PagedSqlQueryBuilder::parseFilterAsText, PackageOverview.class);
-
-                return json(response, packages.stream()
-                        .map(PackageOverview::getId)
-                        .collect(Collectors.toList()), new TypeToken<>() { });
+                return packageIds(response, pc, source, true, " AND CP.channel_id = :cid",
+                        Map.of("org_id", user.getOrg().getId(), "cid", cid));
             }
 
             DataResult<PackageOverview> packages = PackageManager.listCustomPackageForChannel(
@@ -211,6 +160,44 @@ public class PackageController {
         catch (NumberFormatException e) {
             throw Spark.halt(HttpStatus.SC_NOT_FOUND, "Invalid channel id: " + request.params("id"));
         }
+    }
+
+    /**
+     * Get the IDs of all the packages matching the filter, without paging, for the "select all" function.
+     *
+     * @param response the response
+     * @param pc the page control holding the filter
+     * @param source whether to list source packages instead of binary ones
+     * @param joinChannels whether the CP alias for rhnChannelPackage is needed by the condition
+     * @param condition additional SQL condition, starting with AND
+     * @param params the query parameters, including org_id
+     * @return the JSON list of package IDs
+     */
+    private static Object packageIds(Response response, PageControl pc, boolean source, boolean joinChannels,
+                                     String condition, Map<String, Object> params) {
+        pc.setStart(1);
+        pc.setPageSize(0); // Setting to zero means getting them all
+        // The select all request has no filter column: filter on the package name like the listed rows
+        pc.setFilterColumn(source ? "SRPM.name" : "PN.name");
+
+        String from = source ?
+                "rhnPackageSource PS inner join rhnSourceRPM SRPM on PS.source_rpm_id = SRPM.id" :
+                "rhnPackage P inner join rhnPackageName PN on P.name_id = PN.id";
+        if (joinChannels) {
+            from += (source ? " left join rhnPackage P on SRPM.id = P.source_rpm_id" : "") +
+                    " left join rhnChannelPackage CP on CP.package_id = P.id";
+        }
+        String table = source ? "PS" : "P";
+
+        DataResult<PackageOverview> packages = new PagedSqlQueryBuilder(table + ".id")
+                .select(table + ".id AS id")
+                .from(from)
+                .where(table + ".org_id = :org_id" + condition)
+                .run(params, pc, PagedSqlQueryBuilder::parseFilterAsText, PackageOverview.class);
+
+        return json(response, packages.stream()
+                .map(PackageOverview::getId)
+                .collect(Collectors.toList()), new TypeToken<>() { });
     }
 
     private static Object delete(Request request, Response response, User user) {
