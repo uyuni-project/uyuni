@@ -1,0 +1,2 @@
+- Update the OS release of Debian and Ubuntu systems on package
+  refresh after a release upgrade (gh#uyuni-project/uyuni#12968)
