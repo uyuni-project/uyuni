@@ -161,6 +161,37 @@ public class PackageManagerTest extends BaseTestCaseWithUser {
     }
 
     @Test
+    public void testNonSUSESystemLockingPackagesSameNevraInTwoChannels() throws Exception {
+        Server server = ServerFactoryTest.createTestServer(user, true);
+
+        // same NEVRA in two subscribed channels, like epel-release in EPEL and Rocky Extras
+        PackageArch parch = PackageFactory.lookupPackageArchByLabel("noarch");
+        PackageName pname = PackageNameTest.createTestPackageName();
+        PackageEvr pevr = PackageEvrFactoryTest.createTestPackageEvr(parch.getArchType().getPackageType());
+
+        Package p1 = new Package();
+        PackageTest.populateTestPackage(p1, user.getOrg(), pname, pevr, parch);
+        p1 = TestUtils.saveAndFlush(p1);
+
+        Package p2 = new Package();
+        PackageTest.populateTestPackage(p2, user.getOrg(), pname, pevr, parch);
+        p2 = TestUtils.saveAndFlush(p2);
+
+        Channel base = ChannelFactoryTest.createTestChannel(user);
+        Channel child = ChannelTestUtils.createChildChannel(user, base);
+        PackageTest.addPackageToChannelNewestPackage(p1, base);
+        PackageTest.addPackageToChannelNewestPackage(p2, child);
+
+        PackageManagerTest.associateSystemToPackage(server, p1);
+        server = SystemManager.subscribeServerToChannel(user, server, base);
+        server = SystemManager.subscribeServerToChannel(user, server, child);
+
+        DataResult<PackageListItem> dr = PackageManager.nonSUSEsystemLockingPackages(server.getId(), null);
+        assertEquals(1, dr.size());
+        assertTrue(List.of(p1.getId(), p2.getId()).contains(dr.get(0).getPackageId()));
+    }
+
+    @Test
     public void testGuestimateChannelInvalidPackage() {
         // guestimatePackageByChannel should return null if it
         // can't find a package, not throw an exception.
