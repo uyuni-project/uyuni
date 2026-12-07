@@ -2,36 +2,63 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-name: Run schema migration tests for reportdb
+name: Schema migration tests with PostgreSQL for reportdb
 
 on:
   pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - ready_for_review
     paths:
-      - 'schema/reportdb/**/*'
+      - 'schema/reportdb/**'
       - 'schema/spacewalk/spacewalk-schema-upgrade'
+      - 'susemanager-utils/testing/**'
+      - '.github/workflows/schema-migration-reportdb-test-pgsql.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
-  pull-requests: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   schema_migration_reportdb_test_pgsql:
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Check out repository code
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 #v5.0.0
-
-      - uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 #v1.346.0
         with:
-          ruby-version: '4.0'
-      - id: files
-        uses: Ana06/get-changed-files@25f79e676e7ea1868813e21465014798211fad8c #v2.3.0
-        with:
-          filter: '*.sql'
-      - name: Run json generator
+          persist-credentials: false
+      - name: Pull the CI image
         run: |
-          ruby .github/scripts/gitarro_json_gen.rb ${{ steps.files.outputs.added_modified }}
-
-      - name: Run schema migration tests for reportdb
+          . susemanager-utils/testing/automation/VERSION.Uyuni
+          for attempt in 1 2 3; do
+            docker pull "$REGISTRY/$PGSQL_CONTAINER" && exit 0
+            echo "::warning::Pull failed, attempt $attempt of 3"
+            sleep 20
+          done
+          exit 1
+      - name: Run the schema migration tests for reportdb
         run: |
-          susemanager-utils/testing/automation/schema-migration-reportdb-test-pgsql.sh
+          set -o pipefail
+          susemanager-utils/testing/automation/schema-migration-reportdb-test-pgsql.sh 2>&1 | tee "$RUNNER_TEMP/tests.log"
+      - name: Show the error
+        if: failure()
+        run: |
+          log="$RUNNER_TEMP/tests.log"
+          [ -f "$log" ] || exit 0
+          errors=$(grep -a 'ERROR' "$log" | tail -3 || true)
+          {
+            echo "## Schema migration tests for reportdb"
+            echo
+            echo '```'
+            echo "$errors"
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "$errors" | sed 's/%/%25/g; s/^\(.\)/::error title=Schema migration tests for reportdb::\1/'

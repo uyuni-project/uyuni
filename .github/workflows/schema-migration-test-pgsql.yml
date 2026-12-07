@@ -1,0 +1,63 @@
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+name: Schema migration tests with PostgreSQL
+
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - ready_for_review
+    paths:
+      - 'schema/spacewalk/**'
+      - 'susemanager-utils/testing/**'
+      - '.github/workflows/schema-migration-test-pgsql.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  schema_migration_test_pgsql:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 #v5.0.0
+        with:
+          persist-credentials: false
+      - name: Pull the CI image
+        run: |
+          . susemanager-utils/testing/automation/VERSION.Uyuni
+          for attempt in 1 2 3; do
+            docker pull "$REGISTRY/$PGSQL_CONTAINER" && exit 0
+            echo "::warning::Pull failed, attempt $attempt of 3"
+            sleep 20
+          done
+          exit 1
+      - name: Run the schema migration tests
+        run: |
+          set -o pipefail
+          susemanager-utils/testing/automation/schema-migration-test-pgsql.sh 2>&1 | tee "$RUNNER_TEMP/tests.log"
+      - name: Show the error
+        if: failure()
+        run: |
+          log="$RUNNER_TEMP/tests.log"
+          [ -f "$log" ] || exit 0
+          errors=$(grep -a 'ERROR' "$log" | tail -3 || true)
+          {
+            echo "## Schema migration tests"
+            echo
+            echo '```'
+            echo "$errors"
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "$errors" | sed 's/%/%25/g; s/^\(.\)/::error title=Schema migration tests::\1/'

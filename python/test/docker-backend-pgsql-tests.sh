@@ -11,4 +11,4 @@ mkdir -p /manager/python/spacewalk/reports
 pytest -v --junit-xml /manager/python/spacewalk/reports/pgsql_tests.xml /manager/python/test/integration/
 EXIT=$?
 su - postgres -c '/usr/lib/postgresql/bin/pg_ctl -D /var/lib/pgsql/data stop'
-exit $?
+exit $EXIT

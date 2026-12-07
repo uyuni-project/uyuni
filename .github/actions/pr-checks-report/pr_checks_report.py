@@ -1,0 +1,287 @@
+#!/usr/bin/python3
+
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+"""Comment on a pull request with the result of all its checks, once they have finished.
+
+Usage: pr_checks_report.py REPOSITORY HEAD_OWNER HEAD_BRANCH HEAD_SHA
+
+The workflows that are not reported, separated by commas, are in the variable EXCLUDE.
+The label of the pull requests whose checks all passed is in LABEL (tests-passed by default, none if empty):
+it is set when every check has passed, and removed as soon as they are not all green.
+It never runs code of the pull request: it only reads the GitHub API.
+"""
+
+import json
+import os
+import re
+import subprocess
+import sys
+
+MARKER = "<!-- uyuni-pr-checks-report -->"
+MAX_FAILURES = 10
+MAX_BODY = 60000
+LABEL_COLOR = "0e8a16"
+LABEL_DESCRIPTION = "The checks of the last commit have all passed"
+FAILED = ("failure", "timed_out", "startup_failure", "action_required")
+# What a failed step prints that helps: a message, a test, a lint or a license finding
+INTERESTING = re.compile(
+    r"\berror\b|\bfailed\b|would reformat|Traceback|: [CRWEF]\d{4}:|"
+    r"no copyright|not idempotent|^\s*\* [^\s:]+$",
+    re.IGNORECASE,
+)
+GENERIC = ("Process completed with exit code", "Node.js 20 is deprecated")
+TIME = re.compile(r"^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)\S*Z? (.*)$")
+
+
+def gh(*args):
+    """Run the GitHub CLI and return its standard output"""
+    result = subprocess.run(["gh", *args], check=True, capture_output=True, text=True)
+    return result.stdout
+
+
+def api(path):
+    """Read a JSON document from the GitHub API"""
+    return json.loads(gh("api", path))
+
+
+def text(value, limit=100):
+    """Text from a workflow file of the pull request, on one line, without links or mentions"""
+    return re.sub(r"[@<>\[\]|`\r\n]", " ", str(value)).strip()[:limit]
+
+
+def code(value):
+    """Text as inline code: a message cannot add markdown, links or mentions"""
+    return "`" + " ".join(str(value).replace("`", "'").split())[:300] + "`"
+
+
+def find_pull_request(repo, owner, branch, sha):
+    """The open pull request with this head: GitHub leaves the list of the run empty for forks"""
+    pulls = api(f"repos/{repo}/pulls?head={owner}:{branch}&state=open&per_page=100")
+    for pull in pulls:
+        if pull["head"]["sha"] == sha:
+            return pull
+    return None
+
+
+def latest_runs(repo, sha, excluded):
+    """The most recent run of each workflow for the commit, without the skipped ones"""
+    runs = api(
+        f"repos/{repo}/actions/runs?head_sha={sha}&event=pull_request&per_page=100"
+    )
+    latest = {}
+    for run in sorted(runs["workflow_runs"], key=lambda r: r["created_at"]):
+        if run["name"] not in excluded:
+            latest[run["name"]] = run
+    return {name: run for name, run in latest.items() if run["conclusion"] != "skipped"}
+
+
+def step_output(repo, job, step):
+    """The interesting lines the failed step printed, cut out of the log by the time of the step"""
+    job_id = job["id"]
+    log = subprocess.run(
+        [
+            "gh",
+            "api",
+            "--allow-escape-sequences",
+            f"repos/{repo}/actions/jobs/{job_id}/logs",
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    ).stdout
+    begin, end = step["started_at"][:19], step["completed_at"][:19]
+    lines = []
+    for raw in log.splitlines():
+        match = TIME.match(re.sub(r"\x1b\[[0-9;]*m", "", raw))
+        if not match or not begin <= match.group(1) <= end:
+            continue
+        line = match.group(2)
+        if line.startswith(("##[", "[command]")) or any(g in line for g in GENERIC):
+            continue
+        lines.append(line)
+    chosen = [line for line in lines if INTERESTING.search(line)] or lines[-3:]
+    return list(dict.fromkeys(chosen))
+
+
+def failed_jobs(repo, run):
+    """For each failed job: its link, its failed steps and what they say"""
+    result = []
+    run_id = run["id"]
+    for job in api(f"repos/{repo}/actions/runs/{run_id}/jobs?per_page=100")["jobs"]:
+        if job["conclusion"] not in FAILED:
+            continue
+        steps = [s for s in job["steps"] if s["conclusion"] == "failure"]
+        job_id = job["id"]
+        notes = api(f"repos/{repo}/check-runs/{job_id}/annotations?per_page=50")
+        messages = [
+            " ".join(n["message"].split())
+            for n in notes
+            if n["annotation_level"] == "failure"
+        ]
+        messages = list(
+            dict.fromkeys(m for m in messages if m and not any(g in m for g in GENERIC))
+        )
+        if not messages and steps:
+            messages = step_output(repo, job, steps[0])
+        result.append((job, steps, messages))
+    return result
+
+
+def build_report(repo, pull, runs):
+    ordered = sorted(runs.items())
+    failed = [(name, run) for name, run in ordered if run["conclusion"] in FAILED]
+    other = [
+        (name, run)
+        for name, run in ordered
+        if run["conclusion"] not in FAILED + ("success",)
+    ]
+    passed = [(name, run) for name, run in ordered if run["conclusion"] == "success"]
+    commit = pull["head"]["sha"][:9]
+    if failed:
+        summary = f"❌ {len(failed)} of {len(runs)} checks failed"
+    else:
+        summary = f"✅ All {len(runs)} checks passed"
+    lines = [MARKER, "## Test results", "", f"Commit {commit}: {summary}", ""]
+    if failed or other:
+        lines += ["| Check | Result | Run |", "| --- | --- | --- |"]
+        for name, run in failed + other:
+            result = (
+                "❌ failed"
+                if run["conclusion"] in FAILED
+                else "⚪ " + text(run["conclusion"])
+            )
+            url = run["html_url"]
+            lines.append(f"| {text(name)} | {result} | [run]({url}) |")
+        lines.append("")
+    for name, run in failed:
+        for job, steps, messages in failed_jobs(repo, run):
+            step = ", ".join(text(s["name"]) for s in steps) or "-"
+            job_name = text(job["name"])
+            job_url = job["html_url"]
+            lines += [
+                f"**{text(name)}**, job {job_name}, step {step} ([log]({job_url}))",
+                "",
+            ]
+            lines += [f"- {code(m)}" for m in messages[:MAX_FAILURES]]
+            if len(messages) > MAX_FAILURES:
+                lines.append(f"- and {len(messages) - MAX_FAILURES} more, see the log")
+            lines.append("")
+    if passed:
+        lines += [f"<details><summary>{len(passed)} checks passed</summary>", ""]
+        for name, run in passed:
+            url = run["html_url"]
+            lines.append(f"- {text(name)} ([run]({url}))")
+        lines += ["", "</details>"]
+    body = "\n".join(lines).rstrip() + "\n"
+    if len(body) > MAX_BODY:
+        body = (
+            body[:MAX_BODY].rsplit("\n", 1)[0]
+            + "\n\nThe report was cut: see the checks of the pull request.\n"
+        )
+    return body
+
+
+def set_label(repo, pull, label, wanted):
+    """Set or remove the label of a pull request, when it is not already so"""
+    if not label or wanted == any(item["name"] == label for item in pull["labels"]):
+        return
+    action = "add" if wanted else "remove"
+    if os.environ.get("DRY_RUN"):
+        print(f"Would {action} the label {label}")
+        return
+    number = pull["number"]
+    if wanted:
+        known = subprocess.run(
+            ["gh", "api", f"repos/{repo}/labels/{label}"],
+            capture_output=True,
+            check=False,
+        )
+        if known.returncode != 0:
+            gh(
+                "api",
+                f"repos/{repo}/labels",
+                "-f",
+                f"name={label}",
+                "-f",
+                f"color={LABEL_COLOR}",
+                "-f",
+                f"description={LABEL_DESCRIPTION}",
+            )
+        gh("api", f"repos/{repo}/issues/{number}/labels", "-f", f"labels[]={label}")
+    else:
+        gh("api", "-X", "DELETE", f"repos/{repo}/issues/{number}/labels/{label}")
+    print(f"The label {label} is " + ("set" if wanted else "removed"))
+
+
+def post(repo, number, body):
+    """Create the comment, or update the one of an earlier commit"""
+    comments = api(f"repos/{repo}/issues/{number}/comments?per_page=100")
+    existing = [c for c in comments if MARKER in c["body"]]
+    if existing and existing[0]["body"].strip() == body.strip():
+        print("The comment is up to date")
+    elif existing:
+        comment_id = existing[0]["id"]
+        gh(
+            "api",
+            "-X",
+            "PATCH",
+            f"repos/{repo}/issues/comments/{comment_id}",
+            "-f",
+            f"body={body}",
+        )
+        print(f"Updated the comment {comment_id}")
+    else:
+        gh(
+            "api",
+            "-X",
+            "POST",
+            f"repos/{repo}/issues/{number}/comments",
+            "-f",
+            f"body={body}",
+        )
+        print("Created the comment")
+
+
+def main():
+    repo, owner, branch, sha = sys.argv[1:5]
+    excluded = {
+        name.strip()
+        for name in os.environ.get("EXCLUDE", "").split(",")
+        if name.strip()
+    }
+    label = os.environ.get("LABEL", "tests-passed")
+    pull = find_pull_request(repo, owner, branch, sha)
+    if pull is None:
+        print("No open pull request has this commit as its head: nothing to report")
+        return 0
+    if pull["draft"]:
+        set_label(repo, pull, label, False)
+        print("The pull request is a draft: nothing to report")
+        return 0
+    runs = latest_runs(repo, sha, excluded)
+    if not runs:
+        print("No check ran for this commit")
+        return 0
+    unfinished = [name for name, run in runs.items() if run["status"] != "completed"]
+    if unfinished:
+        set_label(repo, pull, label, False)
+        print(
+            "Still running, the last one to finish reports: "
+            + ", ".join(sorted(unfinished))
+        )
+        return 0
+    body = build_report(repo, pull, runs)
+    if os.environ.get("DRY_RUN"):
+        print(body)
+    else:
+        post(repo, pull["number"], body)
+    passed = all(run["conclusion"] == "success" for run in runs.values())
+    set_label(repo, pull, label, passed)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
