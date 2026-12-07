@@ -52,3 +52,11 @@ Feature: Hub peripheral deregistration and state cleanup
   Scenario: Verify peripheral1 no longer appears in peripherals list after hub-side deregistration
     When I follow the left menu "Admin > Hub Configuration > Peripherals Configuration"
     Then I should not see "peripheral1" hostname
+
+  # sle_minion was moved to peripheral1 by srv_hub_minion_on_peripheral.feature and removed by srv_hub_reporting.feature
+  @sle_minion
+  Scenario: Move sle_minion back to the hub
+    Given I am authorized for the "Admin" section on "server"
+    When I bootstrap "sle_minion" as a Salt minion of hub using activation key "1-SUSE-KEY-x86_64"
+    And I wait until onboarding is completed for "sle_minion"
+    Then I should see "sle_minion" registered on "server"
