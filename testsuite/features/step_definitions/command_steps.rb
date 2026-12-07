@@ -1461,6 +1461,9 @@ end
 When(/^I refresh packages list via spacecmd on "([^"]*)"$/) do |client|
   node = get_system_name(client)
   get_target('server').run('spacecmd -u admin -p admin clear_caches')
+  # Event history leaves out queued actions, so also take the in-progress ones: any new action has a higher id than all of them
+  queued_ids = api_client_for('server').schedule.list_in_progress_actions.map { |a| a['id'] }
+  add_context(:"package_refresh_baseline_#{client}", (queued_ids + get_last_events(client, 10).map { |e| e['id'] }).max || 0)
   command = "spacecmd -u admin -p admin system_schedulepackagerefresh #{node}"
   get_target('server').run(command)
 end
@@ -1474,31 +1477,22 @@ When(/^I refresh the packages list via package manager on "([^"]*)"$/) do |host|
 end
 
 Then(/^I wait until refresh package list on "(.*?)" is finished$/) do |client|
-  round_minute = 60 # spacecmd uses timestamps with precision to minutes only
-  long_wait_delay = 600
-  current_time = Time.now.strftime('%Y%m%d%H%M')
-  timeout_time = (Time.now + long_wait_delay + round_minute).strftime('%Y%m%d%H%M')
-  node = get_system_name(client)
-  get_target('server').run('spacecmd -u admin -p admin clear_caches')
-  # Gather all the ids of package refreshes existing at MLM
-  refreshes, = get_target('server').run('spacecmd -u admin -p admin schedule_list | grep \'Package List Refresh\' | cut -f1 -d\' \'', check_errors: false)
-  node_refreshes = ''
-  refreshes.split.each do |refresh_id|
-    next unless refresh_id.match('/[0-9]{1,4}/')
+  baseline = get_context(:"package_refresh_baseline_#{client}")
+  raise "No baseline stored for #{client} - run 'I refresh packages list via spacecmd on \"#{client}\"' first" if baseline.nil?
 
-    refresh_result, = get_target('server').run("spacecmd -u admin -p admin schedule_details #{refresh_id}") # Filter refreshes for specific system
-    next unless refresh_result.include? node
+  event = nil
+  begin
+    repeat_until_timeout(timeout: 600) do
+      event = get_last_events(client, 50).find { |e| e['id'] > baseline && e['summary'].include?('Package List Refresh') }
+      break if event
 
-    node_refreshes += "^#{refresh_id}|"
+      sleep 2
+    end
+  rescue Timeout::Error
+    details = with_diagnostic_deadline('diagnostics unavailable') { "last events: #{recent_events_summary(client)}; #{queued_actions_summary(client, 'Package List Refresh')}" }
+    raise "No new 'Package List Refresh' event for #{client} after action #{baseline}; #{details}"
   end
-  cmd = "spacecmd -u admin -p admin schedule_list #{current_time} #{timeout_time} | egrep '#{node_refreshes.delete_suffix('|')}'"
-  repeat_until_timeout(timeout: long_wait_delay, message: '\'refresh package list\' did not finish') do
-    result, _code = get_target('server').run(cmd, check_errors: false)
-    sleep 1
-    next if result.include? '0    0    1'
-    break if result.include? '1    0    0'
-    raise ScriptError, 'refresh package list failed' if result.include? '0    1    0'
-  end
+  wait_action_complete(event['id'], timeout: 600)
 end
 
 When(/^spacecmd should show packages "([^"]*)" installed on "([^"]*)"$/) do |packages, client|
