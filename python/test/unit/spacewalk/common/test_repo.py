@@ -9,6 +9,7 @@ Py-test based unit tests for common/repo
 """
 
 from unittest.mock import MagicMock, patch
+from requests.exceptions import ReadTimeout
 from spacewalk.common.repo import DpkgRepo, GeneralRepoException, SPACEWALK_GPG_KEYRING
 from spacewalk.common import gpgverify
 import http
@@ -361,23 +362,14 @@ class TestCommonRepo:
             assert not kwargs.get("detached_signature_file")
             assert kwargs["keyring"] == SPACEWALK_GPG_KEYRING
 
-    @patch(
-        "spacewalk.common.repo.requests.get",
-        MagicMock(
-            return_value=FakeRequests().conf(
-                status_code=http.HTTPStatus.OK, content=b"", url=""
-            )
-        ),
-    )
     @patch("spacewalk.common.repo.tempfile.NamedTemporaryFile", MagicMock())
     @patch(
         "spacewalk.common.repo.requests.get",
-        MagicMock(
-            return_value=FakeRequests().conf(
-                status_code=http.HTTPStatus.OK, content=b"", url=""
-            )
+        return_value=FakeRequests().conf(
+            status_code=http.HTTPStatus.OK, content=b"", url=""
         ),
     )
+    @pytest.mark.parametrize("timeout", [None, 30])
     @pytest.mark.parametrize(
         "verify_file_return,expected",
         [
@@ -418,14 +410,16 @@ class TestCommonRepo:
         ],
     )
     # pylint: disable-next=invalid-name
-    def test_has_valid_gpg_signature_call_Release(self, verify_file_return, expected):
+    def test_has_valid_gpg_signature_call_Release(
+        self, get_signature, timeout, verify_file_return, expected
+    ):
         """
         Test _has_valid_gpg_signature call with a detached GPG signature (Release + Release.gpg).
 
             :return:
         """
 
-        repo = DpkgRepo("http://dummy/url/Release")
+        repo = DpkgRepo("http://dummy/url/Release", timeout=timeout)
         response = FakeRequests().conf(
             content=b"dummy content",
             url="http://dummy/url/Release",
@@ -434,11 +428,34 @@ class TestCommonRepo:
         with patch("spacewalk.common.gpgverify.verify_file", verify_file_mock):
             # pylint: disable-next=protected-access
             assert repo._has_valid_gpg_signature(response.url, response) == expected
+            get_signature.assert_called_once_with(
+                "http://dummy/url/Release.gpg", proxies=None, timeout=timeout
+            )
             # In newer Python versions, one can use call_args.kwargs but not in 3.6
             _, kwargs = verify_file_mock.call_args
             assert kwargs["signed_file"]
             assert kwargs["detached_signature_file"]
             assert kwargs["keyring"] == SPACEWALK_GPG_KEYRING
+
+    def test_release_signature_download_timeout(self):
+        """Stop verification when downloading the detached signature times out."""
+        repo = DpkgRepo("http://dummy/url/Release", timeout=30)
+        response = FakeRequests().conf(
+            content=b"dummy content", url="http://dummy/url/Release"
+        )
+        with patch(
+            "spacewalk.common.repo.requests.get", side_effect=ReadTimeout
+        ) as get_signature, patch(
+            "spacewalk.common.gpgverify.verify_file"
+        ) as verify_file:
+            with pytest.raises(ReadTimeout):
+                # pylint: disable-next=protected-access
+                repo._has_valid_gpg_signature(response.url, response)
+
+            get_signature.assert_called_once_with(
+                "http://dummy/url/Release.gpg", proxies=None, timeout=30
+            )
+            verify_file.assert_not_called()
 
     def test_parse_release_index(self):
         """
