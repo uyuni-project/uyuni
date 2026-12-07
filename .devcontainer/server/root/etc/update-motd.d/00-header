@@ -29,7 +29,7 @@ fi
 if sudo -n systemctl is-active --quiet uyuni-server.service 2>/dev/null; then
   SERVER_STATUS="running"
 else
-  SERVER_STATUS="not running (installed at the first start, see ~/.cache/uyuni-server-setup.log)"
+  SERVER_STATUS="not running (see ~/.cache/uyuni-server-setup.log)"
 fi
 
 # ---------------------------------------------------------------------
@@ -51,7 +51,7 @@ printf "\n"
 
 printf "${YELLOW}📦 Uyuni Server (stable release):${RESET}\n"
 printf "   * Status:             ${GREEN}${SERVER_STATUS}${RESET}\n"
-printf "   * Retry the install:  ${PINK}uyuni-server-setup server${RESET}\n"
+printf "   * Install or retry:   ${PINK}uyuni-server-setup server${RESET}\n"
 printf "   * Web UI:             ${PINK}${EPHEMERAL_UI_URL}${RESET} (admin / admin)\n"
 printf "\n"
 printf "   ${YELLOW}Debug Endpoints:${RESET}\n"
@@ -77,5 +77,5 @@ printf "${YELLOW}🛠️  Build & Test Commands (Maven):${RESET}\n"
 printf "   * Prepare (once):     ${PINK}uyuni-server-setup dependencies${RESET} (done at the first start)\n"
 printf "   * Build:              ${PINK}mvn -f java package${RESET}\n"
 printf "   * Run Unit Tests:     ${PINK}mvn -f java/core test -DskipTests=false -Dtest=<TestClass>${RESET}\n"
-printf "     Test database setup: .devcontainer/server/README.md\n"
+printf "     Test configuration: written by uyuni-server-setup dependencies\n"
 printf "\n"
