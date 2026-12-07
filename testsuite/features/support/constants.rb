@@ -106,7 +106,9 @@ ENV_VAR_BY_HOST = {
   'opensuse161ppc_sshminion' => 'OPENSUSE161PPC_SSHMINION',
   'sles15sp5s390_minion' => 'SLES15SP5S390_MINION',
   'sles15sp5s390_sshminion' => 'SLES15SP5S390_SSHMINION',
-  'salt_migration_minion' => 'SALT_MIGRATION_MINION'
+  'salt_migration_minion' => 'SALT_MIGRATION_MINION',
+  'tumbleweed_minion' => 'TUMBLEWEED_MINION',
+  'tumbleweed_sshminion' => 'TUMBLEWEED_SSHMINION'
 }.freeze
 
 # Generic client roles resolve to these concrete hosts (keys of ENV_VAR_BY_HOST) when the role's own
@@ -117,6 +119,12 @@ DEFAULT_HOST_BY_ROLE = {
   'rhlike_minion' => 'rocky10_minion',
   'deblike_minion' => 'ubuntu2404_minion',
   'build_host' => 'sles15sp7_buildhost'
+}.freeze
+
+# Used instead of DEFAULT_HOST_BY_ROLE when the default host is not deployed (Uyuni runs use Tumbleweed clients).
+ALTERNATIVE_HOST_BY_ROLE = {
+  'sle_minion' => 'tumbleweed_minion',
+  'sshminion' => 'tumbleweed_sshminion'
 }.freeze
 
 HOST_SSH_PORT = 22
