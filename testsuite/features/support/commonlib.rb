@@ -1696,18 +1696,24 @@ end
 #
 # @param host_key [String] The key in ENV_VAR_BY_HOST (e.g., 'sle_minion')
 # @param fallback_var [String] The fallback environment variable name to use if the primary variable is not set.
-#   Defaults to the variable of DEFAULT_HOST_BY_ROLE[host_key] (e.g., 'SLES15SP7_MINION' for 'sle_minion')
+#   Defaults to the variable of ALTERNATIVE_HOST_BY_ROLE[host_key] on Uyuni (e.g., 'TUMBLEWEED_MINION' for 'sle_minion'),
+#   otherwise of DEFAULT_HOST_BY_ROLE[host_key] (e.g., 'SLES15SP7_MINION' for 'sle_minion')
 # @return [String] The environment variable name that is set, or the fallback if the primary is not set
 #
 # @example
 #   env_var = get_env_var_with_fallback('sle_minion')
 #   # Returns 'MINION' if ENV['MINION'] is set, otherwise 'SLES15SP7_MINION'
+#   # (or 'TUMBLEWEED_MINION' on an Uyuni server)
 #
 # @raise [KeyError] If host_key has no DEFAULT_HOST_BY_ROLE entry and no fallback_var is given
 #
-def get_env_var_with_fallback(host_key, fallback_var = ENV_VAR_BY_HOST.fetch(DEFAULT_HOST_BY_ROLE.fetch(host_key)))
+def get_env_var_with_fallback(host_key, fallback_var = nil)
   env_var_name = ENV_VAR_BY_HOST[host_key]
-  ENV.key?(env_var_name) ? env_var_name : fallback_var
+  return env_var_name if ENV.key?(env_var_name)
+  return fallback_var if fallback_var
+
+  host = (product == 'Uyuni' && ALTERNATIVE_HOST_BY_ROLE[host_key]) || DEFAULT_HOST_BY_ROLE.fetch(host_key)
+  ENV_VAR_BY_HOST.fetch(host)
 end
 
 # Returns the name of the environment variable holding the address of the given host,
