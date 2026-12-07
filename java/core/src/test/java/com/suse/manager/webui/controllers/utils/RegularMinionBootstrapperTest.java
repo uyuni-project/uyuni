@@ -30,7 +30,8 @@ import com.redhat.rhn.manager.token.ActivationKeyManager;
 
 import com.suse.manager.webui.controllers.bootstrap.BootstrapResult;
 import com.suse.manager.webui.controllers.bootstrap.RegularMinionBootstrapper;
-import com.suse.manager.webui.services.impl.SaltSSHService;
+import com.suse.manager.webui.services.SaltDirectories;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 import com.suse.manager.webui.services.impl.SaltService.KeyStatus;
 import com.suse.manager.webui.services.impl.runner.MgrUtilRunner;
 import com.suse.manager.webui.utils.gson.BootstrapHostsJson;
@@ -86,7 +87,12 @@ public class RegularMinionBootstrapperTest extends AbstractMinionBootstrapperTes
             will(returnValue(keyPair));
 
             MgrUtilRunner.ExecResult mockResult = new MgrUtilRunner.SshKeygenResult("key", "pubkey");
-            allowing(saltServiceMock).generateSSHKey(SaltSSHService.SSH_KEY_PATH, SaltSSHService.SUMA_SSH_PUB_KEY);
+            SaltDirectories saltDirectories = SaltDirectoriesProvider.getInstance();
+
+            allowing(saltServiceMock).generateSSHKey(
+                with(equal(saltDirectories.getSshPrivateKey().toString())),
+                with(equal(saltDirectories.getPublishedSshPublicKey().toString()))
+            );
             will(returnValue(of(mockResult)));
 
             List<String> bootstrapMods = bootstrapMods();

@@ -30,9 +30,10 @@ import com.redhat.rhn.manager.formula.FormulaMonitoringManager;
 import com.redhat.rhn.manager.system.AnsibleManager;
 import com.redhat.rhn.manager.system.ServerGroupManager;
 
+import com.suse.manager.webui.services.SaltDirectories;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 import com.suse.manager.webui.services.iface.MonitoringManager;
 import com.suse.manager.webui.services.iface.SaltApi;
-import com.suse.manager.webui.services.impl.SaltSSHService;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -99,7 +100,12 @@ public class SystemEntitler {
             // no special installed package required
         }
         else if (EntitlementManager.OSIMAGE_BUILD_HOST.equals(ent)) {
-            saltApi.generateSSHKey(SaltSSHService.SSH_KEY_PATH, SaltSSHService.SUMA_SSH_PUB_KEY);
+            SaltDirectories saltDirectories = SaltDirectoriesProvider.getInstance();
+
+            String sshKeyPath = saltDirectories.getSshPrivateKey().toString();
+            String sumaSshPubKey = saltDirectories.getPublishedSshPublicKey().toString();
+
+            saltApi.generateSSHKey(sshKeyPath, sumaSshPubKey);
         }
 
         entitleServer(server, ent);

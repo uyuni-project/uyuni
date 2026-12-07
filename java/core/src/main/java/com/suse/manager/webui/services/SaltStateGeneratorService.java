@@ -22,8 +22,6 @@ import static com.suse.manager.webui.services.SaltConstants.SALT_CONFIG_STATES_D
 import static com.suse.manager.webui.services.SaltConstants.SALT_RECURRING_STATES_DIR;
 import static com.suse.manager.webui.services.SaltConstants.SALT_RECURRING_STATE_FILE_PREFIX;
 import static com.suse.manager.webui.services.SaltConstants.SALT_SERVER_STATE_FILE_PREFIX;
-import static com.suse.manager.webui.services.SaltConstants.SUMA_PILLAR_IMAGES_DATA_PATH;
-import static com.suse.manager.webui.services.SaltConstants.SUMA_STATE_FILES_ROOT_PATH;
 import static com.suse.manager.webui.utils.SaltFileUtils.defaultExtension;
 import static java.nio.file.attribute.PosixFilePermission.GROUP_EXECUTE;
 import static java.nio.file.attribute.PosixFilePermission.GROUP_READ;
@@ -73,7 +71,6 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -95,12 +92,6 @@ public enum SaltStateGeneratorService {
 
     /** Logger */
     private static final Logger LOG = LogManager.getLogger(SaltStateGeneratorService.class);
-
-    private Path suseManagerStatesFilesRoot;
-
-    SaltStateGeneratorService() {
-        suseManagerStatesFilesRoot = Paths.get(SUMA_STATE_FILES_ROOT_PATH);
-    }
 
     /**
      * Generate OS Image specific pillar used in terminals
@@ -127,8 +118,9 @@ public enum SaltStateGeneratorService {
                 pillar.add("boot_images", bootImagePillar);
             }
 
-            if (Paths.get(SUMA_PILLAR_IMAGES_DATA_PATH).toFile().exists()) {
-                for (File f : Paths.get(SUMA_PILLAR_IMAGES_DATA_PATH).toFile().listFiles()) {
+            Path imagePillarPath = SaltDirectoriesProvider.getInstance().getImagePillarDirectory();
+            if (Files.exists(imagePillarPath)) {
+                for (File f : imagePillarPath.toFile().listFiles()) {
                     if (f.getName().startsWith(PILLAR_IMAGE_DATA_FILE_PREFIX + "-" + image.getBasename())) {
                         f.delete();
                     }
@@ -244,11 +236,6 @@ public enum SaltStateGeneratorService {
         return bootImagePillar;
     }
 
-    private String getImagePillarFileName(OSImageInspectSlsResult.Bundle bundle) {
-        return PILLAR_IMAGE_DATA_FILE_PREFIX + "-" + bundle.getBasename() + "-" +
-                bundle.getId().replace('.', '-') + "." + PILLAR_IMAGE_DATA_FILE_EXT;
-    }
-
     private String getImageSyncedPillarCategory(ServerGroup branch, String name, String version) {
         Optional<ImageInfo> imageOpt = Optional.empty();
         String[] versionParts = version.split("-");
@@ -287,16 +274,11 @@ public enum SaltStateGeneratorService {
             }).setPillar(topPillar);
             ServerGroupFactory.save(branch);
 
-            Path dirPath = Paths.get(SUMA_PILLAR_IMAGES_DATA_PATH).resolve(
-                    "group" + branch.getId().toString()
-            );
-
-            Path filePath = dirPath.resolve(
-                    name.replace('.', '-') + "-" + version + "." + PILLAR_IMAGE_DATA_FILE_EXT
-            );
+            Path imagePillarPath = SaltDirectoriesProvider.getInstance().getImagePillarDirectory();
+            Path dirPath = imagePillarPath.resolve("group" + branch.getId().toString());
+            Path filePath = dirPath.resolve(name.replace('.', '-') + "-" + version + "." + PILLAR_IMAGE_DATA_FILE_EXT);
 
             Files.deleteIfExists(filePath);
-
         }
         catch (IOException e) {
             LOG.error(e.getMessage(), e);
@@ -322,10 +304,8 @@ public enum SaltStateGeneratorService {
             },
             () -> {
                 try {
-                    Path dirPath = Paths.get(SUMA_PILLAR_IMAGES_DATA_PATH).resolve(
-                        "group" + branch.getId().toString()
-                    );
-
+                    Path imagePillarPath = SaltDirectoriesProvider.getInstance().getImagePillarDirectory();
+                    Path dirPath = imagePillarPath.resolve("group" + branch.getId().toString());
                     Path filePath = dirPath.resolve(
                         name.replace('.', '-') + "-" + version + "." + PILLAR_IMAGE_DATA_FILE_EXT
                     );
@@ -379,7 +359,7 @@ public enum SaltStateGeneratorService {
     }
 
     private void removeConfigChannelAssignments(String file) {
-        Path baseDir = suseManagerStatesFilesRoot.resolve(SALT_CONFIG_STATES_DIR);
+        Path baseDir = SaltDirectoriesProvider.getInstance().getStateFilesDirectory().resolve(SALT_CONFIG_STATES_DIR);
         Path filePath = baseDir.resolve(defaultExtension(file));
 
         try {
@@ -415,7 +395,7 @@ public enum SaltStateGeneratorService {
      * @param revision the state revision of the configurable
      */
     public void generateConfigState(StateRevision revision) {
-        generateConfigState(revision, suseManagerStatesFilesRoot);
+        generateConfigState(revision, SaltDirectoriesProvider.getInstance().getStateFilesDirectory());
     }
 
     /**
@@ -447,8 +427,10 @@ public enum SaltStateGeneratorService {
                     .sorted(Comparator.comparingLong(RecurringStateConfig::getPosition))
                     .map(RecurringStateConfig::getStateName)
                     .collect(Collectors.toList());
+
+            Path statePath = SaltDirectoriesProvider.getInstance().getStateFilesDirectory();
             generateStateAssignmentFile(SALT_RECURRING_STATE_FILE_PREFIX + action.getId(),
-                    statesList, suseManagerStatesFilesRoot.resolve(SALT_RECURRING_STATES_DIR));
+                    statesList, statePath.resolve(SALT_RECURRING_STATES_DIR));
         }
     }
 
@@ -618,19 +600,13 @@ public enum SaltStateGeneratorService {
     }
 
     /**
-     * @param generatedSlsRootIn the root path where state files are generated
-     */
-    public void setSuseManagerStatesFilesRoot(Path generatedSlsRootIn) {
-        this.suseManagerStatesFilesRoot = generatedSlsRootIn;
-    }
-
-    /**
      * Generate state files for a new server group.
      * @param serverGroup the new server group
      */
     public void createServerGroup(ServerGroup serverGroup) {
+        Path statePath = SaltDirectoriesProvider.getInstance().getStateFilesDirectory();
         generateStateAssignmentFile(getGroupStateFileName(serverGroup.getId()), Collections.emptyList(),
-                suseManagerStatesFilesRoot.resolve(SALT_CONFIG_STATES_DIR));
+                statePath.resolve(SALT_CONFIG_STATES_DIR));
     }
 
     /**
@@ -638,8 +614,9 @@ public enum SaltStateGeneratorService {
      * @param org the new org
      */
     public void createOrg(Org org) {
+        Path statePath = SaltDirectoriesProvider.getInstance().getStateFilesDirectory();
         generateStateAssignmentFile(getOrgStateFileName(org.getId()), Collections.emptyList(),
-                suseManagerStatesFilesRoot.resolve(SALT_CONFIG_STATES_DIR));
+                statePath.resolve(SALT_CONFIG_STATES_DIR));
     }
 
     /**

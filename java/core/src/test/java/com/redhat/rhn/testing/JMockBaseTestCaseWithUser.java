@@ -19,20 +19,12 @@ package com.redhat.rhn.testing;
 
 import com.redhat.rhn.domain.user.User;
 
-import org.junit.jupiter.api.extension.ExtendWith;
-
-import java.nio.file.Path;
-
 /**
  * Basic test class with a User
  */
-@ExtendWith(SaltTestCaseExtension.class)
 public abstract class JMockBaseTestCaseWithUser extends MockObjectTestCase {
 
     @UserForTest
     protected User user;
-
-    @SaltTestRootPath
-    protected Path tmpSaltRoot;
 
 }

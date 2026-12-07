@@ -194,6 +194,19 @@ public class FileUtils {
      * Expect weird stuff if the file is not textual.
      *
      * @param path of file to read in
+     * @return String containing file.
+     */
+    public static String readStringFromFile(Path path) {
+        return readStringFromFile(path, false);
+    }
+
+    /**
+     * Read a file off disk into a String and return it. This method DOES NOT validate the path, use it only to read
+     * files that cannot be modified by user input.
+     *
+     * Expect weird stuff if the file is not textual.
+     *
+     * @param path of file to read in
      * @param noLog don't log the content of the file
      * @return String containing file.
      */

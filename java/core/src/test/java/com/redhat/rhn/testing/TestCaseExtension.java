@@ -148,4 +148,25 @@ public abstract class TestCaseExtension {
 
         return fieldList;
     }
+
+    /**
+     * Retrieves the default value of an attribute of an annotation
+     * @param <T> the type of the attribute
+     * @param annotationClass the annotation class
+     * @param attributeName the attribute name
+     * @param expectedType the type of the attribute
+     * @return the default value defined on the annotation for the attribute.
+     */
+    protected <T> T getAnnotationAttributeDefault(Class<? extends Annotation> annotationClass, String attributeName,
+                                    Class<T> expectedType) {
+        try {
+            var method = annotationClass.getDeclaredMethod(attributeName);
+            Object defaultVal = method.getDefaultValue();
+            return expectedType.cast(defaultVal);
+        }
+        catch (NoSuchMethodException ex) {
+            throw new IllegalArgumentException("No attribute '" + attributeName + "' on " + annotationClass.getName(),
+                ex);
+        }
+    }
 }

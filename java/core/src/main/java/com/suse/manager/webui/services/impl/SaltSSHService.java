@@ -14,6 +14,7 @@ package com.suse.manager.webui.services.impl;
 
 import static com.suse.manager.webui.services.SaltActionChainGeneratorService.ACTIONCHAIN_SLS_FOLDER;
 import static com.suse.manager.webui.services.SaltConstants.SALT_FS_PREFIX;
+import static com.suse.manager.webui.services.SaltConstants.SALT_SSH_KEY_STATE_DIR;
 import static java.util.Collections.singletonList;
 
 import com.redhat.rhn.GlobalInstanceHolder;
@@ -36,6 +37,8 @@ import com.suse.manager.webui.controllers.utils.ContactMethodUtil;
 import com.suse.manager.webui.services.FutureUtils;
 import com.suse.manager.webui.services.SaltActionChainGeneratorService;
 import com.suse.manager.webui.services.SaltConstants;
+import com.suse.manager.webui.services.SaltDirectories;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 import com.suse.manager.webui.services.impl.runner.MgrUtilRunner;
 import com.suse.manager.webui.utils.ActionSaltState;
 import com.suse.manager.webui.utils.SaltModuleRun;
@@ -74,7 +77,6 @@ import org.apache.logging.log4j.Logger;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -105,12 +107,6 @@ import java.util.stream.Stream;
  */
 public class SaltSSHService {
 
-    private static final String SSH_KEY_DIR = "/var/lib/salt/.ssh";
-    private static final String PUB_SSH_KEY_DIR = "/srv/susemanager/salt/salt_ssh";
-    public static final String SSH_KEY_PATH = SSH_KEY_DIR + "/mgr_ssh_id";
-    public static final String SSH_PUBKEY_PATH = SSH_KEY_DIR + "/mgr_ssh_id.pub";
-    public static final String SUMA_SSH_PUB_KEY = PUB_SSH_KEY_DIR + "/mgr_ssh_id.pub";
-    private static final Path SSH_TEMP_BOOTSTRAP_KEY_DIR = Path.of(SSH_KEY_DIR,  "temp_bootstrap_keys");
     private static final String PROXY_SSH_PUSH_USER = "mgrsshtunnel";
     private static final String PROXY_SSH_PUSH_KEY =
             "/var/lib/spacewalk/" + PROXY_SSH_PUSH_USER + "/.ssh/id_susemanager_ssh_push";
@@ -470,7 +466,7 @@ public class SaltSSHService {
             String key;
             String stdioFwd = "";
             if (i == 0) {
-                key = SSH_KEY_PATH;
+                key = SaltDirectoriesProvider.getInstance().getSshPrivateKey().toString();
             }
             else {
                 key = PROXY_SSH_PUSH_KEY;
@@ -592,12 +588,16 @@ public class SaltSSHService {
 
     // create temp key absolute path
     private Path createTempKeyFilePath() {
-        if (!GlobalInstanceHolder.SALT_API.mkDir(SSH_TEMP_BOOTSTRAP_KEY_DIR, "0700").orElse(false)) {
+        SaltDirectories saltDirectories = SaltDirectoriesProvider.getInstance();
+
+        Path tempBootstrapKeyDir = saltDirectories.getSshDirectory().resolve("temp_bootstrap_keys");
+        if (!GlobalInstanceHolder.SALT_API.mkDir(tempBootstrapKeyDir, "0700").orElse(false)) {
             LOG.error("Unable to create temp ssh bootstrap directory");
             return null;
         }
+
         String fileName = "boostrapKeyTmp-" + UUID.randomUUID();
-        return SSH_TEMP_BOOTSTRAP_KEY_DIR.resolve(fileName).toAbsolutePath();
+        return tempBootstrapKeyDir.resolve(fileName).toAbsolutePath();
     }
 
     private void cleanUpTempKeyFile(Path path) {
@@ -671,7 +671,7 @@ public class SaltSSHService {
      * - cleaning up the roster file after the job is done.
      *
      * Note on the SSH identity (key/cert pair):
-     * This call uses the SSH key stored on SSH_KEY_PATH. If such file doesn't
+     * This call uses the SSH key stored on {@link SaltDirectories#getSshPrivateKey()}. If such file doesn't
      * exist, salt automatically generates a key/cert pair on this path.
      *
      * @param <T> the return type of the call
@@ -710,7 +710,7 @@ public class SaltSSHService {
 
             SaltSSHConfig.Builder sshConfigBuilder = new SaltSSHConfig.Builder()
                     .ignoreHostKeys(ignoreHostKeys)
-                    .priv(SSH_KEY_PATH)
+                    .priv(SaltDirectoriesProvider.getInstance().getSshPrivateKey().toString())
                     .sudo(sudo)
                     .refreshCache(true);
             roster.ifPresentOrElse(
@@ -791,9 +791,12 @@ public class SaltSSHService {
      */
     public static Optional<String> getOrRetrieveSSHPushProxyPubKey(long proxyId) {
         Server proxy = ServerFactory.lookupById(proxyId);
-        String keyFile = proxy.getHostname() + ".pub";
-        if (Files.exists(Paths.get(PUB_SSH_KEY_DIR, keyFile))) {
-            return Optional.of(keyFile);
+
+        SaltDirectories saltDirectories = SaltDirectoriesProvider.getInstance();
+        Path keyFile = saltDirectories.resolveStateFile(SALT_SSH_KEY_STATE_DIR, proxy.getHostname() + ".pub");
+
+        if (Files.exists(keyFile)) {
+            return Optional.of(keyFile.getFileName().toString());
         }
         return retrieveSSHPushProxyPubKey(proxyId);
     }
@@ -811,14 +814,19 @@ public class SaltSSHService {
         Map<String, String> options = new HashMap<>();
         options.put("StrictHostKeyChecking", "no");
         options.put("ConnectTimeout", ConfigDefaults.get().getSaltSSHConnectTimeout() + "");
+
+        SaltDirectories saltDirectories = SaltDirectoriesProvider.getInstance();
+
+
         Optional<MgrUtilRunner.ExecResult> ret = GlobalInstanceHolder.SALT_API
                 .chainSSHCommand(proxyPath,
-                        SSH_KEY_PATH,
+                        saltDirectories.getSshPrivateKey().toString(),
                         PROXY_SSH_PUSH_KEY,
                         PROXY_SSH_PUSH_USER,
                         options,
                         "cat " + PROXY_SSH_PUSH_KEY + ".pub",
-                        PUB_SSH_KEY_DIR + "/" + keyFile);
+                        saltDirectories.resolveStateFile(SALT_SSH_KEY_STATE_DIR, keyFile).toString()
+                );
         if (ret.map(MgrUtilRunner.ExecResult::getReturnCode).orElse(-1) == 0) {
             return Optional.of(keyFile);
         }
@@ -1067,7 +1075,7 @@ public class SaltSSHService {
         options.put("ConnectTimeout", ConfigDefaults.get().getSaltSSHConnectTimeout() + "");
         Optional<MgrUtilRunner.ExecResult> ret = GlobalInstanceHolder.SALT_API
                 .chainSSHCommand(proxyPath,
-                        SSH_KEY_PATH,
+                        SaltDirectoriesProvider.getInstance().getSshPrivateKey().toString(),
                         PROXY_SSH_PUSH_KEY,
                         PROXY_SSH_PUSH_USER,
                         options,

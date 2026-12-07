@@ -43,9 +43,11 @@ import com.redhat.rhn.manager.system.entitling.SystemUnentitler;
 import com.redhat.rhn.testing.ChannelTestUtils;
 import com.redhat.rhn.testing.RhnMockStrutsTestCase;
 import com.redhat.rhn.testing.ServerTestUtils;
+import com.redhat.rhn.testing.UseSalt;
 import com.redhat.rhn.testing.UserTestUtils;
 
-import com.suse.manager.webui.services.impl.SaltSSHService;
+import com.suse.manager.webui.services.SaltDirectories;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 import com.suse.manager.webui.services.impl.SaltService;
 import com.suse.salt.netapi.datatypes.target.MinionList;
 
@@ -60,10 +62,8 @@ import java.util.Map;
 /**
  * SystemEntitlementsSetupActionTest
  */
+@UseSalt
 public class SystemEntitlementsSetupActionTest extends RhnMockStrutsTestCase {
-    /**
-     * {@inheritDoc}
-     */
 
     private Mockery context = new Mockery();
     private SaltService saltServiceMock;
@@ -154,9 +154,12 @@ public class SystemEntitlementsSetupActionTest extends RhnMockStrutsTestCase {
 
     @Test
     public void testOSImageBuildHostType() throws Exception {
+        SaltDirectories saltDirectories = SaltDirectoriesProvider.getInstance();
         context.checking(new Expectations() {{
             allowing(saltServiceMock).generateSSHKey(
-                    with(equal(SaltSSHService.SSH_KEY_PATH)), with(equal(SaltSSHService.SUMA_SSH_PUB_KEY)));
+                with(equal(saltDirectories.getSshPrivateKey().toString())),
+                with(equal(saltDirectories.getPublishedSshPublicKey().toString()))
+            );
         }});
 
         Server server = MinionServerFactoryTest.createTestMinionServer(user);

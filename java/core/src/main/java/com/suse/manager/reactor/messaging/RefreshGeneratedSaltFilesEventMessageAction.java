@@ -17,8 +17,6 @@
 package com.suse.manager.reactor.messaging;
 
 import static com.suse.manager.webui.services.SaltConstants.SALT_CONFIG_STATES_DIR;
-import static com.suse.manager.webui.services.SaltConstants.SALT_FILE_GENERATION_TEMP_PATH;
-import static com.suse.manager.webui.services.SaltConstants.SUMA_STATE_FILES_ROOT_PATH;
 
 import com.redhat.rhn.common.messaging.EventMessage;
 import com.redhat.rhn.common.messaging.MessageAction;
@@ -30,6 +28,8 @@ import com.redhat.rhn.domain.state.OrgStateRevision;
 import com.redhat.rhn.domain.state.ServerGroupStateRevision;
 import com.redhat.rhn.domain.state.StateFactory;
 
+import com.suse.manager.webui.services.SaltDirectories;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 import com.suse.manager.webui.services.SaltStateGeneratorService;
 
 import org.apache.commons.io.FileUtils;
@@ -39,7 +39,6 @@ import org.apache.logging.log4j.Logger;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.List;
 
@@ -50,35 +49,16 @@ public class RefreshGeneratedSaltFilesEventMessageAction implements MessageActio
 
     private static Logger log = LogManager.getLogger(RefreshGeneratedSaltFilesEventMessageAction.class);
 
-    private Path suseManagerStatesFilesRoot;
-
-    private Path saltGenerationTempDir;
-
-    /**
-     * No arg constructor.
-     */
-    public RefreshGeneratedSaltFilesEventMessageAction() {
-        this.suseManagerStatesFilesRoot = Paths.get(SUMA_STATE_FILES_ROOT_PATH);
-        this.saltGenerationTempDir = Paths.get(SALT_FILE_GENERATION_TEMP_PATH);
-    }
-
-    /**
-     * @param suseManagerStatesFileRootIn dir where the Salt state files are stored
-     * @param saltGenerationTempDirIn the temp dir used to generate the state files
-     */
-    public RefreshGeneratedSaltFilesEventMessageAction(String suseManagerStatesFileRootIn,
-                                                       String saltGenerationTempDirIn) {
-        this.suseManagerStatesFilesRoot = Paths.get(suseManagerStatesFileRootIn);
-        this.saltGenerationTempDir = Paths.get(saltGenerationTempDirIn);
-    }
-
     @Override
     public void execute(EventMessage msg) {
+        SaltDirectories saltDirectories = SaltDirectoriesProvider.getInstance();
+
         try {
-            refreshFiles();
+            refreshFiles(saltDirectories.getStateFilesDirectory(), saltDirectories.getTemporaryDirectory());
         }
         catch (IOException e) {
-            log.error("Could not regenerate org and group sls files in {}", saltGenerationTempDir, e);
+            log.error("Could not regenerate org and group sls files in {}",
+                saltDirectories.getTemporaryDirectory(), e);
         }
     }
 
@@ -87,13 +67,14 @@ public class RefreshGeneratedSaltFilesEventMessageAction implements MessageActio
      * Is public to allow testing.
      * @throws IOException in case files could not be written
      */
-    public void refreshFiles() throws IOException {
+    private void refreshFiles(Path suseManagerStatesFilesRoot, Path saltGenerationTempDir) throws IOException {
         Path tempSaltRootPath = null;
+
         try {
             // generate org and group files to temp dir /srv/susemanager/tmp/saltXXXX
             Files.createDirectories(saltGenerationTempDir);
-            tempSaltRootPath = Files
-                    .createTempDirectory(saltGenerationTempDir, "salt");
+
+            tempSaltRootPath = Files.createTempDirectory(saltGenerationTempDir, "salt");
             log.debug("Created temporary dir {}", tempSaltRootPath);
 
             List<Org> orgs = OrgFactory.lookupAllOrgs();

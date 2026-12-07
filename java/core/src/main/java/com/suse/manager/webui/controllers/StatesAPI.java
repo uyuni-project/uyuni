@@ -65,6 +65,8 @@ import com.suse.manager.utils.MinionServerUtils;
 import com.suse.manager.webui.errors.NotFoundException;
 import com.suse.manager.webui.services.ConfigChannelSaltManager;
 import com.suse.manager.webui.services.SaltConstants;
+import com.suse.manager.webui.services.SaltDirectories;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 import com.suse.manager.webui.services.SaltStateGeneratorService;
 import com.suse.manager.webui.services.StateRevisionService;
 import com.suse.manager.webui.services.StateSourceService;
@@ -100,7 +102,6 @@ import org.apache.logging.log4j.Logger;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.Collections;
@@ -695,12 +696,13 @@ public class StatesAPI {
         }
 
         try {
-            Path baseDir = Paths.get(
-                    SaltConstants.SUMA_STATE_FILES_ROOT_PATH, SaltConstants.SALT_PACKAGES_STATES_DIR);
+            SaltDirectories saltDirectories = SaltDirectoriesProvider.getInstance();
+            Path baseDir = saltDirectories.getStateFilesDirectory().resolve(SaltConstants.SALT_PACKAGES_STATES_DIR);
+
             Files.createDirectories(baseDir);
             Path filePath = baseDir.resolve(getPackagesSlsName(server.getMachineId()));
-            SaltStateGenerator saltStateGenerator =
-                    new SaltStateGenerator(filePath.toFile());
+
+            SaltStateGenerator saltStateGenerator = new SaltStateGenerator(filePath.toFile());
             saltStateGenerator.generate(new SaltInclude(ApplyStatesEventMessage.CHANNELS),
                     pkgInstalled, pkgRemoved, pkgLatest);
         }
@@ -715,8 +717,8 @@ public class StatesAPI {
      * @param machineId the salt machineId
      */
     public static void removePackageState(String machineId) {
-        Path baseDir = Paths.get(
-                SaltConstants.SUMA_STATE_FILES_ROOT_PATH, SaltConstants.SALT_PACKAGES_STATES_DIR);
+        SaltDirectories saltDirectories = SaltDirectoriesProvider.getInstance();
+        Path baseDir = saltDirectories.getStateFilesDirectory().resolve(SaltConstants.SALT_PACKAGES_STATES_DIR);
         Path filePath = baseDir.resolve(getPackagesSlsName(machineId));
 
         try {

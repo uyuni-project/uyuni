@@ -33,7 +33,10 @@ import com.redhat.rhn.domain.server.MinionSummary;
 import com.redhat.rhn.domain.server.ServerConstants;
 import com.redhat.rhn.manager.system.SystemManager;
 import com.redhat.rhn.testing.BaseTestCaseWithUser;
+import com.redhat.rhn.testing.SaltDirectory;
+import com.redhat.rhn.testing.TemporarySaltPath;
 import com.redhat.rhn.testing.TestUtils;
+import com.redhat.rhn.testing.UseSalt;
 
 import com.suse.manager.webui.utils.SaltModuleRun;
 import com.suse.manager.webui.utils.SaltState;
@@ -43,16 +46,22 @@ import org.apache.commons.io.FileUtils;
 import org.junit.jupiter.api.Test;
 
 import java.io.File;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.TreeMap;
 
+@UseSalt
 public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
+
+    @TemporarySaltPath(directory = SaltDirectory.STATE_FILES)
+    private Path stateFilesPath;
 
     @Test
     public void testCreateActionChainSLSFilesOneChunk() throws Exception {
@@ -87,18 +96,14 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
                 null
         ));
 
-        Path stateFilesRoot = Files.createTempDirectory("actionchaingentest");
-
         SaltActionChainGeneratorService service = new SaltActionChainGeneratorService();
-        service.setSuseManagerStatesFilesRoot(stateFilesRoot);
         service.createActionChainSLSFiles(actionChain, minionSummary1, states, Optional.empty());
 
-        String fileContent = FileUtils
-                .readFileToString(stateFilesRoot
-                        .resolve(ACTIONCHAIN_SLS_FOLDER)
-                        .resolve(service
-                                .getActionChainSLSFileName(actionChain.getId(), minionSummary1, 1))
-                        .toFile());
+        String fileContent = FileUtils.readFileToString(stateFilesPath.resolve(ACTIONCHAIN_SLS_FOLDER)
+            .resolve(SaltActionChainGeneratorService.getActionChainSLSFileName(actionChain.getId(), minionSummary1, 1))
+            .toFile(),
+            StandardCharsets.UTF_8
+        );
         assertEquals(("""
                         mgr_actionchain_131_action_1_chunk_1:
                             module.run:
@@ -117,11 +122,9 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
                         ).replaceAll("131", actionChain.getId() + ""),
                 fileContent);
 
-        assertFalse(stateFilesRoot
-                .resolve(ACTIONCHAIN_SLS_FOLDER)
-                .resolve(service
-                        .getActionChainSLSFileName(actionChain.getId(), minionSummary1, 2))
-                .toFile().exists());
+        assertFalse(Files.exists(stateFilesPath.resolve(ACTIONCHAIN_SLS_FOLDER)
+            .resolve(SaltActionChainGeneratorService.getActionChainSLSFileName(actionChain.getId(), minionSummary1, 2))
+        ));
     }
 
     @Test
@@ -165,7 +168,6 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
         Path stateFilesRoot = Files.createTempDirectory("actionchaingentest");
 
         SaltActionChainGeneratorService service = new SaltActionChainGeneratorService();
-        service.setSuseManagerStatesFilesRoot(stateFilesRoot);
         service.createActionChainSLSFiles(actionChain, minionSummary1, states, Optional.empty());
 
         String fileContent = FileUtils
@@ -246,18 +248,14 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
                 1
         ));
 
-        Path stateFilesRoot = Files.createTempDirectory("actionchaingentest");
-
         SaltActionChainGeneratorService service = new SaltActionChainGeneratorService();
-        service.setSuseManagerStatesFilesRoot(stateFilesRoot);
         service.createActionChainSLSFiles(actionChain, minionSummary1, states, Optional.empty());
 
-        String fileContent = FileUtils
-                .readFileToString(stateFilesRoot
-                        .resolve(ACTIONCHAIN_SLS_FOLDER)
-                        .resolve(service
-                                .getActionChainSLSFileName(actionChain.getId(), minionSummary1, 1))
-                        .toFile());
+        String fileContent = FileUtils.readFileToString(stateFilesPath.resolve(ACTIONCHAIN_SLS_FOLDER)
+            .resolve(SaltActionChainGeneratorService.getActionChainSLSFileName(actionChain.getId(), minionSummary1, 1))
+            .toFile(),
+            StandardCharsets.UTF_8
+        );
         assertEquals(("""
                         mgr_actionchain_131_action_1_chunk_1:
                             module.run:
@@ -318,18 +316,14 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
                 null
         ));
 
-        Path stateFilesRoot = Files.createTempDirectory("actionchaingentest");
-
         SaltActionChainGeneratorService service = new SaltActionChainGeneratorService();
-        service.setSuseManagerStatesFilesRoot(stateFilesRoot);
         service.createActionChainSLSFiles(actionChain, minionSummary1, states, Optional.empty());
 
-        String fileContent = FileUtils
-                .readFileToString(stateFilesRoot
-                        .resolve(ACTIONCHAIN_SLS_FOLDER)
-                        .resolve(service
-                                .getActionChainSLSFileName(actionChain.getId(), minionSummary1, 1))
-                        .toFile());
+        String fileContent = FileUtils.readFileToString(stateFilesPath.resolve(ACTIONCHAIN_SLS_FOLDER)
+            .resolve(SaltActionChainGeneratorService.getActionChainSLSFileName(actionChain.getId(), minionSummary1, 1))
+            .toFile(),
+            StandardCharsets.UTF_8
+        );
         assertEquals(("""
                         mgr_actionchain_131_action_1_chunk_1:
                             module.run:
@@ -352,12 +346,12 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
                         """
                 ).replaceAll("131", actionChain.getId() + ""),
                 fileContent);
-        fileContent = FileUtils
-                .readFileToString(stateFilesRoot
-                        .resolve(ACTIONCHAIN_SLS_FOLDER)
-                        .resolve(service
-                                .getActionChainSLSFileName(actionChain.getId(), minionSummary1, 2))
-                        .toFile());
+        fileContent = FileUtils.readFileToString(stateFilesPath
+            .resolve(ACTIONCHAIN_SLS_FOLDER)
+            .resolve(SaltActionChainGeneratorService.getActionChainSLSFileName(actionChain.getId(), minionSummary1, 2))
+            .toFile(),
+            StandardCharsets.UTF_8
+        );
         assertEquals(("""
                         mgr_actionchain_131_action_3_chunk_2:
                             module.run:
@@ -392,18 +386,14 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
                 )
         ));
 
-        Path stateFilesRoot = Files.createTempDirectory("actionchaingentest");
-
         SaltActionChainGeneratorService service = new SaltActionChainGeneratorService();
-        service.setSuseManagerStatesFilesRoot(stateFilesRoot);
         service.createActionChainSLSFiles(actionChain, minionSummary1, states, Optional.empty());
 
-        String fileContent = FileUtils
-                .readFileToString(stateFilesRoot
-                        .resolve(ACTIONCHAIN_SLS_FOLDER)
-                        .resolve(service
-                                .getActionChainSLSFileName(actionChain.getId(), minionSummary1, 1))
-                        .toFile());
+        String fileContent = FileUtils.readFileToString(stateFilesPath.resolve(ACTIONCHAIN_SLS_FOLDER)
+            .resolve(SaltActionChainGeneratorService.getActionChainSLSFileName(actionChain.getId(), minionSummary1, 1))
+            .toFile(),
+            StandardCharsets.UTF_8
+        );
 
         assertEquals(("""
                         schedule_next_chunk:
@@ -439,12 +429,11 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
                         ).replaceAll("142", actionChain.getId() + ""),
                 fileContent);
 
-        fileContent = FileUtils
-                .readFileToString(stateFilesRoot
-                        .resolve(ACTIONCHAIN_SLS_FOLDER)
-                        .resolve(service
-                                .getActionChainSLSFileName(actionChain.getId(), minionSummary1, 2))
-                        .toFile());
+        fileContent = FileUtils.readFileToString(stateFilesPath.resolve(ACTIONCHAIN_SLS_FOLDER)
+            .resolve(SaltActionChainGeneratorService.getActionChainSLSFileName(actionChain.getId(), minionSummary1, 2))
+            .toFile(),
+            StandardCharsets.UTF_8
+        );
 
         assertEquals(("""
                         pkg_installed:
@@ -464,59 +453,50 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
         MinionServer minion1 = MinionServerFactoryTest.createTestMinionServer(user);
         MinionSummary minionSummary1 = new MinionSummary(minion1);
 
-        Path stateFilesRoot = Files.createTempDirectory("actionchaingentest");
         SaltActionChainGeneratorService service = new SaltActionChainGeneratorService();
-        service.setSuseManagerStatesFilesRoot(stateFilesRoot);
 
         List<SaltState> states = new ArrayList<>();
         states.add(new SaltModuleRun(
-                ACTION_STATE_ID_PREFIX + actionChain.getId() + "_action_" + 1,
-                "state.apply",
-                1,
-                singletonMap("mods", "remotecommands"),
-                singletonMap("pillar",
-                        new HashMap<String, String>() {{
-                                put("mgr_remote_cmd_script", "salt://scripts/script_1.sh");
-                                put("mgr_remote_cmd_runas", "foobar");
-                        }}
-                )
+            ACTION_STATE_ID_PREFIX + actionChain.getId() + "_action_" + 1,
+            "state.apply",
+            1,
+            Map.of("mods", "remotecommands"),
+            Map.of("pillar", Map.of(
+                "mgr_remote_cmd_script", "salt://scripts/script_1.sh",
+                "mgr_remote_cmd_runas", "foobar"
+            ))
         ));
         states.add(new SaltSystemReboot(
-                ACTION_STATE_ID_PREFIX + actionChain.getId() + "_action_" + 2,
-                2,
-                1
+            ACTION_STATE_ID_PREFIX + actionChain.getId() + "_action_" + 2,
+            2,
+            1
         ));
         states.add(new SaltModuleRun(
-                "schedule_next_chunk",
-                "mgractionchains.next",
-                0,
-                emptyMap(),
-                singletonMap("pillar",
-                        new HashMap<String, String>() {{
-                                put("actionchain_id:", "35");
-                                put("chunk", "2");
-                                put("next_action_id", "397");
-                                put("ssh_extra_filerefs",
-                                        "salt://scripts/script_1.sh,salt://scripts/script_3.sh,salt://channels," +
-                                        service.getActionChainSLSFileName(actionChain.getId(), minionSummary1, 2));
-                        }}
-                )
+            "schedule_next_chunk",
+            "mgractionchains.next",
+            0,
+            Map.of(),
+            Map.of("pillar", Map.of(
+                "actionchain_id:", "35",
+                "chunk", "2",
+                "next_action_id", "397",
+                "ssh_extra_filerefs", "salt://scripts/script_1.sh,salt://scripts/script_3.sh,salt://channels," +
+                    SaltActionChainGeneratorService.getActionChainSLSFileName(actionChain.getId(), minionSummary1, 2)
+            ))
         ));
         states.add(new SaltModuleRun(
-                ACTION_STATE_ID_PREFIX + actionChain.getId() + "_action_" + 3,
-                "state.apply",
-                3,
-                singletonMap("mods", "remotecommands"),
-                singletonMap("pillar",
-                        new HashMap<String, String>() {{
-                                put("mgr_remote_cmd_script", "salt://scripts/script_3.sh");
-                                put("mgr_remote_cmd_runas", "foobar");
-                        }}
-                )
+            ACTION_STATE_ID_PREFIX + actionChain.getId() + "_action_" + 3,
+            "state.apply",
+            3,
+            Map.of("mods", "remotecommands"),
+            Map.of("pillar", Map.of(
+                "mgr_remote_cmd_script", "salt://scripts/script_3.sh",
+                "mgr_remote_cmd_runas", "foobar"
+            ))
         ));
 
-        File channels = stateFilesRoot.resolve("channels").toFile();
-        Path scriptsDir = stateFilesRoot.resolve("scripts");
+        File channels = stateFilesPath.resolve("channels").toFile();
+        Path scriptsDir = stateFilesPath.resolve("scripts");
         File script1 = scriptsDir.resolve("script_1.sh").toFile();
         File script2 = scriptsDir.resolve("script_3.sh").toFile();
 
@@ -528,14 +508,14 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
 
         service.removeActionChainSLSFilesForMinion(minion1.getMachineId(), Optional.empty());
 
-        Path sls1Path = stateFilesRoot
-                .resolve(ACTIONCHAIN_SLS_FOLDER)
-                .resolve(service.getActionChainSLSFileName(actionChain.getId(), minionSummary1, 1));
+        Path sls1Path = stateFilesPath
+            .resolve(ACTIONCHAIN_SLS_FOLDER)
+            .resolve(SaltActionChainGeneratorService.getActionChainSLSFileName(actionChain.getId(), minionSummary1, 1));
         File sls1 = sls1Path.toFile();
 
-        Path sls2Path = stateFilesRoot
-                .resolve(ACTIONCHAIN_SLS_FOLDER)
-                .resolve(service.getActionChainSLSFileName(actionChain.getId(), minionSummary1, 2));
+        Path sls2Path = stateFilesPath
+            .resolve(ACTIONCHAIN_SLS_FOLDER)
+            .resolve(SaltActionChainGeneratorService.getActionChainSLSFileName(actionChain.getId(), minionSummary1, 2));
         File sls2 = sls2Path.toFile();
 
         assertFalse(sls1.exists());
@@ -570,18 +550,15 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
                 )
         ));
 
-        Path stateFilesRoot = Files.createTempDirectory("actionchaingentest");
-
         SaltActionChainGeneratorService service = new SaltActionChainGeneratorService();
-        service.setSuseManagerStatesFilesRoot(stateFilesRoot);
         service.createActionChainSLSFiles(actionChain, minionSummary1, states, Optional.empty());
 
-        String fileContent = FileUtils
-                .readFileToString(stateFilesRoot
-                        .resolve(ACTIONCHAIN_SLS_FOLDER)
-                        .resolve(service
-                                .getActionChainSLSFileName(actionChain.getId(), minionSummary1, 1))
-                        .toFile());
+        String fileContent = FileUtils.readFileToString(stateFilesPath
+            .resolve(ACTIONCHAIN_SLS_FOLDER)
+            .resolve(SaltActionChainGeneratorService.getActionChainSLSFileName(actionChain.getId(), minionSummary1, 1))
+            .toFile(),
+            StandardCharsets.UTF_8
+        );
 
         assertEquals(("""
                         mgr_actionchain_142_action_1_chunk_1:
@@ -630,12 +607,10 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
         MinionSummary minionSummary1 = new MinionSummary(minion1);
         SystemManager.giveCapability(minion1.getId(), SystemManager.CAP_SCRIPT_RUN, 1L);
 
-        Path statesFileRoot = Files.createTempDirectory("actionchaingentest");
-        Path scriptsDir = statesFileRoot.resolve("scripts");
+        Path scriptsDir = stateFilesPath.resolve("scripts");
         Files.createDirectory(scriptsDir);
 
         SaltActionChainGeneratorService service = new SaltActionChainGeneratorService();
-        service.setSuseManagerStatesFilesRoot(statesFileRoot);
 
         List<SaltState> states = new ArrayList<>();
         states.add(new SaltModuleRun(
@@ -678,21 +653,21 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
         File script1 = scriptsDir.resolve("script_1.sh").toFile();
         File script2 = scriptsDir.resolve("script_2.sh").toFile();
         String topFilename = service.getActionChainTopPath(actionChain.getId(), 2);
-        File top = statesFileRoot.resolve(topFilename).toFile();
+        File top = stateFilesPath.resolve(topFilename).toFile();
         File channels = scriptsDir.resolve("channels").toFile();
-        File sls2 = statesFileRoot
-                .resolve(ACTIONCHAIN_SLS_FOLDER)
-                .resolve(service.getActionChainSLSFileName(actionChain.getId(), minionSummary1, 2))
-                .toFile();
+        File sls2 = stateFilesPath
+            .resolve(ACTIONCHAIN_SLS_FOLDER)
+            .resolve(SaltActionChainGeneratorService.getActionChainSLSFileName(actionChain.getId(), minionSummary1, 2))
+            .toFile();
         FileUtils.touch(script1);
         FileUtils.touch(script2);
         FileUtils.touch(top);
         FileUtils.touch(channels);
         FileUtils.touch(sls2);
 
-        Path sls1Path = statesFileRoot
-                .resolve(ACTIONCHAIN_SLS_FOLDER)
-                .resolve(service.getActionChainSLSFileName(actionChain.getId(), minionSummary1, 1));
+        Path sls1Path = stateFilesPath
+            .resolve(ACTIONCHAIN_SLS_FOLDER)
+            .resolve(SaltActionChainGeneratorService.getActionChainSLSFileName(actionChain.getId(), minionSummary1, 1));
         File sls1 = sls1Path.toFile();
 
         List<String> slsFileRefs = service.findFileRefsToDelete(sls1Path);

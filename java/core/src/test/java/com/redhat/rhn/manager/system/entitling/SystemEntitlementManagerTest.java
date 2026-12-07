@@ -37,7 +37,8 @@ import com.redhat.rhn.testing.ServerTestUtils;
 import com.redhat.rhn.testing.TestUtils;
 import com.redhat.rhn.testing.UserTestUtils;
 
-import com.suse.manager.webui.services.impl.SaltSSHService;
+import com.suse.manager.webui.services.SaltDirectories;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 import com.suse.manager.webui.services.impl.SaltService;
 import com.suse.salt.netapi.calls.LocalCall;
 import com.suse.salt.netapi.datatypes.target.MinionList;
@@ -106,10 +107,12 @@ public class SystemEntitlementManagerTest extends JMockBaseTestCaseWithUser {
         assertFalse(minion.hasEntitlement(EntitlementManager.CONTAINER_BUILD_HOST));
 
         //Test OS Image Build Host
-
+        SaltDirectories saltDirectories = SaltDirectoriesProvider.getInstance();
         context().checking(new Expectations() {{
-            allowing(saltServiceMock).generateSSHKey(with(equal(SaltSSHService.SSH_KEY_PATH)),
-                    with(equal(SaltSSHService.SUMA_SSH_PUB_KEY)));
+            allowing(saltServiceMock).generateSSHKey(
+                with(equal(saltDirectories.getSshPrivateKey().toString())),
+                with(equal(saltDirectories.getPublishedSshPublicKey().toString()))
+            );
         }});
 
         minion.setServerArch(ServerFactory.lookupServerArchByLabel("x86_64-redhat-linux"));

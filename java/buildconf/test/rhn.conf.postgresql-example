@@ -156,3 +156,6 @@ java.notifications_type_disabled = ChannelSyncFinished
 
 # Skip setting ownership of files during test
 java.skip_set_owner = true
+
+# SaltDirectories implementation that uses a temporary directory
+java.salt_directories_class = com.redhat.rhn.testing.TemporarySaltDirectories

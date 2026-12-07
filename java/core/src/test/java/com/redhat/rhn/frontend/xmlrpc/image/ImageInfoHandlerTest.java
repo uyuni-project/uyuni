@@ -65,8 +65,10 @@ import com.redhat.rhn.taskomatic.TaskomaticApi;
 import com.redhat.rhn.taskomatic.TaskomaticApiException;
 import com.redhat.rhn.testing.ImageTestUtils;
 import com.redhat.rhn.testing.TestUtils;
+import com.redhat.rhn.testing.UseSalt;
 
-import com.suse.manager.webui.services.impl.SaltSSHService;
+import com.suse.manager.webui.services.SaltDirectories;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 import com.suse.manager.webui.services.impl.SaltService;
 import com.suse.manager.webui.services.impl.runner.MgrUtilRunner;
 import com.suse.salt.netapi.datatypes.target.MinionList;
@@ -89,6 +91,7 @@ import java.util.Optional;
 import java.util.Set;
 
 @ExtendWith(JUnit5Mockery.class)
+@UseSalt
 public class ImageInfoHandlerTest extends BaseHandlerTestCase {
 
     private ImageInfoHandler handler;
@@ -183,9 +186,12 @@ public class ImageInfoHandlerTest extends BaseHandlerTestCase {
     public final void testScheduleOSImageBuild() throws Exception {
         ImageInfoFactory.setTaskomaticApi(getTaskomaticApi());
         MgrUtilRunner.ExecResult mockResult = new MgrUtilRunner.ExecResult();
+        SaltDirectories saltDirectories = SaltDirectoriesProvider.getInstance();
         context.checking(new Expectations() {{
-                allowing(saltServiceMock).generateSSHKey(with(equal(SaltSSHService.SSH_KEY_PATH)),
-                        with(equal(SaltSSHService.SUMA_SSH_PUB_KEY)));
+                allowing(saltServiceMock).generateSSHKey(
+                    with(equal(saltDirectories.getSshPrivateKey().toString())),
+                    with(equal(saltDirectories.getPublishedSshPublicKey().toString()))
+                );
                 will(returnValue(Optional.of(mockResult)));
         }});
 

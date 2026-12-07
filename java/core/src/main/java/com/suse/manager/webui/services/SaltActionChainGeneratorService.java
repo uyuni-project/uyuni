@@ -17,7 +17,6 @@
 package com.suse.manager.webui.services;
 
 import static com.suse.manager.webui.services.SaltConstants.SALT_FS_PREFIX;
-import static com.suse.manager.webui.services.SaltConstants.SUMA_STATE_FILES_ROOT_PATH;
 
 import com.redhat.rhn.common.util.FileUtils;
 import com.redhat.rhn.domain.action.ActionChain;
@@ -87,15 +86,6 @@ public class SaltActionChainGeneratorService {
 
     private static final Pattern SALT_FILE_REF =
             Pattern.compile("(" + SALT_FS_PREFIX + "|topfn:\\s*)([a-zA-Z0-9_\\./]+)");
-
-    private Path suseManagerStatesFilesRoot;
-
-    /**
-     * Default constructor.
-     */
-    public SaltActionChainGeneratorService() {
-        suseManagerStatesFilesRoot = Paths.get(SUMA_STATE_FILES_ROOT_PATH);
-    }
 
     /**
      * Get the number of chunks for each minion.
@@ -450,7 +440,7 @@ public class SaltActionChainGeneratorService {
         // Parse the action chains state files and gather file refs
         List<String> slsFileRefs = findFileRefsToDelete(slsFile);
         toDelete.addAll(slsFileRefs.stream()
-                .map(f -> suseManagerStatesFilesRoot.resolve(f))
+                .map(f -> SaltDirectoriesProvider.getInstance().resolveStateFile(f))
                 .toList());
 
         for (Path path : toDelete) {
@@ -543,14 +533,7 @@ public class SaltActionChainGeneratorService {
     }
 
     private Path getTargetDir() {
-        return Paths.get(suseManagerStatesFilesRoot.toString(), ACTIONCHAIN_SLS_FOLDER);
-    }
-
-    /**
-     * @param suseManagerStatesFilesRootIn to set
-     */
-    public void setSuseManagerStatesFilesRoot(Path suseManagerStatesFilesRootIn) {
-        this.suseManagerStatesFilesRoot = suseManagerStatesFilesRootIn;
+        return SaltDirectoriesProvider.getInstance().getStateFilesDirectory().resolve(ACTIONCHAIN_SLS_FOLDER);
     }
 
     /**
@@ -652,7 +635,7 @@ public class SaltActionChainGeneratorService {
     public String generateTop(long actionChainId, long applyHighstateActionId, SaltTop top) {
         String topFile = getActionChainTopPath(actionChainId, applyHighstateActionId);
         createActionChainsDir();
-        Path topPath = suseManagerStatesFilesRoot.resolve(topFile);
+        Path topPath = SaltDirectoriesProvider.getInstance().resolveStateFile(topFile);
         try (Writer fout = new FileWriter(topPath.toFile())) {
             SaltStateGenerator generator = new SaltStateGenerator(fout);
             generator.generate(top);

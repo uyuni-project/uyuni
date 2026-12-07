@@ -17,6 +17,7 @@
 package com.suse.manager.webui.utils;
 
 
+import static com.suse.manager.webui.services.SaltConstants.SCRIPTS_DIR;
 import static com.suse.utils.Opt.flatMap;
 
 import com.redhat.rhn.common.conf.Config;
@@ -35,6 +36,7 @@ import com.redhat.rhn.frontend.context.Context;
 
 import com.suse.manager.action.TransactionalActionManager;
 import com.suse.manager.utils.SaltUtils;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 import com.suse.manager.webui.services.iface.SaltApi;
 import com.suse.manager.webui.utils.gson.ScheduledRequestJson;
 import com.suse.manager.webui.utils.salt.custom.ScheduleMetadata;
@@ -277,7 +279,7 @@ public class MinionActionUtils {
      * @throws IOException in case of problems listing the scripts
      */
     public void cleanupScriptActions() throws IOException {
-        Path scriptsDir = saltUtils.getScriptsDir();
+        Path scriptsDir = SaltDirectoriesProvider.getInstance().getStateFilesDirectory().resolve(SCRIPTS_DIR);
         if (Files.isDirectory(scriptsDir)) {
             Pattern p = Pattern.compile("script_(\\d*).sh");
             try (Stream<Path> pathStream = Files.list(scriptsDir)) {

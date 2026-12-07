@@ -41,7 +41,6 @@ import com.redhat.rhn.domain.rhnpackage.Package;
 import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.testing.BaseTestCase;
-import com.redhat.rhn.testing.SaltTestCaseExtension;
 import com.redhat.rhn.testing.TestUtils;
 
 import com.suse.oval.OVALCachingFactory;
@@ -52,7 +51,6 @@ import com.suse.oval.parser.OvalTestUtils;
 import com.suse.oval.vulnerablepkgextractor.VulnerablePackage;
 
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.io.IOException;
 import java.util.Date;
@@ -64,7 +62,6 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 // TODO: Test for when patch status is unknown
-@ExtendWith(SaltTestCaseExtension.class)
 public class CVEAuditManagerOVALTest extends BaseTestCase {
     public static final String CPE_OPENSUSE_LEAP_15_4 = "cpe:/o:opensuse:leap:15.4";
 
