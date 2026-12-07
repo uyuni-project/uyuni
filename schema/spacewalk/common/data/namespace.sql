@@ -1160,6 +1160,9 @@ INSERT INTO access.namespace (namespace, access_mode, description)
     VALUES ('api.channel.software.sync_errata', 'W', 'If you have synced a new channel then patches')
     ON CONFLICT (namespace, access_mode) DO NOTHING;
 INSERT INTO access.namespace (namespace, access_mode, description)
+    VALUES ('api.channel.software.sync_errata_with_packages', 'W', 'Synchronize errata with their packages into a channel')
+    ON CONFLICT (namespace, access_mode) DO NOTHING;
+INSERT INTO access.namespace (namespace, access_mode, description)
     VALUES ('api.channel.software.sync_repo', 'W', 'Trigger immediate repo synchronization')
     ON CONFLICT (namespace, access_mode) DO NOTHING;
 INSERT INTO access.namespace (namespace, access_mode, description)
@@ -1250,6 +1253,12 @@ INSERT INTO access.namespace (namespace, access_mode, description)
     VALUES ('api.contentmanagement.build_project', 'W', 'Build a Project')
     ON CONFLICT (namespace, access_mode) DO NOTHING;
 INSERT INTO access.namespace (namespace, access_mode, description)
+    VALUES ('api.contentmanagement.clone_errata_into_hotfix_channel', 'W', 'Clone an errata into a hotfix channel, together with their packages')
+    ON CONFLICT (namespace, access_mode) DO NOTHING;
+INSERT INTO access.namespace (namespace, access_mode, description)
+    VALUES ('api.contentmanagement.clone_errata_into_hotfix_channels', 'W', 'Clone an errata into multiple hotfix channels, together with their packages')
+    ON CONFLICT (namespace, access_mode) DO NOTHING;
+INSERT INTO access.namespace (namespace, access_mode, description)
     VALUES ('api.contentmanagement.generate_project_difference', 'W', 'Generate the difference for a CLM project.')
     ON CONFLICT (namespace, access_mode) DO NOTHING;
 INSERT INTO access.namespace (namespace, access_mode, description)
@@ -1272,6 +1281,9 @@ INSERT INTO access.namespace (namespace, access_mode, description)
     ON CONFLICT (namespace, access_mode) DO NOTHING;
 INSERT INTO access.namespace (namespace, access_mode, description)
     VALUES ('api.contentmanagement.detach_source', 'W', 'Detach a Source from a Project')
+    ON CONFLICT (namespace, access_mode) DO NOTHING;
+INSERT INTO access.namespace (namespace, access_mode, description)
+    VALUES ('api.contentmanagement.list_compatible_hotfix_channel_labels_for_advisory', 'R', 'List the hotfix channels a given errata can be cloned into, grouped by content project')
     ON CONFLICT (namespace, access_mode) DO NOTHING;
 INSERT INTO access.namespace (namespace, access_mode, description)
     VALUES ('api.contentmanagement.list_environment_difference', 'R', 'List the difference of a Project Environment compared to its original')

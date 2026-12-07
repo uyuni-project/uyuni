@@ -6528,6 +6528,11 @@ INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     ON CONFLICT DO NOTHING;
 INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'api.channel.software.sync_errata_with_packages' AND ns.access_mode = 'W'
+    AND ep.endpoint = '/manager/api/channel/software/syncErrataWithPackages' AND ep.http_method = 'POST'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
     WHERE ns.namespace = 'api.channel.software.sync_repo' AND ns.access_mode = 'W'
     AND ep.endpoint = '/manager/api/channel/software/syncRepo' AND ep.http_method = 'POST'
     ON CONFLICT DO NOTHING;
@@ -6678,6 +6683,16 @@ INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     ON CONFLICT DO NOTHING;
 INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'api.contentmanagement.clone_errata_into_hotfix_channel' AND ns.access_mode = 'W'
+    AND ep.endpoint = '/manager/api/contentmanagement/cloneErrataIntoHotfixChannel' AND ep.http_method = 'POST'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'api.contentmanagement.clone_errata_into_hotfix_channels' AND ns.access_mode = 'W'
+    AND ep.endpoint = '/manager/api/contentmanagement/cloneErrataIntoHotfixChannels' AND ep.http_method = 'POST'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
     WHERE ns.namespace = 'api.contentmanagement.generate_project_difference' AND ns.access_mode = 'W'
     AND ep.endpoint = '/manager/api/contentmanagement/generateProjectDifference' AND ep.http_method = 'POST'
     ON CONFLICT DO NOTHING;
@@ -6715,6 +6730,11 @@ INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
     WHERE ns.namespace = 'api.contentmanagement.detach_source' AND ns.access_mode = 'W'
     AND ep.endpoint = '/manager/api/contentmanagement/detachSource' AND ep.http_method = 'POST'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'api.contentmanagement.list_compatible_hotfix_channel_labels_for_advisory' AND ns.access_mode = 'R'
+    AND ep.endpoint = '/manager/api/contentmanagement/listCompatibleHotfixChannelLabelsForAdvisory' AND ep.http_method = 'GET'
     ON CONFLICT DO NOTHING;
 INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
