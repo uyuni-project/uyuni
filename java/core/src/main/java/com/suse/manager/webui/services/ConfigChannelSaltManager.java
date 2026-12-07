@@ -55,7 +55,6 @@ import java.util.Optional;
  */
 public class ConfigChannelSaltManager {
 
-    private String baseDirPath;
     private static ConfigChannelSaltManager instance;
     private static final Logger LOG = LogManager.getLogger(ConfigChannelSaltManager.class);
 
@@ -71,12 +70,8 @@ public class ConfigChannelSaltManager {
         return instance;
     }
 
-    /**
-     * No arg constructor. Will initialize {@link #baseDirPath} with
-     * '/srv/susemanager/salt'.
-     */
     private ConfigChannelSaltManager() {
-        this.baseDirPath = SaltConstants.SUMA_STATE_FILES_ROOT_PATH;
+        // Prevent instantiation
     }
 
     /**
@@ -175,7 +170,8 @@ public class ConfigChannelSaltManager {
     }
 
     private File getChannelDir(ConfigChannel channel) {
-        return Paths.get(baseDirPath).resolve(getChannelRelativePath(channel)).toFile();
+        SaltDirectories saltDirectories = SaltDirectoriesProvider.getInstance();
+        return saltDirectories.getStateFilesDirectory().resolve(getChannelRelativePath(channel)).toFile();
     }
 
     /**
@@ -234,15 +230,16 @@ public class ConfigChannelSaltManager {
         assertStateInOrgDir(channelDir, outFile);
         outFile.getParentFile().mkdirs();
         FileUtils.writeByteArrayToFile(outFile, content);
-
     }
 
     private void removeConfigChannelFiles(Long orgId, String channelLabel) {
         LOG.trace("Deleting unused file structure for configuration channel: {}", channelLabel);
         try {
-            File channelDirectory = Paths.get(baseDirPath).resolve(
-                    getChannelRelativePath(orgId, channelLabel)).toFile();
-            FileUtils.deleteDirectory(channelDirectory);
+            SaltDirectories saltDirectories = SaltDirectoriesProvider.getInstance();
+            Path channelDirectory = saltDirectories.getStateFilesDirectory()
+                .resolve(getChannelRelativePath(orgId, channelLabel));
+
+            FileUtils.deleteDirectory(channelDirectory.toFile());
         }
         catch (IOException e) {
             LOG.error("Error when deleting salt file structure for channel: {} in org ID: {}", channelLabel, orgId, e);
@@ -439,15 +436,6 @@ public class ConfigChannelSaltManager {
             throw new IllegalArgumentException("Trying to write state " +
                     "into another directory");
         }
-    }
-
-    /**
-     * Set the base directory where .sls files are stored.
-     * Does not include the organization directory.
-     * @param baseDirPathIn the path of the base directory
-     */
-    public void setBaseDirPath(String baseDirPathIn) {
-        this.baseDirPath = baseDirPathIn;
     }
 
     /**

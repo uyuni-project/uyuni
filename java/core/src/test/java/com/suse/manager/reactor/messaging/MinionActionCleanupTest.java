@@ -39,7 +39,6 @@ import com.redhat.rhn.taskomatic.TaskomaticApi;
 import com.redhat.rhn.testing.JMockBaseTestCaseWithUser;
 import com.redhat.rhn.testing.TestUtils;
 
-import com.suse.manager.utils.SaltUtils;
 import com.suse.manager.webui.services.impl.SaltService;
 import com.suse.manager.webui.utils.MinionActionUtils;
 import com.suse.salt.netapi.calls.modules.SaltUtil;
@@ -128,8 +127,7 @@ public class MinionActionCleanupTest extends JMockBaseTestCaseWithUser {
             never(saltServiceMock).listJob(with(any(String.class)));
         } });
 
-        SaltUtils saltUtils = new SaltUtils(saltServiceMock, saltServiceMock);
-        MinionActionUtils minionActionUtils = new MinionActionUtils(saltServiceMock, saltUtils);
+        MinionActionUtils minionActionUtils = new MinionActionUtils(saltServiceMock);
         minionActionUtils.cleanupMinionActions();
     }
 
@@ -370,8 +368,7 @@ public class MinionActionCleanupTest extends JMockBaseTestCaseWithUser {
             never(saltServiceMock).listJob(with(any(String.class)));
         } });
 
-        SaltUtils saltUtils = new SaltUtils(saltServiceMock, saltServiceMock);
-        new MinionActionUtils(saltServiceMock, saltUtils).cleanupMinionActions();
+        new MinionActionUtils(saltServiceMock).cleanupMinionActions();
     }
 
     private ServerAction reloadServerAction(MinionServer minion, Long actionId) {

@@ -18,15 +18,14 @@ package com.suse.manager.webui.controllers;
 
 import static spark.Spark.halt;
 
+import com.suse.manager.webui.services.SaltDirectories;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 import com.suse.manager.webui.services.iface.SaltApi;
-import com.suse.manager.webui.services.impl.SaltSSHService;
-import com.suse.manager.webui.services.impl.runner.MgrUtilRunner;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.io.File;
-import java.util.Optional;
+import java.nio.file.Path;
 
 import spark.Request;
 import spark.Response;
@@ -56,10 +55,13 @@ public class SaltSSHController {
      * @return the public key content
      */
     public synchronized byte[] getPubKey(Request request, Response response) {
-        File pubKey = new File(SaltSSHService.SSH_KEY_PATH + ".pub");
+        SaltDirectories saltDirectories = SaltDirectoriesProvider.getInstance();
 
-        Optional<MgrUtilRunner.SshKeygenResult> res = saltApi
-                .generateSSHKey(SaltSSHService.SSH_KEY_PATH, SaltSSHService.SUMA_SSH_PUB_KEY);
+        Path sshKeyPath = saltDirectories.getSshPrivateKey();
+        Path sshPubKeyPath = saltDirectories.getSshPublicKey();
+        Path sumaSshPubKey = saltDirectories.getPublishedSshPublicKey();
+
+        var res = saltApi.generateSSHKey(sshKeyPath.toString(), sumaSshPubKey.toString());
 
         res.ifPresentOrElse(result -> {
             if (!(result.getReturnCode() == 0 || result.getReturnCode() == -1)) {
@@ -72,13 +74,13 @@ public class SaltSSHController {
         });
 
         response.header("Content-Type", "application/octet-stream");
-        response.header("Content-Disposition", "attachment; filename=" + pubKey.getName());
+        response.header("Content-Disposition", "attachment; filename=" + sshPubKeyPath.getFileName());
 
         String key = res.orElseThrow().getPublicKey();
         if (key != null) {
             return key.getBytes();
         }
-        LOG.error("Could not read salt-ssh public key {}", pubKey);
+        LOG.error("Could not read salt-ssh public key {}", sshPubKeyPath);
         halt(500, "Could not read salt-ssh public key");
         return new byte[0];
     }

@@ -17,9 +17,6 @@
 
 package com.suse.manager.utils;
 
-import static com.suse.manager.webui.services.SaltConstants.SCRIPTS_DIR;
-import static com.suse.manager.webui.services.SaltConstants.SUMA_STATE_FILES_ROOT_PATH;
-
 import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.common.localization.LocalizationService;
 import com.redhat.rhn.domain.action.Action;
@@ -86,8 +83,6 @@ import org.apache.logging.log4j.Logger;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -121,8 +116,6 @@ public class SaltUtils {
 
     private static final Logger LOG = LogManager.getLogger(SaltUtils.class);
     private static final TaskomaticApi TASKOMATIC_API = new TaskomaticApi();
-
-    private Path scriptsDir = Paths.get(SUMA_STATE_FILES_ROOT_PATH, SCRIPTS_DIR);
 
     private final SystemQuery systemQuery;
     private final SaltApi saltApi;
@@ -613,15 +606,6 @@ public class SaltUtils {
     }
 
     /**
-     * Return the path where scripts from Remote Commands Actions are stored.
-     * @param scriptActionId the ID of the ScriptAction
-     * @return a Path object to the storage.
-     */
-    public Path getScriptPath(Long scriptActionId) {
-        return scriptsDir.resolve("script_" + scriptActionId + ".sh");
-    }
-
-    /**
      * Get the raw json result with pretty-print. If json result will be longer than 1024, it will
      * be trimmed.
      * @param jsonResult json result with pretty print
@@ -1101,22 +1085,6 @@ public class SaltUtils {
                         serverAction.getServer().getId(), action.getId())
                 .map(history -> TransactionalActionManager.hasPostTransactionalState(action, history))
                 .orElseGet(() -> TransactionalActionManager.hasPostTransactionalState(action));
-    }
-
-    /**
-     * Only used for unit tests.
-     * @param scriptsDirIn to set
-     */
-    public void setScriptsDir(Path scriptsDirIn) {
-        scriptsDir = scriptsDirIn;
-    }
-
-    /**
-     * Return the scripts directory.
-     * @return scripts directory
-     */
-    public Path getScriptsDir() {
-        return scriptsDir;
     }
 
     /**

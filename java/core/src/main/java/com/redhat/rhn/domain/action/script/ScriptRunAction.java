@@ -34,6 +34,7 @@ import com.redhat.rhn.manager.download.DownloadManager;
 
 import com.suse.manager.action.TransactionalActionManager;
 import com.suse.manager.utils.SaltUtils;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 import com.suse.manager.webui.services.SaltParameters;
 import com.suse.salt.netapi.calls.LocalCall;
 import com.suse.salt.netapi.results.CmdResult;
@@ -138,7 +139,7 @@ public class ScriptRunAction extends ScriptAction {
     @Override
     public void onCancelAction() {
         if (allServersFinished()) {
-            FileUtils.deleteFile(saltUtils.getScriptPath(getId()));
+            FileUtils.deleteFile(SaltDirectoriesProvider.getInstance().getScriptPath(getId()));
         }
     }
 
@@ -151,7 +152,7 @@ public class ScriptRunAction extends ScriptAction {
 
         Map<LocalCall<?>, List<MinionSummary>> ret = new HashMap<>();
         // write script to /srv/susemanager/salt/scripts/script_<action_id>.sh
-        Path scriptFile = saltUtils.getScriptPath(getId());
+        Path scriptFile = SaltDirectoriesProvider.getInstance().getScriptPath(getId());
         try {
             // make sure parent dir exists
             if (!Files.exists(scriptFile) && !Files.exists(scriptFile.getParent())) {

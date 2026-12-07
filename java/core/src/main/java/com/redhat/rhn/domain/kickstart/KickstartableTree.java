@@ -27,7 +27,7 @@ import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.manager.kickstart.cobbler.CobblerCommand;
 import com.redhat.rhn.manager.kickstart.cobbler.CobblerXMLRPCHelper;
 
-import com.suse.manager.webui.services.SaltConstants;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -606,8 +606,9 @@ public class KickstartableTree extends BaseDomainHelper {
      * Create or Update the Salt Filesystem with kernel and initrd
      */
     public void createOrUpdateSaltFS() {
-        String root = SaltConstants.SUMA_STATE_FILES_ROOT_PATH;
-        Path fullDir = Paths.get(root, "bootloader", org.getId().toString(), this.label);
+        Path fullDir = SaltDirectoriesProvider.getInstance()
+            .resolveStateFile("bootloader", org.getId().toString(), this.label);
+
         try {
             Files.createDirectories(fullDir);
         }
@@ -645,8 +646,9 @@ public class KickstartableTree extends BaseDomainHelper {
      * Remove the Salt Filesystem
      */
     public void removeSaltFS() {
-        String root = SaltConstants.SUMA_STATE_FILES_ROOT_PATH;
-        Path fullDir = Paths.get(root, "bootloader", org.getId().toString(), this.label);
+        Path fullDir = SaltDirectoriesProvider.getInstance()
+            .resolveStateFile("bootloader", org.getId().toString(), this.label);
+
         try {
             FileUtils.deleteDirectory(fullDir.toFile());
         }

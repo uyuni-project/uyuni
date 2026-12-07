@@ -31,10 +31,13 @@ import com.redhat.rhn.testing.JMockBaseTestCaseWithUser;
 import com.redhat.rhn.testing.ServerTestUtils;
 import com.redhat.rhn.testing.TestUtils;
 
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
+
 import org.jmock.imposters.ByteBuddyClassImposteriser;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -46,12 +49,16 @@ import java.util.Set;
  */
 public class SaltSSHServiceTest extends JMockBaseTestCaseWithUser {
 
+    private Path sshPrivateKeyPath;
+
     @BeforeEach
     public void setUp() {
         setImposteriser(ByteBuddyClassImposteriser.INSTANCE);
 
         Config.get().setString("ssh_push_port_https", "1233");
         Config.get().setString(ConfigDefaults.CONFIG_KEY_SUDO_USER, "mgruser");
+
+        sshPrivateKeyPath = SaltDirectoriesProvider.getInstance().getSshPrivateKey();
     }
 
     @Test
@@ -69,7 +76,7 @@ public class SaltSSHServiceTest extends JMockBaseTestCaseWithUser {
         assertEquals(List.of(
                 "StrictHostKeyChecking=no",
                 "ProxyCommand='" +
-                        "/usr/bin/ssh -p 22 -i /var/lib/salt/.ssh/mgr_ssh_id -o StrictHostKeyChecking=no " +
+                        "/usr/bin/ssh -p 22 -i " + sshPrivateKeyPath + " -o StrictHostKeyChecking=no " +
                         "-o User=mgrsshtunnel -W minion:22 proxy1 '"),
                 res.get());
     }
@@ -82,7 +89,7 @@ public class SaltSSHServiceTest extends JMockBaseTestCaseWithUser {
         assertEquals(List.of(
                 "StrictHostKeyChecking=no",
                 "ProxyCommand='" +
-                        "/usr/bin/ssh -p 24 -i /var/lib/salt/.ssh/mgr_ssh_id -o StrictHostKeyChecking=no " +
+                        "/usr/bin/ssh -p 24 -i " + sshPrivateKeyPath + " -o StrictHostKeyChecking=no " +
                         "-o User=mgrsshtunnel -W minion:22 proxy1 '"),
                 res.get());
     }
@@ -95,7 +102,7 @@ public class SaltSSHServiceTest extends JMockBaseTestCaseWithUser {
         assertEquals(List.of(
                 "StrictHostKeyChecking=no",
                 "ProxyCommand='" +
-                        "/usr/bin/ssh -p 23 -i /var/lib/salt/.ssh/mgr_ssh_id -o StrictHostKeyChecking=no " +
+                        "/usr/bin/ssh -p 23 -i " + sshPrivateKeyPath + " -o StrictHostKeyChecking=no " +
                         "-o User=mgrsshtunnel proxy1 " +
                         "/usr/bin/ssh -p 22 -i /var/lib/spacewalk/mgrsshtunnel/.ssh/id_susemanager_ssh_push " +
                         "-o StrictHostKeyChecking=no -o User=mgrsshtunnel -W minion:22 proxy2 '"),
@@ -110,7 +117,7 @@ public class SaltSSHServiceTest extends JMockBaseTestCaseWithUser {
         assertEquals(List.of(
                 "StrictHostKeyChecking=no",
                 "ProxyCommand='" +
-                        "/usr/bin/ssh -p 22 -i /var/lib/salt/.ssh/mgr_ssh_id -o StrictHostKeyChecking=no " +
+                        "/usr/bin/ssh -p 22 -i " + sshPrivateKeyPath + " -o StrictHostKeyChecking=no " +
                         "-o User=mgrsshtunnel proxy1 " +
                         "/usr/bin/ssh -p 22 -i /var/lib/spacewalk/mgrsshtunnel/.ssh/id_susemanager_ssh_push " +
                         "-o StrictHostKeyChecking=no -o User=mgrsshtunnel -W minion:22 proxy2 '"),

@@ -15,19 +15,21 @@ package com.redhat.rhn.testing;
 
 import org.junit.jupiter.api.extension.ExtensionConfigurationException;
 import org.junit.jupiter.api.extension.ExtensionContext;
+import org.junit.platform.commons.support.AnnotationSupport;
 
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Base helper for JUnit 5 test extensions that inject values into fields annotated
  * with a specific annotation.
  * <p>
  * Implementations define how values are resolved by overriding
- * {@link #resolveFieldValue(ExtensionContext, Field)}. The resolved value is then
+ * {@link #resolveFieldValue(ExtensionContext, Annotation, Field)}. The resolved value is then
  * assigned to each matching field through {@link #setFieldValue(Field, Object, Object)}.
  */
 public abstract class TestCaseExtension {
@@ -147,5 +149,53 @@ public abstract class TestCaseExtension {
         }
 
         return fieldList;
+    }
+
+    /**
+     * Retrieves the default value of an attribute of an annotation
+     * @param <T> the type of the attribute
+     * @param annotationClass the annotation class
+     * @param attributeName the attribute name
+     * @param expectedType the type of the attribute
+     * @return the default value defined on the annotation for the attribute.
+     */
+    protected <T> T getAnnotationAttributeDefault(Class<? extends Annotation> annotationClass, String attributeName,
+                                    Class<T> expectedType) {
+        try {
+            var method = annotationClass.getDeclaredMethod(attributeName);
+            Object defaultVal = method.getDefaultValue();
+            return expectedType.cast(defaultVal);
+        }
+        catch (NoSuchMethodException ex) {
+            throw new IllegalArgumentException("No attribute '" + attributeName + "' on " + annotationClass.getName(),
+                ex);
+        }
+    }
+
+    /**
+     * Finds an annotation on the element of the given context or, if it is not present there, on the elements of its
+     * ancestor contexts. For a test method this means the method itself, then the test class, then the classes that
+     * enclose it when it belongs to a {@code @Nested} class. The closest annotation wins, so an annotation on a method
+     * overrides the one on its class.
+     * <p>
+     * Unlike {@link AnnotationSupport#findAnnotation(java.lang.reflect.AnnotatedElement, Class)} applied to the test
+     * class alone, this also finds the annotations declared on enclosing classes. Like it, this method considers
+     * meta-annotations.
+     *
+     * @param <A> the type of the annotation
+     * @param context the context where the search starts, usually the one of the test method
+     * @param annotationClass the type of the annotation to find
+     * @return the closest annotation of the given type, or an empty optional if there is none
+     */
+    protected <A extends Annotation> Optional<A> findAnnotation(ExtensionContext context, Class<A> annotationClass) {
+        for (var current = Optional.of(context); current.isPresent(); current = current.get().getParent()) {
+            var found = current.flatMap(ExtensionContext::getElement)
+                .flatMap(e -> AnnotationSupport.findAnnotation(e, annotationClass));
+            if (found.isPresent()) {
+                return found;
+            }
+        }
+
+        return Optional.empty();
     }
 }
