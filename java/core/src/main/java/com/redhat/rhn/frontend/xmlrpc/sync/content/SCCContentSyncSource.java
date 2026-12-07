@@ -58,7 +58,7 @@ public class SCCContentSyncSource implements ContentSyncSource {
     }
 
     @Override
-    public SCCWebClient getClient(String uuid, Path loggingDir, boolean skipOwner) throws ContentSyncSourceException {
+    public SCCWebClient getClient(String uuid, Path loggingDir) throws ContentSyncSourceException {
         try {
             URI url = new URI(Config.get().getString(ConfigDefaults.SCC_URL));
 
@@ -76,7 +76,6 @@ public class SCCContentSyncSource implements ContentSyncSource {
                         .setPassword(password)
                         .setUuid(uuid)
                         .setLoggingDir(loggingDir.toAbsolutePath().toString())
-                        .setSkipOwner(skipOwner)
                         .createSCCConfig();
                 return new SCCWebClient(cfg);
             }
@@ -87,7 +86,6 @@ public class SCCContentSyncSource implements ContentSyncSource {
                     .setPassword(password)
                     .setUuid(uuid)
                     .setLoggingDir(loggingDir.toAbsolutePath().toString())
-                    .setSkipOwner(skipOwner)
                     .createSCCConfig();
 
             return new SCCWebClient(config);

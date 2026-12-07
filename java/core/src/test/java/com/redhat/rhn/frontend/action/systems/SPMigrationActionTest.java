@@ -33,17 +33,13 @@ import com.redhat.rhn.testing.ChannelTestUtils;
 import com.redhat.rhn.testing.RhnMockDynaActionForm;
 import com.redhat.rhn.testing.RhnMockHttpServletRequest;
 import com.redhat.rhn.testing.RhnMockHttpServletResponse;
-import com.redhat.rhn.testing.SaltTestCaseExtension;
-import com.redhat.rhn.testing.SaltTestRootPath;
 import com.redhat.rhn.testing.TestUtils;
 
 import org.apache.struts.action.ActionForward;
 import org.apache.struts.action.ActionMapping;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 
-import java.nio.file.Path;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
@@ -52,7 +48,6 @@ import java.util.TimeZone;
 /**
  * Unit test for {@link SPMigrationAction}
  */
-@ExtendWith(SaltTestCaseExtension.class)
 public class SPMigrationActionTest extends BaseTestCase {
 
     private Server server;
@@ -62,9 +57,6 @@ public class SPMigrationActionTest extends BaseTestCase {
     private SUSEProduct addonProduct;
     private RhnMockDynaActionForm form;
     private Channel baseChannel;
-
-    @SaltTestRootPath
-    protected Path tmpSaltRoot;
 
     @BeforeEach
     public void setUp() throws Exception {

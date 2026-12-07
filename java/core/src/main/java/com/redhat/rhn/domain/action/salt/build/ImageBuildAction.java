@@ -12,8 +12,6 @@
  */
 package com.redhat.rhn.domain.action.salt.build;
 
-import static com.suse.manager.webui.services.SaltConstants.SALT_CP_PUSH_ROOT_PATH;
-import static com.suse.manager.webui.services.SaltConstants.SALT_FILE_GENERATION_TEMP_PATH;
 import static java.util.stream.Collectors.toMap;
 
 import com.redhat.rhn.common.conf.Config;
@@ -40,6 +38,8 @@ import com.redhat.rhn.domain.token.ActivationKeyFactory;
 import com.redhat.rhn.taskomatic.TaskomaticApiException;
 
 import com.suse.manager.utils.SaltUtils;
+import com.suse.manager.webui.services.SaltDirectories;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 import com.suse.manager.webui.services.iface.SaltApi;
 import com.suse.manager.webui.services.impl.runner.MgrUtilRunner;
 import com.suse.manager.webui.utils.salt.custom.ImageChecksum;
@@ -369,9 +369,15 @@ public class ImageBuildAction extends Action {
             return;
         }
 
-        Path srcPath = Path.of(SALT_CP_PUSH_ROOT_PATH + buildHost.getMinionId() +
-                "/files/image-build" + getId() + ".log");
-        Path tmpPath = Path.of(SALT_FILE_GENERATION_TEMP_PATH + "/image-build" + getId() + ".log");
+        SaltDirectories saltDirectories = SaltDirectoriesProvider.getInstance();
+
+        Path cacheDir = saltDirectories.getMinionUploadCacheDirectory();
+        Path srcPath = cacheDir.resolve(buildHost.getMinionId())
+                .resolve("files")
+                .resolve("image-build" + getId() + ".log");
+
+        Path tempDir = saltDirectories.getTemporaryDirectory();
+        Path tmpPath = tempDir.resolve("image-build" + getId() + ".log");
 
         try {
             // copy the log to a directory readable by tomcat

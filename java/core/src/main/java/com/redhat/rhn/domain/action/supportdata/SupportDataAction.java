@@ -20,6 +20,7 @@ import com.redhat.rhn.domain.server.MinionServer;
 import com.redhat.rhn.domain.server.MinionSummary;
 
 import com.suse.manager.supportconfig.SupportDataStateResult;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 import com.suse.manager.webui.services.iface.SaltApi;
 import com.suse.manager.webui.services.impl.SaltSSHService;
 import com.suse.manager.webui.utils.MinionActionUtils;
@@ -299,8 +300,8 @@ public class SupportDataAction extends Action {
                         .collect(Collectors.joining(" "));
 
                 var rsync = "rsync -p --chown salt:susemanager --chmod=660 -e \"ssh %s -p %d -i %s\" %s@%s:%s/* %s/."
-                        .formatted(sshOptions, port, SaltSSHService.SSH_KEY_PATH, user, hostname,
-                                supportDataDir, actionPath);
+                    .formatted(sshOptions, port, SaltDirectoriesProvider.getInstance().getSshPrivateKey().toString(),
+                                user, hostname, supportDataDir, actionPath);
                 LOG.info(rsync);
                 var copyResult = saltApi.execOnMaster(rsync);
                 String error = copyResult.orElse("Error copying supportdata");

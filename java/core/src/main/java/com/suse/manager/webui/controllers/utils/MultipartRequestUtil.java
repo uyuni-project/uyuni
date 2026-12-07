@@ -13,7 +13,7 @@
 
 package com.suse.manager.webui.controllers.utils;
 
-import static com.suse.manager.webui.services.SaltConstants.SALT_FILE_GENERATION_TEMP_PATH;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 
 import org.apache.commons.fileupload2.core.DiskFileItem;
 import org.apache.commons.fileupload2.core.DiskFileItemFactory;
@@ -39,7 +39,7 @@ public class MultipartRequestUtil {
      */
     public static List<DiskFileItem> parseMultipartRequest(Request request) throws FileUploadException {
         DiskFileItemFactory fileItemFactory = DiskFileItemFactory.builder()
-                .setPath(SALT_FILE_GENERATION_TEMP_PATH)
+                .setPath(SaltDirectoriesProvider.getInstance().getTemporaryDirectory())
                 .get();
         return new JakartaServletFileUpload<>(fileItemFactory).parseRequest(request.raw());
     }

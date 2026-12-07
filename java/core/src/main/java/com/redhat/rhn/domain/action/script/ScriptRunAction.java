@@ -50,15 +50,11 @@ import org.hibernate.type.StandardBasicTypes;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.FileSystem;
-import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.attribute.FileAttribute;
 import java.nio.file.attribute.PosixFilePermission;
 import java.nio.file.attribute.PosixFilePermissions;
-import java.nio.file.attribute.UserPrincipal;
-import java.nio.file.attribute.UserPrincipalLookupService;
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
@@ -80,15 +76,6 @@ import jakarta.persistence.Transient;
 public class ScriptRunAction extends ScriptAction {
     /* Logger for this class */
     private static final Logger LOG = LogManager.getLogger(ScriptRunAction.class);
-
-    private static boolean skipCommandScriptPerms = false;
-    /**
-     * Only used in unit tests.
-     * @param skipCommandScriptPermsIn to set
-     */
-    public static void setSkipCommandScriptPerms(boolean skipCommandScriptPermsIn) {
-        skipCommandScriptPerms = skipCommandScriptPermsIn;
-    }
 
     @Transient
     private final transient SaltUtils saltUtils;
@@ -175,9 +162,7 @@ public class ScriptRunAction extends ScriptAction {
                 // make sure correct user is set
             }
 
-            if (!skipCommandScriptPerms) {
-                setFileOwner(scriptFile.getParent());
-            }
+            FileUtils.setOwner(scriptFile.getParent(), "tomcat");
 
             // In case of action retry, the files script files will be already created.
             if (!Files.exists(scriptFile)) {
@@ -188,9 +173,7 @@ public class ScriptRunAction extends ScriptAction {
                         script.replace("\r\n", "\n"), StandardCharsets.UTF_8);
             }
 
-            if (!skipCommandScriptPerms) {
-                setFileOwner(scriptFile);
-            }
+            FileUtils.setOwner(scriptFile, "tomcat");
 
             // state.apply remotecommands
             Map<String, Object> pillar = new HashMap<>();
@@ -220,14 +203,6 @@ public class ScriptRunAction extends ScriptAction {
                     });
         }
         return ret;
-    }
-
-    private void setFileOwner(Path path) throws IOException {
-        FileSystem fileSystem = FileSystems.getDefault();
-        UserPrincipalLookupService service = fileSystem.getUserPrincipalLookupService();
-        UserPrincipal tomcatUser = service.lookupPrincipalByName("tomcat");
-
-        Files.setOwner(path, tomcatUser);
     }
 
     /**

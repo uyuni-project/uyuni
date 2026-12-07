@@ -77,8 +77,11 @@ import com.redhat.rhn.taskomatic.TaskomaticApiException;
 import com.redhat.rhn.testing.ChannelTestUtils;
 import com.redhat.rhn.testing.ConfigTestUtils;
 import com.redhat.rhn.testing.JMockBaseTestCaseWithUser;
+import com.redhat.rhn.testing.SaltDirectory;
 import com.redhat.rhn.testing.ServerTestUtils;
+import com.redhat.rhn.testing.TemporarySaltPath;
 import com.redhat.rhn.testing.TestUtils;
+import com.redhat.rhn.testing.UseSalt;
 import com.redhat.rhn.testing.UserTestUtils;
 
 import com.suse.cloud.CloudPaygManager;
@@ -141,6 +144,7 @@ import jakarta.persistence.Tuple;
 /**
  * Tests for {@link RegisterMinionEventMessageAction}.
  */
+@UseSalt
 public class RegisterMinionActionTest extends JMockBaseTestCaseWithUser {
 
     private static final String MINION_ID = "suma3pg.vagrant.local";
@@ -265,6 +269,9 @@ public class RegisterMinionActionTest extends JMockBaseTestCaseWithUser {
 
     private Consumer<Void> cleanupFunction = (arg) -> MinionServerFactory.findByMachineId(MACHINE_ID)
             .ifPresent(ServerFactory::delete);
+
+    @TemporarySaltPath(directory = SaltDirectory.STATE_FILES)
+    protected Path tmpSaltRoot;
 
     @BeforeEach
     public void setUp() throws Exception {

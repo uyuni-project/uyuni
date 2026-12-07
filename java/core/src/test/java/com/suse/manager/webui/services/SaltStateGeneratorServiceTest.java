@@ -37,7 +37,10 @@ import com.redhat.rhn.domain.state.StateFactory;
 import com.redhat.rhn.testing.BaseTestCaseWithUser;
 import com.redhat.rhn.testing.ConfigTestUtils;
 import com.redhat.rhn.testing.ImageTestUtils;
+import com.redhat.rhn.testing.SaltDirectory;
+import com.redhat.rhn.testing.TemporarySaltPath;
 import com.redhat.rhn.testing.TestUtils;
+import com.redhat.rhn.testing.UseSalt;
 
 import org.apache.commons.codec.digest.DigestUtils;
 import org.junit.jupiter.api.BeforeEach;
@@ -54,7 +57,11 @@ import java.util.Map;
 /**
  * Tests for {@link SaltStateGeneratorService}
  */
+@UseSalt
 public class SaltStateGeneratorServiceTest extends BaseTestCaseWithUser {
+
+    @TemporarySaltPath(directory = SaltDirectory.STATE_FILES)
+    protected Path stateFilesPath;
 
     @BeforeEach
     public void setUp() throws Exception {
@@ -79,9 +86,8 @@ public class SaltStateGeneratorServiceTest extends BaseTestCaseWithUser {
 
         SaltStateGeneratorService.INSTANCE.generateConfigState(serverRev);
 
-        Path filePath = tmpSaltRoot.resolve(SALT_CONFIG_STATES_DIR)
-                .resolve(defaultExtension(SALT_SERVER_STATE_FILE_PREFIX +
-                        minion.getMachineId()));
+        Path filePath = stateFilesPath.resolve(SALT_CONFIG_STATES_DIR)
+                .resolve(defaultExtension(SALT_SERVER_STATE_FILE_PREFIX + minion.getMachineId()));
 
         assertTrue(Files.exists(filePath));
 
@@ -122,10 +128,10 @@ public class SaltStateGeneratorServiceTest extends BaseTestCaseWithUser {
         SaltStateGeneratorService.INSTANCE.generateConfigState(minion1Revision);
         SaltStateGeneratorService.INSTANCE.generateConfigState(minion2Revision);
 
-        Path minion1StateFile = tmpSaltRoot.resolve(SALT_CONFIG_STATES_DIR).resolve(
-                defaultExtension(SALT_SERVER_STATE_FILE_PREFIX + minion1.getMachineId()));
-        Path minion2StateFile = tmpSaltRoot.resolve(SALT_CONFIG_STATES_DIR).resolve(
-                defaultExtension(SALT_SERVER_STATE_FILE_PREFIX + minion2.getMachineId()));
+        Path minion1StateFile = stateFilesPath.resolve(SALT_CONFIG_STATES_DIR)
+            .resolve(defaultExtension(SALT_SERVER_STATE_FILE_PREFIX + minion1.getMachineId()));
+        Path minion2StateFile = stateFilesPath.resolve(SALT_CONFIG_STATES_DIR)
+            .resolve(defaultExtension(SALT_SERVER_STATE_FILE_PREFIX + minion2.getMachineId()));
 
         byte[] min1InitialContent = Files.readAllBytes(minion1StateFile);
         byte[] min2InitialContent = Files.readAllBytes(minion2StateFile);

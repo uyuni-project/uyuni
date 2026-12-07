@@ -27,13 +27,15 @@ import com.redhat.rhn.domain.server.MinionServer;
 import com.redhat.rhn.domain.server.MinionServerFactoryTest;
 import com.redhat.rhn.domain.token.ActivationKey;
 import com.redhat.rhn.testing.JMockBaseTestCaseWithUser;
+import com.redhat.rhn.testing.UseSalt;
 
 import com.suse.cloud.CloudPaygManager;
 import com.suse.cloud.TestCloudPaygManagerBuilder;
 import com.suse.manager.attestation.AttestationManager;
 import com.suse.manager.webui.controllers.bootstrap.AbstractMinionBootstrapper;
 import com.suse.manager.webui.controllers.bootstrap.BootstrapResult;
-import com.suse.manager.webui.services.impl.SaltSSHService;
+import com.suse.manager.webui.services.SaltDirectories;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 import com.suse.manager.webui.services.impl.SaltService;
 import com.suse.manager.webui.services.impl.SaltService.KeyStatus;
 import com.suse.manager.webui.services.impl.runner.MgrUtilRunner;
@@ -59,6 +61,7 @@ import java.util.Optional;
 /**
  * Base for tests for bootstrapping minions.
  */
+@UseSalt
 public abstract class AbstractMinionBootstrapperTestBase extends JMockBaseTestCaseWithUser {
 
     protected SaltService saltServiceMock;
@@ -177,7 +180,12 @@ public abstract class AbstractMinionBootstrapperTestBase extends JMockBaseTestCa
             will(returnValue(keyPair));
 
             MgrUtilRunner.ExecResult mockResult = new MgrUtilRunner.SshKeygenResult("key", "pubkey");
-            allowing(saltServiceMock).generateSSHKey(SaltSSHService.SSH_KEY_PATH, SaltSSHService.SUMA_SSH_PUB_KEY);
+            SaltDirectories saltDirectories = SaltDirectoriesProvider.getInstance();
+
+            allowing(saltServiceMock).generateSSHKey(
+                with(equal(saltDirectories.getSshPrivateKey().toString())),
+                with(equal(saltDirectories.getPublishedSshPublicKey().toString()))
+            );
             will(returnValue(of(mockResult)));
 
             List<String> bootstrapMods = bootstrapMods();
@@ -245,7 +253,12 @@ public abstract class AbstractMinionBootstrapperTestBase extends JMockBaseTestCa
             will(returnValue(keyPair));
 
             MgrUtilRunner.ExecResult mockResult = new MgrUtilRunner.SshKeygenResult("key", "pubkey");
-            allowing(saltServiceMock).generateSSHKey(SaltSSHService.SSH_KEY_PATH, SaltSSHService.SUMA_SSH_PUB_KEY);
+            SaltDirectories saltDirectories = SaltDirectoriesProvider.getInstance();
+
+            allowing(saltServiceMock).generateSSHKey(
+                with(equal(saltDirectories.getSshPrivateKey().toString())),
+                with(equal(saltDirectories.getPublishedSshPublicKey().toString()))
+            );
             will(returnValue(of(mockResult)));
 
             List<String> bootstrapMods = bootstrapMods();
@@ -287,7 +300,12 @@ public abstract class AbstractMinionBootstrapperTestBase extends JMockBaseTestCa
             will(returnValue(keyPair));
 
             MgrUtilRunner.ExecResult mockResult = new MgrUtilRunner.SshKeygenResult("key", "pubkey");
-            allowing(saltServiceMock).generateSSHKey(SaltSSHService.SSH_KEY_PATH, SaltSSHService.SUMA_SSH_PUB_KEY);
+            SaltDirectories saltDirectories = SaltDirectoriesProvider.getInstance();
+
+            allowing(saltServiceMock).generateSSHKey(
+                with(equal(saltDirectories.getSshPrivateKey().toString())),
+                with(equal(saltDirectories.getPublishedSshPublicKey().toString()))
+            );
             will(returnValue(of(mockResult)));
 
             List<String> bootstrapMods = bootstrapMods();

@@ -17,6 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.redhat.rhn.testing.RhnMockHttpServletRequest;
+import com.redhat.rhn.testing.UseSalt;
 
 import com.suse.manager.webui.services.iface.SaltApi;
 
@@ -33,6 +34,7 @@ import spark.Request;
 import spark.RequestResponseFactory;
 import spark.routematch.RouteMatch;
 
+@UseSalt
 public class ImageUploadControllerTest extends BaseControllerTestCase {
 
     private SaltApi mockSaltApi;
@@ -41,14 +43,12 @@ public class ImageUploadControllerTest extends BaseControllerTestCase {
     public void setUp() throws Exception {
         mockSaltApi = context.mock(SaltApi.class);
         ImageUploadController.setSaltApi(mockSaltApi);
-        ImageUploadController.setTempPath(System.getProperty("java.io.tmpdir"));
     }
 
     @AfterEach
     public void tearDown() throws Exception {
         // Restore default SaltApi dependency
         ImageUploadController.setSaltApi(com.redhat.rhn.GlobalInstanceHolder.SALT_API);
-        ImageUploadController.setTempPath(com.suse.manager.webui.services.SaltConstants.SALT_FILE_GENERATION_TEMP_PATH);
     }
 
     @Test

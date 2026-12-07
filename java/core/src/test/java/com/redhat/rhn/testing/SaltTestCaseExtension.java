@@ -13,83 +13,158 @@
 
 package com.redhat.rhn.testing;
 
-import static com.suse.manager.webui.services.SaltConstants.SALT_CONFIG_STATES_DIR;
-import static com.suse.manager.webui.services.SaltConstants.SCRIPTS_DIR;
-import static com.suse.manager.webui.services.SaltConstants.SUMA_STATE_FILES_ROOT_PATH;
+import com.suse.manager.webui.services.SaltDirectories;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 
-import com.redhat.rhn.GlobalInstanceHolder;
-
-import com.suse.manager.webui.services.ConfigChannelSaltManager;
-import com.suse.manager.webui.services.SaltStateGeneratorService;
-
-import org.junit.jupiter.api.extension.AfterEachCallback;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.extension.BeforeEachCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
+import org.junit.jupiter.api.extension.ExtensionContext.Namespace;
+import org.junit.jupiter.api.extension.ExtensionContext.Store.CloseableResource;
+import org.junit.platform.commons.support.AnnotationSupport;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.lang.annotation.Annotation;
+import java.lang.reflect.Field;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Comparator;
+import java.util.concurrent.Semaphore;
 import java.util.stream.Stream;
 
-public class SaltTestCaseExtension extends TestCaseExtension implements BeforeEachCallback, AfterEachCallback {
-    protected Path temporarySaltRoot;
+/**
+ * Provides tests with a temporary Salt root and restores the default Salt configuration afterward.
+ * <p>
+ * A {@link TemporarySaltRoot} is stored in the current test context's store. Fields annotated with
+ * {@link SaltPath} receive its path, and JUnit closes the resource when the context ends. Salt configuration
+ * is process-wide, so the extension serializes tests that use it until their temporary configuration is restored.
+ */
+public class SaltTestCaseExtension extends TestCaseExtension implements BeforeEachCallback {
+
+    private static final Logger LOGGER = LogManager.getLogger(SaltTestCaseExtension.class);
+
+    private static final Namespace SALT_NAMESPACE = Namespace.create(SaltTestCaseExtension.class);
+
+    private static final String SALT_ROOT_KEY = "saltRoot";
 
     @Override
-    public void beforeEach(ExtensionContext extensionContextIn) throws Exception {
-        temporarySaltRoot = setupSaltConfigurationForTests();
-        extendAnnotatedValue(extensionContextIn, SaltTestRootPath.class, temporarySaltRoot, Path.class);
+    public void beforeEach(ExtensionContext context) throws Exception {
+        var saltRoot = context.getStore(SALT_NAMESPACE)
+            .getOrComputeIfAbsent(SALT_ROOT_KEY, k -> new TemporarySaltRoot(), TemporarySaltRoot.class);
+
+        var directoriesToCreate = AnnotationSupport.findAnnotation(context.getRequiredTestMethod(), UseSalt.class)
+            .or(() -> AnnotationSupport.findAnnotation(context.getRequiredTestClass(), UseSalt.class))
+            .map(UseSalt::createDirectories)
+            .orElseGet(() -> getAnnotationAttributeDefault(UseSalt.class, "createDirectories", SaltDirectory[].class));
+
+        saltRoot.create(directoriesToCreate);
+
+        injectAnnotatedFields(context, TemporarySaltPath.class, Path.class);
     }
 
     @Override
-    public void afterEach(ExtensionContext extensionContextIn) throws Exception {
-        cleanupSaltConfiguration(temporarySaltRoot);
-    }
+    protected Object resolveFieldValue(ExtensionContext extensionContext, Annotation annotation, Field targetField) {
+        if (annotation instanceof TemporarySaltPath temporarySaltPath) {
+            SaltDirectories saltDirectories = SaltDirectoriesProvider.getInstance();
+            if (!(saltDirectories instanceof TemporarySaltDirectories temporarySaltDirectories)) {
+                throw new IllegalStateException("Unexpected instance " + saltDirectories.getClass().getName());
+            }
 
-    /**
-     * Configure the classes working on salt files to write to a temporary directory and to not attempt
-     * unauthorized operations during a unit test execution.
-     *
-     * @return the path where the salt root is created
-     * @throws IOException if salt root creation fails
-     */
-    private Path setupSaltConfigurationForTests() throws IOException {
-        Path saltRoot = Files.createTempDirectory("salt");
-
-        SaltStateGeneratorService.INSTANCE.setSkipSetOwner(true);
-        SaltStateGeneratorService.INSTANCE.setSuseManagerStatesFilesRoot(saltRoot.toAbsolutePath());
-        Files.createDirectory(saltRoot.resolve(SALT_CONFIG_STATES_DIR));
-        ConfigChannelSaltManager.getInstance().setBaseDirPath(saltRoot.toAbsolutePath().toString());
-        GlobalInstanceHolder.SALT_UTILS.setScriptsDir(saltRoot.resolve(SCRIPTS_DIR));
-
-        return saltRoot;
-    }
-
-    /**
-     * Restore the default configuration on all the classes modified by {@link #setupSaltConfigurationForTests()} and
-     * removes all the files created during the test execution.
-     *
-     * @param saltRoot the temporary salt root path, as generated by {@link #setupSaltConfigurationForTests()}
-     * @throws IOException if clean up fails
-     */
-    private void cleanupSaltConfiguration(Path saltRoot) throws IOException {
-
-        // Restore default configuration
-        SaltStateGeneratorService.INSTANCE.setSkipSetOwner(false);
-        SaltStateGeneratorService.INSTANCE.setSuseManagerStatesFilesRoot(Paths.get(SUMA_STATE_FILES_ROOT_PATH));
-        ConfigChannelSaltManager.getInstance().setBaseDirPath(SUMA_STATE_FILES_ROOT_PATH);
-        GlobalInstanceHolder.SALT_UTILS.setScriptsDir(Paths.get(SUMA_STATE_FILES_ROOT_PATH, SCRIPTS_DIR));
-
-        if (saltRoot == null || !Files.isDirectory(saltRoot) || !Files.isWritable(saltRoot)) {
-            return;
+            return temporarySaltDirectories.get(temporarySaltPath.directory());
         }
-        // Remove any created files
-        try (Stream<Path> fileStream = Files.walk(saltRoot)) {
-            fileStream.sorted(Comparator.reverseOrder())
-                    .map(Path::toFile)
-                    .forEach(File::delete);
+
+        throw new IllegalArgumentException("Unsupported annotation " + annotation.getClass().getName());
+    }
+
+    private class TemporarySaltRoot implements AutoCloseable, CloseableResource {
+
+        /** Serializes access to Salt's process-wide configuration across test resources. */
+        private static final Semaphore SALT_CONFIG_LOCK = new Semaphore(1, true);
+
+        private final Path saltRoot;
+
+        /** Whether this resource currently owns a permit from {@link #SALT_CONFIG_LOCK}. */
+        private boolean lockAcquired;
+
+        /** Whether the temporary Salt directories and configuration have been set up. */
+        private boolean configured;
+
+        private TemporarySaltRoot() {
+            try {
+                saltRoot = Files.createTempDirectory("salt");
+                lockAcquired = false;
+                configured = false;
+            }
+            catch (IOException ex) {
+                throw new UncheckedIOException("Unable to create temporary salt root", ex);
+            }
+        }
+
+        /**
+         * Configure Salt-related classes to use this temporary root and avoid unauthorized operations during tests.
+         *
+         * <p>This method acquires the process-wide Salt configuration lock and holds it until {@link #close()}.
+         * Repeated calls on this resource are no-ops after setup completes.
+         *
+         * @throws IOException if salt root creation fails
+         */
+        public synchronized void create(SaltDirectory[] directoriesToCreate) throws IOException {
+            if (configured) {
+                return;
+            }
+
+            if (!lockAcquired) {
+                SALT_CONFIG_LOCK.acquireUninterruptibly();
+                lockAcquired = true;
+            }
+
+            TemporarySaltDirectories.configure(saltRoot, directoriesToCreate);
+            configured = true;
+        }
+
+        /**
+         * Restore the default Salt configuration and remove this temporary root.
+         * <p>
+         * JUnit invokes this method when the extension context's store is closed. The configuration lock is released
+         * even if restoration or deletion fails; failed temporary-file deletion is logged and may leave files behind.
+         */
+        @Override
+        public synchronized void close() throws Exception {
+            if (!lockAcquired) {
+                return;
+            }
+
+            try {
+                TemporarySaltDirectories.clearConfiguration();
+                deleteSaltRoot();
+            }
+            finally {
+                configured = false;
+                if (lockAcquired) {
+                    SALT_CONFIG_LOCK.release();
+                    lockAcquired = false;
+                }
+            }
+        }
+
+        // Remove the temporary Salt root; log failures and leave remaining files.
+        private void deleteSaltRoot() {
+            if (saltRoot == null) {
+                return;
+            }
+
+            // Remove any created files
+            try (Stream<Path> fileStream = Files.walk(saltRoot)) {
+                fileStream.sorted(Comparator.reverseOrder())
+                        .map(Path::toFile)
+                        .forEach(File::delete);
+            }
+            catch (IOException ex) {
+                LOGGER.warn("Unable to walk path {}. Temporary files haven't been deleted.", saltRoot, ex);
+            }
         }
     }
 }

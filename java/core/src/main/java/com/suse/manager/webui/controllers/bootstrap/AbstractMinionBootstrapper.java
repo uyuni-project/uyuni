@@ -16,7 +16,6 @@
  */
 package com.suse.manager.webui.controllers.bootstrap;
 
-import static com.suse.manager.webui.services.SaltConstants.SALT_SSH_DIR_PATH;
 import static java.util.Optional.of;
 
 import com.redhat.rhn.common.conf.Config;
@@ -39,6 +38,8 @@ import com.suse.manager.attestation.AttestationManager;
 import com.suse.manager.utils.SaltUtils;
 import com.suse.manager.webui.controllers.utils.CommandExecutionException;
 import com.suse.manager.webui.controllers.utils.ContactMethodUtil;
+import com.suse.manager.webui.services.SaltDirectories;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 import com.suse.manager.webui.services.iface.SaltApi;
 import com.suse.manager.webui.services.iface.SystemQuery;
 import com.suse.manager.webui.services.impl.SaltSSHService;
@@ -56,10 +57,11 @@ import com.suse.utils.Opt;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -133,14 +135,14 @@ public abstract class AbstractMinionBootstrapper {
      * @throws CommandExecutionException if the ownership check command returns failure
      */
     private boolean hasCorrectSSHFileOwnership() throws IOException, CommandExecutionException {
-        File dotSSHDir = new File(SALT_SSH_DIR_PATH);
-        //Directory gets created the first time a bootstrap happens - its absence is fine.
-        if (!dotSSHDir.exists()) {
+        Path dotSSHDir = SaltDirectoriesProvider.getInstance().getSshDirectory();
+        // Directory gets created the first time a bootstrap happens - its absence is fine.
+        if (!Files.exists(dotSSHDir)) {
             return true;
         }
 
-        File knownHostsFile = new File(SALT_SSH_DIR_PATH + "/known_hosts");
-        String cmd = "/usr/bin/sudo /usr/bin/ls -la " + knownHostsFile.getPath();
+        Path knownHostsFile = dotSSHDir.resolve("known_hosts");
+        String cmd = "/usr/bin/sudo /usr/bin/ls -la " + knownHostsFile.toString();
         Process prc = Runtime.getRuntime().exec(cmd);
 
         try {
@@ -185,29 +187,35 @@ public abstract class AbstractMinionBootstrapper {
      * @return object that indicates success/failure of the bootstrap and bears with
      * messages from the bootstrap procedure.
      */
-    protected BootstrapResult bootstrapInternal(BootstrapParameters params, User user,
-                                                String defaultContactMethod) {
+    protected BootstrapResult bootstrapInternal(BootstrapParameters params, User user, String defaultContactMethod) {
         List<String> bootstrapMods = getBootstrapMods();
         String contactMethod = ContactMethodUtil.getContactMethod(
                 params.getFirstActivationKey(), defaultContactMethod);
 
+        String knownHostsFile = SaltDirectoriesProvider.getInstance().getSshDirectory()
+            .resolve("known_hosts")
+            .toString();
+
         try {
             if (!hasCorrectSSHFileOwnership()) {
-                String responseMessage = "Cannot read/write '" + SALT_SSH_DIR_PATH + "/known_hosts'. " +
-                        "Please check permissions.";
+                String responseMessage = "Cannot read/write '" + knownHostsFile + "'. Please check permissions.";
                 LOG.error("Error during bootstrap: {}", responseMessage);
                 return new BootstrapResult(false, contactMethod,
-                        LOC.getMessage("bootstrap.minion.error.noperm", SALT_SSH_DIR_PATH + "/known_hosts"));
+                        LOC.getMessage("bootstrap.minion.error.noperm", knownHostsFile));
             }
         }
         catch (CommandExecutionException | IOException e) {
             LOG.error(e.getMessage(), e);
             return new BootstrapResult(false, contactMethod,
-                    LOC.getMessage("bootstrap.minion.error.permcmdexec", SALT_SSH_DIR_PATH + "/known_hosts"));
+                    LOC.getMessage("bootstrap.minion.error.permcmdexec", knownHostsFile));
         }
 
-        Optional<MgrUtilRunner.SshKeygenResult> res = saltApi.generateSSHKey(SaltSSHService.SSH_KEY_PATH,
-                SaltSSHService.SUMA_SSH_PUB_KEY);
+        SaltDirectories saltDirectories = SaltDirectoriesProvider.getInstance();
+
+        String sshKeyPath = saltDirectories.getSshPrivateKey().toString();
+        String sumaSshPubKey = saltDirectories.getPublishedSshPublicKey().toString();
+
+        Optional<MgrUtilRunner.SshKeygenResult> res = saltApi.generateSSHKey(sshKeyPath, sumaSshPubKey);
         if (res.isEmpty()) {
             LOG.error("Could not generate salt-ssh public key.");
             return new BootstrapResult(false, LOC.getMessage("bootstrap.minion.error.generatekey"));
@@ -267,11 +275,14 @@ public abstract class AbstractMinionBootstrapper {
                 .flatMap(pathId -> AnsibleManager.lookupAnsiblePathById(pathId, user))
                 .filter(path -> path instanceof InventoryPath)
                 .ifPresent(inventoryPath -> {
+                    Path sshPubKey = SaltDirectoriesProvider.getInstance().getSshPublicKey();
+
                     Map<String, Object> pillar = Map.of(
-                            "user", params.getUser(),
-                            "inventory", inventoryPath.getPath().toString(),
-                            "target_host", params.getHost(),
-                            "ssh_pubkey", FileUtils.readStringFromFile(SaltSSHService.SSH_PUBKEY_PATH));
+                        "user", params.getUser(),
+                        "inventory", inventoryPath.getPath().toString(),
+                        "target_host", params.getHost(),
+                        "ssh_pubkey", FileUtils.readStringFromFile(sshPubKey)
+                    );
 
                     LocalCall<Map<String, ApplyResult>> call =
                             State.apply(List.of("ansible.mgr-ssh-pubkey-authorized"), of(pillar));

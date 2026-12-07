@@ -95,7 +95,6 @@ public class SCCClientTest extends BaseTestCaseWithUser {
                 .setUsername("user")
                 .setPassword("password")
                 .setLoggingDir(System.getProperty("java.io.tmpdir"))
-                .setSkipOwner(true)
                 .createSCCConfig();
 
         sccClient = new SCCWebClient(config);

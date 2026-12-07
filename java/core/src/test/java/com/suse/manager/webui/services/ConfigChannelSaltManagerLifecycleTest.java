@@ -43,7 +43,10 @@ import com.redhat.rhn.manager.configuration.ConfigurationManager;
 import com.redhat.rhn.manager.token.ActivationKeyManager;
 import com.redhat.rhn.testing.BaseTestCaseWithUser;
 import com.redhat.rhn.testing.ConfigTestUtils;
+import com.redhat.rhn.testing.SaltDirectory;
+import com.redhat.rhn.testing.TemporarySaltPath;
 import com.redhat.rhn.testing.TestUtils;
+import com.redhat.rhn.testing.UseSalt;
 
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.IOUtils;
@@ -53,7 +56,7 @@ import org.junit.jupiter.api.Test;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
@@ -63,7 +66,11 @@ import java.util.Random;
  * - tests the lifecycle of the salt files structure on the disk and how it's reflected when
  * a ConfigChannel changes.
  */
+@UseSalt
 public class ConfigChannelSaltManagerLifecycleTest extends BaseTestCaseWithUser {
+
+    @TemporarySaltPath(directory = SaltDirectory.STATE_FILES)
+    protected Path stateFilesPath;
 
     @BeforeEach
     public void setUp() throws Exception {
@@ -267,10 +274,9 @@ public class ConfigChannelSaltManagerLifecycleTest extends BaseTestCaseWithUser 
     }
 
     private File getGeneratedFile(ConfigChannel channel, String filePathInChannel) {
-        return Paths.get(tmpSaltRoot.toAbsolutePath().toString(),
-                ConfigChannelSaltManager.getInstance().getOrgNamespace(channel.getOrgId()),
-                channel.getLabel(),
-                filePathInChannel)
+        return stateFilesPath.resolve(ConfigChannelSaltManager.getInstance().getOrgNamespace(channel.getOrgId()))
+                .resolve(channel.getLabel())
+                .resolve(filePathInChannel)
                 .toFile();
     }
 

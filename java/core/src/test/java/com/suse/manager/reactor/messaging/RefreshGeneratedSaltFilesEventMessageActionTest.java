@@ -29,13 +29,13 @@ import com.redhat.rhn.domain.server.ServerGroup;
 import com.redhat.rhn.domain.server.ServerGroupFactory;
 import com.redhat.rhn.domain.state.ServerStateRevision;
 import com.redhat.rhn.testing.BaseTestCaseWithUser;
+import com.redhat.rhn.testing.SaltDirectory;
 import com.redhat.rhn.testing.ServerGroupTestUtils;
+import com.redhat.rhn.testing.TemporarySaltPath;
+import com.redhat.rhn.testing.UseSalt;
 
 import com.suse.manager.webui.services.SaltStateGeneratorService;
 
-import org.apache.commons.io.FileUtils;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -45,19 +45,14 @@ import java.nio.file.Path;
 /**
  * Test for {@link RefreshGeneratedSaltFilesEventMessageAction}
  */
+@UseSalt
 public class RefreshGeneratedSaltFilesEventMessageActionTest extends BaseTestCaseWithUser {
 
-    private Path tmpFileRoot;
+    @TemporarySaltPath(directory = SaltDirectory.STATE_FILES)
+    protected Path stateFilesPath;
 
-    @BeforeEach
-    public void setUp() throws Exception {
-        tmpFileRoot = Files.createTempDirectory("refgensalt");
-    }
-
-        @AfterEach
-    public void tearDown() throws Exception {
-        FileUtils.deleteDirectory(tmpFileRoot.toFile());
-    }
+    @TemporarySaltPath(directory = SaltDirectory.TEMPORARY)
+    protected Path temporaryPath;
 
     @Test
     public void testDoExecute() throws Exception {
@@ -69,14 +64,13 @@ public class RefreshGeneratedSaltFilesEventMessageActionTest extends BaseTestCas
         serverRev.setServer(server);
         SaltStateGeneratorService.INSTANCE.generateConfigState(serverRev);
 
-        assertTrue(Files.exists(tmpSaltRoot.resolve(SALT_CONFIG_STATES_DIR)
+        assertTrue(Files.exists(stateFilesPath.resolve(SALT_CONFIG_STATES_DIR)
                 .resolve(SALT_SERVER_STATE_FILE_PREFIX + server.getMachineId() + ".sls")));
 
-        RefreshGeneratedSaltFilesEventMessageAction action = new RefreshGeneratedSaltFilesEventMessageAction(
-                tmpSaltRoot.toString(), tmpFileRoot.toString());
+        RefreshGeneratedSaltFilesEventMessageAction action = new RefreshGeneratedSaltFilesEventMessageAction();
         action.execute(new RefreshGeneratedSaltFilesEventMessage());
 
-        Path customPath = tmpSaltRoot.resolve(SALT_CONFIG_STATES_DIR);
+        Path customPath = stateFilesPath.resolve(SALT_CONFIG_STATES_DIR);
         assertTrue(Files.exists(customPath.resolve(
                 SALT_SERVER_STATE_FILE_PREFIX + server.getMachineId() + ".sls")));
 
@@ -86,19 +80,18 @@ public class RefreshGeneratedSaltFilesEventMessageActionTest extends BaseTestCas
     @Test
     public void testDoExecuteNoCustomDir() throws Exception {
         // no /srv/susemanager/salt/custom
-        Files.deleteIfExists(tmpSaltRoot.resolve(SALT_CONFIG_STATES_DIR));
-        assertFalse(Files.exists(tmpSaltRoot.resolve(SALT_CONFIG_STATES_DIR)));
+        Files.deleteIfExists(stateFilesPath.resolve(SALT_CONFIG_STATES_DIR));
+        assertFalse(Files.exists(stateFilesPath.resolve(SALT_CONFIG_STATES_DIR)));
 
-        RefreshGeneratedSaltFilesEventMessageAction action = new RefreshGeneratedSaltFilesEventMessageAction(
-                tmpSaltRoot.toString(), tmpFileRoot.toString());
-        action.refreshFiles();
+        RefreshGeneratedSaltFilesEventMessageAction action = new RefreshGeneratedSaltFilesEventMessageAction();
+        action.execute(new RefreshGeneratedSaltFilesEventMessage());
 
         checkAssertions();
     }
 
     private void checkAssertions() throws IOException {
 
-        Path customPath = tmpSaltRoot.resolve(SALT_CONFIG_STATES_DIR);
+        Path customPath = stateFilesPath.resolve(SALT_CONFIG_STATES_DIR);
         for (Org org : OrgFactory.lookupAllOrgs()) {
             assertTrue(Files.exists(customPath.resolve(
                     "org_" + user.getOrg().getId() + ".sls")));
@@ -109,7 +102,7 @@ public class RefreshGeneratedSaltFilesEventMessageActionTest extends BaseTestCas
             }
         }
 
-        assertFalse(Files.newDirectoryStream(tmpFileRoot).iterator().hasNext());
+        assertFalse(Files.newDirectoryStream(temporaryPath).iterator().hasNext());
     }
 
 }

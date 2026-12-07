@@ -50,7 +50,6 @@ public class SCCRequestFactoryTest  {
                 .setPassword("pass")
                 .setUuid(TEST_UUID)
                 .setLoggingDir(SCCConfig.DEFAULT_LOGGING_DIR)
-                .setSkipOwner(true)
                 .createSCCConfig();
         SCCRequestFactory factory = SCCRequestFactory.getInstance();
         HttpRequestBase request = factory.initRequest("GET", TEST_PATH, config);

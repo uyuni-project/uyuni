@@ -33,8 +33,11 @@ import com.redhat.rhn.domain.state.StateRevision;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.testing.BaseTestCaseWithUser;
 import com.redhat.rhn.testing.ConfigTestUtils;
+import com.redhat.rhn.testing.SaltDirectory;
 import com.redhat.rhn.testing.ServerGroupTestUtils;
+import com.redhat.rhn.testing.TemporarySaltPath;
 import com.redhat.rhn.testing.TestUtils;
+import com.redhat.rhn.testing.UseSalt;
 import com.redhat.rhn.testing.UserTestUtils;
 
 import com.suse.manager.webui.services.ConfigChannelSaltManager;
@@ -47,12 +50,16 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+@UseSalt
 public class SaltConfigSubscriptionServiceTest extends BaseTestCaseWithUser {
+
+    @TemporarySaltPath(directory = SaltDirectory.STATE_FILES)
+    protected Path stateFilesPath;
 
     @Test
     public void testSubscribeChannels() throws Exception {
         MinionServer server = MinionServerFactoryTest.createTestMinionServer(user);
-        Path slsPath = tmpSaltRoot.resolve("custom").resolve("custom_" + server.getMachineId() + ".sls");
+        Path slsPath = stateFilesPath.resolve("custom").resolve("custom_" + server.getMachineId() + ".sls");
         assertFalse(slsPath.toFile().exists());
 
         ConfigChannel channel1 = ConfigTestUtils.createConfigChannel(user.getOrg(), "Channel 1", "cfg-channel-1");

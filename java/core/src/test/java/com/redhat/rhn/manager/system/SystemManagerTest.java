@@ -137,9 +137,10 @@ import com.suse.manager.metrics.SystemsCollector;
 import com.suse.manager.ssl.SSLCertManager;
 import com.suse.manager.ssl.SSLCertPair;
 import com.suse.manager.webui.controllers.utils.ContactMethodUtil;
+import com.suse.manager.webui.services.SaltDirectories;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 import com.suse.manager.webui.services.TestSaltApi;
 import com.suse.manager.webui.services.iface.SaltApi;
-import com.suse.manager.webui.services.impl.SaltSSHService;
 import com.suse.manager.webui.services.impl.SaltService;
 import com.suse.manager.webui.services.impl.runner.MgrUtilRunner;
 import com.suse.manager.xmlrpc.dto.SystemEventDetailsDto;
@@ -2052,10 +2053,13 @@ public class SystemManagerTest extends JMockBaseTestCaseWithUser {
         String sshPushPubKey = "DummySshPushPubKey";
 
         SSLCertManager certManager = mock(SSLCertManager.class);
+        SaltDirectories saltDirectories = SaltDirectoriesProvider.getInstance();
 
         context().checking(new Expectations() {{
-            allowing(saltServiceMock).generateSSHKey(with(equal(SaltSSHService.SSH_KEY_PATH)),
-                    with(equal(SaltSSHService.SUMA_SSH_PUB_KEY)));
+            allowing(saltServiceMock).generateSSHKey(
+                with(equal(saltDirectories.getSshPrivateKey().toString())),
+                with(equal(saltDirectories.getPublishedSshPublicKey().toString()))
+            );
             will(returnValue(Optional.of(new MgrUtilRunner.SshKeygenResult(sshKey, sshPubKey))));
             allowing(saltServiceMock).generateSSHKey(with(aNull(String.class)), with(aNull(String.class)));
             will(returnValue(Optional.of(new MgrUtilRunner.SshKeygenResult(sshPushKey, sshPushPubKey))));
@@ -2105,10 +2109,13 @@ public class SystemManagerTest extends JMockBaseTestCaseWithUser {
         String sshPushPubKey = "testSshPushPubKey";
 
         SSLCertManager certManager = mock(SSLCertManager.class);
+        SaltDirectories saltDirectories = SaltDirectoriesProvider.getInstance();
 
         context().checking(new Expectations() {{
-            allowing(saltServiceMock).generateSSHKey(with(equal(SaltSSHService.SSH_KEY_PATH)),
-                    with(equal(SaltSSHService.SUMA_SSH_PUB_KEY)));
+            allowing(saltServiceMock).generateSSHKey(
+                with(equal(saltDirectories.getSshPrivateKey().toString())),
+                with(equal(saltDirectories.getPublishedSshPublicKey().toString()))
+            );
             will(returnValue(Optional.of(new MgrUtilRunner.SshKeygenResult(sshKey, sshPubKey))));
             allowing(saltServiceMock).generateSSHKey(with(aNull(String.class)), with(aNull(String.class)));
             will(returnValue(Optional.of(new MgrUtilRunner.SshKeygenResult(sshPushKey, sshPushPubKey))));

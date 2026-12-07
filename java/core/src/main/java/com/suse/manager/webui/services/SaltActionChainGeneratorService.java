@@ -17,8 +17,8 @@
 package com.suse.manager.webui.services;
 
 import static com.suse.manager.webui.services.SaltConstants.SALT_FS_PREFIX;
-import static com.suse.manager.webui.services.SaltConstants.SUMA_STATE_FILES_ROOT_PATH;
 
+import com.redhat.rhn.common.util.FileUtils;
 import com.redhat.rhn.domain.action.ActionChain;
 import com.redhat.rhn.domain.server.MinionServerFactory;
 import com.redhat.rhn.domain.server.MinionSummary;
@@ -46,13 +46,9 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.Writer;
 import java.nio.file.DirectoryStream;
-import java.nio.file.FileSystem;
-import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.nio.file.attribute.UserPrincipal;
-import java.nio.file.attribute.UserPrincipalLookupService;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -90,16 +86,6 @@ public class SaltActionChainGeneratorService {
 
     private static final Pattern SALT_FILE_REF =
             Pattern.compile("(" + SALT_FS_PREFIX + "|topfn:\\s*)([a-zA-Z0-9_\\./]+)");
-
-    private Path suseManagerStatesFilesRoot;
-    private boolean skipSetOwner;
-
-    /**
-     * Default constructor.
-     */
-    public SaltActionChainGeneratorService() {
-        suseManagerStatesFilesRoot = Paths.get(SUMA_STATE_FILES_ROOT_PATH);
-    }
 
     /**
      * Get the number of chunks for each minion.
@@ -454,7 +440,7 @@ public class SaltActionChainGeneratorService {
         // Parse the action chains state files and gather file refs
         List<String> slsFileRefs = findFileRefsToDelete(slsFile);
         toDelete.addAll(slsFileRefs.stream()
-                .map(f -> suseManagerStatesFilesRoot.resolve(f))
+                .map(f -> SaltDirectoriesProvider.getInstance().resolveStateFile(f))
                 .toList());
 
         for (Path path : toDelete) {
@@ -547,14 +533,7 @@ public class SaltActionChainGeneratorService {
     }
 
     private Path getTargetDir() {
-        return Paths.get(suseManagerStatesFilesRoot.toString(), ACTIONCHAIN_SLS_FOLDER);
-    }
-
-    /**
-     * @param suseManagerStatesFilesRootIn to set
-     */
-    public void setSuseManagerStatesFilesRoot(Path suseManagerStatesFilesRootIn) {
-        this.suseManagerStatesFilesRoot = suseManagerStatesFilesRootIn;
+        return SaltDirectoriesProvider.getInstance().getStateFilesDirectory().resolve(ACTIONCHAIN_SLS_FOLDER);
     }
 
     /**
@@ -637,13 +616,6 @@ public class SaltActionChainGeneratorService {
     }
 
     /**
-     * @param skipSetOwenerIn to set
-     */
-    public void setSkipSetOwner(boolean skipSetOwenerIn) {
-        this.skipSetOwner = skipSetOwenerIn;
-    }
-
-    /**
      * Return the path of the action chain specific top file.
      * @param actionChainId - action chain id
      * @param applyHighstateActionId - the id of the apply highstate action
@@ -663,7 +635,7 @@ public class SaltActionChainGeneratorService {
     public String generateTop(long actionChainId, long applyHighstateActionId, SaltTop top) {
         String topFile = getActionChainTopPath(actionChainId, applyHighstateActionId);
         createActionChainsDir();
-        Path topPath = suseManagerStatesFilesRoot.resolve(topFile);
+        Path topPath = SaltDirectoriesProvider.getInstance().resolveStateFile(topFile);
         try (Writer fout = new FileWriter(topPath.toFile())) {
             SaltStateGenerator generator = new SaltStateGenerator(fout);
             generator.generate(top);
@@ -683,12 +655,7 @@ public class SaltActionChainGeneratorService {
         if (!Files.exists(targetDir)) {
             try {
                 Files.createDirectories(targetDir);
-                if (!skipSetOwner) {
-                    FileSystem fileSystem = FileSystems.getDefault();
-                    UserPrincipalLookupService service = fileSystem.getUserPrincipalLookupService();
-                    UserPrincipal tomcatUser = service.lookupPrincipalByName("tomcat");
-                    Files.setOwner(targetDir, tomcatUser);
-                }
+                FileUtils.setOwner(targetDir, "tomcat");
             }
             catch (IOException e) {
                 LOG.error("Could not create action chain directory {}", targetDir, e);

@@ -32,7 +32,6 @@ import com.redhat.rhn.domain.action.channel.SubscribeChannelsActionDetails;
 import com.redhat.rhn.domain.action.config.ConfigAction;
 import com.redhat.rhn.domain.action.salt.ApplyStatesAction;
 import com.redhat.rhn.domain.action.script.ScriptActionDetails;
-import com.redhat.rhn.domain.action.script.ScriptRunAction;
 import com.redhat.rhn.domain.action.server.ServerAction;
 import com.redhat.rhn.domain.action.server.ServerActionFactory;
 import com.redhat.rhn.domain.channel.Channel;
@@ -61,6 +60,7 @@ import com.redhat.rhn.testing.ConfigTestUtils;
 import com.redhat.rhn.testing.ErrataTestUtils;
 import com.redhat.rhn.testing.JMockBaseTestCaseWithUser;
 import com.redhat.rhn.testing.TestUtils;
+import com.redhat.rhn.testing.UseSalt;
 
 import com.suse.manager.reactor.messaging.JobReturnEventMessage;
 import com.suse.manager.reactor.messaging.JobReturnEventMessageAction;
@@ -116,7 +116,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
-
+@UseSalt
 public class SaltServerActionServiceTest extends JMockBaseTestCaseWithUser {
 
     private MinionServer minion;
@@ -148,9 +148,7 @@ public class SaltServerActionServiceTest extends JMockBaseTestCaseWithUser {
 
     private SaltServerActionService createSaltServerActionService(SystemQuery systemQuery, SaltApi saltApi) {
         SaltUtils saltUtils = new SaltUtils(systemQuery, saltApi);
-        SaltServerActionService service = new SaltServerActionService(saltApi, saltUtils, new SaltKeyUtils(saltApi));
-        ScriptRunAction.setSkipCommandScriptPerms(true);
-        return service;
+        return new SaltServerActionService(saltApi, saltUtils, new SaltKeyUtils(saltApi));
     }
 
     @Test
@@ -528,7 +526,6 @@ public class SaltServerActionServiceTest extends JMockBaseTestCaseWithUser {
         SystemQuery systemQuery = new TestSystemQuery();
         SaltApi saltApi = new TestSaltApi();
         testSaltUtils = new SaltUtils(systemQuery, saltApi);
-        testSaltUtils.setScriptsDir(Files.createTempDirectory("actionscripts"));
 
         SaltActionChainGeneratorService generatorService = new SaltActionChainGeneratorService() {
             @Override
@@ -1219,7 +1216,6 @@ public class SaltServerActionServiceTest extends JMockBaseTestCaseWithUser {
                 serverAction.setStatusCompleted();
             }
         };
-        saltUtils.setScriptsDir(Files.createTempDirectory("actionscripts"));
         saltServerActionService.setSaltUtils(saltUtils);
     }
 

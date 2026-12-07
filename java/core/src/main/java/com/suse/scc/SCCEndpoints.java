@@ -61,6 +61,7 @@ import org.apache.logging.log4j.Logger;
 
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.security.MessageDigest;
 import java.util.Base64;
@@ -338,20 +339,24 @@ public class SCCEndpoints {
         return ConfigDefaults.get().getOfflineMirrorDir()
                 .map(path -> fn.apply(new SCCFileClient(Paths.get(path))))
                 .or(() -> CredentialsFactory.listSCCCredentials().stream()
-                        .filter(SCCCredentials::isPrimary)
-                        .findFirst()
-                        .map(cred -> {
-                            SCCContentSyncSource contentSync = new SCCContentSyncSource(cred);
-                            SCCWebClient sccWebClient = contentSync.getClient(uuid,
-                                    Paths.get(SCCConfig.DEFAULT_LOGGING_DIR), false);
-                            try {
-                                return fn.apply(new SCCFileClient(sccWebClient.getCacheDir()));
-                            }
-                            catch (SCCClientException e) {
-                                return fn.apply(sccWebClient);
-                            }
-                        })
-                ).map(gson::toJson).orElse("[]");
+                            .filter(SCCCredentials::isPrimary)
+                            .findFirst()
+                            .map(cred -> {
+                                SCCContentSyncSource contentSync = new SCCContentSyncSource(cred);
+
+                                Path loggingDir = Paths.get(SCCConfig.DEFAULT_LOGGING_DIR);
+                                SCCWebClient sccWebClient = contentSync.getClient(uuid, loggingDir);
+
+                                try {
+                                    return fn.apply(new SCCFileClient(sccWebClient.getCacheDir()));
+                                }
+                                catch (SCCClientException e) {
+                                    return fn.apply(sccWebClient);
+                                }
+                            })
+                )
+                .map(gson::toJson)
+                .orElse("[]");
     }
 
     /**

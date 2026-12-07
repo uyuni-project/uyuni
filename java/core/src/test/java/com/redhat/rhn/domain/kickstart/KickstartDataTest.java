@@ -51,12 +51,10 @@ import com.redhat.rhn.manager.profile.ProfileManagerTest;
 import com.redhat.rhn.manager.rhnpackage.PackageManagerTest;
 import com.redhat.rhn.testing.ChannelTestUtils;
 import com.redhat.rhn.testing.KickstartBaseTest;
-import com.redhat.rhn.testing.SaltTestCaseExtension;
 import com.redhat.rhn.testing.TestUtils;
 import com.redhat.rhn.testing.UserTestUtils;
 
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.io.File;
 import java.util.Collection;
@@ -69,7 +67,6 @@ import java.util.TreeSet;
 /**
  * KickstartDataTest
  */
-@ExtendWith(SaltTestCaseExtension.class)
 public class KickstartDataTest extends KickstartBaseTest {
 
     private static final String KERNEL_PARAMS = "ide0=ata66";

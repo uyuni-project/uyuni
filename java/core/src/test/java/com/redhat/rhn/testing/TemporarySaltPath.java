@@ -20,5 +20,12 @@ import java.lang.annotation.Target;
 
 @Target(ElementType.FIELD)
 @Retention(RetentionPolicy.RUNTIME)
-public @interface SaltTestRootPath {
+public @interface TemporarySaltPath {
+
+    /**
+     * The Salt directory to inject.
+     *
+     * @return the salt directory to inject.
+     */
+    SaltDirectory directory();
 }

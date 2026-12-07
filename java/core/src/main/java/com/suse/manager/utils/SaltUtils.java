@@ -18,7 +18,6 @@
 package com.suse.manager.utils;
 
 import static com.suse.manager.webui.services.SaltConstants.SCRIPTS_DIR;
-import static com.suse.manager.webui.services.SaltConstants.SUMA_STATE_FILES_ROOT_PATH;
 
 import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.common.localization.LocalizationService;
@@ -53,6 +52,7 @@ import com.suse.manager.reactor.messaging.ApplyStatesEventMessage;
 import com.suse.manager.webui.controllers.bootstrap.BootstrapError;
 import com.suse.manager.webui.controllers.bootstrap.SaltBootstrapError;
 import com.suse.manager.webui.controllers.utils.ContactMethodUtil;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 import com.suse.manager.webui.services.TransactionalUpdateCalls;
 import com.suse.manager.webui.services.iface.SaltApi;
 import com.suse.manager.webui.services.iface.SystemQuery;
@@ -87,7 +87,6 @@ import org.apache.logging.log4j.Logger;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -121,8 +120,6 @@ public class SaltUtils {
 
     private static final Logger LOG = LogManager.getLogger(SaltUtils.class);
     private static final TaskomaticApi TASKOMATIC_API = new TaskomaticApi();
-
-    private Path scriptsDir = Paths.get(SUMA_STATE_FILES_ROOT_PATH, SCRIPTS_DIR);
 
     private final SystemQuery systemQuery;
     private final SaltApi saltApi;
@@ -615,7 +612,7 @@ public class SaltUtils {
      * @return a Path object to the storage.
      */
     public Path getScriptPath(Long scriptActionId) {
-        return scriptsDir.resolve("script_" + scriptActionId + ".sh");
+        return SaltDirectoriesProvider.getInstance().resolveStateFile(SCRIPTS_DIR, "script_" + scriptActionId + ".sh");
     }
 
     /**
@@ -1095,22 +1092,6 @@ public class SaltUtils {
                         serverAction.getServer().getId(), action.getId())
                 .map(history -> TransactionalActionManager.hasPostTransactionalState(action, history))
                 .orElseGet(() -> TransactionalActionManager.hasPostTransactionalState(action));
-    }
-
-    /**
-     * Only used for unit tests.
-     * @param scriptsDirIn to set
-     */
-    public void setScriptsDir(Path scriptsDirIn) {
-        scriptsDir = scriptsDirIn;
-    }
-
-    /**
-     * Return the scripts directory.
-     * @return scripts directory
-     */
-    public Path getScriptsDir() {
-        return scriptsDir;
     }
 
     /**

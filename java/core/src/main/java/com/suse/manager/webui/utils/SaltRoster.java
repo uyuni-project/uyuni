@@ -18,14 +18,13 @@ package com.suse.manager.webui.utils;
 
 import com.redhat.rhn.common.util.FileUtils;
 
-import com.suse.manager.webui.services.SaltConstants;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 
 import org.apache.commons.lang3.Strings;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -110,7 +109,7 @@ public class SaltRoster {
      * @throws IOException in case there is an I/O error writing the roster file
      */
     public Path persistInTempFile() throws IOException {
-        Path dirPath = Paths.get(SaltConstants.SALT_FILE_GENERATION_TEMP_PATH);
+        Path dirPath = SaltDirectoriesProvider.getInstance().getTemporaryDirectory();
         Path filePath = Files.createTempFile(dirPath, FILE_PREFIX, ".tmp");
 
         // Disable jinja processing for the roster file to avoid processing special sequences like '{%' or '{{'

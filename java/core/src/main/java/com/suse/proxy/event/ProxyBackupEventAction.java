@@ -17,8 +17,6 @@
 
 package com.suse.proxy.event;
 
-import static com.suse.manager.webui.services.SaltConstants.SALT_FILE_GENERATION_TEMP_PATH;
-
 import com.redhat.rhn.GlobalInstanceHolder;
 import com.redhat.rhn.common.conf.Config;
 import com.redhat.rhn.common.hibernate.LookupException;
@@ -37,7 +35,8 @@ import com.redhat.rhn.manager.system.SystemManager;
 
 import com.suse.manager.saltboot.SaltbootException;
 import com.suse.manager.saltboot.SaltbootUtils;
-import com.suse.manager.webui.services.SaltConstants;
+import com.suse.manager.webui.services.SaltDirectories;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 import com.suse.manager.webui.services.iface.SaltApi;
 import com.suse.manager.webui.utils.YamlHelper;
 import com.suse.proxy.ProxyConfigUtils;
@@ -50,7 +49,6 @@ import org.apache.logging.log4j.Logger;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -83,8 +81,10 @@ public class ProxyBackupEventAction implements MessageAction {
                 LocalizationService.getInstance().getMessage("event.proxymigrationstarteddetails"));
         ServerFactory.save(proxy);
 
-        Path base = Paths.get(SaltConstants.SALT_CP_PUSH_ROOT_PATH, proxy.getMinionId(), "files");
-        Path tmpPath = Path.of(SALT_FILE_GENERATION_TEMP_PATH);
+        SaltDirectories saltDirectories = SaltDirectoriesProvider.getInstance();
+
+        Path base = saltDirectories.getMinionUploadCacheDirectory().resolve(proxy.getMinionId()).resolve("files");
+        Path tmpPath = saltDirectories.getTemporaryDirectory();
 
         List<String> files = proxyEvent.getFiles();
 

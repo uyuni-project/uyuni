@@ -17,7 +17,6 @@
 package com.redhat.rhn.taskomatic.task.sshservice;
 
 import static com.suse.manager.webui.services.SaltConstants.SCRIPTS_DIR;
-import static com.suse.manager.webui.services.SaltConstants.SUMA_STATE_FILES_ROOT_PATH;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -33,7 +32,10 @@ import com.redhat.rhn.domain.server.MinionServerFactoryTest;
 import com.redhat.rhn.taskomatic.task.checkin.SystemSummary;
 import com.redhat.rhn.taskomatic.task.threaded.TaskQueue;
 import com.redhat.rhn.testing.JMockBaseTestCaseWithUser;
+import com.redhat.rhn.testing.SaltDirectory;
+import com.redhat.rhn.testing.TemporarySaltPath;
 import com.redhat.rhn.testing.TestUtils;
+import com.redhat.rhn.testing.UseSalt;
 
 import com.suse.manager.utils.SaltKeyUtils;
 import com.suse.manager.utils.SaltUtils;
@@ -58,7 +60,8 @@ import org.jmock.imposters.ByteBuddyClassImposteriser;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Collections;
@@ -72,6 +75,7 @@ import java.util.function.Consumer;
 /**
  * SSHServiceWorkerTest
  */
+@UseSalt
 public class SSHServiceWorkerTest extends JMockBaseTestCaseWithUser {
 
     private Logger logger = LogManager.getLogger(SSHMinionBootstrapperTest.class);
@@ -81,6 +85,8 @@ public class SSHServiceWorkerTest extends JMockBaseTestCaseWithUser {
     private SaltSSHService saltSSHServiceMock;
     private SystemInfo sampleSystemInfo;
 
+    @TemporarySaltPath(directory = SaltDirectory.STATE_FILES)
+    private Path stateFilesPath;
 
     @BeforeEach
     public void setUp() throws Exception {
@@ -89,10 +95,8 @@ public class SSHServiceWorkerTest extends JMockBaseTestCaseWithUser {
         saltSSHServiceMock = mock(SaltSSHService.class);
         minion = MinionServerFactoryTest.createTestMinionServer(user);
         // Create script action directory
-        File scriptDir = new File(SUMA_STATE_FILES_ROOT_PATH + "/" + SCRIPTS_DIR);
-        if (!scriptDir.exists()) {
-            scriptDir.mkdirs();
-        }
+        Path scriptDir = stateFilesPath.resolve(SCRIPTS_DIR);
+        Files.createDirectories(scriptDir);
         String jsonResult = TestUtils.readAll(TestUtils.findTestData("minion.startup.applied.state.response.json"));
         sampleSystemInfo = Json.GSON.fromJson(jsonResult, SystemInfo.class);
     }
