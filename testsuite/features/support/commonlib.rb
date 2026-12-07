@@ -1,6 +1,8 @@
 # Copyright (c) 2013-2026 SUSE LLC.
 # SPDX-License-Identifier: MIT
 
+require 'erb'
+require 'json'
 require 'tempfile'
 require 'yaml'
 require 'nokogiri'
@@ -723,6 +725,143 @@ end
 # @return [String] The result from the SQL query.
 def reportdb_server_query(query)
   "echo \"#{query}\" | spacewalk-sql --reportdb --select-mode -"
+end
+
+# Returns the CPE of a system and the number of OVAL vulnerability rows whose platform CPE matches it.
+# The match mirrors CVEAuditManagerOVAL#isCpeCoveredByOval: either CPE is a prefix of the other.
+#
+# @param system_id [Integer] The system ID in the server database.
+# @return [Array<String, Integer>] The CPE ('' when the system has none) and the row count.
+def oval_coverage(system_id)
+  query = 'SELECT s.cpe, count(v.id) FROM rhnServer s ' \
+          'LEFT JOIN suseOVALPlatform p ON starts_with(s.cpe, p.cpe) OR starts_with(p.cpe, s.cpe) ' \
+          'LEFT JOIN suseOVALPlatformVulnerable v ON v.platform_id = p.id ' \
+          "WHERE s.id = #{system_id.to_i} GROUP BY s.cpe"
+  output, _code = get_target('server').run("echo \"#{query}\" | spacewalk-sql --select-mode -")
+  lines = output.lines.map(&:strip)
+  separator = lines.index { |line| line.match?(/^[-+]+$/) }
+  row = separator && lines[separator + 1]
+  raise ScriptError, "System #{system_id} not found in the server database:\n#{output}" unless row&.include?('|')
+
+  cpe, count = row.split('|', 2).map(&:strip)
+  [cpe, count.to_i]
+end
+
+# Rewrites the OVAL sources of the server with empty URLs: every product stays supported, but the OVAL sync downloads
+# nothing for it, and then deletes the OVAL data it did not refresh. The first call backs up the packaged file.
+#
+# @yield [Hash] The 'sources' section, to point one product at a fixture before the file is written.
+def oval_write_sources
+  server = get_target('server')
+  server.run("test -f #{OVAL_CONFIG_BACKUP} || cp -p #{OVAL_CONFIG_PATH} #{OVAL_CONFIG_BACKUP}")
+  output, _err, _code = server.run("cat #{OVAL_CONFIG_BACKUP}", separated_results: true)
+  config = JSON.parse(output)
+  config['sources'].each_value { |family| family['content'].each_value { |urls| urls.replace('vulnerability' => '', 'patch' => '') } }
+  yield config['sources'] if block_given?
+  oval_inject(JSON.pretty_generate(config), OVAL_CONFIG_PATH)
+end
+
+# Serves an OVAL fixture and points the OVAL sources of the server at it. Each definition declares a CVE for a package
+# older than a fixed version, on the product of the host's CPE. The server fetches the fixture from localhost, which
+# never goes through the proxy (HttpClientAdapter#useProxyFor).
+#
+# @param definitions [Array<Hash>] One hash per definition, with the keys 'CVE', 'package' and 'fixed version'.
+# @param host [String] The SLES host whose rhnServer.cpe the fixture targets.
+def oval_use_fixture(definitions, host)
+  definitions.each do |definition|
+    missing = ['CVE', 'package', 'fixed version'] - definition.keys
+    raise ScriptError, "OVAL fixture definition #{definition} lacks #{missing.join(', ')}" unless missing.empty?
+  end
+  cpe, _count = oval_coverage(get_system_id(get_target(host)))
+  _cpe, _part, _vendor, product, version, update = cpe.split(':')
+  raise ScriptError, "#{host} has the CPE '#{cpe}', but the OVAL fixture only covers SLES" unless product == 'sles'
+
+  # The product derives the platform CPE from the 'sles-release is ==15.7' test of the fixture: 15.7 -> sles:15:sp7
+  release = update ? "#{version}.#{update.delete_prefix('sp')}" : version
+  template = File.read(File.join(File.dirname(__FILE__), '..', 'upload_files', 'oval-fixture.xml.erb'))
+  oval_inject(ERB.new(template).result_with_hash(definitions: definitions, cpe: cpe, release: release), OVAL_FIXTURE_PATH)
+  url = "http://localhost/pub/#{File.basename(OVAL_FIXTURE_PATH)}"
+  oval_write_sources { |sources| sources['SUSE_LINUX_ENTERPRISE_SERVER']['content'][version]['vulnerability'] = url }
+end
+
+# Enables or disables the use of OVAL data by the CVE audit, as documented: java.cve_audit.enable_oval_metadata in
+# /etc/rhn/rhn.conf, then a restart of Tomcat and Taskomatic. The default is enabled, so enabling removes the override.
+# Does nothing when the setting already has the requested value.
+#
+# @param enabled [Boolean] Whether the CVE audit must use OVAL data.
+def oval_set_metadata_audit(enabled)
+  server = get_target('server')
+  key = 'java.cve_audit.enable_oval_metadata'
+  disabled, _code = server.run("grep -c '^#{key}[[:space:]]*=[[:space:]]*false' /etc/rhn/rhn.conf", check_errors: false)
+  return if enabled == disabled.to_i.zero?
+
+  server.run("sed -i '/^#{key}/d' /etc/rhn/rhn.conf")
+  server.run("echo '#{key} = false' >> /etc/rhn/rhn.conf") unless enabled
+  server.run('systemctl restart tomcat taskomatic')
+  # Tomcat answers the login page once the web application and the API are up
+  repeat_until_timeout(timeout: 300, message: 'Tomcat did not come back after the restart') do
+    # Apache answers 502 or 503 until Tomcat is up, and redirects the login page once it is
+    code, = server.run("curl -ks -o /dev/null -w '%{http_code}' https://localhost/rhn/manager/login", check_errors: false)
+    break if code.strip.match?(/\A[23]\d\d\z/)
+
+    sleep 5
+  end
+end
+
+# Puts the packaged OVAL sources back and removes the fixture and its downloaded copy. Safe to call more than once.
+def oval_restore_sources
+  server = get_target('server')
+  server.run("test ! -f #{OVAL_CONFIG_BACKUP} || mv -f #{OVAL_CONFIG_BACKUP} #{OVAL_CONFIG_PATH}")
+  server.run("rm -f #{OVAL_FIXTURE_PATH} /var/cache/rhn/ovals/#{File.basename(OVAL_FIXTURE_PATH)}")
+end
+
+# Deletes the OVAL platforms no vulnerability row refers to. A sync deletes old vulnerability rows but never the
+# platforms, and a platform matching the CPE of a system makes the CVE audit consider that system covered by OVAL.
+def oval_delete_platforms_without_data
+  query = 'DELETE FROM suseOVALPlatform p WHERE NOT EXISTS (SELECT 1 FROM suseOVALPlatformVulnerable v WHERE v.platform_id = p.id)'
+  get_target('server').run("echo \"#{query}\" | spacewalk-sql -")
+end
+
+# Deletes every OVAL vulnerable package, vulnerability and platform row, children first. Used when a scenario of the
+# fixture feature fails, so that the clients are not left covered by OVAL data for the features that run next.
+def oval_delete_all_data
+  query = 'DELETE FROM suseOVALVulnerablePackage; DELETE FROM suseOVALPlatformVulnerable; DELETE FROM suseOVALPlatform'
+  get_target('server').run("echo \"#{query}\" | spacewalk-sql -")
+end
+
+# CPEs removed by oval_remove_cpe, by system ID, until oval_restore_cpes puts them back.
+$oval_removed_cpes = {}
+
+# Empties the CPE of a system, like a client registered before the CPE collection, and remembers it so that a failing
+# scenario cannot leave the system without CPE: no OVAL data matches such a system.
+#
+# @param system_id [Integer] The system ID in the server database.
+def oval_remove_cpe(system_id)
+  cpe, _count = oval_coverage(system_id)
+  $oval_removed_cpes[system_id.to_i] = cpe unless cpe.empty?
+  get_target('server').run("echo \"UPDATE rhnServer SET cpe = NULL WHERE id = #{system_id.to_i}\" | spacewalk-sql -")
+end
+
+# Puts back the CPEs removed by oval_remove_cpe that nothing collected again. Safe to call more than once.
+def oval_restore_cpes
+  $oval_removed_cpes.delete_if do |system_id, cpe|
+    query = "UPDATE rhnServer SET cpe = '#{cpe}' WHERE id = #{system_id} AND cpe IS NULL"
+    get_target('server').run("echo \"#{query}\" | spacewalk-sql -")
+    true
+  end
+end
+
+# Writes content into a world-readable file on the server: tomcat reads the OVAL sources too.
+#
+# @param content [String] The file content.
+# @param remote_file [String] The path of the file on the server.
+def oval_inject(content, remote_file)
+  file = generate_temp_file(File.basename(remote_file), content)
+  raise ScriptError, "Failed to copy #{remote_file} from the controller to the server" unless file_inject(get_target('server'), file.path, remote_file)
+
+  get_target('server').run("chmod 644 #{remote_file}")
+ensure
+  file&.close!
 end
 
 # Runs a single-value query (no double quotes in it) against the reportdb of a server.
