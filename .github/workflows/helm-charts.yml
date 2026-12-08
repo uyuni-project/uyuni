@@ -10,6 +10,7 @@ on:
     paths:
       - 'containers/proxy-helm/**'
       - 'containers/server-helm/**'
+      - '.github/workflows/helm-charts.yml'
 
 permissions:
   contents: read

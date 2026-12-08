@@ -17,6 +17,7 @@ on:
       - synchronize
     paths:
       - '**.py'
+      - '.github/workflows/python-checkstyle.yml'
 
 permissions:
   contents: read
