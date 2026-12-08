@@ -1,2 +1,2 @@
-- Validate the length of content lifecycle filter names, template
-  prefixes and values instead of failing with a server error
+- Validate the length of CLM filter names, template prefixes and
+  values instead of failing with a server error (bsc#1292395)
