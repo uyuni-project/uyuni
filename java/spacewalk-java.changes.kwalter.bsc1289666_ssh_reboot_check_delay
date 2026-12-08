@@ -1,0 +1,4 @@
+- Derive the SSH-push reboot completion check delay from
+  `java.reboot_delay` (plus a one minute margin) instead of a
+  hardcoded 4 minutes, so reboot latency is set in one place
+  (bsc#1289666)
