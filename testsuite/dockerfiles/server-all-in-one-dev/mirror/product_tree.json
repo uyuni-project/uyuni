@@ -252,52 +252,6 @@
         "url": "https://updates.suse.com/SUSE/Updates/SLE-Product-SLES/15-SP4-LTSS/x86_64/update/"
     },
     {
-        "channel_label": "sle-product-suse-manager-proxy-4.3-pool-x86_64",
-        "channel_name": "SLE-Product-SUSE-Manager-Proxy-4.3-Pool for x86_64",
-        "gpg_info": [],
-        "mandatory": true,
-        "parent_channel_label": null,
-        "parent_product_id": null,
-        "product_id": 2379,
-        "product_type": "base",
-        "recommended": false,
-        "release_stage": "released",
-        "repository_id": 5477,
-        "root_product_id": 2379,
-        "signed": false,
-        "tags": [
-            "Beta",
-            "OESTest",
-            "SUMA4.3",
-            "SUMA5.0"
-        ],
-        "update_tag": null,
-        "url": "https://updates.suse.com/SUSE/Products/SLE-Product-SUSE-Manager-Proxy/4.3/x86_64/product/"
-    },
-    {
-        "channel_label": "sle-product-suse-manager-proxy-4.3-updates-x86_64",
-        "channel_name": "SLE-Product-SUSE-Manager-Proxy-4.3-Updates for x86_64",
-        "gpg_info": [],
-        "mandatory": true,
-        "parent_channel_label": "sle-product-suse-manager-proxy-4.3-pool-x86_64",
-        "parent_product_id": null,
-        "product_id": 2379,
-        "product_type": "base",
-        "recommended": false,
-        "release_stage": "released",
-        "repository_id": 5475,
-        "root_product_id": 2379,
-        "signed": false,
-        "tags": [
-            "Beta",
-            "OESTest",
-            "SUMA4.3",
-            "SUMA5.0"
-        ],
-        "update_tag": null,
-        "url": "https://updates.suse.com/SUSE/Updates/SLE-Product-SUSE-Manager-Proxy/4.3/x86_64/update/"
-    },
-    {
         "channel_label": "sle-manager-tools15-updates-x86_64-sp4",
         "channel_name": "SLE-Manager-Tools15-Updates for x86_64 SP4",
         "gpg_info": [],
@@ -315,7 +269,6 @@
             "Beta",
             "OESTest",
             "SUMA4.2",
-            "SUMA4.3",
             "SUMA5.0"
         ],
         "update_tag": "SLE-Manager-Tools",
@@ -339,7 +292,6 @@
             "Beta",
             "OESTest",
             "SUMA4.2",
-            "SUMA4.3",
             "SUMA5.0"
         ],
         "update_tag": "SLE-Manager-Tools",
@@ -438,7 +390,6 @@
         "tags": [
             "Beta",
             "OESTest",
-            "SUMA4.3",
             "SUMA5.0",
             "Uyuni"
         ],
@@ -462,7 +413,6 @@
         "tags": [
             "Beta",
             "OESTest",
-            "SUMA4.3",
             "SUMA5.0",
             "Uyuni"
         ],
@@ -487,7 +437,6 @@
             "Beta",
             "OESTest",
             "SUMA4.2",
-            "SUMA4.3",
             "SUMA5.0"
         ],
         "update_tag": "SLE-Manager-Tools-For-Micro-5",
@@ -511,7 +460,6 @@
             "Beta",
             "OESTest",
             "SUMA4.2",
-            "SUMA4.3",
             "SUMA5.0"
         ],
         "update_tag": "SLE-Manager-Tools-For-Micro-5",
@@ -731,7 +679,6 @@
             "Beta",
             "OESTest",
             "SUMA4.2",
-            "SUMA4.3",
             "SUMA5.0"
         ],
         "update_tag": "SLE-Manager-Tools",
@@ -755,7 +702,6 @@
             "Beta",
             "OESTest",
             "SUMA4.2",
-            "SUMA4.3",
             "SUMA5.0"
         ],
         "update_tag": "SLE-Manager-Tools",
@@ -785,7 +731,6 @@
             "Beta",
             "OESTest",
             "SUMA4.2",
-            "SUMA4.3",
             "SUMA5.0"
         ],
         "update_tag": null,
@@ -815,7 +760,6 @@
             "Beta",
             "OESTest",
             "SUMA4.2",
-            "SUMA4.3",
             "SUMA5.0"
         ],
         "update_tag": null,
@@ -845,7 +789,6 @@
             "Beta",
             "OESTest",
             "SUMA4.2",
-            "SUMA4.3",
             "SUMA5.0"
         ],
         "update_tag": null,
@@ -875,7 +818,6 @@
             "Beta",
             "OESTest",
             "SUMA4.2",
-            "SUMA4.3",
             "SUMA5.0"
         ],
         "update_tag": null,
@@ -898,7 +840,6 @@
         "tags": [
             "Beta",
             "OESTest",
-            "SUMA4.3",
             "SUMA5.0"
         ],
         "update_tag": null,
@@ -921,7 +862,6 @@
         "tags": [
             "Beta",
             "OESTest",
-            "SUMA4.3",
             "SUMA5.0"
         ],
         "update_tag": null,
@@ -944,7 +884,6 @@
         "tags": [
             "Beta",
             "OESTest",
-            "SUMA4.3",
             "SUMA5.0"
         ],
         "update_tag": null,
@@ -968,7 +907,6 @@
             "Beta",
             "OESTest",
             "SUMA4.2",
-            "SUMA4.3",
             "SUMA5.0"
         ],
         "update_tag": null,
@@ -992,7 +930,6 @@
         "update_tag": null,
         "url": "http://localhost/pub/repositories/empty/"
     },
-
     {
         "channel_label": "sle-12-cloud-compute5-pool-x86_64",
         "channel_name": "SLE-12-Cloud-Compute5-Pool for x86_64",
