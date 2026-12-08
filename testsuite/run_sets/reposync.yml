@@ -24,5 +24,7 @@
 # Activation keys can only be created after products and channels are synced
 - features/reposync/srv_create_activationkey.feature
 - features/reposync/allcli_update_activationkeys.feature
+# Rocky Linux 10 and Ubuntu 24.04 products: only run in the reference environment job (tag @reference)
+- features/reposync/reference_srv_sync_products_extra.feature
 - features/reposync/srv_create_bootstrap_repositories.feature
 ## Channels and Product synchronization features END ###

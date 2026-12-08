@@ -100,6 +100,8 @@ IMMEDIATE_WAIT = ENV['IMMEDIATE_WAIT'] ? ENV['IMMEDIATE_WAIT'].to_i : 1
 $is_cloud_provider = ENV['PROVIDER'].match?(/aws|azure/)
 $is_gh_validation = ENV['PROVIDER'].include? 'podman'
 $is_containerized_server = %w[k3s podman rke2].include? ENV.fetch('CONTAINER_RUNTIME', '')
+# Reference environment job (a plain, long-lived deployment, not a test run)
+$is_reference = ENV.fetch('REFERENCE_ENV', '') == 'true'
 $is_rke2 = ENV.fetch('CONTAINER_RUNTIME', '').include? 'rke2'
 $is_transactional_server = host_transactional?('server')
 $is_using_build_image = ENV.fetch('IS_USING_BUILD_IMAGE', false)
@@ -1162,6 +1164,16 @@ end
 # skip tests if executed in containers for the GitHub validation
 Before('@skip_if_github_validation') do
   skip_this_scenario if $is_gh_validation
+end
+
+# do test only in the reference environment job
+Before('@reference') do
+  skip_this_scenario unless $is_reference
+end
+
+# skip tests in the reference environment job (long-lived server: keep its scheduled tasks enabled)
+Before('@skip_if_reference') do
+  skip_this_scenario if $is_reference
 end
 
 # skip tests if the server runs in a container
