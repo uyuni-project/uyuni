@@ -22,6 +22,8 @@ import TemplatesForm from "./templates";
 // Matches the name and value column sizes of the suseContentFilter table
 const FILTER_FIELD_MAX_LENGTH = 128;
 
+const isWithinMaxLength = (value: string) => value.length <= FILTER_FIELD_MAX_LENGTH;
+
 enum FilterBy {
   Type = "Type",
   Template = "Template",
@@ -41,6 +43,15 @@ const FilterForm = (props: Props) => {
 
   // If the filter type changes, resets the matcher filter
   const { editing, filter, onChange } = props;
+
+  // Only return a hint for too long values, so empty required fields keep the default "is required" hint
+  const maxLengthHint = (name: string) => {
+    const value = (filter as Record<string, unknown>)[name];
+    return typeof value === "string" && !isWithinMaxLength(value)
+      ? t("Must not exceed {max} characters.", { max: FILTER_FIELD_MAX_LENGTH })
+      : undefined;
+  };
+
   useEffect(() => {
     if (!editing) {
       onChange(
@@ -114,7 +125,8 @@ const FilterForm = (props: Props) => {
           <Text
             key="filter_name"
             name="filter_name"
-            maxLength={FILTER_FIELD_MAX_LENGTH}
+            validators={isWithinMaxLength}
+            invalidHint={maxLengthHint("filter_name")}
             label={t("Filter Name")}
             labelClass="col-md-3"
             divClass="col-md-8"
@@ -125,7 +137,8 @@ const FilterForm = (props: Props) => {
           <Text
             key="labelPrefix"
             name="labelPrefix"
-            maxLength={FILTER_FIELD_MAX_LENGTH}
+            validators={isWithinMaxLength}
+            invalidHint={maxLengthHint("labelPrefix")}
             label={t("Prefix")}
             labelClass="col-md-3"
             divClass="col-md-8"
@@ -165,8 +178,9 @@ const FilterForm = (props: Props) => {
 
             {clmFilterOptions.NAME.key === filterType && (
               <Text
-                maxLength={FILTER_FIELD_MAX_LENGTH}
                 name={clmFilterOptions.NAME.key}
+                validators={isWithinMaxLength}
+                invalidHint={maxLengthHint(clmFilterOptions.NAME.key)}
                 label={t("Package Name")}
                 labelClass="col-md-3"
                 divClass="col-md-8"
@@ -195,8 +209,9 @@ const FilterForm = (props: Props) => {
 
             {clmFilterOptions.ADVISORY_NAME.key === filterType && (
               <Text
-                maxLength={FILTER_FIELD_MAX_LENGTH}
                 name={clmFilterOptions.ADVISORY_NAME.key}
+                validators={isWithinMaxLength}
+                invalidHint={maxLengthHint(clmFilterOptions.ADVISORY_NAME.key)}
                 label={t("Advisory name")}
                 labelClass="col-md-3"
                 divClass="col-md-8"
@@ -256,8 +271,9 @@ const FilterForm = (props: Props) => {
 
             {clmFilterOptions.SYNOPSIS.key === filterType && (
               <Text
-                maxLength={FILTER_FIELD_MAX_LENGTH}
                 name={clmFilterOptions.SYNOPSIS.key}
+                validators={isWithinMaxLength}
+                invalidHint={maxLengthHint(clmFilterOptions.SYNOPSIS.key)}
                 label={t("Synopsis")}
                 labelClass="col-md-3"
                 divClass="col-md-8"
@@ -283,8 +299,9 @@ const FilterForm = (props: Props) => {
 
             {clmFilterOptions.PACKAGE_NAME.key === filterType && (
               <Text
-                maxLength={FILTER_FIELD_MAX_LENGTH}
                 name={clmFilterOptions.PACKAGE_NAME.key}
+                validators={isWithinMaxLength}
+                invalidHint={maxLengthHint(clmFilterOptions.PACKAGE_NAME.key)}
                 label={t("Package Name")}
                 labelClass="col-md-3"
                 divClass="col-md-8"
@@ -294,8 +311,9 @@ const FilterForm = (props: Props) => {
 
             {clmFilterOptions.PACKAGE_PROVIDES_NAME.key === filterType && (
               <Text
-                maxLength={FILTER_FIELD_MAX_LENGTH}
                 name={clmFilterOptions.PACKAGE_PROVIDES_NAME.key}
+                validators={isWithinMaxLength}
+                invalidHint={maxLengthHint(clmFilterOptions.PACKAGE_PROVIDES_NAME.key)}
                 label={t("Package Provides Name")}
                 labelClass="col-md-3"
                 divClass="col-md-8"
@@ -305,8 +323,9 @@ const FilterForm = (props: Props) => {
 
             {clmFilterOptions.PROVIDES_NAME.key === filterType && (
               <Text
-                maxLength={FILTER_FIELD_MAX_LENGTH}
                 name={clmFilterOptions.PROVIDES_NAME.key}
+                validators={isWithinMaxLength}
+                invalidHint={maxLengthHint(clmFilterOptions.PROVIDES_NAME.key)}
                 label={t("Provides Name")}
                 labelClass="col-md-3"
                 divClass="col-md-8"
@@ -318,8 +337,9 @@ const FilterForm = (props: Props) => {
 
             {clmFilterOptions.PTF_NUMBER.key === filterType && (
               <Text
-                maxLength={FILTER_FIELD_MAX_LENGTH}
                 name={clmFilterOptions.PTF_NUMBER.key}
+                validators={isWithinMaxLength}
+                invalidHint={maxLengthHint(clmFilterOptions.PTF_NUMBER.key)}
                 label={t("Number")}
                 labelClass="col-md-3"
                 divClass="col-md-8"
@@ -329,8 +349,9 @@ const FilterForm = (props: Props) => {
 
             {clmFilterOptions.PTF_PACKAGE_NAME.key === filterType && (
               <Text
-                maxLength={FILTER_FIELD_MAX_LENGTH}
                 name={clmFilterOptions.PTF_PACKAGE_NAME.key}
+                validators={isWithinMaxLength}
+                invalidHint={maxLengthHint(clmFilterOptions.PTF_PACKAGE_NAME.key)}
                 label={t("Package Name")}
                 labelClass="col-md-3"
                 divClass="col-md-8"
