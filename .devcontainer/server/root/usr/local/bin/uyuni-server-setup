@@ -1,0 +1,116 @@
+#!/bin/bash
+
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Runs once after the container is created (postCreateCommand), and by hand to
+# retry: prepares the Maven and npm dependencies of the workspace, installs the
+# stable Uyuni server with mgradm and deploys the workspace on it. Failures are
+# reported, not fatal, so that the container can be used anyway.
+#
+# Usage: uyuni-server-setup [all|server|dependencies] [workspace]
+#
+# UYUNI_SERVER_DEPLOY=false keeps the stable release, without the workspace.
+
+steps=${1:-all}
+workspace=${2:-/workspaces/uyuni}
+me=$(basename "$0")
+log="$HOME/.cache/uyuni-server-setup.log"
+mkdir --parents "$(dirname "$log")"
+exec > >(tee --append "$log") 2>&1
+
+warn() { echo "WARNING: $*"; }
+
+wait_for_systemd() {
+    if [ ! -d /run/systemd/system ]; then
+        warn "systemd is not running: the server needs it as PID 1, as docker-compose.yml starts it"
+        return 1
+    fi
+    local state
+    state=$(sudo timeout 300 systemctl is-system-running --wait 2>/dev/null)
+    case "$state" in
+        running | degraded) ;;
+        *) warn "systemd is ${state:-not answering} after 5 minutes, trying anyway" ;;
+    esac
+}
+
+install_server() {
+    if sudo systemctl is-active --quiet uyuni-server.service; then
+        echo "The Uyuni server is running."
+        return 0
+    fi
+    if sudo systemctl cat uyuni-server.service >/dev/null 2>&1; then
+        warn "The Uyuni server is installed but not running: start it with" \
+            "'sudo systemctl start uyuni-server', or remove it with" \
+            "'sudo mgradm uninstall --force --purge-volumes' and run $me server again"
+        return 1
+    fi
+    # The volume of /var/lib/containers keeps the images across rebuilds, and
+    # the rest of the previous server, which mgradm would refuse
+    echo "Removing what a previous server left in /var/lib/containers..."
+    sudo podman rm --all --force >/dev/null
+    sudo podman volume rm --all --force >/dev/null
+    sudo podman secret rm --all >/dev/null 2>&1
+    local fqdn
+    fqdn=$(hostname --fqdn 2>/dev/null || hostname)
+    echo "Installing the Uyuni server $fqdn, this takes several minutes..."
+    if ! sudo mgradm install podman --config /etc/uyuni-tools/uyuni-tools.yaml "$fqdn" </dev/null; then
+        warn "mgradm install failed, see above; run $me server again to retry"
+        return 1
+    fi
+}
+
+wait_for_web_ui() {
+    echo "Waiting for the web UI..."
+    for _ in $(seq 120); do
+        if mgrctl exec -- curl -kfs -o /dev/null https://localhost/rhn/Login.do >/dev/null 2>&1; then
+            echo "The Uyuni server is ready: https://localhost, user admin, password admin"
+            return 0
+        fi
+        sleep 5
+    done
+    warn "The web UI does not answer after 10 minutes: check 'mgrctl exec -- journalctl -u tomcat'"
+    return 1
+}
+
+deploy_workspace() {
+    if [ "${UYUNI_SERVER_DEPLOY:-}" = false ]; then
+        echo "Not deploying the workspace (UYUNI_SERVER_DEPLOY=false)."
+        return 0
+    fi
+    echo "Deploying the workspace on the server, this takes several minutes..."
+    if ! "$workspace/java/scripts/maven/deploy.sh" all --mode container -R -r </dev/null; then
+        warn "The deploy failed, see above; run it again: java/scripts/maven/deploy.sh all --mode container -R -r"
+        return 1
+    fi
+}
+
+prepare_dependencies() {
+    local marker="$HOME/.cache/uyuni-server-setup/dependencies-ready"
+    if [ -e "$marker" ]; then
+        return 0
+    fi
+    echo "Preparing the Maven and npm dependencies..."
+    if /usr/local/lib/uyuni/initialize.sh "$workspace"; then
+        mkdir --parents "$(dirname "$marker")"
+        touch "$marker"
+    else
+        warn "Preparing the dependencies failed, run $me dependencies again"
+    fi
+}
+
+case "$steps" in
+    all | server | dependencies) ;;
+    *)
+        echo "Usage: $me [all|server|dependencies] [workspace]" >&2
+        exit 1
+        ;;
+esac
+if [ "$steps" != server ]; then
+    prepare_dependencies
+fi
+if [ "$steps" != dependencies ]; then
+    wait_for_systemd && install_server && wait_for_web_ui && deploy_workspace
+fi
+exit 0

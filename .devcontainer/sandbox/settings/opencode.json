@@ -1,0 +1,41 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "amazon-bedrock/claude-sonnet",
+  "providers": {
+    "amazon-bedrock": {
+      "settings": {
+        "profile": "bedrock",
+        "region": "eu-central-1"
+      },
+      "models": {
+        "claude-sonnet": {
+          "modelID": "eu.anthropic.claude-sonnet-5-5",
+          "name": "Claude Sonnet (Bedrock)"
+        }
+      }
+    }
+  },
+  "policies": [
+    {
+      "action": "provider.use",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "provider.use",
+      "resource": "amazon-bedrock",
+      "effect": "allow"
+    }
+  ],
+  "permissions": [
+    {
+      "action": "*",
+      "resource": "*",
+      "effect": "allow"
+    }
+  ],
+  "instructions": [
+    "/usr/local/share/sandbox/SANDBOX.md"
+  ],
+  "update": "disable"
+}

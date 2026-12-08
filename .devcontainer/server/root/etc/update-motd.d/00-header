@@ -1,0 +1,81 @@
+#!/bin/bash
+
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# ---------------------------------------------------------------------
+# DYNAMIC CONFIGURATION
+# ---------------------------------------------------------------------
+
+# Detect if running in GitHub Codespaces
+if [[ $CODESPACES == "true" ]]; then
+  # Web/Debug Ports (Exposed via Public URL)
+  EPHEMERAL_UI_URL="https://${CODESPACE_NAME}-443.app.github.dev"
+
+  # Debug ports on the Ephemeral Server
+  TASKOMATIC_DEBUG_URL="https://${CODESPACE_NAME}-8001.app.github.dev"
+  SEARCH_DEBUG_URL="https://${CODESPACE_NAME}-8002.app.github.dev"
+  TOMCAT_DEBUG_URL="https://${CODESPACE_NAME}-8003.app.github.dev"
+else
+  # Local Docker Environment
+  EPHEMERAL_UI_URL="https://localhost"
+
+  TASKOMATIC_DEBUG_URL="http://localhost:8001"
+  SEARCH_DEBUG_URL="http://localhost:8002"
+  TOMCAT_DEBUG_URL="http://localhost:8003"
+fi
+
+if sudo -n systemctl is-active --quiet uyuni-server.service 2>/dev/null; then
+  SERVER_STATUS="running"
+else
+  SERVER_STATUS="not running (installed at the first start, see ~/.cache/uyuni-server-setup.log)"
+fi
+
+# ---------------------------------------------------------------------
+# VISUAL STYLING
+# ---------------------------------------------------------------------
+CYAN='\e[33;0;36m'
+YELLOW='\e[33;1;93m'
+PINK='\e[38;5;198m'
+GREEN='\e[32m'
+RESET='\e[0m'
+
+# ---------------------------------------------------------------------
+# MESSAGE OUTPUT
+# ---------------------------------------------------------------------
+
+printf "\n"
+printf "${CYAN}Welcome to the Integrated Uyuni Development Environment!${RESET}\n"
+printf "\n"
+
+printf "${YELLOW}📦 Uyuni Server (stable release):${RESET}\n"
+printf "   * Status:             ${GREEN}${SERVER_STATUS}${RESET}\n"
+printf "   * Retry the install:  ${PINK}uyuni-server-setup server${RESET}\n"
+printf "   * Web UI:             ${PINK}${EPHEMERAL_UI_URL}${RESET} (admin / admin)\n"
+printf "\n"
+printf "   ${YELLOW}Debug Endpoints:${RESET}\n"
+printf "   * Taskomatic:         ${PINK}${TASKOMATIC_DEBUG_URL}${RESET}\n"
+printf "   * Search Server:      ${PINK}${SEARCH_DEBUG_URL}${RESET}\n"
+printf "   * Tomcat:             ${PINK}${TOMCAT_DEBUG_URL}${RESET}\n"
+printf "\n"
+
+printf "${YELLOW}🚀 Deploy the checkout on the server:${RESET}\n"
+printf "   * Java, frontend, Salt: ${PINK}java/scripts/maven/deploy.sh all --mode container -R -r${RESET}\n"
+printf "     (or backend, frontend, salt; -R builds first, -r restarts Tomcat and Taskomatic)\n"
+printf "   * Other parts:        the deploy-to-server skill (.agents/skills/deploy-to-server)\n"
+printf "\n"
+
+printf "${YELLOW}🗄️  Unit Test Database (Postgres):${RESET}\n"
+printf "   * Internal Host:      ${GREEN}db${RESET}   (Use this in the Java tests)\n"
+printf "   * Internal Port:      ${GREEN}5432${RESET}\n"
+printf "   * External Access:    forwarded by VS Code (PORTS tab)\n"
+printf "   * JDBC String:        ${PINK}jdbc:postgresql://db:5432/susemanager${RESET}\n"
+printf "\n"
+
+printf "${YELLOW}🛠️  Build & Test Commands (Maven):${RESET}\n"
+printf "   * Prepare (once):     ${PINK}uyuni-server-setup dependencies${RESET} (done at the first start)\n"
+printf "   * Build:              ${PINK}mvn -f java package${RESET}\n"
+printf "   * Run Unit Tests:     ${PINK}mvn -f java/core test -DskipTests=false -Dtest=<TestClass>${RESET}\n"
+printf "     Test database setup: .devcontainer/server/README.md\n"
+printf "\n"
