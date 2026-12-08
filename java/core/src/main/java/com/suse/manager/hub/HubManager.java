@@ -1214,16 +1214,18 @@ public class HubManager {
     }
 
     /**
-     * List all peripheral servers with their system IDs and root CA
+     * List the peripheral servers with their system IDs and root CA.
+     * Satellite administrators get all of them, other users only get the ones whose system is available to them.
      * @param user the user
      * @return a list of maps containing fqdn, id and root_ca
      */
     public List<Map<String, Object>> listPeripheralServers(User user) {
-        ensureSatAdmin(user);
+        boolean seesAll = user.hasRole(RoleFactory.SAT_ADMIN);
         List<IssPeripheral> peripherals = hubFactory.listPeripherals();
         List<Map<String, Object>> result = new ArrayList<>();
         for (IssPeripheral peripheral : peripherals) {
-            Optional<Server> server = ServerFactory.findByFqdn(peripheral.getFqdn());
+            Optional<Server> server = ServerFactory.findByFqdn(peripheral.getFqdn())
+                    .filter(s -> seesAll || SystemManager.isAvailableToUser(user, s.getId()));
             server.ifPresent(s -> {
                 Map<String, Object> details = new HashMap<>();
                 details.put("fqdn", peripheral.getFqdn());
