@@ -161,7 +161,7 @@ Requires:       %{apache_commons_compress}
 Requires:       %{apache_commons_digester}
 Requires:       %{apache_commons_discovery}
 Requires:       google-gson
-Requires:       /sbin/unix2_chkpwd
+Requires:       /usr/sbin/unix2_chkpwd
 Requires:       angus-activation
 Requires:       angus-mail-core
 
@@ -348,7 +348,7 @@ Conflicts:      quartz < 2.0
 Summary:        Java version of taskomatic
 # FIXME: use correct group or remove it, see "https://en.opensuse.org/openSUSE:Package_group_guidelines"
 Group:          Applications/Internet
-Requires:       /sbin/unix2_chkpwd
+Requires:       /usr/sbin/unix2_chkpwd
 
 Requires:       apache-commons-cli
 Requires:       apache-commons-codec
