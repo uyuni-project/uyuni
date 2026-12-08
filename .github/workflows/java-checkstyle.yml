@@ -57,9 +57,12 @@ jobs:
       run: tar cf java-build.tar.gz java/build java/lib
 
     - name: Save PR data to file
+      env:
+        PR_NUMBER: ${{ github.event.number }}
+        PR_BASE: ${{ github.event.pull_request.base.ref }}
       run: |
-        echo "PR_NUMBER=${{ github.event.number }}" >>pr_data
-        echo "PR_BASE=${{ github.event.pull_request.base.ref }}" >>pr_data
+        echo "PR_NUMBER=${PR_NUMBER}" >>pr_data
+        echo "PR_BASE=${PR_BASE}" >>pr_data
 
     - name: Archive Java build artifacts
       uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 #v5.0.0
