@@ -30,6 +30,7 @@ import com.redhat.rhn.domain.contentmgmt.FilterCriteria;
 import com.redhat.rhn.domain.contentmgmt.FilterCriteria.Matcher;
 import com.redhat.rhn.domain.contentmgmt.modulemd.ModulemdApi;
 import com.redhat.rhn.domain.contentmgmt.modulemd.ModulemdApiException;
+import com.redhat.rhn.domain.contentmgmt.validation.ContentPropertiesValidator;
 import com.redhat.rhn.domain.rhnpackage.PackageEvr;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.manager.EntityExistsException;
@@ -134,8 +135,11 @@ public class FilterTemplateManager {
     }
 
     private static void ensureNoFiltersExist(Collection<String> filterNames, String prefix, User user) {
-        filterNames.forEach(name -> ContentManager.lookupFilterByNameAndOrg(prefix + name, user).ifPresent(cp -> {
-            throw new EntityExistsException(cp);
-        }));
+        filterNames.forEach(name -> {
+            ContentPropertiesValidator.validateFilterProperties(prefix + name, null);
+            ContentManager.lookupFilterByNameAndOrg(prefix + name, user).ifPresent(cp -> {
+                throw new EntityExistsException(cp);
+            });
+        });
     }
 }

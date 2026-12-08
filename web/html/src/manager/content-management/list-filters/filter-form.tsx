@@ -19,6 +19,9 @@ import { FilterFormType } from "../shared/type/filter.type";
 import AppStreamsForm from "./appstreams/appstreams";
 import TemplatesForm from "./templates";
 
+// Matches the name and value column sizes of the suseContentFilter table
+const FILTER_FIELD_MAX_LENGTH = 128;
+
 enum FilterBy {
   Type = "Type",
   Template = "Template",
@@ -111,6 +114,7 @@ const FilterForm = (props: Props) => {
           <Text
             key="filter_name"
             name="filter_name"
+            maxLength={FILTER_FIELD_MAX_LENGTH}
             label={t("Filter Name")}
             labelClass="col-md-3"
             divClass="col-md-8"
@@ -121,6 +125,7 @@ const FilterForm = (props: Props) => {
           <Text
             key="labelPrefix"
             name="labelPrefix"
+            maxLength={FILTER_FIELD_MAX_LENGTH}
             label={t("Prefix")}
             labelClass="col-md-3"
             divClass="col-md-8"
@@ -160,6 +165,7 @@ const FilterForm = (props: Props) => {
 
             {clmFilterOptions.NAME.key === filterType && (
               <Text
+                maxLength={FILTER_FIELD_MAX_LENGTH}
                 name={clmFilterOptions.NAME.key}
                 label={t("Package Name")}
                 labelClass="col-md-3"
@@ -189,6 +195,7 @@ const FilterForm = (props: Props) => {
 
             {clmFilterOptions.ADVISORY_NAME.key === filterType && (
               <Text
+                maxLength={FILTER_FIELD_MAX_LENGTH}
                 name={clmFilterOptions.ADVISORY_NAME.key}
                 label={t("Advisory name")}
                 labelClass="col-md-3"
@@ -249,6 +256,7 @@ const FilterForm = (props: Props) => {
 
             {clmFilterOptions.SYNOPSIS.key === filterType && (
               <Text
+                maxLength={FILTER_FIELD_MAX_LENGTH}
                 name={clmFilterOptions.SYNOPSIS.key}
                 label={t("Synopsis")}
                 labelClass="col-md-3"
@@ -275,6 +283,7 @@ const FilterForm = (props: Props) => {
 
             {clmFilterOptions.PACKAGE_NAME.key === filterType && (
               <Text
+                maxLength={FILTER_FIELD_MAX_LENGTH}
                 name={clmFilterOptions.PACKAGE_NAME.key}
                 label={t("Package Name")}
                 labelClass="col-md-3"
@@ -285,6 +294,7 @@ const FilterForm = (props: Props) => {
 
             {clmFilterOptions.PACKAGE_PROVIDES_NAME.key === filterType && (
               <Text
+                maxLength={FILTER_FIELD_MAX_LENGTH}
                 name={clmFilterOptions.PACKAGE_PROVIDES_NAME.key}
                 label={t("Package Provides Name")}
                 labelClass="col-md-3"
@@ -295,6 +305,7 @@ const FilterForm = (props: Props) => {
 
             {clmFilterOptions.PROVIDES_NAME.key === filterType && (
               <Text
+                maxLength={FILTER_FIELD_MAX_LENGTH}
                 name={clmFilterOptions.PROVIDES_NAME.key}
                 label={t("Provides Name")}
                 labelClass="col-md-3"
@@ -307,6 +318,7 @@ const FilterForm = (props: Props) => {
 
             {clmFilterOptions.PTF_NUMBER.key === filterType && (
               <Text
+                maxLength={FILTER_FIELD_MAX_LENGTH}
                 name={clmFilterOptions.PTF_NUMBER.key}
                 label={t("Number")}
                 labelClass="col-md-3"
@@ -317,6 +329,7 @@ const FilterForm = (props: Props) => {
 
             {clmFilterOptions.PTF_PACKAGE_NAME.key === filterType && (
               <Text
+                maxLength={FILTER_FIELD_MAX_LENGTH}
                 name={clmFilterOptions.PTF_PACKAGE_NAME.key}
                 label={t("Package Name")}
                 labelClass="col-md-3"

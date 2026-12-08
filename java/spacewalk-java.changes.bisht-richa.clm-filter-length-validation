@@ -1,0 +1,2 @@
+- Validate the length of content lifecycle filter names, template
+  prefixes and values instead of failing with a server error
