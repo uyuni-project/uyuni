@@ -13,6 +13,7 @@ on:
   pull_request:
     paths:
       - 'containers/*-image/**/*.sh'
+      - '.github/workflows/check_entrypoint_scripts.yml'
 
 permissions:
   contents: read
