@@ -294,7 +294,7 @@ class RecurringActionsEdit extends Component<Props, State> {
     const panelIcon = isClm ? "spacewalk-icon-lifecycle" : "spacewalk-icon-salt";
 
     const buttons = [
-      <div className="btn-group pull-right" key="buttons-right">
+      <div key="buttons-right">
         {!isClm && (
           <Toggler
             text={t("Test mode")}
@@ -318,6 +318,7 @@ class RecurringActionsEdit extends Component<Props, State> {
         />
       </div>,
     ];
+
     const buttonsLeft = [
       <div className="btn-group pull-left" key="buttons-left">
         <Button

@@ -8,8 +8,8 @@ import { useEffect, useRef, useState } from "react";
 
 import { AsyncButton } from "components/buttons";
 import { ActionConfirm } from "components/dialog/ActionConfirm";
-import { IconTag } from "components/icontag";
 import { DEPRECATED_Select, Form, Radio } from "components/input";
+import { TopPanel } from "components/panels/TopPanel";
 import { Column } from "components/table/Column";
 import { SearchField } from "components/table/SearchField";
 import { Table, TableRef } from "components/table/Table";
@@ -88,20 +88,12 @@ export function PackageList(props: Props) {
   ].concat(channels);
 
   return (
-    <>
+    <TopPanel
+      title={t("Package Management")}
+      iconType="header-package"
+      helpUrl={`/reference/software/manage-packages.html`}
+    >
       <MessagesContainer />
-      <h1>
-        <IconTag type="header-package" />
-        {t(" Package Management ")}
-        <a
-          href={`/docs/${props.docsLocale}/reference/software/manage-packages.html`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <IconTag type="header-help" />
-        </a>
-      </h1>
-
       <Form model={formModel} onChange={(model: object) => setFormModel({ ...model })}>
         <DEPRECATED_Select
           name="channel"
@@ -181,6 +173,6 @@ export function PackageList(props: Props) {
           />
         </Table>
       )}
-    </>
+    </TopPanel>
   );
 }
