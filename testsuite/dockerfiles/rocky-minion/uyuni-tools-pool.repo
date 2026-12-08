@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 
 [tools_pool_repo]
-baseurl=http://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Stable:/EL8-Uyuni-Client-Tools/EL_8/
+baseurl=http://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Stable:/EL10-Uyuni-Client-Tools/EL_10/
 enabled=1
 gpgcheck=0
 name=tools_pool_repo
