@@ -581,3 +581,10 @@ volumes:
     # volumes.squid.selector -- selector to set to the volume claim to bind to a volume
     selector:
 
+# @schema
+# type: "boolean"
+# default: "false"
+# @schema
+# skipPreFlight -- Skip pre-flight validation checks (useful with
+# helm template or --dry-run when the cluster cannot be queried).
+skipPreFlight: false

@@ -552,6 +552,12 @@
       "required": [],
       "title": "services"
     },
+    "skipPreFlight": {
+      "default": "false",
+      "description": "Skip pre-flight validation checks (useful with helm template or --dry-run when the cluster cannot be queried).",
+      "title": "skipPreFlight",
+      "type": "boolean"
+    },
     "squid": {
       "additionalProperties": false,
       "description": "Squid server configuration",

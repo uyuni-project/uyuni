@@ -474,6 +474,7 @@ kubectl -n uyuni-proxy logs deploy/uyuni-proxy -c httpd --tail=20
 | `volumes.squid.annotations` | string | `nil` | annotations to set to the volume claim |
 | `volumes.squid.volumeName` | string | `nil` | name of the volume to force binding the claim to |
 | `volumes.squid.selector` | string | `nil` | selector to set to the volume claim to bind to a volume |
+| `skipPreFlight` | bool | `false` | Skip pre-flight validation checks (useful with helm template or --dry-run when the cluster cannot be queried). |
 
 ## Usage
 

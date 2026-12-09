@@ -3,6 +3,10 @@
 # SPDX-License-Identifier: MIT
 
 {{- $server := .Values.server | default (dict) -}}
+{{- $services := .Values.services | default (dict) -}}
+{{- $servicesType := $services.type | default "ClusterIP" -}}
+{{- $servicesSalt := $services.salt | default (dict) -}}
+{{- $saltPorts := $servicesSalt.ports | default (dict) -}}
 {{- $mirror := $server.mirror | default (dict) }}
 apiVersion: apps/v1
 kind: Deployment
@@ -37,11 +41,11 @@ spec:
         - name: MIRROR_PATH
           value: /mirror
 {{- end }}
-{{- $saltNodePort := eq (default .Values.services.type .Values.services.salt.type) "NodePort" }}
+{{- $saltNodePort := eq (default $servicesType $servicesSalt.type) "NodePort" }}
         - name: MANAGER_SALT_PUBLISH_PORT
-          value: "{{ if $saltNodePort }}{{ .Values.services.salt.ports.publish }}{{ end }}"
+          value: "{{ if $saltNodePort }}{{ $saltPorts.publish }}{{ end }}"
         - name: MANAGER_SALT_REQUEST_PORT
-          value: "{{ if $saltNodePort }}{{ .Values.services.salt.ports.request }}{{ end }}"
+          value: "{{ if $saltNodePort }}{{ $saltPorts.request }}{{ end }}"
         - name: ADMIN_USER
           valueFrom:
             secretKeyRef:

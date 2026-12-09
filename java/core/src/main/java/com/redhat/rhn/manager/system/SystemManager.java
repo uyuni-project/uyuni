@@ -2153,7 +2153,7 @@ public class SystemManager extends BaseManager {
     }
 
     /**
-     * Store the Salt ports a proxy is exposed on and, if they changed, regenerate the pillar of the minions
+     * Store the Salt ports a proxy is exposing and, if they changed, regenerate the pillar of the minions
      * directly connected to it so they get the new ports on their next state apply.
      *
      * @param proxy the proxy system

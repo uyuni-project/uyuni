@@ -7,20 +7,20 @@
 # pylint: disable=invalid-name,inconsistent-quotes
 """Configure script for Uyuni proxy httpd container."""
 
+import json
 import logging
 import os
-import subprocess
 import re
-import yaml
 import socket
 import ssl
+import subprocess
 import sys
 import urllib.request
-import json
 import xmlrpc.client
-
 from pathlib import Path
 from typing import Tuple
+
+import yaml
 
 config_path = "/etc/uyuni/"
 
@@ -114,7 +114,7 @@ def get_server_version(fqdn):
 
 def report_salt_ports(fqdn):
     """
-    Reports the Salt ports the proxy is exposed on to the server, if defined.
+    Reports the Salt ports the proxy is exposing to the server, if defined.
 
     The MANAGER_SALT_PUBLISH_PORT and MANAGER_SALT_REQUEST_PORT environment variables
     contain the exposed ports, for example the Kubernetes NodePorts. Empty values stand
