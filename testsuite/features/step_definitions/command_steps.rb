@@ -741,17 +741,16 @@ When(/^I execute spacewalk-debug on the server$/) do
 end
 
 When(/^I extract the log files from all our active nodes$/) do
-  ENV_VAR_BY_HOST.each do |host, _env_var|
-    get_target(host)
-  rescue StandardError
-    # Catch exceptions silently
-  end
-  $node_by_host.each do |host, node|
-    next if node.nil? || %w[salt_migration_minion localhost *-ctl].include?(host)
-
+  # Only the declared hosts, one alias per machine (e.g. hub is server, peripheral1 is server2)
+  hosts = ENV_VAR_BY_HOST.keys - %w[localhost salt_migration_minion]
+  hosts = hosts.select { |host| ENV.key?(ENV_VAR_BY_HOST[host]) }.uniq { |host| ENV.fetch(ENV_VAR_BY_HOST[host]) }
+  hosts.each do |host|
+    node = get_target(host)
     $stdout.puts "Host: #{host}"
     $stdout.puts "Node: #{node.full_hostname}"
     extract_logs_from_node(node, host)
+  rescue StandardError, ScriptError => e
+    $stdout.puts "⚠️ WARN: Skipping log extraction for host #{host}: #{e.message}"
   end
 end
 

@@ -700,10 +700,11 @@ end
 # @raise [ScriptError] if the download of the log archive fails.
 def extract_logs_from_node(node, host)
   begin
-    os_family = node.os_family
-    if os_family.match?(/^opensuse/) && !$is_gh_validation && !transactional_system?(host)
+    os_family = node.os_family.to_s
+    transactional = !os_family.empty? && transactional_system?(host)
+    if os_family.match?(/^opensuse/) && !$is_gh_validation && !transactional
       node.run('zypper --non-interactive install tar')
-    elsif transactional_system?(host)
+    elsif transactional
       node.run('transactional-update --continue -n pkg install tar')
     end
     node.run('journalctl > /var/log/messages', check_errors: false)
@@ -714,8 +715,8 @@ def extract_logs_from_node(node, host)
     raise ScriptError, 'Download log archive failed' unless success
   rescue Errno::ECONNRESET
     $stdout.puts "⚠️ WARN: Skipping log extraction for node #{host} due to connection reset."
-  rescue RuntimeError, ScriptError => e
-    $stdout.puts e.message
+  rescue StandardError, ScriptError => e
+    $stdout.puts "⚠️ WARN: Log extraction failed for node #{host}: #{e.message}"
   end
 end
 
