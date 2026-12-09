@@ -249,6 +249,21 @@ When(/^I wait (?:at most (\d+) seconds )?until the registration states are appli
   )
 end
 
+# The wait above uses a baseline stored before the reboot, so it can return on an older, already completed refresh.
+# The minion start then schedules a new Package List Refresh, which must finish before the next action reboots the host
+# (build #148: action 154 failed with 'Minion is down' because the next action rebooted).
+When(/^I activate the registration states of the transactional host "([^"]*)"$/) do |host|
+  steps %(
+    When I wait at most 600 seconds until "#{host}" is registered and its refreshes are completed
+    And I wait until I see "There is a pending transaction for this system, please reboot it to activate the changes." text, refreshing the page
+    And I wait until no Salt job is running on "#{host}"
+    And I reboot the "#{host}" host through SSH, waiting until it comes back
+    And I wait until the registration states are applied on "#{host}"
+    Given I am on the Systems overview page of this "#{host}"
+    When I wait at most 600 seconds until event "Package List Refresh" is completed
+  )
+end
+
 Then(/^I should see "([^"]*)" via spacecmd$/) do |host|
   command = 'spacecmd -u admin -p admin system_list'
   system_name = get_system_name(host)
