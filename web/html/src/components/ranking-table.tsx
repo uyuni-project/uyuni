@@ -107,12 +107,13 @@ class RankingTable extends Component<RankingTableProps, RankingTableState> {
           : a.position - b.position
     );
 
-    return sortedItems.map((i) => {
+    return sortedItems.map((i, index) => {
       // TODO: Provide a callback as prop for optional mapping and generify this default implementation
       const icon = channelIcon(i);
       return (
         <div className="list-group-item" key={i.label} data-id={i.label}>
           <i className="fa fa-sort" />
+          <span className="rank-number">{index + 1}</span>
           {icon}
           {i.name} ({i.label})
         </div>
