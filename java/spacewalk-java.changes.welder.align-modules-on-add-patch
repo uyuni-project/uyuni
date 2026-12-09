@@ -1,0 +1,2 @@
+- Align module metadata of modular cloned channels when
+  adding patches to them (bsc#1290968)

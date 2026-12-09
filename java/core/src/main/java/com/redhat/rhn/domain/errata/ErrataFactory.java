@@ -264,6 +264,7 @@ public class ErrataFactory extends HibernateFactory {
             addErrataPackagesToChannel(errata, chan, user, packagesToPush);
             toReturn.add(errata);
         }
+        ChannelFactory.alignModulesWithOriginal(chan);
         if (performPostActions) {
             ChannelManager.refreshWithNewestPackages(chan, "java::addErrataPackagesToChannel");
         }
@@ -283,6 +284,7 @@ public class ErrataFactory extends HibernateFactory {
                                       Set<Package> packages) {
         chan.addErrata(errata);
         addErrataPackagesToChannel(errata, chan, user, packages);
+        ChannelFactory.alignModulesWithOriginal(chan);
         ChannelManager.refreshWithNewestPackages(chan, "java::addErrataPackagesToChannel");
     }
 
