@@ -669,11 +669,10 @@ public class PackageManagerTest extends BaseTestCaseWithUser {
         kept.getExtraTags().add(createExtraTag(key, "optional", kept));
         PackageFactory.save(removed);
         PackageFactory.save(kept);
-        HibernateFactory.getSession().flush();
+        TestUtils.flushAndClearSession();
 
-        PackageManager.schedulePackageRemoval(user, removed);
-        HibernateFactory.getSession().flush();
-        HibernateFactory.getSession().clear();
+        PackageManager.schedulePackageRemoval(user, PackageFactory.lookupByIdAndUser(removed.getId(), user));
+        TestUtils.flushAndClearSession();
 
         assertNull(HibernateFactory.getSession().find(Package.class, removed.getId()));
         Package reloaded = HibernateFactory.getSession().find(Package.class, kept.getId());
