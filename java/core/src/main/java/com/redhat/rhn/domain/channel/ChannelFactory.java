@@ -77,10 +77,6 @@ import java.util.stream.Collectors;
 import jakarta.persistence.NoResultException;
 import jakarta.persistence.Tuple;
 import jakarta.persistence.TypedQuery;
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Predicate;
-import jakarta.persistence.criteria.Root;
 
 /**
  * ChannelFactory
@@ -2128,33 +2124,21 @@ public class ChannelFactory extends HibernateFactory {
      * @return vendor content source if it exists
      */
     public static ContentSource findVendorContentSourceByRepo(String repoUrl) {
-        CriteriaBuilder cb = getSession().getCriteriaBuilder();
-        CriteriaQuery<ContentSource> cq = cb.createQuery(ContentSource.class);
-        Root<ContentSource> root = cq.from(ContentSource.class);
+        String hql = "FROM ContentSource c WHERE c.org IS NULL AND c.sourceUrl = :url";
+        String url = repoUrl;
 
-        // Create predicates for the query
-        Predicate isOrgNull = cb.isNull(root.get("org"));
-        Predicate sourceUrlPredicate;
-
-        if (repoUrl.contains("mirrorlist.centos.org") || repoUrl.contains("mirrors.rockylinux.org")) {
-            sourceUrlPredicate = cb.equal(root.get("sourceUrl"), repoUrl);
-        }
-        else {
+        if (!repoUrl.contains("mirrorlist.centos.org") && !repoUrl.contains("mirrors.rockylinux.org")) {
             String[] parts = repoUrl.split("\\?");
-            String repoUrlPrefix = parts[0];
+            url = parts[0];
             if (parts.length > 1) {
-                sourceUrlPredicate = cb.like(root.get("sourceUrl"), repoUrlPrefix + '%');
-            }
-            else {
-                sourceUrlPredicate = cb.equal(root.get("sourceUrl"), repoUrlPrefix);
+                hql = "FROM ContentSource c WHERE c.org IS NULL AND c.sourceUrl LIKE :url";
+                url = parts[0] + '%';
             }
         }
 
-        // Combine predicates
-        cq.where(cb.and(isOrgNull, sourceUrlPredicate));
-
-        // Create and execute the query
-        TypedQuery<ContentSource> query = getSession().createQuery(cq);
+        TypedQuery<ContentSource> query = getSession()
+                .createQuery(hql, ContentSource.class)
+                .setParameter("url", url);
         ContentSource contentSource;
         try {
             contentSource = query.getSingleResult();

@@ -23,9 +23,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-
 /**
  * CredentialsFactory
  */
@@ -161,11 +158,8 @@ public class CredentialsFactory extends HibernateFactory {
      * @return the list of all the existing credentials
      */
     public static List<Credentials> listCredentials() {
-        CriteriaBuilder criteriaBuilder = getSession().getCriteriaBuilder();
-        CriteriaQuery<BaseCredentials> query = criteriaBuilder.createQuery(BaseCredentials.class);
-        query.from(BaseCredentials.class);
         return getSession()
-            .createQuery(query)
+            .createQuery("FROM BaseCredentials", BaseCredentials.class)
             .stream()
             .map(Credentials.class::cast)
             .collect(Collectors.toList());
@@ -177,11 +171,9 @@ public class CredentialsFactory extends HibernateFactory {
      * @param <T> the type of credentials
      */
     public static <T extends Credentials> List<T> listCredentialsByType(Class<T> type) {
-        CriteriaBuilder criteriaBuilder = getSession().getCriteriaBuilder();
-        CriteriaQuery<T> query = criteriaBuilder.createQuery(type);
-        query.from(type);
+        String entityName = getSession().getMetamodel().entity(type).getName();
         return getSession()
-                .createQuery(query)
+                .createQuery("FROM " + entityName, type)
                 .list();
     }
 
