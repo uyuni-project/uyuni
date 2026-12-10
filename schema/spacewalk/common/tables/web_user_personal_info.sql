@@ -19,6 +19,7 @@
 CREATE TABLE web_user_personal_info
 (
     web_user_id        NUMERIC NOT NULL
+                           CONSTRAINT wupi_user_id_pk PRIMARY KEY
                            CONSTRAINT personal_info_web_user_id_fk
                                REFERENCES web_contact (id)
                                ON DELETE CASCADE,
@@ -53,6 +54,3 @@ CREATE TABLE web_user_personal_info
 
 CREATE INDEX wupi_email_uc_idx
     ON web_user_personal_info (email_uc);
-
-CREATE INDEX wupi_user_id_idx
-    ON web_user_personal_info (web_user_id);
