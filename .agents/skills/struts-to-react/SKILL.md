@@ -55,7 +55,7 @@ Note that specs may use wrong paths: the Java sources are under `java/core/src/m
 - Jade template: copy `server-settings.jade`, change the element id, page key and renderer arguments.
 - Register in `java/core/src/main/java/com/suse/manager/webui/Router.java`.
 - If the old action redirected to another page with a success message, use `FlashScopeHelper`: the POST calls `FlashScopeHelper.flash(request, message)` and returns `ResultJson.successMessage(message)`; the target controller adds `FlashScopeHelper.flash(request)` to the jade model as `flashMessage`. If the target page is not migrated, ask the user how to show the message.
-- Checkstyle: javadoc on public methods, lines at most 120 characters.
+- Checkstyle: see the `run-java-checkstyle` skill (e.g. javadoc on public methods, lines at most 120 characters).
 
 **Frontend** (`web/html/src/manager/<area>/<Page>/`):
 - `index.ts` exports `{"<area>/<page>": () => import("./<Page>/<page>.renderer")}`; add the area to `web/html/src/manager/index.ts`.
@@ -75,9 +75,8 @@ Note that specs may use wrong paths: the Java sources are under `java/core/src/m
 - `schema/spacewalk/postgres/main.sql` is generated and untracked: do not edit it.
 
 **Changelogs / headers:**
-- User-visible change: `java/spacewalk-java.changes.<author>.<topic>` and `web/spacewalk-web.changes.<author>.<topic>` (one `- ` line, at most 67 characters per line). Author from `git config user.name`/recent fragments.
-- Schema: because the migration adds an `upgrade/next` script, also add `schema/spacewalk/susemanager-schema.changes.<author>.<topic>` with the same `<author>.<topic>` as the other two fragments (e.g. `- Update RBAC endpoints of the Edit Address page`; same 67-character limit).
-- SPDX headers (`<current year> SUSE LLC`, license copied from neighbours) on every new file that allows comments; Jade files are covered by `REUSE.toml`.
+- Changelogs: follow the `write-changelog` skill (format, location, validation; ask the user for the target branch). A migration normally needs three fragments sharing one `<author>.<topic>`: `java/spacewalk-java.changes.*`, `web/spacewalk-web.changes.*`, and `schema/spacewalk/susemanager-schema.changes.*` (because of the `upgrade/next` script, e.g. `- Update RBAC endpoints of the Edit Address page`).
+- SPDX headers: follow the `check-reuse-licensing` skill for every new file (Jade files are covered by `REUSE.toml`).
 
 ## Tests (mandatory)
 
@@ -87,20 +86,10 @@ Note that specs may use wrong paths: the Java sources are under `java/core/src/m
 
 ## Verification (report every check you could not run, with the reason)
 
-```bash
-# frontend (from repo root), after: npm --prefix web ci --ignore-scripts --save=false
-npm run tsc
-cd web && npx eslint html/src/manager/<area> html/src/manager/index.ts   # add --fix only as an explicit step
-cd web && BABEL_ENV=test npx jest --projects html/src/jest.config.js --testPathPattern <page>
-# java: needs the PostgreSQL test DB started by the user on the host
-mvn -f java/core test -DskipTests=false -Dtest='<Page>ControllerTest,MenuTreeTest'
-reuse lint   # if installed
-```
-
-Sandbox notes:
-- `npm run test -- <pattern>` passes the pattern as a Jest project; call `jest --projects ... --testPathPattern` as above.
-- `~/.npm` and `~/.m2` are read-only: use `npm ... --cache "$TMPDIR/npm-cache"`.
-- The user must start the DB on the host: `cd java && make -f Makefile.docker confighost podmanrun`.
+- Frontend: use the `run-frontend-checks` skill (install, TypeScript, ESLint on `html/src/manager/<area>` and `html/src/manager/index.ts`, Jest with `--testPathPattern <page>`).
+- Java tests: use the `run-java-tests` skill (database check, Maven setup, log handling) with `-Dtest='<Page>ControllerTest,MenuTreeTest'`.
+- Java style: use the `run-java-checkstyle` skill.
+- Licensing: use the `check-reuse-licensing` skill (`reuse lint`).
 
 ## Finish
-Stop at the working tree: no commit, no PR. Final report: what changed, the new schema migration file and that its number is unique, the three changelog fragments, the UI parity table result, behavior differences, sibling pages migrated or left on Struts, shared code kept, new strings needing translation, checks run / not run, affected Cucumber scenarios, and a reminder to confirm the target base branch with the user before opening a PR.
+Stop at the working tree: no commit, no PR. Final report: what changed, the new schema migration file and that its number is unique, the changelog fragments, the UI parity table result, behavior differences, sibling pages migrated or left on Struts, shared code kept, new strings needing translation, checks run / not run, affected Cucumber scenarios, and a reminder to confirm the target base branch with the user before opening a PR.
