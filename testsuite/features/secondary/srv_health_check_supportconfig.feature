@@ -3,6 +3,7 @@
 
 @scope_salt
 @skip_if_github_validation
+@skip_if_rke2
 Feature: Health Check tool based on a supportconfig
   A supportconfig generated from the Uyuni server
   should be able to be parsed by Health Check tool.

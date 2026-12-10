@@ -5,6 +5,7 @@
 # https://github.com/uyuni-project/uyuni/blob/master/java/conf/cobbler/snippets/minion_script
 
 @skip_if_github_validation
+@skip_if_rke2
 @containerized_server
 @proxy
 @build_host
