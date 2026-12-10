@@ -133,7 +133,6 @@ jobs:
       - name: Cache jar files (Java/Ivy Dependencies)
         if: ${{ !inputs.skip_tests && needs.filters.outputs.require_acceptance_tests == 'true' }}
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 #v6.1.0
-        id: cache-ivy
         with:
           path: java/buildconf/ivy/repository/
           key: ${{ runner.os }}-build-cache-uyuni-jars-${{ hashFiles('**/java/buildconf/ivy/*.xml') }}
@@ -148,6 +147,17 @@ jobs:
           key: ${{ runner.os }}-build-cache-uyuni-obs-to-maven-${{ hashFiles('**/java/buildconf/ivy/obs-maven-config.yaml') }}
           restore-keys: |
             ${{ runner.os }}-build-cache-uyuni-obs-to-maven-
+
+      # Ivy runs inside the server container (/root is a container volume), so this
+      # host directory is copied into and out of the container around the build.
+      - name: Cache ivy cache (dependencies from Maven Central)
+        if: ${{ !inputs.skip_tests && needs.filters.outputs.require_acceptance_tests == 'true' }}
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 #v6.1.0
+        with:
+          path: ~/ivy2-cache
+          key: ${{ runner.os }}-build-cache-uyuni-ivy2-${{ hashFiles('java/buildconf/ivy/*.xml') }}
+          restore-keys: |
+            ${{ runner.os }}-build-cache-uyuni-ivy2-
 
       # See https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching
       - name: Use cached NPM dependencies
@@ -244,11 +254,12 @@ jobs:
         timeout-minutes: 45
         run: ./testsuite/podman_runner/08_start_server.sh
 
-      - name: Inject cached Ivy JARs into server container
-        if: ${{ !inputs.skip_tests && needs.filters.outputs.require_acceptance_tests == 'true' && steps.cache-ivy.outputs.cache-hit == 'true' }}
+      - name: Inject cached Ivy cache into server container
+        if: ${{ !inputs.skip_tests && needs.filters.outputs.require_acceptance_tests == 'true' }}
         run: |
+          mkdir -p ~/ivy2-cache
           sudo podman exec server mkdir -p /root/.ivy2/cache/
-          sudo podman cp java/buildconf/ivy/repository/. server:/root/.ivy2/cache/
+          sudo podman cp ~/ivy2-cache/. server:/root/.ivy2/cache/
 
       - name: Inject cached node_modules into server container
         if: ${{ !inputs.skip_tests && needs.filters.outputs.require_acceptance_tests == 'true' && steps.cache-node-modules.outputs.cache-hit == 'true' }}
@@ -258,6 +269,17 @@ jobs:
         if: ${{ !inputs.skip_tests && needs.filters.outputs.require_acceptance_tests == 'true' }}
         timeout-minutes: 90
         run: ./testsuite/podman_runner/09_build_server_code.sh
+
+      - name: Extract Ivy cache from server container
+        # Always refresh the host copy so the cache post step saves it. The suse
+        # artifacts are excluded: they come from java/buildconf/ivy/repository,
+        # which is cached by the jar files cache above.
+        if: ${{ !inputs.skip_tests && needs.filters.outputs.require_acceptance_tests == 'true' }}
+        run: |
+          sudo podman exec server rm -rf /root/.ivy2/cache/suse
+          rm -rf ~/ivy2-cache
+          mkdir -p ~/ivy2-cache
+          sudo podman cp server:/root/.ivy2/cache/. ~/ivy2-cache/
       #     - name: copy_ca
       #     run: podman exec server bash -c "cp /etc/pki/tls/certs/spacewalk.crt /tmp"
       #     - name: update_ca_in_controller

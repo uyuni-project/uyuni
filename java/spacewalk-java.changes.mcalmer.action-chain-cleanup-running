@@ -1,0 +1,2 @@
+- Do not fail picked up action chain actions in the cleanup job
+  while the action chain is still running on the minion

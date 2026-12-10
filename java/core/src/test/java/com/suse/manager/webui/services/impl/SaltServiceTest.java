@@ -141,6 +141,14 @@ public class SaltServiceTest extends JMockBaseTestCaseWithUser {
     }
 
     @Test
+    public void testSystemInfoCallRunsDirectly() {
+        var payload = SaltService.createSystemInfoCall().getPayload();
+
+        assertEquals("state.apply", payload.get("fun"));
+        assertEquals(List.of("direct_call"), payload.get("module_executors"));
+    }
+
+    @Test
     public void testLogEntryWithSensitiveData() {
 
         var saltClient = mock(SaltClient.class);

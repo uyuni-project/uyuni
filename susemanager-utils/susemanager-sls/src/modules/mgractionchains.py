@@ -329,7 +329,10 @@ def resume():
     reboot_required = False
     inside_transaction = False
     if transactional_update:
-        reboot_required = ac_resume_info.get("reboot_required")
+        # The flag stored in '_mgractionchains.conf' tells that the previous chunk ended
+        # with the reboot that just happened. Whether this chunk ends with a reboot too is
+        # written in its own SLS file, like in start().
+        reboot_required = check_reboot_required(next_chunk)
         inside_transaction = os.environ.get("TRANSACTIONAL_UPDATE")
 
     if transactional_update and not inside_transaction:
