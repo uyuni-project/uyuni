@@ -688,6 +688,7 @@ public class PackageManagerTest extends BaseTestCaseWithUser {
         pc.setFilter(true);
         pc.setFilterColumn("nvrea");
         pc.setFilterData(alpha.getName());
+        pc.setSortColumn("nvrea"); // like the web UI, which always sends a sort column
 
         DataResult<PackageOverview> result = PackageManager.listCustomPackages(user.getOrg().getId(), true, pc);
 
