@@ -54,11 +54,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Root;
-
-
 /**
  * KickstartFactory
  */
@@ -1141,15 +1136,13 @@ public class KickstartFactory extends HibernateFactory {
      * options post
      */
     public static List<KickstartableTree> listCandidatesForBacksync() {
-        CriteriaBuilder builder = HibernateFactory.getSession().getCriteriaBuilder();
-        CriteriaQuery<KickstartableTree> query = builder
-                .createQuery(KickstartableTree.class);
-        Root<KickstartableTree> root = query.from(KickstartableTree.class);
-        query.select(root)
-                .where(builder.and(
-                        builder.isNotNull(root.get("cobblerId")),
-                        builder.isNull(root.get("kernelOptions")),
-                        builder.isNull(root.get("kernelOptionsPost"))));
-        return HibernateFactory.getSession().createQuery(query).getResultList();
+        return HibernateFactory.getSession()
+                .createQuery("""
+                        FROM KickstartableTree t
+                        WHERE t.cobblerId IS NOT NULL
+                        AND t.kernelOptions IS NULL
+                        AND t.kernelOptionsPost IS NULL
+                        """, KickstartableTree.class)
+                .getResultList();
     }
 }

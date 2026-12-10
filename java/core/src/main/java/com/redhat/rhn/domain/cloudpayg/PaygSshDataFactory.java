@@ -29,10 +29,6 @@ import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Root;
-
 public class PaygSshDataFactory extends HibernateFactory {
 
     private static Logger log = LogManager.getLogger(PaygSshDataFactory.class);
@@ -74,12 +70,10 @@ public class PaygSshDataFactory extends HibernateFactory {
         if (hostname == null) {
             return Optional.empty();
         }
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<PaygSshData> select = builder.createQuery(PaygSshData.class);
-        Root<PaygSshData> root = select.from(PaygSshData.class);
-        select.where(builder.equal(root.get("host"), hostname));
-
-        return getSession().createQuery(select).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM PaygSshData p WHERE p.host = :host", PaygSshData.class)
+                .setParameter("host", hostname)
+                .uniqueResultOptional();
     }
 
     /**
@@ -91,12 +85,10 @@ public class PaygSshDataFactory extends HibernateFactory {
         if (id == null) {
             return Optional.empty();
         }
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<PaygSshData> select = builder.createQuery(PaygSshData.class);
-        Root<PaygSshData> root = select.from(PaygSshData.class);
-        select.where(builder.equal(root.get("id"), id));
-
-        return getSession().createQuery(select).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM PaygSshData p WHERE p.id = :id", PaygSshData.class)
+                .setParameter("id", id.longValue())
+                .uniqueResultOptional();
     }
 
     /**
