@@ -32,14 +32,8 @@ Feature: Bootstrap a SLE Micro 5.3 Salt minion
     When I reboot the "slemicro53_minion" host through SSH, waiting until it comes back
     Then service "venv-salt-minion" is active on "slemicro53_minion"
 
-  Scenario: Reboot the SLE Micro 5.3 minion again to activate the registration states
-    When I wait at most 600 seconds until "slemicro53_minion" is registered and its refreshes are completed
-    And I wait until I see "There is a pending transaction for this system, please reboot it to activate the changes." text, refreshing the page
-    And I wait until no Salt job is running on "slemicro53_minion"
-    And I reboot the "slemicro53_minion" host through SSH, waiting until it comes back
-
-  Scenario: Wait until the registration states are applied on the SLE Micro 5.3 minion
-    When I wait until the registration states are applied on "slemicro53_minion"
+  Scenario: Activate the registration states of the SLE Micro 5.3 minion
+    When I activate the registration states of the transactional host "slemicro53_minion"
 
   Scenario: Check the new bootstrapped SLE Micro 5.3 minion in System Overview page
     When I follow the left menu "Salt > Keys"
