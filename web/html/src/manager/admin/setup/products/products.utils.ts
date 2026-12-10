@@ -1,4 +1,4 @@
-  /*
+/*
  * SPDX-FileCopyrightText: 2026 SUSE LLC
  *
  * SPDX-License-Identifier: GPL-2.0-only
@@ -50,6 +50,14 @@ export function isProductRequestCancellation(error: JQueryXHR | Error | undefine
   return error === undefined;
 }
 
+// returns true, if the product or any of its nested extensions is selected
+function isProductOrExtensionSelected(product: any, selectedIds: Set<string | undefined>): boolean {
+  return (
+    selectedIds.has(product.identifier) ||
+    (product.extensions ?? []).some((ext) => isProductOrExtensionSelected(ext, selectedIds))
+  );
+}
+
 export function filterProducts(data: any[] = [], filters: ProductFilterOptions = {}) {
   const { archCriteria = [], showInstalledOnly = false, showSelectedOnly = false, selectedItems = [] } = filters;
 
@@ -60,9 +68,11 @@ export function filterProducts(data: any[] = [], filters: ProductFilterOptions =
   }
 
   if (showInstalledOnly || showSelectedOnly) {
+    const selectedIds = new Set(selectedItems.map((item) => item.identifier));
+
     filtered = filtered.filter((product) => {
       const isInstalled = showInstalledOnly && product.status === "INSTALLED";
-      const isSelected = showSelectedOnly && selectedItems.some((item) => item.identifier === product.identifier);
+      const isSelected = showSelectedOnly && isProductOrExtensionSelected(product, selectedIds);
 
       return isInstalled || isSelected;
     });

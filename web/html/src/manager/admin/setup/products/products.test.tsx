@@ -144,6 +144,24 @@ describe("Products.filterData", () => {
       { identifier: "selected", arch: "x86_64", status: "AVAILABLE" },
     ]);
   });
+
+  test("keeps a base product when one of its nested extensions is selected", () => {
+    const data = [
+      {
+        identifier: "base",
+        arch: "x86_64",
+        status: "INSTALLED",
+        extensions: [{ identifier: "module", extensions: [{ identifier: "nested" }] }],
+      },
+      { identifier: "other", arch: "x86_64", status: "AVAILABLE" },
+    ];
+
+    expect(
+      filterProducts(data, { showSelectedOnly: true, selectedItems: [{ identifier: "nested" }] }).map(
+        (p) => p.identifier
+      )
+    ).toEqual(["base"]);
+  });
 });
 
 describe("CheckListItem checkbox rendering", () => {
