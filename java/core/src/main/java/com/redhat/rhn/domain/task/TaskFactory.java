@@ -96,17 +96,15 @@ public class TaskFactory extends HibernateFactory {
      * @return Returns the task that matches all three parameters or null.
      */
     public static Task lookup(Org org, String name, Long data) {
-        Session session = HibernateFactory.getSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<Task> criteriaQuery = builder.createQuery(Task.class);
-        Root<Task> root = criteriaQuery.from(Task.class);
-        criteriaQuery.select(root).where(builder.and(
-                builder.equal(root.get("name"), name),
-                builder.equal(root.get("data"), data),
-                builder.equal(root.get("org"), org)
-        ));
-
-        return session.createQuery(criteriaQuery).getResultList().stream().findFirst().orElse(null);
+        return HibernateFactory.getSession()
+                .createQuery("FROM Task t WHERE t.name = :name AND t.data = :data AND t.org = :org", Task.class)
+                .setParameter("name", name)
+                .setParameter("data", data)
+                .setParameter("org", org)
+                .getResultList()
+                .stream()
+                .findFirst()
+                .orElse(null);
     }
 
     /**
@@ -118,17 +116,19 @@ public class TaskFactory extends HibernateFactory {
      * @param priority the tasks priority
      */
     public static void deleteByOrgNameDataPriority(Org org, String name, Long data, int priority) {
-        Session session = HibernateFactory.getSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaDelete<Task> criteriaDelete = builder.createCriteriaDelete(Task.class);
-        Root<Task> root = criteriaDelete.from(Task.class);
-        criteriaDelete.where(builder.and(
-                builder.equal(root.get("name"), name),
-                builder.equal(root.get("data"), data),
-                builder.equal(root.get("org"), org),
-                builder.equal(root.get("priority"), priority)
-        ));
-        session.createMutationQuery(criteriaDelete).executeUpdate();
+        HibernateFactory.getSession()
+                .createMutationQuery("""
+                        DELETE FROM Task t
+                        WHERE t.name = :name
+                        AND t.data = :data
+                        AND t.org = :org
+                        AND t.priority = :priority
+                        """)
+                .setParameter("name", name)
+                .setParameter("data", data)
+                .setParameter("org", org)
+                .setParameter("priority", priority)
+                .executeUpdate();
     }
 
     /**
@@ -155,16 +155,11 @@ public class TaskFactory extends HibernateFactory {
      * @return Returns a list of task objects
      */
     public static List<Task> getTaskListByChannel(Org org) {
-        Session session = HibernateFactory.getSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<Task> criteriaQuery = builder.createQuery(Task.class);
-        Root<Task> root = criteriaQuery.from(Task.class);
-        criteriaQuery.select(root).where(builder.and(
-                builder.equal(root.get("name"), ErrataCacheWorker.BY_CHANNEL),
-                builder.equal(root.get("org"), org)
-        ));
-
-        return session.createQuery(criteriaQuery).list();
+        return HibernateFactory.getSession()
+                .createQuery("FROM Task t WHERE t.name = :name AND t.org = :org", Task.class)
+                .setParameter("name", ErrataCacheWorker.BY_CHANNEL)
+                .setParameter("org", org)
+                .list();
     }
 
 

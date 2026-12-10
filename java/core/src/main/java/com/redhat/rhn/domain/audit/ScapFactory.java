@@ -166,11 +166,10 @@ public class ScapFactory extends HibernateFactory {
      * @return Returns a list of  tailoring files
      */
     public static List<TailoringFile> listTailoringFiles(Org org) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<TailoringFile> criteria = builder.createQuery(TailoringFile.class);
-        Root<TailoringFile> root = criteria.from(TailoringFile.class);
-        criteria.where(builder.equal(root.get("org"), org));
-        return getSession().createQuery(criteria).getResultList();
+        return getSession()
+                .createQuery("FROM TailoringFile t WHERE t.org = :org", TailoringFile.class)
+                .setParameter("org", org)
+                .getResultList();
     }
 
     /**
@@ -183,14 +182,11 @@ public class ScapFactory extends HibernateFactory {
         if (Objects.isNull(id)) {
             return Optional.empty();
         }
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<TailoringFile> select = builder.createQuery(TailoringFile.class);
-        Root<TailoringFile> root = select.from(TailoringFile.class);
-        select.where(builder.and(
-                builder.equal(root.get("id"), id),
-                builder.equal(root.get("org"), org)));
-
-        return getSession().createQuery(select).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM TailoringFile t WHERE t.id = :id AND t.org = :org", TailoringFile.class)
+                .setParameter("id", id.longValue())
+                .setParameter("org", org)
+                .uniqueResultOptional();
     }
 
     /**
@@ -204,13 +200,11 @@ public class ScapFactory extends HibernateFactory {
         if (ids == null || ids.isEmpty()) {
             return Collections.emptyList();
         }
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<TailoringFile> criteria = builder.createQuery(TailoringFile.class);
-        Root<TailoringFile> root = criteria.from(TailoringFile.class);
-        criteria.where(builder.and(
-                root.get("id").in(ids),
-                builder.equal(root.get("org"), org)));
-        return getSession().createQuery(criteria).getResultList();
+        return getSession()
+                .createQuery("FROM TailoringFile t WHERE t.id IN (:ids) AND t.org = :org", TailoringFile.class)
+                .setParameterList("ids", ids)
+                .setParameter("org", org)
+                .getResultList();
     }
 
     /**
@@ -235,11 +229,10 @@ public class ScapFactory extends HibernateFactory {
      * @return Returns a list of  ScapPolicies
      */
     public static List<ScapPolicy> listScapPolicies(Org org) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ScapPolicy> criteria = builder.createQuery(ScapPolicy.class);
-        Root<ScapPolicy> root = criteria.from(ScapPolicy.class);
-        criteria.where(builder.equal(root.get("org"), org));
-        return getSession().createQuery(criteria).getResultList();
+        return getSession()
+                .createQuery("FROM ScapPolicy p WHERE p.org = :org", ScapPolicy.class)
+                .setParameter("org", org)
+                .getResultList();
     }
 
     /**
@@ -252,13 +245,11 @@ public class ScapFactory extends HibernateFactory {
         if (ids == null || ids.isEmpty()) {
             return Collections.emptyList();
         }
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ScapPolicy> criteria = builder.createQuery(ScapPolicy.class);
-        Root<ScapPolicy> root = criteria.from(ScapPolicy.class);
-        criteria.where(builder.and(
-                root.get("id").in(ids),
-                builder.equal(root.get("org"), org)));
-        return getSession().createQuery(criteria).getResultList();
+        return getSession()
+                .createQuery("FROM ScapPolicy p WHERE p.id IN (:ids) AND p.org = :org", ScapPolicy.class)
+                .setParameterList("ids", ids)
+                .setParameter("org", org)
+                .getResultList();
     }
     /**
      * Lookup for a ScapPolicy object based on the id and organization
@@ -270,13 +261,11 @@ public class ScapFactory extends HibernateFactory {
         if (Objects.isNull(id)) {
             return Optional.empty();
         }
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ScapPolicy> select = builder.createQuery(ScapPolicy.class);
-        Root<ScapPolicy> root = select.from(ScapPolicy.class);
-        select.where(builder.and(
-                builder.equal(root.get("id"), id),
-                builder.equal(root.get("org"), org)));
-        return getSession().createQuery(select).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM ScapPolicy p WHERE p.id = :id AND p.org = :org", ScapPolicy.class)
+                .setParameter("id", id)
+                .setParameter("org", org)
+                .uniqueResultOptional();
     }
     /**
      * Deletes the Scap Policy object from the database
@@ -410,16 +399,12 @@ public class ScapFactory extends HibernateFactory {
      * @return optional custom remediation
      */
     public static Optional<XccdfRuleFixCustom> lookupCustomRemediation(Long ruleFixId, Org org) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<XccdfRuleFixCustom> criteria = builder.createQuery(XccdfRuleFixCustom.class);
-        Root<XccdfRuleFixCustom> root = criteria.from(XccdfRuleFixCustom.class);
-        criteria.where(
-            builder.and(
-                builder.equal(root.get("ruleFix").get("id"), ruleFixId),
-                builder.equal(root.get("org"), org)
-            )
-        );
-        return getSession().createQuery(criteria).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM XccdfRuleFixCustom c WHERE c.ruleFix.id = :ruleFixId AND c.org = :org",
+                        XccdfRuleFixCustom.class)
+                .setParameter("ruleFixId", ruleFixId)
+                .setParameter("org", org)
+                .uniqueResultOptional();
     }
 
     /**

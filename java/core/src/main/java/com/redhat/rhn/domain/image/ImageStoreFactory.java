@@ -31,7 +31,6 @@ import java.util.Optional;
 
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Join;
 import jakarta.persistence.criteria.Root;
 
 /**
@@ -119,13 +118,11 @@ public class ImageStoreFactory extends HibernateFactory {
      * @return Returns the ImageStore
      */
     public static Optional<ImageStore> lookupBylabelAndOrg(String label, Org org) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageStore> criteria = builder.createQuery(ImageStore.class);
-        Root<ImageStore> root = criteria.from(ImageStore.class);
-        criteria.where(builder.and(
-                builder.equal(root.get("label"), label),
-                builder.equal(root.get("org"), org)));
-        return getSession().createQuery(criteria).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM ImageStore s WHERE s.label = :label AND s.org = :org", ImageStore.class)
+                .setParameter("label", label)
+                .setParameter("org", org)
+                .uniqueResultOptional();
     }
 
     /**
@@ -135,17 +132,12 @@ public class ImageStoreFactory extends HibernateFactory {
      * @return Returns the ImageStore
      */
     public static List<ImageStore> listByTypeLabelAndOrg(String typeLabel, Org org) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageStore> q = builder.createQuery(ImageStore.class);
-
-        Root<ImageStore> root = q.from(ImageStore.class);
-        Join<ImageStore, ImageStoreType> types = root.join("storeType");
-        q.where(builder.and(
-                builder.equal(types.get("label"), typeLabel),
-                builder.equal(root.get("org"), org)
-        ));
-
-        return getSession().createQuery(q).getResultList();
+        return getSession()
+                .createQuery("FROM ImageStore s WHERE s.storeType.label = :typeLabel AND s.org = :org",
+                        ImageStore.class)
+                .setParameter("typeLabel", typeLabel)
+                .setParameter("org", org)
+                .getResultList();
     }
 
     /**
@@ -155,13 +147,11 @@ public class ImageStoreFactory extends HibernateFactory {
      * @return Returns the ImageStore with the given id if it exists inside the organization
      */
     public static Optional<ImageStore> lookupByIdAndOrg(long id, Org org) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageStore> criteria = builder.createQuery(ImageStore.class);
-        Root<ImageStore> root = criteria.from(ImageStore.class);
-        criteria.where(builder.and(
-                builder.equal(root.get("id"), id),
-                builder.equal(root.get("org"), org)));
-        return getSession().createQuery(criteria).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM ImageStore s WHERE s.id = :id AND s.org = :org", ImageStore.class)
+                .setParameter("id", id)
+                .setParameter("org", org)
+                .uniqueResultOptional();
     }
 
     /**
@@ -185,13 +175,11 @@ public class ImageStoreFactory extends HibernateFactory {
      * inside the organization
      */
     public static List<ImageStore> lookupByIdsAndOrg(List<Long> ids, Org org) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageStore> criteria = builder.createQuery(ImageStore.class);
-        Root<ImageStore> root = criteria.from(ImageStore.class);
-        criteria.where(builder.and(
-                root.get("id").in(ids),
-                builder.equal(root.get("org"), org)));
-        return getSession().createQuery(criteria).getResultList();
+        return getSession()
+                .createQuery("FROM ImageStore s WHERE s.id IN (:ids) AND s.org = :org", ImageStore.class)
+                .setParameterList("ids", ids)
+                .setParameter("org", org)
+                .getResultList();
     }
 
     /**
@@ -200,11 +188,10 @@ public class ImageStoreFactory extends HibernateFactory {
      * @return Returns a list of ImageStores
      */
     public static List<ImageStore> listImageStores(Org org) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageStore> criteria = builder.createQuery(ImageStore.class);
-        Root<ImageStore> root = criteria.from(ImageStore.class);
-        criteria.where(builder.equal(root.get("org"), org));
-        return getSession().createQuery(criteria).getResultList();
+        return getSession()
+                .createQuery("FROM ImageStore s WHERE s.org = :org", ImageStore.class)
+                .setParameter("org", org)
+                .getResultList();
     }
 
     /**

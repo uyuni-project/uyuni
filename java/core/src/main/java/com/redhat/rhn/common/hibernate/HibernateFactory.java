@@ -53,9 +53,6 @@ import java.util.stream.IntStream;
 import jakarta.persistence.FlushModeType;
 import jakarta.persistence.LockModeType;
 import jakarta.persistence.Tuple;
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaDelete;
-import jakarta.persistence.criteria.Root;
 
 /**
  * HibernateFactory - Helper superclass that contains methods for fetching and
@@ -235,11 +232,13 @@ public abstract class HibernateFactory {
         if (objects.isEmpty()) {
             return 0;
         }
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaDelete<T> delete = builder.createCriteriaDelete(clazz);
-        Root<T> root = delete.from(clazz);
-        delete.where(root.in(objects));
-        return getSession().createMutationQuery(delete).executeUpdate();
+        // Do not use a criteria query with the entities as literal values: criteria queries are stored in the
+        // query plan cache of the session factory and the cache key would keep the entities (and everything
+        // reachable from them) in memory forever. Bind them as a parameter instead.
+        String entityName = getSession().getMetamodel().entity(clazz).getName();
+        return getSession().createMutationQuery("DELETE FROM " + entityName + " e WHERE e IN (:objects)")
+                .setParameterList("objects", objects)
+                .executeUpdate();
     }
 
     /**

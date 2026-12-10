@@ -375,13 +375,10 @@ public class ImageInfoFactory extends HibernateFactory {
      * @return the optional image info
      */
     public static Optional<ImageInfo> lookupByBuildAction(ImageBuildAction action) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageInfo> query = builder.createQuery(ImageInfo.class);
-
-        Root<ImageInfo> root = query.from(ImageInfo.class);
-        query.where(builder.equal(root.get("buildAction"), action));
-
-        return getSession().createQuery(query).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM ImageInfo i WHERE i.buildAction = :action", ImageInfo.class)
+                .setParameter("action", action)
+                .uniqueResultOptional();
     }
 
     /**
@@ -390,13 +387,10 @@ public class ImageInfoFactory extends HibernateFactory {
      * @return the optional image info
      */
     public static Optional<ImageInfo> lookupByInspectAction(ImageInspectAction action) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageInfo> query = builder.createQuery(ImageInfo.class);
-
-        Root<ImageInfo> root = query.from(ImageInfo.class);
-        query.where(builder.equal(root.get("inspectAction"), action));
-
-        return getSession().createQuery(query).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM ImageInfo i WHERE i.inspectAction = :action", ImageInfo.class)
+                .setParameter("action", action)
+                .uniqueResultOptional();
     }
 
     /**
@@ -406,15 +400,11 @@ public class ImageInfoFactory extends HibernateFactory {
      * @return the image profile
      */
     public static Optional<ImageInfo> lookupByIdAndOrg(long id, Org org) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageInfo> query = builder.createQuery(ImageInfo.class);
-
-        Root<ImageInfo> root = query.from(ImageInfo.class);
-        query.where(builder.and(
-                builder.equal(root.get("id"), id),
-                builder.equal(root.get("org"), org)));
-
-        return getSession().createQuery(query).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM ImageInfo i WHERE i.id = :id AND i.org = :org", ImageInfo.class)
+                .setParameter("id", id)
+                .setParameter("org", org)
+                .uniqueResultOptional();
     }
 
     /**
@@ -425,13 +415,11 @@ public class ImageInfoFactory extends HibernateFactory {
      * inside the organization
      */
     public static List<ImageInfo> lookupByIdsAndOrg(List<Long> ids, Org org) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageInfo> criteria = builder.createQuery(ImageInfo.class);
-        Root<ImageInfo> root = criteria.from(ImageInfo.class);
-        criteria.where(builder.and(
-                root.get("id").in(ids),
-                builder.equal(root.get("org"), org)));
-        return getSession().createQuery(criteria).getResultList();
+        return getSession()
+                .createQuery("FROM ImageInfo i WHERE i.id IN (:ids) AND i.org = :org", ImageInfo.class)
+                .setParameterList("ids", ids)
+                .setParameter("org", org)
+                .getResultList();
     }
 
     /**
@@ -441,15 +429,11 @@ public class ImageInfoFactory extends HibernateFactory {
      * @return the image profile
      */
     public static Optional<ImageOverview> lookupOverviewByIdAndOrg(long id, Org org) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageOverview> query = builder.createQuery(ImageOverview.class);
-
-        Root<ImageOverview> root = query.from(ImageOverview.class);
-        query.where(builder.and(
-                builder.equal(root.get("id"), id),
-                builder.equal(root.get("org"), org)));
-
-        return getSession().createQuery(query).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM ImageOverview o WHERE o.id = :id AND o.org = :org", ImageOverview.class)
+                .setParameter("id", id)
+                .setParameter("org", org)
+                .uniqueResultOptional();
     }
 
     /**
@@ -466,12 +450,10 @@ public class ImageInfoFactory extends HibernateFactory {
      * @return Returns a list of ImageInfos
      */
     public static List<ImageInfo> listImageInfos(Org org) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageInfo> criteria = builder.createQuery(ImageInfo.class);
-        Root<ImageInfo> root = criteria.from(ImageInfo.class);
-        criteria.where(builder.equal(root.get("org"), org));
-        criteria.orderBy(builder.asc(root.get("modified")));
-        return getSession().createQuery(criteria).getResultList();
+        return getSession()
+                .createQuery("FROM ImageInfo i WHERE i.org = :org ORDER BY i.modified ASC", ImageInfo.class)
+                .setParameter("org", org)
+                .getResultList();
     }
 
     /**
@@ -519,16 +501,19 @@ public class ImageInfoFactory extends HibernateFactory {
      * @return the optional ImageInfo
      */
     public static Optional<ImageInfo> lookupByName(String name, String version, long revision, Org org) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageInfo> query = builder.createQuery(ImageInfo.class);
-
-        Root<ImageInfo> root = query.from(ImageInfo.class);
-        query.where(builder.and(
-                builder.equal(root.get("name"), name),
-                builder.equal(root.get("version"), version),
-                builder.equal(root.get("revisionNumber"), revision),
-                builder.equal(root.get("org"), org)));
-        return getSession().createQuery(query).uniqueResultOptional();
+        return getSession()
+                .createQuery("""
+                        FROM ImageInfo i
+                        WHERE i.name = :name
+                        AND i.version = :version
+                        AND i.revisionNumber = :revision
+                        AND i.org = :org
+                        """, ImageInfo.class)
+                .setParameter("name", name)
+                .setParameter("version", version)
+                .setParameter("revision", (int) revision)
+                .setParameter("org", org)
+                .uniqueResultOptional();
     }
 
     /**
@@ -537,11 +522,10 @@ public class ImageInfoFactory extends HibernateFactory {
      * @return Returns a list of ImageProfiles
      */
     public static List<ImageOverview> listImageOverviews(Org org) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageOverview> criteria = builder.createQuery(ImageOverview.class);
-        Root<ImageOverview> root = criteria.from(ImageOverview.class);
-        criteria.where(builder.equal(root.get("org"), org));
-        return getSession().createQuery(criteria).getResultList();
+        return getSession()
+                .createQuery("FROM ImageOverview o WHERE o.org = :org", ImageOverview.class)
+                .setParameter("org", org)
+                .getResultList();
     }
 
     /**
@@ -654,11 +638,10 @@ public class ImageInfoFactory extends HibernateFactory {
      * @return Returns a list of ImageInfos
      */
     public static List<DeltaImageInfo> listDeltaImageInfos(Org org) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<DeltaImageInfo> criteria = builder.createQuery(DeltaImageInfo.class);
-        Root<DeltaImageInfo> root = criteria.from(DeltaImageInfo.class);
-        criteria.where(builder.equal(root.get("sourceImageInfo").get("org"), org));
-        return getSession().createQuery(criteria).getResultList();
+        return getSession()
+                .createQuery("FROM DeltaImageInfo d WHERE d.sourceImageInfo.org = :org", DeltaImageInfo.class)
+                .setParameter("org", org)
+                .getResultList();
     }
 
     /**
@@ -714,14 +697,11 @@ public class ImageInfoFactory extends HibernateFactory {
      * @return the image file
      */
     public static Optional<ImageFile> lookupImageFile(Org org, String file) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageFile> query = builder.createQuery(ImageFile.class);
-
-        Root<ImageFile> root = query.from(ImageFile.class);
-        query.where(builder.and(
-                builder.equal(root.get("file"), file),
-                builder.equal(root.join("imageInfo").get("org"), org)));
-        return getSession().createQuery(query).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM ImageFile f WHERE f.file = :file AND f.imageInfo.org = :org", ImageFile.class)
+                .setParameter("file", file)
+                .setParameter("org", org)
+                .uniqueResultOptional();
     }
 
     /**
@@ -731,14 +711,12 @@ public class ImageInfoFactory extends HibernateFactory {
      * @return the delta image info
      */
     public static Optional<DeltaImageInfo> lookupDeltaImageFile(Org org, String file) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<DeltaImageInfo> query = builder.createQuery(DeltaImageInfo.class);
-
-        Root<DeltaImageInfo> root = query.from(DeltaImageInfo.class);
-        query.where(builder.and(
-                builder.equal(root.get("file"), file),
-                builder.equal(root.join("sourceImageInfo").get("org"), org)));
-        return getSession().createQuery(query).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM DeltaImageInfo d WHERE d.file = :file AND d.sourceImageInfo.org = :org",
+                        DeltaImageInfo.class)
+                .setParameter("file", file)
+                .setParameter("org", org)
+                .uniqueResultOptional();
     }
 
 }
