@@ -2095,8 +2095,8 @@ Then(/^the word "([^']*)" does not occur more than (\d+) times in "(.*)" on "([^
   raise "The word #{word} occured #{occurences} times, which is more more than #{threshold} times in file #{path}" if occurences > threshold
 end
 
-When(/^I store the current last event id for "([^"]*)"$/) do |host|
-  add_context(:last_event_baseline, get_last_events(host).first)
+When(/^I store the current last event id for "([^"]*)"(?: from (server|server2|server3|hub|peripheral1|peripheral2))?$/) do |host, mgr_server|
+  add_context(:last_event_baseline, get_last_events(host, mgr_server: mgr_server || 'server').first)
 end
 
 When(/^I wait until a new "([^"]*)" event is completed for "([^"]*)"$/) do |event_summary, host|
