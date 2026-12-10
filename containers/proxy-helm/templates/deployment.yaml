@@ -2,6 +2,11 @@
 #
 # SPDX-License-Identifier: MIT
 
+{{- $services := .Values.services | default (dict) -}}
+{{- $servicesType := $services.type | default "ClusterIP" -}}
+{{- $servicesSalt := $services.salt | default (dict) -}}
+{{- $saltPorts := $servicesSalt.ports | default (dict) -}}
+{{- $saltNodePort := eq (default $servicesType $servicesSalt.type) "NodePort" }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -68,6 +73,11 @@ spec:
         - name: httpd
           image: {{ include "uyuni.image" (dict "name" "proxy-httpd" "global" . "local" .Values.httpd) }}
           imagePullPolicy: "{{ .Values.pullPolicy }}"
+          env:
+          - name: MANAGER_SALT_PUBLISH_PORT
+            value: "{{ if $saltNodePort }}{{ $saltPorts.publish }}{{ end }}"
+          - name: MANAGER_SALT_REQUEST_PORT
+            value: "{{ if $saltNodePort }}{{ $saltPorts.request }}{{ end }}"
           volumeMounts:
           - name: httpd-volume
             mountPath: /etc/uyuni/

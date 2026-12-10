@@ -129,6 +129,14 @@ Exposing the `tftp` service has to be done differently due to the way TFTP proto
 Either use the host network using the `tftp.hostNetwork` value or configure a load balancer for the `tftp` service.
 Note that not all load balancers will work: `serviceLB` implementation is not compatible with TFTP protocol, while MetalLB works.
 
+#### Salt ports
+
+The `salt` service can be exposed as a `NodePort` using the `services.salt.type` and `services.salt.ports` values.
+The proxy reports the node ports to the server, which gives them to its clients.
+Set them before registering any minion on the proxy: changing the Salt ports of an existing installation disconnects the registered minions.
+The chart refuses such a change unless `services.salt.allowPortsChange` is set to `true`.
+The minions then need to be bootstrapped again.
+
 Services can be configured with the following values:
 
 | Key | Type | Default | Description |
@@ -466,6 +474,7 @@ kubectl -n uyuni-proxy logs deploy/uyuni-proxy -c httpd --tail=20
 | `volumes.squid.annotations` | string | `nil` | annotations to set to the volume claim |
 | `volumes.squid.volumeName` | string | `nil` | name of the volume to force binding the claim to |
 | `volumes.squid.selector` | string | `nil` | selector to set to the volume claim to bind to a volume |
+| `skipPreFlight` | bool | `false` | Skip pre-flight validation checks (useful with helm template or --dry-run when the cluster cannot be queried). |
 
 ## Usage
 
