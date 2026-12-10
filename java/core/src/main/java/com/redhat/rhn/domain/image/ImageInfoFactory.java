@@ -52,10 +52,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Root;
-
 /**
  * Factory class for ImageInfo entity
  */
@@ -360,13 +356,10 @@ public class ImageInfoFactory extends HibernateFactory {
      * @return the image info
      */
     public static Optional<ImageInfo> lookupById(long id) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageInfo> query = builder.createQuery(ImageInfo.class);
-
-        Root<ImageInfo> root = query.from(ImageInfo.class);
-        query.where(builder.equal(root.get("id"), id));
-
-        return getSession().createQuery(query).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM ImageInfo i WHERE i.id = :id", ImageInfo.class)
+                .setParameter("id", id)
+                .uniqueResultOptional();
     }
 
     /**
@@ -576,11 +569,9 @@ public class ImageInfoFactory extends HibernateFactory {
      * @return the image repo digests
      */
     public static List<ImageRepoDigest> listImageRepoDigests() {
-        CriteriaQuery<ImageRepoDigest> criteria = getSession()
-                .getCriteriaBuilder()
-                .createQuery(ImageRepoDigest.class);
-        criteria.from(ImageRepoDigest.class);
-        return getSession().createQuery(criteria).getResultList();
+        return getSession()
+                .createQuery("FROM ImageRepoDigest", ImageRepoDigest.class)
+                .getResultList();
     }
 
     /**
@@ -589,14 +580,17 @@ public class ImageInfoFactory extends HibernateFactory {
      * @param image the image info.
      */
     public static void updateRevision(ImageInfo image) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageInfo> query = builder.createQuery(ImageInfo.class);
-        Root<ImageInfo> root = query.from(ImageInfo.class);
-
-        query.where(builder.and(builder.equal(root.get("name"), image.getName()),
-                                builder.equal(root.get("version"), image.getVersion())))
-                .orderBy(builder.desc(root.get("revisionNumber")));
-        ImageInfo found = getSession().createQuery(query).setMaxResults(1).uniqueResult();
+        ImageInfo found = getSession()
+                .createQuery("""
+                        FROM ImageInfo i
+                        WHERE i.name = :name
+                        AND i.version = :version
+                        ORDER BY i.revisionNumber DESC
+                        """, ImageInfo.class)
+                .setParameter("name", image.getName())
+                .setParameter("version", image.getVersion())
+                .setMaxResults(1)
+                .uniqueResult();
 
         if (found != image) {
             /* we have found previous revision - increase the number */
@@ -616,20 +610,23 @@ public class ImageInfoFactory extends HibernateFactory {
      * @param image the image info.
      */
     public static void obsoletePreviousRevisions(ImageInfo image) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageInfo> query = builder.createQuery(ImageInfo.class);
-        Root<ImageInfo> root = query.from(ImageInfo.class);
-        query.where(builder.and(
-                builder.equal(root.get("name"), image.getName()),
-                builder.equal(root.get("version"), image.getVersion()),
-                builder.equal(root.get("store").get("id"),
-                              Optional.ofNullable(image.getStore()).map(store -> store.getId()).orElse(null)),
-                builder.isFalse(root.get("obsolete")),
-                builder.lessThan(root.get("revisionNumber"), image.getRevisionNumber())
-                ));
-        getSession().createQuery(query).stream().forEach(obsImage -> {
-            obsImage.setObsolete(true);
-        });
+        getSession()
+                .createQuery("""
+                        FROM ImageInfo i
+                        WHERE i.name = :name
+                        AND i.version = :version
+                        AND i.store.id = :storeId
+                        AND i.obsolete = :obsolete
+                        AND i.revisionNumber < :revision
+                        """, ImageInfo.class)
+                .setParameter("name", image.getName())
+                .setParameter("version", image.getVersion())
+                .setParameter("storeId", Optional.ofNullable(image.getStore()).map(ImageStore::getId).orElse(null),
+                        Long.class)
+                .setParameter("obsolete", false)
+                .setParameter("revision", image.getRevisionNumber())
+                .stream()
+                .forEach(obsImage -> obsImage.setObsolete(true));
     }
 
     /**
@@ -651,16 +648,15 @@ public class ImageInfoFactory extends HibernateFactory {
      * @return the image info
      */
     public static Optional<DeltaImageInfo> lookupDeltaImageInfo(long sourceId, long targetId) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<DeltaImageInfo> query = builder.createQuery(DeltaImageInfo.class);
-
-        Root<DeltaImageInfo> root = query.from(DeltaImageInfo.class);
-        query.where(builder.and(
-            builder.equal(root.get("sourceImageInfo").get("id"), sourceId),
-            builder.equal(root.get("targetImageInfo").get("id"), targetId)
-            ));
-
-        return getSession().createQuery(query).uniqueResultOptional();
+        return getSession()
+                .createQuery("""
+                        FROM DeltaImageInfo d
+                        WHERE d.sourceImageInfo.id = :sourceId
+                        AND d.targetImageInfo.id = :targetId
+                        """, DeltaImageInfo.class)
+                .setParameter("sourceId", sourceId)
+                .setParameter("targetId", targetId)
+                .uniqueResultOptional();
     }
 
     /**

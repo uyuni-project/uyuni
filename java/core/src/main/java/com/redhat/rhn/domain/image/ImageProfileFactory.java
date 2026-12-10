@@ -25,10 +25,6 @@ import org.apache.logging.log4j.Logger;
 import java.util.List;
 import java.util.Optional;
 
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Root;
-
 /**
  * Factory class for ImageProfile entity
  */
@@ -77,13 +73,10 @@ public class ImageProfileFactory extends HibernateFactory {
      * @return the image profile
      */
     public static Optional<ImageProfile> lookupById(long id) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageProfile> query = builder.createQuery(ImageProfile.class);
-
-        Root<ImageProfile> root = query.from(ImageProfile.class);
-        query.where(builder.equal(root.get("profileId"), id));
-
-        return getSession().createQuery(query).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM ImageProfile p WHERE p.profileId = :id", ImageProfile.class)
+                .setParameter("id", id)
+                .uniqueResultOptional();
     }
 
     /**

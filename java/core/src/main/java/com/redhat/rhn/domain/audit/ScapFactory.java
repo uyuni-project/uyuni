@@ -34,10 +34,6 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Root;
-
 /**
  * ScapFactory - the singleton class used to fetch and store
  * com.redhat.rhn.domain.audit.* objects related to SCAP
@@ -312,11 +308,10 @@ public class ScapFactory extends HibernateFactory {
         if (ids == null || ids.isEmpty()) {
             return Collections.emptyList();
         }
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ScapContent> criteria = builder.createQuery(ScapContent.class);
-        Root<ScapContent> root = criteria.from(ScapContent.class);
-        criteria.where(root.get("id").in(ids));
-        return getSession().createQuery(criteria).getResultList();
+        return getSession()
+                .createQuery("FROM ScapContent c WHERE c.id IN (:ids)", ScapContent.class)
+                .setParameterList("ids", ids)
+                .getResultList();
     }
 
     /**
@@ -360,16 +355,16 @@ public class ScapFactory extends HibernateFactory {
      * @return the {@link XccdfRuleFix} if any
      */
     public static Optional<XccdfRuleFix> lookupRuleRemediation(String benchmarkId, String identifier) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<XccdfRuleFix> criteria = builder.createQuery(XccdfRuleFix.class);
-        Root<XccdfRuleFix> root = criteria.from(XccdfRuleFix.class);
-        criteria.where(
-            builder.and(
-                builder.equal(root.get("benchmarkIdentifier"), benchmarkId),
-                builder.equal(root.get("identifier"), identifier)
-            )
-        );
-        return getSession().createQuery(criteria).getResultStream().findFirst();
+        return getSession()
+                .createQuery("""
+                        FROM XccdfRuleFix f
+                        WHERE f.benchmarkIdentifier = :benchmarkId
+                        AND f.identifier = :identifier
+                        """, XccdfRuleFix.class)
+                .setParameter("benchmarkId", benchmarkId)
+                .setParameter("identifier", identifier)
+                .getResultStream()
+                .findFirst();
     }
 
     /**
@@ -378,18 +373,15 @@ public class ScapFactory extends HibernateFactory {
      * @return map of identifier to XccdfRuleFix
      */
     public static Map<String, XccdfRuleFix> lookupRuleRemediationsByBenchmark(String benchmarkId) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<XccdfRuleFix> criteria = builder.createQuery(XccdfRuleFix.class);
-        Root<XccdfRuleFix> root = criteria.from(XccdfRuleFix.class);
-        criteria.where(builder.equal(root.get("benchmarkIdentifier"), benchmarkId));
-
-        return getSession().createQuery(criteria)
-            .getResultStream()
-            .collect(Collectors.toMap(
-                XccdfRuleFix::getIdentifier,
-                fix -> fix,
-                (existing, replacement) -> existing
-            ));
+        return getSession()
+                .createQuery("FROM XccdfRuleFix f WHERE f.benchmarkIdentifier = :benchmarkId", XccdfRuleFix.class)
+                .setParameter("benchmarkId", benchmarkId)
+                .getResultStream()
+                .collect(Collectors.toMap(
+                    XccdfRuleFix::getIdentifier,
+                    fix -> fix,
+                    (existing, replacement) -> existing
+                ));
     }
 
     /**

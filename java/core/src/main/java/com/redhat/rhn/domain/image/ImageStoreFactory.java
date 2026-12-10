@@ -29,10 +29,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Root;
-
 /**
  * ImageStoreFactory
  */
@@ -93,11 +89,10 @@ public class ImageStoreFactory extends HibernateFactory {
      * @return Returns the ImageStoreType
      */
     public static Optional<ImageStoreType> lookupStoreTypeByLabel(String label) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageStoreType> criteria = builder.createQuery(ImageStoreType.class);
-        Root<ImageStoreType> root = criteria.from(ImageStoreType.class);
-        criteria.where(builder.equal(root.get("label"), label));
-        return getSession().createQuery(criteria).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM ImageStoreType t WHERE t.label = :label", ImageStoreType.class)
+                .setParameter("label", label)
+                .uniqueResultOptional();
     }
 
     /**
@@ -105,10 +100,9 @@ public class ImageStoreFactory extends HibernateFactory {
      * @return list of image store types
      */
     public static List<ImageStoreType> listImageStoreTypes() {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageStoreType> criteria = builder.createQuery(ImageStoreType.class);
-        criteria.from(ImageStoreType.class);
-        return getSession().createQuery(criteria).getResultList();
+        return getSession()
+                .createQuery("FROM ImageStoreType", ImageStoreType.class)
+                .getResultList();
     }
 
     /**
@@ -160,11 +154,10 @@ public class ImageStoreFactory extends HibernateFactory {
      * @return Returns the ImageStore with the given id if it exists
      */
     public static Optional<ImageStore> lookupById(long id) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageStore> criteria = builder.createQuery(ImageStore.class);
-        Root<ImageStore> root = criteria.from(ImageStore.class);
-        criteria.where(builder.equal(root.get("id"), id));
-        return getSession().createQuery(criteria).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM ImageStore s WHERE s.id = :id", ImageStore.class)
+                .setParameter("id", id)
+                .uniqueResultOptional();
     }
 
     /**

@@ -40,10 +40,6 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Root;
-
 /**
  *  HibernateFactory for the {@link com.redhat.rhn.domain.contentmgmt.ContentProject} class and related classes.
  */
@@ -433,12 +429,7 @@ public class ContentProjectFactory extends HibernateFactory {
      * @return Optional of {@link com.redhat.rhn.domain.contentmgmt.SoftwareEnvironmentTarget}
      */
     public static Optional<SoftwareEnvironmentTarget> lookupEnvironmentTargetByChannelLabel(String label, User user) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<SoftwareEnvironmentTarget> query = builder.createQuery(SoftwareEnvironmentTarget.class);
-        Root<SoftwareEnvironmentTarget> from = query.from(SoftwareEnvironmentTarget.class);
-        query.where(builder.equal(from.get("channel").get("label"), label));
-        return getSession().createQuery(query)
-                .uniqueResultOptional()
+        return lookupEnvironmentTargetByChannelLabel(label)
                 .filter(tgt -> ChannelFactory.isAccessibleByUser(tgt.getChannel().getLabel(), user.getId()));
     }
 
@@ -447,10 +438,9 @@ public class ContentProjectFactory extends HibernateFactory {
      * @return list with all SoftwareEnvironmentTarget
      */
     public static List<SoftwareEnvironmentTarget> listSoftwareEnvironmentTarget() {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<SoftwareEnvironmentTarget> query = builder.createQuery(SoftwareEnvironmentTarget.class);
-        query.from(SoftwareEnvironmentTarget.class);
-        return getSession().createQuery(query).list();
+        return getSession()
+                .createQuery("FROM SoftwareEnvironmentTarget", SoftwareEnvironmentTarget.class)
+                .list();
     }
 
     /**
@@ -460,11 +450,11 @@ public class ContentProjectFactory extends HibernateFactory {
      * @return Optional of {@link com.redhat.rhn.domain.contentmgmt.SoftwareEnvironmentTarget}
      */
     public static Optional<SoftwareEnvironmentTarget> lookupEnvironmentTargetByChannelLabel(String label) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<SoftwareEnvironmentTarget> query = builder.createQuery(SoftwareEnvironmentTarget.class);
-        Root<SoftwareEnvironmentTarget> from = query.from(SoftwareEnvironmentTarget.class);
-        query.where(builder.equal(from.get("channel").get("label"), label));
-        return getSession().createQuery(query).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM SoftwareEnvironmentTarget t WHERE t.channel.label = :label",
+                        SoftwareEnvironmentTarget.class)
+                .setParameter("label", label)
+                .uniqueResultOptional();
     }
 
     /**
@@ -474,11 +464,10 @@ public class ContentProjectFactory extends HibernateFactory {
      * @return Optional of {@link com.redhat.rhn.domain.contentmgmt.SoftwareEnvironmentTarget}
      */
     public static Optional<SoftwareEnvironmentTarget> lookupSwEnvironmentTargetById(long id) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<SoftwareEnvironmentTarget> query = builder.createQuery(SoftwareEnvironmentTarget.class);
-        Root<SoftwareEnvironmentTarget> from = query.from(SoftwareEnvironmentTarget.class);
-        query.where(builder.equal(from.get("id"), id));
-        return getSession().createQuery(query).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM SoftwareEnvironmentTarget t WHERE t.id = :id", SoftwareEnvironmentTarget.class)
+                .setParameter("id", id)
+                .uniqueResultOptional();
     }
 
     /**
@@ -607,11 +596,10 @@ public class ContentProjectFactory extends HibernateFactory {
      * @return the matching filter
      */
     public static Optional<ContentFilter> lookupFilterById(Long id) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ContentFilter> criteria = builder.createQuery(ContentFilter.class);
-        Root<ContentFilter> root = criteria.from(ContentFilter.class);
-        criteria.where(builder.equal(root.get("id"), id));
-        return getSession().createQuery(criteria).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM ContentFilter f WHERE f.id = :id", ContentFilter.class)
+                .setParameter("id", id)
+                .uniqueResultOptional();
     }
 
     /**

@@ -22,15 +22,9 @@ import com.redhat.rhn.taskomatic.task.errata.ErrataCacheWorker;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Session;
 
 import java.util.Date;
 import java.util.List;
-
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaDelete;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Root;
 
 /**
  * TaskFactory
@@ -138,15 +132,11 @@ public class TaskFactory extends HibernateFactory {
      * @param data the tasks data
      */
     public static void deleteByNameData(String name, Long data) {
-        Session session = HibernateFactory.getSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaDelete<Task> criteriaDelete = builder.createCriteriaDelete(Task.class);
-        Root<Task> root = criteriaDelete.from(Task.class);
-        criteriaDelete.where(builder.and(
-                builder.equal(root.get("name"), name),
-                builder.equal(root.get("data"), data)
-        ));
-        session.createMutationQuery(criteriaDelete).executeUpdate();
+        HibernateFactory.getSession()
+                .createMutationQuery("DELETE FROM Task t WHERE t.name = :name AND t.data = :data")
+                .setParameter("name", name)
+                .setParameter("data", data)
+                .executeUpdate();
     }
 
     /**
@@ -170,12 +160,9 @@ public class TaskFactory extends HibernateFactory {
      * @return List of Tasks or null if not found.
      */
     public static List<Task> getTaskListByNameLike(String nameIn) {
-        Session session = HibernateFactory.getSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<Task> criteriaQuery = builder.createQuery(Task.class);
-        Root<Task> root = criteriaQuery.from(Task.class);
-        criteriaQuery.select(root).where(builder.like(root.get("name"), nameIn + "%"));
-
-        return session.createQuery(criteriaQuery).list();
+        return HibernateFactory.getSession()
+                .createQuery("FROM Task t WHERE t.name LIKE :name", Task.class)
+                .setParameter("name", nameIn + "%")
+                .list();
     }
 }
