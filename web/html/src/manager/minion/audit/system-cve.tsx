@@ -29,7 +29,7 @@ export type SystemCveSeverity = "CRITICAL" | "IMPORTANT" | "MODERATE" | "LOW" | 
 
 export const ALL_SEVERITIES: SystemCveSeverity[] = ["CRITICAL", "IMPORTANT", "MODERATE", "LOW", "UNKNOWN"];
 
-const DEFAULT_SEVERITIES: SystemCveSeverity[] = ["CRITICAL", "IMPORTANT"];
+const DEFAULT_SEVERITIES: SystemCveSeverity[] = ["CRITICAL"];
 
 export const SEVERITY_LABEL: Record<SystemCveSeverity, string> = {
   CRITICAL: t("Critical"),
