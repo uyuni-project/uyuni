@@ -99,6 +99,37 @@ public class UserDetailsControllerTest extends BaseControllerTestCase {
     }
 
     @Test
+    public void testTextFieldsAreScrubbed() throws UnsupportedEncodingException {
+        JsonObject json = parse(body("<b>Ja(n)e{}</b>", "", "", false));
+        json.addProperty("lastName", "D<o>e");
+        json.addProperty("title", "(Eng){ineer}");
+        json.addProperty("prefix", "<Dr.>");
+
+        JsonObject result = update(user, json.toString());
+
+        assertTrue(result.get("success").getAsBoolean());
+        assertEquals("bJane/b", user.getFirstNames());
+        assertEquals("Doe", user.getLastName());
+        assertEquals("Engineer", user.getTitle());
+        assertEquals("Dr.", user.getPrefix());
+    }
+
+    @Test
+    public void testPasswordIsNotScrubbed() throws UnsupportedEncodingException {
+        String password = "New<Pass>(word)1";
+        JsonObject result = update(user, body("Jane", password, password, false));
+
+        assertTrue(result.get("success").getAsBoolean());
+    }
+
+    @Test
+    public void testNameMadeOfProhibitedCharsIsInvalid() throws UnsupportedEncodingException {
+        JsonObject result = update(user, body("<>", "", "", false));
+
+        assertFalse(result.get("success").getAsBoolean());
+    }
+
+    @Test
     public void testUpdatePassword() throws UnsupportedEncodingException {
         String oldPassword = user.getPassword();
         JsonObject result = update(user, body("Jane", "NewPassword1", "NewPassword1", false));

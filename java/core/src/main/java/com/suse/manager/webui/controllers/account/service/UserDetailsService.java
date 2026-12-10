@@ -23,6 +23,7 @@ import com.redhat.rhn.common.validator.ValidatorService;
 import com.redhat.rhn.domain.role.RoleFactory;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.frontend.action.user.UserActionHelper;
+import com.redhat.rhn.frontend.struts.Scrubber;
 import com.redhat.rhn.manager.user.UserManager;
 
 import com.suse.manager.webui.controllers.account.beans.UserDetailsJson;
@@ -63,6 +64,7 @@ public class UserDetailsService {
      */
     public List<String> update(User user, UserDetailsRequest request) {
         LocalizationService ls = LocalizationService.getInstance();
+        scrubTextFields(request);
         List<String> errors = new ArrayList<>(validateNames(request));
 
         String password = StringUtils.defaultString(request.getDesiredpassword());
@@ -94,6 +96,14 @@ public class UserDetailsService {
         }
         UserManager.storeUser(user);
         return errors;
+    }
+
+    // Struts scrubbed every form field except the passwords
+    private static void scrubTextFields(UserDetailsRequest request) {
+        request.setFirstNames((String) Scrubber.scrub(request.getFirstNames()));
+        request.setLastName((String) Scrubber.scrub(request.getLastName()));
+        request.setTitle((String) Scrubber.scrub(request.getTitle()));
+        request.setPrefix((String) Scrubber.scrub(request.getPrefix()));
     }
 
     private static List<String> validateNames(UserDetailsRequest request) {
