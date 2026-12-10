@@ -1,0 +1,3 @@
+- Fix memory leak in taskomatic caused by criteria queries with
+  entities as literal values kept in the query plan cache
+  (bsc#1293974)
