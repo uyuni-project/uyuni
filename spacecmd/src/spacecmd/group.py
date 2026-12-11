@@ -77,7 +77,7 @@ def do_group_addsystems(self, args):
     # pylint: disable-next=unused-variable
     args, _options = parse_command_arguments(args, arg_parser)
 
-    if not args:
+    if not args or len(args) < 2:
         self.help_group_addsystems()
         return 1
 
@@ -134,7 +134,7 @@ def do_group_removesystems(self, args):
     # pylint: disable-next=unused-variable
     args, _options = parse_command_arguments(args, arg_parser)
 
-    if not args:
+    if not args or len(args) < 2:
         self.help_group_removesystems()
         return 1
 
