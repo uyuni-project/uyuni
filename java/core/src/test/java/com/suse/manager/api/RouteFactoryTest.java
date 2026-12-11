@@ -703,6 +703,41 @@ public class RouteFactoryTest extends BaseControllerTestCase {
     }
 
     /**
+     * Tests {@link RouteFactory#compareSerializerHierarchy(ApiResponseSerializer, ApiResponseSerializer)}
+     * for equal, superclass/subclass, and unrelated serializer classes.
+     */
+    @Test
+    public void testCompareSerializerHierarchy() {
+        ApiResponseSerializer<TestResponse> baseSerializer = new TestSerializer();
+        ApiResponseSerializer<TestResponse> anotherBaseSerializer = new TestSerializer();
+        ApiResponseSerializer<TestComplexResponse> unrelatedSerializer = new TestComplexSerializer();
+        ApiResponseSerializer<TestResponseSubclass> subclassSerializer =
+                new ApiResponseSerializer<TestResponseSubclass>() {
+                    @Override
+                    public SerializedApiResponse serialize(TestResponseSubclass src) {
+                        return new SerializationBuilder().build();
+                    }
+
+                    @Override
+                    public Class<TestResponseSubclass> getSupportedClass() {
+                        return TestResponseSubclass.class;
+                    }
+                };
+
+        // Equal supported classes
+        assertEquals(0, routeFactory.compareSerializerHierarchy(baseSerializer, baseSerializer));
+        assertEquals(0, routeFactory.compareSerializerHierarchy(baseSerializer, anotherBaseSerializer));
+
+        // Superclass comes before subclass
+        assertTrue(routeFactory.compareSerializerHierarchy(baseSerializer, subclassSerializer) < 0);
+        assertTrue(routeFactory.compareSerializerHierarchy(subclassSerializer, baseSerializer) > 0);
+
+        // Unrelated classes
+        assertEquals(0, routeFactory.compareSerializerHierarchy(baseSerializer, unrelatedSerializer));
+        assertEquals(0, routeFactory.compareSerializerHierarchy(unrelatedSerializer, baseSerializer));
+    }
+
+    /**
      * Unwraps the result object from the JSON response
      * @param response the JSON response
      * @param resultType the result type

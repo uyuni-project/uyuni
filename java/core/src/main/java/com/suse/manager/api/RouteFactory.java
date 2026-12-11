@@ -342,12 +342,14 @@ public class RouteFactory {
      * @param b the second serializer
      * @return the comparison value
      */
-    private int compareSerializerHierarchy(ApiResponseSerializer<?> a, ApiResponseSerializer<?> b) {
-        //TODO: THIS COMPARATOR IS BROKEN! Do a full review of the logic
+    int compareSerializerHierarchy(ApiResponseSerializer<?> a, ApiResponseSerializer<?> b) {
         Class<?> aClass = a.getSupportedClass();
         Class<?> bClass = b.getSupportedClass();
 
-        if (aClass.isAssignableFrom(bClass)) {
+        if (aClass.equals(bClass)) {
+            return 0;
+        }
+        else if (aClass.isAssignableFrom(bClass)) {
             return -1;
         }
         else {
