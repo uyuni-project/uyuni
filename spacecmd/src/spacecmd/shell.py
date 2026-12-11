@@ -86,6 +86,8 @@ class SpacewalkShell(Cmd):
         "utils",
         "scap",
     ]
+    if sys.version_info >= (3, 6):
+        __module_list.append("gitsource")
 
     # a SyntaxError is thrown if we don't wrap this in an 'exec'
     for module in __module_list:

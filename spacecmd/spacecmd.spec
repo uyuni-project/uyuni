@@ -135,6 +135,9 @@ install -p -m0644 src/misc/spacecmd-bash-completion %{buildroot}%{_sysconfdir}/b
 
 mkdir -p %{buildroot}%{python_sitelib}/spacecmd
 install -p -m0644 src/spacecmd/*.py %{buildroot}%{python_sitelib}/spacecmd/
+%if ! 0%{?build_py3}
+rm %{buildroot}%{python_sitelib}/spacecmd/gitsource.py
+%endif
 
 mkdir -p %{buildroot}%{_mandir}/man1
 gzip -c src/doc/spacecmd.1 > %{buildroot}%{_mandir}/man1/spacecmd.1.gz
@@ -163,6 +166,9 @@ make -C po install PREFIX=%{buildroot}
 %{_sysconfdir}/bash_completion.d/spacecmd
 %license src/doc/COPYING
 %doc src/doc/README
+%if 0%{?build_py3}
+%doc src/doc/git-sources.md
+%endif
 %{_mandir}/man1/spacecmd.1%{?ext_man}
 
 %changelog
