@@ -51,6 +51,7 @@ import com.suse.oval.ovaltypes.OvalRootType;
 import com.suse.oval.parser.OvalTestUtils;
 import com.suse.oval.vulnerablepkgextractor.VulnerablePackage;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
@@ -95,6 +96,102 @@ public class CVEAuditManagerOVALTest extends BaseTestCase {
         CVEAuditSystemBuilder systemAuditResult = CVEAuditManagerOVAL.doAuditSystem(cve.getName(), results, server);
 
         assertEquals(PatchStatus.NOT_AFFECTED, systemAuditResult.getPatchStatus());
+    }
+
+    @Test
+    @DisplayName("CVE audit correctly reports for a system with an applicable patch when OVAL has no CVE definition")
+    void testCveAuditCorrectlyReportsForApplicablePatchWhenOvalHasNoCveDefinition() throws Exception {
+        OvalRootType ovalRoot = OvalTestUtils.parse(TestUtils
+                .findTestData("/com/redhat/rhn/manager/audit/oval/oval-def-1.xml"));
+
+        extractAndSaveVulnerablePackages(ovalRoot);
+
+        //create a CVE known ONLY to a channel erratum
+        String channelOnlyCveName = "CVE-1999-9999";
+        Cve channelOnlyCve = createTestCve(channelOnlyCveName);
+        assertFalse(OVALCachingFactory.canAuditCVE(channelOnlyCve.getName())); //unknown to OVAL
+        assertTrue(CVEAuditManager.isCVEIdentifierUnknown(channelOnlyCve.getName())); // known to the channel
+
+        Set<Cve> channelOnlyCves = Set.of(channelOnlyCve);
+        User user = createTestUser();
+
+        Errata errata = createTestErrata(user, channelOnlyCves);
+        Channel channel = createTestChannel(user, errata);
+        Set<Channel> channels = Set.of(channel);
+
+        // Server CPE matches the synced OVAL platform (Leap 15.4), and has an older vulnerable
+        // package installed while the assigned channel + erratum provide the newer fixed package
+        Server server = createTestServer(user, channels);
+        server.setCpe(CPE_OPENSUSE_LEAP_15_4);
+        // create a server where to install a patched package
+        Server patchedServer = createTestServer(user, channels);
+        patchedServer.setCpe(CPE_OPENSUSE_LEAP_15_4);
+
+        Package unpatchedPackage = createTestPackage(user, channel, "noarch",
+                "milkyway-dummy", "0", "1.0", "1");
+        Package patchedPackage = createTestPackage(user, errata, channel, "noarch",
+                "milkyway-dummy", "0", "2.0", "1");
+
+        createTestInstalledPackage(unpatchedPackage, server);
+        createTestInstalledPackage(patchedPackage, patchedServer);
+
+        CVEAuditManager.populateCVEChannels();
+
+        List<CVEAuditManager.CVEPatchStatus> results =
+                CVEAuditManager.listSystemsByPatchStatus(user, channelOnlyCve.getName()).toList();
+
+        Map<Long, List<CVEAuditManager.CVEPatchStatus>> resultsBySystem =
+                results.stream().collect(Collectors.groupingBy(CVEAuditManager.CVEPatchStatus::getSystemId));
+
+        // oval audit outputs NOT_AFFECTED for server
+        CVEAuditSystemBuilder auditWithOVALResultForServer =
+                CVEAuditManagerOVAL.doAuditSystem(channelOnlyCve.getName(), results, server);
+        assertEquals(PatchStatus.NOT_AFFECTED, auditWithOVALResultForServer.getPatchStatus());
+        // oval audit outputs NOT_AFFECTED for patchedServer
+        CVEAuditSystemBuilder auditWithOVALResultForPatchedServer =
+                CVEAuditManagerOVAL.doAuditSystem(channelOnlyCve.getName(), results, patchedServer);
+        assertEquals(PatchStatus.NOT_AFFECTED, auditWithOVALResultForPatchedServer.getPatchStatus());
+
+
+        // channel audit outputs AFFECTED_FULL_PATCH_APPLICABLE for server
+        CVEAuditSystemBuilder auditWithChannelsResultForServer =
+                CVEAuditManager.doAuditSystem(server.getId(), resultsBySystem.get(server.getId()));
+        assertEquals(PatchStatus.AFFECTED_FULL_PATCH_APPLICABLE, auditWithChannelsResultForServer.getPatchStatus());
+        // channel audit outputs PATCHED for patchedServer
+        CVEAuditSystemBuilder auditWithChannelsResultForPatchedServer =
+                CVEAuditManager.doAuditSystem(patchedServer.getId(), resultsBySystem.get(patchedServer.getId()));
+        assertEquals(PatchStatus.PATCHED, auditWithChannelsResultForPatchedServer.getPatchStatus());
+
+
+        // Run the full CVE audit with OVAL enabled
+        Config.get().setString(ConfigDefaults.CVE_AUDIT_ENABLE_OVAL_METADATA, "true");
+        List<CVEAuditServer> auditServers = CVEAuditManagerOVAL.listSystemsByPatchStatus(
+                user, channelOnlyCve.getName(), EnumSet.allOf(PatchStatus.class));
+
+        // check the unpatched server for an applicable patch
+        CVEAuditServer auditServer = auditServers.stream()
+                .filter(result -> result.getId() == server.getId())
+                .findFirst()
+                .orElseThrow();
+
+        // channel audit found and attached the fix channel and erratum
+        TestUtils.assertNotEmpty(auditServer.getChannels());
+        TestUtils.assertNotEmpty(auditServer.getErratas());
+
+        // an applicable patch should be found for the server
+        assertEquals(Set.of(ScanDataSource.CHANNELS), auditServer.getScanDataSources());
+        assertEquals(PatchStatus.AFFECTED_FULL_PATCH_APPLICABLE, auditServer.getPatchStatus());
+
+
+        // check the patched server for the channel patched package
+        CVEAuditServer patchedAuditServer = auditServers.stream()
+                .filter(result -> result.getId() == patchedServer.getId())
+                .findFirst()
+                .orElseThrow();
+
+        // the patched server has already a patched package
+        assertEquals(Set.of(ScanDataSource.CHANNELS), patchedAuditServer.getScanDataSources());
+        assertEquals(PatchStatus.PATCHED, patchedAuditServer.getPatchStatus());
     }
 
     /**
