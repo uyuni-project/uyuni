@@ -34,6 +34,7 @@ import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.redhat.rhn.common.conf.Config;
 import com.redhat.rhn.common.db.datasource.DataResult;
 import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.domain.channel.Channel;
@@ -43,6 +44,7 @@ import com.redhat.rhn.domain.channel.ChannelTestUtility;
 import com.redhat.rhn.domain.channel.ClonedChannel;
 import com.redhat.rhn.domain.contentmgmt.ContentFilter;
 import com.redhat.rhn.domain.contentmgmt.FilterCriteria;
+import com.redhat.rhn.domain.contentmgmt.PackageFilter;
 import com.redhat.rhn.domain.errata.AdvisoryStatus;
 import com.redhat.rhn.domain.errata.Errata;
 import com.redhat.rhn.domain.errata.ErrataFactoryTest;
@@ -66,6 +68,7 @@ import com.redhat.rhn.testing.BaseTestCaseWithUser;
 import com.redhat.rhn.testing.ChannelTestUtils;
 import com.redhat.rhn.testing.TestUtils;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -80,6 +83,8 @@ import java.util.stream.Collectors;
  * Test for the content-management related methods in {@link ChannelManager}
  */
 public class ContentManagerChannelAlignmentTest extends BaseTestCaseWithUser {
+
+    private static final String ALLOW_PATCH_RESTORES_PACKAGES = "java.clm_allow_patch_restores_packages";
 
     private Channel srcChannel;
     private Channel tgtChannel;
@@ -509,6 +514,138 @@ public class ContentManagerChannelAlignmentTest extends BaseTestCaseWithUser {
         ContentFilter allowFilter = contentManager.createFilter("allowfilter123", ALLOW, PACKAGE, criteria, user);
         contentManager.alignEnvironmentTargetSync(List.of(allowFilter, denyFilter), srcChannel, tgtChannel, user);
         assertTrue(tgtChannel.getPackages().contains(pkg));
+    }
+
+    @AfterEach
+    public void resetAllowPatchRestoresPackages() {
+        Config.get().setBoolean(ALLOW_PATCH_RESTORES_PACKAGES, "false");
+    }
+
+    private ContentFilter createDenyPackageFilter() {
+        FilterCriteria criteria = new FilterCriteria(FilterCriteria.Matcher.EQUALS, "nevra", pkg.getNameEvra());
+        return contentManager.createFilter("denypkg123", DENY, PACKAGE, criteria, user);
+    }
+
+    private ContentFilter createAllowErratumFilter() {
+        FilterCriteria criteria = new FilterCriteria(
+                FilterCriteria.Matcher.EQUALS, "advisory_name", errata.getAdvisoryName());
+        return contentManager.createFilter("allowpatch123", ALLOW, ERRATUM, criteria, user);
+    }
+
+    /**
+     * By default an ALLOW errata filter does not restore the packages excluded by a DENY package filter
+     */
+    @Test
+    public void testAllowErratumDoesNotRestorePackagesByDefault() {
+        contentManager.alignEnvironmentTargetSync(
+                List.of(createDenyPackageFilter(), createAllowErratumFilter()), srcChannel, tgtChannel, user);
+
+        tgtChannel = TestUtils.reload(tgtChannel);
+        assertTrue(tgtChannel.getErratas().contains(errata));
+        assertFalse(tgtChannel.getPackages().contains(pkg));
+    }
+
+    /**
+     * When the option is enabled, an ALLOW errata filter restores the packages excluded by a DENY package filter
+     */
+    @Test
+    public void testAllowErratumRestoresPackagesWhenEnabled() {
+        Config.get().setBoolean(ALLOW_PATCH_RESTORES_PACKAGES, "true");
+
+        contentManager.alignEnvironmentTargetSync(
+                List.of(createDenyPackageFilter(), createAllowErratumFilter()), srcChannel, tgtChannel, user);
+
+        tgtChannel = TestUtils.reload(tgtChannel);
+        assertTrue(tgtChannel.getErratas().contains(errata));
+        assertTrue(tgtChannel.getPackages().contains(pkg));
+    }
+
+    /**
+     * When the option is enabled, the DENY package filter still applies if no ALLOW errata filter matches
+     */
+    @Test
+    public void testDenyPackageStillAppliesWithoutAllowErratumWhenEnabled() {
+        Config.get().setBoolean(ALLOW_PATCH_RESTORES_PACKAGES, "true");
+
+        contentManager.alignEnvironmentTargetSync(
+                List.of(createDenyPackageFilter()), srcChannel, tgtChannel, user);
+
+        tgtChannel = TestUtils.reload(tgtChannel);
+        assertFalse(tgtChannel.getPackages().contains(pkg));
+    }
+
+    /**
+     * When the option is enabled, the packages of an erratum that is not matched by the ALLOW errata filter
+     * are not restored
+     *
+     * @throws Exception if anything goes wrong
+     */
+    @Test
+    public void testAllowErratumRestoresOnlyPackagesOfAllowedErratum() throws Exception {
+        Config.get().setBoolean(ALLOW_PATCH_RESTORES_PACKAGES, "true");
+
+        Package otherPkg = PackageTest.createTestPackage(user.getOrg());
+        Errata otherErrata = ErrataFactoryTest.createTestErrata(user.getOrg().getId());
+        otherErrata.addPackage(otherPkg);
+        ChannelTestUtility.testAddPackage(srcChannel, otherPkg);
+        srcChannel.addErrata(otherErrata);
+
+        FilterCriteria criteria = new FilterCriteria(FilterCriteria.Matcher.EQUALS, "nevra", otherPkg.getNameEvra());
+        ContentFilter denyOther = contentManager.createFilter("denyother123", DENY, PACKAGE, criteria, user);
+
+        contentManager.alignEnvironmentTargetSync(
+                List.of(createDenyPackageFilter(), denyOther, createAllowErratumFilter()),
+                srcChannel, tgtChannel, user);
+
+        tgtChannel = TestUtils.reload(tgtChannel);
+        assertTrue(tgtChannel.getPackages().contains(pkg));
+        assertFalse(tgtChannel.getPackages().contains(otherPkg));
+    }
+
+    /**
+     * When the option is enabled, a package shared by an allowed and a denied erratum is kept
+     *
+     * @throws Exception if anything goes wrong
+     */
+    @Test
+    public void testRestoredPackageSharedWithDeniedErratumIsKept() throws Exception {
+        Config.get().setBoolean(ALLOW_PATCH_RESTORES_PACKAGES, "true");
+
+        Errata deniedErrata = ErrataFactoryTest.createTestErrata(user.getOrg().getId());
+        deniedErrata.addPackage(pkg);
+        srcChannel.addErrata(deniedErrata);
+
+        FilterCriteria criteria = new FilterCriteria(
+                FilterCriteria.Matcher.EQUALS, "advisory_name", deniedErrata.getAdvisoryName());
+        ContentFilter denyErratum = contentManager.createFilter("denypatch123", DENY, ERRATUM, criteria, user);
+
+        contentManager.alignEnvironmentTargetSync(
+                List.of(createDenyPackageFilter(), denyErratum, createAllowErratumFilter()),
+                srcChannel, tgtChannel, user);
+
+        tgtChannel = TestUtils.reload(tgtChannel);
+        assertTrue(tgtChannel.getErratas().contains(errata));
+        assertFalse(tgtChannel.getErratas().contains(deniedErrata));
+        assertTrue(tgtChannel.getPackages().contains(pkg));
+    }
+
+    /**
+     * When the option is enabled, packages excluded by a filter generated by the dependency resolution
+     * (not persisted, e.g. from module filters) are not restored
+     */
+    @Test
+    public void testGeneratedPackageFilterIsNotOverriddenWhenEnabled() {
+        Config.get().setBoolean(ALLOW_PATCH_RESTORES_PACKAGES, "true");
+
+        PackageFilter generatedDeny = new PackageFilter();
+        generatedDeny.setRule(DENY);
+        generatedDeny.setCriteria(new FilterCriteria(FilterCriteria.Matcher.EQUALS, "nevra", pkg.getNameEvra()));
+
+        contentManager.alignEnvironmentTargetSync(
+                List.of(generatedDeny, createAllowErratumFilter()), srcChannel, tgtChannel, user);
+
+        tgtChannel = TestUtils.reload(tgtChannel);
+        assertFalse(tgtChannel.getPackages().contains(pkg));
     }
 
     /**
