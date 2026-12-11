@@ -1,0 +1,2 @@
+- Updated the help text on the "Edit State Ranks" section
+  to correctly describe the state execution order (bsc#1290498)
