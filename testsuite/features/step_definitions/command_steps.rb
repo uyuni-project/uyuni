@@ -711,7 +711,10 @@ Then(/^the server log should not contain "([^"]*)" errors$/) do |component|
       # While the database container stops and restarts, the salt-event-notification-poller thread in the server container
       # is interrupted mid-query or while waiting on the JDBC connection pool, and new connections fail
       # while the "db" host is unresolvable
+      # The SQL Error WARN line that precedes it and the event thread failing on its closed session are part of the same restart
       is_transient_db_restart = record.include?('An SQLException was provoked by the following failure: java.lang.InterruptedException') ||
+                                record.include?('SqlExceptionHelper - SQL Error: 0, SQLState: null') ||
+                                (record.include?('[salt-event-thread-') && record.include?('Session/EntityManager is closed')) ||
                                 (record.include?('Connections could not be acquired from the underlying database') && record.include?('UnknownHostException: db'))
 
       !is_transient_db_restart &&
