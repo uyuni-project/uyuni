@@ -666,6 +666,66 @@ Some more irrelevant data
         # __cause__ of the GeneralRepoException
         assert "hot" in str(exc.value.__cause__)
 
+    def test_get_pkg_index_raw_falls_back_to_next_format(self):
+        """
+        Test that the next index format is fetched when the previous one is missing.
+
+        :return:
+        """
+        responses = [
+            FakeRequests().conf(status_code=http.HTTPStatus.NOT_FOUND, content=b""),
+            FakeRequests().conf(status_code=http.HTTPStatus.OK, content=b"xz-data"),
+        ]
+        with patch("spacewalk.common.repo.requests.get", side_effect=responses):
+            assert DpkgRepo("http://dummy/url").get_pkg_index_raw() == (
+                DpkgRepo.PKG_XZ,
+                b"xz-data",
+            )
+
+    @pytest.mark.parametrize(
+        "status_code",
+        [http.HTTPStatus.NOT_FOUND, http.HTTPStatus.SERVICE_UNAVAILABLE],
+    )
+    def test_get_pkg_index_raw_no_index_found(self, status_code):
+        """
+        Test that an unavailable package index raises instead of looking like an empty repo.
+
+        :return:
+        """
+        response = FakeRequests().conf(status_code=status_code, content=b"")
+        with patch(
+            "spacewalk.common.repo.requests.get", return_value=response
+        ) as get_mock:
+            with pytest.raises(GeneralRepoException) as exc:
+                DpkgRepo("http://dummy/url").get_pkg_index_raw()
+
+        assert get_mock.call_count == 3
+        assert f"HTTP {int(status_code)}" in str(exc.value)
+
+    def test_get_local_pkg_index_raw_no_index_found(self, tmp_path):
+        """
+        Test that a missing local package index raises instead of looking like an empty repo.
+
+        :return:
+        """
+        with pytest.raises(GeneralRepoException) as exc:
+            DpkgRepo(f"file://{tmp_path}/").get_pkg_index_raw()
+
+        assert "file not found" in str(exc.value)
+
+    def test_verify_packages_index_no_index_found(self):
+        """
+        Test that verification fails when the package index cannot be fetched.
+
+        :return:
+        """
+        response = FakeRequests().conf(
+            status_code=http.HTTPStatus.SERVICE_UNAVAILABLE, content=b""
+        )
+        with patch("spacewalk.common.repo.requests.get", return_value=response):
+            with pytest.raises(GeneralRepoException):
+                DpkgRepo("http://dummy/url").verify_packages_index()
+
     def test_append_index_file_to_url(self):
         """
         Test append index files to the given url.
