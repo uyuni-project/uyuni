@@ -12,7 +12,7 @@ Target page: $ARGUMENTS (a legacy page URL, e.g. `/rhn/account/UserDetails.do`).
 Reference migration: the "My Account" page (`/rhn/manager/account/user-details`). Read its files
 as the template before planning:
 
-- Java: `java/core/src/main/java/com/suse/manager/webui/controllers/account/` (`UserDetailsController`, `UserDetailsService`, `UserDetailsJson`, `UserDetailsRequest`), jade template under `java/core/src/main/resources/com/suse/manager/webui/controllers/account/templates/`, test `java/core/src/test/java/com/suse/manager/webui/controllers/account/UserDetailsControllerTest.java`
+- Java: `java/core/src/main/java/com/suse/manager/webui/controllers/account/` (`UserDetailsController`; `service/UserDetailsService`; `beans/UserDetailsJson`, `beans/UserDetailsRequest`), jade template under `java/core/src/main/resources/com/suse/manager/webui/controllers/account/templates/`, test `java/core/src/test/java/com/suse/manager/webui/controllers/account/UserDetailsControllerTest.java`
 - React: `web/html/src/manager/account/` (`index.ts`, `UserDetails/user-details{,.renderer,.types,.test}.ts*`), registered in `web/html/src/manager/index.ts`
 - Style references: `admin/handlers/ServerSettingsController.java`, `web/html/src/manager/admin/server-settings/`
 
@@ -41,7 +41,7 @@ Take length limits and conditional requirements from the validation XSD/JSP and 
 The new UI must match the old one; any intentional difference must be listed and approved. Ask the user to compare old/new in a browser at the end (you cannot render the app).
 
 ### 3. Business logic parity
-Port the action logic into a `<Page>Service` (like `UserDetailsService`), keeping the same validations, ordering and messages. Reuse existing helpers and the existing validation XSD (`Validator` + `ValidatorService`) instead of re-implementing; keep the XSD where it is if other pages still use it. Port input cleaning the form bean or action applied (e.g. `Scrubber.scrub`, trimming). Scrubbing is often implicit: a form bean of type `ScrubbingDynaActionForm` in `struts-config.xml` is scrubbed by `RhnRequestProcessor` on every String field except those listed in its `no_scrub` property (`no_paren_scrub` keeps parentheses), so scrub the same fields in the service. Errors are localized server-side with `LocalizationService` and returned as `ResultJson.error(messages)` with HTTP 400. Call out any behavior that cannot be ported 1:1 (e.g. Struts form defaults) in the plan.
+Port the action logic into a `<Page>Service` in the `service` sub-package (like `UserDetailsService`), keeping the same validations, ordering and messages. Reuse existing helpers and the existing validation XSD (`Validator` + `ValidatorService`) instead of re-implementing; keep the XSD where it is if other pages still use it. Port input cleaning the form bean or action applied (e.g. `Scrubber.scrub`, trimming). Scrubbing is often implicit: a form bean of type `ScrubbingDynaActionForm` in `struts-config.xml` is scrubbed by `RhnRequestProcessor` on every String field except those listed in its `no_scrub` property (`no_paren_scrub` keeps parentheses), so scrub the same fields in the service. Errors are localized server-side with `LocalizationService` and returned as `ResultJson.error(messages)` with HTTP 400. Call out any behavior that cannot be ported 1:1 (e.g. Struts form defaults) in the plan.
 
 ### 4. Plan contents
 Context, UI parity table, logic parity notes, files to add/change/delete, sibling pages migrated or left on Struts, shared code kept, RBAC and schema changes, tests, Cucumber impact, verification, open questions.
@@ -49,7 +49,7 @@ Note that specs may use wrong paths: the Java sources are under `java/core/src/m
 
 ## Implementation rules
 
-**Backend** (`com.suse.manager.webui.controllers.<area>`):
+**Backend** (`com.suse.manager.webui.controllers.<area>`; the service goes in `<area>.service` and the request/response beans in `<area>.beans`, the controller stays in `<area>`):
 - `<Page>Controller.initRoutes(JadeTemplateEngine jade)`: `get("/manager/<area>/<page>", withUserPreferences(withCsrfToken(withUser(...))), jade)` for the view and `post("/manager/api/<area>/<page>", withUser(...))` for the API. Use the matching `withOrgAdmin`/`withProductAdmin` wrapper if the old action had `acls`.
 - Gson with `serializeNulls()`, plus `ECMAScriptDateAdapter` only if the payload has `Date` fields; beans for request/response; return `ResultJson.success(data, messages)` / `ResultJson.error(messages)`.
 - Jade template: copy `server-settings.jade`, change the element id, page key and renderer arguments.
