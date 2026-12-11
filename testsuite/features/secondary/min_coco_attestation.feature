@@ -20,7 +20,7 @@ Feature: Confidential Computing attestation of a SLES minion
     When I follow "Audit" in the content area
     And I follow "Confidential Computing"
     And I follow "Settings"
-    And I toggle "Enable attestation"
+    And I enable the "Enable attestation" toggle
     And I click on "Save"
     Then I should see a "has been updated successfully" text
 
@@ -41,6 +41,6 @@ Feature: Confidential Computing attestation of a SLES minion
     When I follow "Audit" in the content area
     And I follow "Confidential Computing"
     And I follow "Settings"
-    And I toggle "Enable attestation"
+    And I disable the "Enable attestation" toggle
     And I click on "Save"
     Then I should see a "has been updated successfully" text

@@ -345,8 +345,10 @@ When(/^I click on the "([^"]*)" toggler$/) do |target_status|
   end
 end
 
-When(/^I toggle "([^"]*)"$/) do |label|
-  find(:xpath, "//span[contains(@class, 'pointer')][.//span[normalize-space()='#{label}']]").click
+When(/^I (enable|disable) the "([^"]*)" toggle$/) do |action, label|
+  toggle = find(:xpath, "//span[contains(@class, 'pointer')][.//span[normalize-space()='#{label}']]")
+  toggle.click if toggle.has_css?('.fa-toggle-on') != (action == 'enable')
+  raise ScriptError, "Toggle '#{label}' was not #{action}d" unless toggle.has_css?(action == 'enable' ? '.fa-toggle-on' : '.fa-toggle-off')
 end
 
 def coco_attestation_ids
