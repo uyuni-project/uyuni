@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-11 09:38+0100\n"
-"PO-Revision-Date: 2026-12-07 12:13+0000\n"
+"PO-Revision-Date: 2026-12-11 19:14+0000\n"
 "Last-Translator: Ferdinand Galko <galko.ferdinand@gmail.com>\n"
 "Language-Team: Slovak <https://l10n.opensuse.org/projects/uyuni/web/sk/>\n"
 "Language: sk\n"
@@ -75,10 +75,8 @@ msgid "No consecutive identical characters"
 msgstr "Obmedzenie po sebe idúcich znakov"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:188
-#, fuzzy
-#| msgid "CA password"
 msgid "Confirm the password"
-msgstr "Heslo CA"
+msgstr "Potvrďte heslo"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:191
 msgid "Passwords do not match"
@@ -4154,10 +4152,8 @@ msgid "Filter deleted successfully"
 msgstr "Filter bol úspešne vymazaný"
 
 #: ../html/src/manager/content-management/list-filters/filter-form.tsx:51
-#, fuzzy
-#| msgid "Must be at least 4 characters"
 msgid "Must not exceed {max} characters."
-msgstr "Musia byť aspoň 4 znaky"
+msgstr "Nesmie presiahnuť {max} znakov."
 
 #: ../html/src/manager/content-management/list-filters/filter-form.tsx:98
 msgid "Bear in mind that all the associated projects need to be rebuilt after a filter update"
