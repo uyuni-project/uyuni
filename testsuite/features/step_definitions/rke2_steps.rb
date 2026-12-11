@@ -109,7 +109,7 @@ When('I configure the salt bundle pillar on the RKE2 server') do
     mgr_force_venv_salt_minion: True
     SALT_BUNDLE_CONFIG
   SH
-  get_target('server').run(script)
+  get_target('server').run("mgrctl exec -- sh -c #{Shellwords.escape(script)}", runs_in_container: false)
 end
 
 # The podman server gets this from sumaform (server_containerized/testsuite.sls); on RKE2 the server is
@@ -121,7 +121,7 @@ When('I enable remote access to the Cobbler API on the RKE2 server') do
     grep -q 'redhat_management_permissive: true' /etc/cobbler/settings.yaml
     systemctl restart cobblerd
   SH
-  get_target('server').run(script)
+  get_target('server').run("mgrctl exec -- sh -c #{Shellwords.escape(script)}", runs_in_container: false)
 end
 
 # The podman server gets this from sumaform (server_containerized/testsuite.sls); on RKE2 the server is
@@ -136,6 +136,13 @@ When('I start logging the Salt events on the RKE2 server') do
   server.run('systemctl start salt-events.service')
   server.run_until_ok('systemctl is-active salt-events.service')
   server.run_until_ok('test -f /var/log/rhn/salt-event.log')
+end
+
+# The server node is created before MLM is installed, so it does not detect mgrctl then.
+# Rebuild it once the uyuni pods are ready, so that run and inject go into the server pod.
+When('I rebuild the server node now that MLM runs on RKE2') do
+  node = get_target('server', refresh: true)
+  raise ScriptError, 'mgrctl is still not detected on the server after the install' unless node.has_mgrctl
 end
 
 Then('the setup marker file should exist on "server"') do

@@ -270,6 +270,41 @@ public class MinionActionCleanupTest extends JMockBaseTestCaseWithUser {
         assertEquals(ActionFactory.STATUS_PICKED_UP, serverAction.getStatus());
     }
 
+    @Test
+    public void testActionOfRunningActionChainIsNotFailed() throws Exception {
+        MinionServer minion = MinionServerFactoryTest.createTestMinionServer(user);
+        ServerAction serverAction = createOldPickedUpAction(minion);
+        ActionChain actionChain = ActionChainFactory.createActionChain(TestUtils.randomString(), user);
+        ActionChainFactory.queueActionChainEntry(serverAction.getParentAction(), actionChain, minion);
+        TestUtils.flushSession();
+
+        runCleanup(List.of(runningActionChainJob(actionChain.getId())), minion);
+
+        serverAction = reloadServerAction(minion, serverAction.getParentAction().getId());
+        assertEquals(ActionFactory.STATUS_PICKED_UP, serverAction.getStatus());
+    }
+
+    @Test
+    public void testActionOfOtherRunningActionChainIsFailed() throws Exception {
+        MinionServer minion = MinionServerFactoryTest.createTestMinionServer(user);
+        ServerAction serverAction = createOldPickedUpAction(minion);
+        ActionChain actionChain = ActionChainFactory.createActionChain(TestUtils.randomString(), user);
+        ActionChain otherChain = ActionChainFactory.createActionChain(TestUtils.randomString(), user);
+        ActionChainFactory.queueActionChainEntry(serverAction.getParentAction(), actionChain, minion);
+        TestUtils.flushSession();
+
+        runCleanup(List.of(runningActionChainJob(otherChain.getId())), minion);
+
+        serverAction = reloadServerAction(minion, serverAction.getParentAction().getId());
+        assertEquals(ActionFactory.STATUS_FAILED, serverAction.getStatus());
+    }
+
+    private SaltUtil.RunningInfo runningActionChainJob(long actionChainId) {
+        String json = "{\"jid\": \"20260101000000000000\", \"fun\": \"mgractionchains.start\"," +
+                " \"metadata\": {\"suma-action-chain\": true, \"suma-action-chain-id\": " + actionChainId + "}}";
+        return new JsonParser<>(new TypeToken<SaltUtil.RunningInfo>() { }).parse(json);
+    }
+
     private ServerAction createOldPickedUpAction(MinionServer minion) {
         return createPickedUpAction(minion, Date.from(Instant.now().minus(2, ChronoUnit.HOURS)));
     }
@@ -319,9 +354,13 @@ public class MinionActionCleanupTest extends JMockBaseTestCaseWithUser {
     }
 
     private void runCleanup(MinionServer... minions) {
+        runCleanup(Collections.emptyList(), minions);
+    }
+
+    private void runCleanup(List<SaltUtil.RunningInfo> runningInfos, MinionServer... minions) {
         Map<String, Result<List<SaltUtil.RunningInfo>>> running = new HashMap<>();
         Arrays.stream(minions).forEach(minion ->
-                running.put(minion.getMinionId(), new Result<>(Xor.right(Collections.emptyList()))));
+                running.put(minion.getMinionId(), new Result<>(Xor.right(runningInfos))));
 
         SaltService saltServiceMock = mock(SaltService.class);
         context().checking(new Expectations() { {

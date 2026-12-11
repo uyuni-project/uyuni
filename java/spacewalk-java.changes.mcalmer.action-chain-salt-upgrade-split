@@ -1,0 +1,2 @@
+- Do not split action chains at the upgrade of the salt minion for
+  salt-ssh and transactional systems

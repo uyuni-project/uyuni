@@ -241,7 +241,7 @@ public class UserTest extends MockObjectTestCase {
                 allowing(pamServiceFactory).getInstance(authService);
                 will(returnValue(new PamServiceWrapper(authService, runtime)));
 
-                allowing(runtime).exec(ArrayUtils.toArray("/sbin/unix2_chkpwd", authService, usr.getLogin()));
+                allowing(runtime).exec(ArrayUtils.toArray("/usr/sbin/unix2_chkpwd", authService, usr.getLogin()));
                 will(returnValue(process));
 
                 allowing(process).getOutputStream();

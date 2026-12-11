@@ -9,6 +9,7 @@ on:
     branches: [ master ]
     paths:
       - 'containers/mlm-supportconfig/kubectl-mlm_supportconfig*'
+      - '.github/workflows/hash-check.yml'
 
 permissions:
   contents: read

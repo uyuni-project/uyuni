@@ -28,6 +28,7 @@ import com.redhat.rhn.frontend.xmlrpc.BaseHandler;
 import com.redhat.rhn.frontend.xmlrpc.serializer.SerializerFactory;
 import com.redhat.rhn.manager.session.SessionManager;
 
+import com.suse.common.errors.UyuniGeneralException;
 import com.suse.utils.ParameterizedTypeImpl;
 
 import com.google.gson.Gson;
@@ -51,6 +52,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -176,7 +178,9 @@ public class RouteFactory {
             Map<String, JsonElement> requestParams;
             try {
                 requestParams = requestParser.parseQueryParams(req.queryMap().toMap());
-                requestParams.putAll(requestParser.parseBody(req.body()));
+                if (!isMultipartRequest(req)) {
+                    requestParams.putAll(requestParser.parseBody(req.body()));
+                }
             }
             catch (ParseException e) {
                 LOG.error(e.getMessage(), e);
@@ -218,7 +222,8 @@ public class RouteFactory {
                 // rollback here.
                 // The equivalent for XMLRPC is implemented in BaseHandler.invoke
                 HibernateFactory.rollbackTransaction();
-                if (!(exceptionInMethod instanceof FaultException)) {
+                if (!(exceptionInMethod instanceof FaultException ||
+                        exceptionInMethod instanceof UyuniGeneralException)) {
                     if (LOG.isInfoEnabled()) {
                         LOG.warn("{}: is not a fault exception.", exceptionInMethod.getClass().getName(),
                                 exceptionInMethod);
@@ -232,6 +237,11 @@ public class RouteFactory {
             }
         };
         return asJson(route);
+    }
+
+    static boolean isMultipartRequest(Request request) {
+        String contentType = request.contentType();
+        return contentType != null && contentType.toLowerCase(Locale.ROOT).startsWith("multipart/");
     }
 
     /**

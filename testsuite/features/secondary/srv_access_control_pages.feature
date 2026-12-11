@@ -76,6 +76,23 @@ Feature: Role-based access control: Salt and image management pages
     When I visit the "/rhn/Logout.do" path
     Then I should see a "Sign In" button
 
+  Scenario: Deny the image build page without its permission
+    Given I am authorized as "rbac_page_tester" with password "rbac_page_tester"
+    When I visit the "/rhn/manager/cm/build" path
+    Then I should see a "403: Access Denied" text
+    When I visit the "/rhn/Logout.do" path
+    Then I should see a "Sign In" button
+
+  Scenario: Open the image build page through a custom access group
+    Given I am authorized for the "Admin" section
+    When I call access.grant_access() on "qe_rbac_page_group" with namespace "cm.build" and mode "W"
+    And I call access.grant_access() on "qe_rbac_page_group" with namespace "cm.image.overview" and mode "R"
+    And I am authorized as "rbac_page_tester" with password "rbac_page_tester"
+    And I visit the "/rhn/manager/cm/build" path
+    Then I should see a "Build Image" text in the content area
+    When I visit the "/rhn/Logout.do" path
+    Then I should see a "Sign In" button
+
   Scenario: Cleanup: remove the RBAC page test user and access group
     Given I am authorized for the "Admin" section
     And the access group "qe_rbac_page_group" does not exist

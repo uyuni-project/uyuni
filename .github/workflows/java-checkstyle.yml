@@ -45,6 +45,17 @@ jobs:
         path: java/lib
         key: ${{ runner.os }}-java-lib-${{ hashFiles('java/buildconf/ivy/*.*') }}
 
+    - name: Cache Ivy downloads (Maven Central)
+      if: steps.cache-dependencies.outputs.cache-hit != 'true'
+      uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 #v4.3.0
+      with:
+        path: |
+          ~/.ivy2/cache
+          !~/.ivy2/cache/suse
+        key: ${{ runner.os }}-java-checkstyle-ivy2-cache-${{ hashFiles('java/buildconf/ivy/*.*') }}
+        restore-keys: |
+          ${{ runner.os }}-java-checkstyle-ivy2-cache-
+
     - name: Resolve dependencies
       if: steps.cache-dependencies.outputs.cache-hit != 'true'
       run: |
@@ -57,9 +68,12 @@ jobs:
       run: tar cf java-build.tar.gz java/build java/lib
 
     - name: Save PR data to file
+      env:
+        PR_NUMBER: ${{ github.event.number }}
+        PR_BASE: ${{ github.event.pull_request.base.ref }}
       run: |
-        echo "PR_NUMBER=${{ github.event.number }}" >>pr_data
-        echo "PR_BASE=${{ github.event.pull_request.base.ref }}" >>pr_data
+        echo "PR_NUMBER=${PR_NUMBER}" >>pr_data
+        echo "PR_BASE=${PR_BASE}" >>pr_data
 
     - name: Archive Java build artifacts
       uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 #v5.0.0

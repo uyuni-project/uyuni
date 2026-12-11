@@ -248,15 +248,16 @@ public class PackageRefreshListAction extends PackageAction {
             server.setOs(grains.getValueAsString("osfullname"));
             server.setCpe(grains.getValueAsString("cpe"));
 
-            /** Release is set directly from grain information for SUSE systems only.
+            /** Release is set directly from grain information for SUSE and Debian systems only.
              RH systems require some parsing on the grains to get the correct release
              See RegisterMinionEventMessageAction#getOsRelease
 
-             However, release can change only after product migration and SUMA supports this only on SUSE systems.
-             Also, the getOsRelease method requires remote command execution and was therefore avoided for now.
+             The release changes after a product migration on SUSE and a release upgrade on Debian and Ubuntu.
+             The getOsRelease method requires remote command execution and was therefore avoided for now.
              If we decide to support RedHat distro/SP upgrades in the future, this code has to be reviewed.
              */
-            if (server.getOsFamily().equals(ServerConstants.OS_FAMILY_SUSE)) {
+            if (server.getOsFamily().equals(ServerConstants.OS_FAMILY_SUSE) ||
+                    server.getOsFamily().equals(ServerConstants.OS_FAMILY_DEBIAN)) {
                 server.setRelease(grains.getValueAsString("osrelease"));
             }
         }

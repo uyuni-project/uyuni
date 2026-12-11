@@ -196,6 +196,12 @@ public class FilterApiController {
                             Collections.singletonList(LOC.getMessage("contentmanagement.filter_exists")))
             ), new TypeToken<>() { });
         }
+        catch (ValidatorException e) {
+            return json(GSON, res, HttpStatus.SC_BAD_REQUEST, ResultJson.error(Collections.emptyList(),
+                    Collections.singletonMap("labelPrefix",
+                            Collections.singletonList(LOC.getMessage("contentmanagement.filter_name_too_long")))
+            ), new TypeToken<>() { });
+        }
 
         if (!StringUtils.isEmpty(createFilterRequest.getProjectLabel())) {
             for (ContentFilter createdFilter : createdFilters) {

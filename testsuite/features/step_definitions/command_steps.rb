@@ -626,6 +626,56 @@ Then(/^the taskomatic logs should not contain errors$/) do
   end
 end
 
+Then(/^OVAL vulnerability data should( not)? exist for the OS of "([^"]*)"$/) do |negated, host|
+  cpe, count = oval_coverage(get_system_id(get_target(host)))
+  raise ScriptError, "#{host} has no CPE in the server database, so no OVAL data can match it" if cpe.empty?
+  raise ScriptError, "#{count} OVAL vulnerability rows on the server still match the CPE #{cpe} of #{host}" if negated && count.positive?
+  raise ScriptError, "No OVAL vulnerability data on the server matches the CPE #{cpe} of #{host}" if !negated && count.zero?
+end
+
+# The table has one row per OVAL definition, with the columns "CVE", "package" and "fixed version": the CVE affects every
+# installed version of the package older than the fixed version.
+# The CVE audit only treats a CVE as known to OVAL while the server stores a vulnerability row for it.
+Then(/^the OVAL data of the server should declare "([^"]*)"$/) do |cve|
+  query = 'SELECT c.name, count(*) FROM suseOVALPlatformVulnerable v JOIN rhncve c ON c.id = v.cve_id GROUP BY c.name'
+  output, _code = get_target('server').run("echo \"#{query}\" | spacewalk-sql --select-mode -")
+  log "CVEs of the OVAL data:\n#{output}"
+  raise ScriptError, "The OVAL data of the server has no vulnerability row for #{cve}:\n#{output}" unless output.match?(/^\s*#{Regexp.escape(cve)}\s*\|/)
+end
+
+When(/^I point the OVAL sources of the server to a fixture for the OS of "([^"]*)" declaring:$/) do |host, table|
+  oval_use_fixture(table.hashes, host)
+end
+
+When(/^I (enable|disable) the use of OVAL data by the CVE audit$/) do |action|
+  oval_set_metadata_audit(action == 'enable')
+end
+
+# Removes the CPE the way a system registered before the CPE collection has none. The "Update Packages List" action
+# collects it again.
+When(/^I remove the CPE of "([^"]*)" from the server database$/) do |host|
+  oval_remove_cpe(get_system_id(get_target(host)))
+end
+
+Then(/^the CPE of "([^"]*)" should( not)? be set in the server database$/) do |host, negated|
+  cpe, _count = oval_coverage(get_system_id(get_target(host)))
+  raise ScriptError, "#{host} has the CPE '#{cpe}' in the server database" if negated && !cpe.empty?
+  raise ScriptError, "#{host} has no CPE in the server database" if !negated && cpe.empty?
+end
+
+When(/^I clear the OVAL sources of the server$/) do
+  oval_write_sources
+end
+
+When(/^I restore the OVAL sources of the server$/) do
+  oval_restore_sources
+end
+
+# The product never deletes OVAL platforms: without this, the minion stays "covered by OVAL" for later features
+When(/^I delete the OVAL platforms of the server that have no vulnerability data$/) do
+  oval_delete_platforms_without_data
+end
+
 Then(/^the logs messages should not contain SELinux denials$/) do
   server = get_target('server')
   # Without a terminal, ausearch reads stdin instead of the audit logs and never returns: --input-logs forces the logs.
@@ -691,17 +741,16 @@ When(/^I execute spacewalk-debug on the server$/) do
 end
 
 When(/^I extract the log files from all our active nodes$/) do
-  ENV_VAR_BY_HOST.each do |host, _env_var|
-    get_target(host)
-  rescue StandardError
-    # Catch exceptions silently
-  end
-  $node_by_host.each do |host, node|
-    next if node.nil? || %w[salt_migration_minion localhost *-ctl].include?(host)
-
+  # Only the declared hosts, one alias per machine (e.g. hub is server, peripheral1 is server2)
+  hosts = ENV_VAR_BY_HOST.keys - %w[localhost salt_migration_minion]
+  hosts = hosts.select { |host| ENV.key?(ENV_VAR_BY_HOST[host]) }.uniq { |host| ENV.fetch(ENV_VAR_BY_HOST[host]) }
+  hosts.each do |host|
+    node = get_target(host)
     $stdout.puts "Host: #{host}"
     $stdout.puts "Node: #{node.full_hostname}"
     extract_logs_from_node(node, host)
+  rescue StandardError, ScriptError => e
+    $stdout.puts "⚠️ WARN: Skipping log extraction for host #{host}: #{e.message}"
   end
 end
 
@@ -1461,6 +1510,9 @@ end
 When(/^I refresh packages list via spacecmd on "([^"]*)"$/) do |client|
   node = get_system_name(client)
   get_target('server').run('spacecmd -u admin -p admin clear_caches')
+  # Event history leaves out queued actions, so also take the in-progress ones: any new action has a higher id than all of them
+  queued_ids = api_client_for('server').schedule.list_in_progress_actions.map { |a| a['id'] }
+  add_context(:"package_refresh_baseline_#{client}", (queued_ids + get_last_events(client, 10).map { |e| e['id'] }).max || 0)
   command = "spacecmd -u admin -p admin system_schedulepackagerefresh #{node}"
   get_target('server').run(command)
 end
@@ -1474,31 +1526,22 @@ When(/^I refresh the packages list via package manager on "([^"]*)"$/) do |host|
 end
 
 Then(/^I wait until refresh package list on "(.*?)" is finished$/) do |client|
-  round_minute = 60 # spacecmd uses timestamps with precision to minutes only
-  long_wait_delay = 600
-  current_time = Time.now.strftime('%Y%m%d%H%M')
-  timeout_time = (Time.now + long_wait_delay + round_minute).strftime('%Y%m%d%H%M')
-  node = get_system_name(client)
-  get_target('server').run('spacecmd -u admin -p admin clear_caches')
-  # Gather all the ids of package refreshes existing at MLM
-  refreshes, = get_target('server').run('spacecmd -u admin -p admin schedule_list | grep \'Package List Refresh\' | cut -f1 -d\' \'', check_errors: false)
-  node_refreshes = ''
-  refreshes.split.each do |refresh_id|
-    next unless refresh_id.match('/[0-9]{1,4}/')
+  baseline = get_context(:"package_refresh_baseline_#{client}")
+  raise "No baseline stored for #{client} - run 'I refresh packages list via spacecmd on \"#{client}\"' first" if baseline.nil?
 
-    refresh_result, = get_target('server').run("spacecmd -u admin -p admin schedule_details #{refresh_id}") # Filter refreshes for specific system
-    next unless refresh_result.include? node
+  event = nil
+  begin
+    repeat_until_timeout(timeout: 600) do
+      event = get_last_events(client, 50).find { |e| e['id'] > baseline && e['summary'].include?('Package List Refresh') }
+      break if event
 
-    node_refreshes += "^#{refresh_id}|"
+      sleep 2
+    end
+  rescue Timeout::Error
+    details = with_diagnostic_deadline('diagnostics unavailable') { "last events: #{recent_events_summary(client)}; #{queued_actions_summary(client, 'Package List Refresh')}" }
+    raise "No new 'Package List Refresh' event for #{client} after action #{baseline}; #{details}"
   end
-  cmd = "spacecmd -u admin -p admin schedule_list #{current_time} #{timeout_time} | egrep '#{node_refreshes.delete_suffix('|')}'"
-  repeat_until_timeout(timeout: long_wait_delay, message: '\'refresh package list\' did not finish') do
-    result, _code = get_target('server').run(cmd, check_errors: false)
-    sleep 1
-    next if result.include? '0    0    1'
-    break if result.include? '1    0    0'
-    raise ScriptError, 'refresh package list failed' if result.include? '0    1    0'
-  end
+  wait_action_complete(event['id'], timeout: 600)
 end
 
 When(/^spacecmd should show packages "([^"]*)" installed on "([^"]*)"$/) do |packages, client|
@@ -2051,8 +2094,8 @@ Then(/^the word "([^']*)" does not occur more than (\d+) times in "(.*)" on "([^
   raise "The word #{word} occured #{occurences} times, which is more more than #{threshold} times in file #{path}" if occurences > threshold
 end
 
-When(/^I store the current last event id for "([^"]*)"$/) do |host|
-  add_context(:last_event_baseline, get_last_events(host).first)
+When(/^I store the current last event id for "([^"]*)"(?: from (server|server2|server3|hub|peripheral1|peripheral2))?$/) do |host, mgr_server|
+  add_context(:last_event_baseline, get_last_events(host, mgr_server: mgr_server || 'server').first)
 end
 
 When(/^I wait until a new "([^"]*)" event is completed for "([^"]*)"$/) do |event_summary, host|
@@ -2207,6 +2250,10 @@ When(/^I trigger the healthcheck of "([^"]*)" container on "([^"]*)"( and expect
   else
     raise ScriptError, "podman healthcheck of \"#{container}\" failed: #{result}" unless code.zero?
   end
+end
+
+Then(/^port "(\d+)" should be listening in the "([^"]*)" container on "([^"]*)"$/) do |port, container, host|
+  check_container_port_listening(host, container, port)
 end
 
 Then(/^I wait for the "([^"]*)" container to be running for more than "(\d+)" seconds on "([^"]*)"$/) do |container, seconds, host|

@@ -32,11 +32,13 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.common.security.PermissionException;
+import com.redhat.rhn.common.validator.ValidatorException;
 import com.redhat.rhn.domain.channel.Channel;
 import com.redhat.rhn.domain.channel.ChannelFactory;
 import com.redhat.rhn.domain.channel.ChannelFactoryTest;
@@ -683,6 +685,24 @@ public class ContentManagerTest extends BaseTestCaseWithUser {
         ContentFilter fromDb = ContentManager.lookupFilterById(filter.getId(), user).get();
         assertEquals("newname", fromDb.getName());
         assertEquals(newCriteria, fromDb.getCriteria());
+    }
+
+    @Test
+    public void testCreateFilterValueTooLong() {
+        FilterCriteria criteria = new FilterCriteria(Matcher.CONTAINS, "name", "a".repeat(129));
+        assertThrows(ValidatorException.class,
+                () -> contentManager.createFilter("my-filter", Rule.DENY, EntityType.PACKAGE, criteria, user));
+        assertTrue(ContentManager.listFilters(user).isEmpty());
+    }
+
+    @Test
+    public void testUpdateFilterValueTooLong() {
+        FilterCriteria criteria = new FilterCriteria(Matcher.CONTAINS, "name", "aaa");
+        ContentFilter filter = contentManager.createFilter("my-filter", Rule.DENY, EntityType.PACKAGE, criteria, user);
+
+        FilterCriteria newCriteria = new FilterCriteria(Matcher.CONTAINS, "name", "b".repeat(129));
+        assertThrows(ValidatorException.class,
+                () -> contentManager.updateFilter(filter.getId(), empty(), empty(), of(newCriteria), user));
     }
 
     @Test

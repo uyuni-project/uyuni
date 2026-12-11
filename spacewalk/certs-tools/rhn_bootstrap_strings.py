@@ -234,9 +234,18 @@ function new_transaction() {{
     fi
 }}
 
+# Transactional systems come in two flavours:
+# - /etc is an overlayfs (SLE Micro 5.x, SL Micro <= 6.1, Leap Micro <= 6.1):
+#   changes must be written to the snapshot overlay in /var/lib/overlay/
+# - /etc is part of the root snapshot (SL Micro >= 6.2, Leap Micro >= 6.2,
+#   openSUSE MicroOS): changes must be done inside the transaction
+ETC_OVERLAY=0
 if [ -x /usr/sbin/tukit ]; then
     new_transaction
     echo "Transactional system detected. Reboot will be required to finish bootstrapping"
+    if grep -qE '^[^ ]+ /etc overlay ' /proc/mounts; then
+        ETC_OVERLAY=1
+    fi
 fi
 
 if [ ! -w . ]; then
@@ -426,10 +435,7 @@ autorefresh=1
 keeppackages=0
 gpgcheck=0
 EOF"
-        if [[ "$Z_CLIENT_CODE_BASE" = "slmicro" && \
-              "$Z_CLIENT_CODE_VERSION" = "6" && \
-              "$Z_CLIENT_CODE_PATCHLEVEL" -ge "2" ]]
-        then
+        if [ -n "$SNAPSHOT_ID" ] && [ "$ETC_OVERLAY" -eq 0 ]; then
             call_tukit "$repo_cmd"
         else
             bash <<< "$repo_cmd"
@@ -957,11 +963,8 @@ if [[ $ACTIVATION_KEYS =~ , ]]; then
 fi
 
 SNAPSHOT_PREFIX=""
-if [[ "$Z_CLIENT_CODE_BASE" = "slmicro" && \
-      "$Z_CLIENT_CODE_VERSION" = "6" && \
-      "$Z_CLIENT_CODE_PATCHLEVEL" -lt "2" ]]
-then
-    # SLM 6.1 and older requires writing to snapshot
+if [ -n "$SNAPSHOT_ID" ] && [ "$ETC_OVERLAY" -eq 1 ]; then
+    # /etc overlay (SLE Micro 5.x, SL Micro <= 6.1) requires writing to snapshot
     SNAPSHOT_PREFIX="/var/lib/overlay/$SNAPSHOT_ID"
 fi
 
@@ -979,10 +982,7 @@ if [ $VENV_ENABLED -eq 1 ]; then
     MINION_SERVICE="venv-salt-minion"
 fi
 
-if [[ "$Z_CLIENT_CODE_BASE" = "slmicro" && \
-      "$Z_CLIENT_CODE_VERSION" = "6" && \
-      "$Z_CLIENT_CODE_PATCHLEVEL" -ge "2" ]]
-then
+if [ -n "$SNAPSHOT_ID" ] && [ "$ETC_OVERLAY" -eq 0 ]; then
     # TU minion writing to /etc, create /etc directories
     mkdir -p $MINION_CONFIG_DIR
 fi

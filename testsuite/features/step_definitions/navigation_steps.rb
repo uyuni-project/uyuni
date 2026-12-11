@@ -504,12 +504,12 @@ Given(/^I am on the Systems overview page of this "([^"]*)"(?: on (server|server
   node = get_target(host)
   system_id = get_system_id(node, mgr_server: mgr_server)
   overview_page = "/rhn/systems/details/Overview.do?sid=#{system_id}"
-  visit(overview_page)
+  visit_with_retry(overview_page)
   # An automated refresh from the software might return another page (race condition)
   # In that case, visit again the page
   unless current_url.end_with? overview_page
     log "Requested #{overview_page}, got #{current_url}"
-    visit(overview_page)
+    visit_with_retry(overview_page)
   end
 end
 
@@ -588,6 +588,20 @@ Then(/^the table row for "([^"]*)" should( not)? contain "([^"]*)" icon$/) do |r
       raise ScriptError, "xpath: #{xpath_query} has icon #{icon}" unless has_no_css?(content_selector, wait: 2)
     else
       raise ScriptError, "xpath: #{xpath_query} has no icon #{icon}" unless has_css?(content_selector, wait: 2)
+    end
+  end
+end
+
+# The data-source warning is the title of an icon next to the patch status. within raises when the row is missing,
+# so the negative form cannot pass on an absent system.
+Then(/^the CVE audit row for "([^"]*)" should( not)? show the "([^"]*)" warning$/) do |host, should_not, warning|
+  system_name = get_system_name(host)
+  icon = "i[title=\"#{warning}\"]"
+  within(:xpath, "//tr[.//a[normalize-space(.)='#{system_name}']]") do
+    if should_not
+      raise ScriptError, "CVE audit row for #{system_name} shows the warning \"#{warning}\"" unless has_no_css?(icon, wait: 2)
+    else
+      raise ScriptError, "CVE audit row for #{system_name} does not show the warning \"#{warning}\"" unless has_css?(icon, wait: 2)
     end
   end
 end

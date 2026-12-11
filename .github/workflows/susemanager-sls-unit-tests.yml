@@ -6,7 +6,9 @@ name: Run unit tests for susemanager-sls
 
 on:
   pull_request:
-    paths: 'susemanager-utils/susemanager-sls/**/*'
+    paths:
+      - 'susemanager-utils/susemanager-sls/**/*'
+      - '.github/workflows/susemanager-sls-unit-tests.yml'
 
 permissions:
   contents: read

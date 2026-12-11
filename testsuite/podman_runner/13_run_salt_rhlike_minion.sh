@@ -22,8 +22,6 @@ $PODMAN_CMD run --pull newer --privileged -d --network network -p 9092:9090 -v /
 $PODMAN_CMD exec rhlike_minion bash -c "ssh-keygen -A && /usr/sbin/sshd -e"
 $PODMAN_CMD exec rhlike_minion bash -c "if [ ! -d /root/.ssh ];then mkdir /root/.ssh/;chmod 700 /root/.ssh;fi;cp /tmp/authorized_keys /root/.ssh/"
 $PODMAN_CMD exec -d rhlike_minion node_exporter
-$PODMAN_CMD exec -d rhlike_minion prometheus-apache_exporter
-$PODMAN_CMD exec -d -e DATA_SOURCE_NAME="postgresql://user:passwd@localhost:5432/database?sslmode=disable" rhlike_minion prometheus-postgres_exporter
 
 $PODMAN_CMD exec rhlike_minion bash -c "sed -e 's/http:\/\/download.opensuse.org/http:\/\/server\/pub\/mirror\/download.opensuse.org/g' -i /etc/yum.repos.d/*"
 $PODMAN_CMD exec rhlike_minion bash -c "sed -e 's/https:\/\/download.opensuse.org/http:\/\/server\/pub\/mirror\/download.opensuse.org/g' -i /etc/yum.repos.d/*"
