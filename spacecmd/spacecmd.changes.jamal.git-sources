@@ -1,0 +1,2 @@
+- Synchronize Ansible sources, configuration channels and Salt
+  formulas from Git with spacecmd
