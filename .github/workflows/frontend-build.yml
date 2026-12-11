@@ -10,10 +10,16 @@ on:
       - master
     paths:
       - 'web/html/src/**'
+      - 'web/e2e/**'
+      - 'web/package.json'
+      - 'web/package-lock.json'
       - '.github/workflows/frontend-build.yml'
   pull_request:
     paths:
       - 'web/html/src/**'
+      - 'web/e2e/**'
+      - 'web/package.json'
+      - 'web/package-lock.json'
       - '.github/workflows/frontend-build.yml'
 
 permissions:
@@ -56,3 +62,13 @@ jobs:
 
     - name: Build application
       run: npm --prefix web run build
+
+    # Keep the production-only build above, then add the test dependencies.
+    - name: Install test dependencies
+      run: npm --prefix web install --ignore-scripts --no-save --include=dev
+
+    - name: Install Chromium
+      run: npm --prefix web exec -- playwright install --with-deps chromium
+
+    - name: Run browser tests
+      run: npm --prefix web run test:e2e

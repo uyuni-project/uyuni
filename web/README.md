@@ -32,6 +32,26 @@ The frontend development proxy will serve all local Javascript files with hot re
 npm run proxy https://server.tf.local
 ```
 
+## Browser tests with a mocked backend
+
+From the repository root, using Node 22:
+
+```sh
+npm --prefix web ci --ignore-scripts --save=false
+npm --prefix web run build
+npm --prefix web exec -- playwright install chromium
+npm --prefix web run test:e2e
+```
+
+Chromium may need additional system packages; on supported Linux systems,
+`npm --prefix web exec -- playwright install --with-deps chromium` installs
+them. The tests use the real build in `web/html/src/dist`, but intercept
+requests: no Uyuni server or database is needed.
+
+Add a spec in `web/e2e/`. Use `mockFrontend` to supply the server-rendered
+React page shell and built assets, and add the page's API responses with
+`page.route()` in the spec. `frontendHead` provides the common bootstrap.
+
 ## Storybook and reusable components
 
 Storybook provides a standalone place for interactive documentation, controls, and local regression checks for reusable React components.
