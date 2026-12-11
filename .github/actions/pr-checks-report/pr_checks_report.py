@@ -25,6 +25,18 @@ MAX_FAILURES = 10
 MAX_BODY = 60000
 LABEL_COLOR = "0e8a16"
 LABEL_DESCRIPTION = "The checks of the last commit have all passed"
+# Rendered by GitHub as a coloured box
+ALERT_FAILED = (
+    "> [!CAUTION]",
+    "> **A human reviews this pull request only after all its checks pass.**"
+    " Fix the checks listed below and push: this comment is updated when they"
+    " finish again.",
+)
+ALERT_PASSED = (
+    "> [!IMPORTANT]",
+    "> **All checks passed: this pull request is ready for a human review.**"
+    " It is merged only after that review.",
+)
 FAILED = ("failure", "timed_out", "startup_failure", "action_required")
 # What a failed step prints that helps: a message, a test, a lint or a license finding
 INTERESTING = re.compile(
@@ -142,9 +154,20 @@ def build_report(repo, pull, runs):
     commit = pull["head"]["sha"][:9]
     if failed:
         summary = f"❌ {len(failed)} of {len(runs)} checks failed"
+    elif other:
+        summary = f"⚪ {len(other)} of {len(runs)} checks did not pass"
     else:
         summary = f"✅ All {len(runs)} checks passed"
-    lines = [MARKER, "## Test results", "", f"Commit {commit}: {summary}", ""]
+    alert = ALERT_PASSED if len(passed) == len(runs) else ALERT_FAILED
+    lines = [
+        MARKER,
+        "## Test results",
+        "",
+        *alert,
+        "",
+        f"Commit {commit}: {summary}",
+        "",
+    ]
     if failed or other:
         lines += ["| Check | Result | Run |", "| --- | --- | --- |"]
         for name, run in failed + other:
