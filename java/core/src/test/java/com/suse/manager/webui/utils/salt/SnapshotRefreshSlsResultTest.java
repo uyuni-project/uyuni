@@ -74,6 +74,34 @@ public class SnapshotRefreshSlsResultTest {
     }
 
     @Test
+    public void testRefreshAndPackageProfileCanReadInventoryFromModule() {
+        SnapshotRefreshSlsResult result = resultWithSnapshotResults("""
+                {
+                  "module_|-snapper-root-inventory_|-snapshots.inventory_|-run": {
+                    "changes": {"ret": "{\\"root\\":[]}"}
+                  }
+                }
+                """);
+        assertEquals("{\"root\":[]}", result.getPackageRefreshSnapperRawStdout().orElseThrow());
+        assertEquals("{\"root\":[]}", result.getSnapperRawStdout().orElseThrow());
+    }
+
+    @Test
+    public void testSnapshotMutationReturnsUpdatedInventory() {
+        for (String state : new String[]{"snapper-create-snapshot_|-snapshots.create",
+                "snapper-delete-snapshots_|-snapshots.delete"}) {
+            SnapshotRefreshSlsResult result = resultWithSnapshotResults("""
+                    {
+                      "module_|-%s_|-run": {
+                        "changes": {"ret": {"number": 7, "snapshots": "{\\"root\\":[]}"}}
+                      }
+                    }
+                    """.formatted(state));
+            assertEquals("{\"root\":[]}", result.getMutationSnapperRawStdout().orElseThrow());
+        }
+    }
+
+    @Test
     public void testSnapshotRefreshCommandsKeepSeparateResults() {
         SnapshotRefreshSlsResult result = resultWithSnapshotResults("""
                 {

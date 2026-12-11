@@ -27,8 +27,11 @@ import com.redhat.rhn.domain.user.User;
 
 import com.suse.manager.action.TransactionalActionManager;
 import com.suse.manager.reactor.messaging.ApplyStatesEventMessage;
+import com.suse.manager.reactor.utils.BtrfsSnapshotUtils;
 import com.suse.manager.utils.SaltUtils;
+import com.suse.manager.webui.utils.salt.custom.SnapshotRefreshSlsResult;
 import com.suse.salt.netapi.calls.LocalCall;
+import com.suse.utils.Json;
 
 import com.google.gson.JsonElement;
 
@@ -169,7 +172,19 @@ public class ApplyStatesAction extends Action {
 
         serverAction.getServer().asMinionServer().ifPresent(minion -> {
             if (jsonResult != null && jsonResult.isJsonObject()) {
-                auxArgs.getSaltUtils().updateSystemInfo(jsonResult, minion);
+                List<String> mods = details.getMods();
+                if (mods.equals(List.of(ApplyStatesEventMessage.SNAPSHOTS_CREATE)) ||
+                        mods.equals(List.of(ApplyStatesEventMessage.SNAPSHOTS_DELETE))) {
+                    if (!serverAction.isStatusFailed() && !details.isTest()) {
+                        SnapshotRefreshSlsResult result =
+                                Json.GSON.fromJson(jsonResult, SnapshotRefreshSlsResult.class);
+                        BtrfsSnapshotUtils.updateSnapshotInfo(minion, result.getMutationSnapperRawStdout())
+                                .ifPresent(parsed -> ServerFactory.save(minion));
+                    }
+                }
+                else {
+                    auxArgs.getSaltUtils().updateSystemInfo(jsonResult, minion);
+                }
             }
         });
     }

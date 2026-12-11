@@ -36,6 +36,9 @@ include:
   - util.syncgrains
   - util.syncstates
   - util.syncmodules
+{%- if not pillar.get('imagename') and grains.get('os_family') == 'Suse' and not grains.get('transactional', False) %}
+  - snapshots.inventory
+{%- endif %}
 
 grains_update:
   module.run:

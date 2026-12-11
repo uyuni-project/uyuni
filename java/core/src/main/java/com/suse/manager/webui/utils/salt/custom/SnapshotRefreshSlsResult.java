@@ -13,10 +13,12 @@
 package com.suse.manager.webui.utils.salt.custom;
 
 import com.suse.salt.netapi.results.CmdResult;
+import com.suse.salt.netapi.results.Ret;
 import com.suse.salt.netapi.results.StateApplyResult;
 
 import com.google.gson.annotations.SerializedName;
 
+import java.util.Map;
 import java.util.Optional;
 
 /**
@@ -35,12 +37,19 @@ public class SnapshotRefreshSlsResult {
     @SerializedName(PACKAGE_SNAPPER_LIST_SNAPSHOTS)
     private Optional<StateApplyResult<CmdResult>> packageSnapperSnapshots = Optional.empty();
 
+    @SerializedName("module_|-snapper-root-inventory_|-snapshots.inventory_|-run")
+    private Optional<StateApplyResult<Ret<String>>> snapperInventory = Optional.empty();
+
+    @SerializedName(value = "module_|-snapper-create-snapshot_|-snapshots.create_|-run",
+            alternate = "module_|-snapper-delete-snapshots_|-snapshots.delete_|-run")
+    private Optional<StateApplyResult<Ret<Map<String, String>>>> snapshotMutation = Optional.empty();
+
     /**
      * Get the raw stdout from {@code snapper --json --no-dbus list}.
      * @return raw snapper JSON output, or empty
      */
     public Optional<String> getSnapperRawStdout() {
-        return getRawStdout(snapperSnapshots);
+        return getRawStdout(snapperSnapshots).or(this::getModuleInventory);
     }
 
     /**
@@ -48,12 +57,30 @@ public class SnapshotRefreshSlsResult {
      * @return raw snapper JSON output, or empty
      */
     public Optional<String> getPackageRefreshSnapperRawStdout() {
-        return getRawStdout(packageSnapperSnapshots);
+        return getRawStdout(packageSnapperSnapshots).or(this::getModuleInventory);
+    }
+
+    private Optional<String> getModuleInventory() {
+        return snapperInventory
+                .map(StateApplyResult::getChanges)
+                .map(Ret::getRet)
+                .filter(out -> !out.isBlank());
+    }
+
+    /**
+     * @return raw Snapper inventory returned after creating or deleting a snapshot, if available
+     */
+    public Optional<String> getMutationSnapperRawStdout() {
+        return snapshotMutation.map(StateApplyResult::getChanges)
+                .map(Ret::getRet)
+                .map(result -> result.get("snapshots"))
+                .filter(out -> !out.isBlank());
     }
 
     private Optional<String> getRawStdout(Optional<StateApplyResult<CmdResult>> result) {
         return result
-                .map(r -> r.getChanges().getStdout())
-                .filter(out -> out != null && !out.isBlank());
+                .map(StateApplyResult::getChanges)
+                .map(CmdResult::getStdout)
+                .filter(out -> !out.isBlank());
     }
 }

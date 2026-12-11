@@ -6,4 +6,7 @@
 snapper-list-snapshots:
   cmd.run:
     - name: snapper --json --no-dbus list
+{%- else %}
+include:
+  - snapshots.inventory
 {%- endif %}
