@@ -18,6 +18,7 @@
 
 import socket
 import base64
+import binascii
 import sys
 
 # pylint: disable=F0401,E0611,W0632
@@ -308,18 +309,27 @@ class PackageUpload:
         if status == 500:
             print("Internal server error", status, reason)
             errstring = self.get_error_message(self._resp_headers)
+            if sys.version_info[0] == 3:
+                data = data.decode("utf-8", errors="replace")
             return status, data + errstring
 
         return status, data
 
     def get_error_message(self, headers):
         prefix = self.header_prefix + "-Error"
-        text = [x[1] for x in headers.getaddrlist(prefix + "-String")]
-        # text is a list now, convert it to a string
-        text = "\n".join(text)
-        # pylint: disable=W1505
-        text = base64.decodestring(text)
-        return text
+        if sys.version_info[0] == 2:
+            text = [x[1] for x in headers.getaddrlist(prefix + "-String")]
+            # pylint: disable=W1505
+            return base64.decodestring("\n".join(text))
+
+        text = "\n".join(headers.get_all(prefix + "-String", []))
+        try:
+            encoded = "".join(text.split())
+            return base64.b64decode(encoded, validate=True).decode(
+                "utf-8", errors="replace"
+            )
+        except (binascii.Error, ValueError):
+            return text
 
 
 def parse_url(url, scheme="http", path="/"):
