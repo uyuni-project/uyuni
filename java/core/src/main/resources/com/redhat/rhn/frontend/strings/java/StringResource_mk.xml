@@ -12215,6 +12215,49 @@ To amend this situation, please add SCC credentials &lt;a href="/rhn/admin/setup
         <source>Cannot change the Content Environment of an existing recurring action.</source>
       <target state="new"/>
   </trans-unit>
-      </body>
+      <trans-unit id="contentmanagement.filter_value_too_long" xml:space="preserve">
+        <source>Filter value must not exceed 128 characters</source>
+      <target state="new"/>
+  </trans-unit>
+       <trans-unit id="event.rbsmigrationmoreentries" xml:space="preserve">
+        <source>...and {0} more entries</source>
+      <target state="new"/>
+  </trans-unit>
+      <trans-unit id="common.error.required" xml:space="preserve">
+        <source>{1} is required</source>
+        <context-group name="ctx">
+          <context context-type="sourcefile">Common error templates: {0} is the offending value, {1} the field or object</context>
+        </context-group>
+      <target state="new"/>
+  </trans-unit>
+      <trans-unit id="common.error.illegal_value" xml:space="preserve">
+        <source>Invalid value for {1}: {0}</source>
+        <context-group name="ctx">
+          <context context-type="sourcefile">Common error templates: {0} is the offending value, {1} the field or object</context>
+        </context-group>
+      <target state="new"/>
+  </trans-unit>
+      <trans-unit id="common.error.not_found" xml:space="preserve">
+        <source>{1} {0} not found</source>
+        <context-group name="ctx">
+          <context context-type="sourcefile">Common error templates: {0} is the offending value, {1} the field or object</context>
+        </context-group>
+      <target state="new"/>
+  </trans-unit>
+      <trans-unit id="common.error.already_exists" xml:space="preserve">
+        <source>{1} {0} already exists</source>
+        <context-group name="ctx">
+          <context context-type="sourcefile">Common error templates: {0} is the offending value, {1} the field or object</context>
+        </context-group>
+      <target state="new"/>
+  </trans-unit>
+      <trans-unit id="common.error.in_use" xml:space="preserve">
+        <source>{1} {0} is still in use</source>
+        <context-group name="ctx">
+          <context context-type="sourcefile">Common error templates: {0} is the offending value, {1} the field or object</context>
+        </context-group>
+      <target state="new"/>
+  </trans-unit>
+    </body>
   </file>
 </xliff>

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 21:39+0100\n"
+"POT-Creation-Date: 2026-12-11 09:38+0100\n"
 "PO-Revision-Date: 2026-08-28 17:18+0000\n"
 "Last-Translator: Bone NI <bounkirdni@gmail.com>\n"
 "Language-Team: Lao <https://l10n.opensuse.org/projects/uyuni/web/lo/>\n"
@@ -26,6 +26,91 @@ msgstr "ຍັງເຫຼືອ"
 #: ../html/javascript/spacewalk-essentials.js:450
 msgid "The browser Internet Explorer is not supported. Try using Firefox, Chrome or Edge"
 msgstr "ບໍ່ຮອງຮັບບຣາວເຊີ Internet Explorer. ກະລຸນາລອງໃຊ້ Firefox, Chrome ຫຼື Edge"
+
+#. Whitespace
+#: ../html/javascript/spacewalk-pwstrength-handler.js:114
+msgid "No spaces, tabs, or newlines"
+msgstr ""
+
+#. Minimum length
+#: ../html/javascript/spacewalk-pwstrength-handler.js:117
+msgid "Minimum length"
+msgstr ""
+
+#. Maximum length
+#: ../html/javascript/spacewalk-pwstrength-handler.js:120
+msgid "Maximum length"
+msgstr ""
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:124
+#, fuzzy
+#| msgid "Require Uppercase Characters"
+msgid "Uppercase character"
+msgstr "ຕ້ອງການຕົວອັກສອນພິມໃຫຍ່"
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:129
+#, fuzzy
+#| msgid "Require Lowercase Characters"
+msgid "Lowercase character"
+msgstr "ຕ້ອງການຕົວອັກສອນພິມນ້ອຍ"
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:134
+msgid "Digit"
+msgstr ""
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:141
+#, fuzzy
+#| msgid "Require Special Characters"
+msgid "Special Characters"
+msgstr "ຕ້ອງການຕົວອັກສອນພິເສດ"
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:161
+msgid "Maximum {count} occurrences per character"
+msgstr ""
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:171
+#, fuzzy
+#| msgid "Restrict Consecutive Characters"
+msgid "No consecutive identical characters"
+msgstr "ຈຳກັດຕົວອັກສອນທີ່ລຽງກັນ"
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:188
+#, fuzzy
+#| msgid "CA password"
+msgid "Confirm the password"
+msgstr "ລະຫັດຜ່ານ CA"
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:191
+msgid "Passwords do not match"
+msgstr ""
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:194
+#, fuzzy
+#| msgid "Password"
+msgid "Password match"
+msgstr "ລະຫັດຜ່ານ"
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:197
+msgid "Passwords match, but the password does not meet the requirements"
+msgstr ""
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:204
+#: ../html/javascript/spacewalk-pwstrength-handler.js:205
+msgid "Password requirements could not be loaded."
+msgstr ""
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:212
+#: ../html/javascript/spacewalk-pwstrength-handler.js:213
+msgid "Loading password requirements."
+msgstr ""
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:222
+msgid "Leave blank to keep your current password."
+msgstr ""
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:244
+msgid "Password meets all requirements"
+msgstr ""
 
 #: ../html/src/components/CoCoScansList.tsx:86
 #: ../html/src/components/package/PackageListActionScheduler.tsx:93
@@ -513,9 +598,9 @@ msgstr "ເລືອກຕາຕະລາງ"
 #: ../html/src/components/hub/ModalEditButton.tsx:104
 #: ../html/src/components/large-text-attachment.tsx:201
 #: ../html/src/components/panels/CreatorPanel.tsx:128
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:164
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:174
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:212
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:224
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:229
 #: ../html/src/manager/minion/ansible/edit-ansible-path.tsx:21
 #: ../html/src/manager/minion/ansible/edit-ansible-vars-modal.tsx:104
 #: ../html/src/manager/minion/ansible/new-ansible-path.tsx:39
@@ -583,7 +668,7 @@ msgstr "ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການ {acti
 #: ../html/src/manager/admin/access-control/access-group-tab-container.tsx:54
 #: ../html/src/manager/admin/setup/proxy/proxy.tsx:62
 #: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:70
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:211
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:216
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:133
 #: ../html/src/manager/content-management/shared/components/panels/promote/promote.tsx:112
 #: ../html/src/manager/images/image-view-overview.tsx:737
@@ -612,9 +697,9 @@ msgstr "ຍົກເລີກ"
 #: ../html/src/manager/audit/scap/list-scap-content.tsx:105
 #: ../html/src/manager/audit/scap/list-scap-policies.tsx:111
 #: ../html/src/manager/audit/scap/list-tailoring-files.tsx:98
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:187
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:192
 #: ../html/src/manager/content-management/list-filters/list-filters.tsx:161
-#: ../html/src/manager/content-management/list-filters/list-filters.tsx:249
+#: ../html/src/manager/content-management/list-filters/list-filters.tsx:250
 #: ../html/src/manager/content-management/project/project.tsx:112
 #: ../html/src/manager/images/image-profiles.tsx:142
 #: ../html/src/manager/images/image-profiles.tsx:217
@@ -824,7 +909,7 @@ msgstr "ຊື່ຊ່ອງທາງ"
 #: ../html/src/components/hub/ChannelSelectorTable.tsx:151
 #: ../html/src/manager/admin/setup/products/products.tsx:663
 #: ../html/src/manager/admin/setup/products/products.tsx:1055
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:177
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:197
 #: ../html/src/manager/images/image-view-packages.tsx:56
 #: ../html/src/manager/minion/ptf/ptf-column-definition.tsx:28
 msgid "Architecture"
@@ -1646,11 +1731,11 @@ msgstr "ກັ່ນຕອງດ້ວຍຊື່ແພັກເກດ"
 
 #: ../html/src/components/package/PackageListActionScheduler.tsx:225
 #: ../html/src/components/package/PackageListActionScheduler.tsx:259
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:164
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:173
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:183
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:279
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:321
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:184
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:193
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:203
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:305
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:355
 #: ../html/src/manager/images/image-view-packages.tsx:55
 #: ../html/src/manager/minion/packages/package-states.tsx:348
 msgid "Package Name"
@@ -2103,7 +2188,7 @@ msgid "Peripheral Server"
 msgstr "ເຊີເວີອຸປະກອນຕໍ່ພ່ວງ"
 
 #: ../html/src/components/systems.tsx:108
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:205
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:227
 msgid "Security Advisory"
 msgstr "ຄຳແນະນຳຄວາມປອດໄພ"
 
@@ -2137,7 +2222,7 @@ msgid "not equal to"
 msgstr "ບໍ່ເທົ່າກັບ"
 
 #: ../html/src/components/table/NumericSearchField.tsx:71
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:150
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:168
 msgid "Matcher"
 msgstr "ຕົວຈັບຄູ່"
 
@@ -2538,31 +2623,31 @@ msgid "Set up monitoring for your {productName} server."
 msgstr "ຕັ້ງຄ່າການຕິດຕາມສຳລັບເຊີເວີ {productName} ຂອງທ່ານ."
 
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:343
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:35
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:37
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:140
 msgid "General"
 msgstr "ທົ່ວໄປ"
 
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:348
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:40
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:42
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:145
 msgid "Bootstrap Script"
 msgstr "ສະຄຣິບ Bootstrap"
 
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:353
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:45
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:47
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:150
 msgid "Organizations"
 msgstr "ອົງກອນ (Organizations)"
 
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:358
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:50
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:52
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:155
 msgid "Restart"
 msgstr "ຣີສະຕາດ"
 
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:363
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:55
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:57
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:160
 msgid "Cobbler"
 msgstr "Cobbler"
@@ -2570,19 +2655,19 @@ msgstr "Cobbler"
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:367
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:379
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:391
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:59
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:61
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:164
 msgid "Monitoring"
 msgstr "ການຕິດຕາມ"
 
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:370
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:62
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:64
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:167
 msgid "Password Policy"
 msgstr "ນະໂຍບາຍລະຫັດຜ່ານ"
 
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:373
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:65
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:67
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:170
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:175
 #, fuzzy
@@ -2738,69 +2823,75 @@ msgstr "ບໍ່ເຄີຍ"
 msgid "Add PAYG Connection"
 msgstr "ເພີ່ມການເຊື່ອມຕໍ່ PAYG"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:26
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:28
 msgid "Server Configuration - Password Policy"
 msgstr "ການກຳນົດຄ່າເຊີເວີ - ນະໂຍບາຍລະຫັດຜ່ານ"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:29
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:31
 msgid "Set up your server local users password policy."
 msgstr "ຕັ້ງຄ່ານະໂຍບາຍລະຫັດຜ່ານສຳລັບຜູ້ໃຊ້ພາຍໃນເຊີເວີ."
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:70
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:72
 msgid "Password Policy Settings"
 msgstr "ການຕັ້ງຄ່ານະໂຍບາຍລະຫັດຜ່ານ"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:73
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:75
 msgid "Min Password Length"
 msgstr "ຄວາມຍາວລະຫັດຜ່ານຂັ້ນຕ່ຳ"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:82
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:84
 msgid "Max Password Length"
 msgstr "ຄວາມຍາວລະຫັດຜ່ານສູງສຸດ"
 
 #. Require Digits
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:100
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:102
 msgid "Require Digits"
 msgstr "ຕ້ອງການຕົວເລກ"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:103
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:105
 msgid "Require Lowercase Characters"
 msgstr "ຕ້ອງການຕົວອັກສອນພິມນ້ອຍ"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:110
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:112
 msgid "Require Uppercase Characters"
 msgstr "ຕ້ອງການຕົວອັກສອນພິມໃຫຍ່"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:117
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:119
 msgid "Restrict Consecutive Characters"
 msgstr "ຈຳກັດຕົວອັກສອນທີ່ລຽງກັນ"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:124
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:126
 msgid "Require Special Characters"
 msgstr "ຕ້ອງການຕົວອັກສອນພິເສດ"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:134
-msgid "Allowed Special Characters"
-msgstr "ຕົວອັກສອນພິເສດທີ່ອະນຸຍາດ"
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:136
+#, fuzzy
+#| msgid "Require Special Characters"
+msgid "Required Special Characters"
+msgstr "ຕ້ອງການຕົວອັກສອນພິເສດ"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:143
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:146
+msgid "When enabled, passwords must contain at least one of the specified characters. Other special characters are also allowed."
+msgstr ""
+
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:153
 msgid "Restrict Characters Occurrences"
 msgstr "ຈຳກັດການປະກົດຂອງຕົວອັກສອນ"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:150
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:160
 msgid "Max Characters Occurrences"
 msgstr "ຈຳນວນການປະກົດຂອງຕົວອັກສອນສູງສຸດ"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:168
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:179
 msgid "Password Policy Changed"
 msgstr "ປ່ຽນແປງນະໂຍບາຍລະຫັດຜ່ານແລ້ວ"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:178
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:189
 #: ../html/src/manager/appstreams/actions-appstreams.tsx:14
 msgid "Reset"
 msgstr "ລ້າງຄ່າ"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:185
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:196
 msgid "Password Policy Reset to Default"
 msgstr "ຣີເຊັດນະໂຍບາຍລະຫັດຜ່ານເປັນຄ່າເລີ່ມຕົ້ນແລ້ວ"
 
@@ -4078,63 +4169,69 @@ msgstr "ອັບເດດຕົວກັ່ນຕອງສຳເລັດແລ
 msgid "Filter created successfully"
 msgstr "ສ້າງຕົວກັ່ນຕອງສຳເລັດແລ້ວ"
 
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:142
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:147
 msgid "Filter Details"
 msgstr "ລາຍລະອຽດຕົວກັ່ນຕອງ"
 
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:142
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:147
 msgid "Create a new filter"
 msgstr "ສ້າງຕົວກັ່ນຕອງໃໝ່"
 
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:191
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:196
 #, fuzzy
 #| msgid "This access token cannot be deleted. It is currently used by peripheral {fqdn}"
 msgid "This filter cannot be deleted because it is currently in use by one or more projects"
 msgstr "ບໍ່ສາມາດລຶບໂທເຄັນການເຂົ້າເຖິງນີ້ໄດ້ ເພາະມັນຖືກໃຊ້ໂດຍ peripheral {fqdn}"
 
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:198
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:203
 msgid "Filter deleted successfully"
 msgstr "ລຶບຕົວກັ່ນຕອງສຳເລັດແລ້ວ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:84
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:51
+#, fuzzy
+#| msgid "Must be at least 4 characters"
+msgid "Must not exceed {max} characters."
+msgstr "ຕ້ອງມີຢ່າງໜ້ອຍ 4 ຕົວອັກສອນ"
+
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:98
 msgid "Bear in mind that all the associated projects need to be rebuilt after a filter update"
 msgstr "ກະລຸນາຈື່ໄວ້ວ່າ ໂຄງການທີ່ກ່ຽວຂ້ອງທັງໝົດຕ້ອງຖືກສ້າງໃໝ່ຫຼັງຈາກມີການອັບເດດຕົວກັ່ນຕອງ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:97
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:111
 #, fuzzy
 #| msgid "Use a manual filter"
 msgid "Manual Filter"
 msgstr "ໃຊ້ຕົວກັ່ນຕອງແບບກຳນົດເອງ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:102
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:116
 #, fuzzy
 #| msgid "Use a template"
 msgid "Use Template"
 msgstr "ໃຊ້ແທມເພລດ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:114
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:130
 msgid "Filter Name"
 msgstr "ຊື່ຕົວກັ່ນຕອງ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:124
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:142
 msgid "Prefix"
 msgstr "ຄຳນຳໜ້າ (Prefix)"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:127
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:145
 msgid "The prefix will be prepended to the name of every individual filter created by the template"
 msgstr "ຄຳນຳໜ້າຈະຖືກຕື່ມໃສ່ທາງໜ້າຊື່ຂອງທຸກໆຕົວກັ່ນຕອງທີ່ສ້າງໂດຍແທມເພລດ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:137
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:155
 msgid "Filter Type"
 msgstr "ປະເພດຕົວກັ່ນຕອງ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:174
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:184
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:194
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:204
 msgid "Epoch"
 msgstr "Epoch"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:175
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:185
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:195
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:205
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:110
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:53
 #: ../html/src/manager/content-management/shared/components/panels/promote/promote.tsx:85
@@ -4146,37 +4243,37 @@ msgstr "Epoch"
 msgid "Version"
 msgstr "ເວີຊັນ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:176
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:186
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:196
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:206
 msgid "Release"
 msgstr "ການປ່ອຍ (Release)"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:193
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:215
 msgid "Advisory name"
 msgstr "ຊື່ແຈ້ງການ (Advisory)"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:206
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:228
 msgid "Bug Fix Advisory"
 msgstr "ແຈ້ງການແກ້ໄຂບັກ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:207
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:229
 msgid "Product Enhancement Advisory"
 msgstr "ແຈ້ງການເພີ່ມປະສິດທິພາບຜະລິດຕະພັນ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:209
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:231
 #: ../html/src/manager/content-management/shared/business/filters.enum.ts:181
 msgid "Advisory Type"
 msgstr "ປະເພດແຈ້ງການ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:223
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:245
 msgid "The stored issue date is in an invalid format. Please select a valid date and save the filter."
 msgstr "ວັນທີອອກທີ່ຈັດເກັບໄວ້ຢູ່ໃນຮູບແບບທີ່ບໍ່ຖືກຕ້ອງ. ກະລຸນາເລືອກວັນທີທີ່ຖືກຕ້ອງ ແລະ ບັນທຶກຕົວຕອງຄືນໃໝ່."
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:232
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:254
 msgid "Issued"
 msgstr "ອອກໃຫ້ເມື່ອ (Issued)"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:243
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:265
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:75
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:139
 #: ../html/src/manager/images/image-build.tsx:441
@@ -4186,49 +4283,49 @@ msgstr "ອອກໃຫ້ເມື່ອ (Issued)"
 msgid "Build"
 msgstr "Build"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:253
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:277
 #: ../html/src/manager/content-management/shared/business/filters.enum.ts:187
 #: ../html/src/manager/images/image-view-patches.tsx:101
 msgid "Synopsis"
 msgstr "ບົດສະຫຼຸບ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:265
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:289
 msgid "Reboot Required"
 msgstr "ຈຳເປັນຕ້ອງຣີບູດ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:266
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:290
 msgid "Package Manager Restart Required"
 msgstr "ຈຳເປັນຕ້ອງຣີສະຕາດຕົວຈັດການແພັກເກດ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:269
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:293
 msgid "Advisory Keywords"
 msgstr "ຄຳສຳຄັນຂອງແຈ້ງການ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:289
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:317
 msgid "Package Provides Name"
 msgstr "Package Provides Name"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:299
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:329
 #: ../html/src/manager/content-management/shared/business/filters.enum.ts:163
 msgid "Provides Name"
 msgstr "Provides Name"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:311
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:343
 #: ../html/src/manager/content-management/shared/business/filters.enum.ts:241
 msgid "Number"
 msgstr "ໝາຍເລກ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:333
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:367
 #: ../html/src/manager/content-management/shared/components/panels/filters-project/filters-project.tsx:146
 msgid "Deny"
 msgstr "ປະຕິເສດ (Deny)"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:334
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:368
 #: ../html/src/manager/content-management/shared/components/panels/filters-project/filters-project.tsx:159
 msgid "Allow"
 msgstr "ອະນຸຍາດ (Allow)"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:336
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:370
 msgid "Rule"
 msgstr "ກົດເກນ"
 
@@ -4268,23 +4365,23 @@ msgstr "ໂຄງການທີ່ກຳລັງໃຊ້ງານ"
 msgid "Edit Filter"
 msgstr "ແກ້ໄຂຕົວຕອງ"
 
-#: ../html/src/manager/content-management/list-filters/list-filters.tsx:262
+#: ../html/src/manager/content-management/list-filters/list-filters.tsx:263
 msgid "Delete Filter"
 msgstr "ລຶບຕົວຕອງ"
 
-#: ../html/src/manager/content-management/list-filters/list-filters.tsx:265
+#: ../html/src/manager/content-management/list-filters/list-filters.tsx:266
 msgid "Are you sure you want to delete the filter"
 msgstr "ເຈົ້າມັ້ນໃຈບໍ່ວ່າຕ້ອງການລຶບຕົວຕອງນີ້"
 
-#: ../html/src/manager/content-management/list-filters/list-filters.tsx:274
+#: ../html/src/manager/content-management/list-filters/list-filters.tsx:275
 msgid "Delete Selected Filter(s)"
 msgstr "ລຶບຕົວຕອງທີ່ເລືອກ"
 
-#: ../html/src/manager/content-management/list-filters/list-filters.tsx:278
+#: ../html/src/manager/content-management/list-filters/list-filters.tsx:279
 msgid "Are you sure you want to delete the selected filter?"
 msgstr "ເຈົ້າມັ້ນໃຈບໍ່ວ່າຕ້ອງການລຶບຕົວຕອງທີ່ເລືອກໄວ້?"
 
-#: ../html/src/manager/content-management/list-filters/list-filters.tsx:279
+#: ../html/src/manager/content-management/list-filters/list-filters.tsx:280
 msgid "Are you sure you want to delete selected filters? ({count} filters selected)"
 msgstr "ເຈົ້າມັ້ນໃຈບໍ່ວ່າຕ້ອງການລຶບຕົວຕອງທີ່ເລືອກ? (ເລືອກໄວ້ {count} ຕົວຕອງ)"
 
@@ -8268,6 +8365,9 @@ msgstr "ເກີດຂໍ້ຜິດພາດໃນການອະນຸຍາ
 msgid "Resource not found."
 msgstr "ບໍ່ພົບຊັບພະຍາກອນ."
 
+#~ msgid "Allowed Special Characters"
+#~ msgstr "ຕົວອັກສອນພິເສດທີ່ອະນຸຍາດ"
+
 #, fuzzy
 #~| msgid "A customized GPG key is currently configured for this hub."
 #~ msgid "No hub is currently configured for this server. "
@@ -8450,9 +8550,6 @@ msgstr "ບໍ່ພົບຊັບພະຍາກອນ."
 
 #~ msgid "Last Name"
 #~ msgstr "ນາມສະກຸນ"
-
-#~ msgid "Must be at least 4 characters"
-#~ msgstr "ຕ້ອງມີຢ່າງໜ້ອຍ 4 ຕົວອັກສອນ"
 
 #~ msgid "Level"
 #~ msgstr "ລະດັບ"

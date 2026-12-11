@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 21:39+0100\n"
+"POT-Creation-Date: 2026-12-11 09:38+0100\n"
 "PO-Revision-Date: 2026-05-05 09:04+0000\n"
 "Last-Translator: sorau <sorau@proton.me>\n"
 "Language-Team: French <https://l10n.opensuse.org/projects/uyuni/web/fr/>\n"
@@ -26,6 +26,91 @@ msgstr "restant(e)"
 #: ../html/javascript/spacewalk-essentials.js:450
 msgid "The browser Internet Explorer is not supported. Try using Firefox, Chrome or Edge"
 msgstr "Le navigateur Internet Explorer n’est pas pris en charge. Essayez d’utiliser Firefox, Chrome ou Edge"
+
+#. Whitespace
+#: ../html/javascript/spacewalk-pwstrength-handler.js:114
+msgid "No spaces, tabs, or newlines"
+msgstr ""
+
+#. Minimum length
+#: ../html/javascript/spacewalk-pwstrength-handler.js:117
+msgid "Minimum length"
+msgstr ""
+
+#. Maximum length
+#: ../html/javascript/spacewalk-pwstrength-handler.js:120
+msgid "Maximum length"
+msgstr ""
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:124
+#, fuzzy
+#| msgid "Require Uppercase Characters"
+msgid "Uppercase character"
+msgstr "Nécessite des caractères majuscules"
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:129
+#, fuzzy
+#| msgid "Require Lowercase Characters"
+msgid "Lowercase character"
+msgstr "Nécessite des caractères minuscules"
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:134
+msgid "Digit"
+msgstr ""
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:141
+#, fuzzy
+#| msgid "Require Special Characters"
+msgid "Special Characters"
+msgstr "Nécessite des caractères spéciaux"
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:161
+msgid "Maximum {count} occurrences per character"
+msgstr ""
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:171
+#, fuzzy
+#| msgid "Restrict Consecutive Characters"
+msgid "No consecutive identical characters"
+msgstr "Restreindre les caractères consécutifs"
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:188
+#, fuzzy
+#| msgid "CA password"
+msgid "Confirm the password"
+msgstr "Mot de passe CA"
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:191
+msgid "Passwords do not match"
+msgstr ""
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:194
+#, fuzzy
+#| msgid "Password"
+msgid "Password match"
+msgstr "Mot de passe"
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:197
+msgid "Passwords match, but the password does not meet the requirements"
+msgstr ""
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:204
+#: ../html/javascript/spacewalk-pwstrength-handler.js:205
+msgid "Password requirements could not be loaded."
+msgstr ""
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:212
+#: ../html/javascript/spacewalk-pwstrength-handler.js:213
+msgid "Loading password requirements."
+msgstr ""
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:222
+msgid "Leave blank to keep your current password."
+msgstr ""
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:244
+msgid "Password meets all requirements"
+msgstr ""
 
 #: ../html/src/components/CoCoScansList.tsx:86
 #: ../html/src/components/package/PackageListActionScheduler.tsx:93
@@ -519,9 +604,9 @@ msgstr "Sélectionner une date"
 #: ../html/src/components/hub/ModalEditButton.tsx:104
 #: ../html/src/components/large-text-attachment.tsx:201
 #: ../html/src/components/panels/CreatorPanel.tsx:128
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:164
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:174
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:212
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:224
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:229
 #: ../html/src/manager/minion/ansible/edit-ansible-path.tsx:21
 #: ../html/src/manager/minion/ansible/edit-ansible-vars-modal.tsx:104
 #: ../html/src/manager/minion/ansible/new-ansible-path.tsx:39
@@ -589,7 +674,7 @@ msgstr "Êtes-vous sûr de vouloir lancer {action} sur les images {name}s ? ({
 #: ../html/src/manager/admin/access-control/access-group-tab-container.tsx:54
 #: ../html/src/manager/admin/setup/proxy/proxy.tsx:62
 #: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:70
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:211
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:216
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:133
 #: ../html/src/manager/content-management/shared/components/panels/promote/promote.tsx:112
 #: ../html/src/manager/images/image-view-overview.tsx:737
@@ -618,9 +703,9 @@ msgstr "Annuler"
 #: ../html/src/manager/audit/scap/list-scap-content.tsx:105
 #: ../html/src/manager/audit/scap/list-scap-policies.tsx:111
 #: ../html/src/manager/audit/scap/list-tailoring-files.tsx:98
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:187
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:192
 #: ../html/src/manager/content-management/list-filters/list-filters.tsx:161
-#: ../html/src/manager/content-management/list-filters/list-filters.tsx:249
+#: ../html/src/manager/content-management/list-filters/list-filters.tsx:250
 #: ../html/src/manager/content-management/project/project.tsx:112
 #: ../html/src/manager/images/image-profiles.tsx:142
 #: ../html/src/manager/images/image-profiles.tsx:217
@@ -830,7 +915,7 @@ msgstr "Nom canal"
 #: ../html/src/components/hub/ChannelSelectorTable.tsx:151
 #: ../html/src/manager/admin/setup/products/products.tsx:663
 #: ../html/src/manager/admin/setup/products/products.tsx:1055
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:177
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:197
 #: ../html/src/manager/images/image-view-packages.tsx:56
 #: ../html/src/manager/minion/ptf/ptf-column-definition.tsx:28
 msgid "Architecture"
@@ -1654,11 +1739,11 @@ msgstr "Filtrer par nom de paquet"
 
 #: ../html/src/components/package/PackageListActionScheduler.tsx:225
 #: ../html/src/components/package/PackageListActionScheduler.tsx:259
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:164
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:173
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:183
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:279
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:321
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:184
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:193
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:203
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:305
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:355
 #: ../html/src/manager/images/image-view-packages.tsx:55
 #: ../html/src/manager/minion/packages/package-states.tsx:348
 msgid "Package Name"
@@ -2120,7 +2205,7 @@ msgid "Peripheral Server"
 msgstr "Serveur périphérique"
 
 #: ../html/src/components/systems.tsx:108
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:205
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:227
 msgid "Security Advisory"
 msgstr "Avis de sécurité"
 
@@ -2154,7 +2239,7 @@ msgid "not equal to"
 msgstr "pas égale à"
 
 #: ../html/src/components/table/NumericSearchField.tsx:71
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:150
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:168
 msgid "Matcher"
 msgstr "Réglage"
 
@@ -2571,31 +2656,31 @@ msgid "Set up monitoring for your {productName} server."
 msgstr ""
 
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:343
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:35
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:37
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:140
 msgid "General"
 msgstr "Général"
 
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:348
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:40
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:42
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:145
 msgid "Bootstrap Script"
 msgstr "Le script de démarrage"
 
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:353
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:45
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:47
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:150
 msgid "Organizations"
 msgstr "Organisations"
 
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:358
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:50
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:52
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:155
 msgid "Restart"
 msgstr "Redémarrer"
 
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:363
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:55
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:57
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:160
 msgid "Cobbler"
 msgstr "Cobbler"
@@ -2603,19 +2688,19 @@ msgstr "Cobbler"
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:367
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:379
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:391
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:59
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:61
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:164
 msgid "Monitoring"
 msgstr "Surveillance"
 
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:370
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:62
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:64
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:167
 msgid "Password Policy"
 msgstr "Politique de mot de passe"
 
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:373
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:65
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:67
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:170
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:175
 #, fuzzy
@@ -2767,69 +2852,75 @@ msgstr "jamais"
 msgid "Add PAYG Connection"
 msgstr "Ajouter une connexion PAYG"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:26
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:28
 msgid "Server Configuration - Password Policy"
 msgstr "Configuration du serveur - Politique de mot de passe"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:29
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:31
 msgid "Set up your server local users password policy."
 msgstr "Configurez la stratégie de mot de passe des utilisateurs locaux de votre serveur."
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:70
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:72
 msgid "Password Policy Settings"
 msgstr "Paramètres de la politique de mot de passe"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:73
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:75
 msgid "Min Password Length"
 msgstr "Longueur minimale du mot de passe"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:82
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:84
 msgid "Max Password Length"
 msgstr "Longueur maximale du mot de passe"
 
 #. Require Digits
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:100
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:102
 msgid "Require Digits"
 msgstr "Nécessite des chiffres"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:103
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:105
 msgid "Require Lowercase Characters"
 msgstr "Nécessite des caractères minuscules"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:110
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:112
 msgid "Require Uppercase Characters"
 msgstr "Nécessite des caractères majuscules"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:117
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:119
 msgid "Restrict Consecutive Characters"
 msgstr "Restreindre les caractères consécutifs"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:124
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:126
 msgid "Require Special Characters"
 msgstr "Nécessite des caractères spéciaux"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:134
-msgid "Allowed Special Characters"
-msgstr "Caractères spéciaux autorisés"
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:136
+#, fuzzy
+#| msgid "Require Special Characters"
+msgid "Required Special Characters"
+msgstr "Nécessite des caractères spéciaux"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:143
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:146
+msgid "When enabled, passwords must contain at least one of the specified characters. Other special characters are also allowed."
+msgstr ""
+
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:153
 msgid "Restrict Characters Occurrences"
 msgstr "Limiter les occurrences de caractères"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:150
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:160
 msgid "Max Characters Occurrences"
 msgstr "Nombre maximum d’occurrences de caractères"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:168
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:179
 msgid "Password Policy Changed"
 msgstr "Politique de mot de passe modifiée"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:178
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:189
 #: ../html/src/manager/appstreams/actions-appstreams.tsx:14
 msgid "Reset"
 msgstr "Remise à zéro"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:185
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:196
 msgid "Password Policy Reset to Default"
 msgstr "Réinitialiser la stratégie de mot de passe à la valeur par défaut"
 
@@ -4127,61 +4218,67 @@ msgstr "Mise à jour du filtre avec succès"
 msgid "Filter created successfully"
 msgstr "Filtre créé avec succès"
 
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:142
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:147
 msgid "Filter Details"
 msgstr "Détails du filtre"
 
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:142
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:147
 msgid "Create a new filter"
 msgstr "Créer un nouveau filtre"
 
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:191
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:196
 msgid "This filter cannot be deleted because it is currently in use by one or more projects"
 msgstr ""
 
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:198
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:203
 msgid "Filter deleted successfully"
 msgstr "Filtre supprimé avec succès"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:84
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:51
+#, fuzzy
+#| msgid "Must be at least 4 characters"
+msgid "Must not exceed {max} characters."
+msgstr "Il doit y avoir au moins 4 caractères"
+
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:98
 msgid "Bear in mind that all the associated projects need to be rebuilt after a filter update"
 msgstr "Gardez à l'esprit que tous les projets associés doivent être reconstruits après une mise à jour du filtre"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:97
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:111
 #, fuzzy
 #| msgid "Use a manual filter"
 msgid "Manual Filter"
 msgstr "Utilisez un filtre manuel"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:102
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:116
 #, fuzzy
 #| msgid "Use a template"
 msgid "Use Template"
 msgstr "Utiliser un modèle"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:114
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:130
 msgid "Filter Name"
 msgstr "Nom du filtre"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:124
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:142
 msgid "Prefix"
 msgstr "Préfixe"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:127
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:145
 msgid "The prefix will be prepended to the name of every individual filter created by the template"
 msgstr "Le préfixe sera ajouté au nom de chaque filtre individuel créé par le modèle"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:137
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:155
 msgid "Filter Type"
 msgstr "Type de filtre"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:174
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:184
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:194
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:204
 msgid "Epoch"
 msgstr "Heure UNIX"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:175
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:185
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:195
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:205
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:110
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:53
 #: ../html/src/manager/content-management/shared/components/panels/promote/promote.tsx:85
@@ -4193,37 +4290,37 @@ msgstr "Heure UNIX"
 msgid "Version"
 msgstr "Version"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:176
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:186
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:196
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:206
 msgid "Release"
 msgstr "Version"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:193
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:215
 msgid "Advisory name"
 msgstr "Nom consultatif"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:206
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:228
 msgid "Bug Fix Advisory"
 msgstr "Alerte de correction de bogue"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:207
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:229
 msgid "Product Enhancement Advisory"
 msgstr "Alerte d'amélioration de produit"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:209
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:231
 #: ../html/src/manager/content-management/shared/business/filters.enum.ts:181
 msgid "Advisory Type"
 msgstr "Type d'alerte"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:223
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:245
 msgid "The stored issue date is in an invalid format. Please select a valid date and save the filter."
 msgstr ""
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:232
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:254
 msgid "Issued"
 msgstr "Publié"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:243
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:265
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:75
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:139
 #: ../html/src/manager/images/image-build.tsx:441
@@ -4233,49 +4330,49 @@ msgstr "Publié"
 msgid "Build"
 msgstr "Construit"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:253
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:277
 #: ../html/src/manager/content-management/shared/business/filters.enum.ts:187
 #: ../html/src/manager/images/image-view-patches.tsx:101
 msgid "Synopsis"
 msgstr "Synopsis"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:265
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:289
 msgid "Reboot Required"
 msgstr "Redémarrage requis"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:266
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:290
 msgid "Package Manager Restart Required"
 msgstr "Redémarrage du gestionnaire de paquets nécessaire"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:269
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:293
 msgid "Advisory Keywords"
 msgstr "Mots-clés de conseil"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:289
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:317
 msgid "Package Provides Name"
 msgstr "Le paquet fournit son nom"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:299
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:329
 #: ../html/src/manager/content-management/shared/business/filters.enum.ts:163
 msgid "Provides Name"
 msgstr "Fournit le nom"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:311
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:343
 #: ../html/src/manager/content-management/shared/business/filters.enum.ts:241
 msgid "Number"
 msgstr "Nombre"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:333
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:367
 #: ../html/src/manager/content-management/shared/components/panels/filters-project/filters-project.tsx:146
 msgid "Deny"
 msgstr "Refuser"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:334
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:368
 #: ../html/src/manager/content-management/shared/components/panels/filters-project/filters-project.tsx:159
 msgid "Allow"
 msgstr "Autoriser"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:336
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:370
 msgid "Rule"
 msgstr "Règle"
 
@@ -4315,29 +4412,29 @@ msgstr "Projets en cours"
 msgid "Edit Filter"
 msgstr ""
 
-#: ../html/src/manager/content-management/list-filters/list-filters.tsx:262
+#: ../html/src/manager/content-management/list-filters/list-filters.tsx:263
 #, fuzzy
 #| msgid "Create Filter"
 msgid "Delete Filter"
 msgstr "Créer filtre"
 
-#: ../html/src/manager/content-management/list-filters/list-filters.tsx:265
+#: ../html/src/manager/content-management/list-filters/list-filters.tsx:266
 #, fuzzy
 #| msgid "Are you sure you want to delete project"
 msgid "Are you sure you want to delete the filter"
 msgstr "Êtes-vous sûr de vouloir supprimer le projet"
 
-#: ../html/src/manager/content-management/list-filters/list-filters.tsx:274
+#: ../html/src/manager/content-management/list-filters/list-filters.tsx:275
 msgid "Delete Selected Filter(s)"
 msgstr ""
 
-#: ../html/src/manager/content-management/list-filters/list-filters.tsx:278
+#: ../html/src/manager/content-management/list-filters/list-filters.tsx:279
 #, fuzzy
 #| msgid "Are you sure you want to delete project "
 msgid "Are you sure you want to delete the selected filter?"
 msgstr "Êtes-vous sûr de vouloir supprimer le projet "
 
-#: ../html/src/manager/content-management/list-filters/list-filters.tsx:279
+#: ../html/src/manager/content-management/list-filters/list-filters.tsx:280
 #, fuzzy
 #| msgid "Are you sure you want to delete project "
 msgid "Are you sure you want to delete selected filters? ({count} filters selected)"
@@ -8351,6 +8448,9 @@ msgstr "Erreur d’autorisation, veuillez recharger la page ou essayer de vous d
 msgid "Resource not found."
 msgstr "Ressource non trouvée."
 
+#~ msgid "Allowed Special Characters"
+#~ msgstr "Caractères spéciaux autorisés"
+
 #, fuzzy
 #~| msgid "Edit"
 #~ msgid "Edit "
@@ -8477,9 +8577,6 @@ msgstr "Ressource non trouvée."
 
 #~ msgid "Last Name"
 #~ msgstr "Nom de famille"
-
-#~ msgid "Must be at least 4 characters"
-#~ msgstr "Il doit y avoir au moins 4 caractères"
 
 #~ msgid "Level"
 #~ msgstr "Niveau"
