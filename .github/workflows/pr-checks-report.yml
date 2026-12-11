@@ -5,8 +5,9 @@
 name: Report the PR checks
 
 # Runs from the default branch with the right to comment, so it must never check out or run the code of the pull
-# request: the action only reads the GitHub API. The acceptance tests take an hour and have their own
-# feedback: they are not reported. A workflow that is new has to be added to this list.
+# request: the action only reads the GitHub API. The acceptance tests take an hour: the comment does
+# not wait for them, it shows that they run and is updated when they finish. A workflow that is new has to
+# be added to this list.
 on:
   workflow_run:  # zizmor: ignore[dangerous-triggers] it never runs code of the pull request
     workflows:
@@ -37,6 +38,7 @@ on:
       - Signed commits
       - spacecmd unit tests
       - susemanager unit tests
+      - TestFlow
       - Verify DONE checkboxes
     types:
       - completed
@@ -68,4 +70,5 @@ jobs:
           head-branch: ${{ github.event.workflow_run.head_branch }}
           head-sha: ${{ github.event.workflow_run.head_sha }}
           token: ${{ github.token }}
-          exclude: TestFlow, Acceptance tests feedback trigger, PR event trigger
+          exclude: Acceptance tests feedback trigger, PR event trigger
+          acceptance: TestFlow

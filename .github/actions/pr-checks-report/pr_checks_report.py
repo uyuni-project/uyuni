@@ -9,6 +9,8 @@
 Usage: pr_checks_report.py REPOSITORY HEAD_OWNER HEAD_BRANCH HEAD_SHA
 
 The workflows that are not reported, separated by commas, are in the variable EXCLUDE.
+The slow ones, the acceptance tests, are in ACCEPTANCE: the comment does not wait for them, it shows
+that they run and is updated when they finish, and a failure of one is a failure of the pull request.
 The label of the pull requests whose checks all passed is in LABEL (tests-passed by default, none if empty):
 it is set when every check has passed, and removed as soon as they are not all green.
 It never runs code of the pull request: it only reads the GitHub API.
@@ -31,6 +33,11 @@ ALERT_FAILED = (
     "> **A human reviews this pull request only after all its checks pass.**"
     " Fix the checks listed below and push: this comment is updated when they"
     " finish again.",
+)
+ALERT_WAITING = (
+    "> [!NOTE]",
+    "> **The acceptance tests are still running.** This pull request is ready for a"
+    " human review when they pass too: this comment is updated when they finish.",
 )
 ALERT_PASSED = (
     "> [!IMPORTANT]",
@@ -142,8 +149,14 @@ def failed_jobs(repo, run):
     return result
 
 
-def build_report(repo, pull, runs):
-    ordered = sorted(runs.items())
+def build_report(repo, pull, runs, slow=None):
+    """The comment: runs have finished, the slow ones (acceptance tests) may still run"""
+    slow = slow or {}
+    everything = {**runs, **slow}
+    running = [(n, r) for n, r in sorted(slow.items()) if r["status"] != "completed"]
+    ordered = sorted(
+        (n, r) for n, r in everything.items() if r["status"] == "completed"
+    )
     failed = [(name, run) for name, run in ordered if run["conclusion"] in FAILED]
     other = [
         (name, run)
@@ -152,13 +165,23 @@ def build_report(repo, pull, runs):
     ]
     passed = [(name, run) for name, run in ordered if run["conclusion"] == "success"]
     commit = pull["head"]["sha"][:9]
+    total = len(everything)
     if failed:
-        summary = f"❌ {len(failed)} of {len(runs)} checks failed"
+        summary = f"❌ {len(failed)} of {total} checks failed"
     elif other:
-        summary = f"⚪ {len(other)} of {len(runs)} checks did not pass"
+        summary = f"⚪ {len(other)} of {total} checks did not pass"
+    elif running:
+        summary = (
+            f"⏳ {len(passed)} of {total} checks passed, {len(running)} still running"
+        )
     else:
-        summary = f"✅ All {len(runs)} checks passed"
-    alert = ALERT_PASSED if len(passed) == len(runs) else ALERT_FAILED
+        summary = f"✅ All {total} checks passed"
+    if failed or other:
+        alert = ALERT_FAILED
+    elif running:
+        alert = ALERT_WAITING
+    else:
+        alert = ALERT_PASSED
     lines = [
         MARKER,
         "## Test results",
@@ -168,16 +191,21 @@ def build_report(repo, pull, runs):
         f"Commit {commit}: {summary}",
         "",
     ]
-    if failed or other:
+
+    def title(name):
+        return text(name) + (" (acceptance tests)" if name in slow else "")
+
+    if failed or other or running:
         lines += ["| Check | Result | Run |", "| --- | --- | --- |"]
-        for name, run in failed + other:
-            result = (
-                "❌ failed"
-                if run["conclusion"] in FAILED
-                else "⚪ " + text(run["conclusion"])
-            )
+        for name, run in failed + other + running:
+            if run["status"] != "completed":
+                result = "⏳ running"
+            elif run["conclusion"] in FAILED:
+                result = "❌ failed"
+            else:
+                result = "⚪ " + text(run["conclusion"])
             url = run["html_url"]
-            lines.append(f"| {text(name)} | {result} | [run]({url}) |")
+            lines.append(f"| {title(name)} | {result} | [run]({url}) |")
         lines.append("")
     for name, run in failed:
         for job, steps, messages in failed_jobs(repo, run):
@@ -185,7 +213,7 @@ def build_report(repo, pull, runs):
             job_name = text(job["name"])
             job_url = job["html_url"]
             lines += [
-                f"**{text(name)}**, job {job_name}, step {step} ([log]({job_url}))",
+                f"**{title(name)}**, job {job_name}, step {step} ([log]({job_url}))",
                 "",
             ]
             lines += [f"- {code(m)}" for m in messages[:MAX_FAILURES]]
@@ -196,7 +224,7 @@ def build_report(repo, pull, runs):
         lines += [f"<details><summary>{len(passed)} checks passed</summary>", ""]
         for name, run in passed:
             url = run["html_url"]
-            lines.append(f"- {text(name)} ([run]({url}))")
+            lines.append(f"- {title(name)} ([run]({url}))")
         lines += ["", "</details>"]
     body = "\n".join(lines).rstrip() + "\n"
     if len(body) > MAX_BODY:
@@ -284,10 +312,17 @@ def main():
         set_label(repo, pull, label, False)
         print("The pull request is a draft: nothing to report")
         return 0
+    acceptance = {
+        name.strip()
+        for name in os.environ.get("ACCEPTANCE", "").split(",")
+        if name.strip()
+    }
     runs = latest_runs(repo, sha, excluded)
     if not runs:
         print("No check ran for this commit")
         return 0
+    slow = {name: run for name, run in runs.items() if name in acceptance}
+    runs = {name: run for name, run in runs.items() if name not in acceptance}
     unfinished = [name for name, run in runs.items() if run["status"] != "completed"]
     if unfinished:
         set_label(repo, pull, label, False)
@@ -296,12 +331,12 @@ def main():
             + ", ".join(sorted(unfinished))
         )
         return 0
-    body = build_report(repo, pull, runs)
+    body = build_report(repo, pull, runs, slow)
     if os.environ.get("DRY_RUN"):
         print(body)
     else:
         post(repo, pull["number"], body)
-    passed = all(run["conclusion"] == "success" for run in runs.values())
+    passed = all(run["conclusion"] == "success" for run in {**runs, **slow}.values())
     set_label(repo, pull, label, passed)
     return 0
 
