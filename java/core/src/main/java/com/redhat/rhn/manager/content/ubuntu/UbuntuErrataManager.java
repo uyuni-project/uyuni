@@ -62,6 +62,7 @@ import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.time.Instant;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
@@ -295,6 +296,13 @@ public class UbuntuErrataManager {
      * @param ubuntuErrataInfo list of ubuntu errata entries
      */
     static void processUbuntuErrata(Map<Channel, Set<PackageDto>> packagesMap, Stream<Entry> ubuntuErrataInfo) {
+        // Lock the channels in a deterministic order (by id) before touching rhnChannelErrata. The inserts take
+        // FOR KEY SHARE locks on the channel rows until the end of the transaction, so doing it in arbitrary order
+        // can deadlock with other transactions locking channels (e.g. errata publish/clone)
+        packagesMap.keySet().stream()
+                .sorted(Comparator.comparing(Channel::getId))
+                .forEach(ChannelFactory::lock);
+
         Set<Errata> changedErrata = new HashSet<>();
         TimeUtils.logTime(LOG, "writing erratas to db", () -> ubuntuErrataInfo.flatMap(entry -> {
             Map<Channel, Set<PackageDto>> matchingPackagesByChannel =
