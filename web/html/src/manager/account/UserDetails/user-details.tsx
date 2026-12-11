@@ -156,6 +156,7 @@ const UserDetails = (props: Props) => {
           <div className="row">
             <div className="col-sm-offset-3 offset-sm-3 col-sm-6">
               <AsyncButton
+                type="submit"
                 id="update"
                 className="btn-primary"
                 text={t("Update")}
