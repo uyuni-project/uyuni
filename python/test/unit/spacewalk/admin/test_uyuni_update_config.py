@@ -147,6 +147,16 @@ def test_move_config_to_db_last_equally_specific_line_wins(tmp_path):
     move.assert_called_once_with("REPOSYNC_TIMEOUT", "400")
 
 
+def test_move_config_to_db_prefers_forward_registration_without_prefix(tmp_path):
+    move, content = run_move_config_to_db(
+        tmp_path,
+        "forward_registration = 0\nserver.susemanager.forward_registration = 1\n",
+    )
+
+    move.assert_called_once_with("SCC_FORWARD_REGISTRATION", "0")
+    assert content == ""
+
+
 def test_move_config_to_db_nothing_to_move(tmp_path):
     move, content = run_move_config_to_db(tmp_path, "debug = 1\n")
 
@@ -183,3 +193,19 @@ def test_move_config_to_db_normalizes_force_package_upload(tmp_path, written, ex
 
     move.assert_called_once_with("FORCE_PACKAGE_UPLOAD", expected)
     assert content == ""
+
+
+@pytest.mark.parametrize(
+    "name, key",
+    [
+        ("server.susemanager.bootstrap_repo_flush", "BOOTSTRAP_REPO_FLUSH"),
+        ("auto_generate_bootstrap_repo", "AUTO_GENERATE_BOOTSTRAP_REPO"),
+    ],
+)
+@pytest.mark.parametrize("written, expected", [("1.0", "1"), ("2", "1"), ("0.0", "0")])
+def test_move_config_to_db_normalizes_bootstrap_flags(
+    tmp_path, name, key, written, expected
+):
+    move, _ = run_move_config_to_db(tmp_path, f"{name} = {written}\n")
+
+    move.assert_called_once_with(key, expected)
