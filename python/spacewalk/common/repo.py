@@ -160,9 +160,11 @@ class DpkgRepo:
         """
         Get Packages.gz or Packages.xz or Packages content, raw.
 
+        :raises GeneralRepoException if none of the package index files can be fetched.
         :return: bytes of the content
         """
         if self._pkg_index[0] == "":
+            failures = []
             for cnt_fname in [DpkgRepo.PKG_GZ, DpkgRepo.PKG_XZ, DpkgRepo.PKG_RW]:
                 packages_url = self.append_index_file(cnt_fname)
                 if packages_url.startswith("file://"):
@@ -177,6 +179,7 @@ class DpkgRepo:
                             local_path,
                             exc_info=True,
                         )
+                        failures.append(f"{cnt_fname}: file not found")
                 else:
                     resp = requests.get(
                         packages_url,
@@ -186,7 +189,15 @@ class DpkgRepo:
                     if resp.status_code == http.HTTPStatus.OK:
                         self._pkg_index = cnt_fname, resp.content
                         break
+                    failures.append(f"{cnt_fname}: HTTP {resp.status_code}")
                     resp.close()
+            else:
+                url = suseLib.URL(self._url).getURL(stripPw=True)
+                details = ", ".join(failures)
+                logger.error("No package index found in '%s': %s", url, details)
+                raise GeneralRepoException(
+                    f"No package index found in {url} ({details})"
+                )
 
         return self._pkg_index
 
@@ -553,13 +564,6 @@ class DpkgRepo:
         :return: result (boolean)
         """
         name, data = self.get_pkg_index_raw()
-
-        # If there are no packages in the repo, return True
-        if (name, data) == (
-            "",
-            b"",
-        ):
-            return True
 
         entry = self.get_release_index().get(name)
         if entry is None:

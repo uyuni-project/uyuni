@@ -392,6 +392,57 @@ class RepoSyncTest(unittest.TestCase):
         self.assertFalse(apply_async_mock.called)
 
     @patch("spacewalk.common.rhnConfig.initCFG", Mock())
+    @patch("spacewalk.satellite_tools.reposync.log")
+    def test_import_packages_raises_when_listing_packages_fails(self, log):
+        """
+        When the repository plugin fails to list packages
+        Then RepoSync.import_packages should raise instead of continuing
+        with an empty package list
+        """
+        rs = _init_reposync(self.reposync)
+        for exception in (
+            # handled by the "except repo.GeneralRepoException" branch
+            self.reposync.repo.GeneralRepoException("index unavailable"),
+            # handled by the generic "except Exception" branch
+            Exception("unexpected"),
+        ):
+            with self.subTest(exception=type(exception).__name__):
+                log.reset_mock()
+                plugin = self._mock_repo_plugin([])
+                plugin.list_packages.side_effect = exception
+
+                with self.assertRaises(type(exception)) as ctx:
+                    rs.import_packages(plugin, None, "unused-url-string", None)
+                self.assertIs(ctx.exception, exception)
+
+                logged_msgs = [c[0][1] for c in log.call_args_list]
+                self.assertFalse(any("Packages in repo" in msg for msg in logged_msgs))
+
+    @patch("spacewalk.common.rhnConfig.initCFG", Mock())
+    @patch("spacewalk.satellite_tools.reposync.send_error_mail", Mock())
+    def test_sync_strict_keeps_packages_when_import_packages_fails(self):
+        """
+        When importing packages fails in strict mode
+        Then RepoSync.sync should not unlink the channel packages
+        """
+        rs = self._create_mocked_reposync()
+        rs.strict = True
+        rs.import_packages = Mock(
+            side_effect=self.reposync.repo.GeneralRepoException("index unavailable")
+        )
+        rs.disassociate_package = Mock()
+        channel_packages = [{"id": 1, "checksum_type": "sha256", "checksum": "abc"}]
+
+        with patch("spacewalk.common.rhnConfig.CFG", self._mock_cfg()), patch.object(
+            self.reposync.rhnSQL, "fetchall_dict", Mock(return_value=channel_packages)
+        ):
+            # pylint: disable-next=unused-variable
+            etime, ret = rs.sync()
+
+        self.assertEqual(-1, ret)
+        self.assertFalse(rs.disassociate_package.called)
+
+    @patch("spacewalk.common.rhnConfig.initCFG", Mock())
     @patch("spacewalk.satellite_tools.reposync.log2")
     @patch("spacewalk.satellite_tools.reposync.cfg_component")
     @patch("spacewalk.satellite_tools.reposync.SQLBackend", Mock())
