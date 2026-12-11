@@ -521,6 +521,13 @@ public class MinionServer extends Server implements SaltConfigurable {
     }
 
     /**
+     * @return whether this system is transactional or has reported a Snapper root inventory
+     */
+    public boolean supportsBtrfsSnapshots() {
+        return isTransactionalUpdate() || getSnapshotUpdated() != null;
+    }
+
+    /**
      * @param snapshotUpdatedIn when the Btrfs snapshot information was last updated
      */
     public void setSnapshotUpdated(Date snapshotUpdatedIn) {

@@ -10216,14 +10216,14 @@ public class SystemHandler extends BaseHandler {
     }
 
     /**
-     * Get Btrfs snapshot information for a transactional system.
+     * Get Btrfs snapshot information for a supported system.
      *
      * @param loggedInUser the authenticated user
      * @param sid          the system ID
      * @return map with snapshot information
-     * @throws UnsupportedOperationException if the system is not a Salt minion or not a transactional system
+     * @throws UnsupportedOperationException if the system does not support Btrfs snapshots
      *
-     * @apidoc.doc Get Btrfs snapshot information for a transactional system.
+     * @apidoc.doc Get Btrfs snapshot information for a supported system.
      * @apidoc.param #session_key()
      * @apidoc.param #param("int", "sid")
      * @apidoc.returntype
@@ -10254,9 +10254,9 @@ public class SystemHandler extends BaseHandler {
                 .asMinionServer()
                 .orElseThrow(() -> new UnsupportedOperationException(
                         "System " + sid + " is not a Salt minion"));
-        if (!minion.isTransactionalUpdate()) {
+        if (!minion.supportsBtrfsSnapshots()) {
             throw new UnsupportedOperationException(
-                    "System " + sid + " is not a transactional system");
+                    "System " + sid + " does not support Btrfs snapshots");
         }
 
         Map<String, Object> result = new LinkedHashMap<>();
@@ -10269,14 +10269,14 @@ public class SystemHandler extends BaseHandler {
     }
 
     /**
-     * Schedule a Btrfs snapshot refresh action for a transactional system.
+     * Schedule a Btrfs snapshot refresh action for a supported system.
      *
      * @param loggedInUser the authenticated user
      * @param sid          the system ID
      * @return scheduled action ID
-     * @throws UnsupportedOperationException if the system is not a Salt minion or not a transactional system
+     * @throws UnsupportedOperationException if the system does not support Btrfs snapshots
      *
-     * @apidoc.doc Schedule a Btrfs snapshot refresh action for a transactional system.
+     * @apidoc.doc Schedule a Btrfs snapshot refresh action for a supported system.
      * @apidoc.param #session_key()
      * @apidoc.param #param("int", "sid")
      * @apidoc.returntype #param_desc("int", "id", "ID of the action scheduled")
@@ -10286,9 +10286,9 @@ public class SystemHandler extends BaseHandler {
                 .asMinionServer()
                 .orElseThrow(() -> new UnsupportedOperationException(
                         "System " + sid + " is not a Salt minion"));
-        if (!minion.isTransactionalUpdate()) {
+        if (!minion.supportsBtrfsSnapshots()) {
             throw new UnsupportedOperationException(
-                    "System " + sid + " is not a transactional system");
+                    "System " + sid + " does not support Btrfs snapshots");
         }
 
         try {

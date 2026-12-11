@@ -12,5 +12,6 @@ script(type='text/javascript').
         .then(function(module) {
             module.renderer('snapshots', {
                 serverId: "#{server.id}",
+                canManageSnapshots: "#{canManageSnapshots}" === "true",
             })
         });

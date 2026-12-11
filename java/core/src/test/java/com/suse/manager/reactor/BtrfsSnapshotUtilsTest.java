@@ -100,6 +100,21 @@ public class BtrfsSnapshotUtilsTest {
     }
 
     @Test
+    public void testInventoryWithOnlyCurrentSubvolumeClearsSnapshots() {
+        ParseResult result = BtrfsSnapshotUtils.parse(Optional.of("""
+                {"root":[{"number":0,"active":true}]}
+                """)).orElseThrow();
+        assertTrue(result.getSnapshotDetails().isEmpty());
+        assertFalse(BtrfsSnapshotUtils.hasPendingTransactionalReboot(result));
+    }
+
+    @Test
+    public void testUnexpectedInventoryIsIgnored() {
+        assertTrue(BtrfsSnapshotUtils.parse(Optional.of("snapper failed")).isEmpty());
+        assertTrue(BtrfsSnapshotUtils.parse(Optional.of("{\"root\":null}")).isEmpty());
+    }
+
+    @Test
     public void testParseTypicalOutput() {
         Optional<ParseResult> result = BtrfsSnapshotUtils.parse(Optional.of(SNAPPER_JSON_TYPICAL));
 
