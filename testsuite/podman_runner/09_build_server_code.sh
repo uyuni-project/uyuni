@@ -41,15 +41,20 @@ $PODMAN_CMD exec server bash -c "[ -d /usr/share/susemanager/www/tomcat/webapps 
 # While we do not have a mirror for the jar files, the easiest workaround is
 # to try again and hope it succeeds.
 
-set +e # Temporarily disable 'exit on error'
-$PODMAN_CMD exec server bash -c 'MAX_WAIT=1200; START_TIME=$(date +%s); cd /java; while ! ant -f manager-build.xml ivy; do CURRENT_TIME=$(date +%s); ELAPSED_SECONDS=$((CURRENT_TIME - START_TIME)); if [ "$ELAPSED_SECONDS" -ge "$MAX_WAIT" ]; then echo "Ant Ivy build failed: Timed out after $((MAX_WAIT / 60)) minutes." >&2; echo "Check GH Runner IP:" >&2; curl https://api.ipify.org ||:; exit 1; fi; echo "Ant Ivy build failed. Retrying immediately! (Elapsed: $ELAPSED_SECONDS/$MAX_WAIT seconds)"; done; echo "Ant Ivy build succeeded."'
-ANT_BUILD_IVY_COMMAND=$?
-set -e # Re-enable 'exit on error'
-
-if [ $ANT_BUILD_IVY_COMMAND -ne 0 ]; then
-    echo "ERROR: The main command failed. Exiting script with original status $ANT_BUILD_IVY_COMMAND." >&2
-    exit $ANT_BUILD_IVY_COMMAND
-fi
+# The loop runs on the host: "sudo -i" would expand the variables before they reach the container.
+MAX_WAIT=1200
+START_TIME=$(date +%s)
+while ! $PODMAN_CMD exec server bash -c "cd /java && ant -f manager-build.xml ivy"; do
+    ELAPSED_SECONDS=$(($(date +%s) - START_TIME))
+    if [ "$ELAPSED_SECONDS" -ge "$MAX_WAIT" ]; then
+        echo "Ant Ivy build failed: Timed out after $((MAX_WAIT / 60)) minutes." >&2
+        echo "Check GH Runner IP:" >&2
+        curl https://api.ipify.org ||:
+        exit 1
+    fi
+    echo "Ant Ivy build failed. Retrying immediately! (Elapsed: $ELAPSED_SECONDS/$MAX_WAIT seconds)"
+done
+echo "Ant Ivy build succeeded."
 ###
 
 $PODMAN_CMD exec server bash -c "rctomcat stop"
