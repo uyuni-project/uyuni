@@ -927,10 +927,17 @@ INSERT INTO access.accessGroupNamespace
 -- Permit to none
 
 -- Namespace: sync.content
--- Namespace: sync.hub
 -- Namespace: sync.master
 -- Namespace: sync.slave
 -- Permit to none
+
+-- Namespace: sync.hub
+-- Permit to all (listing peripheral servers is read-only; all other sync.hub endpoints are permitted to none)
+INSERT INTO access.accessGroupNamespace
+    SELECT ag.id, ns.id
+    FROM access.accessGroup ag, access.namespace ns
+    WHERE ns.namespace IN ('api.sync.hub.list_peripheral_servers')
+    ON CONFLICT DO NOTHING;
 
 -- Namespace: system
 -- Permit to all
