@@ -1472,9 +1472,9 @@ public class KickstartScheduleCommand extends BaseSystemOperation {
             ret = profile.getDistro();
         }
         if (!isPost) {
-            return ret.convertOptionsMap(ret.getKernelOptions().orElse(new HashMap<>()));
+            return ret.convertOptionsMap(ret.getKernelOptions().orElse(Map.of()));
         }
-        return ret.convertOptionsMap(ret.getKernelOptionsPost().orElse(new HashMap<>()));
+        return ret.convertOptionsMap(ret.getKernelOptionsPost().orElse(Map.of()));
 
     }
 }
