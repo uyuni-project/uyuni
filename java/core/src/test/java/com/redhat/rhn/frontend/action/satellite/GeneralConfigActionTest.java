@@ -23,7 +23,7 @@ import com.redhat.rhn.common.conf.Config;
 import com.redhat.rhn.domain.common.RhnConfiguration;
 import com.redhat.rhn.domain.common.RhnConfigurationFactory;
 import com.redhat.rhn.domain.role.RoleFactory;
-import com.redhat.rhn.frontend.struts.RhnAction;
+import com.redhat.rhn.frontend.struts.RequestContext;
 import com.redhat.rhn.testing.RhnPostMockStrutsTestCase;
 
 import org.apache.struts.action.DynaActionForm;
@@ -65,7 +65,7 @@ public class GeneralConfigActionTest extends RhnPostMockStrutsTestCase {
         Config.get().setString("web.com.redhat.rhn.frontend." +
                 "action.satellite.GeneralConfigAction.command",
                 TestConfigureSatelliteCommand.class.getName());
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
 
         addRequestParameter(
                 GeneralConfigAction.translateFormPropertyName("traceback_mail"),

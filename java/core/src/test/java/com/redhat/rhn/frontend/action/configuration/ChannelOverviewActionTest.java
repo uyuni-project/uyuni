@@ -26,7 +26,7 @@ import com.redhat.rhn.domain.access.AccessGroupFactory;
 import com.redhat.rhn.domain.config.ConfigChannel;
 import com.redhat.rhn.domain.config.ConfigChannelType;
 import com.redhat.rhn.domain.config.ConfigurationFactory;
-import com.redhat.rhn.frontend.struts.RhnAction;
+import com.redhat.rhn.frontend.struts.RequestContext;
 import com.redhat.rhn.manager.configuration.ChannelSummary;
 import com.redhat.rhn.testing.ConfigTestUtils;
 import com.redhat.rhn.testing.RhnMockStrutsTestCase;
@@ -90,7 +90,7 @@ public class ChannelOverviewActionTest extends RhnMockStrutsTestCase {
         // create a config channel via action and return it
         request.setMethod("POST");
         setRequestPathInfo("/configuration/ChannelCreate");
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addRequestParameter("created", Boolean.TRUE.toString());
         addRequestParameter("type", ConfigChannelType.normal().getLabel());
         addRequestParameter("cofLabel", channelLabel);

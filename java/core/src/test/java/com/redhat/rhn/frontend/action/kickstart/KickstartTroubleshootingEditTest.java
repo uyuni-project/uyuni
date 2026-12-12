@@ -40,7 +40,7 @@ public class KickstartTroubleshootingEditTest extends BaseKickstartEditTestCase 
     public void testSubmitStandard() {
         addDispatchCall(KickstartTroubleshootingEditAction.UPDATE_METHOD);
         setRequestPathInfo("/kickstart/TroubleshootingEdit");
-        addRequestParameter(KickstartTroubleshootingEditAction.SUBMITTED,
+        addRequestParameter(RequestContext.SUBMITTED,
                             Boolean.TRUE.toString());
         actionPerform();
 
@@ -54,7 +54,7 @@ public class KickstartTroubleshootingEditTest extends BaseKickstartEditTestCase 
     public void testSubmitAdvanced() {
         addDispatchCall(KickstartTroubleshootingEditAction.UPDATE_METHOD);
         setRequestPathInfo("/kickstart/TroubleshootingEdit");
-        addRequestParameter(KickstartTroubleshootingEditAction.SUBMITTED,
+        addRequestParameter(RequestContext.SUBMITTED,
                             Boolean.TRUE.toString());
         addRequestParameter(KickstartTroubleshootingEditAction.BOOTLOADER,
                             "lilo");
