@@ -163,6 +163,7 @@ public class ConfigDefaults {
     public static final String POWER_MANAGEMENT_TYPES = "java.power_management.types";
 
     private static final String CLONED_CHANNEL_AUTO_SELECTION = "java.cloned_channel_auto_selection";
+    private static final String CLM_ALLOW_PATCH_RESTORES_PACKAGES = "java.clm_allow_patch_restores_packages";
 
     private static final String COBBLER_BOOTSTRAP_KERNEL = "java.cobbler_bootstrap.kernel";
     private static final String COBBLER_BOOTSTRAP_INITRD = "java.cobbler_bootstrap.initrd";
@@ -913,6 +914,14 @@ public class ConfigDefaults {
      */
     public boolean getClonedChannelAutoSelection() {
         return Config.get().getBoolean(CLONED_CHANNEL_AUTO_SELECTION, true);
+    }
+
+    /**
+     * @return true if CLM Allow Patch filters also restore the packages of the patches they allow, even when those
+     * packages are excluded by package filters
+     */
+    public boolean isClmAllowPatchRestoresPackages() {
+        return Config.get().getBoolean(CLM_ALLOW_PATCH_RESTORES_PACKAGES, false);
     }
 
     /**

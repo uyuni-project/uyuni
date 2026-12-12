@@ -36,6 +36,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
+import com.redhat.rhn.common.conf.Config;
 import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.common.security.PermissionException;
 import com.redhat.rhn.common.validator.ValidatorException;
@@ -2034,6 +2035,58 @@ public class ContentManagerTest extends BaseTestCaseWithUser {
         channel.setModules(null);
         contentManager.buildProject("cplabel", empty(), false, user);
         assertFalse(env.getTargets().get(0).asSoftwareTarget().get().getChannel().isModular());
+    }
+
+    /**
+     * Test that the preview keeps as added a package restored by an allowed patch even if a denied patch
+     * references it too, as the build does
+     *
+     * @throws Exception if anything goes wrong
+     */
+    @Test
+    public void testDiffRestoredPackageSharedWithDeniedPatch() throws Exception {
+        Channel channel = createPopulatedChannel();
+        Package shared = PackageTest.createTestPackage(user.getOrg());
+        ChannelTestUtility.testAddPackage(channel, shared);
+        Errata allowed = ErrataFactoryTest.createTestErrata(user.getOrg().getId());
+        allowed.addPackage(shared);
+        Errata denied = ErrataFactoryTest.createTestErrata(user.getOrg().getId());
+        denied.addPackage(shared);
+        channel.addErrata(allowed);
+        channel.addErrata(denied);
+        ChannelFactory.save(channel);
+
+        contentManager.createProject("cplabel", "cpname", "cpdesc", user);
+        contentManager.createEnvironment("cplabel", empty(), "dev", "dev env", "desc", false, user);
+        contentManager.attachSource("cplabel", SW_CHANNEL, channel.getLabel(), empty(), user);
+        ContentFilter denyPackage = contentManager.createFilter("denypkg", Rule.DENY, EntityType.PACKAGE,
+                new FilterCriteria(FilterCriteria.Matcher.EQUALS, "nevra", shared.getNameEvra()), user);
+        ContentFilter allowPatch = contentManager.createFilter("allowpatch", Rule.ALLOW, EntityType.ERRATUM,
+                new FilterCriteria(FilterCriteria.Matcher.EQUALS, "advisory_name", allowed.getAdvisoryName()), user);
+        ContentFilter denyPatch = contentManager.createFilter("denypatch", Rule.DENY, EntityType.ERRATUM,
+                new FilterCriteria(FilterCriteria.Matcher.EQUALS, "advisory_name", denied.getAdvisoryName()), user);
+        contentManager.attachFilter("cplabel", denyPackage.getId(), user);
+        contentManager.attachFilter("cplabel", allowPatch.getId(), user);
+        contentManager.attachFilter("cplabel", denyPatch.getId(), user);
+
+        // The shared package is excluded by the default behavior
+        contentManager.buildProject("cplabel", empty(), false, user);
+        TestUtils.flushAndClearSession();
+
+        Config.get().setBoolean("java.clm_allow_patch_restores_packages", "true");
+        try {
+            contentManager.diffProject(TestUtils.reload(ContentProjectFactory.lookupProjectByLabelAndOrg(
+                    "cplabel", user.getOrg()).get()));
+        }
+        finally {
+            Config.get().setBoolean("java.clm_allow_patch_restores_packages", "false");
+        }
+
+        DiffAction sharedAction = ContentManager.listEnvironmentDifference(user, "cplabel", "dev").stream()
+                .filter(d -> d.getEntryType() == EntryType.PACKAGE && d.getEntryId() == shared.getId())
+                .map(ContentEnvironmentDiff::getAction)
+                .findFirst().orElseThrow();
+        assertEquals(DiffAction.ADD, sharedAction);
     }
 
     /**
