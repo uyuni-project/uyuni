@@ -23,7 +23,6 @@ import com.redhat.rhn.domain.common.CommonFactory;
 import com.redhat.rhn.domain.common.FileList;
 import com.redhat.rhn.domain.common.FileListTest;
 import com.redhat.rhn.frontend.struts.RequestContext;
-import com.redhat.rhn.frontend.struts.RhnAction;
 import com.redhat.rhn.testing.RhnPostMockStrutsTestCase;
 import com.redhat.rhn.testing.TestUtils;
 
@@ -41,7 +40,7 @@ public class PreservationListEditActionTest extends RhnPostMockStrutsTestCase {
         TestUtils.flushAndEvict(list);
         String testLabel = "some new label" + TestUtils.randomString();
         addRequestParameter(BasePreservationListEditAction.LABEL, testLabel);
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addRequestParameter(RequestContext.FILE_LIST_ID, list.getId().toString());
         setRequestPathInfo("/systems/provisioning/preservation/PreservationListEdit");
         actionPerform();
@@ -68,7 +67,7 @@ public class PreservationListEditActionTest extends RhnPostMockStrutsTestCase {
     private void executeCreate(Boolean submit) {
         String testLabel = "some new label" + TestUtils.randomString();
         setRequestPathInfo("/systems/provisioning/preservation/PreservationListCreate");
-        addRequestParameter(RhnAction.SUBMITTED, submit.toString());
+        addRequestParameter(RequestContext.SUBMITTED, submit.toString());
         addRequestParameter(BasePreservationListEditAction.LABEL, testLabel);
         addRequestParameter(BasePreservationListEditAction.FILES_STRING, "1\n\2\n\3");
         actionPerform();

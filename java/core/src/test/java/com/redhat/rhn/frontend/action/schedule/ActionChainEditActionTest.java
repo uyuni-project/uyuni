@@ -31,7 +31,7 @@ import com.redhat.rhn.domain.action.ActionChainFactory;
 import com.redhat.rhn.domain.action.ActionChainFactoryTest;
 import com.redhat.rhn.domain.action.ActionTypeEnum;
 import com.redhat.rhn.domain.server.ServerFactoryTest;
-import com.redhat.rhn.frontend.struts.RhnAction;
+import com.redhat.rhn.frontend.struts.RequestContext;
 import com.redhat.rhn.testing.RhnPostMockStrutsTestCase;
 import com.redhat.rhn.testing.TestUtils;
 
@@ -59,7 +59,7 @@ public class ActionChainEditActionTest extends RhnPostMockStrutsTestCase {
 
         addRequestParameter(ActionChainEditAction.ACTION_CHAIN_ID_PARAMETER, actionChain
             .getId().toString());
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.FALSE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.FALSE.toString());
         setRequestPathInfo("/schedule/ActionChain");
         actionPerform();
         HttpServletRequest request = getRequest();
@@ -85,7 +85,7 @@ public class ActionChainEditActionTest extends RhnPostMockStrutsTestCase {
 
         addRequestParameter(ActionChainEditAction.ACTION_CHAIN_ID_PARAMETER, actionChain
             .getId().toString());
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addDispatchCall("actionchain.jsp.delete");
         setRequestPathInfo("/schedule/ActionChain");
         actionPerform();
@@ -112,7 +112,7 @@ public class ActionChainEditActionTest extends RhnPostMockStrutsTestCase {
 
         addRequestParameter(ActionChainEditAction.ACTION_CHAIN_ID_PARAMETER, actionChain
             .getId().toString());
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addDispatchCall("actionchain.jsp.saveandschedule");
         setRequestPathInfo("/schedule/ActionChain");
         actionPerform();
