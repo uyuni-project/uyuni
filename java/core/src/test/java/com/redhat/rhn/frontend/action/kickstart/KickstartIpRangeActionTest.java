@@ -91,7 +91,7 @@ public class KickstartIpRangeActionTest extends RhnPostMockStrutsTestCase {
     @Test
     public void testSubmit() {
         setRequestPathInfo("/kickstart/KickstartIpRangeEdit");
-        addRequestParameter(KickstartDetailsEditAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addRequestParameter(KickstartIpRangeAction.OCTET1A, "192");
         addRequestParameter(KickstartIpRangeAction.OCTET1B, "168");
         addRequestParameter(KickstartIpRangeAction.OCTET1C, "1");
@@ -109,7 +109,7 @@ public class KickstartIpRangeActionTest extends RhnPostMockStrutsTestCase {
     @Test
     public void testValidateFailure() {
         setRequestPathInfo("/kickstart/KickstartIpRangeEdit");
-        addRequestParameter(KickstartDetailsEditAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addRequestParameter(KickstartIpRangeAction.OCTET1A, "192");
         addRequestParameter(KickstartIpRangeAction.OCTET1B, "168");
         addRequestParameter(KickstartIpRangeAction.OCTET1C, "1");
@@ -145,7 +145,7 @@ public class KickstartIpRangeActionTest extends RhnPostMockStrutsTestCase {
 
         // now try to submit same range
         setRequestPathInfo("/kickstart/KickstartIpRangeEdit");
-        addRequestParameter(KickstartDetailsEditAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addRequestParameter(KickstartIpRangeAction.OCTET1A, "192");
         addRequestParameter(KickstartIpRangeAction.OCTET1B, "168");
         addRequestParameter(KickstartIpRangeAction.OCTET1C, "2");

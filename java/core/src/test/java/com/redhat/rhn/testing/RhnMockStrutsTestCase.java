@@ -31,7 +31,6 @@ import com.redhat.rhn.frontend.context.Context;
 import com.redhat.rhn.frontend.servlets.PxtSessionDelegate;
 import com.redhat.rhn.frontend.servlets.PxtSessionDelegateFactory;
 import com.redhat.rhn.frontend.struts.RequestContext;
-import com.redhat.rhn.frontend.struts.RhnAction;
 
 import org.apache.struts.action.DynaActionForm;
 import org.junit.jupiter.api.Assertions;
@@ -188,7 +187,7 @@ public class RhnMockStrutsTestCase extends BaseStrutsTestCase {
     }
 
     protected void addSubmitted() {
-        request.addParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        request.addParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
     }
 
     protected void assertBadParamException() {

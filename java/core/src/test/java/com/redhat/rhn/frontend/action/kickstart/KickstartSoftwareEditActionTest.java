@@ -23,6 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.redhat.rhn.domain.channel.Channel;
 import com.redhat.rhn.domain.kickstart.KickstartableTree;
+import com.redhat.rhn.frontend.struts.RequestContext;
 import com.redhat.rhn.manager.kickstart.KickstartWizardHelper;
 import com.redhat.rhn.testing.ChannelTestUtils;
 import com.redhat.rhn.testing.TestUtils;
@@ -77,7 +78,7 @@ public class KickstartSoftwareEditActionTest extends BaseKickstartEditTestCase {
         wcmd.createCommand("url",
                 "--url /rhn/kickstart/ks-f9-x86_64", ksdata);
 
-        addRequestParameter(KickstartSoftwareEditAction.SUBMITTED,
+        addRequestParameter(RequestContext.SUBMITTED,
                 Boolean.TRUE.toString());
         addRequestParameter(KickstartSoftwareEditAction.URL,
                 ksdata.getTree().getBasePath());

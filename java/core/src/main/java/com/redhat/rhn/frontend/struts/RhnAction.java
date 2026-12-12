@@ -55,7 +55,6 @@ import jakarta.servlet.http.HttpServletRequest;
 
 public abstract class RhnAction extends Action {
 
-    public static final String SUBMITTED = "submitted";
     /**
      * Returns a StrutsDelegate object.
      *
@@ -275,11 +274,11 @@ public abstract class RhnAction extends Action {
     protected boolean isSubmitted(DynaActionForm form) {
         if (form != null) {
             try {
-                return BooleanUtils.toBoolean((Boolean)form.get(SUBMITTED));
+                return BooleanUtils.toBoolean((Boolean)form.get(RequestContext.SUBMITTED));
             }
             catch (IllegalArgumentException iae) {
                 throw new IllegalArgumentException("Your form-bean failed to define '" +
-                        SUBMITTED + "'");
+                        RequestContext.SUBMITTED + "'");
             }
         }
         return false;

@@ -18,7 +18,7 @@ package com.redhat.rhn.frontend.action;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.redhat.rhn.frontend.struts.RhnAction;
+import com.redhat.rhn.frontend.struts.RequestContext;
 import com.redhat.rhn.testing.RhnMockStrutsTestCase;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -37,7 +37,7 @@ public class SearchActionTest extends RhnMockStrutsTestCase {
 
     @Test
     public void testSystemRedirect() {
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addRequestParameter("search_string", "test search");
         addRequestParameter("search_type", "systems");
         actionPerform();
@@ -46,7 +46,7 @@ public class SearchActionTest extends RhnMockStrutsTestCase {
 
     @Test
     public void testErrataRedirect() {
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addRequestParameter("search_string", "test search");
         addRequestParameter("search_type", "errata");
         actionPerform();
@@ -55,7 +55,7 @@ public class SearchActionTest extends RhnMockStrutsTestCase {
 
     @Test
     public void testPackageRedirect() {
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addRequestParameter("search_string", "test search");
         addRequestParameter("search_type", "packages");
         actionPerform();
@@ -64,7 +64,7 @@ public class SearchActionTest extends RhnMockStrutsTestCase {
 
     @Test
     public void testFaultySubmit() {
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addRequestParameter("search_string", "test search");
         addRequestParameter("search_type", "l337_hax0r");
         actionPerform();

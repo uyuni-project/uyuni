@@ -73,16 +73,9 @@ public abstract class BaseSearchAction extends RhnAction {
 
     // Package-specific keys
     public static final String ALL_CHANNELS = "allChannels";
-    public static final String ARCHITECTURE = "architecture";
-    public static final String CHANNEL = "channel";
     public static final String CHANNEL_ARCH = "channel_arch";
     public static final String CHANNEL_ARCHES = "channelArches";
     public static final String CHANNEL_FILTER = "channel_filter";
-    public static final String OPT_FREE_FORM = "search_free_form";
-    public static final String OPT_NAME_AND_DESC = "search_name_and_description";
-    public static final String OPT_NAME_AND_SUMMARY = "search_name_and_summary";
-    public static final String OPT_NAME_ONLY = "search_name";
-    public static final String RELEVANT = "relevant";
     public static final String WHERE_CRITERIA = "whereCriteria";
 
     // Errata-specific keys
