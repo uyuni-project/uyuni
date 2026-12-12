@@ -18,7 +18,7 @@ package com.redhat.rhn.frontend.xmlrpc.packages.search;
 
 import com.redhat.rhn.FaultException;
 import com.redhat.rhn.domain.channel.Channel;
-import com.redhat.rhn.domain.rhnpackage.PackageFactory;
+import com.redhat.rhn.domain.rhnpackage.PackageSearchType;
 import com.redhat.rhn.domain.session.WebSession;
 import com.redhat.rhn.domain.token.ActivationKey;
 import com.redhat.rhn.domain.token.TokenPackage;
@@ -316,7 +316,7 @@ public class PackagesSearchHandler extends BaseHandler {
         List<PackageOverview> pkgs = null;
         try {
             pkgs = PackageSearchHelper.performSearch(sessionId, query, mode, null, null,
-                            true, null, PackageFactory.SEARCH_ALL);
+                            true, null, PackageSearchType.ALL);
         }
         catch (MalformedURLException | XmlRpcFault e) {
             log.info("Caught Exception", e);
