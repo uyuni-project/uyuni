@@ -34,7 +34,7 @@ public class KickstartScriptDeleteActionTest extends BaseKickstartEditTestCase {
         KickstartScript kss = ksdata.getScripts().iterator().next();
         assertEquals(5, ksdata.getScripts().size());
         addRequestParameter(RequestContext.KICKSTART_SCRIPT_ID, kss.getId().toString());
-        addRequestParameter(KickstartScriptDeleteAction.SUBMITTED,
+        addRequestParameter(RequestContext.SUBMITTED,
                 Boolean.FALSE.toString());
         setRequestPathInfo("/kickstart/KickstartScriptDelete");
         actionPerform();
@@ -48,7 +48,7 @@ public class KickstartScriptDeleteActionTest extends BaseKickstartEditTestCase {
         KickstartScript kss = ksdata.getScripts().iterator().next();
         assertEquals(5, ksdata.getScripts().size());
         addRequestParameter(RequestContext.KICKSTART_SCRIPT_ID, kss.getId().toString());
-        addRequestParameter(KickstartScriptCreateAction.SUBMITTED,
+        addRequestParameter(RequestContext.SUBMITTED,
                 Boolean.TRUE.toString());
         setRequestPathInfo("/kickstart/KickstartScriptDelete");
         actionPerform();

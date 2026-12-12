@@ -23,7 +23,6 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import com.redhat.rhn.domain.kickstart.KickstartData;
 import com.redhat.rhn.domain.kickstart.KickstartDataTest;
 import com.redhat.rhn.frontend.struts.RequestContext;
-import com.redhat.rhn.frontend.struts.RhnAction;
 import com.redhat.rhn.testing.RhnPostMockStrutsTestCase;
 import com.redhat.rhn.testing.TestUtils;
 
@@ -48,7 +47,7 @@ public class KickstartPartitionActionTest extends RhnPostMockStrutsTestCase {
     @Test
     public void testPopulatePartition() {
         setRequestPathInfo("/kickstart/KickstartPartitionEdit");
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.FALSE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.FALSE.toString());
         actionPerform();
         DynaActionForm form = (DynaActionForm) getActionForm();
         String formval = (String)form.get(KickstartPartitionEditAction.PARTITIONS);
@@ -63,7 +62,7 @@ public class KickstartPartitionActionTest extends RhnPostMockStrutsTestCase {
                         volgroup myvg --fstype swap --level 0 --device 1 raid.05 raid.06 raid.07 raid.08""";
 
         setRequestPathInfo("/kickstart/KickstartPartitionEdit");
-        addRequestParameter(KickstartPartitionEditAction.SUBMITTED,
+        addRequestParameter(RequestContext.SUBMITTED,
                 Boolean.TRUE.toString());
         addRequestParameter(KickstartPartitionEditAction.PARTITIONS, data);
         actionPerform();
@@ -88,7 +87,7 @@ public class KickstartPartitionActionTest extends RhnPostMockStrutsTestCase {
                     raid swap --fstype swap --level 0 --device 1 raid.05 raid.06 raid.07 raid.08""";
 
         setRequestPathInfo("/kickstart/KickstartPartitionEdit");
-        addRequestParameter(KickstartPartitionEditAction.SUBMITTED,
+        addRequestParameter(RequestContext.SUBMITTED,
                 Boolean.TRUE.toString());
         addRequestParameter(KickstartPartitionEditAction.PARTITIONS, data);
         actionPerform();

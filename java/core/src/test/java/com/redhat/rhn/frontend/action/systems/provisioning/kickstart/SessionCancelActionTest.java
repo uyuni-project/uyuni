@@ -20,7 +20,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import com.redhat.rhn.frontend.struts.RequestContext;
-import com.redhat.rhn.frontend.struts.RhnAction;
 
 import org.junit.jupiter.api.Test;
 
@@ -39,7 +38,7 @@ public class SessionCancelActionTest extends BaseSessionTestCase {
 
     @Test
     public void testExecuteSubmit() {
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         setRequestPathInfo("/systems/details/kickstart/SessionCancel");
         request.setMethod("POST");
         actionPerform();
