@@ -19,7 +19,6 @@ package com.suse.manager.reactor.messaging;
 import com.redhat.rhn.common.messaging.EventMessage;
 import com.redhat.rhn.common.messaging.MessageAction;
 import com.redhat.rhn.domain.action.Action;
-import com.redhat.rhn.domain.action.ActionChain;
 import com.redhat.rhn.domain.action.ActionChainFactory;
 import com.redhat.rhn.domain.action.ActionFactory;
 import com.redhat.rhn.domain.action.ActionTypeEnum;
@@ -188,9 +187,8 @@ public class JobReturnEventMessageAction implements MessageAction {
              */
 
             MinionServerFactory.findByMinionId(jobReturnEvent.getMinionId())
-                    .ifPresent(minion -> ActionChainFactory.getActionChainsByServer(minion).stream()
-                    .filter(ActionChain::isDone)
-                    .forEach(ActionChainFactory::delete));
+                    .ifPresent(minion -> ActionChainFactory.getActionChainsByServer(minion)
+                    .forEach(ActionChainFactory::deleteIfDone));
 
         }
         // For all jobs: update minion last checkin
@@ -237,9 +235,7 @@ public class JobReturnEventMessageAction implements MessageAction {
                                 )
                                 .filter(sa -> !sa.isDone())
                                 .forEach(sa -> sa.fail(jobReturnEvent.getData().getResult().toString()));
-                        if (ac.isDone()) {
-                            ActionChainFactory.delete(ac);
-                        }
+                        ActionChainFactory.deleteIfDone(ac);
                     });
 
             return;

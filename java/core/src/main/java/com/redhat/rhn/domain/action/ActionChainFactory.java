@@ -72,6 +72,7 @@ public class ActionChainFactory extends HibernateFactory {
                         FROM           ActionChain chain
                         WHERE          chain.label = :label
                         AND            chain.user = :user
+                        AND            chain.dispatched = false
                         AND NOT EXISTS (SELECT entry
                                         FROM   chain.entries entry
                                         JOIN   ServerAction action ON entry.action = action.parentAction)
@@ -99,6 +100,7 @@ public class ActionChainFactory extends HibernateFactory {
                 FROM           ActionChain chain
                 WHERE          chain.id = :id
                 AND            chain.user = :user
+                AND            chain.dispatched = false
                 AND NOT EXISTS (SELECT entry
                                 FROM chain.entries entry
                                 JOIN ServerAction action ON entry.action = action.parentAction)
@@ -235,6 +237,7 @@ public class ActionChainFactory extends HibernateFactory {
                         SELECT         chain
                         FROM           ActionChain chain
                         WHERE          chain.user = :user
+                        AND            chain.dispatched = false
                         AND NOT EXISTS (SELECT entry
                                         FROM   chain.entries entry
                                         JOIN   ServerAction action ON entry.action = action.parentAction)
@@ -254,6 +257,7 @@ public class ActionChainFactory extends HibernateFactory {
                         SELECT         chain
                         FROM           ActionChain chain
                         WHERE          chain.user = :user
+                        AND            chain.dispatched = false
                         AND NOT EXISTS (SELECT entry
                                         FROM   chain.entries entry
                                         JOIN   ServerAction action ON entry.action = action.parentAction)
@@ -316,6 +320,7 @@ public class ActionChainFactory extends HibernateFactory {
                 JOIN            Action a ON a = ace.action
                 JOIN            ServerAction sa ON sa.parentAction = a
                 WHERE           sa.server = :server
+                AND             ac.dispatched = false
                 """, ActionChain.class)
                 .setParameter("server", server)
                 .list();
@@ -360,6 +365,17 @@ public class ActionChainFactory extends HibernateFactory {
     public static void delete(ActionChain actionChain) {
         LOG.debug("Deleting Action Chain {}", actionChain);
         SINGLETON.removeObject(actionChain);
+    }
+
+    /**
+     * Delete an action chain once all its actions are done. Dispatched chains (template runs) are kept
+     * as history.
+     * @param actionChain the action chain
+     */
+    public static void deleteIfDone(ActionChain actionChain) {
+        if (!actionChain.isDispatched() && actionChain.isDone()) {
+            delete(actionChain);
+        }
     }
 
     /**

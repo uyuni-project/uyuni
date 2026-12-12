@@ -42,6 +42,7 @@ import com.suse.manager.kubernetes.KubernetesManager;
 import com.suse.manager.model.products.migration.MigrationDataFactory;
 import com.suse.manager.utils.SaltKeyUtils;
 import com.suse.manager.webui.controllers.AccessGroupController;
+import com.suse.manager.webui.controllers.ActionChainTemplateController;
 import com.suse.manager.webui.controllers.AnsibleController;
 import com.suse.manager.webui.controllers.CSVDownloadController;
 import com.suse.manager.webui.controllers.CVEAuditController;
@@ -231,6 +232,7 @@ public class Router implements SparkApplication {
 
         // Recurring Action
         RecurringActionController.initRoutes(jade);
+        ActionChainTemplateController.initRoutes(jade);
 
         EnableSCCDataForwardingController.initRoutes(jade);
 

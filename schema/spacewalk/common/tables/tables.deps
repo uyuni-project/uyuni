@@ -212,11 +212,13 @@ rhnVirtualInstanceInfo             :: rhnVirtualInstance rhnVirtualInstanceType 
 rhnVirtualInstanceInstallLog       :: rhnKickstartSession
 rhnVisibleObjects                  :: PXTSessions
 rhnWebContactChangeLog             :: rhnWebContactChangeState
-rhnActionChain                     :: web_contact
+rhnActionChain                     :: web_contact suseActionChainTemplate
 rhnActionChainEntry                :: rhnActionChain rhnAction rhnServer
 rhnActionSubChannels               :: rhnAction rhnChannel
 rhnActionSubChannelsList           :: rhnActionSubChannels rhnChannel
 rhnActionSubChannelsTokens         :: suseChannelAccessToken rhnActionSubChannels
+suseActionChainTemplate            :: web_customer web_contact
+suseActionChainTemplateStep        :: suseActionChainTemplate
 suseChannelAccessToken             :: suseMinionInfo
 suseChannelAccessTokenChannel      :: suseChannelAccessToken rhnChannel
 suseClmDiffQueue                   :: suseContentProject rhnChannel
@@ -310,6 +312,7 @@ suseUserNotification               :: suseNotificationMessage web_contact
 suseRecurringAction                :: web_customer web_contact rhnServerGroup suseMinionInfo
 suseRecurringScapPolicy            :: suseRecurringAction suseScapPolicy
 suseRecurringContentAction         :: suseRecurringAction suseContentProject suseContentEnvironment
+suseRecurringChainTemplate         :: suseRecurringAction suseActionChainTemplate
 suseAnsiblePath                    :: rhnServer
 rhnActionPlaybook                  :: rhnAction
 susePaygDimensionResult            :: billing_dimension_t susePaygDimensionComputation

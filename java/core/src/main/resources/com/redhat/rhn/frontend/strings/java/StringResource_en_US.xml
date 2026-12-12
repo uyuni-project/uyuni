@@ -9599,6 +9599,12 @@ Alternatively, you will want to download &lt;strong&gt;Incremental Channel Conte
       <trans-unit id="recurring_action.empty_playbook_path" xml:space="preserve">
         <source>No Playbook selected</source>
       </trans-unit>
+      <trans-unit id="recurring_action.empty_chain_template" xml:space="preserve">
+        <source>No Action Chain Template selected</source>
+      </trans-unit>
+      <trans-unit id="recurring_action.chain_template_other_org" xml:space="preserve">
+        <source>The Action Chain Template belongs to another organization than the target</source>
+      </trans-unit>
       <trans-unit id="recurring_action.empty_clm_project" xml:space="preserve">
         <source>No Content Project selected</source>
       </trans-unit>
@@ -9854,6 +9860,21 @@ For a detailed analysis, please refer to the log files.</source>
       </trans-unit>
       <trans-unit id="rbsmigration.lostfounddescription" xml:space="preserve">
         <source>Collection of systems not registered, but present in branch {0} pxe entries.</source>
+      </trans-unit>
+      <trans-unit id="actionchaintemplate.error.notfound" xml:space="preserve">
+        <source>The action chain template does not exist.</source>
+      </trans-unit>
+      <trans-unit id="actionchaintemplate.error.labelexists" xml:space="preserve">
+        <source>An action chain template with this label already exists.</source>
+      </trans-unit>
+      <trans-unit id="actionchaintemplate.error.changed" xml:space="preserve">
+        <source>The action chain template was changed by another user. Reload it and apply your changes again.</source>
+      </trans-unit>
+      <trans-unit id="actionchaintemplate.run.skipped.summary" xml:space="preserve">
+        <source>Skipped run of action chain template '{0}'</source>
+      </trans-unit>
+      <trans-unit id="actionchaintemplate.run.skipped.details" xml:space="preserve">
+        <source>The system was left out of the run of action chain template '{0}' at {1}, because this time is outside of its maintenance schedule '{2}'.</source>
       </trans-unit>
       <trans-unit id="maintenance.calendar.name.empty" xml:space="preserve">
         <source>Calendar name required</source>
