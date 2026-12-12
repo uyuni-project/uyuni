@@ -123,7 +123,7 @@ public class PackageFactoryTest extends BaseTestCaseWithUser {
 
         List<PackageOverview> results =
                 PackageFactory.packageSearch(pids, arches, user.getId(), null,
-                        PackageFactory.SEARCH_ARCHITECTURE);
+                        PackageSearchType.ARCHITECTURE);
         assertNotNull(results);
     }
 

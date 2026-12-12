@@ -19,6 +19,7 @@ package com.redhat.rhn.frontend.action.channel;
 import com.redhat.rhn.common.conf.ConfigDefaults;
 import com.redhat.rhn.common.validator.ValidatorException;
 import com.redhat.rhn.domain.rhnpackage.PackageFactory;
+import com.redhat.rhn.domain.rhnpackage.PackageSearchType;
 import com.redhat.rhn.frontend.dto.PackageOverview;
 import com.redhat.rhn.frontend.xmlrpc.SearchServerIndexException;
 import com.redhat.rhn.manager.channel.ChannelManager;
@@ -64,8 +65,7 @@ public class PackageSearchHelper {
      *   server the user can see is subscribed to
      * @param fineGrained fine grained search
      * @param filterChannelId channel id to filter by if channel search
-     * @param searchType type of search to do, one of "relevant", "channel",
-     *   "architecture", or "all"
+     * @param searchType where to look for packages
      * @return List of PackageOverview objects
      * @throws XmlRpcFault bad communication with search server
      * @throws MalformedURLException possibly bad configuration for search server address
@@ -73,7 +73,7 @@ public class PackageSearchHelper {
      */
     public static List<PackageOverview> performSearch(Long sessionId, String searchString,
             String mode, String[] selectedArches, Long relevantUserId, Boolean fineGrained,
-            Long filterChannelId, String searchType) throws XmlRpcFault,
+            Long filterChannelId, PackageSearchType searchType) throws XmlRpcFault,
             MalformedURLException, SearchServerIndexException {
 
         log.info("Performing pkg search: {}, {}", searchString, mode);

@@ -19,8 +19,6 @@ package com.redhat.rhn.frontend.action;
 import com.redhat.rhn.common.localization.LocalizationService;
 import com.redhat.rhn.common.validator.ValidatorException;
 import com.redhat.rhn.domain.rhnpackage.MissingArchitectureException;
-import com.redhat.rhn.domain.rhnpackage.PackageFactory;
-import com.redhat.rhn.frontend.action.channel.PackageSearchHelper;
 import com.redhat.rhn.frontend.struts.RhnAction;
 import com.redhat.rhn.frontend.struts.RhnHelper;
 import com.redhat.rhn.frontend.taglibs.list.ListTagHelper;
@@ -75,16 +73,9 @@ public abstract class BaseSearchAction extends RhnAction {
 
     // Package-specific keys
     public static final String ALL_CHANNELS = "allChannels";
-    public static final String ARCHITECTURE = PackageFactory.SEARCH_ARCHITECTURE;
-    public static final String CHANNEL = PackageFactory.SEARCH_CHANNEL;
     public static final String CHANNEL_ARCH = "channel_arch";
     public static final String CHANNEL_ARCHES = "channelArches";
     public static final String CHANNEL_FILTER = "channel_filter";
-    public static final String OPT_FREE_FORM = PackageSearchHelper.OPT_FREE_FORM;
-    public static final String OPT_NAME_AND_DESC = PackageSearchHelper.OPT_NAME_AND_DESC;
-    public static final String OPT_NAME_AND_SUMMARY = PackageSearchHelper.OPT_NAME_AND_SUMMARY;
-    public static final String OPT_NAME_ONLY = PackageSearchHelper.OPT_NAME_ONLY;
-    public static final String RELEVANT = PackageFactory.SEARCH_RELEVANT;
     public static final String WHERE_CRITERIA = "whereCriteria";
 
     // Errata-specific keys
