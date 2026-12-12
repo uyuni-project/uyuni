@@ -75,8 +75,6 @@ public class KickstartHelper {
         "(\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}.\\d{1,3})";
     private static final String KSDATA = "ksdata";
 
-    public static final String XRHNPROXYAUTH = KickstartScheduleCommand.XRHNPROXYAUTH;
-
     /**
      * Constructor
      * @param reqIn associated with this helper.
@@ -266,7 +264,7 @@ public class KickstartHelper {
     public String getKickstartHost() {
         log.debug("KickstartHelper.getKickstartHost()");
 
-        return KickstartScheduleCommand.getKickstartHost(request.getHeader(XRHNPROXYAUTH));
+        return KickstartScheduleCommand.getKickstartHost(request.getHeader(KickstartScheduleCommand.XRHNPROXYAUTH));
     }
 
     /**
