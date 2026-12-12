@@ -56,10 +56,10 @@ public abstract class ConfigFileData {
 
     private ConfigFileType type;
 
-    public static final String DEFAULT_CONFIG_DELIM_START = "{|";
-    public static final String DEFAULT_CONFIG_DELIM_END = "|}";
     // Field names in the validation XSD, shared with ConfigFileForm
     public static final String REV_SYMLINK_TARGET_PATH = "targetPath";
+    public static final String DEFAULT_CONFIG_DELIM_START = "{|";
+    public static final String DEFAULT_CONFIG_DELIM_END = "|}";
     public static final String REV_UID = "cffUid";
     public static final String REV_GID = "cffGid";
     public static final String REV_PERMS = "cffPermissions";
