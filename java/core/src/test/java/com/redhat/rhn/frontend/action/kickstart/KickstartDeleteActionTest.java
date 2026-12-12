@@ -41,7 +41,7 @@ public class KickstartDeleteActionTest extends BaseKickstartEditTestCase {
     @Test
     public void testSubmit() throws Exception {
         setRequestPathInfo("/kickstart/KickstartDelete");
-        addRequestParameter(KickstartDetailsEditAction.SUBMITTED,
+        addRequestParameter(RequestContext.SUBMITTED,
                                                Boolean.TRUE.toString());
         addRequestParameter(KickstartDetailsEditAction.COMMENTS, "test comment");
         addRequestParameter(KickstartDetailsEditAction.LABEL, "test label");

@@ -32,7 +32,7 @@ public class KickstartDetailsEditTest extends BaseKickstartEditTestCase {
     @Test
     public void testExecute() {
         setRequestPathInfo("/kickstart/KickstartDetailsEdit");
-        addRequestParameter(KickstartDetailsEditAction.SUBMITTED, Boolean.FALSE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.FALSE.toString());
         actionPerform();
         assertNotNull(request.getAttribute(RequestContext.KICKSTART));
         String orgDefaultUrl = (String) request.getAttribute(
@@ -45,7 +45,7 @@ public class KickstartDetailsEditTest extends BaseKickstartEditTestCase {
     @Test
     public void testSubmit() {
         setRequestPathInfo("/kickstart/KickstartDetailsEdit");
-        addRequestParameter(KickstartDetailsEditAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addRequestParameter(KickstartDetailsEditAction.COMMENTS, "some comment");
         addRequestParameter(KickstartDetailsEditAction.LABEL, "somelabel");
         addRequestParameter(KickstartDetailsEditAction.ACTIVE, Boolean.TRUE.toString());
