@@ -456,26 +456,53 @@ class RepoSyncTest(unittest.TestCase):
     @patch("spacewalk.satellite_tools.reposync.os", os)
     @patch("spacewalk.satellite_tools.reposync.log", Mock())
     @patch("spacewalk.satellite_tools.reposync.ThreadedDownloader")
-    @patch("spacewalk.satellite_tools.reposync.multiprocessing.Pool", MagicMock())
-    def test_import_packages_skips_duplicate_entries(self, downloader):
+    @patch("spacewalk.satellite_tools.reposync.multiprocessing.Pool")
+    def test_import_packages_skips_duplicate_entries(self, pool, downloader):
         """
         When the repository lists the same package twice
-        Then the RepoSync.import_packages function should download it only once
+        Then reposync queues it once and keeps entries with a distinct NEVRA or checksum
         """
         rs = _init_reposync(self.reposync)
         _mock_rhnsql(self.reposync, [None, []])
         downloader.return_value.failed_pkgs = []
+        apply_async = pool.return_value.__enter__.return_value.apply_async
+        apply_async.return_value.get.return_value = ([], 0, set(), [])
 
-        packs = self._mock_packages_list(["dup.rpm", "dup.rpm"])
+        packs = self._mock_packages_list(["dup.rpm", "dup.rpm", "dup.rpm", "other.rpm"])
         for pack in packs:
+            pack.name = "dup"
+            pack.epoch = "0"
+            pack.version = "1"
+            pack.release = "1"
+            pack.arch = "src"
             pack.checksum_type = "sha256"
             pack.checksum = "abc123"
+        rs.arches = ["src"]
+        packs[1].epoch = None
+        packs[2].checksum = "def456"
+        packs[3].name = "other"
         plugin = self._mock_repo_plugin(packs)
 
         with patch("spacewalk.common.rhnConfig.CFG", self._mock_cfg()):
-            rs.import_packages(plugin, None, "unused-url-string", None)
+            failures = rs.import_packages(plugin, None, "unused-url-string", None)
 
-        self.assertEqual(downloader.return_value.add.call_count, 1)
+        self.assertEqual(failures, 0)
+        self.assertEqual(
+            [
+                (entry.args[1], entry.kwargs["checksum_value"])
+                for entry in plugin.set_download_parameters.call_args_list
+            ],
+            [("dup.rpm", "abc123"), ("dup.rpm", "def456"), ("other.rpm", "abc123")],
+        )
+        self.assertEqual(downloader.return_value.add.call_count, 3)
+        self.assertCountEqual(
+            [
+                pack
+                for entry in apply_async.call_args_list
+                for pack, _, _ in entry.kwargs["args"][0]
+            ],
+            [packs[0], packs[2], packs[3]],
+        )
 
     @patch("spacewalk.common.rhnConfig.initCFG", Mock())
     @patch("spacewalk.satellite_tools.reposync.send_error_mail")
