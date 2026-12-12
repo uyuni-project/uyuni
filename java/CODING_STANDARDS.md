@@ -24,6 +24,7 @@ Cite the section name when flagging a rule.
 - Only these calls between components are allowed: entry point → Manager, Manager → Factory, Manager → Manager, Manager → external system (Salt, Cobbler, ...). Any other call between components is a violation, for example Factory → Factory, Factory → Manager, entry point → Factory, entry point → entry point (same or different protocol).
 - An entry point does not contain business logic or modify Entities. Shared logic goes in a Manager; shared presentation helpers (parameter parsing, rendering) go in a helper class.
 - A Manager does not know which protocol called it: no Spark `Request`/`Response`, XMLRPC types, HTTP status codes or JSON.
+- A Manager does not throw or return errors specific to one entry point (e.g. `FaultException` and its subclasses are XMLRPC errors). This holds even when the Manager is only called by one entry point today. Suggest a standard or domain exception instead; when several errors must be reported together, `UyuniErrorReport` can be used.
 - A Factory does not contain business rules. A condition on domain state that decides what happens belongs in a Manager.
 - If a caller has to make several calls in a specific order to complete one operation, that sequence belongs in one Manager method.
 - Input shape (missing parameter, bad format) is checked in the entry point; business rules (permissions, state) in the Manager.
