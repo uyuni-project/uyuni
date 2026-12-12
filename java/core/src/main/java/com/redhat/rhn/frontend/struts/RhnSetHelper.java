@@ -90,7 +90,7 @@ public class RhnSetHelper {
     public ActionForward updatelist(Map<String, Object> paramsIn) {
         updateSet();
         paramsIn.put("setupdated", "true");
-        paramsIn.put(RhnAction.SUBMITTED, "true");
+        paramsIn.put(RequestContext.SUBMITTED, "true");
         return strutsDelegate.forwardParams(mapping.findForward(forward), paramsIn);
     }
 
@@ -132,7 +132,7 @@ public class RhnSetHelper {
         selectAllData(dr, requestContext.getCurrentUser());
 
         paramsIn.put("setupdated", "true");
-        paramsIn.put(RhnAction.SUBMITTED, "true");
+        paramsIn.put(RequestContext.SUBMITTED, "true");
         return strutsDelegate.forwardParams(mapping.findForward(forward), paramsIn);
     }
 

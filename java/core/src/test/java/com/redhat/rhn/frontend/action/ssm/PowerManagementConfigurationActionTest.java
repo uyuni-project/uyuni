@@ -20,9 +20,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.domain.user.User;
-import com.redhat.rhn.frontend.action.kickstart.PowerManagementAction;
 import com.redhat.rhn.frontend.action.kickstart.PowerManagementActionTest;
 import com.redhat.rhn.manager.kickstart.cobbler.CobblerXMLRPCHelper;
+import com.redhat.rhn.manager.kickstart.cobbler.PowerSettingKey;
 import com.redhat.rhn.testing.RhnMockStrutsTestCase;
 import com.redhat.rhn.testing.ServerTestUtils;
 
@@ -81,15 +81,15 @@ public class PowerManagementConfigurationActionTest extends RhnMockStrutsTestCas
 
         addSubmitted();
         addDispatchCall("ssm.provisioning.powermanagement.configuration.update");
-        request.addParameter(PowerManagementAction.POWER_TYPE,
+        request.addParameter(PowerSettingKey.TYPE.getKey(),
             PowerManagementActionTest.EXPECTED_TYPE);
-        request.addParameter(PowerManagementAction.POWER_ADDRESS,
+        request.addParameter(PowerSettingKey.ADDRESS.getKey(),
             PowerManagementActionTest.EXPECTED_ADDRESS);
-        request.addParameter(PowerManagementAction.POWER_USERNAME,
+        request.addParameter(PowerSettingKey.USERNAME.getKey(),
             PowerManagementActionTest.EXPECTED_USERNAME);
-        request.addParameter(PowerManagementAction.POWER_PASSWORD,
+        request.addParameter(PowerSettingKey.PASSWORD.getKey(),
             PowerManagementActionTest.EXPECTED_PASSWORD);
-        request.addParameter(PowerManagementAction.POWER_ID,
+        request.addParameter(PowerSettingKey.ID.getKey(),
             PowerManagementActionTest.EXPECTED_ID);
         actionPerform();
 
@@ -107,14 +107,14 @@ public class PowerManagementConfigurationActionTest extends RhnMockStrutsTestCas
         }
 
         // In SSM empty string means "do not change"
-        request.addParameter(PowerManagementAction.POWER_TYPE,
+        request.addParameter(PowerSettingKey.TYPE.getKey(),
                 PowerManagementActionTest.EXPECTED_TYPE);
-        request.addParameter(PowerManagementAction.POWER_ADDRESS, "");
-        request.addParameter(PowerManagementAction.POWER_USERNAME,
+        request.addParameter(PowerSettingKey.ADDRESS.getKey(), "");
+        request.addParameter(PowerSettingKey.USERNAME.getKey(),
                 PowerManagementActionTest.EXPECTED_USERNAME_2);
-        request.addParameter(PowerManagementAction.POWER_PASSWORD,
+        request.addParameter(PowerSettingKey.PASSWORD.getKey(),
                 PowerManagementActionTest.EXPECTED_PASSWORD_2);
-        request.addParameter(PowerManagementAction.POWER_ID, "");
+        request.addParameter(PowerSettingKey.ID.getKey(), "");
         actionPerform();
 
         for (Server server : servers) {

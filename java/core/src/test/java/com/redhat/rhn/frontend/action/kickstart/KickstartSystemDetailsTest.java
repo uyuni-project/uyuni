@@ -22,7 +22,7 @@ import com.redhat.rhn.domain.kickstart.KickstartData;
 import com.redhat.rhn.domain.kickstart.KickstartFactory;
 import com.redhat.rhn.domain.kickstart.KickstartInstallType;
 import com.redhat.rhn.domain.kickstart.SELinuxMode;
-import com.redhat.rhn.frontend.struts.RhnAction;
+import com.redhat.rhn.frontend.struts.RequestContext;
 import com.redhat.rhn.manager.kickstart.KickstartWizardHelper;
 import com.redhat.rhn.testing.TestUtils;
 
@@ -94,7 +94,7 @@ public class KickstartSystemDetailsTest extends BaseKickstartEditTestCase {
 
         setRequestPathInfo("/kickstart/SystemDetailsEdit");
         addRequestParameter("registrationType", "reactivation");
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addRequestParameter(SystemDetailsEditAction.SE_LINUX_PARAM,
                 SELinuxMode.ENFORCING.getValue());
         actionPerform();

@@ -29,7 +29,6 @@ import com.redhat.rhn.domain.org.Org;
 import com.redhat.rhn.domain.server.InstalledPackage;
 import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.domain.user.User;
-import com.redhat.rhn.frontend.action.BaseSearchAction;
 import com.redhat.rhn.frontend.dto.BooleanWrapper;
 import com.redhat.rhn.frontend.dto.PackageOverview;
 import com.redhat.rhn.manager.user.UserManager;
@@ -530,57 +529,58 @@ public class PackageFactory extends HibernateFactory {
      * @param relevantUserId user id to filter by if relevant or architecture search
      *   server the user can see is subscribed to
      * @param filterChannelId channel id to filter by if channel search
-     * @param searchType type of search to do, one of "relevant", "channel",
-     *   "architecture", or "all"
+     * @param searchType where to look for packages
      * @return PackageOverviews from a search.
      */
     public static List<PackageOverview> packageSearch(List<Long> pids,
             List<String> archLabels, Long relevantUserId, Long filterChannelId,
-            String searchType) {
+            PackageSearchType searchType) {
         Map<String, Object> params = new HashMap<>();
         SelectMode m;
 
-        if (searchType.equals(BaseSearchAction.ARCHITECTURE)) {
-            if (!(archLabels != null && !archLabels.isEmpty())) {
-                throw new MissingArchitectureException(
-                        "archLabels must not be null for architecture search!");
-            }
+        switch (searchType) {
+            case ARCHITECTURE -> {
+                if (!(archLabels != null && !archLabels.isEmpty())) {
+                    throw new MissingArchitectureException(
+                            "archLabels must not be null for architecture search!");
+                }
 
-            // This makes me very sad. PreparedSatement.setObject does not allow
-            // you to pass in Lists or Arrays. We can't manually convert archLabels
-            // to a string and use the regular infrastructure because it will
-            // escape the quotes between architectures. The only thing we can do
-            // is to get the SelectMode and manually insert the architecture types
-            // before we continue. If we can get PreparedStatement to accept Lists
-            // then all this hackishness can go away. NOTE: we know that we have to
-            // guard against sql injection in this case. Notice that the archLabels
-            // will all be enclosed in single quotes. Valid archLabels will only
-            // contain alphanumeric, '-', and "_" characters. We will simply
-            // check and enforce that constraint, and then even if someone injected
-            // something we would either end up throwing an error or it would be
-            // in a string, and therefore not dangerous.
-            m = ModeFactory.getMode("Package_queries", "searchByIdAndArches");
-            CachedStatement cs = m.getQuery();
-            cs.modifyQuery(":channel_arch_labels", archLabels, value -> value.matches("^[a-zA-Z0-9\\-_]*$"));
-        }
-        else if (searchType.equals(BaseSearchAction.RELEVANT)) {
-            if (relevantUserId == null) {
-                throw new IllegalArgumentException(
-                        "relevantUserId must not be null for relevant search!");
+                // This makes me very sad. PreparedSatement.setObject does not allow
+                // you to pass in Lists or Arrays. We can't manually convert archLabels
+                // to a string and use the regular infrastructure because it will
+                // escape the quotes between architectures. The only thing we can do
+                // is to get the SelectMode and manually insert the architecture types
+                // before we continue. If we can get PreparedStatement to accept Lists
+                // then all this hackishness can go away. NOTE: we know that we have to
+                // guard against sql injection in this case. Notice that the archLabels
+                // will all be enclosed in single quotes. Valid archLabels will only
+                // contain alphanumeric, '-', and "_" characters. We will simply
+                // check and enforce that constraint, and then even if someone injected
+                // something we would either end up throwing an error or it would be
+                // in a string, and therefore not dangerous.
+                m = ModeFactory.getMode("Package_queries", "searchByIdAndArches");
+                CachedStatement cs = m.getQuery();
+                cs.modifyQuery(":channel_arch_labels", archLabels, value -> value.matches("^[a-zA-Z0-9\\-_]*$"));
             }
-            params.put("uid", relevantUserId);
-            m = ModeFactory.getMode("Package_queries", "relevantSearchById");
-        }
-        else if (searchType.equals(BaseSearchAction.CHANNEL)) {
-            if (filterChannelId == null) {
-                throw new IllegalArgumentException(
-                        "filterChannelId must not be null for channel search!");
+            case RELEVANT -> {
+                if (relevantUserId == null) {
+                    throw new IllegalArgumentException(
+                            "relevantUserId must not be null for relevant search!");
+                }
+                params.put("uid", relevantUserId);
+                m = ModeFactory.getMode("Package_queries", "relevantSearchById");
             }
-            params.put("cid", filterChannelId);
-            m = ModeFactory.getMode("Package_queries", "searchByIdInChannel");
-        }
-        else {
-            m = ModeFactory.getMode("Package_queries", "searchById");
+            case CHANNEL -> {
+                if (filterChannelId == null) {
+                    throw new IllegalArgumentException(
+                            "filterChannelId must not be null for channel search!");
+                }
+                params.put("cid", filterChannelId);
+                m = ModeFactory.getMode("Package_queries", "searchByIdInChannel");
+            }
+            default -> {
+                m = ModeFactory.getMode("Package_queries", "searchById");
+            }
         }
 
         // SelectMode.execute will batch the size properly and CachedStatement.execute

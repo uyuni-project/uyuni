@@ -22,7 +22,7 @@ import com.redhat.rhn.common.conf.Config;
 import com.redhat.rhn.common.conf.ConfigDefaults;
 import com.redhat.rhn.domain.role.RoleFactory;
 import com.redhat.rhn.frontend.action.satellite.util.CACertPathUtil;
-import com.redhat.rhn.frontend.struts.RhnAction;
+import com.redhat.rhn.frontend.struts.RequestContext;
 import com.redhat.rhn.testing.RhnPostMockStrutsTestCase;
 
 import org.apache.struts.action.DynaActionForm;
@@ -50,7 +50,7 @@ public class BootstrapConfigActionTest extends RhnPostMockStrutsTestCase {
     public void testNonSubmitExecute() {
         String expectedHostname = ConfigDefaults.get().getHostname();
 
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.FALSE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.FALSE.toString());
         setRequestPathInfo("/admin/config/BootstrapConfig");
         actionPerform();
         DynaActionForm form = (DynaActionForm) getActionForm();
@@ -67,7 +67,7 @@ public class BootstrapConfigActionTest extends RhnPostMockStrutsTestCase {
 
     @Test
     public void testSubmitExecute() {
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addRequestParameter(BootstrapConfigAction.HOSTNAME, "localhost");
         setRequestPathInfo("/admin/config/BootstrapConfig");
         actionPerform();

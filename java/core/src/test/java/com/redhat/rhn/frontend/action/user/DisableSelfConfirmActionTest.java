@@ -20,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import com.redhat.rhn.domain.user.UserFactory;
-import com.redhat.rhn.frontend.struts.RhnAction;
+import com.redhat.rhn.frontend.struts.RequestContext;
 import com.redhat.rhn.frontend.struts.RhnHelper;
 import com.redhat.rhn.testing.ActionHelper;
 import com.redhat.rhn.testing.BaseTestCase;
@@ -45,7 +45,7 @@ public class DisableSelfConfirmActionTest extends BaseTestCase {
 
         //successfully disabled
         ah.setUpAction(action, "logout");
-        ah.getForm().set(RhnAction.SUBMITTED, Boolean.TRUE);
+        ah.getForm().set(RequestContext.SUBMITTED, Boolean.TRUE);
         af = ah.executeAction();
         assertEquals("logout", af.getName());
 
@@ -58,7 +58,7 @@ public class DisableSelfConfirmActionTest extends BaseTestCase {
         // have bigger issues.
         ah.setUpAction(action, "logout");
         assertFalse(ah.getUser().isDisabled());
-        ah.getForm().set(RhnAction.SUBMITTED, Boolean.TRUE);
+        ah.getForm().set(RequestContext.SUBMITTED, Boolean.TRUE);
 
         UserFactory.getInstance().disable(ah.getUser(), ah.getUser());
         af = ah.executeAction();
