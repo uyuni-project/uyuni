@@ -5,27 +5,33 @@
 
 set -e
 
-# Default database connection parameters if not already set
-: "${MANAGER_DB_HOST:=db}"
-: "${MANAGER_DB_PORT:=5432}"
-: "${MANAGER_USER:=spacewalk}"
-: "${MANAGER_DB_NAME:=susemanager}"
+RHN_CONF="/etc/rhn/rhn.conf"
 
-: "${REPORT_DB_HOST:=reportdb}"
-: "${REPORT_DB_PORT:=5432}"
-: "${REPORT_DB_USER:=pythia_susemanager}"
-: "${REPORT_DB_NAME:=reportdb}"
+# The installation variables are only set on the first start: mgradm upgrade writes
+# the environment file again without them. Use rhn.conf, then the defaults, instead.
+get_rhn_conf() {
+    local value=""
+    if [ -f "${RHN_CONF}" ]; then
+        value=$(sed -n "s/^\s*${1}\s*=\s*\([^ ]*\)\s*$/\1/p" "${RHN_CONF}")
+    fi
+    echo "${value:-$2}"
+}
 
-# Connection check retry settings
-: "${UYUNI_INIT_DB_CONN_RETRIES:=5}"
-: "${UYUNI_INIT_DB_CONN_INTERVAL:=1}"
+: "${MANAGER_DB_HOST:=$(get_rhn_conf db_host db)}"
+: "${MANAGER_DB_PORT:=$(get_rhn_conf db_port 5432)}"
+: "${MANAGER_USER:=$(get_rhn_conf db_user spacewalk)}"
+: "${MANAGER_DB_NAME:=$(get_rhn_conf db_name susemanager)}"
 
-if ! [[ "${UYUNI_INIT_DB_CONN_RETRIES}" =~ ^[0-9]+$ ]]; then
-     echo "Error: UYUNI_INIT_DB_CONN_RETRIES must be a non-negative integer (got '${UYUNI_INIT_DB_CONN_RETRIES}')." >&2
-     exit 1
-fi
-if ! [[ "${UYUNI_INIT_DB_CONN_INTERVAL}" =~ ^[0-9]+([.][0-9]+)?$ ]]; then
-     echo "Error: UYUNI_INIT_DB_CONN_INTERVAL must be a non-negative number of seconds (got '${UYUNI_INIT_DB_CONN_INTERVAL}')." >&2
+: "${REPORT_DB_HOST:=$(get_rhn_conf report_db_host reportdb)}"
+: "${REPORT_DB_PORT:=$(get_rhn_conf report_db_port 5432)}"
+: "${REPORT_DB_USER:=$(get_rhn_conf report_db_user pythia_susemanager)}"
+: "${REPORT_DB_NAME:=$(get_rhn_conf report_db_name reportdb)}"
+
+# Seconds to wait for each database, the database may be recovering after a host reboot
+: "${DB_STARTUP_TIMEOUT:=300}"
+
+if ! [[ "${DB_STARTUP_TIMEOUT}" =~ ^[0-9]+$ ]]; then
+     echo "Error: DB_STARTUP_TIMEOUT must be a non-negative integer (got '${DB_STARTUP_TIMEOUT}')." >&2
      exit 1
 fi
 
@@ -53,18 +59,20 @@ check_database() {
     echo "  User: ${user}"
     echo "  Database: ${dbname}"
 
-    local attempt=1
-    while [ "${attempt}" -le "${UYUNI_INIT_DB_CONN_RETRIES}" ]; do
+    local elapsed=0
+    while [ "${elapsed}" -le "${DB_STARTUP_TIMEOUT}" ]; do
         if pg_isready -h "${host}" -p "${port}" -U "${user}" -d "${dbname}" >/dev/null 2>&1; then
-            echo "Successfully connected to ${label} database on attempt ${attempt}."
+            echo "Successfully connected to ${label} database after ${elapsed}s."
             return 0
         fi
-        echo "  [Attempt ${attempt}/${UYUNI_INIT_DB_CONN_RETRIES}] Database is not ready yet. Retrying in ${UYUNI_INIT_DB_CONN_INTERVAL}s..."
-        sleep "${UYUNI_INIT_DB_CONN_INTERVAL}"
-        attempt=$((attempt + 1))
+        if [ "${elapsed}" -eq 0 ]; then
+            echo "  Database is not ready yet, waiting up to ${DB_STARTUP_TIMEOUT}s..."
+        fi
+        sleep 1
+        elapsed=$((elapsed + 1))
     done
 
-    echo "Error: Failed to connect to ${label} database after ${UYUNI_INIT_DB_CONN_RETRIES} attempts." >&2
+    echo "Error: Failed to connect to ${label} database after ${DB_STARTUP_TIMEOUT}s." >&2
     return 1
 }
 
