@@ -73,7 +73,7 @@ describe('uyuni-action and uyuni-query Nodes', function () {
       const calls = stubCallMethod();
       helper.getNode("n1").receive({ payload: { systemId: 1000010042 } });
       setTimeout(function () {
-        calls[0].method.should.equal("system.applyHighstate");
+        calls[0].method.should.equal("system.scheduleApplyHighstate");
         calls[0].params[0].should.equal(1000010042);
         calls[0].params[1].should.be.instanceof(Date);
         calls[0].params[2].should.equal(false);
@@ -154,6 +154,19 @@ describe('uyuni-action and uyuni-query Nodes', function () {
         done();
       };
       n1.receive({ payload: {} });
+    });
+  });
+
+  it('should raise an error when the system id is not numeric', function (done) {
+    helper.load([uyuniAction, uyuniApiConfig], flowWith("applyHighstate"), function () {
+      const calls = stubCallMethod();
+      const n1 = helper.getNode("n1");
+      n1.error = function (err) {
+        String(err).should.match(/systemId is required/);
+        calls.should.have.length(0);
+        done();
+      };
+      n1.receive({ payload: { minionId: "minion.example.com" }, systemId: "minion.example.com" });
     });
   });
 

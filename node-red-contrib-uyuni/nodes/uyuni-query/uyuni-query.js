@@ -31,6 +31,9 @@ module.exports = function (RED) {
       if (!systemId && msg.systemId) {
         systemId = msg.systemId;
       }
+      // Only a numeric ID is valid. A minion name would reach the API as NaN.
+      const hasSystemId = /^\d+$/.test(String(systemId));
+      const sid = parseInt(systemId, 10);
 
       node.status({ fill: 'blue', shape: 'dot', text: 'executing...' });
 
@@ -57,33 +60,33 @@ module.exports = function (RED) {
           break;
 
         case 'getSystemDetails':
-          if (!systemId) {
+          if (!hasSystemId) {
             node.status({ fill: 'red', shape: 'ring', text: 'missing systemId' });
-            done(new Error('systemId is required in msg.payload.systemId or msg.systemId'));
+            done(new Error('a numeric systemId is required in msg.payload.systemId or msg.systemId'));
             return;
           }
           // system.getDetails expects: sessionKey, serverId
-          handleApiCall('system.getDetails', [parseInt(systemId, 10)]);
+          handleApiCall('system.getDetails', [sid]);
           break;
 
         case 'listErrata':
-          if (!systemId) {
+          if (!hasSystemId) {
             node.status({ fill: 'red', shape: 'ring', text: 'missing systemId' });
-            done(new Error('systemId is required in msg.payload.systemId or msg.systemId'));
+            done(new Error('a numeric systemId is required in msg.payload.systemId or msg.systemId'));
             return;
           }
           // system.getRelevantErrata expects: sessionKey, serverId
-          handleApiCall('system.getRelevantErrata', [parseInt(systemId, 10)]);
+          handleApiCall('system.getRelevantErrata', [sid]);
           break;
 
         case 'listSystemPackages':
-          if (!systemId) {
+          if (!hasSystemId) {
             node.status({ fill: 'red', shape: 'ring', text: 'missing systemId' });
-            done(new Error('systemId is required in msg.payload.systemId or msg.systemId'));
+            done(new Error('a numeric systemId is required in msg.payload.systemId or msg.systemId'));
             return;
           }
           // system.listPackages expects: sessionKey, serverId
-          handleApiCall('system.listPackages', [parseInt(systemId, 10)]);
+          handleApiCall('system.listPackages', [sid]);
           break;
 
         default:

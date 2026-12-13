@@ -31,6 +31,9 @@ module.exports = function (RED) {
       if (!systemId && msg.systemId) {
         systemId = msg.systemId;
       }
+      // Only a numeric ID is valid. A minion name would reach the API as NaN.
+      const hasSystemId = /^\d+$/.test(String(systemId));
+      const sid = parseInt(systemId, 10);
 
       node.status({ fill: 'blue', shape: 'dot', text: 'executing...' });
 
@@ -52,30 +55,30 @@ module.exports = function (RED) {
       // Perform the selected action
       switch (node.actionType) {
         case 'applyHighstate':
-          if (!systemId) {
+          if (!hasSystemId) {
             node.status({ fill: 'red', shape: 'ring', text: 'missing systemId' });
-            done(new Error('systemId is required in msg.payload.systemId or msg.systemId'));
+            done(new Error('a numeric systemId is required in msg.payload.systemId or msg.systemId'));
             return;
           }
-          // system.applyHighstate expects: sessionKey, serverId, earliestOccurrence (date), force (boolean)
+          // system.scheduleApplyHighstate expects: sessionKey, serverId, earliestOccurrence (date), test (boolean)
           // Earliest occurrence: new Date() (represented as XML-RPC dateTime.iso8601)
-          handleApiCall('system.applyHighstate', [parseInt(systemId, 10), new Date(), false]);
+          handleApiCall('system.scheduleApplyHighstate', [sid, new Date(), false]);
           break;
 
         case 'scheduleReboot':
-          if (!systemId) {
+          if (!hasSystemId) {
             node.status({ fill: 'red', shape: 'ring', text: 'missing systemId' });
-            done(new Error('systemId is required in msg.payload.systemId or msg.systemId'));
+            done(new Error('a numeric systemId is required in msg.payload.systemId or msg.systemId'));
             return;
           }
           // system.scheduleReboot expects: sessionKey, serverId, earliestOccurrence
-          handleApiCall('system.scheduleReboot', [parseInt(systemId, 10), new Date()]);
+          handleApiCall('system.scheduleReboot', [sid, new Date()]);
           break;
 
         case 'schedulePackageInstall':
-          if (!systemId) {
+          if (!hasSystemId) {
             node.status({ fill: 'red', shape: 'ring', text: 'missing systemId' });
-            done(new Error('systemId is required in msg.payload.systemId or msg.systemId'));
+            done(new Error('a numeric systemId is required in msg.payload.systemId or msg.systemId'));
             return;
           }
           // Resolve packageIds from msg.payload
@@ -96,7 +99,7 @@ module.exports = function (RED) {
           const intPackageIds = packageIds.map(id => parseInt(id, 10));
 
           // system.schedulePackageInstall expects: sessionKey, serverId, packageIds, earliestOccurrence
-          handleApiCall('system.schedulePackageInstall', [parseInt(systemId, 10), intPackageIds, new Date()]);
+          handleApiCall('system.schedulePackageInstall', [sid, intPackageIds, new Date()]);
           break;
 
         case 'listAllChannels':

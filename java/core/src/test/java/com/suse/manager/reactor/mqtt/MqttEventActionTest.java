@@ -17,6 +17,7 @@
 package com.suse.manager.reactor.mqtt;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -82,6 +83,8 @@ public class MqttEventActionTest {
                 new RegisterMinionEventMessage("test-minion",
                         Optional.of(grains));
         mqttEventAction.execute(msg);
+        // Looking up the server ID opens a transaction, so the event is published on commit
+        HibernateFactory.commitTransaction();
 
         assertEquals(mockPublisherService.getTopicPrefix() + "/systems/registered",
                 mockPublisherService.lastTopic);
@@ -91,6 +94,8 @@ public class MqttEventActionTest {
         assertEquals("test-minion", data.get("minionId"));
         assertEquals("test-machine-id", data.get("machineId"));
         assertEquals(true, data.get("saltbootInitrd"));
+        // No such minion in the database, so there is no server ID to report
+        assertFalse(data.containsKey("serverId"));
     }
 
     /**

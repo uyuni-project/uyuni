@@ -35,7 +35,7 @@
     "type": "function",
     "z": "flow_auto_highstate",
     "name": "Extract System ID",
-    "func": "// Extract minionId or serverId from registration payload\nmsg.systemId = msg.payload.minionId || msg.payload.machineId;\nreturn msg;",
+    "func": "// The API needs the numeric server ID, not the minion ID\nmsg.systemId = msg.payload.serverId;\nreturn msg;",
     "outputs": 1,
     "noerr": 0,
     "initialize": "",
