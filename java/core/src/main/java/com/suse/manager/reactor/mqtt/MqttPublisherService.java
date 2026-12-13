@@ -25,9 +25,10 @@ import com.google.gson.JsonSerializer;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.eclipse.paho.client.mqttv3.DisconnectedBufferOptions;
+import org.eclipse.paho.client.mqttv3.IMqttDeliveryToken;
 import org.eclipse.paho.client.mqttv3.IMqttToken;
 import org.eclipse.paho.client.mqttv3.MqttAsyncClient;
+import org.eclipse.paho.client.mqttv3.MqttCallback;
 import org.eclipse.paho.client.mqttv3.MqttConnectOptions;
 import org.eclipse.paho.client.mqttv3.MqttException;
 import org.eclipse.paho.client.mqttv3.MqttMessage;
@@ -38,14 +39,20 @@ import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
+import java.util.AbstractMap;
+import java.util.ArrayDeque;
 import java.util.Date;
+import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
@@ -69,6 +76,7 @@ public class MqttPublisherService {
     private static final int CONNECT_WAIT_MS = 10000;
     private static final int DISCONNECT_WAIT_MS = 5000;
     private static final int DEFAULT_QUEUE_LIMIT = 10000;
+    private static final int RECONNECT_DELAY_SECONDS = 10;
 
     private static final DateTimeFormatter UTC_TIMESTAMP =
             DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'").withZone(ZoneOffset.UTC);
@@ -83,6 +91,9 @@ public class MqttPublisherService {
     private final Set<String> enabledEvents;
     private final Gson gson;
     private final ExecutorService executorService;
+    // Paho's own automatic reconnect runs on a non-daemon timer that close() does not
+    // stop, which can keep a stopping Tomcat alive. Reconnecting is done here instead.
+    private final ScheduledExecutorService reconnectScheduler;
     private final int qos;
     private final int queueLimit;
 
@@ -90,6 +101,9 @@ public class MqttPublisherService {
     // a second client with the same ID would keep disconnecting the first.
     private volatile MqttAsyncClient client;
     private boolean isConnecting = false;
+    // Messages not yet handed to the broker, oldest first. Only used on the publisher
+    // thread, so events keep their order across a lost connection.
+    private final Deque<Map.Entry<String, MqttMessage>> pending = new ArrayDeque<>();
 
     /**
      * Returns the global instance of the publisher service.
@@ -208,6 +222,12 @@ public class MqttPublisherService {
                 }
         );
 
+        this.reconnectScheduler = Executors.newSingleThreadScheduledExecutor(r -> {
+            Thread t = new Thread(r, "mqtt-reconnect-thread");
+            t.setDaemon(true);
+            return t;
+        });
+
         LOG.info("Initializing MqttPublisherService with broker: {}, " +
                 "client ID: {}, topic prefix: {}",
                 this.brokerUrl, this.clientId, this.topicPrefix);
@@ -294,34 +314,53 @@ public class MqttPublisherService {
     /**
      * Establish connection to the MQTT broker asynchronously.
      */
+    private synchronized void connectAsync() {
+        if (isConnecting || executorService.isShutdown()) {
+            return;
+        }
+        isConnecting = true;
+        executorService.submit(this::connect);
+    }
+
+    /**
+     * Connect on the publisher thread, retrying later if the broker cannot be reached.
+     */
     // The client is deliberately not closed here: it is kept for the lifetime of
     // the service and closed in shutdown(). A try-with-resources would close it
     // as soon as the connection was established.
     @SuppressWarnings("java:S2093")
-    private synchronized void connectAsync() {
-        if (isConnecting || executorService.isShutdown() || (client != null && client.isConnected())) {
-            return;
-        }
+    private void connect() {
+        boolean connected = false;
+        try {
+            if (client == null) {
+                client = new MqttAsyncClient(brokerUrl, clientId, new MemoryPersistence());
+                client.setCallback(new MqttCallback() {
+                    @Override
+                    public void connectionLost(Throwable cause) {
+                        LOG.warn("Lost connection to MQTT broker: {}", String.valueOf(cause));
+                        connectAsync();
+                    }
 
-        isConnecting = true;
-        executorService.submit(() -> {
-            try {
+                    @Override
+                    public void messageArrived(String topic, MqttMessage message) {
+                        // The publisher does not subscribe to anything
+                    }
+
+                    @Override
+                    public void deliveryComplete(IMqttDeliveryToken token) {
+                        // Nothing to do once the broker has the message
+                    }
+                });
+            }
+            if (!client.isConnected()) {
                 LOG.info("Connecting to MQTT broker at {}...", brokerUrl);
-                if (client == null) {
-                    client = new MqttAsyncClient(brokerUrl, clientId, new MemoryPersistence());
-                    // Keeps events published while Paho reconnects after a lost connection
-                    DisconnectedBufferOptions buffer = new DisconnectedBufferOptions();
-                    buffer.setBufferEnabled(true);
-                    buffer.setBufferSize(queueLimit);
-                    buffer.setDeleteOldestMessages(true);
-                    client.setBufferOpts(buffer);
-                }
-
                 MqttConnectOptions options = new MqttConnectOptions();
                 options.setCleanSession(true);
-                options.setAutomaticReconnect(true);
+                options.setAutomaticReconnect(false);
                 options.setConnectionTimeout(CONNECTION_TIMEOUT_SECONDS);
                 options.setKeepAliveInterval(KEEP_ALIVE_INTERVAL_SECONDS);
+                // Paho rejects publishing beyond this many unacknowledged QoS 1/2 messages
+                options.setMaxInflight(queueLimit);
 
                 if (username != null && !username.trim().isEmpty()) {
                     options.setUserName(username);
@@ -334,16 +373,54 @@ public class MqttPublisherService {
                 token.waitForCompletion(CONNECT_WAIT_MS);
                 LOG.info("Successfully connected to MQTT broker: {}", brokerUrl);
             }
+            connected = true;
+            sendPending();
+        }
+        catch (MqttException e) {
+            LOG.warn("Failed to connect to MQTT broker, retrying in {}s: {}",
+                    RECONNECT_DELAY_SECONDS, e.getMessage());
+        }
+        finally {
+            synchronized (this) {
+                isConnecting = false;
+            }
+            if (!connected) {
+                scheduleReconnect();
+            }
+        }
+    }
+
+    private void scheduleReconnect() {
+        try {
+            reconnectScheduler.schedule(this::connectAsync, RECONNECT_DELAY_SECONDS, TimeUnit.SECONDS);
+        }
+        catch (RejectedExecutionException e) {
+            LOG.debug("MQTT publisher is shut down, not reconnecting.");
+        }
+    }
+
+    /**
+     * Hand the pending messages to the broker, oldest first. Runs on the publisher
+     * thread. Stops at the first message that cannot be sent for lack of a connection,
+     * leaving it and the rest for the next attempt.
+     */
+    private void sendPending() {
+        while (!pending.isEmpty() && client != null && client.isConnected()) {
+            Map.Entry<String, MqttMessage> next = pending.peekFirst();
+            try {
+                client.publish(next.getKey(), next.getValue());
+                // Payloads can carry minion IDs, so they stay at debug.
+                LOG.debug("MQTT message published to {}: {}", next.getKey(), next.getValue());
+            }
             catch (MqttException e) {
-                LOG.error("Failed to connect to MQTT broker: {}",
-                        e.getMessage(), e);
-            }
-            finally {
-                synchronized (MqttPublisherService.this) {
-                    isConnecting = false;
+                if (e.getReasonCode() == MqttException.REASON_CODE_CLIENT_NOT_CONNECTED ||
+                        e.getReasonCode() == MqttException.REASON_CODE_MAX_INFLIGHT) {
+                    return;
                 }
+                LOG.error("Error publishing MQTT message to topic {}: {}", next.getKey(), e.getMessage(), e);
             }
-        });
+            pending.removeFirst();
+        }
     }
 
     /**
@@ -358,13 +435,6 @@ public class MqttPublisherService {
         }
         executorService.submit(() -> {
             try {
-                if (client == null) {
-                    LOG.warn("MQTT client not created yet. Attempting to connect " +
-                            "and skipping publish to: {}", topic);
-                    connectAsync();
-                    return;
-                }
-
                 // Wrap payload with standard envelope metadata
                 Map<String, Object> envelope = new HashMap<>();
                 envelope.put("eventId", UUID.randomUUID().toString());
@@ -377,23 +447,13 @@ public class MqttPublisherService {
                         jsonPayload.getBytes(StandardCharsets.UTF_8));
                 message.setQos(this.qos);
 
-                try {
-                    // While Paho reconnects after a lost connection the message is buffered
-                    client.publish(topic, message);
+                if (pending.size() >= queueLimit) {
+                    pending.removeFirst();
+                    LOG.warn("MQTT broker unreachable and {} events are waiting. " +
+                            "Dropping the oldest one.", queueLimit);
                 }
-                catch (MqttException e) {
-                    if (e.getReasonCode() != MqttException.REASON_CODE_CLIENT_NOT_CONNECTED) {
-                        throw e;
-                    }
-                    // Paho only reconnects by itself once a connection has succeeded
-                    LOG.warn("MQTT client not connected. Attempting to connect " +
-                            "and skipping publish to: {}", topic);
-                    connectAsync();
-                    return;
-                }
-                // Payloads can carry minion IDs and management keys, so they stay at debug.
-                LOG.debug("MQTT message published to {}: {}",
-                        topic, jsonPayload);
+                pending.addLast(new AbstractMap.SimpleImmutableEntry<>(topic, message));
+                sendPending();
             }
             catch (Exception e) {
                 LOG.error("Error publishing MQTT message to topic {}: {}",
@@ -408,6 +468,7 @@ public class MqttPublisherService {
     public void shutdown() {
         LOG.info("Shutting down MqttPublisherService...");
         INSTANCE.compareAndSet(this, null);
+        reconnectScheduler.shutdownNow();
         executorService.shutdown();
         try {
             // A connect attempt in progress must finish before the client is closed,
@@ -419,6 +480,9 @@ public class MqttPublisherService {
         catch (InterruptedException e) {
             executorService.shutdownNow();
             Thread.currentThread().interrupt();
+        }
+        if (!pending.isEmpty()) {
+            LOG.warn("Discarding {} MQTT events that could not be sent before shutdown.", pending.size());
         }
         if (client != null) {
             try {
