@@ -25,6 +25,7 @@ import com.google.gson.JsonSerializer;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.eclipse.paho.client.mqttv3.DisconnectedBufferOptions;
 import org.eclipse.paho.client.mqttv3.IMqttToken;
 import org.eclipse.paho.client.mqttv3.MqttAsyncClient;
 import org.eclipse.paho.client.mqttv3.MqttConnectOptions;
@@ -67,6 +68,7 @@ public class MqttPublisherService {
     private static final int KEEP_ALIVE_INTERVAL_SECONDS = 60;
     private static final int CONNECT_WAIT_MS = 10000;
     private static final int DISCONNECT_WAIT_MS = 5000;
+    private static final int DEFAULT_QUEUE_LIMIT = 10000;
 
     private static final DateTimeFormatter UTC_TIMESTAMP =
             DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'").withZone(ZoneOffset.UTC);
@@ -82,8 +84,11 @@ public class MqttPublisherService {
     private final Gson gson;
     private final ExecutorService executorService;
     private final int qos;
+    private final int queueLimit;
 
-    private MqttAsyncClient client;
+    // Created once on the publisher thread and reused, also for reconnecting:
+    // a second client with the same ID would keep disconnecting the first.
+    private volatile MqttAsyncClient client;
     private boolean isConnecting = false;
 
     /**
@@ -166,13 +171,19 @@ public class MqttPublisherService {
         }
         this.qos = qosVal;
 
-        int queueLimit = 10000;
+        int limit = DEFAULT_QUEUE_LIMIT;
         try {
-            queueLimit = Integer.parseInt(System.getProperty("uyuni.mqtt.queue.limit", "10000"));
+            limit = Integer.parseInt(System.getProperty("uyuni.mqtt.queue.limit",
+                    String.valueOf(DEFAULT_QUEUE_LIMIT)));
+            if (limit < 1) {
+                LOG.warn("Invalid queue limit configured: {}. Defaulting to {}.", limit, DEFAULT_QUEUE_LIMIT);
+                limit = DEFAULT_QUEUE_LIMIT;
+            }
         }
         catch (NumberFormatException e) {
-            LOG.warn("Invalid queue limit format. Defaulting to 10000.");
+            LOG.warn("Invalid queue limit format. Defaulting to {}.", DEFAULT_QUEUE_LIMIT);
         }
+        this.queueLimit = limit;
 
         final int finalQueueLimit = queueLimit;
         this.executorService = new ThreadPoolExecutor(
@@ -186,6 +197,10 @@ public class MqttPublisherService {
                 new ThreadPoolExecutor.DiscardOldestPolicy() {
                     @Override
                     public void rejectedExecution(Runnable r, ThreadPoolExecutor e) {
+                        if (e.isShutdown()) {
+                            LOG.debug("MQTT publisher is shut down. Dropping publication task.");
+                            return;
+                        }
                         LOG.warn("MQTT publication queue is full (limit: {}). " +
                                 "Dropping oldest publication task.", finalQueueLimit);
                         super.rejectedExecution(r, e);
@@ -265,7 +280,7 @@ public class MqttPublisherService {
             return true;
         }
         String suffix = topic;
-        if (topic.startsWith(topicPrefix)) {
+        if (topic.startsWith(topicPrefix + "/")) {
             suffix = topic.substring(topicPrefix.length());
         }
         if (suffix.startsWith("/")) {
@@ -284,7 +299,7 @@ public class MqttPublisherService {
     // as soon as the connection was established.
     @SuppressWarnings("java:S2093")
     private synchronized void connectAsync() {
-        if (isConnecting || (client != null && client.isConnected())) {
+        if (isConnecting || executorService.isShutdown() || (client != null && client.isConnected())) {
             return;
         }
 
@@ -292,8 +307,15 @@ public class MqttPublisherService {
         executorService.submit(() -> {
             try {
                 LOG.info("Connecting to MQTT broker at {}...", brokerUrl);
-                client = new MqttAsyncClient(brokerUrl, clientId,
-                        new MemoryPersistence());
+                if (client == null) {
+                    client = new MqttAsyncClient(brokerUrl, clientId, new MemoryPersistence());
+                    // Keeps events published while Paho reconnects after a lost connection
+                    DisconnectedBufferOptions buffer = new DisconnectedBufferOptions();
+                    buffer.setBufferEnabled(true);
+                    buffer.setBufferSize(queueLimit);
+                    buffer.setDeleteOldestMessages(true);
+                    client.setBufferOpts(buffer);
+                }
 
                 MqttConnectOptions options = new MqttConnectOptions();
                 options.setCleanSession(true);
@@ -336,8 +358,8 @@ public class MqttPublisherService {
         }
         executorService.submit(() -> {
             try {
-                if (client == null || !client.isConnected()) {
-                    LOG.warn("MQTT client not connected. Attempting reconnect " +
+                if (client == null) {
+                    LOG.warn("MQTT client not created yet. Attempting to connect " +
                             "and skipping publish to: {}", topic);
                     connectAsync();
                     return;
@@ -355,7 +377,20 @@ public class MqttPublisherService {
                         jsonPayload.getBytes(StandardCharsets.UTF_8));
                 message.setQos(this.qos);
 
-                client.publish(topic, message);
+                try {
+                    // While Paho reconnects after a lost connection the message is buffered
+                    client.publish(topic, message);
+                }
+                catch (MqttException e) {
+                    if (e.getReasonCode() != MqttException.REASON_CODE_CLIENT_NOT_CONNECTED) {
+                        throw e;
+                    }
+                    // Paho only reconnects by itself once a connection has succeeded
+                    LOG.warn("MQTT client not connected. Attempting to connect " +
+                            "and skipping publish to: {}", topic);
+                    connectAsync();
+                    return;
+                }
                 // Payloads can carry minion IDs and management keys, so they stay at debug.
                 LOG.debug("MQTT message published to {}: {}",
                         topic, jsonPayload);
@@ -372,7 +407,19 @@ public class MqttPublisherService {
      */
     public void shutdown() {
         LOG.info("Shutting down MqttPublisherService...");
+        INSTANCE.compareAndSet(this, null);
         executorService.shutdown();
+        try {
+            // A connect attempt in progress must finish before the client is closed,
+            // otherwise it could create a client after this method has returned.
+            if (!executorService.awaitTermination(CONNECT_WAIT_MS + DISCONNECT_WAIT_MS, TimeUnit.MILLISECONDS)) {
+                executorService.shutdownNow();
+            }
+        }
+        catch (InterruptedException e) {
+            executorService.shutdownNow();
+            Thread.currentThread().interrupt();
+        }
         if (client != null) {
             try {
                 if (client.isConnected()) {

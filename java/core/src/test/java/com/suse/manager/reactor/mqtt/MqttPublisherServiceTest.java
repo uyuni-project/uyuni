@@ -165,6 +165,42 @@ public class MqttPublisherServiceTest {
     }
 
     /**
+     * A queue limit below one is replaced by the default instead of making the
+     * executor's queue constructor throw.
+     */
+    @Test
+    public void testNonPositiveQueueLimitDoesNotPreventStartup() {
+        System.setProperty("uyuni.mqtt.queue.limit", "0");
+        TestPublisher service = new TestPublisher();
+        assertTrue(service.isEventEnabled(service.getTopicPrefix() + "/systems/registered"));
+
+        System.setProperty("uyuni.mqtt.queue.limit", "-5");
+        service = new TestPublisher();
+        assertTrue(service.isEventEnabled(service.getTopicPrefix() + "/systems/registered"));
+    }
+
+    /**
+     * The prefix only matches up to a topic level boundary.
+     */
+    @Test
+    public void testFilterRequiresPrefixBoundary() {
+        System.setProperty("uyuni.mqtt.events.enabled", "systems.registered");
+        TestPublisher service = new TestPublisher();
+        assertFalse(service.isEventEnabled(service.getTopicPrefix() + "systems/registered"));
+    }
+
+    /**
+     * Shutting down clears the global instance, so later events are skipped
+     * instead of being handed to a stopped executor.
+     */
+    @Test
+    public void testShutdownClearsGlobalInstance() {
+        MqttPublisherService service = new MqttPublisherService(BROKER);
+        service.shutdown();
+        assertNull(MqttPublisherService.getInstance());
+    }
+
+    /**
      * Constructing the service registers it as the instance the helper uses.
      */
     @Test
