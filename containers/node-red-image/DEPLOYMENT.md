@@ -65,12 +65,18 @@ broker is not enforcing authentication.
 
 The MQTT settings are JVM system properties, not `rhn.conf` entries. Add them
 under `/etc/tomcat/conf.d/`, which is on the `etc-tomcat` volume and therefore
-survives the container being recreated:
+survives the container being recreated. Tomcat sources every `*.conf` file there
+before starting, so the credentials can be exported as environment variables
+instead of `-D` options, which anyone can read on the process command line:
 
 ```bash
 podman exec uyuni-server sh -c 'cat > /etc/tomcat/conf.d/mqtt_java_opts.conf <<EOF
-JAVA_OPTS="\$JAVA_OPTS -Duyuni.mqtt.enabled=true -Duyuni.mqtt.broker.url=tcp://mosquitto:1883 -Duyuni.mqtt.broker.username=uyuni-publisher -Duyuni.mqtt.broker.password=a-long-random-string"
-EOF'
+JAVA_OPTS="\$JAVA_OPTS -Duyuni.mqtt.enabled=true -Duyuni.mqtt.broker.url=tcp://mosquitto:1883"
+export UYUNI_MQTT_BROKER_USERNAME=uyuni-publisher
+export UYUNI_MQTT_BROKER_PASSWORD=a-long-random-string
+EOF
+chown root:tomcat /etc/tomcat/conf.d/mqtt_java_opts.conf
+chmod 640 /etc/tomcat/conf.d/mqtt_java_opts.conf'
 podman exec uyuni-server systemctl restart tomcat
 ```
 

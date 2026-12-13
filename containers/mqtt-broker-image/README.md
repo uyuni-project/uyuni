@@ -65,7 +65,8 @@ uyuni.mqtt.broker.password=<publisher password>
 ```
 
 The username and password may also be supplied as the environment variables
-`UYUNI_MQTT_BROKER_USERNAME` and `UYUNI_MQTT_BROKER_PASSWORD`.
+`UYUNI_MQTT_BROKER_USERNAME` and `UYUNI_MQTT_BROKER_PASSWORD`. Prefer the
+variable for the password, a system property is visible on the command line.
 
 ## Topics
 

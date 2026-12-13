@@ -64,7 +64,10 @@ JAVA_OPTS="$JAVA_OPTS -Duyuni.mqtt.enabled=true -Duyuni.mqtt.broker.url=tcp://mo
 | `uyuni.mqtt.queue.limit` | `10000` | Bounded publish queue size |
 
 The username and password may also be supplied as the environment variables
-`UYUNI_MQTT_BROKER_USERNAME` and `UYUNI_MQTT_BROKER_PASSWORD`.
+`UYUNI_MQTT_BROKER_USERNAME` and `UYUNI_MQTT_BROKER_PASSWORD`. Prefer them for
+the password: a `-D` option shows up on the process command line. Tomcat sources
+the files in `/etc/tomcat/conf.d/`, so `export UYUNI_MQTT_BROKER_PASSWORD=...`
+there reaches the JVM; keep that file readable only by root and `tomcat`.
 
 The client ID is generated per instance (`uyuni-publisher-<random>`) and is not
 configurable, so two servers sharing a broker cannot collide.
