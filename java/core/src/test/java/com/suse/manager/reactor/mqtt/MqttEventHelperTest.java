@@ -23,7 +23,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.suse.manager.reactor.messaging.ApplyStatesEventMessage;
 import com.suse.manager.reactor.messaging.RegisterMinionEventMessage;
-import com.suse.manager.reactor.mqtt.event.ClmBuildCompletedEvent;
 import com.suse.manager.reactor.mqtt.event.ClmBuildStartedEvent;
 import com.suse.manager.reactor.mqtt.event.OrgCreatedEvent;
 import com.suse.manager.reactor.mqtt.event.UserCreatedEvent;
@@ -93,19 +92,6 @@ public class MqttEventHelperTest {
         assertEquals("admin", data.get("username"));
     }
 
-    @Test
-    public void testPublishClmBuildCompleted() {
-        MqttEventHelper.publish(new ClmBuildCompletedEvent("clm-proj-1", "v2", "admin"));
-
-        assertEquals(testService.getTopicPrefix() + "/clm/build_completed", testService.lastTopic);
-        assertNotNull(testService.lastPayload);
-        assertTrue(testService.lastPayload instanceof Map);
-
-        Map<?, ?> data = (Map<?, ?>) testService.lastPayload;
-        assertEquals("clm-proj-1", data.get("projectLabel"));
-        assertEquals("v2", data.get("version"));
-        assertEquals("admin", data.get("username"));
-    }
 
     @Test
     public void testPublishStatesApplied() {

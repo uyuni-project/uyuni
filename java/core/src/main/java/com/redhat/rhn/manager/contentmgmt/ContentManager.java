@@ -85,7 +85,6 @@ import com.redhat.rhn.manager.errata.cache.ErrataCacheManager;
 import com.redhat.rhn.manager.recurringactions.RecurringActionManager;
 
 import com.suse.manager.reactor.mqtt.MqttEventHelper;
-import com.suse.manager.reactor.mqtt.event.ClmBuildCompletedEvent;
 import com.suse.manager.reactor.mqtt.event.ClmBuildStartedEvent;
 import com.suse.manager.webui.services.pillar.MinionPillarManager;
 
@@ -744,12 +743,6 @@ public class ContentManager {
         buildSoftwareSources(firstEnv, async, user);
         ContentProjectHistoryEntry entry = addHistoryEntry(message, user, project);
         firstEnv.setVersion(entry.getVersion());
-        if (!async) {
-            // An asynchronous build only schedules the channel alignment here, so completion
-            // cannot be reported at this point.
-            MqttEventHelper.publishAfterCommit(new ClmBuildCompletedEvent(project.getLabel(),
-                    String.valueOf(entry.getVersion()), user.getLogin()));
-        }
     }
 
     /**

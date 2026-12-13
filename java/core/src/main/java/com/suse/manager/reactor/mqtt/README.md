@@ -131,11 +131,10 @@ Adding a topic means adding a class, not extending a dispatcher.
 | `UserCreatedEvent` | `users/created` | `UserFactory.saveNewUser()` |
 | `OrgCreatedEvent` | `orgs/created` | `OrgFactory.saveInternal()` |
 | `ClmBuildStartedEvent` | `clm/build_started` | `ContentManager.buildProject()` |
-| `ClmBuildCompletedEvent` | `clm/build_completed` | `ContentManager.buildProject()`, synchronous builds only |
 
-`clm/build_completed` is published only when the build runs synchronously. An
-asynchronous build has merely scheduled the channel alignment at that point, so
-reporting completion there would announce work that has not finished.
+There is no build completed event. The UI and the API build asynchronously, and
+the build only finishes when Taskomatic has generated the repository metadata,
+where no publisher runs.
 
 ## Topic Format
 

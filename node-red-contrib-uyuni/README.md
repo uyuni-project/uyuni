@@ -83,7 +83,7 @@ So a minion ID is `msg.payload.minionId`, not `msg.payload.data.minionId`.
 `category` and `eventType` are derived from the topic, which makes them handy
 for routing in a switch node.
 
-Nine event types are published:
+Eight event types are published:
 
 | Topic suffix          | Fires when                                     |
 |-----------------------|------------------------------------------------|
@@ -95,7 +95,6 @@ Nine event types are published:
 | `users/created`       | A user is created                              |
 | `orgs/created`        | An organization is created                     |
 | `clm/build_started`   | A content lifecycle build starts               |
-| `clm/build_completed` | A content lifecycle build finishes             |
 
 Topics are `uyuni/<server-fqdn>/<category>/<action>`, so one broker can carry
 several Uyuni instances. Subscribe to `uyuni/+/systems/registered` to catch that
@@ -122,7 +121,7 @@ Pre-built importable flows are included under [`examples/`](./examples):
 2. **`slack-webhook-alert.json`**: Listens for system registration events and posts rich Slack Block Kit notifications to an incoming Slack Webhook endpoint.
 3. **`email-notification-alert.json`**: Listens for `states/applied` events and formats email notifications with applied state module details.
 4. **`minion-registration-alert.json`**: Formats registration alert messages with timestamps.
-5. **`clm-build-monitor.json`**: Routes Content Lifecycle Management build start and completion events.
+5. **`clm-build-monitor.json`**: Shows when a Content Lifecycle Management build starts.
 6. **`auto-highstate-on-register.json`**: Automatically schedules a highstate via XML-RPC (`system.scheduleApplyHighstate`) when a new minion registers.
 
 Import any flow in Node-RED via **Menu → Import → Examples → node-red-contrib-uyuni**.
