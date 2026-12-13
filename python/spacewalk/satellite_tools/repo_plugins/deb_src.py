@@ -428,7 +428,8 @@ class DebRepo:
         """
         decompressed = None
         for extension in FORMAT_PRIORITY:
-            scheme, netloc, path, query, fragid = urlparse.urlsplit(self.url)
+            url = self.url.decode("utf-8") if isinstance(self.url, bytes) else self.url
+            scheme, netloc, path, query, fragid = urlparse.urlsplit(url)
 
             packages_url = urlparse.urlunsplit(
                 (
@@ -459,10 +460,23 @@ class DebRepo:
         Locate and download the 'Translation' (.xz or .gz) description file.
         Return the decompressed file
         """
+
+        if self.url_without_arch is None:
+            log.debug(
+                "No translation URL available for repository %s; skipping.",
+                self.url,
+            )
+            return None
+
         decompressed = None
         for extension in FORMAT_PRIORITY:
+            url = (
+                  self.url_without_arch.decode("utf-8")
+                  if isinstance(self.url_without_arch, bytes)
+                  else self.url_without_arch
+            )
             scheme, netloc, path, query, fragid = urlparse.urlsplit(
-                self.url_without_arch
+                url
             )
             translation_url = urlparse.urlunsplit(
                 (
