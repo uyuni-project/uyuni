@@ -29,17 +29,20 @@ db_timeout=${DB_STARTUP_TIMEOUT:-300}
 retries=$db_timeout
 reindex_needed=""
 last_error=""
+errfile=$(mktemp)
+trap 'rm -f "$errfile"' EXIT
 
 while [ "$retries" -gt 0 ]; do
     set +e
-    output=$(printf '%s' "$query" | spacewalk-sql --select-mode - 2>&1)
+    # Keep stderr out of the result: it carries the collation mismatch warning
+    output=$(printf '%s' "$query" | spacewalk-sql --select-mode - 2>"$errfile")
     rc=$?
     set -e
     if [ "$rc" -eq 0 ]; then
         reindex_needed=$(echo "$output" | xargs)
         break
     fi
-    last_error="$output"
+    last_error=$(cat "$errfile")
     if [ "$retries" -eq "$db_timeout" ]; then
         echo "Waiting for database to accept connections..."
     fi
