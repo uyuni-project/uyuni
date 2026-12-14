@@ -35,6 +35,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 import com.redhat.rhn.FaultException;
 import com.redhat.rhn.common.db.datasource.DataResult;
 import com.redhat.rhn.common.db.datasource.Row;
+import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.domain.channel.Channel;
 import com.redhat.rhn.domain.channel.ChannelFactory;
 import com.redhat.rhn.domain.channel.ChannelFactoryTest;
@@ -740,7 +741,8 @@ public class ErrataHandlerTest extends BaseHandlerTestCase {
         Object[] returnValue = handler.clone(admin, channel.getLabel(), errata);
         assertEquals(1, returnValue.length);
 
-        Errata cloned = ErrataFactory.lookupById(((Errata)returnValue[0]).getId());
+        // the clone is added to the channel by native query, so read it again to see its channels
+        Errata cloned = HibernateFactory.reload((Errata) returnValue[0]);
         assertNotSame(toClone.getId(), cloned.getId());
 
         Set<Channel> channels = cloned.getChannels();

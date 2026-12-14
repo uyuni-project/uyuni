@@ -61,6 +61,7 @@ import com.redhat.rhn.testing.PackageTestUtils;
 import com.redhat.rhn.testing.TestUtils;
 import com.redhat.rhn.testing.UserTestUtils;
 
+import org.hibernate.stat.Statistics;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -124,6 +125,49 @@ public class ErrataFactoryTest extends BaseTestCaseWithUser {
                 .noneMatch(p -> p.equals(errataPack))) {
             fail("Package not found");
         }
+    }
+
+    /**
+     * Both addToChannel variants must write rhnChannelErrata by id. Going through channel.addErrata()
+     * would make Hibernate load the whole Channel.erratas collection (all errata of the channel) into the session.
+     */
+    @Test
+    public void testAddToChannelDoesNotLoadChannelErrata() {
+        Channel channel = ChannelFactoryTest.createTestChannel(user);
+        Errata inChannel = createTestErrata(user.getOrg().getId());
+        Errata addedAsList = createTestErrata(user.getOrg().getId());
+        Errata addedAlone = createTestErrata(user.getOrg().getId());
+        // the channel already has one erratum, so there is a non-empty collection that could be loaded
+        ChannelFactory.addErrataToChannel(Set.of(inChannel.getId()), channel.getId());
+        // start from an empty session, as a new request would, so the channel's collection is not initialized
+        HibernateFactory.getSession().flush();
+        HibernateFactory.getSession().clear();
+        channel = ChannelFactory.lookupById(channel.getId());
+        addedAsList = ErrataFactory.lookupById(addedAsList.getId());
+        addedAlone = ErrataFactory.lookupById(addedAlone.getId());
+
+        // statistics are global to the session factory: restore the previous setting afterwards
+        Statistics stats = HibernateFactory.getSession().getSessionFactory().getStatistics();
+        boolean statsEnabled = stats.isStatisticsEnabled();
+        stats.setStatisticsEnabled(true);
+        stats.clear();
+        try {
+            ErrataFactory.addToChannel(List.of(addedAsList), channel, user, false);
+            ErrataFactory.addToChannel(addedAlone, channel, user, Set.of());
+
+            // the key check: Hibernate never initialized the channel's errata collection
+            assertEquals(0, stats.getCollectionStatistics(Channel.class.getName() + ".erratas").getLoadCount());
+        }
+        finally {
+            stats.setStatisticsEnabled(statsEnabled);
+        }
+        // the rows are in the database: the pre-existing erratum plus the two new ones
+        List<Long> channelErrataIds = HibernateFactory.getSession()
+                .createNativeQuery("SELECT errata_id FROM rhnChannelErrata WHERE channel_id = :cid", Long.class)
+                .setParameter("cid", channel.getId())
+                .getResultList();
+        assertEquals(Set.of(inChannel.getId(), addedAsList.getId(), addedAlone.getId()),
+                new HashSet<>(channelErrataIds));
     }
 
     @Test
