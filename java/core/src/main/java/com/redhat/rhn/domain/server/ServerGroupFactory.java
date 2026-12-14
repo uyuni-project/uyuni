@@ -51,9 +51,6 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import jakarta.persistence.Tuple;
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Root;
 
 /**
  *
@@ -191,11 +188,10 @@ public class ServerGroupFactory extends HibernateFactory {
      * @return server group object
      */
     public static ManagedServerGroup lookupById(Long id) {
-        CriteriaBuilder builder = HibernateFactory.getSession().getCriteriaBuilder();
-        CriteriaQuery<ManagedServerGroup> query = builder.createQuery(ManagedServerGroup.class);
-        Root<ManagedServerGroup> root = query.from(ManagedServerGroup.class);
-        query.where(builder.equal(root.get("id"), id));
-        return HibernateFactory.getSession().createQuery(query).getSingleResult();
+        return HibernateFactory.getSession()
+                .createQuery("FROM ManagedServerGroup g WHERE g.id = :id", ManagedServerGroup.class)
+                .setParameter("id", id)
+                .getSingleResult();
     }
 
     /**

@@ -161,11 +161,8 @@ public class CredentialsFactory extends HibernateFactory {
      * @return the list of all the existing credentials
      */
     public static List<Credentials> listCredentials() {
-        CriteriaBuilder criteriaBuilder = getSession().getCriteriaBuilder();
-        CriteriaQuery<BaseCredentials> query = criteriaBuilder.createQuery(BaseCredentials.class);
-        query.from(BaseCredentials.class);
         return getSession()
-            .createQuery(query)
+            .createQuery("FROM BaseCredentials", BaseCredentials.class)
             .stream()
             .map(Credentials.class::cast)
             .collect(Collectors.toList());

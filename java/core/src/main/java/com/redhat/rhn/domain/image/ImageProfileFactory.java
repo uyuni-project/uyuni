@@ -25,10 +25,6 @@ import org.apache.logging.log4j.Logger;
 import java.util.List;
 import java.util.Optional;
 
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Root;
-
 /**
  * Factory class for ImageProfile entity
  */
@@ -77,13 +73,10 @@ public class ImageProfileFactory extends HibernateFactory {
      * @return the image profile
      */
     public static Optional<ImageProfile> lookupById(long id) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageProfile> query = builder.createQuery(ImageProfile.class);
-
-        Root<ImageProfile> root = query.from(ImageProfile.class);
-        query.where(builder.equal(root.get("profileId"), id));
-
-        return getSession().createQuery(query).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM ImageProfile p WHERE p.profileId = :id", ImageProfile.class)
+                .setParameter("id", id)
+                .uniqueResultOptional();
     }
 
     /**
@@ -94,13 +87,11 @@ public class ImageProfileFactory extends HibernateFactory {
      * inside the organization
      */
     public static List<ImageProfile> lookupByIdsAndOrg(List<Long> ids, Org org) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageProfile> criteria = builder.createQuery(ImageProfile.class);
-        Root<ImageProfile> root = criteria.from(ImageProfile.class);
-        criteria.where(builder.and(
-                root.get("profileId").in(ids),
-                builder.equal(root.get("org"), org)));
-        return getSession().createQuery(criteria).getResultList();
+        return getSession()
+                .createQuery("FROM ImageProfile p WHERE p.profileId IN (:ids) AND p.org = :org", ImageProfile.class)
+                .setParameterList("ids", ids)
+                .setParameter("org", org)
+                .getResultList();
     }
 
     /**
@@ -110,15 +101,11 @@ public class ImageProfileFactory extends HibernateFactory {
      * @return the image profile
      */
     public static Optional<ImageProfile> lookupByIdAndOrg(long id, Org org) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageProfile> query = builder.createQuery(ImageProfile.class);
-
-        Root<ImageProfile> root = query.from(ImageProfile.class);
-        query.where(builder.and(
-                builder.equal(root.get("profileId"), id),
-                builder.equal(root.get("org"), org)));
-
-        return getSession().createQuery(query).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM ImageProfile p WHERE p.profileId = :id AND p.org = :org", ImageProfile.class)
+                .setParameter("id", id)
+                .setParameter("org", org)
+                .uniqueResultOptional();
     }
 
     /**
@@ -128,15 +115,11 @@ public class ImageProfileFactory extends HibernateFactory {
      * @return Returns the ImageProfile
      */
     public static Optional<ImageProfile> lookupByLabelAndOrg(String label, Org org) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageProfile> criteria = builder.createQuery(ImageProfile.class);
-        Root<ImageProfile> root = criteria.from(ImageProfile.class);
-        criteria.where(
-                builder.and(
-                        builder.equal(root.get("label"), label),
-                        builder.equal(root.get("org"), org))
-                );
-        return getSession().createQuery(criteria).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM ImageProfile p WHERE p.label = :label AND p.org = :org", ImageProfile.class)
+                .setParameter("label", label)
+                .setParameter("org", org)
+                .uniqueResultOptional();
     }
 
     /**
@@ -145,11 +128,10 @@ public class ImageProfileFactory extends HibernateFactory {
      * @return Returns a list of ImageProfiles
      */
     public static List<ImageProfile> listImageProfiles(Org org) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageProfile> criteria = builder.createQuery(ImageProfile.class);
-        Root<ImageProfile> root = criteria.from(ImageProfile.class);
-        criteria.where(builder.equal(root.get("org"), org));
-        return getSession().createQuery(criteria).getResultList();
+        return getSession()
+                .createQuery("FROM ImageProfile p WHERE p.org = :org", ImageProfile.class)
+                .setParameter("org", org)
+                .getResultList();
     }
 
     /**

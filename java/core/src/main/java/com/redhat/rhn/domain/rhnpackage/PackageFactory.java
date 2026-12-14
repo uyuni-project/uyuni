@@ -51,9 +51,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-
 /**
  * PackageFactory
  */
@@ -253,10 +250,9 @@ public class PackageFactory extends HibernateFactory {
      * @return list of PackageArch
      */
     public static List<PackageArch> lookupPackageArch() {
-        CriteriaBuilder builder = HibernateFactory.getSession().getCriteriaBuilder();
-        CriteriaQuery<PackageArch> q = builder.createQuery(PackageArch.class);
-        q.from(PackageArch.class);
-        return HibernateFactory.getSession().createQuery(q).getResultList();
+        return HibernateFactory.getSession()
+                .createQuery("FROM PackageArch", PackageArch.class)
+                .getResultList();
     }
 
     /**
