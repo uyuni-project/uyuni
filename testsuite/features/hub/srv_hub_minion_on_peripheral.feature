@@ -35,15 +35,18 @@ Feature: Hub - minion managed via peripheral server
   Scenario: Sync the Fake-RPM-SUSE-Channel from hub to peripheral1 for the andromeda-dummy test package
     Given I am authorized for the "Admin" section
     When I wait until the repository metadata of channel "fake-rpm-suse-channel" is generated on the hub
+    And I wait until the repository metadata of channel "devel-suse-channel" is generated on the hub
     And I configure hub to sync channel "Fake-RPM-SUSE-Channel" to "peripheral1"
+    And I configure hub to sync channel "Devel-SUSE-Channel" to "peripheral1"
     And I initiate channel sync from peripheral "peripheral1"
     Then I should see a "Successfully scheduled a channels synchronization." text
     When I wait until the channel "fake-rpm-suse-channel" has been synced on peripheral1
+    And I wait until the channel "devel-suse-channel" has been synced on peripheral1
     Then channel "fake-rpm-suse-channel" on "peripheral1" should have "3" packages
 
   Scenario: Create activation key on peripheral1 peripheral with hub-synced channel
     Given I am authorized for the "Admin" section on "peripheral1"
-    When I create an activation key "hub-test-key" on "peripheral1" with channel "sle-product-sles15-sp7-pool-x86_64" and child channels "fake-rpm-suse-channel"
+    When I create an activation key "hub-test-key" on "peripheral1" with channel "sle-product-sles15-sp7-pool-x86_64" and child channels "fake-rpm-suse-channel,devel-suse-channel"
     And I follow the left menu "Systems > Activation Keys"
     Then I should see a "1-hub-test-key" text
 
