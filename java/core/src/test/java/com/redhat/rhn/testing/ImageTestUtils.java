@@ -270,7 +270,7 @@ public class ImageTestUtils {
         profile.setOrg(user.getOrg());
         profile.setPath("my/test/path");
         profile.setTargetStore(ImageStoreFactory
-                .lookupBylabelAndOrg("SUSE Manager OS Image Store", user.getOrg()).get());
+                .lookupBylabelAndOrg(ImageStoreFactory.DEFAULT_OS_IMAGE_STORE_LABEL, user.getOrg()).get());
         profile.setToken(key.getToken());
 
         profile = TestUtils.saveAndFlush(profile);

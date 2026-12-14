@@ -1,0 +1,3 @@
+- Add UI to create OS image stores and manage their file
+  types
+- Hide deletion of the default OS image store
