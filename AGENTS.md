@@ -233,6 +233,7 @@ The `write-changelog` skill describes the format and the local validation.
   `web/README.md` for the story categories.
 - **Java:** follow the owning module's APIs and dependency boundaries. Add
   focused JUnit tests; use the established database fixtures where needed.
+  Write and review Java changes against `java/CODING_STANDARDS.md`.
 - **Python:** preserve Python 3 compatibility supported by the package, use
   existing error/reporting patterns, and add pytest coverage.
 - **Schema:** update source definitions and migrations together when the
