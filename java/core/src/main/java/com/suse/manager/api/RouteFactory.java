@@ -347,11 +347,11 @@ public class RouteFactory {
         if (aClass.equals(bClass)) {
             return 0;
         }
-        else if (aClass.isAssignableFrom(bClass)) {
+
+        if (aClass.isAssignableFrom(bClass)) {
             return -1;
         }
-        else {
-            return bClass.isAssignableFrom(aClass) ? 1 : 0;
-        }
+
+        return bClass.isAssignableFrom(aClass) ? 1 : 0;
     }
 }
