@@ -858,6 +858,22 @@ public class ChannelSoftwareHandlerTest extends BaseHandlerTestCase {
 
         assertEquals(1, list.length);
         assertEquals(packTwo, list[0]);
+        assertTrue(ChannelFactory.getPackageIds(mergeTo.getId()).contains(packTwo.getId()));
+    }
+
+    @Test
+    public void testMergeToClonedChannel() throws Exception {
+        Channel original = ChannelFactoryTest.createTestChannel(admin);
+        Package pack = PackageTest.createTestPackage(admin.getOrg());
+        ChannelTestUtility.testAddPackage(original, pack);
+        Channel clone = ChannelFactoryTest.createTestClonedChannel(original, admin);
+        TestUtils.flushAndClearSession();
+
+        Object[] list = handler.mergePackages(admin, original.getLabel(), clone.getLabel());
+
+        assertEquals(1, list.length);
+        assertEquals(pack, list[0]);
+        assertTrue(ChannelFactory.getPackageIds(clone.getId()).contains(pack.getId()));
     }
 
     @Test
