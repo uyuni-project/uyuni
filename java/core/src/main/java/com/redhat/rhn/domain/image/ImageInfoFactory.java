@@ -450,6 +450,20 @@ public class ImageInfoFactory extends HibernateFactory {
     }
 
     /**
+     * List all image infos of a given image store, sorted from the oldest to the newest
+     * @param store the image store
+     * @return Returns a list of ImageInfos
+     */
+    public static List<ImageInfo> listImageInfosByStore(ImageStore store) {
+        CriteriaBuilder builder = getSession().getCriteriaBuilder();
+        CriteriaQuery<ImageInfo> criteria = builder.createQuery(ImageInfo.class);
+        Root<ImageInfo> root = criteria.from(ImageInfo.class);
+        criteria.where(builder.equal(root.get("store"), store));
+        criteria.orderBy(builder.asc(root.get("modified")));
+        return getSession().createQuery(criteria).getResultList();
+    }
+
+    /**
      * Lookup an image info by name, version and image store.
      *
      * @param name             the name
@@ -690,32 +704,37 @@ public class ImageInfoFactory extends HibernateFactory {
     }
 
     /**
-     * Lookup an ImageFile by file name
-     * @param org the the organization
+     * Lookup an ImageFile by file name inside an image store
+     * @param store the image store
      * @param file the file name
      * @return the image file
      */
-    public static Optional<ImageFile> lookupImageFile(Org org, String file) {
-        return getSession()
-                .createQuery("FROM ImageFile f WHERE f.file = :file AND f.imageInfo.org = :org", ImageFile.class)
-                .setParameter("file", file)
-                .setParameter("org", org)
-                .uniqueResultOptional();
+    public static Optional<ImageFile> lookupImageFile(ImageStore store, String file) {
+        CriteriaBuilder builder = getSession().getCriteriaBuilder();
+        CriteriaQuery<ImageFile> query = builder.createQuery(ImageFile.class);
+
+        Root<ImageFile> root = query.from(ImageFile.class);
+        query.where(builder.and(
+                builder.equal(root.get("file"), file),
+                builder.equal(root.join("imageInfo").get("store"), store)));
+        return getSession().createQuery(query).uniqueResultOptional();
     }
 
     /**
-     * Lookup an DeltaImageInfo by file name
-     * @param org the the organization
+     * Lookup an DeltaImageInfo by file name inside an image store
+     * @param store the image store of the source image
      * @param file the file name
      * @return the delta image info
      */
-    public static Optional<DeltaImageInfo> lookupDeltaImageFile(Org org, String file) {
-        return getSession()
-                .createQuery("FROM DeltaImageInfo d WHERE d.file = :file AND d.sourceImageInfo.org = :org",
-                        DeltaImageInfo.class)
-                .setParameter("file", file)
-                .setParameter("org", org)
-                .uniqueResultOptional();
+    public static Optional<DeltaImageInfo> lookupDeltaImageFile(ImageStore store, String file) {
+        CriteriaBuilder builder = getSession().getCriteriaBuilder();
+        CriteriaQuery<DeltaImageInfo> query = builder.createQuery(DeltaImageInfo.class);
+
+        Root<DeltaImageInfo> root = query.from(DeltaImageInfo.class);
+        query.where(builder.and(
+                builder.equal(root.get("file"), file),
+                builder.equal(root.join("sourceImageInfo").get("store"), store)));
+        return getSession().createQuery(query).uniqueResultOptional();
     }
 
 }

@@ -17,17 +17,17 @@
 package com.redhat.rhn.domain.image;
 
 import com.redhat.rhn.common.hibernate.HibernateFactory;
-import com.redhat.rhn.domain.org.Org;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.nio.file.Path;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.regex.Pattern;
 
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
@@ -39,6 +39,8 @@ import jakarta.persistence.criteria.Root;
 public class ImageFileTypeFactory extends HibernateFactory {
 
     private static final Logger LOG = LogManager.getLogger(ImageFileTypeFactory.class);
+
+    private static final Pattern EXTENSION_PATTERN = Pattern.compile("^\\.[A-Za-z0-9][A-Za-z0-9._+-]{0,62}$");
 
     private ImageFileTypeFactory() {
         super();
@@ -53,55 +55,67 @@ public class ImageFileTypeFactory extends HibernateFactory {
     }
 
     /**
-     * Return the file types enabled for an organization, keyed by their extension. An entry of the
-     * organization overrides the default entry with the same extension.
+     * Return the file types of an image store ordered by their extension, disabled entries included.
      *
-     * @param org the organization owning the build
+     * @param store the image store
+     * @return the file types of the store
+     */
+    public static List<ImageFileType> listFileTypes(ImageStore store) {
+        CriteriaBuilder builder = getSession().getCriteriaBuilder();
+        CriteriaQuery<ImageFileType> criteria = builder.createQuery(ImageFileType.class);
+        Root<ImageFileType> root = criteria.from(ImageFileType.class);
+        criteria.where(builder.equal(root.get("store"), store));
+        criteria.orderBy(builder.asc(root.get("extension")));
+        return getSession().createQuery(criteria).getResultList();
+    }
+
+    /**
+     * Return the file types enabled for an image store, keyed by their extension.
+     *
+     * @param store the image store
      * @return the enabled file types by extension
      */
-    public static Map<String, ImageFileType> lookupEnabledFileTypes(Org org) {
-        Map<String, ImageFileType> typesByExtension = lookupFileTypes(org);
-        typesByExtension.values().removeIf(type -> !type.isEnabled());
+    public static Map<String, ImageFileType> lookupEnabledFileTypes(ImageStore store) {
+        Map<String, ImageFileType> typesByExtension = new LinkedHashMap<>();
+        listFileTypes(store).stream()
+                .filter(ImageFileType::isEnabled)
+                .forEach(type -> typesByExtension.put(type.getExtension(), type));
         return typesByExtension;
     }
 
     /**
-     * Return the file types of an organization keyed by their extension, disabled entries included.
-     * An entry of the organization overrides the default entry with the same extension.
+     * Lookup a file type of an image store by its extension.
      *
-     * @param org the organization owning the build
-     * @return the file types by extension, including the disabled ones
+     * @param store the image store
+     * @param extension the file extension, including the leading dot
+     * @return the file type if it exists in the store
      */
-    private static Map<String, ImageFileType> lookupFileTypes(Org org) {
+    public static Optional<ImageFileType> lookupFileType(ImageStore store, String extension) {
         CriteriaBuilder builder = getSession().getCriteriaBuilder();
         CriteriaQuery<ImageFileType> criteria = builder.createQuery(ImageFileType.class);
         Root<ImageFileType> root = criteria.from(ImageFileType.class);
-        criteria.where(builder.or(builder.isNull(root.get("org")), builder.equal(root.get("org"), org)));
-
-        Map<String, ImageFileType> typesByExtension = new HashMap<>();
-        List<ImageFileType> types = getSession().createQuery(criteria).getResultList();
-        // defaults first, so the entries of the organization replace them
-        types.stream().filter(type -> type.getOrg() == null)
-                .forEach(type -> typesByExtension.put(type.getExtension(), type));
-        types.stream().filter(type -> type.getOrg() != null)
-                .forEach(type -> typesByExtension.put(type.getExtension(), type));
-        return typesByExtension;
+        criteria.where(builder.and(
+                builder.equal(root.get("store"), store),
+                builder.equal(root.get("extension"), extension)));
+        return getSession().createQuery(criteria).uniqueResultOptional();
     }
 
     /**
      * Keep only the files which are the image itself (file named exactly as the basename, which is an
-     * uncompressed PXE/KIS image) or which have an extension enabled for the organization, mapped to the
+     * uncompressed PXE/KIS image) or which have an extension enabled for the image store, mapped to the
      * filetype of the matched extension. When several extensions match, the longest one wins, whether it
      * is enabled or disabled: disabling an extension keeps its files excluded even if a shorter matching
      * extension is enabled.
      *
      * @param paths file paths or file names
      * @param basename the basename of the image
-     * @param org the organization owning the build
+     * @param store the image store owning the build
      * @return the allowed subset of the given paths mapped to their filetype, in the original order
      */
-    public static Map<String, String> filterAllowedFiles(List<String> paths, String basename, Org org) {
-        Map<String, ImageFileType> typesByExtension = lookupFileTypes(org);
+    public static Map<String, String> filterAllowedFiles(List<String> paths, String basename, ImageStore store) {
+        Map<String, ImageFileType> typesByExtension = new LinkedHashMap<>();
+        listFileTypes(store).forEach(type -> typesByExtension.put(type.getExtension(), type));
+
         Map<String, String> allowedFiles = new LinkedHashMap<>();
         for (String path : paths) {
             String fileName = Path.of(path).getFileName().toString();
@@ -117,5 +131,94 @@ public class ImageFileTypeFactory extends HibernateFactory {
             }
         }
         return allowedFiles;
+    }
+
+    /**
+     * Copy every file type of one image store to another store, preserving extension, filetype, comment
+     * and enabled state. Disabled file types are copied as well.
+     *
+     * @param from the image store to copy from
+     * @param to the image store to copy to
+     */
+    public static void copyFileTypes(ImageStore from, ImageStore to) {
+        for (ImageFileType type : listFileTypes(from)) {
+            ImageFileType copy = new ImageFileType();
+            copy.setStore(to);
+            copy.setExtension(type.getExtension());
+            copy.setFiletype(type.getFiletype());
+            copy.setComment(type.getComment());
+            copy.setEnabled(type.isEnabled());
+            getSession().persist(copy);
+        }
+    }
+
+    /**
+     * Add a file type to an image store.
+     *
+     * @param store the OS image store
+     * @param extension the file extension, including the leading dot
+     * @param filetype the kind of artefact, one of {@link ImageFileType#FILETYPES}
+     * @param comment the description of the file type
+     * @param enabled true if files with this extension should be collected
+     * @return the persisted file type
+     */
+    public static ImageFileType addFileType(ImageStore store, String extension, String filetype, String comment,
+            boolean enabled) {
+        if (extension == null || !EXTENSION_PATTERN.matcher(extension).matches()) {
+            throw new IllegalArgumentException("Invalid file extension: " + extension);
+        }
+        if (filetype == null || !ImageFileType.FILETYPES.contains(filetype)) {
+            throw new IllegalArgumentException("Invalid filetype: " + filetype);
+        }
+        if (store == null || store.getStoreType() == null ||
+                !store.getStoreType().equals(ImageStoreFactory.TYPE_OS_IMAGE)) {
+            throw new IllegalArgumentException("File types can only be added to an OS image store");
+        }
+        if (lookupFileType(store, extension).isPresent()) {
+            throw new IllegalArgumentException(
+                    "The file extension " + extension + " already exists in the image store");
+        }
+
+        ImageFileType type = new ImageFileType();
+        type.setStore(store);
+        type.setExtension(extension);
+        type.setFiletype(filetype);
+        type.setComment(comment);
+        type.setEnabled(enabled);
+        getSession().persist(type);
+        return type;
+    }
+
+    /**
+     * Enable or disable a file type of an image store.
+     *
+     * @param store the image store
+     * @param extension the file extension, including the leading dot
+     * @param enabled true if files with this extension should be collected
+     */
+    public static void setEnabled(ImageStore store, String extension, boolean enabled) {
+        ImageFileType type = lookupFileType(store, extension)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "The file extension " + extension + " does not exist in the image store"));
+        type.setEnabled(enabled);
+        getSession().flush();
+    }
+
+    /**
+     * Remove a file type from an image store. File types cannot be removed from the default OS image
+     * store.
+     *
+     * @param store the image store
+     * @param extension the file extension, including the leading dot
+     */
+    public static void removeFileType(ImageStore store, String extension) {
+        if (ImageStoreFactory.isDefaultOSImageStore(store)) {
+            throw new IllegalArgumentException(
+                    "Cannot remove a file type from the default OS Image store");
+        }
+        ImageFileType type = lookupFileType(store, extension)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "The file extension " + extension + " does not exist in the image store"));
+        getSession().remove(type);
     }
 }

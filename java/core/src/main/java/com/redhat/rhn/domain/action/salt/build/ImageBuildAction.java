@@ -327,8 +327,15 @@ public class ImageBuildAction extends Action {
 
     private void collectKiwiArtefacts(ServerAction serverAction, UpdateAuxArgs auxArgs, MinionServer minionServer,
                                       ImageInfo info, OSImageBuildImageInfoResult buildInfo) {
+        ImageStore store = info.getStore();
+        if (store == null) {
+            serverAction.setStatusFailed();
+            serverAction.setResultMsg("No image store is set for the image.");
+            return;
+        }
+
         Map<String, String> files = ImageFileTypeFactory.filterAllowedFiles(buildInfo.getFiles(),
-                buildInfo.getImage().getBasename(), getSchedulerUser().getOrg());
+                buildInfo.getImage().getBasename(), store);
         if (files.isEmpty()) {
             serverAction.setStatusFailed();
             serverAction.setResultMsg("No image artefacts to collect were found in the build result.");
