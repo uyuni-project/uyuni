@@ -227,14 +227,9 @@ public class ErrataManager extends BaseManager {
         //  We need to add cache entries for ones that are already in the channel
         //  and associated to the errata
         ErrataCacheManager.addErrataRefreshing(channels, errata);
+        log.debug("addChannelsToErrata - errata added to channels");
 
-
-        //Save the errata
-        log.debug("addChannelsToErrata - storing errata");
-        ErrataFactory.save(errata);
-
-        log.debug("addChannelsToErrata - errata saved");
-        return errata;
+        return HibernateFactory.reload(errata);
     }
 
     /**

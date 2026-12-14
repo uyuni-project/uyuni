@@ -1724,4 +1724,15 @@ public class ErrataManagerTest extends JMockBaseTestCaseWithUser {
                 .findFirst()
                 .orElseThrow();
     }
+
+    @Test
+    public void testAddChannelsToErrataReturnsErrataWithNewChannel() {
+        Channel channel = ChannelFactoryTest.createTestChannel(user);
+        Errata errata = ErrataFactoryTest.createTestErrata(user.getOrg().getId());
+        assertFalse(errata.getChannels().contains(channel));
+
+        Errata result = ErrataManager.addChannelsToErrata(errata, List.of(channel.getId()), user);
+
+        assertTrue(result.getChannels().contains(channel));
+    }
 }
