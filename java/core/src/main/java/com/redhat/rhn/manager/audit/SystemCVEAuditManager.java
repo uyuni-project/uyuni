@@ -155,9 +155,18 @@ public class SystemCVEAuditManager {
                             (String) row.get("advisory"), (String) row.get("channel_label"),
                             Boolean.TRUE.equals(row.get("assigned"))));
         }
-        cves.forEach(c -> c.setErrata(errataByCve.getOrDefault(c.getId(), new ArrayList<>()).stream()
-                .sorted(Comparator.comparing(SystemCVEResult.Errata::assigned).reversed()
-                        .thenComparing(SystemCVEResult.Errata::advisory))
-                .toList()));
+        cves.forEach(c -> c.setErrata(onlyInstallable(errataByCve.getOrDefault(c.getId(), new ArrayList<>()))));
+    }
+
+    /**
+     * Patches in an assigned channel can be installed right away, so the ones in other channels are left out
+     * when there is at least one of the former.
+     */
+    private static List<SystemCVEResult.Errata> onlyInstallable(List<SystemCVEResult.Errata> errata) {
+        boolean anyAssigned = errata.stream().anyMatch(SystemCVEResult.Errata::assigned);
+        return errata.stream()
+                .filter(e -> !anyAssigned || e.assigned())
+                .sorted(Comparator.comparing(SystemCVEResult.Errata::advisory))
+                .toList();
     }
 }

@@ -102,6 +102,9 @@ export const getMitreCveUrl = (cveName: string): string =>
 
 export const getSuseCveUrl = (cveName: string): string => "https://www.suse.com/security/cve/" + cveName + ".html";
 
+/** The system errata list, where the patches from the assigned channels can be installed */
+export const getSystemErrataUrl = (serverId: number): string => `/rhn/systems/details/ErrataList.do?sid=${serverId}`;
+
 type Props = {
   serverId: number;
   ovalState: OvalState;
@@ -232,14 +235,26 @@ export function SystemCve({ serverId, ovalState }: Props) {
           columnKey="errata"
           header={t("Patches")}
           cell={(row: SystemCveRow) =>
-            row.errata.length === 0
-              ? "-"
-              : row.errata.map((errata) => (
+            row.errata.length === 0 ? (
+              "-"
+            ) : (
+              <>
+                {row.errata.map((errata) => (
                   <div key={errata.id}>
                     <a href={"/rhn/errata/details/Details.do?eid=" + errata.id}>{errata.advisory}</a>
                     {" (" + errata.channelLabel + (errata.assigned ? "" : ", " + t("not assigned")) + ")"}
                   </div>
-                ))
+                ))}
+                {row.errata.some((errata) => errata.assigned) && (
+                  <div>
+                    <a href={getSystemErrataUrl(serverId)}>
+                      <IconTag type="item-download" />
+                      {t("Install a new patch on this system.")}
+                    </a>
+                  </div>
+                )}
+              </>
+            )
           }
         />
       </Table>

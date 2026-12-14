@@ -6,7 +6,14 @@
 
 import { render, screen } from "@testing-library/react";
 
-import { ALL_STATUSES, getMitreCveUrl, getSuseCveUrl, getSystemCveDataUrl, SystemCve } from "./system-cve";
+import {
+  ALL_STATUSES,
+  getMitreCveUrl,
+  getSuseCveUrl,
+  getSystemCveDataUrl,
+  getSystemErrataUrl,
+  SystemCve,
+} from "./system-cve";
 
 jest.mock("components/table/Table", () => ({
   Table: () => null,
@@ -50,6 +57,10 @@ describe("System CVE page", () => {
     expect(getSuseCveUrl("CVE-2024-38822")).toBe("https://www.suse.com/security/cve/CVE-2024-38822.html");
   });
 
+  test("links to the errata list of the system, to install the patches", () => {
+    expect(getSystemErrataUrl(42)).toBe("/rhn/systems/details/ErrataList.do?sid=42");
+  });
+
   test("shows the status and severity filters as multi-select dropdowns", () => {
     render(<SystemCve serverId={1} ovalState="ENABLED" />);
 
@@ -59,11 +70,11 @@ describe("System CVE page", () => {
     expect(screen.queryByRole("checkbox")).toBeNull();
   });
 
-  test("preselects only the critical and important severities", () => {
+  test("preselects only the critical severity", () => {
     render(<SystemCve serverId={1} ovalState="ENABLED" />);
 
     expect(screen.getByText("Critical")).toBeTruthy();
-    expect(screen.getByText("Important")).toBeTruthy();
+    expect(screen.queryByText("Important")).toBeNull();
     expect(screen.queryByText("Moderate")).toBeNull();
     expect(screen.queryByText("All severities")).toBeNull();
   });

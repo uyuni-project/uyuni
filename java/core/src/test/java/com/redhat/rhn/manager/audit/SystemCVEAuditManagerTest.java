@@ -265,6 +265,29 @@ public class SystemCVEAuditManagerTest extends BaseTestCase {
     }
 
     @Test
+    public void testOnlyAssignedErrataListedWhenFixIsInstallable() throws Exception {
+        String cve = randomCveName();
+        String pkg = randomPackageName();
+        Channel original = createTestChannel(user);
+        Package installed = createTestPackage(user, original, "x86_64", pkg, "0", "1.0", "1");
+        Channel clone = ChannelFactoryTest.createTestClonedChannel(original, user);
+        ChannelTestUtility.testAddPackage(clone, installed);
+        clone = TestUtils.saveAndFlush(clone);
+        server = createTestServer(user, Set.of(clone));
+        server.setCpe(cpe);
+        server = TestUtils.saveAndFlush(server);
+        createTestInstalledPackage(installed, server);
+        addOvalVulnerablePackage(cpe, cve, pkg, "1.0", "2");
+        publishFix(original, cve, pkg, "1.0", "2");
+        Errata cloneErrata = publishFix(clone, cve, pkg, "1.0", "2");
+
+        SystemCVEResult result = single();
+        assertEquals(PatchStatus.AFFECTED_FULL_PATCH_APPLICABLE, result.getStatus());
+        assertEquals(List.of(new SystemCVEResult.Errata(cloneErrata.getId(), cloneErrata.getAdvisory(),
+                clone.getLabel(), true)), result.getErrata());
+    }
+
+    @Test
     public void testErrataWithoutInstalledPackageIsIgnored() throws Exception {
         String cve = randomCveName();
         String pkg = randomPackageName();
