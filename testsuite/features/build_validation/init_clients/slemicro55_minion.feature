@@ -28,18 +28,8 @@ Feature: Bootstrap a SLE Micro 5.5 Salt minion
 
   # Following the bootstrapping process, automatic booting is disabled.
   # This change was implemented due to intermittent errors with automatic reboots, which could occur before Salt could relay the results of applying the bootstrap salt state.
-  Scenario: Reboot the SLE Micro 5.5 minion through SSH
-    When I reboot the "slemicro55_minion" host through SSH, waiting until it comes back
-    Then service "venv-salt-minion" is active on "slemicro55_minion"
-
-  Scenario: Reboot the SLE Micro 5.5 minion again to activate the registration states
-    When I wait at most 600 seconds until "slemicro55_minion" is registered and its refreshes are completed
-    And I wait until I see "There is a pending transaction for this system, please reboot it to activate the changes." text, refreshing the page
-    And I wait until no Salt job is running on "slemicro55_minion"
-    And I reboot the "slemicro55_minion" host through SSH, waiting until it comes back
-
-  Scenario: Wait until the registration states are applied on the SLE Micro 5.5 minion
-    When I wait until the registration states are applied on "slemicro55_minion"
+  Scenario: Finish the bootstrap of the SLE Micro 5.5 minion
+    When I finish the bootstrap of the transactional host "slemicro55_minion"
 
   Scenario: Check the new bootstrapped SLE Micro 5.5 minion in System Overview page
     When I follow the left menu "Salt > Keys"
