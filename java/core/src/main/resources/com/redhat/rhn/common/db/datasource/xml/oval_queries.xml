@@ -37,47 +37,46 @@ SPDX-License-Identifier: GPL-2.0-only
                 FROM rhnServer s
                 WHERE s.id IN (%s)
             ),
-            installed_sources AS (
-                -- Debian and Ubuntu OVAL data reference source packages, so resolve the installed binary packages
-                -- to the source packages they are built from, using the 'Source' and 'Built-Using' control
-                -- fields. When these fields carry a version, it is the version of the source package and is
-                -- used instead of the binary one.
-                SELECT s.id AS server_id, s.cpe, src.name,
-                    CASE WHEN src.version IS NULL THEN pe.evr
-                    ELSE evr_t(
-                        substring(src.version FROM '^([0-9]+):'),
-                        coalesce(substring(src.upstream FROM '^(.+)-[^-]*$'), src.upstream),
-                        coalesce(substring(src.upstream FROM '^.+-([^-]*)$'), 'X'),
+            source_packages AS (
+                -- Debian OVAL data only reference source packages, so find the binary packages built from them
+                -- using the 'Source' and 'Built-Using' control fields ('name', 'name (version)' or
+                -- 'name (= version)', comma-separated for Built-Using). When a version is given, it is the
+                -- version of the source package and is used instead of the binary one.
+                SELECT tag.package_id, entries.name,
+                    CASE WHEN entries.version IS NOT NULL THEN evr_t(
+                        epoch_upstream[1],
+                        coalesce(upstream_revision[1], epoch_upstream[2]),
+                        coalesce(upstream_revision[2], 'X'),
                         'deb')
                     END AS evr
-                FROM servers s
-                JOIN rhnServerPackage sp
-                  ON sp.server_id = s.id
-                JOIN rhnPackageEVR pe
-                  ON pe.id = sp.evr_id
-                    AND (pe.evr).type = 'deb'
-                JOIN rhnPackage p
-                  ON p.name_id = sp.name_id
-                    AND p.evr_id = sp.evr_id
-                    AND p.package_arch_id = sp.package_arch_id
+                FROM rhnPackageExtraTagKey tagKey
                 JOIN rhnPackageExtraTag tag
-                  ON tag.package_id = p.id
-                JOIN rhnPackageExtraTagKey tagKey
-                  ON tagKey.id = tag.key_id
-                    AND tagKey.name IN ('Source', 'Built-Using')
+                  ON tag.key_id = tagKey.id
                 CROSS JOIN LATERAL (
-                    -- 'name', 'name (version)' or 'name (= version)', comma-separated for Built-Using
                     SELECT substring(btrim(entry) FROM '^([^ (]+)') AS name,
                         nullif(btrim(substring(entry FROM '[(][[:space:]]*=?[[:space:]]*([^)]*)[)]')), '') AS version
                     FROM regexp_split_to_table(tag.value, ',') AS entry
                 ) entries
-                CROSS JOIN LATERAL (
-                    -- Debian versions are made of an optional epoch, the upstream version and an optional revision
-                    SELECT entries.name, entries.version,
-                        regexp_replace(entries.version, '^[0-9]+:', '') AS upstream
-                ) src
-                WHERE src.name IN (
-                    SELECT v.name FROM vulnerable v WHERE v.os_family IN ('DEBIAN', 'UBUNTU'))
+                -- Debian versions are made of an optional epoch, the upstream version and an optional revision
+                CROSS JOIN LATERAL regexp_match(entries.version, '^(?:([0-9]+):)?(.*)$') AS epoch_upstream
+                CROSS JOIN LATERAL regexp_match(epoch_upstream[2], '^(.+)-([^-]*)$') AS upstream_revision
+                WHERE tagKey.name IN ('Source', 'Built-Using')
+                    AND entries.name IN (SELECT v.name FROM vulnerable v WHERE v.os_family = 'DEBIAN')
+            ),
+            installed_sources AS MATERIALIZED (
+                -- Installed packages built from a vulnerable source package. Materialized, so that the planner
+                -- does not probe every server for every package version built from the source package.
+                SELECT sp.server_id, src.name, coalesce(src.evr, pe.evr) AS evr
+                FROM source_packages src
+                JOIN rhnPackage p
+                  ON p.id = src.package_id
+                JOIN rhnServerPackage sp
+                  ON sp.name_id = p.name_id
+                    AND sp.evr_id = p.evr_id
+                    AND sp.package_arch_id = p.package_arch_id
+                JOIN rhnPackageEVR pe
+                  ON pe.id = sp.evr_id
+                WHERE sp.server_id IN (SELECT s.id FROM servers s)
             ),
             installed AS (
                 -- Installed packages matching a vulnerable package by name
@@ -93,12 +92,15 @@ SPDX-License-Identifier: GPL-2.0-only
                 JOIN rhnPackageEVR pe
                   ON pe.id = sp.evr_id
                 UNION ALL
+                -- Installed packages built from a vulnerable Debian source package
                 SELECT v.vulnerable_pkg_id, src.server_id, src.evr
                 FROM vulnerable v
                 JOIN installed_sources src
                   ON src.name = v.name
-                    AND (starts_with(src.cpe, v.cpe) OR starts_with(v.cpe, src.cpe))
-                WHERE v.os_family IN ('DEBIAN', 'UBUNTU')
+                JOIN servers s
+                  ON s.id = src.server_id
+                    AND (starts_with(s.cpe, v.cpe) OR starts_with(v.cpe, s.cpe))
+                WHERE v.os_family = 'DEBIAN'
             )
             SELECT i.server_id,
                 v.cve_name AS name,
