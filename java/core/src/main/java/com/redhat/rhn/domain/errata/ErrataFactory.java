@@ -199,6 +199,27 @@ public class ErrataFactory extends HibernateFactory {
     }
 
     /**
+     * Removes the errata from all its channels, including the channels of its files.
+     * The in-memory Errata.channels is not updated; reload the errata if it is read afterwards.
+     * @param errata the errata to remove from its channels
+     */
+    public static void removeFromAllChannels(Errata errata) {
+        // Make sure pending changes are written first, native Hibernate queries don't flush them (unlike ModeFactory)
+        getSession().flush();
+
+        // Using native query to avoid loading the whole errata collection of every channel
+        getSession().createNativeMutationQuery("DELETE FROM rhnChannelErrata WHERE errata_id = :eid")
+                .setParameter("eid", errata.getId())
+                .executeUpdate();
+
+        for (ErrataFile errataFile : errata.getFiles()) {
+            if (errataFile.getChannels() != null) {
+                errataFile.getChannels().clear();
+            }
+        }
+    }
+
+    /**
      * Takes an errata and adds it to a channel, creating all of the correct ErrataFile* entries.
      * This method does push packages to the appropriate channel. (Appropriate as defined as the
      * channel previously having a package with the same name).

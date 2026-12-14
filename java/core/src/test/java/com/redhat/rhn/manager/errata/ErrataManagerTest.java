@@ -27,6 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -1618,6 +1619,9 @@ public class ErrataManagerTest extends JMockBaseTestCaseWithUser {
         ErrataManager.truncateErrata(src.getErratas(), tgt, user);
 
         assertEquals(src.getErratas(), tgt.getErratas());
+        // errata2 is left without channels, so it is deleted
+        TestUtils.flushAndClearSession();
+        assertNull(ErrataFactory.lookupById(errata2.getId()));
     }
 
     /**

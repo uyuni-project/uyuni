@@ -22,6 +22,7 @@ import com.redhat.rhn.common.db.datasource.DataResult;
 import com.redhat.rhn.domain.channel.Channel;
 import com.redhat.rhn.domain.channel.ChannelFactory;
 import com.redhat.rhn.domain.errata.Errata;
+import com.redhat.rhn.domain.errata.ErrataFactory;
 import com.redhat.rhn.domain.rhnset.RhnSet;
 import com.redhat.rhn.domain.rhnset.RhnSetElement;
 import com.redhat.rhn.domain.user.User;
@@ -133,7 +134,7 @@ public class ChannelAction extends RhnSetAction {
         //Otherwise, add each channel to errata
         //The easiest way to do this is to clear the errata's channels and add back the
         //channels that are in the user's current set
-        errata.clearChannels(); //clear the channels associated with errata.
+        ErrataFactory.removeFromAllChannels(errata); //clear the channels associated with errata.
         //add the channels from the set back to the errata
 
         errata = ErrataManager.addChannelsToErrata(errata, newChannels, user);
