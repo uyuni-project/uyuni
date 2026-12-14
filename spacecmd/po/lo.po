@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 13:26+0100\n"
+"POT-Creation-Date: 2026-12-03 21:39+0100\n"
 "PO-Revision-Date: 2026-08-27 05:53+0000\n"
 "Last-Translator: Bone NI <bounkirdni@gmail.com>\n"
 "Language-Team: Lao <https://l10n.opensuse.org/projects/uyuni/spacecmd/lo/>\n"
@@ -50,91 +50,91 @@ msgstr "activationkey_removegroups: ລຶບກຸ່ມອອກຈາກຄ�
 msgid "usage: activationkey_removegroups KEY <GROUP ...>"
 msgstr "ວິທີໃຊ້: activationkey_removegroups KEY <GROUP ...>"
 
-#: ../src/spacecmd/activationkey.py:224
+#: ../src/spacecmd/activationkey.py:228
 msgid "activationkey_addentitlements: Add entitlements to an activation key"
 msgstr "activationkey_addentitlements: ເພີ່ມສິດການນຳໃຊ້ເຂົ້າໃນຄີການເປີດໃຊ້"
 
-#: ../src/spacecmd/activationkey.py:226
+#: ../src/spacecmd/activationkey.py:230
 msgid "usage: activationkey_addentitlements KEY <ENTITLEMENT ...>"
 msgstr "ວິທີໃຊ້: activationkey_addentitlements KEY <ENTITLEMENT ...>"
 
-#: ../src/spacecmd/activationkey.py:264
+#: ../src/spacecmd/activationkey.py:268
 msgid "activationkey_removeentitlements: Remove entitlements from an activation key"
 msgstr "activationkey_removeentitlements: ລຶບສິດການນຳໃຊ້ອອກຈາກຄີການເປີດໃຊ້"
 
-#: ../src/spacecmd/activationkey.py:268
+#: ../src/spacecmd/activationkey.py:272
 msgid "usage: activationkey_removeentitlements KEY <ENTITLEMENT ...>"
 msgstr "ວິທີໃຊ້: activationkey_removeentitlements KEY <ENTITLEMENT ...>"
 
-#: ../src/spacecmd/activationkey.py:308
+#: ../src/spacecmd/activationkey.py:312
 msgid "activationkey_addchildchannels: Add child channels to an activation key"
 msgstr "activationkey_addchildchannels: ເພີ່ມຊ່ອງທາງລູກເຂົ້າໃນຄີການເປີດໃຊ້"
 
-#: ../src/spacecmd/activationkey.py:312
+#: ../src/spacecmd/activationkey.py:316
 msgid "usage: activationkey_addchildchannels KEY <CHANNEL ...>"
 msgstr "ວິທີໃຊ້: activationkey_addchildchannels KEY <CHANNEL ...>"
 
-#: ../src/spacecmd/activationkey.py:365
+#: ../src/spacecmd/activationkey.py:369
 msgid "activationkey_removechildchannels: Remove child channels from an activation key"
 msgstr "activationkey_removechildchannels: ລຶບຊ່ອງທາງລູກອອກຈາກຄີການເປີດໃຊ້"
 
-#: ../src/spacecmd/activationkey.py:369
+#: ../src/spacecmd/activationkey.py:373
 msgid "usage: activationkey_removechildchannels KEY <CHANNEL ...>"
 msgstr "ວິທີໃຊ້: activationkey_removechildchannels KEY <CHANNEL ...>"
 
-#: ../src/spacecmd/activationkey.py:408
+#: ../src/spacecmd/activationkey.py:412
 msgid "activationkey_listchildchannels: List the child channels for an activation key"
 msgstr "activationkey_listchildchannels: ສະແດງລາຍຊື່ຊ່ອງທາງລູກສຳລັບຄີການເປີດໃຊ້"
 
-#: ../src/spacecmd/activationkey.py:412
+#: ../src/spacecmd/activationkey.py:416
 msgid "usage: activationkey_listchildchannels KEY"
 msgstr "ວິທີໃຊ້: activationkey_listchildchannels KEY"
 
-#: ../src/spacecmd/activationkey.py:445
+#: ../src/spacecmd/activationkey.py:449
 msgid "activationkey_listbasechannel: List the base channels for an activation key"
 msgstr "activationkey_listbasechannel: ສະແດງລາຍຊື່ຊ່ອງທາງຫຼັກສຳລັບຄີການເປີດໃຊ້"
 
-#: ../src/spacecmd/activationkey.py:449
+#: ../src/spacecmd/activationkey.py:453
 msgid "usage: activationkey_listbasechannel KEY"
 msgstr "ວິທີໃຊ້: activationkey_listbasechannel KEY"
 
-#: ../src/spacecmd/activationkey.py:479
+#: ../src/spacecmd/activationkey.py:483
 msgid "activationkey_listgroups: List the groups for an activation key"
 msgstr "activationkey_listgroups: ສະແດງລາຍຊື່ກຸ່ມສຳລັບຄີການເປີດໃຊ້"
 
-#: ../src/spacecmd/activationkey.py:480
+#: ../src/spacecmd/activationkey.py:484
 msgid "usage: activationkey_listgroups KEY"
 msgstr "ວິທີໃຊ້: activationkey_listgroups KEY"
 
-#: ../src/spacecmd/activationkey.py:514
+#: ../src/spacecmd/activationkey.py:518
 msgid "activationkey_listentitlements: List the entitlements for an activation key"
 msgstr "activationkey_listentitlements: ສະແດງລາຍຊື່ສິດການນຳໃຊ້ສຳລັບຄີການເປີດໃຊ້"
 
-#: ../src/spacecmd/activationkey.py:518
+#: ../src/spacecmd/activationkey.py:522
 msgid "usage: activationkey_listentitlements KEY"
 msgstr "ວິທີໃຊ້: activationkey_listentitlements KEY"
 
-#: ../src/spacecmd/activationkey.py:549
+#: ../src/spacecmd/activationkey.py:553
 msgid "activationkey_listpackages: List the packages for an activation key"
 msgstr "activationkey_listpackages: ສະແດງລາຍຊື່ແພັກເກດສຳລັບຄີການເປີດໃຊ້"
 
-#: ../src/spacecmd/activationkey.py:550
+#: ../src/spacecmd/activationkey.py:554
 msgid "usage: activationkey_listpackages KEY"
 msgstr "ວິທີໃຊ້: activationkey_listpackages KEY"
 
-#: ../src/spacecmd/activationkey.py:589
+#: ../src/spacecmd/activationkey.py:593
 msgid "activationkey_listconfigchannels: List the configuration channels for an activation key"
 msgstr "activationkey_listconfigchannels: ສະແດງລາຍຊື່ຊ່ອງທາງການກຳນົດຄ່າສຳລັບຄີການເປີດໃຊ້"
 
-#: ../src/spacecmd/activationkey.py:593
+#: ../src/spacecmd/activationkey.py:597
 msgid "usage: activationkey_listconfigchannels KEY"
 msgstr "ວິທີໃຊ້: activationkey_listconfigchannels KEY"
 
-#: ../src/spacecmd/activationkey.py:628
+#: ../src/spacecmd/activationkey.py:632
 msgid "activationkey_addconfigchannels: Add config channels to an activation key"
 msgstr "activationkey_addconfigchannels: ເພີ່ມຊ່ອງທາງການກຳນົດຄ່າເຂົ້າໃນຄີການເປີດໃຊ້"
 
-#: ../src/spacecmd/activationkey.py:632
+#: ../src/spacecmd/activationkey.py:636
 msgid ""
 "usage: activationkey_addconfigchannels KEY <CHANNEL ...> [options])\n"
 "\n"
@@ -148,31 +148,31 @@ msgstr ""
 "  -t ເພີ່ມຊ່ອງທາງໄວ້ເທິງສຸດຂອງລາຍການ\n"
 "  -b ເພີ່ມຊ່ອງທາງໄວ້ລຸ່ມສຸດຂອງລາຍການ"
 
-#: ../src/spacecmd/activationkey.py:689
+#: ../src/spacecmd/activationkey.py:693
 msgid "activationkey_removeconfigchannels: Remove config channels from an activation key"
 msgstr "activationkey_removeconfigchannels: ລຶບຊ່ອງທາງການກຳນົດຄ່າອອກຈາກຄີການເປີດໃຊ້"
 
-#: ../src/spacecmd/activationkey.py:693
+#: ../src/spacecmd/activationkey.py:697
 msgid "usage: activationkey_removeconfigchannels KEY <CHANNEL ...>"
 msgstr "ວິທີໃຊ້: activationkey_removeconfigchannels KEY <CHANNEL ...>"
 
-#: ../src/spacecmd/activationkey.py:736
+#: ../src/spacecmd/activationkey.py:740
 msgid "activationkey_setconfigchannelorder: Set the ranked order of configuration channels"
 msgstr "activationkey_setconfigchannelorder: ຈັດລຳດັບຄວາມສຳຄັນຂອງຊ່ອງທາງການກຳນົດຄ່າ"
 
-#: ../src/spacecmd/activationkey.py:740
+#: ../src/spacecmd/activationkey.py:744
 msgid "usage: activationkey_setconfigchannelorder KEY"
 msgstr "ວິທີໃຊ້: activationkey_setconfigchannelorder KEY"
 
-#: ../src/spacecmd/activationkey.py:769
+#: ../src/spacecmd/activationkey.py:773
 msgid "New Configuration Channels:"
 msgstr "ຊ່ອງທາງການກຳນົດຄ່າໃໝ່:"
 
-#: ../src/spacecmd/activationkey.py:783
+#: ../src/spacecmd/activationkey.py:787
 msgid "activationkey_create: Create an activation key"
 msgstr "activationkey_create: ສ້າງຄີການເປີດໃຊ້"
 
-#: ../src/spacecmd/activationkey.py:784
+#: ../src/spacecmd/activationkey.py:788
 msgid ""
 "usage: activationkey_create [options])\n"
 "\n"
@@ -192,133 +192,133 @@ msgstr ""
 "  -u ກຳນົດຄີເປັນຄ່າເລີ່ມຕົ້ນສາກົນ\n"
 "  -e [enterprise_entitled,virtualization_host]"
 
-#: ../src/spacecmd/activationkey.py:805
+#: ../src/spacecmd/activationkey.py:809
 msgid "Name (blank to autogenerate):"
 msgstr "ຊື່ (ປະວ່າງໄວ້ເພື່ອສ້າງໂດຍອັດຕະໂນມັດ):"
 
-#: ../src/spacecmd/activationkey.py:806
+#: ../src/spacecmd/activationkey.py:810
 msgid "Description [None]:"
 msgstr "ຄຳອະທິບາຍ [ບໍ່ມີ]:"
 
-#: ../src/spacecmd/activationkey.py:809 ../src/spacecmd/distribution.py:101
+#: ../src/spacecmd/activationkey.py:813 ../src/spacecmd/distribution.py:101
 #: ../src/spacecmd/softwarechannel.py:993
 msgid "Base Channels"
 msgstr "ຊ່ອງທາງຫຼັກ"
 
-#: ../src/spacecmd/activationkey.py:814
+#: ../src/spacecmd/activationkey.py:818
 msgid "Base Channel (blank for default):"
 msgstr "ຊ່ອງທາງຫຼັກ (ປະວ່າງໄວ້ສຳລັບຄ່າເລີ່ມຕົ້ນ):"
 
-#: ../src/spacecmd/activationkey.py:822
+#: ../src/spacecmd/activationkey.py:826
 #, python-format
 msgid "%s Entitlement [y/N]:"
 msgstr "%s ສິດການນຳໃຊ້ [y/N]:"
 
-#: ../src/spacecmd/activationkey.py:826
+#: ../src/spacecmd/activationkey.py:830
 msgid "Universal Default [y/N]:"
 msgstr "ຄ່າເລີ່ມຕົ້ນສາກົນ [y/N]:"
 
-#: ../src/spacecmd/activationkey.py:855
+#: ../src/spacecmd/activationkey.py:859
 #, python-format
 msgid "Created activation key %s"
 msgstr "ສ້າງຄີການເປີດໃຊ້ %s ສຳເລັດແລ້ວ"
 
-#: ../src/spacecmd/activationkey.py:864
+#: ../src/spacecmd/activationkey.py:868
 msgid "activationkey_delete: Delete an activation key"
 msgstr "activationkey_delete: ລຶບຄີການເປີດໃຊ້"
 
-#: ../src/spacecmd/activationkey.py:865
+#: ../src/spacecmd/activationkey.py:869
 msgid "usage: activationkey_delete KEY"
 msgstr "ວິທີໃຊ້: activationkey_delete KEY"
 
-#: ../src/spacecmd/activationkey.py:888 ../src/spacecmd/cryptokey.py:190
+#: ../src/spacecmd/activationkey.py:892 ../src/spacecmd/cryptokey.py:190
 #: ../src/spacecmd/cryptokey.py:252 ../src/spacecmd/custominfo.py:100
 #, python-format
 msgid "No keys matched argument %s"
 msgstr "ບໍ່ມີຄີໃດກົງກັບ %s"
 
-#: ../src/spacecmd/activationkey.py:894
+#: ../src/spacecmd/activationkey.py:898
 msgid "Delete activation key(s) [y/N]:"
 msgstr "ລຶບຄີການເປີດໃຊ້ [y/N]:"
 
-#: ../src/spacecmd/activationkey.py:909
+#: ../src/spacecmd/activationkey.py:913
 msgid "activationkey_list: List all activation keys"
 msgstr "activationkey_list: ສະແດງຄີການເປີດໃຊ້ທັງໝົດ"
 
-#: ../src/spacecmd/activationkey.py:910
+#: ../src/spacecmd/activationkey.py:914
 msgid "usage: activationkey_list"
 msgstr "ວິທີໃຊ້: activationkey_list"
 
-#: ../src/spacecmd/activationkey.py:935
+#: ../src/spacecmd/activationkey.py:939
 msgid "activationkey_listsystems: List systems registered with a key"
 msgstr "activationkey_listsystems: ສະແດງລາຍຊື່ລະບົບທີ່ລົງທະບຽນດ້ວຍຄີ"
 
-#: ../src/spacecmd/activationkey.py:936
+#: ../src/spacecmd/activationkey.py:940
 msgid "usage: activationkey_listsystems KEY"
 msgstr "ວິທີໃຊ້: activationkey_listsystems KEY"
 
-#: ../src/spacecmd/activationkey.py:958 ../src/spacecmd/activationkey.py:1008
+#: ../src/spacecmd/activationkey.py:962 ../src/spacecmd/activationkey.py:1012
 #, python-format
 msgid "%s is not a valid activation key"
 msgstr "%s ບໍ່ແມ່ນຄີການເປີດໃຊ້ທີ່ຖືກຕ້ອງ"
 
-#: ../src/spacecmd/activationkey.py:973
+#: ../src/spacecmd/activationkey.py:977
 msgid "activationkey_details: Show the details of an activation key"
 msgstr "activationkey_details: ສະແດງລາຍລະອຽດຂອງຄີການເປີດໃຊ້"
 
-#: ../src/spacecmd/activationkey.py:974
+#: ../src/spacecmd/activationkey.py:978
 msgid "usage: activationkey_details KEY ..."
 msgstr "ວິທີໃຊ້: activationkey_details KEY ..."
 
-#: ../src/spacecmd/activationkey.py:1020
+#: ../src/spacecmd/activationkey.py:1024
 #, python-format
 msgid "Key:                    %s"
 msgstr "ຄີ:                    %s"
 
-#: ../src/spacecmd/activationkey.py:1021
+#: ../src/spacecmd/activationkey.py:1025
 #, python-format
 msgid "Description:            %s"
 msgstr "ຄຳອະທິບາຍ:            %s"
 
-#: ../src/spacecmd/activationkey.py:1023
+#: ../src/spacecmd/activationkey.py:1027
 #, python-format
 msgid "Universal Default:      %s"
 msgstr "ຄ່າເລີ່ມຕົ້ນສາກົນ:      %s"
 
-#: ../src/spacecmd/activationkey.py:1025
+#: ../src/spacecmd/activationkey.py:1029
 #, python-format
 msgid "Usage Limit:            %s"
 msgstr "ຈຳກັດການນຳໃຊ້:            %s"
 
-#: ../src/spacecmd/activationkey.py:1026
+#: ../src/spacecmd/activationkey.py:1030
 #, python-format
 msgid "Deploy Config Channels: %s"
 msgstr "ນຳໃຊ້ຊ່ອງທາງການກຳນົດຄ່າ: %s"
 
-#: ../src/spacecmd/activationkey.py:1029
+#: ../src/spacecmd/activationkey.py:1033
 #, python-format
 msgid "Contact Method:         %s"
 msgstr "ວິທີການຕິດຕໍ່:         %s"
 
-#: ../src/spacecmd/activationkey.py:1033 ../src/spacecmd/kickstart.py:470
+#: ../src/spacecmd/activationkey.py:1037 ../src/spacecmd/kickstart.py:470
 #: ../src/spacecmd/system.py:3105
 msgid "Software Channels"
 msgstr "ຊ່ອງທາງຊອບແວ (Software Channels)"
 
-#: ../src/spacecmd/activationkey.py:1042 ../src/spacecmd/configchannel.py:864
+#: ../src/spacecmd/activationkey.py:1046 ../src/spacecmd/configchannel.py:864
 #: ../src/spacecmd/configchannel.py:982 ../src/spacecmd/system.py:3115
 msgid "Configuration Channels"
 msgstr "ຊ່ອງທາງການກຳນົດຄ່າ"
 
-#: ../src/spacecmd/activationkey.py:1048 ../src/spacecmd/system.py:3120
+#: ../src/spacecmd/activationkey.py:1052 ../src/spacecmd/system.py:3120
 msgid "Entitlements"
 msgstr "ສິດການນຳໃຊ້"
 
-#: ../src/spacecmd/activationkey.py:1053 ../src/spacecmd/system.py:3126
+#: ../src/spacecmd/activationkey.py:1057 ../src/spacecmd/system.py:3126
 msgid "System Groups"
 msgstr "ກຸ່ມລະບົບ"
 
-#: ../src/spacecmd/activationkey.py:1058 ../src/spacecmd/package.py:249
+#: ../src/spacecmd/activationkey.py:1062 ../src/spacecmd/package.py:249
 #: ../src/spacecmd/softwarechannel.py:1513
 #: ../src/spacecmd/softwarechannel.py:1626
 #: ../src/spacecmd/softwarechannel.py:1718
@@ -326,60 +326,60 @@ msgstr "ກຸ່ມລະບົບ"
 msgid "Packages"
 msgstr "ແພັກເກດ"
 
-#: ../src/spacecmd/activationkey.py:1081
+#: ../src/spacecmd/activationkey.py:1085
 msgid "activationkey_enableconfigdeployment: Enable config channel deployment"
 msgstr "activationkey_enableconfigdeployment: ເປີດໃຊ້ການຕິດຕັ້ງຊ່ອງທາງການກຳນົດຄ່າ"
 
-#: ../src/spacecmd/activationkey.py:1083
+#: ../src/spacecmd/activationkey.py:1087
 msgid "usage: activationkey_enableconfigdeployment KEY"
 msgstr "ວິທີໃຊ້: activationkey_enableconfigdeployment KEY"
 
-#: ../src/spacecmd/activationkey.py:1114
+#: ../src/spacecmd/activationkey.py:1118
 msgid "activationkey_disableconfigdeployment: Disable config channel deployment"
 msgstr "activationkey_disableconfigdeployment: ປິດການຕິດຕັ້ງຊ່ອງທາງການກຳນົດຄ່າ"
 
-#: ../src/spacecmd/activationkey.py:1118
+#: ../src/spacecmd/activationkey.py:1122
 msgid "usage: activationkey_disableconfigdeployment KEY"
 msgstr "ວິທີໃຊ້: activationkey_disableconfigdeployment KEY"
 
-#: ../src/spacecmd/activationkey.py:1149
+#: ../src/spacecmd/activationkey.py:1153
 msgid "activationkey_setbasechannel: Set the base channel of an activation key"
 msgstr "activationkey_setbasechannel: ກຳນົດຊ່ອງທາງຫຼັກຂອງຄີການເປີດໃຊ້"
 
-#: ../src/spacecmd/activationkey.py:1153
+#: ../src/spacecmd/activationkey.py:1157
 msgid "usage: activationkey_setbasechannel KEY CHANNEL"
 msgstr "ວິທີໃຊ້: activationkey_setbasechannel KEY CHANNEL"
 
-#: ../src/spacecmd/activationkey.py:1206
+#: ../src/spacecmd/activationkey.py:1210
 msgid "activationkey_setusagelimit: Set the usage limit of an activation key, can be a number or \"unlimited\""
 msgstr "activationkey_setusagelimit: ກຳນົດການຈຳກັດການນຳໃຊ້ຂອງຄີການເປີດໃຊ້, ສາມາດເປັນຕົວເລກ ຫຼື \"unlimited\""
 
-#: ../src/spacecmd/activationkey.py:1210
+#: ../src/spacecmd/activationkey.py:1214
 msgid "usage: activationkey_setusagelimit KEY <usage limit>"
 msgstr "ວິທີໃຊ້: activationkey_setusagelimit KEY <usage limit>"
 
-#: ../src/spacecmd/activationkey.py:1211
+#: ../src/spacecmd/activationkey.py:1215
 msgid "usage: activationkey_setusagelimit KEY unlimited "
 msgstr "ວິທີໃຊ້: activationkey_setusagelimit KEY unlimited "
 
-#: ../src/spacecmd/activationkey.py:1246
+#: ../src/spacecmd/activationkey.py:1250
 #, python-format
 msgid "Couldn't convert argument %s to an integer"
 msgstr "ບໍ່ສາມາດປ່ຽນ %s ເປັນຕົວເລກຈຳນວນຖ້ວນ"
 
-#: ../src/spacecmd/activationkey.py:1269
+#: ../src/spacecmd/activationkey.py:1273
 msgid "activationkey_setuniversaldefault: Set this key as the universal default"
 msgstr "activationkey_setuniversaldefault: ກຳນົດຄີນີ້ເປັນຄ່າເລີ່ມຕົ້ນສາກົນ"
 
-#: ../src/spacecmd/activationkey.py:1273
+#: ../src/spacecmd/activationkey.py:1277
 msgid "usage: activationkey_setuniversaldefault KEY"
 msgstr "ວິທີໃຊ້: activationkey_setuniversaldefault KEY"
 
-#: ../src/spacecmd/activationkey.py:1316
+#: ../src/spacecmd/activationkey.py:1320
 msgid "activationkey_export: Export activation key(s) to JSON format file"
 msgstr "activationkey_export: ສົ່ງອອກຄີການເປີດໃຊ້ເປັນໄຟລ໌ JSON"
 
-#: ../src/spacecmd/activationkey.py:1317
+#: ../src/spacecmd/activationkey.py:1321
 msgid ""
 "usage: activationkey_export [options] [<KEY> ...])\n"
 "\n"
@@ -401,71 +401,72 @@ msgstr ""
 
 #. Get the key details
 #. pylint: disable-next=consider-using-f-string
-#: ../src/spacecmd/activationkey.py:1334
+#: ../src/spacecmd/activationkey.py:1338
 #, python-format
 msgid "Getting activation key details for %s"
 msgstr "ກຳລັງດຶງລາຍລະອຽດຄີການເປີດໃຊ້ສຳລັບ %s"
 
-#: ../src/spacecmd/activationkey.py:1393
+#: ../src/spacecmd/activationkey.py:1397
 #, python-format
 msgid "Exporting ALL activation keys to %s"
 msgstr "ກຳລັງສົ່ງອອກຄີການເປີດໃຊ້ທັງໝົດໄປຍັງ %s"
 
-#: ../src/spacecmd/activationkey.py:1405
+#: ../src/spacecmd/activationkey.py:1409
 msgid "Invalid activation key passed"
 msgstr "ຄີການເປີດໃຊ້ທີ່ສົ່ງມາບໍ່ຖືກຕ້ອງ"
 
-#: ../src/spacecmd/activationkey.py:1421
+#: ../src/spacecmd/activationkey.py:1425
 #, python-format
 msgid "Exporting key %s to %s"
 msgstr "ກຳລັງສົ່ງອອກຄີ %s ໄປຍັງ %s"
 
-#: ../src/spacecmd/activationkey.py:1431
+#: ../src/spacecmd/activationkey.py:1435
 #, python-format
 msgid "File %s exists, confirm overwrite file? (y/n)"
 msgstr "ໄຟລ໌ %s ມີຢູ່ແລ້ວ, ຢືນຢັນການຂຽນທັບ? (y/n)"
 
-#: ../src/spacecmd/activationkey.py:1436
+#: ../src/spacecmd/activationkey.py:1440
+#, python-brace-format
 msgid "Failed to save exported keys to file: {}"
 msgstr "ບັນທຶກຄີທີ່ສົ່ງອອກລົງໄຟລ໌ບໍ່ສຳເລັດ: {}"
 
-#: ../src/spacecmd/activationkey.py:1446
+#: ../src/spacecmd/activationkey.py:1450
 msgid "activationkey_import: import activation key(s) from JSON file(s)"
 msgstr "activationkey_import: ນຳເຂົ້າຄີການເປີດໃຊ້ຈາກໄຟລ໌ JSON"
 
-#: ../src/spacecmd/activationkey.py:1447
+#: ../src/spacecmd/activationkey.py:1451
 msgid "usage: activationkey_import <JSONFILE ...>"
 msgstr "ວິທີໃຊ້: activationkey_import <JSONFILE ...>"
 
-#: ../src/spacecmd/activationkey.py:1457
+#: ../src/spacecmd/activationkey.py:1461
 msgid "No filename passed"
 msgstr "ບໍ່ມີການສົ່ງຊື່ໄຟລ໌ມາ"
 
-#: ../src/spacecmd/activationkey.py:1467
+#: ../src/spacecmd/activationkey.py:1471
 #, python-format
 msgid "Could not read json data from %s"
 msgstr "ບໍ່ສາມາດອ່ານຂໍ້ມູນ json ຈາກ %s"
 
-#: ../src/spacecmd/activationkey.py:1472 ../src/spacecmd/activationkey.py:1520
+#: ../src/spacecmd/activationkey.py:1476 ../src/spacecmd/activationkey.py:1524
 #, python-format
 msgid "Failed to import key %s"
 msgstr "ນຳເຂົ້າຄີ %s ບໍ່ສຳເລັດ"
 
-#: ../src/spacecmd/activationkey.py:1486
+#: ../src/spacecmd/activationkey.py:1490
 #, python-format
 msgid "%s already exists! Skipping!"
 msgstr "%s ມີຢູ່ແລ້ວ! ກຳລັງຂ້າມ!"
 
-#: ../src/spacecmd/activationkey.py:1544
+#: ../src/spacecmd/activationkey.py:1548
 #, python-format
 msgid "System group %s doesn't exist, creating"
 msgstr "ກຸ່ມລະບົບ %s ບໍ່ມີຢູ່, ກຳລັງສ້າງໃໝ່"
 
-#: ../src/spacecmd/activationkey.py:1566
+#: ../src/spacecmd/activationkey.py:1570
 msgid "activationkey_clone: Clone an activation key"
 msgstr "activationkey_clone: ສຳເນົາຄີການເປີດໃຊ້"
 
-#: ../src/spacecmd/activationkey.py:1567
+#: ../src/spacecmd/activationkey.py:1571
 msgid ""
 "usage examples:\n"
 "                 activationkey_clone foo_key -c bar_key\n"
@@ -492,119 +493,119 @@ msgstr ""
 "                   ຄຳອະທິບາຍ, ປ້າຍຊື່ຊ່ອງທາງຫຼັກ, ປ້າຍຊື່ຊ່ອງທາງລູກ,\n"
 "                   ແລະ ຊື່ຊ່ອງທາງການກຳນົດຄ່າ"
 
-#: ../src/spacecmd/activationkey.py:1595 ../src/spacecmd/kickstart.py:507
+#: ../src/spacecmd/activationkey.py:1599 ../src/spacecmd/kickstart.py:507
 #: ../src/spacecmd/system.py:3100
 msgid "Activation Keys"
 msgstr "ຄີການເປີດໃຊ້"
 
-#: ../src/spacecmd/activationkey.py:1601
+#: ../src/spacecmd/activationkey.py:1605
 #, python-format
 msgid "Key to clone: %s"
 msgstr "ຄີທີ່ຈະສຳເນົາ: %s"
 
-#: ../src/spacecmd/activationkey.py:1605
+#: ../src/spacecmd/activationkey.py:1609
 msgid "Original Key:"
 msgstr "ຄີຕົ້ນສະບັບ:"
 
-#: ../src/spacecmd/activationkey.py:1607
+#: ../src/spacecmd/activationkey.py:1611
 msgid "Cloned Key:"
 msgstr "ຄີທີ່ສຳເນົາມາ:"
 
-#: ../src/spacecmd/activationkey.py:1610 ../src/spacecmd/configchannel.py:1549
+#: ../src/spacecmd/activationkey.py:1614 ../src/spacecmd/configchannel.py:1549
 msgid "Error - must specify either -c or -x options!"
 msgstr "ຂໍ້ຜິດພາດ - ຕ້ອງລະບຸຕົວເລືອກ -c ຫຼື -x!"
 
-#: ../src/spacecmd/activationkey.py:1615
+#: ../src/spacecmd/activationkey.py:1619
 #, python-format
 msgid "Key %s already exists"
 msgstr "ຄີ %s ມີຢູ່ແລ້ວ"
 
-#: ../src/spacecmd/activationkey.py:1619
+#: ../src/spacecmd/activationkey.py:1623
 msgid "Error no activationkey to clone passed!"
 msgstr "ຂໍ້ຜິດພາດ ບໍ່ມີຄີການເປີດໃຊ້ທີ່ຈະສຳເນົາຖືກສົ່ງມາ!"
 
-#: ../src/spacecmd/activationkey.py:1685
+#: ../src/spacecmd/activationkey.py:1689
 #, python-format
 msgid "Found child channel %s key %s, %s"
 msgstr "ພົບຊ່ອງທາງລູກ %s ຄີ %s, %s"
 
-#: ../src/spacecmd/activationkey.py:1687
+#: ../src/spacecmd/activationkey.py:1691
 msgid " does not exist, skipping!"
 msgstr " ບໍ່ມີຢູ່, ກຳລັງຂ້າມ!"
 
-#: ../src/spacecmd/activationkey.py:1700
+#: ../src/spacecmd/activationkey.py:1704
 #, python-format
 msgid "Regex-replacement results in new base-channel %s which does not exist!"
 msgstr "ການແທນທີ່ດ້ວຍ Regex ເຮັດໃຫ້ເກີດຊ່ອງທາງຫຼັກໃໝ່ %s ທີ່ບໍ່ມີຢູ່!"
 
-#: ../src/spacecmd/activationkey.py:1723
+#: ../src/spacecmd/activationkey.py:1727
 #, python-format
 msgid "Found config channel %s for key %s, %s "
 msgstr "ພົບຊ່ອງທາງການກຳນົດຄ່າ %s ສຳລັບຄີ %s, %s "
 
-#: ../src/spacecmd/activationkey.py:1725
+#: ../src/spacecmd/activationkey.py:1729
 msgid "does not exist, skipping!"
 msgstr "ບໍ່ມີຢູ່, ກຳລັງຂ້າມ!"
 
-#: ../src/spacecmd/activationkey.py:1748
+#: ../src/spacecmd/activationkey.py:1752
 #, python-format
 msgid "Cloning key %s as %s"
 msgstr "ກຳລັງສຳເນົາຄີ %s ເປັນ %s"
 
-#: ../src/spacecmd/activationkey.py:1752 ../src/spacecmd/configchannel.py:1614
+#: ../src/spacecmd/activationkey.py:1756 ../src/spacecmd/configchannel.py:1614
 #, python-format
 msgid "Failed to clone %s to %s"
 msgstr "ສຳເນົາ %s ໄປ %s ບໍ່ສຳເລັດ"
 
-#: ../src/spacecmd/activationkey.py:1770
+#: ../src/spacecmd/activationkey.py:1774
 msgid "no activationkey label given"
 msgstr "ບໍ່ມີການໃຫ້ປ້າຍຊື່ຄີການເປີດໃຊ້"
 
-#: ../src/spacecmd/activationkey.py:1773
+#: ../src/spacecmd/activationkey.py:1777
 msgid "invalid activationkey label "
 msgstr "ປ້າຍຊື່ຄີການເປີດໃຊ້ບໍ່ຖືກຕ້ອງ "
 
-#: ../src/spacecmd/activationkey.py:1791
+#: ../src/spacecmd/activationkey.py:1795
 msgid "activationkey_diff: Diff activation keys"
 msgstr "activationkey_diff: ປຽບທຽບຄວາມແຕກຕ່າງຂອງຄີການເປີດໃຊ້"
 
-#: ../src/spacecmd/activationkey.py:1793
+#: ../src/spacecmd/activationkey.py:1797
 msgid "usage: activationkey_diff SOURCE_KEY TARGET_KEY"
 msgstr "ວິທີໃຊ້: activationkey_diff SOURCE_KEY TARGET_KEY"
 
-#: ../src/spacecmd/activationkey.py:1847
+#: ../src/spacecmd/activationkey.py:1851
 msgid "activationkey_disable: Disable an activation key"
 msgstr "activationkey_disable: ປິດການໃຊ້ງານຄີການເປີດໃຊ້"
 
-#: ../src/spacecmd/activationkey.py:1849
+#: ../src/spacecmd/activationkey.py:1853
 msgid "usage: activationkey_disable KEY [KEY ...]"
 msgstr "ວິທີໃຊ້: activationkey_disable KEY [KEY ...]"
 
-#: ../src/spacecmd/activationkey.py:1885
+#: ../src/spacecmd/activationkey.py:1889
 msgid "activationkey_enable: Enable an activation key"
 msgstr "activationkey_enable: ເປີດການໃຊ້ງານຄີການເປີດໃຊ້"
 
-#: ../src/spacecmd/activationkey.py:1887
+#: ../src/spacecmd/activationkey.py:1891
 msgid "usage: activationkey_enable KEY [KEY ...]"
 msgstr "ວິທີໃຊ້: activationkey_enable KEY [KEY ...]"
 
-#: ../src/spacecmd/activationkey.py:1923
+#: ../src/spacecmd/activationkey.py:1927
 msgid "activationkey_setdescription: Set the activation key description"
 msgstr "activationkey_setdescription: ກຳນົດຄຳອະທິບາຍຂອງຄີການເປີດໃຊ້"
 
-#: ../src/spacecmd/activationkey.py:1925
+#: ../src/spacecmd/activationkey.py:1929
 msgid "usage: activationkey_setdescription KEY DESCRIPTION"
 msgstr "ວິທີໃຊ້: activationkey_setdescription KEY DESCRIPTION"
 
-#: ../src/spacecmd/activationkey.py:1963
+#: ../src/spacecmd/activationkey.py:1967
 msgid "activationkey_setcontactmethod: Set the contact method to use for systems registered with this key."
 msgstr "activationkey_setcontactmethod: ກຳນົດວິທີການຕິດຕໍ່ເພື່ອໃຊ້ສຳລັບລະບົບທີ່ລົງທະບຽນດ້ວຍຄີນີ້."
 
-#: ../src/spacecmd/activationkey.py:1967 ../src/spacecmd/system.py:4565
+#: ../src/spacecmd/activationkey.py:1971 ../src/spacecmd/system.py:4565
 msgid "Available contact methods: "
 msgstr "ວິທີການຕິດຕໍ່ທີ່ມີໃຫ້ໃຊ້: "
 
-#: ../src/spacecmd/activationkey.py:1968
+#: ../src/spacecmd/activationkey.py:1972
 msgid "usage: activationkey_setcontactmethod KEY CONTACT_METHOD"
 msgstr "ວິທີໃຊ້: activationkey_setcontactmethod KEY CONTACT_METHOD"
 
@@ -1226,6 +1227,7 @@ msgid "Exporting cc %s to %s"
 msgstr "ກຳລັງສົ່ງອອກ cc %s ໄປຍັງ %s"
 
 #: ../src/spacecmd/configchannel.py:1352
+#, python-brace-format
 msgid "File '{}' exists, confirm overwrite file? (y/n)"
 msgstr "ໄຟລ໌ '{}' ມີຢູ່ແລ້ວ, ຢືນຢັນການຂຽນທັບ? (y/n)"
 
@@ -1528,6 +1530,7 @@ msgid "usage: custominfo_details KEY ..."
 msgstr "ວິທີໃຊ້: custominfo_details KEY ..."
 
 #: ../src/spacecmd/custominfo.py:167
+#, python-brace-format
 msgid "No keys matched argument '{}'."
 msgstr "ບໍ່ມີຄີໃດກົງກັບ '{}'."
 
@@ -3531,6 +3534,7 @@ msgstr "ບໍ່ພົບອົງກອນທີ່ຊື່ %s"
 #: ../src/spacecmd/org.py:229 ../src/spacecmd/org.py:264
 #: ../src/spacecmd/org.py:300 ../src/spacecmd/org.py:338
 #: ../src/spacecmd/org.py:460 ../src/spacecmd/org.py:497
+#, python-brace-format
 msgid "Organisation '{}' was not found"
 msgstr "ບໍ່ພົບອົງກອນ '{}'"
 
@@ -3560,6 +3564,7 @@ msgid "No trust organisation found for the name %s"
 msgstr "ບໍ່ພົບອົງກອນທີ່ເຊື່ອຖືໄດ້ສຳລັບຊື່ %s"
 
 #: ../src/spacecmd/org.py:304 ../src/spacecmd/org.py:342
+#, python-brace-format
 msgid "Organisation '{}' to trust for, was not found"
 msgstr "ບໍ່ພົບອົງກອນ '{}' ທີ່ຈະສ້າງຄວາມເຊື່ອຖື"
 
@@ -3593,6 +3598,7 @@ msgid "No trusted organisation found for the name %s"
 msgstr "ບໍ່ພົບອົງກອນທີ່ເຊື່ອຖືໄດ້ສຳລັບຊື່ %s"
 
 #: ../src/spacecmd/org.py:388
+#, python-brace-format
 msgid "Trusted organisation '{}' was not found"
 msgstr "ບໍ່ພົບອົງກອນທີ່ເຊື່ອຖືໄດ້ '{}'"
 
@@ -3919,7 +3925,7 @@ msgid "proxy_container_config: create a proxy system and return its configuratio
 msgstr "proxy_container_config: ສ້າງລະບົບພຣັອກຊີ ແລະ ສົ່ງຄືນໄຟລ໌ການຕັ້ງຄ່າຂອງມັນ"
 
 #: ../src/spacecmd/proxy.py:46
-#, fuzzy, python-format
+#, fuzzy
 #| msgid ""
 #| "usage: proxy_container_config [options] PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL ROOT_CA CRT KEY\n"
 #| "\n"
@@ -3986,7 +3992,7 @@ msgid "proxy_container_config_nossl: create a proxy system and return its config
 msgstr "proxy_container_config_nossl: ສ້າງລະບົບພຣັອກຊີ ແລະ ສົ່ງຄືນໄຟລ໌ການຕັ້ງຄ່າໂດຍບໍ່ໃຊ້ໃບຢັ້ງຢືນ SSL"
 
 #: ../src/spacecmd/proxy.py:119
-#, fuzzy, python-format
+#, fuzzy
 #| msgid ""
 #| "usage: proxy_container_config_nossl [options] PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL\n"
 #| "\n"
@@ -4035,7 +4041,6 @@ msgid "proxy_container_config_generate_cert: create a proxy system and return it
 msgstr "proxy_container_config_generate_cert: ສ້າງລະບົບພຣັອກຊີ ແລະ ສົ່ງຄືນໄຟລ໌ການຕັ້ງຄ່າຂອງມັນ"
 
 #: ../src/spacecmd/proxy.py:174
-#, python-format
 msgid ""
 "usage: proxy_container_config_generate_cert PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL\n"
 "\n"
@@ -4112,6 +4117,7 @@ msgid "Repository SSL Client Key:         %s"
 msgstr "SSL Client Key ຂອງຄັງເກັບ:         %s"
 
 #: ../src/spacecmd/repo.py:116
+#, python-brace-format
 msgid "No repositories found for '{}' query"
 msgstr "ບໍ່ພົບຄັງເກັບສຳລັບຄຳຄົ້ນຫາ '{}'"
 
@@ -4317,6 +4323,7 @@ msgid "%s  # Systems"
 msgstr "%s  # ລະບົບ"
 
 #: ../src/spacecmd/report.py:197
+#, python-brace-format
 msgid "No errata found for '{}'"
 msgstr "ບໍ່ພົບ Errata ສຳລັບ '{}'"
 
@@ -4741,6 +4748,7 @@ msgid "If no date is provided it will delete all archived actions"
 msgstr "ຖ້າບໍ່ລະບຸວັນທີ ມັນຈະລຶບການກະທຳທີ່ເກັບຖາວອນທັງໝົດ"
 
 #: ../src/spacecmd/schedule.py:537
+#, python-brace-format
 msgid "Do you want to delete ({}) archived actions? [y/N]"
 msgstr "ທ່ານຕ້ອງການລຶບ ({}) ການກະທຳທີ່ເກັບຖາວອນຫຼືບໍ່? [y/N]"
 
@@ -4761,6 +4769,7 @@ msgid "If no date is provided it will archive all completed actions"
 msgstr "ຖ້າບໍ່ລະບຸວັນທີ ມັນຈະເກັບຖາວອນການກະທຳທີ່ສຳເລັດທັງໝົດ"
 
 #: ../src/spacecmd/schedule.py:619
+#, python-brace-format
 msgid "Do you want to archive ({}) completed actions? [y/N]"
 msgstr "ທ່ານຕ້ອງການເກັບຖາວອນ ({}) ການກະທຳທີ່ສຳເລັດຫຼືບໍ່? [y/N]"
 
@@ -5978,10 +5987,12 @@ msgid "merging errata from softwarechannel "
 msgstr "ກຳລັງຮວມ Errata ຈາກຊ່ອງທາງຊອບແວ "
 
 #: ../src/spacecmd/softwarechannel.py:2900
+#, python-brace-format
 msgid "{} contains no errata which is not already present in {}"
 msgstr "{} ບໍ່ມີ Errata ໃໝ່ທີ່ຍັງບໍ່ມີໃນ {}"
 
 #: ../src/spacecmd/softwarechannel.py:2908
+#, python-brace-format
 msgid "errata to add to channel {}: "
 msgstr "errata ທີ່ຈະເພີ່ມເຂົ້າໃນຊ່ອງທາງ {}: "
 
@@ -5995,6 +6006,7 @@ msgid " errata to  "
 msgstr " Errata ໄປຫາ  "
 
 #: ../src/spacecmd/softwarechannel.py:2924
+#, python-brace-format
 msgid "Perform these changes to channel {} [y/N]:"
 msgstr "ດຳເນີນການປ່ຽນແປງເຫຼົ່ານີ້ກັບຊ່ອງທາງ {} [y/N]:"
 
@@ -7873,6 +7885,7 @@ msgstr "ເຊີເວີບໍ່ຮອງຮັບຄີເປີດການ
 
 #. pylint: disable-next=consider-using-f-string
 #: ../src/spacecmd/system.py:4968
+#, python-brace-format
 msgid "Bootstrapping '{}'. This may take a while."
 msgstr "ກຳລັງບູດສະແຕຣັບ '{}'. ອາດຈະໃຊ້ເວລາບຶດໜຶ່ງ."
 
@@ -7886,11 +7899,13 @@ msgstr "system_needrebootafterupdate: ສະແດງໃຫ້ເຫັນວ່
 
 #. pylint: disable-next=consider-using-f-string
 #: ../src/spacecmd/system.py:5058
+#, python-brace-format
 msgid "System '{}' needs to be rebooted after update"
 msgstr "ລະບົບ '{}' ຈຳເປັນຕ້ອງຣີບູດຫຼັງຈາກການອັບເດດ"
 
 #. pylint: disable-next=consider-using-f-string
 #: ../src/spacecmd/system.py:5067
+#, python-brace-format
 msgid "No reboot needed for system '{}' after applying available updates"
 msgstr "ບໍ່ຈຳເປັນຕ້ອງຣີບູດລະບົບ '{}' ຫຼັງຈາກນຳໃຊ້ການອັບເດດທີ່ມີຢູ່"
 
@@ -8242,6 +8257,7 @@ msgid "Skipping usage of common strings: number of substrings differ"
 msgstr "ຂ້າມການໃຊ້ຂໍ້ຄວາມທົ່ວໄປ: ຈຳນວນຂໍ້ຄວາມຍ່ອຍແຕກຕ່າງກັນ"
 
 #: ../src/spacecmd/utils.py:992
+#, python-brace-format
 msgid "Parameter {} not a string type, but {}."
 msgstr "ພາຣາມິເຕີ {} ບໍ່ແມ່ນປະເພດ String, ແຕ່ແມ່ນ {}."
 

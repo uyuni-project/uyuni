@@ -1,6 +1,8 @@
 # Copyright (c) 2013-2026 SUSE LLC.
 # SPDX-License-Identifier: MIT
 
+require 'erb'
+require 'json'
 require 'tempfile'
 require 'yaml'
 require 'nokogiri'
@@ -698,10 +700,11 @@ end
 # @raise [ScriptError] if the download of the log archive fails.
 def extract_logs_from_node(node, host)
   begin
-    os_family = node.os_family
-    if os_family.match?(/^opensuse/) && !$is_gh_validation && !transactional_system?(host)
+    os_family = node.os_family.to_s
+    transactional = !os_family.empty? && transactional_system?(host)
+    if os_family.match?(/^opensuse/) && !$is_gh_validation && !transactional
       node.run('zypper --non-interactive install tar')
-    elsif transactional_system?(host)
+    elsif transactional
       node.run('transactional-update --continue -n pkg install tar')
     end
     node.run('journalctl > /var/log/messages', check_errors: false)
@@ -712,8 +715,8 @@ def extract_logs_from_node(node, host)
     raise ScriptError, 'Download log archive failed' unless success
   rescue Errno::ECONNRESET
     $stdout.puts "⚠️ WARN: Skipping log extraction for node #{host} due to connection reset."
-  rescue RuntimeError, ScriptError => e
-    $stdout.puts e.message
+  rescue StandardError, ScriptError => e
+    $stdout.puts "⚠️ WARN: Log extraction failed for node #{host}: #{e.message}"
   end
 end
 
@@ -723,6 +726,143 @@ end
 # @return [String] The result from the SQL query.
 def reportdb_server_query(query)
   "echo \"#{query}\" | spacewalk-sql --reportdb --select-mode -"
+end
+
+# Returns the CPE of a system and the number of OVAL vulnerability rows whose platform CPE matches it.
+# The match mirrors CVEAuditManagerOVAL#isCpeCoveredByOval: either CPE is a prefix of the other.
+#
+# @param system_id [Integer] The system ID in the server database.
+# @return [Array<String, Integer>] The CPE ('' when the system has none) and the row count.
+def oval_coverage(system_id)
+  query = 'SELECT s.cpe, count(v.id) FROM rhnServer s ' \
+          'LEFT JOIN suseOVALPlatform p ON starts_with(s.cpe, p.cpe) OR starts_with(p.cpe, s.cpe) ' \
+          'LEFT JOIN suseOVALPlatformVulnerable v ON v.platform_id = p.id ' \
+          "WHERE s.id = #{system_id.to_i} GROUP BY s.cpe"
+  output, _code = get_target('server').run("echo \"#{query}\" | spacewalk-sql --select-mode -")
+  lines = output.lines.map(&:strip)
+  separator = lines.index { |line| line.match?(/^[-+]+$/) }
+  row = separator && lines[separator + 1]
+  raise ScriptError, "System #{system_id} not found in the server database:\n#{output}" unless row&.include?('|')
+
+  cpe, count = row.split('|', 2).map(&:strip)
+  [cpe, count.to_i]
+end
+
+# Rewrites the OVAL sources of the server with empty URLs: every product stays supported, but the OVAL sync downloads
+# nothing for it, and then deletes the OVAL data it did not refresh. The first call backs up the packaged file.
+#
+# @yield [Hash] The 'sources' section, to point one product at a fixture before the file is written.
+def oval_write_sources
+  server = get_target('server')
+  server.run("test -f #{OVAL_CONFIG_BACKUP} || cp -p #{OVAL_CONFIG_PATH} #{OVAL_CONFIG_BACKUP}")
+  output, _err, _code = server.run("cat #{OVAL_CONFIG_BACKUP}", separated_results: true)
+  config = JSON.parse(output)
+  config['sources'].each_value { |family| family['content'].each_value { |urls| urls.replace('vulnerability' => '', 'patch' => '') } }
+  yield config['sources'] if block_given?
+  oval_inject(JSON.pretty_generate(config), OVAL_CONFIG_PATH)
+end
+
+# Serves an OVAL fixture and points the OVAL sources of the server at it. Each definition declares a CVE for a package
+# older than a fixed version, on the product of the host's CPE. The server fetches the fixture from localhost, which
+# never goes through the proxy (HttpClientAdapter#useProxyFor).
+#
+# @param definitions [Array<Hash>] One hash per definition, with the keys 'CVE', 'package' and 'fixed version'.
+# @param host [String] The SLES host whose rhnServer.cpe the fixture targets.
+def oval_use_fixture(definitions, host)
+  definitions.each do |definition|
+    missing = ['CVE', 'package', 'fixed version'] - definition.keys
+    raise ScriptError, "OVAL fixture definition #{definition} lacks #{missing.join(', ')}" unless missing.empty?
+  end
+  cpe, _count = oval_coverage(get_system_id(get_target(host)))
+  _cpe, _part, _vendor, product, version, update = cpe.split(':')
+  raise ScriptError, "#{host} has the CPE '#{cpe}', but the OVAL fixture only covers SLES" unless product == 'sles'
+
+  # The product derives the platform CPE from the 'sles-release is ==15.7' test of the fixture: 15.7 -> sles:15:sp7
+  release = update ? "#{version}.#{update.delete_prefix('sp')}" : version
+  template = File.read(File.join(File.dirname(__FILE__), '..', 'upload_files', 'oval-fixture.xml.erb'))
+  oval_inject(ERB.new(template).result_with_hash(definitions: definitions, cpe: cpe, release: release), OVAL_FIXTURE_PATH)
+  url = "http://localhost/pub/#{File.basename(OVAL_FIXTURE_PATH)}"
+  oval_write_sources { |sources| sources['SUSE_LINUX_ENTERPRISE_SERVER']['content'][version]['vulnerability'] = url }
+end
+
+# Enables or disables the use of OVAL data by the CVE audit, as documented: java.cve_audit.enable_oval_metadata in
+# /etc/rhn/rhn.conf, then a restart of Tomcat and Taskomatic. The default is enabled, so enabling removes the override.
+# Does nothing when the setting already has the requested value.
+#
+# @param enabled [Boolean] Whether the CVE audit must use OVAL data.
+def oval_set_metadata_audit(enabled)
+  server = get_target('server')
+  key = 'java.cve_audit.enable_oval_metadata'
+  disabled, _code = server.run("grep -c '^#{key}[[:space:]]*=[[:space:]]*false' /etc/rhn/rhn.conf", check_errors: false)
+  return if enabled == disabled.to_i.zero?
+
+  server.run("sed -i '/^#{key}/d' /etc/rhn/rhn.conf")
+  server.run("echo '#{key} = false' >> /etc/rhn/rhn.conf") unless enabled
+  server.run('systemctl restart tomcat taskomatic')
+  # Tomcat answers the login page once the web application and the API are up
+  repeat_until_timeout(timeout: 300, message: 'Tomcat did not come back after the restart') do
+    # Apache answers 502 or 503 until Tomcat is up, and redirects the login page once it is
+    code, = server.run("curl -ks -o /dev/null -w '%{http_code}' https://localhost/rhn/manager/login", check_errors: false)
+    break if code.strip.match?(/\A[23]\d\d\z/)
+
+    sleep 5
+  end
+end
+
+# Puts the packaged OVAL sources back and removes the fixture and its downloaded copy. Safe to call more than once.
+def oval_restore_sources
+  server = get_target('server')
+  server.run("test ! -f #{OVAL_CONFIG_BACKUP} || mv -f #{OVAL_CONFIG_BACKUP} #{OVAL_CONFIG_PATH}")
+  server.run("rm -f #{OVAL_FIXTURE_PATH} /var/cache/rhn/ovals/#{File.basename(OVAL_FIXTURE_PATH)}")
+end
+
+# Deletes the OVAL platforms no vulnerability row refers to. A sync deletes old vulnerability rows but never the
+# platforms, and a platform matching the CPE of a system makes the CVE audit consider that system covered by OVAL.
+def oval_delete_platforms_without_data
+  query = 'DELETE FROM suseOVALPlatform p WHERE NOT EXISTS (SELECT 1 FROM suseOVALPlatformVulnerable v WHERE v.platform_id = p.id)'
+  get_target('server').run("echo \"#{query}\" | spacewalk-sql -")
+end
+
+# Deletes every OVAL vulnerable package, vulnerability and platform row, children first. Used when a scenario of the
+# fixture feature fails, so that the clients are not left covered by OVAL data for the features that run next.
+def oval_delete_all_data
+  query = 'DELETE FROM suseOVALVulnerablePackage; DELETE FROM suseOVALPlatformVulnerable; DELETE FROM suseOVALPlatform'
+  get_target('server').run("echo \"#{query}\" | spacewalk-sql -")
+end
+
+# CPEs removed by oval_remove_cpe, by system ID, until oval_restore_cpes puts them back.
+$oval_removed_cpes = {}
+
+# Empties the CPE of a system, like a client registered before the CPE collection, and remembers it so that a failing
+# scenario cannot leave the system without CPE: no OVAL data matches such a system.
+#
+# @param system_id [Integer] The system ID in the server database.
+def oval_remove_cpe(system_id)
+  cpe, _count = oval_coverage(system_id)
+  $oval_removed_cpes[system_id.to_i] = cpe unless cpe.empty?
+  get_target('server').run("echo \"UPDATE rhnServer SET cpe = NULL WHERE id = #{system_id.to_i}\" | spacewalk-sql -")
+end
+
+# Puts back the CPEs removed by oval_remove_cpe that nothing collected again. Safe to call more than once.
+def oval_restore_cpes
+  $oval_removed_cpes.delete_if do |system_id, cpe|
+    query = "UPDATE rhnServer SET cpe = '#{cpe}' WHERE id = #{system_id} AND cpe IS NULL"
+    get_target('server').run("echo \"#{query}\" | spacewalk-sql -")
+    true
+  end
+end
+
+# Writes content into a world-readable file on the server: tomcat reads the OVAL sources too.
+#
+# @param content [String] The file content.
+# @param remote_file [String] The path of the file on the server.
+def oval_inject(content, remote_file)
+  file = generate_temp_file(File.basename(remote_file), content)
+  raise ScriptError, "Failed to copy #{remote_file} from the controller to the server" unless file_inject(get_target('server'), file.path, remote_file)
+
+  get_target('server').run("chmod 644 #{remote_file}")
+ensure
+  file&.close!
 end
 
 # Runs a single-value query (no double quotes in it) against the reportdb of a server.
@@ -736,6 +876,21 @@ def reportdb_value(query, host: 'server')
   separator = lines.index { |line| line.match?(/^-+$/) }
   value = separator && lines[separator + 1]
   value.nil? || value.match?(/^\(\d+ rows?\)$/) ? '' : value
+end
+
+# Checks that a port is listening inside a podman container. It runs the host's ss in the container network
+# namespace, so it needs no tool in the image and covers UDP (TFTP) too.
+#
+# @param host [String] The host running the container ('server', 'proxy', ...).
+# @param container [String] The name of the podman container.
+# @param port [String] The port number.
+# @raise [ScriptError] If the sockets cannot be listed or nothing listens on the port.
+def check_container_port_listening(host, container, port)
+  cmd = "nsenter --target \"$(podman inspect --format '{{.State.Pid}}' #{container})\" --net ss -H -lntu 'sport = :#{port}'"
+  # Only stdout tells whether a socket matched: a harmless diagnostic on stderr must not turn into a pass
+  output, error, code = get_target(host).run(cmd, runs_in_container: false, separated_results: true, check_errors: false)
+  raise ScriptError, "Cannot list the sockets of container \"#{container}\" on #{host}: #{output}#{error}" unless code.zero?
+  raise ScriptError, "Port #{port} is not listening in container \"#{container}\" on #{host}: #{error}" if output.strip.empty?
 end
 
 # Retrieves the uptime of a given host.
@@ -1353,19 +1508,67 @@ end
 # @param timeout [Integer] The maximum time to wait for the action to complete, in seconds. Defaults to `DEFAULT_TIMEOUT`.
 # @param mgr_server [String] The SUSE Manager server whose API to query for action status ('server', 'server2', 'server3'). Defaults to 'server'.
 def wait_action_complete(actionid, timeout: DEFAULT_TIMEOUT, mgr_server: 'server')
-  repeat_until_timeout(timeout: timeout, message: 'Action was not found among completed actions') do
-    failed = api_client_for(mgr_server).schedule.list_failed_actions
-    if failed.any? { |a| a['id'] == actionid }
-      failed_systems = api_client_for(mgr_server).schedule.list_failed_systems(actionid)
-      details = failed_systems.map { |s| "#{s['server_name']}: #{s['message']}" }.join('; ')
-      raise "Action #{actionid} failed: #{details}"
+  api = api_client_for(mgr_server)
+  begin
+    repeat_until_timeout(timeout: timeout) do
+      failed = api.schedule.list_failed_actions
+      if failed.any? { |a| a['id'] == actionid }
+        failed_systems = api.schedule.list_failed_systems(actionid)
+        details = failed_systems.map { |s| "#{s['server_name']}: #{s['message']}" }.join('; ')
+        raise "Action #{actionid} failed: #{details}"
+      end
+
+      list = api.schedule.list_completed_actions
+      break if list.any? { |a| a['id'] == actionid }
+
+      sleep 2
     end
-
-    list = api_client_for(mgr_server).schedule.list_completed_actions
-    break if list.any? { |a| a['id'] == actionid }
-
-    sleep 2
+  rescue Timeout::Error
+    raise "Action #{actionid} did not complete in #{timeout}s: #{with_diagnostic_deadline('state unavailable') { action_pending_state(actionid, api) }}"
   end
+end
+
+# Run diagnostics collection under a short deadline, so a failure report is not delayed by slow API calls
+#
+# @param fallback [String] The text returned if the block fails or does not finish in time
+# @param seconds [Integer] The deadline in seconds (default: 30)
+# @return [String] The result of the block, or the fallback
+def with_diagnostic_deadline(fallback, seconds = 30, &block)
+  Timeout.timeout(seconds, &block)
+rescue StandardError, ScriptError # the HTTP client raises ScriptError on non-200 answers
+  fallback
+end
+
+# List the in-progress (queued or picked up) actions matching a name on a given system.
+# Used when no event shows up in the system history: the action is then most likely still queued.
+#
+# @param host [String] The hostname of the requested system
+# @param summary [String] Part of the action name, e.g. 'Package List Refresh'
+# @return [String] The matching action ids, or a message saying none were found
+def queued_actions_summary(host, summary)
+  api = api_client_for('server')
+  name = get_system_name(host)
+  actions = api.schedule.list_in_progress_actions.select { |a| a['name'].include?(summary) }
+  actions = actions.select { |a| api.schedule.list_in_progress_systems(a['id']).any? { |s| s['server_name'] == name } }
+  ids = actions.map { |a| a['id'] }
+  ids.empty? ? "no '#{summary}' action in progress for #{name}, so it was probably never scheduled" : "'#{summary}' action(s) #{ids.join(', ')} still queued for #{name}, not yet picked up"
+rescue StandardError => e
+  "queue state unavailable (#{e.message})"
+end
+
+# Describe why an action is not completed: still pending/in progress on some systems, or unknown to the server
+#
+# @param actionid [Integer] The ID of the action
+# @param api [Object] The API client of the server
+# @return [String] A human readable state
+def action_pending_state(actionid, api)
+  action = api.schedule.list_in_progress_actions.find { |a| a['id'] == actionid }
+  return 'not in progress, completed or failed (unknown to the server?)' if action.nil?
+
+  systems = api.schedule.list_in_progress_systems(actionid).map { |s| s['server_name'] }.join(', ')
+  "'#{action['name']}' is still pending or in progress on: #{systems}"
+rescue StandardError => e
+  "state unavailable (#{e.message})"
 end
 
 # This function deletes channels matching one of the filters
@@ -1408,6 +1611,17 @@ def get_last_events(host, count = 1, mgr_server: 'server')
   node = get_target(host)
   system_id = get_system_id(node, mgr_server: mgr_server)
   api_client_for(mgr_server).system.get_event_history(system_id, 0, count)
+end
+
+# Function to describe the most recent events of a system, for error messages
+#
+# @param host [String] The hostname of the requested system
+# @param count [Integer] The number of recent events to describe (default: 3)
+# @return [String] The events as "id:summary:status" separated by commas
+def recent_events_summary(host, count = 3)
+  get_last_events(host, count).map { |e| "#{e['id']}:#{e['summary']}:#{e['status']}" }.join(', ')
+rescue StandardError => e
+  "unavailable (#{e.message})"
 end
 
 # Function to trigger the upgrade command
@@ -1483,18 +1697,24 @@ end
 #
 # @param host_key [String] The key in ENV_VAR_BY_HOST (e.g., 'sle_minion')
 # @param fallback_var [String] The fallback environment variable name to use if the primary variable is not set.
-#   Defaults to the variable of DEFAULT_HOST_BY_ROLE[host_key] (e.g., 'SLES15SP7_MINION' for 'sle_minion')
+#   Defaults to the variable of ALTERNATIVE_HOST_BY_ROLE[host_key] on Uyuni (e.g., 'TUMBLEWEED_MINION' for 'sle_minion'),
+#   otherwise of DEFAULT_HOST_BY_ROLE[host_key] (e.g., 'SLES15SP7_MINION' for 'sle_minion')
 # @return [String] The environment variable name that is set, or the fallback if the primary is not set
 #
 # @example
 #   env_var = get_env_var_with_fallback('sle_minion')
 #   # Returns 'MINION' if ENV['MINION'] is set, otherwise 'SLES15SP7_MINION'
+#   # (or 'TUMBLEWEED_MINION' on an Uyuni server)
 #
 # @raise [KeyError] If host_key has no DEFAULT_HOST_BY_ROLE entry and no fallback_var is given
 #
-def get_env_var_with_fallback(host_key, fallback_var = ENV_VAR_BY_HOST.fetch(DEFAULT_HOST_BY_ROLE.fetch(host_key)))
+def get_env_var_with_fallback(host_key, fallback_var = nil)
   env_var_name = ENV_VAR_BY_HOST[host_key]
-  ENV.key?(env_var_name) ? env_var_name : fallback_var
+  return env_var_name if ENV.key?(env_var_name)
+  return fallback_var if fallback_var
+
+  host = (product == 'Uyuni' && ALTERNATIVE_HOST_BY_ROLE[host_key]) || DEFAULT_HOST_BY_ROLE.fetch(host_key)
+  ENV_VAR_BY_HOST.fetch(host)
 end
 
 # Returns the name of the environment variable holding the address of the given host,

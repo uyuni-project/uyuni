@@ -1,0 +1,2 @@
+- Fix CVE audit for an applicable patch
+  when OVAL has no definition for the CVE (bsc#1291585)

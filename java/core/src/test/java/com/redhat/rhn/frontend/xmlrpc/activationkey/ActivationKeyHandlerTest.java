@@ -466,6 +466,18 @@ public class ActivationKeyHandlerTest extends BaseHandlerTestCase {
     }
 
     @Test
+    void testAddChildChannelOfClonedBase() throws Exception {
+        Channel clonedBase = ChannelFactoryTest.createTestClonedChannel(baseChannel, admin);
+        String newKey = keyHandler.create(admin, KEY, KEY_DESCRIPTION, clonedBase.getLabel(),
+                KEY_USAGE_LIMIT, KEY_ENTITLEMENTS, Boolean.FALSE);
+        Channel childChannel = ChannelTestUtils.createChildChannel(admin, clonedBase);
+        TestUtils.flushAndClearSession();
+
+        keyHandler.addChildChannels(admin, newKey, buildList(childChannel.getLabel()));
+        assertEquals(2, ActivationKeyManager.getInstance().lookupByKey(newKey, admin).getChannels().size());
+    }
+
+    @Test
     void testAddBaseChannelAsChild() throws Exception {
         String newKey = keyHandler.create(admin, KEY, KEY_DESCRIPTION, baseChannelLabel,
                 KEY_USAGE_LIMIT, KEY_ENTITLEMENTS, Boolean.FALSE);

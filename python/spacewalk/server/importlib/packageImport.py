@@ -36,6 +36,19 @@ from spacewalk.common.rhnConfig import cfg_component
 from spacewalk.server import taskomatic
 from spacewalk.server.rhnServer import server_packages
 
+# Size of rhnPackageGroup.name
+PACKAGE_GROUP_MAX_LENGTH = 100
+
+
+def package_group_name(group):
+    """
+    Return the name a package group is stored with.
+
+    The RPM Group tag is hardly used anymore and some vendors put long
+    descriptions in it: cut them instead of failing the import.
+    """
+    return group.strip()[:PACKAGE_GROUP_MAX_LENGTH].rstrip()
+
 
 # pylint: disable-next=missing-class-docstring
 class ChannelPackageSubscription(GenericPackageImport):
@@ -255,7 +268,7 @@ class PackageImport(ChannelPackageSubscription):
         ChannelPackageSubscription._processPackage(self, package)
 
         # Process package groups
-        group = self._fix_encoding(package["package_group"]).strip()
+        group = package_group_name(self._fix_encoding(package["package_group"]))
         if group not in self.groups:
             self.groups[group] = None
         sourceRPM = package["source_rpm"]
@@ -471,7 +484,7 @@ class PackageImport(ChannelPackageSubscription):
     def __postprocessPackage(self, package):
         """populate the columns foo_id with id numbers from appropriate hashes"""
         package["package_group"] = self.groups[
-            self._fix_encoding(package["package_group"]).strip()
+            package_group_name(self._fix_encoding(package["package_group"]))
         ]
         source_rpm = package["source_rpm"]
         if source_rpm is not None:
@@ -631,7 +644,7 @@ class SourcePackageImport(Import):
         # Fix the arch
         package.arch = "src"
         package.source_rpm = package["source_rpm"]
-        group = self._fix_encoding(package["package_group"]).strip()
+        group = package_group_name(self._fix_encoding(package["package_group"]))
         if group not in self.groups:
             self.groups[group] = None
         sourceRPM = package["source_rpm"]
@@ -662,7 +675,7 @@ class SourcePackageImport(Import):
     def __postprocessPackage(self, package):
         # Set the ids
         package["package_group"] = self.groups[
-            self._fix_encoding(package["package_group"]).strip()
+            package_group_name(self._fix_encoding(package["package_group"]))
         ]
         package["source_rpm_id"] = self.sourceRPMs[package["source_rpm"]]
         package["checksum_id"] = self.checksums[

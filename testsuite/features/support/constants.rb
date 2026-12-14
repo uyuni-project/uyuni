@@ -3,6 +3,12 @@
 
 TASKOMATIC_LOG_PATH = '/var/log/rhn/rhn_taskomatic_daemon.log'.freeze
 
+# OVAL sources of the server (a package-owned file in the container) and the fixture served from the pub directory.
+# The backup sits next to the original, so a container restart, which resets the original, also drops the backup.
+OVAL_CONFIG_PATH = '/usr/share/susemanager/oval/oval.config.json'.freeze
+OVAL_CONFIG_BACKUP = "#{OVAL_CONFIG_PATH}.orig".freeze
+OVAL_FIXTURE_PATH = '/srv/www/htdocs/pub/oval-fixture.xml'.freeze
+
 # Default wait, in seconds, before giving up (also needed outside Cucumber, e.g. by the Rakefile)
 DEFAULT_TIMEOUT = ENV['DEFAULT_TIMEOUT'] ? ENV['DEFAULT_TIMEOUT'].to_i : 250
 
@@ -106,7 +112,9 @@ ENV_VAR_BY_HOST = {
   'opensuse161ppc_sshminion' => 'OPENSUSE161PPC_SSHMINION',
   'sles15sp5s390_minion' => 'SLES15SP5S390_MINION',
   'sles15sp5s390_sshminion' => 'SLES15SP5S390_SSHMINION',
-  'salt_migration_minion' => 'SALT_MIGRATION_MINION'
+  'salt_migration_minion' => 'SALT_MIGRATION_MINION',
+  'tumbleweed_minion' => 'TUMBLEWEED_MINION',
+  'tumbleweed_sshminion' => 'TUMBLEWEED_SSHMINION'
 }.freeze
 
 # Generic client roles resolve to these concrete hosts (keys of ENV_VAR_BY_HOST) when the role's own
@@ -117,6 +125,12 @@ DEFAULT_HOST_BY_ROLE = {
   'rhlike_minion' => 'rocky10_minion',
   'deblike_minion' => 'ubuntu2404_minion',
   'build_host' => 'sles15sp7_buildhost'
+}.freeze
+
+# Used instead of DEFAULT_HOST_BY_ROLE when the default host is not deployed (Uyuni runs use Tumbleweed clients).
+ALTERNATIVE_HOST_BY_ROLE = {
+  'sle_minion' => 'tumbleweed_minion',
+  'sshminion' => 'tumbleweed_sshminion'
 }.freeze
 
 HOST_SSH_PORT = 22
@@ -508,7 +522,6 @@ BASE_CHANNEL_BY_CLIENT = {
 # Uyuni: You have to use `spacewalk-common-channels -l` to get the proper values
 LABEL_BY_BASE_CHANNEL = {
   'SUSE Manager' => {
-    'SLE-Product-SUSE-Manager-Proxy-4.3-Pool for x86_64' => 'sle-product-suse-manager-proxy-4.3-pool-x86_64',
     'SLES12-SP5-Pool for x86_64' => 'sles12-sp5-pool-x86_64',
     'SLE-Product-SLES15-SP4-Pool for x86_64' => 'sle-product-sles15-sp4-pool-x86_64',
     'SLE-Product-SLES15-SP5-Pool for x86_64' => 'sle-product-sles15-sp5-pool-x86_64',
@@ -528,10 +541,7 @@ LABEL_BY_BASE_CHANNEL = {
     'almalinux8 for x86_64' => 'almalinux8-x86_64',
     'almalinux9 for x86_64' => 'almalinux9-x86_64',
     'almalinux10 for x86_64' => 'almalinux10-x86_64',
-    'almalinux10-appstream for x86_64' => 'almalinux10-appstream-x86_64',
     'amazonlinux2023 for x86_64' => 'amazonlinux2023-x86_64',
-    'Fake-Base-Channel-SUSE-like' => 'fake-base-channel-suse-like',
-    'RHEL x86_64 Server 7' => 'rhel-x86_64-server-7',
     'RES-7-LTSS-Updates for x86_64' => 'res-7-ltss-updates-x86_64',
     'RHEL7-Pool for x86_64' => 'rhel7-pool-x86_64',
     'RHEL8-Pool for x86_64' => 'rhel8-pool-x86_64',
@@ -539,11 +549,9 @@ LABEL_BY_BASE_CHANNEL = {
     'EL10-Pool for x86_64' => 'el10-pool-x86_64',
     'oraclelinux9 for x86_64' => 'oraclelinux9-x86_64',
     'oraclelinux10 for x86_64' => 'oraclelinux10-x86_64',
-    'oraclelinux10-appstream for x86_64' => 'oraclelinux10-appstream-x86_64',
     'rockylinux-8 for x86_64' => 'rockylinux-8-x86_64',
     'rockylinux-9 for x86_64' => 'rockylinux-9-x86_64',
     'rockylinux-10 for x86_64' => 'rockylinux-10-x86_64',
-    'rockylinux-10-appstream for x86_64' => 'rockylinux-10-appstream-x86_64',
     'ubuntu-2204-amd64-main for amd64' => 'ubuntu-2204-amd64-main-amd64',
     'ubuntu-2404-amd64-main for amd64' => 'ubuntu-2404-amd64-main-amd64',
     'ubuntu-2604-amd64-main for amd64' => 'ubuntu-2604-amd64-main-amd64',
@@ -554,7 +562,6 @@ LABEL_BY_BASE_CHANNEL = {
   },
   'Uyuni' => {
     'openSUSE Tumbleweed (x86_64)' => 'opensuse_tumbleweed-x86_64',
-    'openSUSE Leap Micro 5.5 (x86_64)' => 'opensuse_micro5_5-x86_64',
     'SLES12-SP5-Pool for x86_64' => 'sles12-sp5-pool-x86_64',
     'SLE-Product-SLES15-SP4-Pool for x86_64' => 'sle-product-sles15-sp4-pool-x86_64',
     'SLE-Product-SLES15-SP5-Pool for x86_64' => 'sle-product-sles15-sp5-pool-x86_64',
@@ -572,7 +579,6 @@ LABEL_BY_BASE_CHANNEL = {
     'AlmaLinux 8 (x86_64)' => 'almalinux8-x86_64',
     'AlmaLinux 9 (x86_64)' => 'almalinux9-x86_64',
     'Amazon Linux 2023 x86_64' => 'amazonlinux2023-x86_64',
-    'Fake-Base-Channel-SUSE-like' => 'fake-base-channel-suse-like',
     'CentOS 7 (x86_64)' => 'centos7-x86_64',
     'RHEL7-Pool for x86_64' => 'rhel7-pool-x86_64',
     'RHEL8-Pool for x86_64' => 'rhel8-pool-x86_64',
@@ -628,7 +634,6 @@ ACTIVATION_KEY_EXCLUDED_CATEGORIES_BY_ROLE = {
 # Then select the correct name for the product you want
 CHANNEL_LABEL_TO_SYNC_BY_BASE_CHANNEL = {
   'SUSE Manager' => {
-    'SLE-Product-SUSE-Manager-Proxy-4.3-Pool for x86_64' => 'SUMA-43-PROXY-x86_64',
     'SLES12-SP5-Pool for x86_64' => 'SLE-12-SP5-x86_64',
     'SLE-Product-SLES15-SP4-Pool for x86_64' => 'SLE-15-SP4-x86_64',
     'SLE-Product-SLES15-SP5-Pool for x86_64' => 'SLE-15-SP5-x86_64',
@@ -649,7 +654,6 @@ CHANNEL_LABEL_TO_SYNC_BY_BASE_CHANNEL = {
     'almalinux9 for x86_64' => 'almalinux-9-x86_64',
     'almalinux10 for x86_64' => 'almalinux-10-x86_64',
     'amazonlinux2023 for x86_64' => 'amazonlinux-2023-x86_64',
-    'Fake-Base-Channel-SUSE-like' => 'fake-base-channel-suse-like',
     'RES-7-LTSS-Updates for x86_64' => 'SLL7-LTSS-x86_64',
     'RHEL7-Pool for x86_64' => 'RHEL7-x86_64',
     'EL9-Pool for x86_64' => 'SUSE-LibertyLinux9-x86_64',
@@ -669,7 +673,6 @@ CHANNEL_LABEL_TO_SYNC_BY_BASE_CHANNEL = {
     'openSUSE-Leap-16.1 for ppc64le' => 'openSUSE-Leap-16.1-ppc64le'
   },
   'Uyuni' => {
-    'openSUSE Leap Micro 5.5 (x86_64)' => 'openSUSE-Leap-Micro-5.5-x86_64-uyuni',
     'openSUSE Tumbleweed (x86_64)' => 'openSUSE-Tumbleweed-x86_64-uyuni',
     'SLES12-SP5-Pool for x86_64' => 'SLE-12-SP5-x86_64',
     'SLE-Product-SLES15-SP4-Pool for x86_64' => 'SLE-15-SP4-x86_64',
@@ -688,7 +691,6 @@ CHANNEL_LABEL_TO_SYNC_BY_BASE_CHANNEL = {
     'AlmaLinux 8 (x86_64)' => 'almalinux-8-x86_64-uyuni',
     'AlmaLinux 9 (x86_64)' => 'almalinux-9-x86_64-uyuni',
     'Amazon Linux 2023 x86_64' => 'amazonlinux-2023-x86_64-uyuni',
-    'Fake-Base-Channel-SUSE-like' => 'fake-base-channel-suse-like',
     'CentOS 7 (x86_64)' => 'centos-7-x86_64-uyuni',
     'RHEL7-Pool for x86_64' => 'RHEL7-x86_64',
     'RHEL8-Pool for x86_64' => 'SLE-ES8-x86_64',
@@ -700,7 +702,6 @@ CHANNEL_LABEL_TO_SYNC_BY_BASE_CHANNEL = {
     'Rocky Linux 10 (x86_64)' => 'rockylinux-10-x86_64-uyuni',
     'Ubuntu 22.04 LTS AMD64 Base for Uyuni' => 'ubuntu-2204-amd64-uyuni',
     'Ubuntu 24.04 LTS AMD64 Base for Uyuni' => 'ubuntu-2404-amd64-uyuni',
-    'Raspberry Pi OS 13 pool for arm64 for Uyuni' => 'raspberrypios13-arm4-uyuni',
     'openSUSE Leap 16.1 (aarch64)' => 'openSUSE-Leap-16.1-aarch64-uyuni',
     'openSUSE Leap 16.1 (ppc64le)' => 'openSUSE-Leap-16.1-ppc64le-uyuni'
   }
@@ -714,7 +715,6 @@ CHANNEL_LABEL_TO_SYNC_BY_BASE_CHANNEL = {
 # e.g. almalinux9 -> almalinux9-x86_64
 PARENT_CHANNEL_LABEL_TO_SYNC_BY_BASE_CHANNEL = {
   'SUSE Manager' => {
-    'SLE-Product-SUSE-Manager-Proxy-4.3-Pool for x86_64' => 'sle-product-suse-manager-proxy-4.3-pool-x86_64',
     'SLES12-SP5-Pool for x86_64' => nil,
     'SLE-Product-SLES15-SP4-Pool for x86_64' => 'sle-product-sles15-sp4-pool-x86_64',
     'SLE-Product-SLES15-SP5-Pool for x86_64' => 'sle-product-sles15-sp5-pool-x86_64',
@@ -734,8 +734,6 @@ PARENT_CHANNEL_LABEL_TO_SYNC_BY_BASE_CHANNEL = {
     'almalinux9 for x86_64' => nil,
     'almalinux10 for x86_64' => nil,
     'amazonlinux2023 for x86_64' => nil,
-    'Fake-Base-Channel-SUSE-like' => nil,
-    'RHEL x86_64 Server 7' => 'rhel-x86_64-server-7',
     'RES-7-LTSS-Updates for x86_64' => nil,
     'RHEL7-Pool for x86_64' => 'rhel7-pool-x86_64',
     'EL9-Pool for x86_64' => 'el9-pool-x86_64',
@@ -754,7 +752,6 @@ PARENT_CHANNEL_LABEL_TO_SYNC_BY_BASE_CHANNEL = {
     'openSUSE-Leap-16.1 for ppc64le' => nil
   },
   'Uyuni' => {
-    'openSUSE Leap Micro 5.5 (x86_64)' => 'opensuse_micro5_5-x86_64',
     'openSUSE Tumbleweed (x86_64)' => nil,
     'SLES12-SP5-Pool for x86_64' => nil,
     'SLE-Product-SLES15-SP4-Pool for x86_64' => 'sle-product-sles15-sp4-pool-x86_64',
@@ -772,7 +769,6 @@ PARENT_CHANNEL_LABEL_TO_SYNC_BY_BASE_CHANNEL = {
     'AlmaLinux 8 (x86_64)' => nil,
     'AlmaLinux 9 (x86_64)' => nil,
     'Amazon Linux 2023 x86_64' => nil,
-    'Fake-Base-Channel-SUSE-like' => nil,
     'CentOS 7 (x86_64)' => 'centos-7-x86_64-uyuni',
     'RHEL7-Pool for x86_64' => 'rhel7-pool-x86_64',
     'RHEL8-Pool for x86_64' => 'rhel8-pool-x86_64',
@@ -1958,11 +1954,7 @@ TIMEOUT_BY_CHANNEL_NAME = {
   'sle-micro-5.5-pool-x86_64' => 180,
   'sle-micro-5.5-updates-x86_64' => 1200,
   'sle-module-basesystem15-sp4-pool-x86_64' => 240,
-  'sle-module-basesystem15-sp4-pool-x86_64-proxy-4.3' => 60,
-  'sle-module-basesystem15-sp4-pool-x86_64-smrbs-4.3' => 60,
   'sle-module-basesystem15-sp4-updates-x86_64' => 660,
-  'sle-module-basesystem15-sp4-updates-x86_64-proxy-4.3' => 180,
-  'sle-module-basesystem15-sp4-updates-x86_64-smrbs-4.3' => 180,
   'sle-module-basesystem15-sp5-pool-s390x' => 240,
   'sle-module-basesystem15-sp5-pool-x86_64' => 180,
   'sle-module-basesystem15-sp5-updates-s390x' => 1320,
@@ -1972,11 +1964,7 @@ TIMEOUT_BY_CHANNEL_NAME = {
   'sle-module-basesystem15-sp7-pool-x86_64' => 720,
   'sle-module-basesystem15-sp7-updates-x86_64' => 840,
   'sle-module-containers15-sp4-pool-x86_64' => 60,
-  'sle-module-containers15-sp4-pool-x86_64-proxy-4.3' => 60,
-  'sle-module-containers15-sp4-pool-x86_64-smrbs-4.3' => 60,
   'sle-module-containers15-sp4-updates-x86_64' => 120,
-  'sle-module-containers15-sp4-updates-x86_64-proxy-4.3' => 60,
-  'sle-module-containers15-sp4-updates-x86_64-smrbs-4.3' => 60,
   'sle-module-containers15-sp7-pool-x86_64' => 60,
   'sle-module-containers15-sp7-updates-x86_64' => 120,
   'sle-module-desktop-applications15-sp4-pool-x86_64' => 180,
@@ -2010,10 +1998,7 @@ TIMEOUT_BY_CHANNEL_NAME = {
   'sle-module-python3-15-sp7-pool-x86_64' => 120,
   'sle-module-python3-15-sp7-updates-x86_64' => 120,
   'sle-module-server-applications15-sp4-pool-x86_64' => 60,
-  'sle-module-server-applications15-sp4-pool-x86_64-smrbs-4.3' => 60,
   'sle-module-server-applications15-sp4-updates-x86_64' => 180,
-  'sle-module-server-applications15-sp4-updates-x86_64-proxy-4.3' => 60,
-  'sle-module-server-applications15-sp4-updates-x86_64-smrbs-4.3' => 60,
   'sle-module-server-applications15-sp5-pool-s390x' => 60,
   'sle-module-server-applications15-sp5-pool-x86_64' => 60,
   'sle-module-server-applications15-sp5-updates-s390x' => 120,
@@ -2122,7 +2107,6 @@ EMPTY_CHANNELS = %w[
   suse-multi-linux-manager-retail-branch-server-sle-5.1-updates-x86_64-sp7
   suse-multi-linux-manager-retail-branch-server-sle-5.2-updates-x86_64-sp7
   sle-product-sles15-sp6-ltss-updates-x86_64
-  sle-module-suse-manager-retail-branch-server-4.3-updates-x86_64
   fake-base-channel-suse-like
   fake-base-channel-i586
   test-base-channel-x86_64

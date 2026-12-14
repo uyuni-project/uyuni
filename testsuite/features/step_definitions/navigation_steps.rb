@@ -45,6 +45,14 @@ Then(/^the current path is "([^"]*)"$/) do |arg1|
   raise ScriptError, "Path #{current_path} different than #{arg1}" unless current_path == arg1
 end
 
+Then(/^I should be redirected to the Image List page$/) do
+  on_image_list = page.has_current_path?('/rhn/manager/cm/images', wait: DEFAULT_TIMEOUT)
+  raise ScriptError, "Expected the Image List, but the current path is #{current_path}" unless on_image_list
+
+  rendered = page.has_css?('#reload', wait: DEFAULT_TIMEOUT)
+  raise ScriptError, 'The Image List page was reached but did not render' unless rendered
+end
+
 When(/^I wait until I see "([^"]*)" text$/) do |text|
   raise ScriptError, "Text '#{text}' not found" unless check_text?(text, timeout: DEFAULT_TIMEOUT)
 end
@@ -588,6 +596,20 @@ Then(/^the table row for "([^"]*)" should( not)? contain "([^"]*)" icon$/) do |r
       raise ScriptError, "xpath: #{xpath_query} has icon #{icon}" unless has_no_css?(content_selector, wait: 2)
     else
       raise ScriptError, "xpath: #{xpath_query} has no icon #{icon}" unless has_css?(content_selector, wait: 2)
+    end
+  end
+end
+
+# The data-source warning is the title of an icon next to the patch status. within raises when the row is missing,
+# so the negative form cannot pass on an absent system.
+Then(/^the CVE audit row for "([^"]*)" should( not)? show the "([^"]*)" warning$/) do |host, should_not, warning|
+  system_name = get_system_name(host)
+  icon = "i[title=\"#{warning}\"]"
+  within(:xpath, "//tr[.//a[normalize-space(.)='#{system_name}']]") do
+    if should_not
+      raise ScriptError, "CVE audit row for #{system_name} shows the warning \"#{warning}\"" unless has_no_css?(icon, wait: 2)
+    else
+      raise ScriptError, "CVE audit row for #{system_name} does not show the warning \"#{warning}\"" unless has_css?(icon, wait: 2)
     end
   end
 end

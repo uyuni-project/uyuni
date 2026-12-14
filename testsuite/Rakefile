@@ -113,13 +113,13 @@ namespace :cucumber do
         cucumber_error = RuntimeError.new("Cucumber was killed: #{$CHILD_STATUS}")
       end
     end
-    if filename == :reference_reposync
+    if filename == :reposync
       # The SLES 15 SP7 product-sync scenario in this run set waits on ~19 channels sequentially;
       # individual channel syncs have been observed taking up to 1110s, so the default 2400s
       # per-scenario watchdog (env.rb SCENARIO_HARD_LIMIT) trips before the sync finishes and kills
-      # the browser mid-run. Bump it to 5400s (90 min) for this job only, via a prerequisite task
-      # that sets the env var right before this task's cucumber process starts - other run_sets
-      # (e.g. core.yml, which also runs srv_sync_products.feature) are unaffected since their task
+      # the browser mid-run. Bump it to 5400s (90 min) for this run set (CI and reference jobs), via a
+      # prerequisite task that sets the env var right before this task's cucumber process starts - other
+      # run_sets (e.g. core.yml, which also runs srv_sync_products.feature) are unaffected since their task
       # never invokes this prerequisite. `||=` still lets an explicit external override win.
       # NOTE: the prerequisite is declared with a bare symbol (not "cucumber:...") so Rake's
       # namespace macro prefixes it exactly once; it's then attached via Rake::Task[task_name],

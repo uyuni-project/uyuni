@@ -26,3 +26,6 @@ Feature: RKE2 Server Health
 
   Scenario: The setup marker exists
     Then the setup marker file should exist on "server"
+
+  Scenario: Use the server pod from the test framework
+    When I rebuild the server node now that MLM runs on RKE2

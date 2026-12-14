@@ -1,6 +1,7 @@
 # Copyright (c) 2023-2026 SUSE LLC
 # SPDX-License-Identifier: MIT
 
+@reference
 Feature: Synchronize extra products in the products page of the Setup Wizard
 
 @scc_credentials

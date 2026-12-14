@@ -124,9 +124,10 @@ public class ContentPropertiesValidator {
      * Validate ContentFilter properties
      *
      * @param name the name
+     * @param criteriaValue the filter criteria value, may be null
      * @throws ValidatorException when the parameters do not pass the validation
      */
-    public static void validateFilterProperties(String name) {
+    public static void validateFilterProperties(String name, String criteriaValue) {
         ValidatorResult result = new ValidatorResult();
 
         if (StringUtils.isEmpty(name)) {
@@ -135,6 +136,10 @@ public class ContentPropertiesValidator {
 
         if ((null != name) && (name.length() > 128)) {
             result.addFieldError("filter_name", "contentmanagement.filter_name_too_long");
+        }
+
+        if ((null != criteriaValue) && (criteriaValue.length() > 128)) {
+            result.addError("contentmanagement.filter_value_too_long");
         }
 
         if (result.hasErrors()) {

@@ -61,15 +61,24 @@
   "cucumber.features": ["testsuite/features/**/*.feature"],
   "cucumber.glue": ["testsuite/features/step_definitions/**/*.rb"],
   "[json]": {
-    "editor.defaultFormatter": "prettier.prettier-vscode"
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[python]": {
-    "editor.defaultFormatter": "ms-python.autopep8",
+    "editor.defaultFormatter": "ms-python.black-formatter",
     "editor.formatOnSave": true
   },
+  "black-formatter.args": ["--target-version", "py36"],
+  "pylint.args": ["--rcfile=${workspaceFolder}/python/linting/pylintrc"],
+  "markdownlint.config": {
+    "MD013": { "tables": false, "code_blocks": false },
+    "MD024": { "siblings_only": true },
+    "MD041": false
+  },
   "[perl]": {
-    "editor.defaultFormatter": "peterevans.perl",
-    "editor.formatOnSave": true
+    "editor.formatOnSave": false
+  },
+  "[sql]": {
+    "editor.formatOnSave": false
   },
   "[yaml]": {
     "editor.defaultFormatter": "redhat.vscode-yaml"

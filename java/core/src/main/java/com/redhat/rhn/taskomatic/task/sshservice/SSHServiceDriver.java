@@ -18,6 +18,7 @@ package com.redhat.rhn.taskomatic.task.sshservice;
 
 import com.redhat.rhn.GlobalInstanceHolder;
 import com.redhat.rhn.common.conf.Config;
+import com.redhat.rhn.common.conf.ConfigDefaults;
 import com.redhat.rhn.common.db.datasource.DataResult;
 import com.redhat.rhn.common.db.datasource.ModeFactory;
 import com.redhat.rhn.common.db.datasource.SelectMode;
@@ -95,7 +96,8 @@ public class SSHServiceDriver extends AbstractQueueDriver<SystemSummary> {
     @Override
     protected List<SystemSummary> getCandidates() {
         // Find Salt systems currently rebooting, incl. distupgrade
-        // i.e with reboot actions in status picked-up with picked-up time older than 4 minutes
+        // i.e with reboot actions in status picked-up with picked-up time older than
+        // java.reboot_delay plus one minute of margin.
         List<SystemSummary> candidates = getRebootingMinions();
 
         // For Salt minions, check all queued actions having a completed reboot prerequisite.
@@ -176,7 +178,9 @@ public class SSHServiceDriver extends AbstractQueueDriver<SystemSummary> {
     private DataResult<SystemSummary> getRebootingMinions() {
         SelectMode select = ModeFactory.getMode(TaskConstants.MODE_NAME,
                 TaskConstants.TASK_QUERY_SSH_PUSH_FIND_REBOOTING_MINIONS);
-        return select.execute();
+        HashMap<String, Object> params = new HashMap<>();
+        params.put("reboot_check_delay", ConfigDefaults.get().getRebootDelay() + 1);
+        return select.execute(params);
     }
 
     /**

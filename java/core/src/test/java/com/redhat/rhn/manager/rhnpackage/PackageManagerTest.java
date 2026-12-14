@@ -48,8 +48,11 @@ import com.redhat.rhn.domain.rhnpackage.PackageExtraTagsKeys;
 import com.redhat.rhn.domain.rhnpackage.PackageFactory;
 import com.redhat.rhn.domain.rhnpackage.PackageName;
 import com.redhat.rhn.domain.rhnpackage.PackageNameTest;
+import com.redhat.rhn.domain.rhnpackage.PackageSource;
 import com.redhat.rhn.domain.rhnpackage.PackageTest;
 import com.redhat.rhn.domain.role.RoleFactory;
+import com.redhat.rhn.domain.rpm.SourceRpm;
+import com.redhat.rhn.domain.rpm.SourceRpmTest;
 import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.domain.server.ServerFactoryTest;
 import com.redhat.rhn.frontend.dto.PackageComparison;
@@ -670,5 +673,25 @@ public class PackageManagerTest extends BaseTestCaseWithUser {
         tag1.setName(name);
         TestUtils.persist(tag1);
         return tag1;
+    }
+
+    @Test
+    public void testListCustomSourcePackagesFilteredByName() {
+        SourceRpm alpha = SourceRpmTest.createTestSourceRpm();
+        SourceRpm omega = SourceRpmTest.createTestSourceRpm();
+        PackageSource alphaSource = PackageTest.createTestPackageSource(alpha, user.getOrg());
+        TestUtils.persist(alphaSource);
+        TestUtils.persist(PackageTest.createTestPackageSource(omega, user.getOrg()));
+
+        PageControl pc = new PageControl();
+        pc.setStart(1);
+        pc.setFilter(true);
+        pc.setFilterColumn("nvrea");
+        pc.setFilterData(alpha.getName());
+        pc.setSortColumn("nvrea"); // like the web UI, which always sends a sort column
+
+        DataResult<PackageOverview> result = PackageManager.listCustomPackages(user.getOrg().getId(), true, pc);
+
+        assertEquals(List.of(alphaSource.getId()), result.stream().map(PackageOverview::getId).toList());
     }
 }

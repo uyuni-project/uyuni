@@ -40,6 +40,17 @@ jobs:
         path: search-server/spacewalk-search/buildconf
         key: ${{ runner.os }}-spacewalk-search-buildconf-${{ hashFiles('search-server/spacewalk-search/buildconf/*.*') }}
 
+    - name: Cache Ivy downloads (Maven Central)
+      if: steps.cache-dependencies.outputs.cache-hit != 'true'
+      uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 #v4.3.0
+      with:
+        path: |
+          ~/.ivy2/cache
+          !~/.ivy2/cache/suse
+        key: ${{ runner.os }}-search-server-compile-ivy2-cache-${{ hashFiles('search-server/spacewalk-search/buildconf/*.*') }}
+        restore-keys: |
+          ${{ runner.os }}-search-server-compile-ivy2-cache-
+
     - name: Resolve dependencies
       if: steps.cache-dependencies.outputs.cache-hit != 'true'
       run: ant -f search-server/spacewalk-search/build.xml resolve

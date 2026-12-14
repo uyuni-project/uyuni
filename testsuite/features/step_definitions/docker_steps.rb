@@ -87,8 +87,11 @@ When(/^I wait at most (\d+) seconds until all "([^"]*)" container images are bui
   repeat_until_timeout(timeout: timeout.to_i, message: 'at least one image was not built correctly') do
     step 'I follow the left menu "Images > Image List"'
     step 'I wait until I do not see "There are no entries to show." text'
-    raise SystemCallError, 'error detected while building images' if has_xpath?('//tr[td[text()=\'Container Image\']][td//*[contains(@aria-label, \'Failed\')]]')
-    break if has_xpath?('//tr[td[text()=\'Container Image\']][td//*[contains(@aria-label, \'Built\')]]', count: count.to_i)
+    # The status icon only has a title until the tooltip is initialised, then Bootstrap moves it to aria-label/data-bs-original-title
+    failed = "td//*[contains(translate(@aria-label, 'FAILED', 'failed'), 'failed') or contains(translate(@title, 'FAILED', 'failed'), 'failed') or contains(translate(@data-bs-original-title, 'FAILED', 'failed'), 'failed')]"
+    built = "td//*[contains(@aria-label, 'Built') or contains(@title, 'Built') or contains(@data-bs-original-title, 'Built')]"
+    raise SystemCallError, 'error detected while building images' if has_xpath?("//tr[td[text()='Container Image']][#{failed}]")
+    break if has_xpath?("//tr[td[text()='Container Image']][#{built}]", count: count.to_i)
 
     sleep 5
   end

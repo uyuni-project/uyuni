@@ -31,6 +31,7 @@ Feature: Build OS image for SLES 15 SP6
     And I select "suse_os_image_15_sp6" from "profileId"
     And I select the hostname of "sles15sp6_buildhost" from "buildHostId"
     And I click on "submit-btn"
+    Then I should be redirected to the Image List page
 
   @sles15sp6_buildhost
   Scenario: Wait for the built SLES 15 SP6 OS image
@@ -43,5 +44,6 @@ Feature: Build OS image for SLES 15 SP6
     Then I should see the image for "sles15sp6_terminal" is built
 
   Scenario: Check the built SLES 15 SP6 OS image
-    When I open the details page of the image for "sles15sp6_terminal"
+    When I follow the left menu "Images > Image List"
+    And I open the details page of the image for "sles15sp6_terminal"
     Then I should see a link to download the image for "sles15sp6_terminal"

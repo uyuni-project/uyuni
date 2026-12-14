@@ -134,6 +134,11 @@ const FilterEdit = (props: FilterEditProps) => {
           })
           .catch((error) => {
             setErrors(error.errors);
+            // Server errors come as a plain list of messages, validation errors as { messages, errors }
+            const messages = Array.isArray(error) ? error : error.messages;
+            if (messages?.length) {
+              showErrorToastr(messages, { autoHide: false, containerId: "filter-modal-errors" });
+            }
           });
       }
     }

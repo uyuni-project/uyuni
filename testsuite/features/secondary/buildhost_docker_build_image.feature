@@ -84,7 +84,7 @@ Feature: Build container images and CVE audit them
     Given I am on the Systems overview page of this "build_host"
     When I schedule the build of image "suse_real_key" via API calls
     And I wait at most 660 seconds until event "Image Build suse_real_key scheduled" is completed
-    And I wait at most 60 seconds until all "3" container images are built correctly on the Image List page
+    And I wait at most 900 seconds until all "3" container images are built correctly on the Image List page
     And I wait at most 900 seconds until image "suse_real_key" with version "latest" is built successfully via API
     And I wait at most 300 seconds until image "suse_real_key" with version "latest" is inspected successfully via API
     When I wait until no Salt job is running on "build_host"

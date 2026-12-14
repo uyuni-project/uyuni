@@ -99,14 +99,24 @@ public class MinionActionUtils {
     }
 
     /**
-     * Extracts the action id out of a json object like
+     * Extracts a numeric field out of a json object like
      * ScheduleMetadata without parsing the whole object
+     *
+     * @param field the name of the field to extract
+     * @return a function extracting the field value
      */
+    private static Function<JsonElement, Optional<Long>> extractLong(String field) {
+        return flatMap(Json::asLong)
+                .compose(flatMap(Json::asPrim))
+                .compose(flatMap(Json.getField(field)))
+                .compose(Json::asObj);
+    }
+
     private static final Function<JsonElement, Optional<Long>> EXTRACT_ACTION_ID =
-            flatMap(Json::asLong)
-                    .compose(flatMap(Json::asPrim))
-                    .compose(flatMap(Json.getField(ScheduleMetadata.SUMA_ACTION_ID)))
-                    .compose(Json::asObj);
+            extractLong(ScheduleMetadata.SUMA_ACTION_ID);
+
+    private static final Function<JsonElement, Optional<Long>> EXTRACT_ACTION_CHAIN_ID =
+            extractLong(ScheduleMetadata.SUMA_ACTION_CHAIN_ID);
 
     /**
     * Lookup job metadata to see if a package list refresh was requested.
@@ -136,7 +146,7 @@ public class MinionActionUtils {
              .flatMap(EXTRACT_ACTION_ID)
              .filter(id -> id == actionId)
              .isPresent()
-        );
+        ) || isActionChainRunning(serverAction, running);
 
         boolean actionIsWaitingForReboot = !serverAction.isStatusQueued() &&
                 TransactionalActionManager.findTransactionalActionHistory(serverAction.getServerId(), actionId)
@@ -150,6 +160,23 @@ public class MinionActionUtils {
         }
 
         return serverAction;
+    }
+
+    /**
+     * Action chain jobs carry the id of the chain instead of the id of the single actions.
+     * Check if a job of the action chain the action belongs to is running.
+     */
+    private static boolean isActionChainRunning(ServerAction serverAction, List<SaltUtil.RunningInfo> running) {
+        Set<Long> runningChainIds = running.stream()
+                .flatMap(r -> r.getMetadata(JsonElement.class).flatMap(EXTRACT_ACTION_CHAIN_ID).stream())
+                .collect(Collectors.toSet());
+        if (runningChainIds.isEmpty()) {
+            return false;
+        }
+        return ActionChainFactory.getActionChainsByAction(serverAction.getParentAction())
+                .map(ActionChain::getId)
+                .filter(runningChainIds::contains)
+                .isPresent();
     }
 
     private static void changeGroupAndPerms(Path dir, GroupPrincipal group) {

@@ -23,7 +23,7 @@ import java.io.OutputStreamWriter;
 public class PamServiceWrapper implements PamService {
 
     /* Path to the command, can be made configurable as well */
-    private static final String COMMAND = "/sbin/unix2_chkpwd";
+    private static final String COMMAND = "/usr/sbin/unix2_chkpwd";
     /* The specific authentication service to use for this instance */
     private final String authService;
     /** The {@link Runtime} instance to execute commands */

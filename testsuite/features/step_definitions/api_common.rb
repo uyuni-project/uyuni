@@ -697,6 +697,16 @@ When(/^I call audit\.list_systems_by_patch_status\(\) with CVE identifier "([^"]
   log "Result list: #{@result_list}"
 end
 
+Then(/^the call audit\.list_systems_by_patch_status\(\) with CVE identifier "([^"]*)" should fail$/) do |cve_identifier|
+  begin
+    result = $api_test.audit.list_systems_by_patch_status(cve_identifier)
+  rescue StandardError => e
+    log "Expected API failure: #{e.class}: #{e.message}"
+    next
+  end
+  raise ScriptError, "The audit of #{cve_identifier} returned #{result} instead of failing"
+end
+
 Then(/^I should get status "([^"]+)" for system "([0-9]+)"$/) do |status, system|
   @result = @result_list.select { |item| item['system_id'] == system.to_i }
   refute_empty(@result)

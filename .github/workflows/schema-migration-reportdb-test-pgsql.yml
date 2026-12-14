@@ -9,6 +9,7 @@ on:
     paths:
       - 'schema/reportdb/**/*'
       - 'schema/spacewalk/spacewalk-schema-upgrade'
+      - '.github/workflows/schema-migration-reportdb-test-pgsql.yml'
 
 permissions:
   contents: read

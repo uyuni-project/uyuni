@@ -100,6 +100,8 @@ IMMEDIATE_WAIT = ENV['IMMEDIATE_WAIT'] ? ENV['IMMEDIATE_WAIT'].to_i : 1
 $is_cloud_provider = ENV['PROVIDER'].match?(/aws|azure/)
 $is_gh_validation = ENV['PROVIDER'].include? 'podman'
 $is_containerized_server = %w[k3s podman rke2].include? ENV.fetch('CONTAINER_RUNTIME', '')
+# Reference environment job (a plain, long-lived deployment, not a test run)
+$is_reference = ENV.fetch('REFERENCE_ENV', '') == 'true'
 $is_rke2 = ENV.fetch('CONTAINER_RUNTIME', '').include? 'rke2'
 $is_transactional_server = host_transactional?('server')
 $is_using_build_image = ENV.fetch('IS_USING_BUILD_IMAGE', false)
@@ -345,9 +347,6 @@ After('@install_mlm_on_rke2') do |scenario|
   localhost = get_target('localhost')
   localhost.run("sed -i '/^export UYUNI_NOT_INSTALLED=/d' #{bashrc_file}")
   localhost.run("echo 'export UYUNI_NOT_INSTALLED=false' >> #{bashrc_file}")
-
-  # The server node was created before the install, as not deployed: rebuild it now that MLM runs in the pod.
-  get_target('server', refresh: true)
 end
 
 # get the Cobbler log output when it fails
@@ -359,6 +358,28 @@ After('@scope_cobbler') do |scenario|
       $stdout.puts line.to_s
     end
     $stdout.puts
+  end
+end
+
+# A feature tagged @oval_fixture replaces the package-owned OVAL sources of the server and syncs a fixture. Put the
+# sources back and remove the OVAL rows as soon as one of its scenarios fails, in case its cleanup scenarios do not run
+# (for example when the watchdog skips the rest of the run). A sync still running at that moment is not waited for.
+# A scenario tagged @bsc1291585 is expected to fail until the product fix: the scenarios after it still need the data.
+After('@oval_fixture') do |scenario|
+  next unless scenario.failed?
+  next if scenario.source_tag_names.include?('@bsc1291585')
+
+  # Each step on its own: a failed file restore must not prevent the database cleanup. Failed remote commands raise
+  # ScriptError, which is not a StandardError.
+  {
+    'put back the CPE of the systems' => -> { oval_restore_cpes },
+    'enable the use of OVAL data by the CVE audit' => -> { oval_set_metadata_audit(true) },
+    'restore the OVAL sources' => -> { oval_restore_sources },
+    'delete the OVAL data' => -> { oval_delete_all_data }
+  }.each do |action, helper|
+    helper.call
+  rescue StandardError, ScriptError => e
+    warn "Failed to #{action} of the server: #{e.message}"
   end
 end
 
@@ -1143,6 +1164,16 @@ end
 # skip tests if executed in containers for the GitHub validation
 Before('@skip_if_github_validation') do
   skip_this_scenario if $is_gh_validation
+end
+
+# do test only in the reference environment job
+Before('@reference') do
+  skip_this_scenario unless $is_reference
+end
+
+# skip tests in the reference environment job (long-lived server: keep its scheduled tasks enabled)
+Before('@skip_if_reference') do
+  skip_this_scenario if $is_reference
 end
 
 # skip tests if the server runs in a container

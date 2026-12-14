@@ -1,0 +1,2 @@
+- Fix apidoc: return value for listSystemsByPatchStatus
+  (bsc#1292496)

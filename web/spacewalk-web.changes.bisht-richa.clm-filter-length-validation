@@ -1,0 +1,2 @@
+- Limit content lifecycle filter fields to 128 characters and show
+  errors when creating a filter fails (bsc#1292395)

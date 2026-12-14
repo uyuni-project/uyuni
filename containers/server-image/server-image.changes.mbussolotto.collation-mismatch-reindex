@@ -1,0 +1,2 @@
+- Fix the database not being reindexed after a collation version
+  change, leaving collation version mismatch warnings

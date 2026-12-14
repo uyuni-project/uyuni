@@ -34,6 +34,10 @@ class ApiTest
   API_THREAD_KILL_GRACE = 10
   private_constant :API_THREAD_KILL_GRACE
 
+  # Seconds to let the logout of an API call run, so a stalled logout cannot keep the worker holding the semaphore.
+  API_LOGOUT_TIMEOUT = 10
+  private_constant :API_LOGOUT_TIMEOUT
+
   # Creates objects that are used to interact with the API.
   #
   # @param host [String] The target host ('server', 'server2', 'server3', ...).
@@ -103,7 +107,7 @@ class ApiTest
             response = make_api_call(name, *params)
           ensure
             begin
-              @connection.call('auth.logout', sessionKey: @token) if @token
+              Timeout.timeout(API_LOGOUT_TIMEOUT) { @connection.call('auth.logout', sessionKey: @token) } if @token
             ensure
               api_unlock if name.include?('user.')
             end
@@ -112,7 +116,12 @@ class ApiTest
         end
       end
     limit = DEFAULT_TIMEOUT * API_CALL_TIMEOUT_FACTOR
-    return thread.value if thread.join(limit)
+    begin
+      return thread.value if thread.join(limit)
+    ensure
+      # An outer deadline interrupting the join must not leave the worker holding the semaphore
+      thread.kill if thread.alive?
+    end
 
     # Killing the thread runs its ensure blocks: the mutex is released, the session closed and the lock freed.
     thread.kill

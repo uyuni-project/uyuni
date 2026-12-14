@@ -3,16 +3,12 @@
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#: ../html/src/components/input/range/Range.tsx:58
-#: ../html/src/components/input/range/Range.tsx:59
-#: ../html/src/components/input/range/Range.tsx:71
-#: ../html/src/components/input/range/Range.tsx:72
 #: ../html/src/core/intl/index.test.tsx:17
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 13:26+0100\n"
+"POT-Creation-Date: 2026-12-11 09:38+0100\n"
 "PO-Revision-Date: 2026-08-28 17:18+0000\n"
 "Last-Translator: Bone NI <bounkirdni@gmail.com>\n"
 "Language-Team: Lao <https://l10n.opensuse.org/projects/uyuni/web/lo/>\n"
@@ -30,6 +26,103 @@ msgstr "ຍັງເຫຼືອ"
 #: ../html/javascript/spacewalk-essentials.js:450
 msgid "The browser Internet Explorer is not supported. Try using Firefox, Chrome or Edge"
 msgstr "ບໍ່ຮອງຮັບບຣາວເຊີ Internet Explorer. ກະລຸນາລອງໃຊ້ Firefox, Chrome ຫຼື Edge"
+
+#. Whitespace
+#: ../html/javascript/spacewalk-pwstrength-handler.js:114
+msgid "No spaces, tabs, or newlines"
+msgstr ""
+
+#. Minimum length
+#: ../html/javascript/spacewalk-pwstrength-handler.js:117
+msgid "Minimum length"
+msgstr ""
+
+#. Maximum length
+#: ../html/javascript/spacewalk-pwstrength-handler.js:120
+msgid "Maximum length"
+msgstr ""
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:124
+#, fuzzy
+#| msgid "Require Uppercase Characters"
+msgid "Uppercase character"
+msgstr "ຕ້ອງການຕົວອັກສອນພິມໃຫຍ່"
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:129
+#, fuzzy
+#| msgid "Require Lowercase Characters"
+msgid "Lowercase character"
+msgstr "ຕ້ອງການຕົວອັກສອນພິມນ້ອຍ"
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:134
+msgid "Digit"
+msgstr ""
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:141
+#, fuzzy
+#| msgid "Require Special Characters"
+msgid "Special Characters"
+msgstr "ຕ້ອງການຕົວອັກສອນພິເສດ"
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:161
+msgid "Maximum {count} occurrences per character"
+msgstr ""
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:171
+#, fuzzy
+#| msgid "Restrict Consecutive Characters"
+msgid "No consecutive identical characters"
+msgstr "ຈຳກັດຕົວອັກສອນທີ່ລຽງກັນ"
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:188
+#, fuzzy
+#| msgid "CA password"
+msgid "Confirm the password"
+msgstr "ລະຫັດຜ່ານ CA"
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:191
+msgid "Passwords do not match"
+msgstr ""
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:194
+#, fuzzy
+#| msgid "Password"
+msgid "Password match"
+msgstr "ລະຫັດຜ່ານ"
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:197
+msgid "Passwords match, but the password does not meet the requirements"
+msgstr ""
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:204
+#: ../html/javascript/spacewalk-pwstrength-handler.js:205
+msgid "Password requirements could not be loaded."
+msgstr ""
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:212
+#: ../html/javascript/spacewalk-pwstrength-handler.js:213
+msgid "Loading password requirements."
+msgstr ""
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:222
+msgid "Leave blank to keep your current password."
+msgstr ""
+
+#: ../html/javascript/spacewalk-pwstrength-handler.js:244
+msgid "Password meets all requirements"
+msgstr ""
+
+#: ../html/src/components/CoCoScansList.tsx:86
+#: ../html/src/components/package/PackageListActionScheduler.tsx:93
+#: ../html/src/components/product-migration/utils.tsx:101
+#: ../html/src/manager/appstreams/appstreams.tsx:67
+#: ../html/src/manager/state/highstate.tsx:71
+#: ../html/src/manager/systems/appstreams/ssm-appstreams-configure.tsx:66
+#: ../html/src/manager/systems/coco/ssm-schedule.tsx:79
+#, fuzzy
+#| msgid "Action has been successfully added to the Action Chain "
+msgid "Action has been successfully added to the action chain <link>\"{name}\"</link>."
+msgstr "ເພີ່ມການດຳເນີນການເຂົ້າໃນ Action Chain ສຳເລັດແລ້ວ "
 
 #: ../html/src/components/CoCoScansList.tsx:93
 #: ../html/src/components/package/PackageListActionScheduler.tsx:100
@@ -56,7 +149,7 @@ msgstr "ຢືນຢັນການປະຕິບັດການຢັ້ງຢ
 #: ../html/src/manager/maintenance/ssm/schedule-picker.tsx:132
 #: ../html/src/manager/minion/ansible/schedule-playbook.tsx:165
 #: ../html/src/manager/minion/details/support-data.tsx:151
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:280
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:317
 #: ../html/src/manager/systems/coco/ssm-schedule.tsx:122
 msgid "Schedule"
 msgstr "ກຳນົດເວລາ"
@@ -65,7 +158,7 @@ msgstr "ກຳນົດເວລາ"
 #: ../html/src/components/CoCoScansList.tsx:210
 #: ../html/src/components/package/PackageListActionScheduler.tsx:200
 #: ../html/src/manager/admin/hub/peripheral-details.tsx:49
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:290
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:327
 msgid "Back to list"
 msgstr "ກັບຄືນໄປລາຍການ"
 
@@ -88,6 +181,10 @@ msgstr "ບໍ່ມີການສະແກນ"
 #: ../html/src/components/FormulaForm.tsx:30
 msgid "Formula saved. Applying the highstate is not needed for this formula."
 msgstr "ບັນທຶກຟໍມູລາແລ້ວ. ບໍ່ຈຳເປັນຕ້ອງໃຊ້ highstate ສຳລັບຟໍມູລານີ້."
+
+#: ../html/src/components/FormulaForm.tsx:144
+msgid "Multiple Group formulas detected. Only one formula for \"{name}\" can be used on each system!"
+msgstr ""
 
 #: ../html/src/components/FormulaForm.tsx:175
 msgid "Please input required fields: {fields}"
@@ -191,7 +288,7 @@ msgstr "ຈຳເປັນຕ້ອງມີເນື້ອໃນ SCAP."
 
 #: ../html/src/components/audit/schedule-scap-scan-form.tsx:235
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:202
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:331
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:585
 msgid "XCCDF Profile"
 msgstr "ໂປຣໄຟລ໌ XCCDF"
 
@@ -272,6 +369,10 @@ msgstr "ສ້າງແບບຊ້ຳຄືນ"
 msgid "Attestations"
 msgstr "ການຢັ້ງຢືນ"
 
+#: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:47
+msgid "No attestation report available. Schedule an execution to create one."
+msgstr ""
+
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:54
 msgid "Attestation"
 msgstr "ການຢັ້ງຢືນ"
@@ -323,6 +424,7 @@ msgstr "ແກ້ໄຂຫຼ້າສຸດ"
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:63
 #: ../html/src/manager/images/image-view-runtime.tsx:144
 #: ../html/src/manager/images/image-view.tsx:735
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:361
 #: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:177
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:790
 #: ../html/src/manager/systems/virtual-list.tsx:99
@@ -348,7 +450,7 @@ msgstr "ເວລາການຢັ້ງຢືນ"
 #: ../html/src/manager/images/image-view.tsx:748
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:71
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:53
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:220
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:234
 #: ../html/src/manager/salt/keys/key-management.tsx:219
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:77
 msgid "Actions"
@@ -363,7 +465,7 @@ msgstr "ການດຳເນີນການ"
 #: ../html/src/manager/images/image-view.tsx:754
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:76
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:58
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:225
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:239
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:392
 #: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:175
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:83
@@ -496,9 +598,9 @@ msgstr "ເລືອກຕາຕະລາງ"
 #: ../html/src/components/hub/ModalEditButton.tsx:104
 #: ../html/src/components/large-text-attachment.tsx:201
 #: ../html/src/components/panels/CreatorPanel.tsx:128
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:164
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:174
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:212
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:224
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:229
 #: ../html/src/manager/minion/ansible/edit-ansible-path.tsx:21
 #: ../html/src/manager/minion/ansible/edit-ansible-vars-modal.tsx:104
 #: ../html/src/manager/minion/ansible/new-ansible-path.tsx:39
@@ -566,7 +668,7 @@ msgstr "ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການ {acti
 #: ../html/src/manager/admin/access-control/access-group-tab-container.tsx:54
 #: ../html/src/manager/admin/setup/proxy/proxy.tsx:62
 #: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:70
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:211
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:216
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:133
 #: ../html/src/manager/content-management/shared/components/panels/promote/promote.tsx:112
 #: ../html/src/manager/images/image-view-overview.tsx:737
@@ -595,9 +697,9 @@ msgstr "ຍົກເລີກ"
 #: ../html/src/manager/audit/scap/list-scap-content.tsx:105
 #: ../html/src/manager/audit/scap/list-scap-policies.tsx:111
 #: ../html/src/manager/audit/scap/list-tailoring-files.tsx:98
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:187
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:192
 #: ../html/src/manager/content-management/list-filters/list-filters.tsx:161
-#: ../html/src/manager/content-management/list-filters/list-filters.tsx:249
+#: ../html/src/manager/content-management/list-filters/list-filters.tsx:250
 #: ../html/src/manager/content-management/project/project.tsx:112
 #: ../html/src/manager/images/image-profiles.tsx:142
 #: ../html/src/manager/images/image-profiles.tsx:217
@@ -616,9 +718,9 @@ msgstr "ຍົກເລີກ"
 #: ../html/src/manager/notifications/notifications-list.tsx:121
 #: ../html/src/manager/packages/list.tsx:78
 #: ../html/src/manager/packages/list.tsx:131
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:256
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:259
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:242
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:490
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:493
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:256
 #: ../html/src/manager/salt/keys/key-management.tsx:60
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:132
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:134
@@ -807,7 +909,7 @@ msgstr "ຊື່ຊ່ອງທາງ"
 #: ../html/src/components/hub/ChannelSelectorTable.tsx:151
 #: ../html/src/manager/admin/setup/products/products.tsx:663
 #: ../html/src/manager/admin/setup/products/products.tsx:1055
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:177
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:197
 #: ../html/src/manager/images/image-view-packages.tsx:56
 #: ../html/src/manager/minion/ptf/ptf-column-definition.tsx:28
 msgid "Architecture"
@@ -917,8 +1019,8 @@ msgstr "ບໍ່ມີ ISSv1 slave ທີ່ຈະຍ້າຍ."
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:58
 #: ../html/src/manager/minion/ansible/ansible-var-yaml-editor.tsx:275
 #: ../html/src/manager/minion/ansible/schedule-playbook.tsx:157
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:241
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:243
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:469
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:471
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:111
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:113
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:192
@@ -971,9 +1073,9 @@ msgstr "ບໍ່ໄດ້ກຳນົດ"
 #: ../html/src/manager/maintenance/details/maintenance-windows-details.tsx:44
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:85
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:67
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:248
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:251
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:233
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:476
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:479
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:247
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:125
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:127
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:91
@@ -1629,11 +1731,11 @@ msgstr "ກັ່ນຕອງດ້ວຍຊື່ແພັກເກດ"
 
 #: ../html/src/components/package/PackageListActionScheduler.tsx:225
 #: ../html/src/components/package/PackageListActionScheduler.tsx:259
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:164
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:173
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:183
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:279
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:321
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:184
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:193
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:203
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:305
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:355
 #: ../html/src/manager/images/image-view-packages.tsx:55
 #: ../html/src/manager/minion/packages/package-states.tsx:348
 msgid "Package Name"
@@ -1642,6 +1744,14 @@ msgstr "ຊື່ແພັກເກດ"
 #: ../html/src/components/pagination.tsx:115
 msgid "Items {from} - {to} of {total}"
 msgstr "ລາຍການ {from} - {to} ຈາກທັງໝົດ {total}"
+
+#: ../html/src/components/pagination.tsx:145
+msgid ""
+"{total, plural,\n"
+"            one {<dropdown></dropdown> of # page}\n"
+"            other {<dropdown></dropdown> of # pages}\n"
+"        }"
+msgstr ""
 
 #: ../html/src/components/picker/recurring-event-picker.tsx:62
 msgid "Sunday"
@@ -1674,7 +1784,7 @@ msgstr "ວັນເສົາ"
 #: ../html/src/components/picker/recurring-event-picker.tsx:335
 #: ../html/src/manager/maintenance/edit/schedule-edit.tsx:102
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:37
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:182
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:188
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:23
 msgid "Schedule Name"
 msgstr "ຊື່ຕາຕະລາງ"
@@ -1706,6 +1816,10 @@ msgstr "ຈຳກັດວັນທີໄວ້ທີ່ 28 ເພື່ອໃ�
 #: ../html/src/components/picker/recurring-event-picker.tsx:487
 msgid "Custom Quartz format:"
 msgstr "ຮູບແບບ Quartz ແບບກຳນົດເອງ:"
+
+#: ../html/src/components/picker/recurring-event-picker.tsx:497
+msgid "e.g. \"0 15 2 ? * 7\""
+msgstr ""
 
 #: ../html/src/components/picker/recurring-event-picker.tsx:516
 msgid "Select a Schedule"
@@ -1739,12 +1853,12 @@ msgid "Search"
 msgstr "ຄົ້ນຫາ"
 
 #: ../html/src/components/policies-picker.tsx:181
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:326
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:580
 msgid "Policy Name"
 msgstr "ຊື່ນະໂຍບາຍ"
 
 #: ../html/src/components/policies-picker.tsx:182
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:330
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:584
 msgid "Data Stream"
 msgstr "Data Stream"
 
@@ -1769,8 +1883,8 @@ msgstr "Data Stream"
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:49
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-form.tsx:40
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties-view.tsx:51
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:307
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:335
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:561
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:589
 #: ../html/src/manager/systems/details/snapshots.tsx:169
 msgid "Description"
 msgstr "ຄຳອະທິບາຍ"
@@ -1972,7 +2086,7 @@ msgid "Reorder"
 msgstr "ຈັດລຳດັບໃໝ່"
 
 #: ../html/src/components/states-picker.tsx:474
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:271
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:308
 #, fuzzy
 #| msgid "Registration date:"
 msgid "Use transactional update"
@@ -2007,12 +2121,12 @@ msgid "There are no states assigned."
 msgstr "ບໍ່ມີການມອບໝາຍ State."
 
 #: ../html/src/components/states-picker.tsx:528
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:290
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:544
 msgid "State Name"
 msgstr "ຊື່ State"
 
 #: ../html/src/components/states-picker.tsx:529
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:303
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:557
 msgid "State Label"
 msgstr "ປ້າຍຊື່ State"
 
@@ -2074,7 +2188,7 @@ msgid "Peripheral Server"
 msgstr "ເຊີເວີອຸປະກອນຕໍ່ພ່ວງ"
 
 #: ../html/src/components/systems.tsx:108
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:205
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:227
 msgid "Security Advisory"
 msgstr "ຄຳແນະນຳຄວາມປອດໄພ"
 
@@ -2108,7 +2222,7 @@ msgid "not equal to"
 msgstr "ບໍ່ເທົ່າກັບ"
 
 #: ../html/src/components/table/NumericSearchField.tsx:71
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:150
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:168
 msgid "Matcher"
 msgstr "ຕົວຈັບຄູ່"
 
@@ -2187,6 +2301,10 @@ msgstr "ຕ້ອງການຊ່ອງທາງນີ້"
 #: ../html/src/core/intl/index.stories.tsx:30
 msgid "Please see <link>Format.JS docs</link> for the message syntax."
 msgstr "ກະລຸນາເບິ່ງ <link>Format.JS docs</link> ສຳລັບຮູບແບບໄວຍາກອນຂອງຂໍ້ຄວາມ."
+
+#: ../html/src/core/intl/index.stories.tsx:50
+msgid "{itemCount, plural, one {# item selected} other {# items selected}}"
+msgstr ""
 
 #: ../html/src/core/intl/index.test.tsx:15
 msgid "foo"
@@ -2505,31 +2623,31 @@ msgid "Set up monitoring for your {productName} server."
 msgstr "ຕັ້ງຄ່າການຕິດຕາມສຳລັບເຊີເວີ {productName} ຂອງທ່ານ."
 
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:343
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:35
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:37
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:140
 msgid "General"
 msgstr "ທົ່ວໄປ"
 
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:348
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:40
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:42
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:145
 msgid "Bootstrap Script"
 msgstr "ສະຄຣິບ Bootstrap"
 
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:353
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:45
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:47
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:150
 msgid "Organizations"
 msgstr "ອົງກອນ (Organizations)"
 
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:358
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:50
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:52
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:155
 msgid "Restart"
 msgstr "ຣີສະຕາດ"
 
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:363
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:55
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:57
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:160
 msgid "Cobbler"
 msgstr "Cobbler"
@@ -2537,19 +2655,19 @@ msgstr "Cobbler"
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:367
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:379
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:391
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:59
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:61
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:164
 msgid "Monitoring"
 msgstr "ການຕິດຕາມ"
 
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:370
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:62
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:64
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:167
 msgid "Password Policy"
 msgstr "ນະໂຍບາຍລະຫັດຜ່ານ"
 
 #: ../html/src/manager/admin/config/monitoring-admin.tsx:373
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:65
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:67
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:170
 #: ../html/src/manager/admin/server-settings/server-settings.tsx:175
 #, fuzzy
@@ -2621,15 +2739,13 @@ msgid "Hub Details"
 msgstr "ລາຍລະອຽດຮັບ (Hub)"
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:86
-#, fuzzy
-#| msgid "A customized GPG key is currently configured for this hub."
-msgid "No hub is currently configured for this server. "
-msgstr "ກະແຈ GPG ທີ່ກຳນົດເອງຖືກຕັ້ງຄ່າໄວ້ສຳລັບຮັບນີ້ແລ້ວ."
+msgid "No hub is currently configured for this server. Refresh this page after configuring this server as a peripheral, to see the hub details"
+msgstr ""
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:95
 #, fuzzy
 #| msgid "This access token cannot be deleted. It is currently used by peripheral {fqdn}"
-msgid "This server is currently registered as peripheral of hub {fqdn}. "
+msgid "This server is currently registered as peripheral of hub {fqdn}. This page shows the details of the hub server."
 msgstr "ບໍ່ສາມາດລຶບໂທເຄັນການເຂົ້າເຖິງນີ້ໄດ້ ເພາະມັນຖືກໃຊ້ໂດຍ peripheral {fqdn}"
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:114
@@ -2655,7 +2771,7 @@ msgstr "{fqdn} - ລາຍລະອຽດ Peripheral"
 #: ../html/src/manager/admin/hub/peripheral-details.tsx:57
 #, fuzzy
 #| msgid "The server {fqdn} is currently registered as peripheral of this hub. "
-msgid "The server {fqdn} is currently registered as peripheral of this hub. "
+msgid "The server {fqdn} is currently registered as peripheral of this hub. This page shows the details of the peripheral server."
 msgstr "ເຊີເວີ {fqdn} ຖືກລົງທະບຽນເປັນສ່ວນຕໍ່ພ່ວງຂອງ hub ນີ້ໃນຕອນນີ້. "
 
 #: ../html/src/manager/admin/hub/peripherals.tsx:30
@@ -2707,69 +2823,75 @@ msgstr "ບໍ່ເຄີຍ"
 msgid "Add PAYG Connection"
 msgstr "ເພີ່ມການເຊື່ອມຕໍ່ PAYG"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:26
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:28
 msgid "Server Configuration - Password Policy"
 msgstr "ການກຳນົດຄ່າເຊີເວີ - ນະໂຍບາຍລະຫັດຜ່ານ"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:29
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:31
 msgid "Set up your server local users password policy."
 msgstr "ຕັ້ງຄ່ານະໂຍບາຍລະຫັດຜ່ານສຳລັບຜູ້ໃຊ້ພາຍໃນເຊີເວີ."
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:70
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:72
 msgid "Password Policy Settings"
 msgstr "ການຕັ້ງຄ່ານະໂຍບາຍລະຫັດຜ່ານ"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:73
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:75
 msgid "Min Password Length"
 msgstr "ຄວາມຍາວລະຫັດຜ່ານຂັ້ນຕ່ຳ"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:82
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:84
 msgid "Max Password Length"
 msgstr "ຄວາມຍາວລະຫັດຜ່ານສູງສຸດ"
 
 #. Require Digits
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:100
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:102
 msgid "Require Digits"
 msgstr "ຕ້ອງການຕົວເລກ"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:103
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:105
 msgid "Require Lowercase Characters"
 msgstr "ຕ້ອງການຕົວອັກສອນພິມນ້ອຍ"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:110
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:112
 msgid "Require Uppercase Characters"
 msgstr "ຕ້ອງການຕົວອັກສອນພິມໃຫຍ່"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:117
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:119
 msgid "Restrict Consecutive Characters"
 msgstr "ຈຳກັດຕົວອັກສອນທີ່ລຽງກັນ"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:124
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:126
 msgid "Require Special Characters"
 msgstr "ຕ້ອງການຕົວອັກສອນພິເສດ"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:134
-msgid "Allowed Special Characters"
-msgstr "ຕົວອັກສອນພິເສດທີ່ອະນຸຍາດ"
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:136
+#, fuzzy
+#| msgid "Require Special Characters"
+msgid "Required Special Characters"
+msgstr "ຕ້ອງການຕົວອັກສອນພິເສດ"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:143
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:146
+msgid "When enabled, passwords must contain at least one of the specified characters. Other special characters are also allowed."
+msgstr ""
+
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:153
 msgid "Restrict Characters Occurrences"
 msgstr "ຈຳກັດການປະກົດຂອງຕົວອັກສອນ"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:150
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:160
 msgid "Max Characters Occurrences"
 msgstr "ຈຳນວນການປະກົດຂອງຕົວອັກສອນສູງສຸດ"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:168
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:179
 msgid "Password Policy Changed"
 msgstr "ປ່ຽນແປງນະໂຍບາຍລະຫັດຜ່ານແລ້ວ"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:178
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:189
 #: ../html/src/manager/appstreams/actions-appstreams.tsx:14
 msgid "Reset"
 msgstr "ລ້າງຄ່າ"
 
-#: ../html/src/manager/admin/password-policy/password-policy.tsx:185
+#: ../html/src/manager/admin/password-policy/password-policy.tsx:196
 msgid "Password Policy Reset to Default"
 msgstr "ຣີເຊັດນະໂຍບາຍລະຫັດຜ່ານເປັນຄ່າເລີ່ມຕົ້ນແລ້ວ"
 
@@ -2797,12 +2919,6 @@ msgstr "ກຳລັງແກ້ໄຂຄຸນສົມບັດ.."
 msgid "Last Status Update"
 msgstr "ການອັບເດດສະຖານະຫຼ້າສຸດ"
 
-#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-edit.tsx:56
-#, fuzzy
-#| msgid "Edit"
-msgid "Edit "
-msgstr "ແກ້ໄຂ"
-
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-edit.tsx:71
 msgid "Editing ssh connection data.."
 msgstr "ກຳລັງແກ້ໄຂຂໍ້ມູນການເຊື່ອມຕໍ່ ssh.."
@@ -2819,6 +2935,7 @@ msgstr "SSH Port"
 
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-form.tsx:75
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-view.tsx:27
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:424
 #: ../html/src/manager/systems/bootstrap/bootstrap-minions.tsx:519
 #: ../html/src/manager/systems/details/snapshots.tsx:161
 msgid "User"
@@ -2944,6 +3061,12 @@ msgstr "ການຕິດຕັ້ງຜະລິດຕະພັນຕໍ່ໄ
 msgid "Selected channels were scheduled successfully for syncing."
 msgstr "ກຳນົດເວລາການຊິງຄ໌ (sync) ຊ່ອງທາງທີ່ເລືອກສຳເລັດແລ້ວ."
 
+#: ../html/src/manager/admin/setup/products/products.tsx:325
+#, fuzzy
+#| msgid "The following product installations failed. Please check log files."
+msgid "The following channel installations for \"{product}\" failed. Please check log files."
+msgstr "ການຕິດຕັ້ງຜະລິດຕະພັນຕໍ່ໄປນີ້ຫຼົ້ມເຫຼວ. ກະລຸນາກວດສອບໄຟລ໌ບັນທຶກ (log)."
+
 #: ../html/src/manager/admin/setup/products/products.tsx:356
 msgid "A refresh of the product data is currently running in the background. Please try again later."
 msgstr "ກຳລັງໂຫຼດຂໍ້ມູນຜະລິດຕະພັນໃໝ່ໃນພື້ນຫຼັງ. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ."
@@ -2997,24 +3120,6 @@ msgstr "ຊ່ອງທາງ (Channels)"
 #: ../html/src/manager/admin/setup/products/products.tsx:679
 msgid "Recommended"
 msgstr "ແນະນຳ"
-
-#: ../html/src/manager/admin/setup/products/products.tsx:860
-#, fuzzy
-#| msgid "No channels synchronized."
-msgid " channels sync failed"
-msgstr "ບໍ່ມີຊ່ອງທາງທີ່ຊິງຄ໌."
-
-#: ../html/src/manager/admin/setup/products/products.tsx:868
-#, fuzzy
-#| msgid "sync in progress"
-msgid " channels sync in progress"
-msgstr "ກຳລັງຊິງຄ໌"
-
-#: ../html/src/manager/admin/setup/products/products.tsx:876
-#, fuzzy
-#| msgid "No channels synchronized."
-msgid " channels synced"
-msgstr "ບໍ່ມີຊ່ອງທາງທີ່ຊິງຄ໌."
 
 #: ../html/src/manager/admin/setup/products/products.tsx:900
 msgid "To enable this product, the parent product should be selected first"
@@ -3295,16 +3400,20 @@ msgid "Affected, patches available in channels which are not assigned"
 msgstr "ໄດ້ຮັບຜົນກະທົບ, ມີແພັດໃຫ້ໃຊ້ໃນຊ່ອງທາງທີ່ຍັງບໍ່ໄດ້ມອບໝາຍ"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:51
-#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:59
-#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:95
 #, fuzzy
 #| msgid "The client is affected by a vulnerability for which a patch has not yet been released."
-msgid "The client is affected by a vulnerability and we have a patch for it,"
+msgid "The client is affected by a vulnerability and we have a patch for it, but the channel(s) offering the patch are not assigned to the client."
 msgstr "ໄຄລແອນໄດ້ຮັບຜົນກະທົບຈາກຊ່ອງໂຫວ່ທີ່ຍັງບໍ່ທັນມີແພັດອອກມາ."
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:57
 msgid "Affected, patches available in a Product Migration target"
 msgstr "ໄດ້ຮັບຜົນກະທົບ, ມີແພັດໃຫ້ໃຊ້ໃນເປົ້າໝາຍການຍ້າຍຜະລິດຕະພັນ (Product Migration)"
+
+#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:59
+#, fuzzy
+#| msgid "The client is affected by a vulnerability for which a patch has not yet been released."
+msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch requires migrating the product to a newer version."
+msgstr "ໄຄລແອນໄດ້ຮັບຜົນກະທົບຈາກຊ່ອງໂຫວ່ທີ່ຍັງບໍ່ທັນມີແພັດອອກມາ."
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:65
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:66
@@ -3342,12 +3451,18 @@ msgstr "ໄດ້ຮັບຜົນກະທົບ, ແພັດບໍ່ມີ�
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:87
 #, fuzzy
 #| msgid "The client is affected by a vulnerability for which a patch has not yet been released."
-msgid "The client is affected by a vulnerability for which a patch has been released,"
+msgid "The client is affected by a vulnerability for which a patch has been released, but the patch can't be found in the relevant channels."
 msgstr "ໄຄລແອນໄດ້ຮັບຜົນກະທົບຈາກຊ່ອງໂຫວ່ທີ່ຍັງບໍ່ທັນມີແພັດອອກມາ."
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:93
 msgid "Affected, partial patch available in assigned channel"
 msgstr "ໄດ້ຮັບຜົນກະທົບ, ມີແພັດບາງສ່ວນໃນຊ່ອງທາງທີ່ມອບໝາຍແລ້ວ"
+
+#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:95
+#, fuzzy
+#| msgid "The client is affected by a vulnerability for which a patch has not yet been released."
+msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch will only update some of the vulnerable packages."
+msgstr "ໄຄລແອນໄດ້ຮັບຜົນກະທົບຈາກຊ່ອງໂຫວ່ທີ່ຍັງບໍ່ທັນມີແພັດອອກມາ."
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:101
 msgid "Unknown, CVE metadata not available"
@@ -3466,12 +3581,6 @@ msgstr "ເກີດຂໍ້ຜິດພາດໃນລະຫວ່າງກາ
 msgid "An unexpected error occurred."
 msgstr "ເກີດຂໍ້ຜິດພາດທີ່ບໍ່ຄາດຄິດ."
 
-#: ../html/src/manager/audit/scap/create-scap-content.tsx:97
-#, fuzzy
-#| msgid "SCAP Content"
-msgid "Edit SCAP Content"
-msgstr "ເນື້ອຫາ SCAP"
-
 #: ../html/src/manager/audit/scap/create-scap-content.tsx:114
 msgid "SCAP Datastream File"
 msgstr "ໄຟລ໌ SCAP Datastream"
@@ -3497,15 +3606,6 @@ msgstr "ໄຟລ໌ XCCDF"
 #: ../html/src/manager/audit/scap/create-scap-content.tsx:139
 msgid "Upload the XCCDF file (*-xccdf.xml)"
 msgstr "ອັບໂຫຼດໄຟລ໌ XCCDF (*-xccdf.xml)"
-
-#: ../html/src/manager/audit/scap/create-scap-content.tsx:151
-#: ../html/src/manager/audit/scap/create-scap-policy.tsx:319
-#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:145
-#: ../html/src/manager/images/image-profile-edit.tsx:501
-#: ../html/src/manager/images/image-store-edit.tsx:218
-#: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:205
-msgid "Update"
-msgstr "ອັບເດດ"
 
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:131
 msgid "SCAP Content is required"
@@ -3544,23 +3644,20 @@ msgstr "ສິ່ງນີ້ຕ້ອງມີການເຂົ້າເຖິ
 msgid "Back to List"
 msgstr "ກັບຄືນໄປລາຍການ"
 
+#: ../html/src/manager/audit/scap/create-scap-policy.tsx:319
+#: ../html/src/manager/images/image-profile-edit.tsx:501
+#: ../html/src/manager/images/image-store-edit.tsx:218
+#: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:205
+msgid "Update"
+msgstr "ອັບເດດ"
+
 #: ../html/src/manager/audit/scap/create-tailoring-file.tsx:89
 msgid "An error occurred while saving the tailoring file."
 msgstr "ເກີດຂໍ້ຜິດພາດໃນລະຫວ່າງການບັນທຶກໄຟລ໌ປັບແຕ່ງ."
 
-#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:100
-#, fuzzy
-#| msgid "Tailoring File"
-msgid "Edit Tailoring File"
-msgstr "ໄຟລ໌ປັບແຕ່ງ (Tailoring File)"
-
 #: ../html/src/manager/audit/scap/create-tailoring-file.tsx:119
 msgid "Current File"
 msgstr "ໄຟລ໌ປະຈຸບັນ"
-
-#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:128
-msgid "Replace File (optional)"
-msgstr "ແທນທີ່ໄຟລ໌ (ທາງເລືອກ)"
 
 #: ../html/src/manager/audit/scap/list-scap-content.tsx:48
 msgid "SCAP content has been deleted."
@@ -3704,6 +3801,7 @@ msgstr "ຜ່ານ"
 #: ../html/src/manager/audit/scap/scap-policy-details.tsx:241
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:38
 #: ../html/src/manager/images/image-view-overview.tsx:93
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:224
 msgid "Failed"
 msgstr "ຫຼົ້ມເຫຼວ (Failed)"
 
@@ -3800,6 +3898,7 @@ msgid "Please review warning and information messages below."
 msgstr "ກະລຸນາກວດສອບຂໍ້ຄວາມເຕືອນ ແລະ ຂໍ້ມູນຂ້າງລຸ່ມນີ້."
 
 #: ../html/src/manager/audit/subscription-matching/subscription-matching-messages.tsx:114
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:426
 msgid "Message"
 msgstr "ຂໍ້ຄວາມ"
 
@@ -4070,104 +4169,111 @@ msgstr "ອັບເດດຕົວກັ່ນຕອງສຳເລັດແລ
 msgid "Filter created successfully"
 msgstr "ສ້າງຕົວກັ່ນຕອງສຳເລັດແລ້ວ"
 
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:142
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:147
 msgid "Filter Details"
 msgstr "ລາຍລະອຽດຕົວກັ່ນຕອງ"
 
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:142
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:147
 msgid "Create a new filter"
 msgstr "ສ້າງຕົວກັ່ນຕອງໃໝ່"
 
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:191
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:196
 #, fuzzy
 #| msgid "This access token cannot be deleted. It is currently used by peripheral {fqdn}"
 msgid "This filter cannot be deleted because it is currently in use by one or more projects"
 msgstr "ບໍ່ສາມາດລຶບໂທເຄັນການເຂົ້າເຖິງນີ້ໄດ້ ເພາະມັນຖືກໃຊ້ໂດຍ peripheral {fqdn}"
 
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:198
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:203
 msgid "Filter deleted successfully"
 msgstr "ລຶບຕົວກັ່ນຕອງສຳເລັດແລ້ວ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:84
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:51
+#, fuzzy
+#| msgid "Must be at least 4 characters"
+msgid "Must not exceed {max} characters."
+msgstr "ຕ້ອງມີຢ່າງໜ້ອຍ 4 ຕົວອັກສອນ"
+
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:98
 msgid "Bear in mind that all the associated projects need to be rebuilt after a filter update"
 msgstr "ກະລຸນາຈື່ໄວ້ວ່າ ໂຄງການທີ່ກ່ຽວຂ້ອງທັງໝົດຕ້ອງຖືກສ້າງໃໝ່ຫຼັງຈາກມີການອັບເດດຕົວກັ່ນຕອງ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:97
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:111
 #, fuzzy
 #| msgid "Use a manual filter"
 msgid "Manual Filter"
 msgstr "ໃຊ້ຕົວກັ່ນຕອງແບບກຳນົດເອງ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:102
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:116
 #, fuzzy
 #| msgid "Use a template"
 msgid "Use Template"
 msgstr "ໃຊ້ແທມເພລດ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:114
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:130
 msgid "Filter Name"
 msgstr "ຊື່ຕົວກັ່ນຕອງ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:124
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:142
 msgid "Prefix"
 msgstr "ຄຳນຳໜ້າ (Prefix)"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:127
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:145
 msgid "The prefix will be prepended to the name of every individual filter created by the template"
 msgstr "ຄຳນຳໜ້າຈະຖືກຕື່ມໃສ່ທາງໜ້າຊື່ຂອງທຸກໆຕົວກັ່ນຕອງທີ່ສ້າງໂດຍແທມເພລດ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:137
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:155
 msgid "Filter Type"
 msgstr "ປະເພດຕົວກັ່ນຕອງ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:174
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:184
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:194
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:204
 msgid "Epoch"
 msgstr "Epoch"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:175
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:185
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:195
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:205
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:110
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:53
 #: ../html/src/manager/content-management/shared/components/panels/promote/promote.tsx:85
 #: ../html/src/manager/content-management/shared/components/panels/properties/properties.utils.ts:10
 #: ../html/src/manager/images/image-build.tsx:407
 #: ../html/src/manager/images/image-view.tsx:708
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:399
 #: ../html/src/manager/systems/details/mgr-server-info.tsx:93
 msgid "Version"
 msgstr "ເວີຊັນ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:176
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:186
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:196
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:206
 msgid "Release"
 msgstr "ການປ່ອຍ (Release)"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:193
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:215
 msgid "Advisory name"
 msgstr "ຊື່ແຈ້ງການ (Advisory)"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:206
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:228
 msgid "Bug Fix Advisory"
 msgstr "ແຈ້ງການແກ້ໄຂບັກ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:207
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:229
 msgid "Product Enhancement Advisory"
 msgstr "ແຈ້ງການເພີ່ມປະສິດທິພາບຜະລິດຕະພັນ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:209
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:231
 #: ../html/src/manager/content-management/shared/business/filters.enum.ts:181
 msgid "Advisory Type"
 msgstr "ປະເພດແຈ້ງການ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:223
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:245
 msgid "The stored issue date is in an invalid format. Please select a valid date and save the filter."
 msgstr "ວັນທີອອກທີ່ຈັດເກັບໄວ້ຢູ່ໃນຮູບແບບທີ່ບໍ່ຖືກຕ້ອງ. ກະລຸນາເລືອກວັນທີທີ່ຖືກຕ້ອງ ແລະ ບັນທຶກຕົວຕອງຄືນໃໝ່."
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:232
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:254
 msgid "Issued"
 msgstr "ອອກໃຫ້ເມື່ອ (Issued)"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:243
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:265
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:75
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:139
 #: ../html/src/manager/images/image-build.tsx:441
@@ -4177,49 +4283,49 @@ msgstr "ອອກໃຫ້ເມື່ອ (Issued)"
 msgid "Build"
 msgstr "Build"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:253
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:277
 #: ../html/src/manager/content-management/shared/business/filters.enum.ts:187
 #: ../html/src/manager/images/image-view-patches.tsx:101
 msgid "Synopsis"
 msgstr "ບົດສະຫຼຸບ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:265
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:289
 msgid "Reboot Required"
 msgstr "ຈຳເປັນຕ້ອງຣີບູດ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:266
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:290
 msgid "Package Manager Restart Required"
 msgstr "ຈຳເປັນຕ້ອງຣີສະຕາດຕົວຈັດການແພັກເກດ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:269
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:293
 msgid "Advisory Keywords"
 msgstr "ຄຳສຳຄັນຂອງແຈ້ງການ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:289
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:317
 msgid "Package Provides Name"
 msgstr "Package Provides Name"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:299
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:329
 #: ../html/src/manager/content-management/shared/business/filters.enum.ts:163
 msgid "Provides Name"
 msgstr "Provides Name"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:311
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:343
 #: ../html/src/manager/content-management/shared/business/filters.enum.ts:241
 msgid "Number"
 msgstr "ໝາຍເລກ"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:333
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:367
 #: ../html/src/manager/content-management/shared/components/panels/filters-project/filters-project.tsx:146
 msgid "Deny"
 msgstr "ປະຕິເສດ (Deny)"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:334
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:368
 #: ../html/src/manager/content-management/shared/components/panels/filters-project/filters-project.tsx:159
 msgid "Allow"
 msgstr "ອະນຸຍາດ (Allow)"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:336
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:370
 msgid "Rule"
 msgstr "ກົດເກນ"
 
@@ -4259,23 +4365,23 @@ msgstr "ໂຄງການທີ່ກຳລັງໃຊ້ງານ"
 msgid "Edit Filter"
 msgstr "ແກ້ໄຂຕົວຕອງ"
 
-#: ../html/src/manager/content-management/list-filters/list-filters.tsx:262
+#: ../html/src/manager/content-management/list-filters/list-filters.tsx:263
 msgid "Delete Filter"
 msgstr "ລຶບຕົວຕອງ"
 
-#: ../html/src/manager/content-management/list-filters/list-filters.tsx:265
+#: ../html/src/manager/content-management/list-filters/list-filters.tsx:266
 msgid "Are you sure you want to delete the filter"
 msgstr "ເຈົ້າມັ້ນໃຈບໍ່ວ່າຕ້ອງການລຶບຕົວຕອງນີ້"
 
-#: ../html/src/manager/content-management/list-filters/list-filters.tsx:274
+#: ../html/src/manager/content-management/list-filters/list-filters.tsx:275
 msgid "Delete Selected Filter(s)"
 msgstr "ລຶບຕົວຕອງທີ່ເລືອກ"
 
-#: ../html/src/manager/content-management/list-filters/list-filters.tsx:278
+#: ../html/src/manager/content-management/list-filters/list-filters.tsx:279
 msgid "Are you sure you want to delete the selected filter?"
 msgstr "ເຈົ້າມັ້ນໃຈບໍ່ວ່າຕ້ອງການລຶບຕົວຕອງທີ່ເລືອກໄວ້?"
 
-#: ../html/src/manager/content-management/list-filters/list-filters.tsx:279
+#: ../html/src/manager/content-management/list-filters/list-filters.tsx:280
 msgid "Are you sure you want to delete selected filters? ({count} filters selected)"
 msgstr "ເຈົ້າມັ້ນໃຈບໍ່ວ່າຕ້ອງການລຶບຕົວຕອງທີ່ເລືອກ? (ເລືອກໄວ້ {count} ຕົວຕອງ)"
 
@@ -4603,6 +4709,7 @@ msgstr "Built ແລ້ວ"
 
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:57
 #: ../html/src/manager/content-management/shared/components/panels/promote/promote.tsx:91
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:290
 msgid "not built"
 msgstr "ຍັງບໍ່ໄດ້ Built"
 
@@ -4808,23 +4915,23 @@ msgstr "ບໍ່ພົບໜ້າ {currentUrl} ທີ່ທ່ານຮ້ອ�
 #: ../html/src/manager/errors/not-found.tsx:16
 #, fuzzy
 #| msgid "If you typed this address into your browser, double-check the spelling and capitalization."
-msgid "If you typed this address into your browser, double-check the spelling and capitalization."
+msgid "If you typed this address into your browser, double-check the spelling and capitalization. The address you are copying may also be outdated."
 msgstr "ຫາກທ່ານພິມທີ່ຢູ່ນີ້ໃນບຣາວເຊີ, ກະລຸນາກວດສອບຕົວສະກົດ ແລະ ຕົວພິມໃຫຍ່/ນ້ອຍຄືນໃໝ່."
 
 #: ../html/src/manager/errors/not-found.tsx:22
 #, fuzzy
 #| msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your "
-msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your "
+msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your browser to try a different link, or use the top (or left) navigation bars to find the page you are looking for."
 msgstr "ຫາກທ່ານຄລິກລິ້ງມາ, ລິ້ງນັ້ນອາດຈະບໍ່ຖືກຕ້ອງ ຫຼື ເກົ່າເກີນໄປ. ຄລິກປຸ່ມກັບຄືນໃນ "
 
 #: ../html/src/manager/errors/not-found.tsx:29
-msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was "
-msgstr "ຫາກທ່ານໃຊ້ບຸກມາກ (bookmark), ໜ້ານີ້ອາດຈະຖືກຍ້າຍໄປບ່ອນອື່ນແລ້ວນັບຕັ້ງແຕ່ "
+msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was created. Use the top (or left) navigation bars to find the page you are looking for, and if you find the document be sure to update your bookmark."
+msgstr ""
 
 #: ../html/src/manager/errors/not-found.tsx:36
 #, fuzzy
 #| msgid "If you feel you've reached this page in error, please contact us with details of how you received "
-msgid "If you feel you've reached this page in error, please contact us with details of how you received "
+msgid "If you feel you've reached this page in error, please contact us with details of how you received this message."
 msgstr "ຫາກທ່ານຄິດວ່າເຂົ້າເຖິງໜ້ານີ້ດ້ວຍຂໍ້ຜິດພາດ, ກະລຸນາຕິດຕໍ່ພວກເຮົາພ້ອມລາຍລະອຽດ "
 
 #: ../html/src/manager/groups/config-channels/group-config-channels.tsx:35
@@ -5022,12 +5129,6 @@ msgid "Create additional custom info keys"
 msgstr "ສ້າງຄີຂໍ້ມູນກຳນົດເອງເພີ່ມເຕີມ"
 
 #: ../html/src/manager/images/image-profile-edit.tsx:523
-#, fuzzy
-#| msgid "Image Profile"
-msgid "Edit Image Profile: '"
-msgstr "ໂປຣໄຟລ໌ອິເມຈ"
-
-#: ../html/src/manager/images/image-profile-edit.tsx:523
 #: ../html/src/manager/images/image-profiles.tsx:153
 #: ../html/src/manager/images/image-profiles.tsx:154
 msgid "Create Image Profile"
@@ -5093,12 +5194,6 @@ msgstr "ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການລຶ
 #: ../html/src/manager/images/image-store-edit.tsx:171
 msgid "Use credentials"
 msgstr "ໃຊ້ຂໍ້ມູນປະຈຳຕົວ"
-
-#: ../html/src/manager/images/image-store-edit.tsx:240
-#, fuzzy
-#| msgid "Image Store"
-msgid "Edit Image Store: '"
-msgstr "ບ່ອນເກັບອິເມຈ"
 
 #: ../html/src/manager/images/image-store-edit.tsx:240
 msgid "Create Image Store"
@@ -5182,37 +5277,13 @@ msgstr "ເຂົ້າຄິວແລ້ວ"
 msgid "Go to event"
 msgstr "ໄປທີ່ເຫດການ"
 
-#: ../html/src/manager/images/image-view-overview.tsx:62
-#, fuzzy
-#| msgid "Queued"
-msgid " is queued"
-msgstr "ເຂົ້າຄິວແລ້ວ"
-
 #: ../html/src/manager/images/image-view-overview.tsx:69
 msgid "In progress"
-msgstr "ກຳລັງດຳເນີນການ"
-
-#: ../html/src/manager/images/image-view-overview.tsx:74
-#, fuzzy
-#| msgid "In progress"
-msgid " in progress"
 msgstr "ກຳລັງດຳເນີນການ"
 
 #: ../html/src/manager/images/image-view-overview.tsx:81
 msgid "Successful"
 msgstr "ສຳເລັດ"
-
-#: ../html/src/manager/images/image-view-overview.tsx:86
-#, fuzzy
-#| msgid "Successful"
-msgid " is successful"
-msgstr "ສຳເລັດ"
-
-#: ../html/src/manager/images/image-view-overview.tsx:98
-#, fuzzy
-#| msgid " failed"
-msgid " has failed"
-msgstr " ຫຼົ້ມເຫຼວ"
 
 #: ../html/src/manager/images/image-view-overview.tsx:105
 #: ../html/src/manager/images/image-view-overview.tsx:106
@@ -5232,12 +5303,6 @@ msgstr "ບໍ່ມີຂໍ້ມູນ"
 #: ../html/src/manager/images/image-view.tsx:540
 msgid "Built externally"
 msgstr "ບິວຈາກພາຍນອກ"
-
-#: ../html/src/manager/images/image-view-overview.tsx:140
-#, fuzzy
-#| msgid "Status"
-msgid " Status"
-msgstr "ສະຖານະ"
 
 #: ../html/src/manager/images/image-view-overview.tsx:145
 msgid "Picked Up"
@@ -5286,6 +5351,13 @@ msgstr "ແກ້ໄຂໂປຣໄຟລ໌"
 msgid "Edit store"
 msgstr "ແກ້ໄຂຮ້ານຄ້າ"
 
+#: ../html/src/manager/images/image-view-overview.tsx:475
+#: ../html/src/manager/images/image-view.tsx:807
+#, fuzzy
+#| msgid "Instance is outdated"
+msgid "Instance Details for \"{name}\""
+msgstr "ອິນສະແຕນຊ໌ເກົ່າເກີນໄປ"
+
 #: ../html/src/manager/images/image-view-overview.tsx:530
 #: ../html/src/manager/images/image-view-overview.tsx:531
 #: ../html/src/manager/images/image-view.tsx:498
@@ -5320,6 +5392,7 @@ msgid "Image Info"
 msgstr "ຂໍ້ມູນອິມເມຈ"
 
 #: ../html/src/manager/images/image-view-overview.tsx:634
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:294
 msgid "Build Status"
 msgstr "ສະຖານະການບິວ"
 
@@ -5660,7 +5733,7 @@ msgstr "ລຶບປະຕິທິນການບຳລຸງຮັກສາ"
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:51
 #: ../html/src/manager/maintenance/list/calendar-list.tsx:109
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:91
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:256
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:270
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:113
 msgid "Are you sure you want to delete the selected item?"
 msgstr "ເຈົ້າມີຄວາມໝັ້ນໃຈບໍ່ວ່າຕ້ອງການລຶບລາຍການທີ່ເລືອກ?"
@@ -5728,7 +5801,7 @@ msgid "Multi"
 msgstr "ຫຼາຍ"
 
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:106
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:164
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:166
 msgid "Schedule Details"
 msgstr "ລາຍລະອຽດຕາຕະລາງ"
 
@@ -5751,6 +5824,10 @@ msgstr "ຄົ້ນຫາລະບົບ"
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:229
 msgid "Current Schedule"
 msgstr "ຕາຕະລາງປະຈຸບັນ"
+
+#: ../html/src/manager/maintenance/edit/calendar-edit.tsx:123
+msgid "Url \"{url}\" is invalid"
+msgstr ""
 
 #: ../html/src/manager/maintenance/edit/calendar-edit.tsx:148
 msgid "Calendar data"
@@ -5781,12 +5858,12 @@ msgid "Refreshing the calendar will reschedule all affected actions."
 msgstr "ການຣີເຟຣຊປະຕິທິນຈະຈັດຕາຕະລາງການດຳເນີນການທີ່ມີຜົນກະທົບທັງໝົດໃໝ່."
 
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:46
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:280
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:317
 msgid "Update "
 msgstr "ອັບເດດ "
 
 #: ../html/src/manager/maintenance/edit/maintenance-windows-edit.tsx:46
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:280
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:317
 msgid "Create "
 msgstr "ສ້າງ "
 
@@ -5839,12 +5916,6 @@ msgstr "ລຸ່ມນີ້ແມ່ນລາຍຊື່ຕາຕະລາງ
 msgid "Below is a list of Maintenance Calendars available to the current user."
 msgstr "ລຸ່ມນີ້ແມ່ນລາຍຊື່ປະຕິທິນການບຳລຸງຮັກສາທີ່ມີໃຫ້ຜູ້ໃຊ້ປະຈຸບັນ."
 
-#: ../html/src/manager/maintenance/list/maintenance-windows-list.tsx:54
-#, fuzzy
-#| msgid "scheduled"
-msgid "schedule"
-msgstr "ກຳນົດເວລາແລ້ວ"
-
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:35
 msgid "No schedules created. Use Create to add a schedule."
 msgstr "ບໍ່ມີຕາຕະລາງທີ່ຖືກສ້າງ. ໃຊ້ປຸ່ມສ້າງເພື່ອເພີ່ມຕາຕະລາງ."
@@ -5852,18 +5923,6 @@ msgstr "ບໍ່ມີຕາຕະລາງທີ່ຖືກສ້າງ. ໃ�
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:92
 msgid "This will remove the schedule from all the systems assigned to it."
 msgstr "ນີ້ຈະລຶບຕາຕະລາງອອກຈາກທຸກລະບົບທີ່ຖືກກຳນົດໃຫ້ມັນ."
-
-#: ../html/src/manager/maintenance/maintenance-windows.tsx:150
-#, fuzzy
-#| msgid "Successful"
-msgid "successfully"
-msgstr "ສຳເລັດ"
-
-#: ../html/src/manager/maintenance/maintenance-windows.tsx:183
-#, fuzzy
-#| msgid "Error deregistering server"
-msgid "Error when deleting the "
-msgstr "ເກີດຂໍ້ຜິດພາດໃນການຍົກເລີກການລົງທະບຽນເຊີເວີ"
 
 #: ../html/src/manager/maintenance/maintenance-windows.tsx:196
 msgid "Calendar successfully refreshed"
@@ -5990,7 +6049,7 @@ msgstr "ເພີ່ມຕົວປ່ຽນ"
 
 #: ../html/src/manager/minion/ansible/ansible-var-yaml-editor.tsx:228
 #: ../html/src/manager/minion/ansible/variables/boolean-editor.tsx:54
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:175
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:179
 msgid "True"
 msgstr "ຈິງ"
 
@@ -6012,7 +6071,7 @@ msgid "Loading playbook contents.."
 msgstr "ກຳລັງໂຫຼດເນື້ອຫາ playbook..."
 
 #: ../html/src/manager/minion/ansible/schedule-playbook.tsx:153
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:264
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:300
 #: ../html/src/manager/state/highstate.tsx:129
 msgid "Test mode"
 msgstr "ໂໝດທົດສອບ"
@@ -6037,6 +6096,12 @@ msgstr "ເລືອກ Playbook ອື່ນ"
 #: ../html/src/manager/minion/ansible/schedule-playbook.tsx:181
 msgid "Save the current Playbook"
 msgstr "ບັນທຶກ Playbook ປັດຈຸບັນ"
+
+#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:191
+#, fuzzy
+#| msgid "Playbook File Name"
+msgid "Playbook \"{name}\""
+msgstr "ຊື່ໄຟລ໌ Playbook"
 
 #: ../html/src/manager/minion/ansible/schedule-playbook.tsx:200
 msgid "Schedule Playbook Execution"
@@ -6437,12 +6502,6 @@ msgstr "ຂັ້ນສູງ"
 msgid "Registry URL"
 msgstr "URL ຂອງເຣຈິສຕຣີ"
 
-#: ../html/src/manager/minion/proxy/proxy-config.tsx:338
-#, fuzzy
-#| msgid "e.g., 100"
-msgid "e.g., "
-msgstr "ຕົວຢ່າງ: 100"
-
 #: ../html/src/manager/minion/proxy/proxy-config.tsx:345
 msgid "Containers Tag"
 msgstr "ແທັກຂອງຄອນເທນເນີ"
@@ -6530,10 +6589,8 @@ msgid "Install Program Temporary Fixes (PTFs)"
 msgstr "ຕິດຕັ້ງ Program Temporary Fixes (PTFs)"
 
 #: ../html/src/manager/minion/ptf/ptf-install.renderer.tsx:33
-#, fuzzy
-#| msgid "No Program Temporary Fixes (PTFs) available."
-msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. "
-msgstr "ບໍ່ມີ Program Temporary Fixes (PTFs) ໃຫ້ໃຊ້ງານ."
+msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. These packages are only meant to address a specific open issue. Please follow the instructions from customer support before proceeding with the installation."
+msgstr ""
 
 #: ../html/src/manager/minion/ptf/ptf-install.renderer.tsx:37
 msgid "No Program Temporary Fixes (PTFs) available."
@@ -6552,10 +6609,8 @@ msgid "Remove Program Temporary Fixes (PTFs)"
 msgstr "ລຶບ Program Temporary Fixes (PTFs) ອອກ"
 
 #: ../html/src/manager/minion/ptf/ptf-list-remove.renderer.tsx:33
-#, fuzzy
-#| msgid "The following AppStream modules are currently available to the system."
-msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. "
-msgstr "ໂມດູນ AppStream ຕໍ່ໄປນີ້ມີໃຫ້ໃຊ້ໃນລະບົບ."
+msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. These PTFs may be scheduled for removal by selecting them and clicking \"Remove PTF\" below. Please note that removing any non-obsolete PTF will result in the installation of the most recent versions of the packages that are part of the PTF."
+msgstr ""
 
 #: ../html/src/manager/minion/ptf/ptf-list-remove.renderer.tsx:38
 msgid "No Program Temporary Fixes (PTFs) installed."
@@ -6820,160 +6875,317 @@ msgstr "ໄຟລ໌ CA ໃນຮູບແບບ PEM"
 msgid "In PEM format"
 msgstr "ໃນຮູບແບບ PEM"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:103
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:105
 msgid "Execution time"
 msgstr "ເວລາປະຕິບັດການ"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:169
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:171
 msgid "State:"
 msgstr "ສະຖານະ (State):"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:170
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:169
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:173
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:175
 msgid "Active"
 msgstr "ໃຊ້ງານຢູ່"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:170
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:173
 msgid "Inactive"
 msgstr "ບໍ່ໄດ້ໃຊ້ງານ"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:174
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:178
 msgid "Test"
 msgstr "ທົດສອບ"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:179
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:183
 msgid "Action type"
 msgstr "ປະເພດການດຳເນີນການ"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:183
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:187
 msgid "Target type"
 msgstr "ປະເພດເປົ້າໝາຍ"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:187
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:191
 msgid "Target name"
 msgstr "ຊື່ເປົ້າໝາຍ"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:191
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:203
 msgid "Created by"
 msgstr "ສ້າງໂດຍ"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:196
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:208
 msgid "Created at"
 msgstr "ສ້າງເມື່ອ"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:202
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:215
+#, fuzzy
+#| msgid "Last Execution Times"
+msgid "Last execution status"
+msgstr "ເວລາການເຮັດວຽກຫຼ້າສຸດ"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:219
+#, fuzzy
+#| msgid "Successful"
+msgid "Success"
+msgstr "ສຳເລັດ"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:234
+#, fuzzy
+#| msgid "Executions"
+msgid "Next execution"
+msgstr "ການປະຕິບັດການ"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:244
+#, fuzzy
+#| msgid "Reschedule the inspect"
+msgid "None (schedule is inactive)"
+msgstr "ຈັດຕາຕະລາງການກວດສອບໃໝ່"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:251
 msgid "Quartz format string"
 msgstr "ສາຍອັກສອນຮູບແບບ Quartz"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:214
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:271
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:120
+#, fuzzy
+#| msgid "Content Provider"
+msgid "Content Project"
+msgstr "ຜູ້ໃຫ້ບໍລິການເນື້ອຫາ"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:282
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:315
+#, fuzzy
+#| msgid "Target environment"
+msgid "Target Environment"
+msgstr "ສະພາບແວດລ້ອມເປົ້າໝາຍ"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:286
+#, fuzzy
+#| msgid "Version"
+msgid "Deployed Version"
+msgstr "ເວີຊັນ"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:297
+#, fuzzy
+#| msgid " failed"
+msgid "Last build failed"
+msgstr " ຫຼົ້ມເຫຼວ"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:304
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:162
+#, fuzzy
+#| msgid "Add Environment"
+msgid "Source Environment"
+msgstr "ເພີ່ມສະພາບແວດລ້ອມ"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:330
+#, fuzzy
+#| msgid "Last modified"
+msgid "Last promotion failed"
+msgstr "ແກ້ໄຂຫຼ້າສຸດ"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:341
+msgid "In sync (version {v})"
+msgstr ""
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:348
+msgid "Ready to promote ({count} version(s) ahead)"
+msgstr ""
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:354
+#, fuzzy
+#| msgid "Update"
+msgid "Up to date"
+msgstr "ອັບເດດ"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:357
+#, fuzzy
+#| msgid "not built"
+msgid "Not built yet"
+msgstr "ຍັງບໍ່ໄດ້ Built"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:367
+#, fuzzy
+#| msgid "Promote"
+msgid "Last Promoted"
+msgstr "ສົ່ງເສີມ (Promote)"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:374
+#, fuzzy
+#| msgid "Content Lifecycle Filters"
+msgid "Content Lifecycle Details"
+msgstr "ຕົວກັ່ນຕອງ Content Lifecycle"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:391
+#, fuzzy
+#| msgid "Instance is outdated"
+msgid "Recent project builds for {name}"
+msgstr "ອິນສະແຕນຊ໌ເກົ່າເກີນໄປ"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:404
+#, fuzzy
+#| msgid "Current file"
+msgid "Current"
+msgstr "ໄຟລ໌ປະຈຸບັນ"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:408
+#, fuzzy
+#| msgid "Build date"
+msgid "Build Date"
+msgstr "ວັນທີ Build"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:410
+#, fuzzy
+#| msgid "Target Type"
+msgid "Trigger Type"
+msgstr "ປະເພດເປົ້າໝາຍ"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:415
+msgid "Automated"
+msgstr ""
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:419
+#, fuzzy
+#| msgid "Use a manual filter"
+msgid "Manual"
+msgstr "ໃຊ້ຕົວກັ່ນຕອງແບບກຳນົດເອງ"
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:437
 #: ../html/src/manager/recurring/recurring-playbook-picker.tsx:107
 msgid "Playbook details"
 msgstr "ລາຍລະອຽດ Playbook"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:219
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:442
 msgid "Playbook path"
 msgstr "ເສັ້ນທາງ Playbook"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:223
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:446
 msgid "Inventory path"
 msgstr "ເສັ້ນທາງ Inventory"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:227
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:450
 msgid "Flush fact cache"
 msgstr "ລ້າງແຄຊ໌ຂໍ້ມູນ (fact cache)"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:228
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:451
 #: ../html/src/manager/recurring/recurring-playbook-picker.tsx:126
 msgid "true"
 msgstr "ຈິງ"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:228
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:451
 #: ../html/src/manager/recurring/recurring-playbook-picker.tsx:126
 msgid "false"
 msgstr "ເທັດ"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:272
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:255
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:512
+msgid "The last execution of this recurring schedule failed{time}. Please check Taskomatic logs for details."
+msgstr ""
+
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:526
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:269
 msgid "Delete Recurring Action Schedule"
 msgstr "ລຶບຕາຕະລາງການດຳເນີນການແບບຊ້ຳຄືນ"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:273
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:527
 msgid "Are you sure you want to delete this schedule?"
 msgstr "ເຈົ້າມີຄວາມໝັ້ນໃຈບໍ່ວ່າຕ້ອງການລຶບຕາຕະລາງນີ້?"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:281
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:535
 msgid "State configuration for {name}"
 msgstr "ການຕັ້ງຄ່າສະຖານະສຳລັບ {name}"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:288
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:542
 msgid "Order"
 msgstr "ລຳດັບ"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:318
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:572
 msgid "SCAP Policy for {name}"
 msgstr "ນະໂຍບາຍ SCAP ສຳລັບ {name}"
 
-#: ../html/src/manager/recurring/recurring-actions-details.tsx:341
+#: ../html/src/manager/recurring/recurring-actions-details.tsx:595
 msgid "No description"
 msgstr "ບໍ່ມີຄຳອະທິບາຍ"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:87
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:88
 #: ../html/src/manager/recurring/recurring-actions-list.tsx:110
 msgid "Schedule successfully updated."
 msgstr "ອັບເດດຕາຕະລາງສຳເລັດແລ້ວ."
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:87
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:88
 msgid "Schedule successfully created."
 msgstr "ສ້າງຕາຕະລາງສຳເລັດແລ້ວ."
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:98
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:99
 msgid "Action scheduled on selected minions"
 msgstr "ຈັດຕາຕະລາງການດຳເນີນການໃນ minions ທີ່ເລືອກແລ້ວ"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:298
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:162
+#, fuzzy
+#| msgid "Last Build"
+msgid "CLM Build"
+msgstr "Build ຫຼ້າສຸດ"
+
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:163
+#, fuzzy
+#| msgid "Promote"
+msgid "CLM Promote"
+msgstr "ສົ່ງເສີມ (Promote)"
+
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:335
 msgid "Schedule Recurring Action"
 msgstr "ຈັດຕາຕະລາງການດຳເນີນການແບບຊ້ຳຄືນ"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:307
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:213
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:344
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:227
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:41
 msgid "Action Type"
 msgstr "ປະເພດການດຳເນີນການ"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:330
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:367
 msgid "Configure states to execute"
 msgstr "ຕັ້ງຄ່າສະຖານະທີ່ຈະປະຕິບັດການ"
 
-#: ../html/src/manager/recurring/recurring-actions-edit.tsx:345
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:382
 msgid "SCAP Policies"
 msgstr "ນະໂຍບາຍ SCAP"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:131
-msgid "Create Recurring Action"
+#: ../html/src/manager/recurring/recurring-actions-edit.tsx:401
+#, fuzzy
+#| msgid "Content Lifecycle Filters"
+msgid "Content Lifecycle Configuration"
+msgstr "ຕົວກັ່ນຕອງ Content Lifecycle"
+
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:128
+#, fuzzy
+#| msgid "Create Recurring Action"
+msgid "Content Lifecycle Recurring Actions"
 msgstr "ສ້າງການດຳເນີນການແບບເກີດຊໍ້າ"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:142
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:128
 msgid " Recurring Actions "
 msgstr " ການດຳເນີນການແບບຊ້ຳຄືນ "
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:145
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:137
+msgid "Create Recurring Action"
+msgstr "ສ້າງການດຳເນີນການແບບເກີດຊໍ້າ"
+
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:151
 msgid "The following recurring actions have been created."
 msgstr "ການດຳເນີນການແບບຊ້ຳຄືນຕໍ່ໄປນີ້ຖືກສ້າງຂຶ້ນແລ້ວ."
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:149
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:155
 msgid "To create new recurring actions head to the system, group or organization you want to create the action for."
 msgstr "ເພື່ອສ້າງການດຳເນີນການແບບຊ້ຳຄືນໃໝ່ ໃຫ້ໄປທີ່ລະບົບ, ກຸ່ມ ຫຼື ອົງກອນ ທີ່ທ່ານຕ້ອງການສ້າງການດຳເນີນການໃຫ້."
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:189
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:195
 msgid "Frequency"
 msgstr "ຄວາມຖີ່"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:197
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:203
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:35
 msgid "Target Type"
 msgstr "ປະເພດເປົ້າໝາຍ"
 
-#: ../html/src/manager/recurring/recurring-actions-list.tsx:205
+#: ../html/src/manager/recurring/recurring-actions-list.tsx:211
 #: ../html/src/manager/recurring/search/recurring-actions-search-utils.tsx:29
 msgid "Target Name"
 msgstr "ຊື່ເປົ້າໝາຍ"
@@ -6988,6 +7200,12 @@ msgstr "ມິນນຽນ (Minion)"
 msgid "Group"
 msgstr "ກຸ່ມ"
 
+#: ../html/src/manager/recurring/recurring-actions-utils.tsx:17
+#, fuzzy
+#| msgid "Content Lifecycle Filters"
+msgid "Content Lifecycle"
+msgstr "ຕົວກັ່ນຕອງ Content Lifecycle"
+
 #: ../html/src/manager/recurring/recurring-actions.tsx:167
 msgid "Error when deleting the action. Check if Taskomatic is running"
 msgstr "ເກີດຂໍ້ຜິດພາດໃນການລຶບການດຳເນີນການ. ກວດສອບວ່າ Taskomatic ກຳລັງຣັນຢູ່ບໍ່."
@@ -6995,6 +7213,44 @@ msgstr "ເກີດຂໍ້ຜິດພາດໃນການລຶບການ
 #: ../html/src/manager/recurring/recurring-actions.tsx:182
 msgid "The below times are displayed in the server time zone {timeZone}. The scheduled time will be the server time."
 msgstr "ເວລາລຸ່ມນີ້ຖືກສະແດງໃນເຂດເວລາຂອງເຊີເວີ {timeZone}. ເວລາທີ່ຈັດຕາຕະລາງຈະເປັນເວລາຂອງເຊີເວີ."
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:129
+#, fuzzy
+#| msgid "Promoting project.."
+msgid "Loading projects..."
+msgstr "ກຳລັງສົ່ງເສີມໂຄງການ.."
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:129
+#, fuzzy
+#| msgid "Delete Project"
+msgid "-- Select a Project --"
+msgstr "ລຶບໂຄງການ"
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:137
+#, fuzzy
+#| msgid "Promote environment"
+msgid "no promotable environments"
+msgstr "ສົ່ງເສີມສະພາບແວດລ້ອມ"
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:142
+#, fuzzy
+#| msgid "New base channel"
+msgid "no base channel"
+msgstr "ຊ່ອງທາງຫຼັກໃໝ່"
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:145
+#, fuzzy
+#| msgid "Promote environment"
+msgid "no environments"
+msgstr "ສົ່ງເສີມສະພາບແວດລ້ອມ"
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:171
+msgid "-- Select an Environment --"
+msgstr ""
+
+#: ../html/src/manager/recurring/recurring-clm-picker.tsx:180
+msgid "This project has no promotable environments (requires at least 2 lifecycle stages)."
+msgstr ""
 
 #: ../html/src/manager/recurring/recurring-playbook-picker.tsx:93
 msgid "Select a Playbook"
@@ -7254,16 +7510,6 @@ msgstr "ກຳລັງໂຫຼດຊ່ອງທາງລູກ (Child channel
 msgid "Base Channel:"
 msgstr "ຊ່ອງທາງຫຼັກ:"
 
-#: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:139
-#, fuzzy
-#| msgid "Channel Name"
-msgid "${defaultChannelName}"
-msgstr "ຊື່ຊ່ອງທາງ"
-
-#: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:149
-msgid "${this.getDefaultBase().name}"
-msgstr "${this.getDefaultBase().name}"
-
 #: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:159
 msgid "Child Channels:"
 msgstr "ຊ່ອງທາງລູກ:"
@@ -7349,12 +7595,6 @@ msgstr "({count} AppStreams)"
 #: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:129
 msgid "Don't change"
 msgstr "ບໍ່ຕ້ອງປ່ຽນ"
-
-#: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:132
-#, fuzzy
-#| msgid " (system default)"
-msgid " (No system to disable)"
-msgstr " (ຄ່າເລີ່ມຕົ້ນຂອງລະບົບ)"
 
 #: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:141
 msgid "Enable "
@@ -8125,9 +8365,140 @@ msgstr "ເກີດຂໍ້ຜິດພາດໃນການອະນຸຍາ
 msgid "Resource not found."
 msgstr "ບໍ່ພົບຊັບພະຍາກອນ."
 
-#: ../html/src/utils/network.ts:112
-msgid "HTTP Error code "
-msgstr "ລະຫັດຂໍ້ຜິດພາດ HTTP "
+#~ msgid "Allowed Special Characters"
+#~ msgstr "ຕົວອັກສອນພິເສດທີ່ອະນຸຍາດ"
+
+#, fuzzy
+#~| msgid "A customized GPG key is currently configured for this hub."
+#~ msgid "No hub is currently configured for this server. "
+#~ msgstr "ກະແຈ GPG ທີ່ກຳນົດເອງຖືກຕັ້ງຄ່າໄວ້ສຳລັບຮັບນີ້ແລ້ວ."
+
+#, fuzzy
+#~| msgid "Edit"
+#~ msgid "Edit "
+#~ msgstr "ແກ້ໄຂ"
+
+#, fuzzy
+#~| msgid "No channels synchronized."
+#~ msgid " channels sync failed"
+#~ msgstr "ບໍ່ມີຊ່ອງທາງທີ່ຊິງຄ໌."
+
+#, fuzzy
+#~| msgid "sync in progress"
+#~ msgid " channels sync in progress"
+#~ msgstr "ກຳລັງຊິງຄ໌"
+
+#, fuzzy
+#~| msgid "No channels synchronized."
+#~ msgid " channels synced"
+#~ msgstr "ບໍ່ມີຊ່ອງທາງທີ່ຊິງຄ໌."
+
+#, fuzzy
+#~| msgid "The client is affected by a vulnerability for which a patch has not yet been released."
+#~ msgid "The client is affected by a vulnerability and we have a patch for it,"
+#~ msgstr "ໄຄລແອນໄດ້ຮັບຜົນກະທົບຈາກຊ່ອງໂຫວ່ທີ່ຍັງບໍ່ທັນມີແພັດອອກມາ."
+
+#, fuzzy
+#~| msgid "The client is affected by a vulnerability for which a patch has not yet been released."
+#~ msgid "The client is affected by a vulnerability for which a patch has been released,"
+#~ msgstr "ໄຄລແອນໄດ້ຮັບຜົນກະທົບຈາກຊ່ອງໂຫວ່ທີ່ຍັງບໍ່ທັນມີແພັດອອກມາ."
+
+#, fuzzy
+#~| msgid "SCAP Content"
+#~ msgid "Edit SCAP Content"
+#~ msgstr "ເນື້ອຫາ SCAP"
+
+#, fuzzy
+#~| msgid "Tailoring File"
+#~ msgid "Edit Tailoring File"
+#~ msgstr "ໄຟລ໌ປັບແຕ່ງ (Tailoring File)"
+
+#~ msgid "Replace File (optional)"
+#~ msgstr "ແທນທີ່ໄຟລ໌ (ທາງເລືອກ)"
+
+#~ msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was "
+#~ msgstr "ຫາກທ່ານໃຊ້ບຸກມາກ (bookmark), ໜ້ານີ້ອາດຈະຖືກຍ້າຍໄປບ່ອນອື່ນແລ້ວນັບຕັ້ງແຕ່ "
+
+#, fuzzy
+#~| msgid "Image Profile"
+#~ msgid "Edit Image Profile: '"
+#~ msgstr "ໂປຣໄຟລ໌ອິເມຈ"
+
+#, fuzzy
+#~| msgid "Image Store"
+#~ msgid "Edit Image Store: '"
+#~ msgstr "ບ່ອນເກັບອິເມຈ"
+
+#, fuzzy
+#~| msgid "Queued"
+#~ msgid " is queued"
+#~ msgstr "ເຂົ້າຄິວແລ້ວ"
+
+#, fuzzy
+#~| msgid "In progress"
+#~ msgid " in progress"
+#~ msgstr "ກຳລັງດຳເນີນການ"
+
+#, fuzzy
+#~| msgid "Successful"
+#~ msgid " is successful"
+#~ msgstr "ສຳເລັດ"
+
+#, fuzzy
+#~| msgid " failed"
+#~ msgid " has failed"
+#~ msgstr " ຫຼົ້ມເຫຼວ"
+
+#, fuzzy
+#~| msgid "Status"
+#~ msgid " Status"
+#~ msgstr "ສະຖານະ"
+
+#, fuzzy
+#~| msgid "scheduled"
+#~ msgid "schedule"
+#~ msgstr "ກຳນົດເວລາແລ້ວ"
+
+#, fuzzy
+#~| msgid "Successful"
+#~ msgid "successfully"
+#~ msgstr "ສຳເລັດ"
+
+#, fuzzy
+#~| msgid "Error deregistering server"
+#~ msgid "Error when deleting the "
+#~ msgstr "ເກີດຂໍ້ຜິດພາດໃນການຍົກເລີກການລົງທະບຽນເຊີເວີ"
+
+#, fuzzy
+#~| msgid "e.g., 100"
+#~ msgid "e.g., "
+#~ msgstr "ຕົວຢ່າງ: 100"
+
+#, fuzzy
+#~| msgid "No Program Temporary Fixes (PTFs) available."
+#~ msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. "
+#~ msgstr "ບໍ່ມີ Program Temporary Fixes (PTFs) ໃຫ້ໃຊ້ງານ."
+
+#, fuzzy
+#~| msgid "The following AppStream modules are currently available to the system."
+#~ msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. "
+#~ msgstr "ໂມດູນ AppStream ຕໍ່ໄປນີ້ມີໃຫ້ໃຊ້ໃນລະບົບ."
+
+#, fuzzy
+#~| msgid "Channel Name"
+#~ msgid "${defaultChannelName}"
+#~ msgstr "ຊື່ຊ່ອງທາງ"
+
+#~ msgid "${this.getDefaultBase().name}"
+#~ msgstr "${this.getDefaultBase().name}"
+
+#, fuzzy
+#~| msgid " (system default)"
+#~ msgid " (No system to disable)"
+#~ msgstr " (ຄ່າເລີ່ມຕົ້ນຂອງລະບົບ)"
+
+#~ msgid "HTTP Error code "
+#~ msgstr "ລະຫັດຂໍ້ຜິດພາດ HTTP "
 
 #~ msgid "Delete project"
 #~ msgstr "ລຶບໂຄງການ"
@@ -8180,9 +8551,6 @@ msgstr "ລະຫັດຂໍ້ຜິດພາດ HTTP "
 #~ msgid "Last Name"
 #~ msgstr "ນາມສະກຸນ"
 
-#~ msgid "Must be at least 4 characters"
-#~ msgstr "ຕ້ອງມີຢ່າງໜ້ອຍ 4 ຕົວອັກສອນ"
-
 #~ msgid "Level"
 #~ msgstr "ລະດັບ"
 
@@ -8218,46 +8586,6 @@ msgstr "ລະຫັດຂໍ້ຜິດພາດ HTTP "
 
 #~ msgid "This is a hidden page used by developers, if you found it by accident, good job!"
 #~ msgstr "ນີ້ແມ່ນໜ້າທີ່ຖືກເຊື່ອງໄວ້ສຳລັບນັກພັດທະນາ, ຫາກທ່ານພົບມັນໂດຍບັງເອີນ, ເກັ່ງຫຼາຍ!"
-
-#, fuzzy
-#~| msgid "Action has been successfully added to the Action Chain "
-#~ msgid "Action has been successfully added to the action chain <link>\"{name}\"</link>."
-#~ msgstr "ເພີ່ມການດຳເນີນການເຂົ້າໃນ Action Chain ສຳເລັດແລ້ວ "
-
-#, fuzzy
-#~| msgid "The following product installations failed. Please check log files."
-#~ msgid "The following channel installations for \"{product}\" failed. Please check log files."
-#~ msgstr "ການຕິດຕັ້ງຜະລິດຕະພັນຕໍ່ໄປນີ້ຫຼົ້ມເຫຼວ. ກະລຸນາກວດສອບໄຟລ໌ບັນທຶກ (log)."
-
-#, fuzzy
-#~| msgid "The client is affected by a vulnerability for which a patch has not yet been released."
-#~ msgid "The client is affected by a vulnerability and we have a patch for it, but the channel(s) offering the patch are not assigned to the client."
-#~ msgstr "ໄຄລແອນໄດ້ຮັບຜົນກະທົບຈາກຊ່ອງໂຫວ່ທີ່ຍັງບໍ່ທັນມີແພັດອອກມາ."
-
-#, fuzzy
-#~| msgid "The client is affected by a vulnerability for which a patch has not yet been released."
-#~ msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch requires migrating the product to a newer version."
-#~ msgstr "ໄຄລແອນໄດ້ຮັບຜົນກະທົບຈາກຊ່ອງໂຫວ່ທີ່ຍັງບໍ່ທັນມີແພັດອອກມາ."
-
-#, fuzzy
-#~| msgid "The client is affected by a vulnerability for which a patch has not yet been released."
-#~ msgid "The client is affected by a vulnerability for which a patch has been released, but the patch can't be found in the relevant channels."
-#~ msgstr "ໄຄລແອນໄດ້ຮັບຜົນກະທົບຈາກຊ່ອງໂຫວ່ທີ່ຍັງບໍ່ທັນມີແພັດອອກມາ."
-
-#, fuzzy
-#~| msgid "The client is affected by a vulnerability for which a patch has not yet been released."
-#~ msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch will only update some of the vulnerable packages."
-#~ msgstr "ໄຄລແອນໄດ້ຮັບຜົນກະທົບຈາກຊ່ອງໂຫວ່ທີ່ຍັງບໍ່ທັນມີແພັດອອກມາ."
-
-#, fuzzy
-#~| msgid "Instance is outdated"
-#~ msgid "Instance Details for \"{name}\""
-#~ msgstr "ອິນສະແຕນຊ໌ເກົ່າເກີນໄປ"
-
-#, fuzzy
-#~| msgid "Playbook File Name"
-#~ msgid "Playbook \"{name}\""
-#~ msgstr "ຊື່ໄຟລ໌ Playbook"
 
 #~ msgid "Toggle section visibility"
 #~ msgstr "ສະຫຼັບການເບິ່ງເຫັນພາກສ່ວນ"

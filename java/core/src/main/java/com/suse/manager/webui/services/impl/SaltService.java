@@ -43,6 +43,7 @@ import com.suse.manager.webui.services.impl.runner.MgrUtilRunner;
 import com.suse.manager.webui.utils.ElementCallJson;
 import com.suse.manager.webui.utils.MinionActionUtils;
 import com.suse.manager.webui.utils.gson.BootstrapParameters;
+import com.suse.manager.webui.utils.salt.LocalCallWithExecutors;
 import com.suse.manager.webui.utils.salt.custom.MgrActionChains;
 import com.suse.manager.webui.utils.salt.custom.PkgProfileUpdateSlsResult;
 import com.suse.manager.webui.utils.salt.custom.ScheduleMetadata;
@@ -1088,13 +1089,24 @@ public class SaltService implements SystemQuery, SaltApi {
     }
 
     /**
+     * The state only reads values, so it runs directly. On a transactional minion the default executor would open
+     * a transaction, which fails while an action chain is resumed in a transaction, and the reboot action would
+     * never be completed.
+     * @return the call applying the system info state
+     */
+    static LocalCall<Map<String, ApplyResult>> createSystemInfoCall() {
+        return new LocalCallWithExecutors<>(
+                State.apply(Collections.singletonList(ApplyStatesEventMessage.SYSTEM_INFO), Optional.empty()),
+                List.of("direct_call"), Map.of());
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override
     public void updateSystemInfo(MinionList minionTarget) {
         try {
-            callAsync(State.apply(Collections.singletonList(ApplyStatesEventMessage.SYSTEM_INFO),
-                    Optional.empty()), minionTarget,
+            callAsync(createSystemInfoCall(), minionTarget,
                     Optional.of(ScheduleMetadata.getDefaultMetadata().withMinionStartup()));
         }
         catch (SaltException ex) {

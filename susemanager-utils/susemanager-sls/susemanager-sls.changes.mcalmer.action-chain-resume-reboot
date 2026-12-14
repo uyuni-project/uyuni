@@ -1,0 +1,2 @@
+- Do not reboot a transactional system a second time at the end of
+  an action chain

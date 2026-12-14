@@ -565,7 +565,7 @@ public class ContentManager {
             throw new EntityExistsException(cp);
         });
 
-        ContentPropertiesValidator.validateFilterProperties(name);
+        ContentPropertiesValidator.validateFilterProperties(name, criteria.getValue());
         ContentPropertiesValidator.validateDateCriteria(
         criteria.getField(),
         criteria.getValue());
@@ -593,7 +593,8 @@ public class ContentManager {
         ContentFilter filter = lookupFilterById(id, user)
                 .orElseThrow(() -> new EntityNotExistsException(id));
 
-        ContentPropertiesValidator.validateFilterProperties(name.orElse(filter.getName()));
+        ContentPropertiesValidator.validateFilterProperties(name.orElse(filter.getName()),
+                criteria.map(FilterCriteria::getValue).orElse(null));
         if (criteria.isPresent()) {
             ContentPropertiesValidator.validateDateCriteria(
                 criteria.get().getField(),

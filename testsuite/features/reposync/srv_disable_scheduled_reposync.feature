@@ -1,6 +1,7 @@
 # Copyright (c) 2019-2025 SUSE LLC
 # SPDX-License-Identifier: MIT
 
+@skip_if_reference
 Feature: Do not let Taskomatic tasks interfere with our CI tests
 
   Scenario: Log in as admin user

@@ -25,16 +25,12 @@ import com.redhat.rhn.taskomatic.task.threaded.QueueWorker;
 
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Hibernate;
-import org.hibernate.query.Query;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
 
 /**
  * Hub Reporting DB Task Driver
@@ -63,11 +59,9 @@ public class HubReportDbUpdateDriver extends AbstractQueueDriver<MgrServerInfo> 
      * @return Set of server info
      */
     public Set<MgrServerInfo> getMgrServers() {
-        CriteriaBuilder builder = HibernateFactory.getSession().getCriteriaBuilder();
-        CriteriaQuery<MgrServerInfo> criteria = builder.createQuery(MgrServerInfo.class);
-        criteria.from(MgrServerInfo.class);
-        Query<MgrServerInfo> query = HibernateFactory.getSession().createQuery(criteria);
-        List<MgrServerInfo> mgrServerInfos = query.list();
+        List<MgrServerInfo> mgrServerInfos = HibernateFactory.getSession()
+                .createQuery("FROM MgrServerInfo", MgrServerInfo.class)
+                .list();
         return new HashSet<>(mgrServerInfos);
     }
 

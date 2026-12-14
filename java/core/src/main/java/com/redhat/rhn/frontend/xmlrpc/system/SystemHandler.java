@@ -7111,7 +7111,7 @@ public class SystemHandler extends BaseHandler {
         }
         pc.setSortDescending(sortDescending);
         DataResult<SystemOverview> dr = SystemManager.systemListNew(
-                loggedInUser, SystemsController.getFilterParser(pc), pc);
+                loggedInUser, SystemsController.getFilterParser(pc, true), pc);
         dr.elaborate();
         Map<String, Object> result = new HashMap<>();
         result.put("total", dr.getTotalSize());
@@ -9833,6 +9833,7 @@ public class SystemHandler extends BaseHandler {
      * @apidoc.doc Set pillar data of a system.
      * @apidoc.param #session_key()
      * @apidoc.param #param("int", "systemId")
+     * @apidoc.param #param("string", "category")
      * @apidoc.param #param("struct", "pillarData")
      * @apidoc.returntype #return_int_success()
      */
@@ -9841,7 +9842,7 @@ public class SystemHandler extends BaseHandler {
             throw new NoSuchSystemException();
         }
         Optional<MinionServer> opt = MinionServerFactory.lookupById(systemId.longValue());
-        if (!opt.isPresent()) {
+        if (opt.isEmpty()) {
             throw new NoSuchSystemException();
         }
         MinionServer minion = opt.get();
@@ -9866,7 +9867,8 @@ public class SystemHandler extends BaseHandler {
      *
      * @apidoc.doc Set pillar data of a system.
      * @apidoc.param #session_key()
-     * @apidoc.param #param("int", "systemId")
+     * @apidoc.param #param("string", "minionId")
+     * @apidoc.param #param("string", "category")
      * @apidoc.param #param("struct", "pillarData")
      * @apidoc.returntype #return_int_success()
      */

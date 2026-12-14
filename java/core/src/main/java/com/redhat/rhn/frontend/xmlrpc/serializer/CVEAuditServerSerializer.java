@@ -41,6 +41,8 @@ import java.util.List;
  *                "affected, patch available in unassigned channel")
  *             #item_desc ("AFFECTED_PATCH_APPLICABLE",
  *                "affected, patch available in assigned channel")
+ *             #item_desc ("AFFECTED_PATCH_UNAVAILABLE",
+ *                "affected, patch is unavailable anywhere")
  *             #item_desc ("NOT_AFFECTED", "not affected")
  *             #item_desc ("PATCHED", "patched")
  *         #options_end()

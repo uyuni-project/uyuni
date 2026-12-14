@@ -34,6 +34,8 @@ import org.hibernate.Session;
 import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Field;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -95,12 +97,12 @@ class SaltReactorTest {
 
     @Test
     void testAsynchronousStartWithRunningTaskomatic() throws Exception {
-        final boolean[] getEventStreamCalled = { false };
+        CountDownLatch getEventStreamCalled = new CountDownLatch(1);
 
         SaltApi saltApi = new TestSaltApi() {
             @Override
             public EventStream getEventStream() {
-                getEventStreamCalled[0] = true;
+                getEventStreamCalled.countDown();
                 return null; // Return null to trigger NPE on listener addition and terminate the thread
             }
         };
@@ -130,23 +132,9 @@ class SaltReactorTest {
         // Call start() - it should immediately attempt connection
         reactor.start();
 
-        // Verify that the background thread was created
-        Thread waitThread = null;
-        for (Thread t : Thread.getAllStackTraces().keySet()) {
-            if ("salt-event-stream-initializer".equals(t.getName())) {
-                waitThread = t;
-                break;
-            }
-        }
-
-        assertNotNull(waitThread, "Asynchronous wait thread 'salt-event-stream-initializer' was not found");
-
-        // Wait a brief moment for the thread to run and exit (either successfully or with NPE due to null SaltApi)
-        waitThread.join(3000);
-        assertTrue(!waitThread.isAlive(), "Background wait thread did not terminate after Taskomatic became online");
-
-        // Verify that getEventStream() was indeed invoked, explicitly checking that the connection was attempted!
-        assertTrue(getEventStreamCalled[0], "Stream connection was not attempted");
+        // The initializer thread ends within milliseconds as Taskomatic is already running, so it cannot be
+        // looked up reliably by name. Wait for the connection attempt instead.
+        assertTrue(getEventStreamCalled.await(3, TimeUnit.SECONDS), "Stream connection was not attempted");
     }
 
     @Test

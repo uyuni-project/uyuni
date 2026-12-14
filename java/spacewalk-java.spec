@@ -117,7 +117,6 @@ BuildRequires:  jaxb-api
 BuildRequires:  jaxb-core
 BuildRequires:  jboss-logging >= 3.6.1
 BuildRequires:  jcache
-BuildRequires:  jdom
 BuildRequires:  jose4j
 BuildRequires:  jsch
 BuildRequires:  libxml2
@@ -161,7 +160,7 @@ Requires:       %{apache_commons_compress}
 Requires:       %{apache_commons_digester}
 Requires:       %{apache_commons_discovery}
 Requires:       google-gson
-Requires:       /sbin/unix2_chkpwd
+Requires:       /usr/sbin/unix2_chkpwd
 Requires:       angus-activation
 Requires:       angus-mail-core
 
@@ -201,7 +200,6 @@ Requires:       jaxb-api
 Requires:       jaxb-core
 Requires:       jboss-logging >= 3.6.1
 Requires:       jcache
-Requires:       jdom
 Requires:       jose4j
 Requires:       libsolv-tools
 Requires:       log4j
@@ -284,6 +282,7 @@ Summary:        Jar files for Spacewalk Java
 # FIXME: use correct group or remove it, see "https://en.opensuse.org/openSUSE:Package_group_guidelines"
 Group:          Applications/Internet
 Requires:       %{_bindir}/sudo
+Requires:       xorriso
 
 %description lib
 This package contains the jar files for the %{productprettyname} Java web application
@@ -348,7 +347,7 @@ Conflicts:      quartz < 2.0
 Summary:        Java version of taskomatic
 # FIXME: use correct group or remove it, see "https://en.opensuse.org/openSUSE:Package_group_guidelines"
 Group:          Applications/Internet
-Requires:       /sbin/unix2_chkpwd
+Requires:       /usr/sbin/unix2_chkpwd
 
 Requires:       apache-commons-cli
 Requires:       apache-commons-codec

@@ -224,8 +224,9 @@ end
 
 # Transactional hosts onboard in two phases, separated by the reboot that activates the new snapshot:
 # first the refreshes, then (after the reboot) "Apply states" and fresh refreshes.
-When(/^I wait (?:at most (\d+) seconds )?until "([^"]*)" is registered and its refreshes are completed$/) do |seconds, host|
+When(/^I wait (?:at most (\d+) seconds )?until "([^"]*)" is registered and its refreshes are completed(?: from (server|server2|server3|hub|peripheral1|peripheral2))?$/) do |seconds, host, mgr_server|
   seconds ||= DEFAULT_TIMEOUT
+  switch_to_server(mgr_server) if mgr_server
   steps %(
     When I follow the left menu "Systems > System List > All"
     And I wait at most #{seconds} seconds until I see the name of "#{host}", refreshing the page
@@ -235,7 +236,7 @@ When(/^I wait (?:at most (\d+) seconds )?until "([^"]*)" is registered and its r
   ['Hardware List Refresh', 'Package List Refresh', 'Refresh Snapshots'].each do |event|
     step %(I wait at most #{seconds} seconds until event "#{event}" is completed)
   end
-  step %(I store the current last event id for "#{host}")
+  step %(I store the current last event id for "#{host}"#{" from #{mgr_server}" if mgr_server})
 end
 
 When(/^I wait (?:at most (\d+) seconds )?until the registration states are applied on "([^"]*)"$/) do |seconds, host|
