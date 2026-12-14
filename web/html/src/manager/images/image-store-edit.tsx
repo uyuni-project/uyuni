@@ -16,9 +16,12 @@ import { Password } from "components/input/password/Password";
 import { Text } from "components/input/text/Text";
 import { Messages } from "components/messages/messages";
 import { TopPanel } from "components/panels/TopPanel";
+import Validation from "components/validation";
 
 import { Utils } from "utils/functions";
 import Network from "utils/network";
+
+import { ImageStoreFileTypes } from "./image-store-file-types";
 
 // See java/core/src/main/resources/com/suse/manager/webui/templates/content_management/edit-store.jade
 declare global {
@@ -57,7 +60,7 @@ class CreateImageStore extends Component<Props, State> {
     };
 
     this.state = {
-      storeTypes: ["registry"],
+      storeTypes: ["registry", "os_image"],
       model: Object.assign({}, this.defaultModel),
       messages: [],
     };
@@ -101,7 +104,9 @@ class CreateImageStore extends Component<Props, State> {
     }
 
     model.label = model.label.trim();
-    model.uri = model.uri.trim();
+    if (model.storeType !== "os_image") {
+      model.uri = model.uri?.trim();
+    }
     return Network.post("/rhn/manager/api/cm/imagestores/update/" + window.storeId, model).then((data) => {
       if (data.success) {
         Utils.urlBounce("/rhn/manager/cm/imagestores");
@@ -125,7 +130,9 @@ class CreateImageStore extends Component<Props, State> {
     }
 
     model.label = model.label.trim();
-    model.uri = model.uri.trim();
+    if (model.storeType !== "os_image") {
+      model.uri = model.uri?.trim();
+    }
     return Network.post("/rhn/manager/api/cm/imagestores/create", model).then((data) => {
       if (data.success) {
         Utils.urlBounce("/rhn/manager/cm/imagestores");
@@ -235,6 +242,9 @@ class CreateImageStore extends Component<Props, State> {
   }
 
   render() {
+    const isOSImage = this.state.model.storeType === "os_image";
+    const isOSImageEdit = this.isEdit() && isOSImage;
+
     return (
       <TopPanel
         title={this.isEdit() ? t("Edit Image Store: '" + this.state.initLabel + "'") : t("Create Image Store")}
@@ -245,7 +255,12 @@ class CreateImageStore extends Component<Props, State> {
           model={this.state.model}
           className="image-store-form"
           onChange={this.onFormChange}
-          onSubmit={(e) => (this.isEdit() ? this.onUpdate(e) : this.onCreate(e))}
+          onSubmit={(e) => {
+            if (isOSImageEdit) {
+              return undefined;
+            }
+            return this.isEdit() ? this.onUpdate(e) : this.onCreate(e);
+          }}
           onValidate={this.onValidate}
         >
           <DEPRECATED_Select
@@ -261,29 +276,53 @@ class CreateImageStore extends Component<Props, State> {
             name="label"
             label={t("Label")}
             required
-            validators={this.isLabelUnique}
-            invalidHint={t("Label is required and must be unique.")}
-            labelClass="col-md-3"
-            divClass="col-md-6"
-          />
-          <Text
-            name="uri"
-            label={t("Store URI")}
-            required
+            disabled={isOSImageEdit}
+            validators={
+              isOSImage
+                ? [Validation.matches(/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/), this.isLabelUnique]
+                : this.isLabelUnique
+            }
+            invalidHint={
+              isOSImage
+                ? t(
+                    "The label must start with a letter or number, may only contain letters, numbers, dots, underscores or dashes, and be at most 64 characters long."
+                  )
+                : t("Label is required and must be unique.")
+            }
             hint={
-              <span>
-                The URI to the store's API endpoint (without scheme - use 'registry.suse.com' instead of
-                'https://registry.suse.com')
-              </span>
+              isOSImage && !this.isEdit() ? (
+                <span>
+                  {t("The store is created in the local directory")}{" "}
+                  <code>{"/srv/www/os-images/<orgid>-<label>/"}</code>
+                </span>
+              ) : undefined
             }
             labelClass="col-md-3"
             divClass="col-md-6"
           />
+          {!isOSImage && (
+            <Text
+              name="uri"
+              label={t("Store URI")}
+              required
+              hint={
+                <span>
+                  The URI to the store's API endpoint (without scheme - use 'registry.suse.com' instead of
+                  'https://registry.suse.com')
+                </span>
+              }
+              labelClass="col-md-3"
+              divClass="col-md-6"
+            />
+          )}
           {this.renderTypeInputs(this.state.model.storeType)}
-          <div className="row">
-            <div className="col-md-offset-3 offset-md-3 col-md-6">{this.renderButtons()}</div>
-          </div>
+          {!isOSImageEdit && (
+            <div className="row">
+              <div className="col-md-offset-3 offset-md-3 col-md-6">{this.renderButtons()}</div>
+            </div>
+          )}
         </Form>
+        {isOSImageEdit && <ImageStoreFileTypes storeId={window.storeId} isDefault={!!this.state.model.isDefault} />}
       </TopPanel>
     );
   }

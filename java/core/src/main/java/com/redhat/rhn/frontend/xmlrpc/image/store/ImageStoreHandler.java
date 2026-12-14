@@ -16,6 +16,8 @@
  */
 package com.redhat.rhn.frontend.xmlrpc.image.store;
 
+import com.redhat.rhn.domain.image.ImageFileType;
+import com.redhat.rhn.domain.image.ImageFileTypeFactory;
 import com.redhat.rhn.domain.image.ImageStore;
 import com.redhat.rhn.domain.image.ImageStoreFactory;
 import com.redhat.rhn.domain.image.ImageStoreType;
@@ -25,6 +27,7 @@ import com.redhat.rhn.frontend.xmlrpc.InvalidParameterException;
 import com.redhat.rhn.frontend.xmlrpc.NoSuchImageStoreException;
 
 import com.suse.manager.api.ReadOnly;
+import com.suse.manager.webui.services.iface.SaltApi;
 
 import org.apache.commons.lang3.StringUtils;
 
@@ -42,6 +45,16 @@ import java.util.Set;
  */
 public class ImageStoreHandler extends BaseHandler {
 
+    private final SaltApi saltApi;
+
+    /**
+     * Constructor
+     * @param saltApiIn the salt API
+     */
+    public ImageStoreHandler(SaltApi saltApiIn) {
+        saltApi = saltApiIn;
+    }
+
     /**
      * Create a new Image Store
      * @param loggedInUser the current User
@@ -51,7 +64,8 @@ public class ImageStoreHandler extends BaseHandler {
      * @param credentials optional credentials
      * @return 1 on success
      *
-     * @apidoc.doc Create a new image store
+     * @apidoc.doc Create a new image store. For os_image stores the label is validated and the uri and
+     * credentials are ignored.
      * @apidoc.param #session_key()
      * @apidoc.param #param("string", "label")
      * @apidoc.param #param("string", "uri")
@@ -64,6 +78,19 @@ public class ImageStoreHandler extends BaseHandler {
      */
     public int create(User loggedInUser, String label, String uri, String storeType,
             Map<String, String> credentials) {
+        Optional<ImageStoreType> st = ImageStoreFactory.lookupStoreTypeByLabel(storeType);
+        if (!st.isPresent()) {
+            throw new InvalidParameterException("Unknown image store type: " + storeType);
+        }
+        if (ImageStoreFactory.TYPE_OS_IMAGE.equals(st.get())) {
+            try {
+                ImageStoreFactory.createOSImageStore(label, loggedInUser.getOrg());
+            }
+            catch (IllegalArgumentException e) {
+                throw new InvalidParameterException(e.getMessage());
+            }
+            return 1;
+        }
         if (StringUtils.isEmpty(label)) {
             throw new InvalidParameterException("Label cannot be empty.");
         }
@@ -72,10 +99,6 @@ public class ImageStoreHandler extends BaseHandler {
         }
         if (StringUtils.isEmpty(uri)) {
             throw new InvalidParameterException("Uri cannot be empty.");
-        }
-        Optional<ImageStoreType> st = ImageStoreFactory.lookupStoreTypeByLabel(storeType);
-        if (!st.isPresent()) {
-            throw new InvalidParameterException("Unknown image store type: " + storeType);
         }
         ImageStore imageStore = new ImageStore();
         imageStore.setLabel(label);
@@ -146,11 +169,12 @@ public class ImageStoreHandler extends BaseHandler {
 
     /**
      * Delete an Image Store
-     * @param loggedInUser The current User
+     * @param loggedInUser the current User
      * @param label the image store label
      * @return i on success
      *
-     * @apidoc.doc Delete an image store
+     * @apidoc.doc Delete an image store. For OS image stores this removes the store's images and the
+     * profiles that target it.
      * @apidoc.param #session_key()
      * @apidoc.param #param("string", "label")
      * @apidoc.returntype #return_int_success()
@@ -161,7 +185,15 @@ public class ImageStoreHandler extends BaseHandler {
         if (!store.isPresent()) {
             throw new NoSuchImageStoreException(label);
         }
-        ImageStoreFactory.delete(store.get());
+        if (ImageStoreFactory.isDefaultOSImageStore(store.get())) {
+            throw new InvalidParameterException("Cannot delete the default OS Image store");
+        }
+        try {
+            ImageStoreFactory.delete(store.get(), saltApi);
+        }
+        catch (IllegalStateException e) {
+            throw new InvalidParameterException(e.getMessage());
+        }
         return 1;
     }
 
@@ -200,6 +232,10 @@ public class ImageStoreHandler extends BaseHandler {
         }
         ImageStore store = optstore.get();
 
+        if (ImageStoreFactory.TYPE_OS_IMAGE.equals(store.getStoreType())) {
+            throw new InvalidParameterException("Cannot set details of an OS image store");
+        }
+
         if (details.containsKey("uri")) {
             store.setUri((String) details.get("uri"));
         }
@@ -209,5 +245,117 @@ public class ImageStoreHandler extends BaseHandler {
         }
         ImageStoreFactory.save(store);
         return 1;
+    }
+
+    /**
+     * List the file types of an OS image store
+     * @param loggedInUser the current User
+     * @param storeLabel the image store label
+     * @return the file types of the store
+     *
+     * @apidoc.doc List the file types of an OS image store
+     * @apidoc.param #session_key()
+     * @apidoc.param #param("string", "storeLabel")
+     * @apidoc.returntype #return_array_begin() $ImageFileTypeSerializer #array_end()
+     */
+    @ReadOnly
+    public List<ImageFileType> listFileTypes(User loggedInUser, String storeLabel) {
+        ImageStore store = lookupOSImageStore(loggedInUser, storeLabel);
+        return ImageFileTypeFactory.listFileTypes(store);
+    }
+
+    /**
+     * Add a file type to an OS image store
+     * @param loggedInUser the current User
+     * @param storeLabel the image store label
+     * @param extension the file extension, including the leading dot
+     * @param filetype the kind of artefact, one of "image", "kernel", "initrd" or "sbom"
+     * @param comment the description of the file type
+     * @param enabled true if files with this extension should be collected
+     * @return 1 on success
+     *
+     * @apidoc.doc Add a file type to an OS image store
+     * @apidoc.param #session_key()
+     * @apidoc.param #param("string", "storeLabel")
+     * @apidoc.param #param("string", "extension")
+     * @apidoc.param #param("string", "filetype")
+     * @apidoc.param #param("string", "comment")
+     * @apidoc.param #param("boolean", "enabled")
+     * @apidoc.returntype #return_int_success()
+     */
+    public int addFileType(User loggedInUser, String storeLabel, String extension, String filetype,
+            String comment, Boolean enabled) {
+        ImageStore store = lookupOSImageStore(loggedInUser, storeLabel);
+        try {
+            ImageFileTypeFactory.addFileType(store, extension, filetype, comment,
+                    enabled == null || enabled);
+        }
+        catch (IllegalArgumentException e) {
+            throw new InvalidParameterException(e.getMessage());
+        }
+        return 1;
+    }
+
+    /**
+     * Enable or disable a file type of an OS image store
+     * @param loggedInUser the current User
+     * @param storeLabel the image store label
+     * @param extension the file extension, including the leading dot
+     * @param enabled true if files with this extension should be collected
+     * @return 1 on success
+     *
+     * @apidoc.doc Enable or disable a file type of an OS image store
+     * @apidoc.param #session_key()
+     * @apidoc.param #param("string", "storeLabel")
+     * @apidoc.param #param("string", "extension")
+     * @apidoc.param #param("boolean", "enabled")
+     * @apidoc.returntype #return_int_success()
+     */
+    public int setFileTypeEnabled(User loggedInUser, String storeLabel, String extension, Boolean enabled) {
+        ImageStore store = lookupOSImageStore(loggedInUser, storeLabel);
+        if (enabled == null) {
+            throw new InvalidParameterException("The enabled flag is required.");
+        }
+        try {
+            ImageFileTypeFactory.setEnabled(store, extension, enabled);
+        }
+        catch (IllegalArgumentException e) {
+            throw new InvalidParameterException(e.getMessage());
+        }
+        return 1;
+    }
+
+    /**
+     * Remove a file type from an OS image store
+     * @param loggedInUser the current User
+     * @param storeLabel the image store label
+     * @param extension the file extension, including the leading dot
+     * @return 1 on success
+     *
+     * @apidoc.doc Remove a file type from an OS image store. File types cannot be removed from the
+     * default OS image store.
+     * @apidoc.param #session_key()
+     * @apidoc.param #param("string", "storeLabel")
+     * @apidoc.param #param("string", "extension")
+     * @apidoc.returntype #return_int_success()
+     */
+    public int removeFileType(User loggedInUser, String storeLabel, String extension) {
+        ImageStore store = lookupOSImageStore(loggedInUser, storeLabel);
+        try {
+            ImageFileTypeFactory.removeFileType(store, extension);
+        }
+        catch (IllegalArgumentException e) {
+            throw new InvalidParameterException(e.getMessage());
+        }
+        return 1;
+    }
+
+    private ImageStore lookupOSImageStore(User loggedInUser, String storeLabel) {
+        ImageStore store = ImageStoreFactory.lookupBylabelAndOrg(storeLabel, loggedInUser.getOrg())
+                .orElseThrow(() -> new NoSuchImageStoreException(storeLabel));
+        if (!ImageStoreFactory.TYPE_OS_IMAGE.equals(store.getStoreType())) {
+            throw new InvalidParameterException("Store is not an OS image store: " + storeLabel);
+        }
+        return store;
     }
 }

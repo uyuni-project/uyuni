@@ -21,6 +21,8 @@ import com.redhat.rhn.domain.credentials.CredentialsFactory;
 import com.redhat.rhn.domain.credentials.RegistryCredentials;
 import com.redhat.rhn.domain.org.Org;
 
+import com.suse.manager.webui.services.iface.SaltApi;
+
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -28,6 +30,7 @@ import org.apache.logging.log4j.Logger;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.regex.Pattern;
 
 /**
  * ImageStoreFactory
@@ -37,7 +40,11 @@ public class ImageStoreFactory extends HibernateFactory {
     public static final ImageStoreType TYPE_OS_IMAGE = lookupStoreTypeByLabel("os_image").get();
     public static final ImageStoreType TYPE_REGISTRY = lookupStoreTypeByLabel("registry").get();
 
+    public static final String DEFAULT_OS_IMAGE_STORE_LABEL = "SUSE Multi-Linux Manager OS Image Store";
+
     private static final Logger LOG = LogManager.getLogger(ImageStoreFactory.class);
+    private static final Pattern OS_IMAGE_STORE_LABEL_PATTERN =
+            Pattern.compile("^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$");
 
     private static ImageStoreFactory instance = new ImageStoreFactory();
     public static final String USER_KEY = "username";
@@ -60,15 +67,44 @@ public class ImageStoreFactory extends HibernateFactory {
     }
 
     /**
-     * Delete a {@link ImageStore}.
+     * Delete a non OS image {@link ImageStore}. OS image stores must be deleted with
+     * {@link #delete(ImageStore, SaltApi)} so that their images and files are removed first.
      *
      * @param store the image store to delete
      */
     public static void delete(ImageStore store) {
-        if (store.getStoreType().equals(ImageStoreFactory.TYPE_OS_IMAGE)) {
-            throw new IllegalArgumentException("Cannot delete permanent OS Image store");
+        if (isDefaultOSImageStore(store)) {
+            throw new IllegalArgumentException("Cannot delete the default OS Image store");
+        }
+        if (TYPE_OS_IMAGE.equals(store.getStoreType())) {
+            throw new IllegalArgumentException(
+                    "Cannot delete an OS Image store without removing its content");
         }
         instance.removeObject(store);
+    }
+
+    /**
+     * Delete a {@link ImageStore}, removing the content of an OS image store first.
+     *
+     * @param store the image store to delete
+     * @param saltApi the SaltApi used to remove the files of the store's images
+     */
+    public static void delete(ImageStore store, SaltApi saltApi) {
+        if (isDefaultOSImageStore(store)) {
+            throw new IllegalArgumentException("Cannot delete the default OS Image store");
+        }
+        if (TYPE_OS_IMAGE.equals(store.getStoreType())) {
+            OSImageStoreContentRemover.removeContent(store, saltApi);
+        }
+        deleteFileTypes(store);
+        instance.removeObject(store);
+    }
+
+    private static void deleteFileTypes(ImageStore store) {
+        if (TYPE_OS_IMAGE.equals(store.getStoreType())) {
+            ImageFileTypeFactory.listFileTypes(store).forEach(type -> getSession().remove(type));
+            getSession().flush();
+        }
     }
 
     /**
@@ -77,10 +113,77 @@ public class ImageStoreFactory extends HibernateFactory {
      * @param store the image store to save
      */
     public static void save(ImageStore store) {
-        if (store.getStoreType().equals(ImageStoreFactory.TYPE_OS_IMAGE)) {
-            throw new IllegalArgumentException("Cannot update permanent OS Image store");
+        if (isDefaultOSImageStore(store)) {
+            throw new IllegalArgumentException("Cannot update the default OS Image store");
         }
         instance.saveObject(store);
+    }
+
+    /**
+     * Lookup the default OS image store of an organization.
+     *
+     * @param org the organization
+     * @return the default OS image store if it exists
+     */
+    public static Optional<ImageStore> lookupDefaultOSImageStore(Org org) {
+        CriteriaBuilder builder = getSession().getCriteriaBuilder();
+        CriteriaQuery<ImageStore> criteria = builder.createQuery(ImageStore.class);
+        Root<ImageStore> root = criteria.from(ImageStore.class);
+        criteria.where(builder.and(
+                builder.equal(root.get("label"), DEFAULT_OS_IMAGE_STORE_LABEL),
+                builder.equal(root.get("org"), org),
+                builder.equal(root.get("storeType"), TYPE_OS_IMAGE)));
+        return getSession().createQuery(criteria).uniqueResultOptional();
+    }
+
+    /**
+     * Check whether a store is the default OS image store.
+     * <p>
+     * The default store is identified by its type and its well known label. Custom labels are validated
+     * against {@link #OS_IMAGE_STORE_LABEL_PATTERN}, which forbids the spaces contained in the default
+     * label, so no custom store can match. If that pattern is ever relaxed, this detection has to be
+     * replaced by an explicit flag stored on the store.
+     * </p>
+     *
+     * @param store the image store
+     * @return true if the store is the default OS image store
+     */
+    public static boolean isDefaultOSImageStore(ImageStore store) {
+        return store != null &&
+                TYPE_OS_IMAGE.equals(store.getStoreType()) &&
+                DEFAULT_OS_IMAGE_STORE_LABEL.equals(store.getLabel());
+    }
+
+    /**
+     * Create a custom OS image store for an organization and copy the file types of its default store.
+     * Creating a store does not clear the local directory of a previously deleted store with the same
+     * label, so any files left there may become visible again.
+     *
+     * @param label the label of the new store, also used as part of its local path
+     * @param org the organization owning the store
+     * @return the created image store
+     */
+    public static ImageStore createOSImageStore(String label, Org org) {
+        if (label == null || !OS_IMAGE_STORE_LABEL_PATTERN.matcher(label).matches()) {
+            throw new IllegalArgumentException("Invalid OS image store label: " + label);
+        }
+        if (lookupBylabelAndOrg(label, org).isPresent()) {
+            throw new IllegalArgumentException("An image store with the label " + label + " already exists");
+        }
+
+        ImageStore defaultStore = lookupDefaultOSImageStore(org)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "No default OS Image store found for the organization"));
+
+        ImageStore store = new ImageStore();
+        store.setLabel(label);
+        store.setStoreType(TYPE_OS_IMAGE);
+        store.setUri(org.getId() + "-" + label + "/");
+        store.setOrg(org);
+        instance.saveObject(store);
+
+        ImageFileTypeFactory.copyFileTypes(defaultStore, store);
+        return store;
     }
 
     /**
