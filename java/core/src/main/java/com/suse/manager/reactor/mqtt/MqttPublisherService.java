@@ -99,7 +99,8 @@ public class MqttPublisherService {
 
     // Created once on the publisher thread and reused, also for reconnecting:
     // a second client with the same ID would keep disconnecting the first.
-    private volatile MqttAsyncClient client;
+    // Only used on the publisher thread; shutdown() reads it once that thread has ended.
+    private MqttAsyncClient client;
     private boolean isConnecting = false;
     // Messages not yet handed to the broker, oldest first. Only used on the publisher
     // thread, so events keep their order across a lost connection.
@@ -470,16 +471,21 @@ public class MqttPublisherService {
         INSTANCE.compareAndSet(this, null);
         reconnectScheduler.shutdownNow();
         executorService.shutdown();
+        boolean terminated = false;
         try {
             // A connect attempt in progress must finish before the client is closed,
             // otherwise it could create a client after this method has returned.
-            if (!executorService.awaitTermination(CONNECT_WAIT_MS + DISCONNECT_WAIT_MS, TimeUnit.MILLISECONDS)) {
-                executorService.shutdownNow();
-            }
+            terminated = executorService.awaitTermination((long) CONNECT_WAIT_MS + DISCONNECT_WAIT_MS,
+                    TimeUnit.MILLISECONDS);
         }
         catch (InterruptedException e) {
-            executorService.shutdownNow();
             Thread.currentThread().interrupt();
+        }
+        if (!terminated) {
+            // The publisher thread still owns the client, so it is not touched from here
+            executorService.shutdownNow();
+            LOG.warn("MQTT publisher thread did not stop in time, not closing the client.");
+            return;
         }
         if (!pending.isEmpty()) {
             LOG.warn("Discarding {} MQTT events that could not be sent before shutdown.", pending.size());
