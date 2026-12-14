@@ -31,6 +31,7 @@ Feature: Build OS image for SLES 15 SP7
     And I select "suse_os_image_15_sp7" from "profileId"
     And I select the hostname of "sles15sp7_buildhost" from "buildHostId"
     And I click on "submit-btn"
+    Then I should be redirected to the Image List page
 
   @sles15sp7_buildhost
   Scenario: Wait for the built SLES 15 SP7 OS image
