@@ -142,8 +142,8 @@ public class RhnConfigurationFactory extends HibernateFactory {
      * @param keyIn the key
      * @return the string value or null when empty
      */
-    public String getString(RhnConfiguration.KEYS keyIn) {
-        return getConfiguration(keyIn).getAsString();
+    public static String getString(RhnConfiguration.KEYS keyIn) {
+        return SINGLETON.getConfiguration(keyIn).getAsString();
     }
 
     /**
@@ -151,8 +151,8 @@ public class RhnConfigurationFactory extends HibernateFactory {
      * @param keyIn the key
      * @return the integer value or null when empty
      */
-    public Integer getInteger(RhnConfiguration.KEYS keyIn) {
-        return getConfiguration(keyIn).getAsInteger();
+    public static Integer getInteger(RhnConfiguration.KEYS keyIn) {
+        return SINGLETON.getConfiguration(keyIn).getAsInteger();
     }
 
     /**
@@ -160,8 +160,8 @@ public class RhnConfigurationFactory extends HibernateFactory {
      * @param keyIn the key
      * @return the long value or null when empty
      */
-    public Long getLong(RhnConfiguration.KEYS keyIn) {
-        return getConfiguration(keyIn).getAsLong();
+    public static Long getLong(RhnConfiguration.KEYS keyIn) {
+        return SINGLETON.getConfiguration(keyIn).getAsLong();
     }
 
     /**
@@ -169,8 +169,8 @@ public class RhnConfigurationFactory extends HibernateFactory {
      * @param keyIn the key
      * @return the boolean value, false when empty
      */
-    public boolean getBoolean(RhnConfiguration.KEYS keyIn) {
-        return getConfiguration(keyIn).getAsBoolean();
+    public static boolean getBoolean(RhnConfiguration.KEYS keyIn) {
+        return SINGLETON.getConfiguration(keyIn).getAsBoolean();
     }
 
     /**
@@ -178,8 +178,8 @@ public class RhnConfigurationFactory extends HibernateFactory {
      * @param keyIn the key
      * @return the comma separated value as list, empty when the value is empty
      */
-    public List<String> getList(RhnConfiguration.KEYS keyIn) {
-        return getConfiguration(keyIn).getAsList();
+    public static List<String> getList(RhnConfiguration.KEYS keyIn) {
+        return SINGLETON.getConfiguration(keyIn).getAsList();
     }
 
     /**
@@ -187,8 +187,8 @@ public class RhnConfigurationFactory extends HibernateFactory {
      * @param keyIn the key
      * @return the string value or null when empty
      */
-    public String getDefaultString(RhnConfiguration.KEYS keyIn) {
-        return getConfiguration(keyIn).getDefaultAsString();
+    public static String getDefaultString(RhnConfiguration.KEYS keyIn) {
+        return SINGLETON.getConfiguration(keyIn).getDefaultAsString();
     }
 
     /**
@@ -196,8 +196,8 @@ public class RhnConfigurationFactory extends HibernateFactory {
      * @param keyIn the key
      * @return the integer value or null when empty
      */
-    public Integer getDefaultInteger(RhnConfiguration.KEYS keyIn) {
-        return getConfiguration(keyIn).getDefaultAsInteger();
+    public static Integer getDefaultInteger(RhnConfiguration.KEYS keyIn) {
+        return SINGLETON.getConfiguration(keyIn).getDefaultAsInteger();
     }
 
     /**
@@ -205,8 +205,8 @@ public class RhnConfigurationFactory extends HibernateFactory {
      * @param keyIn the key
      * @return the long value or null when empty
      */
-    public Long getDefaultLong(RhnConfiguration.KEYS keyIn) {
-        return getConfiguration(keyIn).getDefaultAsLong();
+    public static Long getDefaultLong(RhnConfiguration.KEYS keyIn) {
+        return SINGLETON.getConfiguration(keyIn).getDefaultAsLong();
     }
 
     /**
@@ -214,7 +214,7 @@ public class RhnConfigurationFactory extends HibernateFactory {
      * @param keyIn the key
      * @return the boolean value, false when empty
      */
-    public boolean getDefaultBoolean(RhnConfiguration.KEYS keyIn) {
-        return getConfiguration(keyIn).getDefaultAsBoolean();
+    public static boolean getDefaultBoolean(RhnConfiguration.KEYS keyIn) {
+        return SINGLETON.getConfiguration(keyIn).getDefaultAsBoolean();
     }
 }

@@ -89,7 +89,7 @@ public class RhnTagFunctions {
      * @return String containing the value, or NULL when empty
      */
     public static String getDbConfig(String keyIn) {
-        return RhnConfigurationFactory.getSingleton().getString(RhnConfiguration.KEYS.valueOf(keyIn));
+        return RhnConfigurationFactory.getString(RhnConfiguration.KEYS.valueOf(keyIn));
     }
 
     /**

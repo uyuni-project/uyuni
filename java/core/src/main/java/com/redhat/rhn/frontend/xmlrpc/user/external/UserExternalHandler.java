@@ -74,15 +74,14 @@ public class UserExternalHandler extends BaseHandler {
             throws PermissionCheckFailureException {
         // Make sure we're logged in and a Sat Admin
         ensureSatAdmin(loggedInUser);
-        RhnConfigurationFactory factory = RhnConfigurationFactory.getSingleton();
-        boolean keepTempRoles = factory.getBoolean(RhnConfiguration.KEYS.EXTAUTH_KEEP_TEMPROLES);
+        boolean keepTempRoles = RhnConfigurationFactory.getBoolean(RhnConfiguration.KEYS.EXTAUTH_KEEP_TEMPROLES);
         if (keepTempRoles && !BooleanUtils.toBoolean(keepRoles)) {
             // if the option was turned off, delete temporary roles
             // across the whole satellite
             UserGroupFactory.deleteTemporaryRoles();
         }
         // store the value
-        factory.setValue(RhnConfiguration.KEYS.EXTAUTH_KEEP_TEMPROLES, keepRoles);
+        RhnConfigurationFactory.getSingleton().setValue(RhnConfiguration.KEYS.EXTAUTH_KEEP_TEMPROLES, keepRoles);
         return 1;
     }
 
@@ -105,9 +104,8 @@ public class UserExternalHandler extends BaseHandler {
             throws PermissionCheckFailureException {
         // Make sure we're logged in and a Sat Admin
         ensureSatAdmin(loggedInUser);
-        RhnConfigurationFactory factory = RhnConfigurationFactory.getSingleton();
         // get the value
-        return factory.getBoolean(RhnConfiguration.KEYS.EXTAUTH_KEEP_TEMPROLES);
+        return RhnConfigurationFactory.getBoolean(RhnConfiguration.KEYS.EXTAUTH_KEEP_TEMPROLES);
     }
 
     /**
@@ -152,9 +150,8 @@ public class UserExternalHandler extends BaseHandler {
     public boolean getUseOrgUnit(User loggedInUser) throws PermissionCheckFailureException {
         // Make sure we're logged in and a Sat Admin
         ensureSatAdmin(loggedInUser);
-        RhnConfigurationFactory factory = RhnConfigurationFactory.getSingleton();
         // get the value
-        return factory.getBoolean(RhnConfiguration.KEYS.EXTAUTH_USE_ORGUNIT);
+        return RhnConfigurationFactory.getBoolean(RhnConfiguration.KEYS.EXTAUTH_USE_ORGUNIT);
     }
 
     /**
@@ -201,9 +198,8 @@ public class UserExternalHandler extends BaseHandler {
     public int getDefaultOrg(User loggedInUser) throws PermissionCheckFailureException {
         // Make sure we're logged in and a Sat Admin
         ensureSatAdmin(loggedInUser);
-        RhnConfigurationFactory factory = RhnConfigurationFactory.getSingleton();
         // get the value
-        Integer org = factory.getInteger(RhnConfiguration.KEYS.EXTAUTH_DEFAULT_ORGID);
+        Integer org = RhnConfigurationFactory.getInteger(RhnConfiguration.KEYS.EXTAUTH_DEFAULT_ORGID);
         return org == null ? 0 : org;
     }
 

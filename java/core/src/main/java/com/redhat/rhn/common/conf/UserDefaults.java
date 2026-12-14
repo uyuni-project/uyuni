@@ -36,20 +36,20 @@ public class UserDefaults {
      * @return the max login name length
      */
     public int getMaxUserLength() {
-        return RhnConfigurationFactory.getSingleton().getInteger(RhnConfiguration.KEYS.USER_LOGIN_LENGTH_MAX);
+        return RhnConfigurationFactory.getInteger(RhnConfiguration.KEYS.USER_LOGIN_LENGTH_MAX);
     }
 
     /**
      * @return the min login name length
      */
     public int getMinUserLength() {
-        return RhnConfigurationFactory.getSingleton().getInteger(RhnConfiguration.KEYS.USER_LOGIN_LENGTH_MIN);
+        return RhnConfigurationFactory.getInteger(RhnConfiguration.KEYS.USER_LOGIN_LENGTH_MIN);
     }
 
     /**
      * @return the max email length
      */
     public int getMaxEmailLength() {
-        return RhnConfigurationFactory.getSingleton().getInteger(RhnConfiguration.KEYS.USER_EMAIL_LENGTH_MAX);
+        return RhnConfigurationFactory.getInteger(RhnConfiguration.KEYS.USER_EMAIL_LENGTH_MAX);
     }
 }

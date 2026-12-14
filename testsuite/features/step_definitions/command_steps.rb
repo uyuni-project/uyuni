@@ -1168,9 +1168,8 @@ end
 
 # Recent reposync reads SYNC_SOURCE_PACKAGES from the rhnConfiguration table
 When(/^I (enable|disable) source package syncing$/) do |action|
-  value = action == 'enable' ? 1 : 0
-  server = get_target('server')
-  server.run("echo \"UPDATE rhnConfiguration SET value = '#{value}' WHERE key = 'SYNC_SOURCE_PACKAGES';\" | spacewalk-sql -")
+  value = action == 'enable' ? '1' : '0'
+  set_db_config_value(get_target('server'), 'SYNC_SOURCE_PACKAGES', value)
 end
 
 When(/^I install pattern "([^"]*)" on this "([^"]*)"$/) do |pattern, host|

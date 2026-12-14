@@ -138,8 +138,6 @@ public class LoginController {
             model.put("request_method", reqMethod);
         }
 
-        RhnConfigurationFactory conf = RhnConfigurationFactory.getSingleton();
-
         model.put("isUyuni", ConfigDefaults.get().isUyuni());
         model.put("title", ConfigDefaults.get().getProductName() + " - Sign In");
         model.put("validationErrors", Json.GSON.toJson(LoginHelper.validateDBVersion()));
@@ -149,8 +147,8 @@ public class LoginController {
         model.put("customHeader", Config.get().getString("java.custom_header"));
         model.put("customFooter", Config.get().getString("java.custom_footer"));
         model.put("legalNote", Config.get().getString("java.legal_note"));
-        model.put("loginLength", conf.getString(RhnConfiguration.KEYS.USER_LOGIN_LENGTH_MAX));
-        model.put("passwordLength", conf.getLong(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MAX));
+        model.put("loginLength", RhnConfigurationFactory.getString(RhnConfiguration.KEYS.USER_LOGIN_LENGTH_MAX));
+        model.put("passwordLength", RhnConfigurationFactory.getLong(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MAX));
         model.put("preferredLocale", ConfigDefaults.get().getDefaultLocale());
         model.put("docsLocale", ConfigDefaults.get().getDefaultDocsLocale());
         model.put("webTheme", ConfigDefaults.get().getDefaultWebTheme());

@@ -121,9 +121,10 @@ public class ServerSettingsServiceTest extends BaseTestCase {
                 RhnConfiguration.KEYS.SYNC_SOURCE_PACKAGES.name(), "true",
                 RhnConfiguration.KEYS.NO_PROXY.name(), "example.com, example.org"));
 
-        assertEquals(600, factory.getInteger(RhnConfiguration.KEYS.REPOSYNC_TIMEOUT));
-        assertTrue(factory.getBoolean(RhnConfiguration.KEYS.SYNC_SOURCE_PACKAGES));
-        assertEquals(List.of("example.com", "example.org"), factory.getList(RhnConfiguration.KEYS.NO_PROXY));
+        assertEquals(600, RhnConfigurationFactory.getInteger(RhnConfiguration.KEYS.REPOSYNC_TIMEOUT));
+        assertTrue(RhnConfigurationFactory.getBoolean(RhnConfiguration.KEYS.SYNC_SOURCE_PACKAGES));
+        assertEquals(List.of("example.com", "example.org"), RhnConfigurationFactory.getList(
+                RhnConfiguration.KEYS.NO_PROXY));
     }
 
     @Test
@@ -214,6 +215,6 @@ public class ServerSettingsServiceTest extends BaseTestCase {
         assertThrows(ValidatorException.class, () ->
                 service.reset(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN.name()));
 
-        assertEquals(6, factory.getInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN));
+        assertEquals(6, RhnConfigurationFactory.getInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN));
     }
 }

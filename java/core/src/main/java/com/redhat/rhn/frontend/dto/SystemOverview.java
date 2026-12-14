@@ -980,8 +980,7 @@ public class SystemOverview extends BaseTupleDto implements Serializable {
      * @return Returns <code>true</code> if the last checkin dates too much.
      */
     public boolean checkinOverdue() {
-        RhnConfigurationFactory factory = RhnConfigurationFactory.getSingleton();
-        Long threshold = factory.getLong(RhnConfiguration.KEYS.SYSTEM_CHECKIN_THRESHOLD);
+        Long threshold = RhnConfigurationFactory.getLong(RhnConfiguration.KEYS.SYSTEM_CHECKIN_THRESHOLD);
 
         return getLastCheckinDaysAgo() != null &&
                 getLastCheckinDaysAgo().compareTo(threshold) > 0;

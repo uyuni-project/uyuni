@@ -117,9 +117,8 @@ public class CryptHelper {
         // we set use pam authentication, yet the password field
         // in the database is NOT NULL.  So we have to create this
         // stupid HACK!  Actually this is beyond HACK.
-        RhnConfigurationFactory factory = RhnConfigurationFactory.getSingleton();
         return RandomStringUtils.random(
-                factory.getInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MAX),
+                RhnConfigurationFactory.getInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MAX),
                 0, 0,
                 true, true, null, new SecureRandom());
     }

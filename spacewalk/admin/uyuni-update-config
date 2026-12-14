@@ -126,6 +126,28 @@ DB_CONFIG_KEYS = {
     "server.app.session_lifetime": "PUSH_SESSION_LIFETIME",
     "server.session_lifetime": "PUSH_SESSION_LIFETIME",
     "session_lifetime": "PUSH_SESSION_LIFETIME",
+    "server.susemanager.scc_url": "SCC_URL",
+    "scc_url": "SCC_URL",
+    "server.susemanager.forward_registration": "SCC_FORWARD_REGISTRATION",
+    "forward_registration": "SCC_FORWARD_REGISTRATION",
+    "server.susemanager.reg_error_expire_time": "SCC_REG_ERROR_EXPIRE_TIME",
+    "reg_error_expire_time": "SCC_REG_ERROR_EXPIRE_TIME",
+    "server.susemanager.reg_batch_size": "SCC_REG_BATCH_SIZE",
+    "reg_batch_size": "SCC_REG_BATCH_SIZE",
+    "server.susemanager.mirror": "SCC_MIRROR_URL",
+    "mirror": "SCC_MIRROR_URL",
+    "server.susemanager.temp_token_lifetime": "TEMP_CHANNEL_TOKEN_LIFETIME",
+    "temp_token_lifetime": "TEMP_CHANNEL_TOKEN_LIFETIME",
+    "server.susemanager.token_lifetime": "TOKEN_LIFETIME",
+    "token_lifetime": "TOKEN_LIFETIME",
+    "server.susemanager.token_refresh_auto_deploy": "CHANNEL_TOKEN_REFRESH_AUTO_DEPLOY",
+    "token_refresh_auto_deploy": "CHANNEL_TOKEN_REFRESH_AUTO_DEPLOY",
+    "server.susemanager.bootstrap_repo_flush": "BOOTSTRAP_REPO_FLUSH",
+    "server.bootstrap_repo_flush": "BOOTSTRAP_REPO_FLUSH",
+    "bootstrap_repo_flush": "BOOTSTRAP_REPO_FLUSH",
+    "server.susemanager.auto_generate_bootstrap_repo": "AUTO_GENERATE_BOOTSTRAP_REPO",
+    "server.auto_generate_bootstrap_repo": "AUTO_GENERATE_BOOTSTRAP_REPO",
+    "auto_generate_bootstrap_repo": "AUTO_GENERATE_BOOTSTRAP_REPO",
 }
 
 
@@ -138,6 +160,14 @@ def _db_config_entry(line):
     if not match or match.group(1).lower() not in DB_CONFIG_KEYS:
         return None, None
     return match.group(1).lower(), match.group(2).strip()
+
+
+# flags read by Python, which accepted any non-zero number before
+FLAG_KEYS = {
+    "FORCE_PACKAGE_UPLOAD",
+    "BOOTSTRAP_REPO_FLUSH",
+    "AUTO_GENERATE_BOOTSTRAP_REPO",
+}
 
 
 def normalize_flag(value):
@@ -178,9 +208,9 @@ def move_config_to_db():
         if key not in values or specificity <= values[key][0]:
             values[key] = (specificity, value)
 
-    if "FORCE_PACKAGE_UPLOAD" in values:
-        specificity, value = values["FORCE_PACKAGE_UPLOAD"]
-        values["FORCE_PACKAGE_UPLOAD"] = (specificity, normalize_flag(value))
+    for key in FLAG_KEYS & values.keys():
+        specificity, value = values[key]
+        values[key] = (specificity, normalize_flag(value))
 
     moved = {
         key for key, (_, value) in values.items() if move_configuration(key, value)

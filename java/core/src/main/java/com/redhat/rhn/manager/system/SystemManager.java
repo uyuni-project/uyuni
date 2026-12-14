@@ -992,9 +992,8 @@ public class SystemManager extends BaseManager {
      */
     public static DataResult<ShortSystemInfo> systemListShortInactive(User user,
             PageControl pc) {
-        RhnConfigurationFactory factory = RhnConfigurationFactory.getSingleton();
         return systemListShortInactive(user,
-                factory.getLong(RhnConfiguration.KEYS.SYSTEM_CHECKIN_THRESHOLD), pc);
+                RhnConfigurationFactory.getLong(RhnConfiguration.KEYS.SYSTEM_CHECKIN_THRESHOLD), pc);
     }
 
     /**

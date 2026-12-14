@@ -49,8 +49,7 @@ public class MinionCheckinTest extends JMockBaseTestCaseWithUser {
 
     @BeforeEach
     public void setUp() throws Exception {
-        RhnConfigurationFactory factory = RhnConfigurationFactory.getSingleton();
-        this.thresholdMax = factory.getLong(RhnConfiguration.KEYS.SYSTEM_CHECKIN_THRESHOLD)
+        this.thresholdMax = RhnConfigurationFactory.getLong(RhnConfiguration.KEYS.SYSTEM_CHECKIN_THRESHOLD)
                 .intValue() * 86400;
         setImposteriser(ByteBuddyClassImposteriser.INSTANCE);
     }

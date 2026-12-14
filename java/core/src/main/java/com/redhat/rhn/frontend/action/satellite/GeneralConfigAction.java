@@ -168,12 +168,11 @@ public class GeneralConfigAction extends BaseConfigAction {
     }
 
     private void loadProxySettings(DynaActionForm form) {
-        RhnConfigurationFactory factory = RhnConfigurationFactory.getSingleton();
-        String password = factory.getString(RhnConfiguration.KEYS.HTTP_PROXY_PASSWORD);
+        String password = RhnConfigurationFactory.getString(RhnConfiguration.KEYS.HTTP_PROXY_PASSWORD);
         form.set(translateFormPropertyName(HTTP_PROXY_FIELD),
-                factory.getString(RhnConfiguration.KEYS.HTTP_PROXY));
+                RhnConfigurationFactory.getString(RhnConfiguration.KEYS.HTTP_PROXY));
         form.set(translateFormPropertyName(HTTP_PROXY_USERNAME_FIELD),
-                factory.getString(RhnConfiguration.KEYS.HTTP_PROXY_USERNAME));
+                RhnConfigurationFactory.getString(RhnConfiguration.KEYS.HTTP_PROXY_USERNAME));
         form.set(translateFormPropertyName(HTTP_PROXY_PASSWORD_FIELD), password);
         form.set(translateFormPropertyName(HTTP_PROXY_PASSWORD_CONFIRM_FIELD), password);
     }

@@ -136,9 +136,8 @@ public class LoginHelper {
                                       List<String> messages) {
         User remoteUser = null;
         Org newUserOrg = null;
-        RhnConfigurationFactory factory = RhnConfigurationFactory.getSingleton();
         Boolean useOrgUnit =
-                factory.getBoolean(RhnConfiguration.KEYS.EXTAUTH_USE_ORGUNIT);
+                RhnConfigurationFactory.getBoolean(RhnConfiguration.KEYS.EXTAUTH_USE_ORGUNIT);
         if (BooleanUtils.isTrue(useOrgUnit)) {
             String orgUnitString =
                     (String) request.getAttribute("REMOTE_USER_ORGUNIT");
@@ -149,7 +148,7 @@ public class LoginHelper {
         }
         if (newUserOrg == null) {
             Long defaultOrgId =
-                    factory.getLong(RhnConfiguration.KEYS.EXTAUTH_DEFAULT_ORGID);
+                    RhnConfigurationFactory.getLong(RhnConfiguration.KEYS.EXTAUTH_DEFAULT_ORGID);
             if (defaultOrgId != null) {
                 newUserOrg = OrgFactory.lookupById(defaultOrgId);
                 if (newUserOrg == null) {

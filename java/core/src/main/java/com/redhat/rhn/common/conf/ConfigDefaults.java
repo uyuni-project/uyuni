@@ -247,11 +247,7 @@ public class ConfigDefaults {
     /**
      * SUSE Manager defaults
      */
-    public static final String SCC_URL = "server.susemanager.scc_url";
     public static final String SCC_UPDATE_HOST_DOMAIN = "server.susemanager.update_host_domain";
-    public static final String FORWARD_REGISTRATION = "server.susemanager.forward_registration";
-    public static final String REG_ERROR_EXPIRE_TIME = "server.susemanager.reg_error_expire_time";
-    public static final String REG_BATCH_SIZE = "server.susemanager.reg_batch_size";
     public static final String SCC_BACKUP_SRV_USR = "server.susemanager.scc_backup_srv_usr";
     public static final String PRODUCT_TREE_TAG = "java.product_tree_tag";
 
@@ -272,16 +268,6 @@ public class ConfigDefaults {
      */
     public static final String SCAP_XCCDF_RESUME_XSL = "scap.xccdf.resume.xsl";
     private static final String DEFAULT_SCAP_XCCDF_RESUME_XSL = "/usr/share/susemanager/scap/xccdf-resume.xslt.in";
-
-    /**
-     * Token lifetime in seconds
-     */
-    public static final String TEMP_TOKEN_LIFETIME = "server.susemanager.temp_token_lifetime";
-    public static final String TOKEN_LIFETIME = "server.susemanager.token_lifetime";
-    /**
-     * Controls if refreshed tokens get automatically deployed or not.
-     */
-    public static final String TOKEN_REFRESH_AUTO_DEPLOY = "server.susemanager.token_refresh_auto_deploy";
 
     public static final String SALT_SSH_CONNECT_TIMEOUT = "java.salt_ssh_connect_timeout";
 
@@ -1105,7 +1091,7 @@ public class ConfigDefaults {
      * @return the proxy hostname:port string
      */
     private String getProxyString() {
-        String result = RhnConfigurationFactory.getSingleton().getString(RhnConfiguration.KEYS.HTTP_PROXY);
+        String result = RhnConfigurationFactory.getString(RhnConfiguration.KEYS.HTTP_PROXY);
         if (StringUtils.isEmpty(result)) {
             return null;
         }
@@ -1121,7 +1107,7 @@ public class ConfigDefaults {
      * @return the proxy username
      */
     public String getProxyUsername() {
-        return RhnConfigurationFactory.getSingleton().getString(RhnConfiguration.KEYS.HTTP_PROXY_USERNAME);
+        return RhnConfigurationFactory.getString(RhnConfiguration.KEYS.HTTP_PROXY_USERNAME);
     }
 
     /**
@@ -1129,7 +1115,7 @@ public class ConfigDefaults {
      * @return the proxy password
      */
     public String getProxyPassword() {
-        return RhnConfigurationFactory.getSingleton().getString(RhnConfiguration.KEYS.HTTP_PROXY_PASSWORD);
+        return RhnConfigurationFactory.getString(RhnConfiguration.KEYS.HTTP_PROXY_PASSWORD);
     }
 
     /**
@@ -1137,7 +1123,7 @@ public class ConfigDefaults {
      * @return the no proxy list
      */
     public String getNoProxy() {
-        return RhnConfigurationFactory.getSingleton().getString(RhnConfiguration.KEYS.NO_PROXY);
+        return RhnConfigurationFactory.getString(RhnConfiguration.KEYS.NO_PROXY);
     }
 
     /**
@@ -1336,7 +1322,7 @@ public class ConfigDefaults {
      * @return true if registrations should be forwarded to SCC, otherwise false
      */
     public boolean isForwardRegistrationEnabled() {
-        return Config.get().getBoolean(FORWARD_REGISTRATION);
+        return RhnConfigurationFactory.getBoolean(RhnConfiguration.KEYS.SCC_FORWARD_REGISTRATION);
     }
 
     /**

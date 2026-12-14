@@ -84,9 +84,8 @@ public class GeneralConfigActionTest extends RhnPostMockStrutsTestCase {
 
         assertEquals("testuser@redhat.com", Config.get().getString("traceback_mail"));
         assertEquals("testbox", Config.get().getString("java.hostname"));
-        RhnConfigurationFactory factory = RhnConfigurationFactory.getSingleton();
-        assertEquals("proxy.example.com:3128", factory.getString(RhnConfiguration.KEYS.HTTP_PROXY));
-        assertEquals("proxyuser", factory.getString(RhnConfiguration.KEYS.HTTP_PROXY_USERNAME));
+        assertEquals("proxy.example.com:3128", RhnConfigurationFactory.getString(RhnConfiguration.KEYS.HTTP_PROXY));
+        assertEquals("proxyuser", RhnConfigurationFactory.getString(RhnConfiguration.KEYS.HTTP_PROXY_USERNAME));
 
         testActionHasMessages(new String[] {"config.restartrequired"});
     }
