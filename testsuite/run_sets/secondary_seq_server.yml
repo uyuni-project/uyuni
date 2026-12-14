@@ -22,3 +22,4 @@
 - features/secondary/srv_admin_gpg_api.feature
 - features/secondary/srv_patches_page.feature
 - features/secondary/srv_errata_api.feature
+- features/secondary/srv_postfix_hostname.feature

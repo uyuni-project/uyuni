@@ -1,0 +1,2 @@
+- Preserve the Postfix hostname during server upgrades and restarts
+  to avoid mail loops with a host relay
