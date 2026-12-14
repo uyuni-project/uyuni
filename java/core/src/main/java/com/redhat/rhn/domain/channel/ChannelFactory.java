@@ -2030,6 +2030,17 @@ public class ChannelFactory extends HibernateFactory {
     }
 
     /**
+     * Removes errata to channel mapping. Does nothing else
+     *
+     * @param eids errata ids to remove the mappings for
+     * @param cid  channel id to remove them from
+     */
+    public static void removeErrataFromChannel(Set<Long> eids, Long cid) {
+        WriteMode m = ModeFactory.getWriteMode(CHANNEL_QUERIES, "remove_errata");
+        m.executeUpdate(Map.of("cid", cid), new ArrayList<>(eids));
+    }
+
+    /**
      * List all channels
      *
      * @return list of all channels

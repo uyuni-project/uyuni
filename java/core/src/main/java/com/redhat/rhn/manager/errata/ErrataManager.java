@@ -1236,8 +1236,8 @@ public class ErrataManager extends BaseManager {
         List<Long> pids = ErrataFactory.listErrataChannelPackages(chan.getId(), errata.getId());
         ErrataCacheManager.insertCacheForChannelPackages(chan.getId(), null, pids);
 
-        //Remove the errata from the channel
-        chan.removeErrata(errata);
+        // Using native query to avoid loading the whole Channel.erratas collection
+        ChannelFactory.removeErrataFromChannel(Set.of(errata.getId()), chan.getId());
         List<Long> eList = new ArrayList<>();
         eList.add(errata.getId());
         //First delete the cache entries
@@ -1259,7 +1259,7 @@ public class ErrataManager extends BaseManager {
 
         }
         for (Channel tmpChan : cList) {
-            if (tmpChan.getErratas().contains(errata)) {
+            if (errata.getChannels().contains(tmpChan)) {
                 List<Long> tmpCidList = new ArrayList<>();
                 tmpCidList.add(tmpChan.getId());
                 ErrataCacheManager.insertCacheForChannelErrataAsync(tmpCidList, errata);

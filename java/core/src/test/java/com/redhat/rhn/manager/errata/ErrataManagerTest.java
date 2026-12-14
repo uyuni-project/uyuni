@@ -35,6 +35,7 @@ import com.redhat.rhn.common.db.datasource.ModeFactory;
 import com.redhat.rhn.common.db.datasource.WriteMode;
 import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.common.hibernate.LookupException;
+import com.redhat.rhn.domain.access.AccessGroupFactory;
 import com.redhat.rhn.domain.action.Action;
 import com.redhat.rhn.domain.action.ActionChain;
 import com.redhat.rhn.domain.action.ActionChainEntry;
@@ -42,6 +43,7 @@ import com.redhat.rhn.domain.action.ActionChainFactory;
 import com.redhat.rhn.domain.action.ActionFactory;
 import com.redhat.rhn.domain.action.errata.ErrataAction;
 import com.redhat.rhn.domain.channel.Channel;
+import com.redhat.rhn.domain.channel.ChannelFactory;
 import com.redhat.rhn.domain.channel.ChannelFactoryTest;
 import com.redhat.rhn.domain.errata.AdvisoryStatus;
 import com.redhat.rhn.domain.errata.Bug;
@@ -1734,5 +1736,23 @@ public class ErrataManagerTest extends JMockBaseTestCaseWithUser {
         Errata result = ErrataManager.addChannelsToErrata(errata, List.of(channel.getId()), user);
 
         assertTrue(result.getChannels().contains(channel));
+    }
+
+    @Test
+    public void testRemoveErratumFromChannelKeepsItInRelatedChannels() throws Exception {
+        user.addToGroup(AccessGroupFactory.getChannelAdmin());
+        Channel base = ChannelTestUtils.createBaseChannel(user);
+        Channel child = ChannelTestUtils.createChildChannel(user, base);
+        Errata errata = ErrataFactoryTest.createTestErrata(user.getOrg().getId());
+        ChannelFactory.addErrataToChannel(Set.of(errata.getId()), base.getId());
+        ChannelFactory.addErrataToChannel(Set.of(errata.getId()), child.getId());
+
+        ErrataManager.removeErratumFromChannel(errata, child, user);
+
+        List<Long> errataChannelIds = HibernateFactory.getSession()
+                .createNativeQuery("SELECT channel_id FROM rhnChannelErrata WHERE errata_id = :eid", Long.class)
+                .setParameter("eid", errata.getId())
+                .getResultList();
+        assertEquals(List.of(base.getId()), errataChannelIds);
     }
 }
