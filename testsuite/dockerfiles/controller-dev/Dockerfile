@@ -8,7 +8,7 @@ ARG PLAYWRIGHT_VERSION=1.65.1
 # Download the Playwright browsers of the target architecture with the native Node of the build host.
 # Running the Playwright downloader under QEMU (the arm64 image built on an amd64 runner) crashes with an
 # illegal instruction.
-FROM --platform=$BUILDPLATFORM docker.io/opensuse/leap:16.0@sha256:f239b4819f4dd322d99509f1b5b14f2107bf23857f9ccd3c14333f0928a2bcc6 AS playwright-browsers
+FROM --platform=$BUILDPLATFORM registry.opensuse.org/opensuse/leap:16.0@sha256:613e8f412410c9e4ea2b11da08ecb27d8e87a05d7fb5d3805ba1366a469075f3 AS playwright-browsers
 ARG PLAYWRIGHT_VERSION
 ARG TARGETARCH
 RUN zypper -n install npm-default && zypper -n clean -a
@@ -16,7 +16,7 @@ RUN npm install -g playwright@${PLAYWRIGHT_VERSION} && \
     PLAYWRIGHT_HOST_PLATFORM_OVERRIDE="ubuntu24.04-$(echo "${TARGETARCH}" | sed 's/amd64/x64/')" \
     playwright install chromium
 
-FROM docker.io/opensuse/leap:16.0@sha256:f239b4819f4dd322d99509f1b5b14f2107bf23857f9ccd3c14333f0928a2bcc6
+FROM registry.opensuse.org/opensuse/leap:16.0@sha256:613e8f412410c9e4ea2b11da08ecb27d8e87a05d7fb5d3805ba1366a469075f3
 # Ruby 3 devel repos
 RUN zypper -n ar -f --no-gpgcheck http://download.opensuse.org/repositories/devel:/languages:/ruby/16.0/ ruby_devel
 
