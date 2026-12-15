@@ -4,9 +4,9 @@
 
 name: Report the checks of a pull request
 description: >-
-  Comment on the pull request of a workflow run, once all its checks have finished: the ones that failed, with the
-  failed step and what it printed. For a workflow_run workflow on the default branch: it never runs code of the pull
-  request, it only reads the GitHub API.
+  Comment on the pull request of a workflow run: that its checks run, then, once they have all finished, the ones
+  that failed, with the failed step and what it printed. For a workflow_run workflow on the default branch: it never
+  runs code of the pull request, it only reads the GitHub API.
 
 inputs:
   repository:
@@ -21,6 +21,12 @@ inputs:
   head-sha:
     description: The commit the checks ran for
     required: true
+  run-id:
+    description: >-
+      The run whose end started the report: when it is the first check of the commit to finish, the comment says that
+      the checks run
+    required: false
+    default: ''
   token:
     description: A token that can read the runs and write comments
     required: true
@@ -52,6 +58,7 @@ runs:
         HEAD_OWNER: ${{ inputs.head-owner }}
         HEAD_BRANCH: ${{ inputs.head-branch }}
         HEAD_SHA: ${{ inputs.head-sha }}
+        RUN_ID: ${{ inputs.run-id }}
         EXCLUDE: ${{ inputs.exclude }}
         ACCEPTANCE: ${{ inputs.acceptance }}
         LABEL: ${{ inputs.label }}

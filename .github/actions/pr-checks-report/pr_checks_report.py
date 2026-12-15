@@ -12,7 +12,8 @@ The workflows that are not reported, separated by commas, are in the variable EX
 The slow ones, the acceptance tests, are in ACCEPTANCE: the comment does not wait for them, it shows
 that they run and is updated when they finish, and a failure of one is a failure of the pull request.
 The label of the pull requests whose checks all passed is in LABEL (tests-passed by default, none if empty):
-it is set when every check has passed, and removed as soon as they are not all green.
+it is set when every check has passed, and removed as soon as they are not all green. When the first check
+of a new commit finishes, the comment says that they run: the run that started the report is in RUN_ID.
 It never runs code of the pull request: it only reads the GitHub API.
 """
 
@@ -43,6 +44,11 @@ ALERT_PASSED = (
     "> [!IMPORTANT]",
     "> **All checks passed: this pull request is ready for a human review.**"
     " It is merged only after that review.",
+)
+ALERT_RUNNING = (
+    "> [!NOTE]",
+    "> **The checks of this commit are running.** This comment is updated when they"
+    " finish.",
 )
 FAILED = ("failure", "timed_out", "startup_failure", "action_required")
 # What a failed step prints that helps: a message, a test, a lint or a license finding
@@ -147,6 +153,20 @@ def failed_jobs(repo, run):
             messages = step_output(repo, job, steps[0])
         result.append((job, steps, messages))
     return result
+
+
+def running_report(pull):
+    """The comment while the checks of the commit run"""
+    commit = pull["head"]["sha"][:9]
+    lines = [
+        MARKER,
+        "## Test results",
+        "",
+        *ALERT_RUNNING,
+        "",
+        f"Commit {commit}: ⏳ checks running",
+    ]
+    return "\n".join(lines) + "\n"
 
 
 def build_report(repo, pull, runs, slow=None):
@@ -296,6 +316,52 @@ def post(repo, number, body):
         print("Created the comment")
 
 
+def report(repo, pull, excluded, acceptance, label, trigger=0):
+    """Comment on an open pull request with the checks of its head, and set its label;
+    trigger is the run whose end started the report"""
+    if pull["draft"]:
+        set_label(repo, pull, label, False)
+        print("The pull request is a draft: nothing to report")
+        return
+    sha = pull["head"]["sha"]
+    runs = latest_runs(repo, sha, excluded)
+    if not runs:
+        print("No check ran for this commit")
+        return
+    slow = {name: run for name, run in runs.items() if name in acceptance}
+    runs = {name: run for name, run in runs.items() if name not in acceptance}
+    unfinished = [name for name, run in runs.items() if run["status"] != "completed"]
+    labelled = any(item["name"] == label for item in pull["labels"])
+    # The check of a new commit that finished first says that the checks run, and so does any
+    # of a pull request still marked as passed; the last one reports
+    finished = [run for run in runs.values() if run["status"] == "completed"]
+    first = min(finished, key=lambda run: (run["updated_at"], run["id"]), default=None)
+    if unfinished and not (labelled or (first and first["id"] == trigger)):
+        print(
+            "Still running, the last one to finish reports: "
+            + ", ".join(sorted(unfinished))
+        )
+        return
+    number = pull["number"]
+    pull = api(f"repos/{repo}/pulls/{number}")
+    if pull["state"] != "open" or pull["head"]["sha"] != sha:
+        print("The pull request changed meanwhile: its next event reports it")
+        return
+    if unfinished:
+        body = running_report(pull)
+        passed = False
+    else:
+        body = build_report(repo, pull, runs, slow)
+        passed = all(
+            run["conclusion"] == "success" for run in {**runs, **slow}.values()
+        )
+    if os.environ.get("DRY_RUN"):
+        print(body)
+    else:
+        post(repo, number, body)
+    set_label(repo, pull, label, passed)
+
+
 def main():
     repo, owner, branch, sha = sys.argv[1:5]
     excluded = {
@@ -303,41 +369,17 @@ def main():
         for name in os.environ.get("EXCLUDE", "").split(",")
         if name.strip()
     }
-    label = os.environ.get("LABEL", "tests-passed")
-    pull = find_pull_request(repo, owner, branch, sha)
-    if pull is None:
-        print("No open pull request has this commit as its head: nothing to report")
-        return 0
-    if pull["draft"]:
-        set_label(repo, pull, label, False)
-        print("The pull request is a draft: nothing to report")
-        return 0
     acceptance = {
         name.strip()
         for name in os.environ.get("ACCEPTANCE", "").split(",")
         if name.strip()
     }
-    runs = latest_runs(repo, sha, excluded)
-    if not runs:
-        print("No check ran for this commit")
+    label = os.environ.get("LABEL", "tests-passed")
+    pull = find_pull_request(repo, owner, branch, sha)
+    if pull is None:
+        print("No open pull request has this commit as its head: nothing to report")
         return 0
-    slow = {name: run for name, run in runs.items() if name in acceptance}
-    runs = {name: run for name, run in runs.items() if name not in acceptance}
-    unfinished = [name for name, run in runs.items() if run["status"] != "completed"]
-    if unfinished:
-        set_label(repo, pull, label, False)
-        print(
-            "Still running, the last one to finish reports: "
-            + ", ".join(sorted(unfinished))
-        )
-        return 0
-    body = build_report(repo, pull, runs, slow)
-    if os.environ.get("DRY_RUN"):
-        print(body)
-    else:
-        post(repo, pull["number"], body)
-    passed = all(run["conclusion"] == "success" for run in {**runs, **slow}.values())
-    set_label(repo, pull, label, passed)
+    report(repo, pull, excluded, acceptance, label, int(os.environ.get("RUN_ID") or 0))
     return 0
 
 

@@ -69,6 +69,7 @@ jobs:
           head-owner: ${{ github.event.workflow_run.head_repository.owner.login }}
           head-branch: ${{ github.event.workflow_run.head_branch }}
           head-sha: ${{ github.event.workflow_run.head_sha }}
+          run-id: ${{ github.event.workflow_run.id }}
           token: ${{ github.token }}
           exclude: Acceptance tests feedback trigger, PR event trigger
           acceptance: TestFlow
