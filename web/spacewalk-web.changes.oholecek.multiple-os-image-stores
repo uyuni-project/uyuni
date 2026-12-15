@@ -1,3 +1,5 @@
 - Add UI to create OS image stores and manage their file
   types
 - Hide deletion of the default OS image store
+- Allow selecting the target OS image store when creating
+  Kiwi image profiles
