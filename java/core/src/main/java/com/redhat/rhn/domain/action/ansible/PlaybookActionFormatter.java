@@ -29,6 +29,8 @@ import com.redhat.rhn.manager.system.SystemManager;
 
 import com.suse.manager.webui.utils.YamlHelper;
 
+import org.apache.commons.io.FileUtils;
+import org.apache.commons.text.StringEscapeUtils;
 import org.yaml.snakeyaml.error.YAMLException;
 
 import java.util.Comparator;
@@ -51,6 +53,18 @@ public class PlaybookActionFormatter extends ActionFormatter {
      */
     public PlaybookActionFormatter(Action actionIn) {
         super(actionIn);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String getRelatedObjectDescription() {
+        PlaybookActionDetails details = ((PlaybookAction) getAction()).getDetails();
+        if (details == null || details.getPlaybookPath() == null || details.getPlaybookPath().isEmpty()) {
+            return "";
+        }
+        return StringEscapeUtils.escapeHtml4(FileUtils.getFile(details.getPlaybookPath()).getName());
     }
 
     /**
