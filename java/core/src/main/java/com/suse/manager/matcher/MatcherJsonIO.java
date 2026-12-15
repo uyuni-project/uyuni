@@ -18,6 +18,7 @@
 package com.suse.manager.matcher;
 
 import com.redhat.rhn.common.hibernate.HibernateFactory;
+import com.redhat.rhn.domain.channel.ChannelFamily;
 import com.redhat.rhn.domain.credentials.RemoteCredentials;
 import com.redhat.rhn.domain.matcher.MatcherRunData;
 import com.redhat.rhn.domain.matcher.MatcherRunDataFactory;
@@ -220,12 +221,30 @@ public class MatcherJsonIO {
             .collect(Collectors.toSet());
     }
 
+    private static final Set<String> UNSUPPORTED_PRODUCT_CHANNEL_FAMILIES = Set.of(
+            "RANCHER-X86",
+            "APPCO",
+            "RKE2-X86",
+            "K3S-X86",
+            "OBSERVABILITY"
+    );
+
+    private boolean keepProductsWithSupportedChannelFamilies(SUSEProduct productIn) {
+        ChannelFamily channelFamily = productIn.getChannelFamily();
+        if (null == channelFamily) {
+            return true;
+        }
+
+        return (!UNSUPPORTED_PRODUCT_CHANNEL_FAMILIES.contains(channelFamily.getLabel()));
+    }
+
     /**
      * @return an object representation of the JSON input for the matcher
      * about SUSE products on this Server
      */
     public List<ProductJson> getJsonProducts() {
         return SUSEProductFactory.findAllSUSEProducts().stream()
+                .filter(this::keepProductsWithSupportedChannelFamilies)
                 .map(p -> new ProductJson(
                         p.getProductId(),
                         p.getFriendlyName(),

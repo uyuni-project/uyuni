@@ -28,6 +28,7 @@ import com.redhat.rhn.common.conf.Config;
 import com.redhat.rhn.common.db.datasource.CallableMode;
 import com.redhat.rhn.common.db.datasource.ModeFactory;
 import com.redhat.rhn.domain.action.Action;
+import com.redhat.rhn.domain.product.SUSEProductFactory;
 import com.redhat.rhn.domain.product.SUSEProductTestUtils;
 import com.redhat.rhn.domain.rhnpackage.PackageFactory;
 import com.redhat.rhn.domain.server.CPU;
@@ -61,6 +62,7 @@ import com.suse.scc.model.SCCSubscriptionJson;
 
 import org.jmock.imposters.ByteBuddyClassImposteriser;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.io.File;
@@ -73,6 +75,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -740,6 +743,26 @@ public class MatcherJsonIOTest extends JMockBaseTestCaseWithUser {
             fromdir.toFile().delete();
         }
     }
+
+    @Test
+    @DisplayName("Filter out products with unsupported product channel families")
+    public void testFilterProductsWithUnsupportedChannelFamilies() throws NoSuchElementException {
+        SUSEProductTestUtils.clearAllProducts();
+        SUSEProductTestUtils.createVendorSUSEProducts();
+        int countBefore = SUSEProductFactory.findAllSUSEProducts().size();
+
+        SUSEProductTestUtils.createProductsWithUnsupportedChannelFamilies();
+        int countAfter = SUSEProductFactory.findAllSUSEProducts().size();
+        assertEquals(countAfter, countBefore + 3);
+
+        List<ProductJson> result = getMatcherJsonIO().getJsonProducts();
+        assertEquals(countBefore, result.size());
+
+        assertTrue(result.stream().noneMatch(p -> p.getId().equals(SUSEProductTestUtils.RANCHER_PRODUCT_ID)));
+        assertTrue(result.stream().noneMatch(p -> p.getId().equals(SUSEProductTestUtils.K3S_PRODUCT_ID)));
+        assertTrue(result.stream().noneMatch(p -> p.getId().equals(SUSEProductTestUtils.OBSERVABILITY_PRODUCT_ID)));
+    }
+
     private VirtualInstance createVirtualInstance(Server host, Server guest, String uuid) {
         VirtualInstance virtualInstance = new VirtualInstance();
         virtualInstance.setHostSystem(host);
