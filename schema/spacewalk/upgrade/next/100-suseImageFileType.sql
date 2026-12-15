@@ -69,12 +69,13 @@ INSERT INTO suseImageFileType (extension, filetype, comment, enabled) VALUES
         ('.spdx.json', 'sbom', 'SPDX Software Bill of Materials (SBOM)', TRUE)
 ON CONFLICT (extension) WHERE store_id IS NULL DO NOTHING;
 
--- Seed every existing default OS image store from the template rows.
+-- Seed every existing default OS image store from the template rows. The default store is the OS
+-- image store whose uri is exactly the organization id followed by a slash.
 INSERT INTO suseImageFileType (store_id, extension, filetype, comment, enabled)
     SELECT s.id, t.extension, t.filetype, t.comment, t.enabled
     FROM suseImageStore s CROSS JOIN suseImageFileType t
     WHERE s.store_type_id = (SELECT id FROM suseImageStoreType WHERE label = 'os_image')
-    AND s.label = 'Default OS Image Store'
+    AND s.uri = s.org_id::text || '/'
     AND t.store_id IS NULL
     ON CONFLICT (store_id, extension) DO NOTHING;
 

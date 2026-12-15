@@ -269,8 +269,7 @@ public class ImageTestUtils {
         profile.setLabel(label);
         profile.setOrg(user.getOrg());
         profile.setPath("my/test/path");
-        profile.setTargetStore(ImageStoreFactory
-                .lookupBylabelAndOrg(ImageStoreFactory.DEFAULT_OS_IMAGE_STORE_LABEL, user.getOrg()).get());
+        profile.setTargetStore(ImageStoreFactory.lookupDefaultOSImageStore(user.getOrg()).get());
         profile.setToken(key.getToken());
 
         profile = TestUtils.saveAndFlush(profile);

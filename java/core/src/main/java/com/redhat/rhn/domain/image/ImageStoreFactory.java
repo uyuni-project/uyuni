@@ -32,6 +32,10 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.regex.Pattern;
 
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Root;
+
 /**
  * ImageStoreFactory
  */
@@ -126,11 +130,14 @@ public class ImageStoreFactory extends HibernateFactory {
      * @return the default OS image store if it exists
      */
     public static Optional<ImageStore> lookupDefaultOSImageStore(Org org) {
+        if (org == null || org.getId() == null) {
+            return Optional.empty();
+        }
         CriteriaBuilder builder = getSession().getCriteriaBuilder();
         CriteriaQuery<ImageStore> criteria = builder.createQuery(ImageStore.class);
         Root<ImageStore> root = criteria.from(ImageStore.class);
         criteria.where(builder.and(
-                builder.equal(root.get("label"), DEFAULT_OS_IMAGE_STORE_LABEL),
+                builder.equal(root.get("uri"), getDefaultOSImageStoreUri(org)),
                 builder.equal(root.get("org"), org),
                 builder.equal(root.get("storeType"), TYPE_OS_IMAGE)));
         return getSession().createQuery(criteria).uniqueResultOptional();
@@ -139,10 +146,9 @@ public class ImageStoreFactory extends HibernateFactory {
     /**
      * Check whether a store is the default OS image store.
      * <p>
-     * The default store is identified by its type and its well known label. Custom labels are validated
-     * against {@link #OS_IMAGE_STORE_LABEL_PATTERN}, which forbids the spaces contained in the default
-     * label, so no custom store can match. If that pattern is ever relaxed, this detection has to be
-     * replaced by an explicit flag stored on the store.
+     * The default store is the OS image store whose uri is exactly the organization id followed by a
+     * slash (<code>orgid/</code>). Custom OS image stores use <code>orgid-label/</code>, so their uri can
+     * never match. This does not rely on the label of the store.
      * </p>
      *
      * @param store the image store
@@ -151,7 +157,12 @@ public class ImageStoreFactory extends HibernateFactory {
     public static boolean isDefaultOSImageStore(ImageStore store) {
         return store != null &&
                 TYPE_OS_IMAGE.equals(store.getStoreType()) &&
-                DEFAULT_OS_IMAGE_STORE_LABEL.equals(store.getLabel());
+                store.getOrg() != null &&
+                getDefaultOSImageStoreUri(store.getOrg()).equals(store.getUri());
+    }
+
+    private static String getDefaultOSImageStoreUri(Org org) {
+        return org.getId() + "/";
     }
 
     /**

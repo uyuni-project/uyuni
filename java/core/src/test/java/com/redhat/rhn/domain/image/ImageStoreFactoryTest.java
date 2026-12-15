@@ -100,7 +100,31 @@ public class ImageStoreFactoryTest extends BaseTestCaseWithUser {
         ImageStore registry = createImageStore("mystore", user);
         assertFalse(ImageStoreFactory.isDefaultOSImageStore(registry));
 
+        // Detection is based on the uri, not on the label
+        ImageStore defaultLabelCustomUri = new ImageStore();
+        defaultLabelCustomUri.setLabel(ImageStoreFactory.DEFAULT_OS_IMAGE_STORE_LABEL);
+        defaultLabelCustomUri.setStoreType(ImageStoreFactory.TYPE_OS_IMAGE);
+        defaultLabelCustomUri.setOrg(user.getOrg());
+        defaultLabelCustomUri.setUri(user.getOrg().getId() + "-custom/");
+        assertFalse(ImageStoreFactory.isDefaultOSImageStore(defaultLabelCustomUri));
+
+        ImageStore customLabelDefaultUri = new ImageStore();
+        customLabelDefaultUri.setLabel("custom-label");
+        customLabelDefaultUri.setStoreType(ImageStoreFactory.TYPE_OS_IMAGE);
+        customLabelDefaultUri.setOrg(user.getOrg());
+        customLabelDefaultUri.setUri(user.getOrg().getId() + "/");
+        assertTrue(ImageStoreFactory.isDefaultOSImageStore(customLabelDefaultUri));
+
         assertFalse(ImageStoreFactory.isDefaultOSImageStore(null));
+    }
+
+    @Test
+    public void testLookupDefaultOSImageStoreDoesNotUseLabel() {
+        ImageStore defaultStore = ImageStoreFactory.lookupDefaultOSImageStore(user.getOrg()).orElseThrow();
+        defaultStore.setLabel("renamed-default");
+        TestUtils.flushSession();
+
+        assertEquals(defaultStore, ImageStoreFactory.lookupDefaultOSImageStore(user.getOrg()).orElseThrow());
     }
 
     @Test

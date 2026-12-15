@@ -273,8 +273,9 @@ public class ImageInfoHandler extends BaseHandler {
      * @apidoc.returntype #param("int", "the ID of the image")
      */
     public Long importOSImage(User loggedInUser, String name, String version, String arch) {
-        return importOSImage(loggedInUser, name, version, arch,
-                ImageStoreFactory.DEFAULT_OS_IMAGE_STORE_LABEL);
+        ImageStore defaultStore = ImageStoreFactory.lookupDefaultOSImageStore(loggedInUser.getOrg())
+                .orElseThrow(NoSuchImageStoreException::new);
+        return importOSImage(loggedInUser, name, version, arch, defaultStore.getLabel());
     }
 
     /**
