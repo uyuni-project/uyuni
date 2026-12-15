@@ -256,6 +256,7 @@ function setupTextareaEditor(textarea, mode) {
   textarea.hide();
 
   var editor = ace.edit(editDiv[0]);
+  textarea.data('aceEditor', editor);
   editor.getSession().setValue(textareaValue);
   editor.getSession().setOptions({ tabSize: 4, useSoftTabs: true });
 
@@ -298,7 +299,10 @@ function setupTextareaEditor(textarea, mode) {
 
   editor.getSession().on('change', function() {
     textarea.val(editor.getSession().getValue());
+    textarea.trigger('input');
   });
+
+  textarea.trigger('spacewalk:ace-ready');
 }
 
 /**
