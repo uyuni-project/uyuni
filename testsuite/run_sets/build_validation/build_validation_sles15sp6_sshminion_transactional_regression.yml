@@ -1,0 +1,4 @@
+# This file describes the order of features of the transactional systems regression in a Build Validation test suite run.
+# It runs on a SLES 15 SP6 SSH minion, which is not transactional and is not migrated.
+
+- features/secondary/min_salt_transactional_regression.feature

@@ -1,0 +1,9 @@
+# This file describes the order of features of the transactional systems run in a Build Validation test suite run.
+# They run on the SL Micro 6.2 minion, before its migration.
+
+- features/secondary/min_salt_transactional_systems.feature
+- features/secondary/min_salt_transactional_api.feature
+- features/secondary/min_salt_transactional_custom_states.feature
+- features/secondary/min_salt_transactional_package_states.feature
+- features/secondary/min_salt_transactional_formulas.feature
+- features/secondary/min_salt_transactional_recurring.feature
