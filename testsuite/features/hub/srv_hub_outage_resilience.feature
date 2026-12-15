@@ -28,8 +28,8 @@ Feature: Hub outage resilience for peripherals and their minions
   # no longer installs a package while the hub is down -- that previously relied on the
   # andromeda-dummy test package, which only exists in the (now unused) Fake-RPM-SUSE-Channel.
 
-  Scenario:
-    Given I am authorized for the "Admin" section
+  Scenario: Log in as admin user on hub
+    Given I am authorized for the "Admin" section on hub
 
   Scenario: Pre-requisite: register peripheral1 as peripheral for outage resilience tests
     When I unregister "peripheral1" from hub if registered
@@ -38,36 +38,38 @@ Feature: Hub outage resilience for peripherals and their minions
     Then I should see "peripheral1" in peripherals list
 
   Scenario: Pre-requisite: sync a channel to peripheral1 for outage resilience tests
-    When I configure hub to sync channel "SLE-Product-SLES15-SP7-Pool for x86_64" to "peripheral1"
-    Given I am authorized for the "Admin" section on "peripheral1"
-    When I initiate channel sync from peripheral "peripheral1"
+    When I configure hub to sync channel "SLE-Product-SLES15-SP7-Pool for x86_64" to peripheral1
+    And I am authorized for the "Admin" section on peripheral1
+    When I initiate channel sync from peripheral1
     Then I should see a "Successfully scheduled a channels synchronization." text
     And I wait until I see "Synchronization started" text
     And I wait until the channel "sle-product-sles15-sp7-pool-x86_64" has been synced on peripheral1
-    Then channel "sle-product-sles15-sp7-pool-x86_64" should exist on "peripheral1"
+    Then channel "sle-product-sles15-sp7-pool-x86_64" should exist on peripheral1
 
   Scenario: Log in as admin user on peripheral1 before hub outage
-    Given I am authorized for the "Admin" section on "peripheral1"
+    Given I am authorized for the "Admin" section on peripheral1
 
   Scenario: Stop hub server services to simulate hub outage
     When I stop the uyuni server
     Then I check the uyuni server has stopped
 
   Scenario: Channel sync from hub fails with clear error while hub is down
-    Then I should see a channel sync failure error on "peripheral1"
+    Then I should see a channel sync failure error on peripheral1
 
   Scenario: Restart hub server services to restore normal operation
     When I start the uyuni server
     And I check the uyuni server has started
-    Then the Hub XMLRPC API should be running on "hub"
+    Then the Hub XMLRPC API should be running on hub
 
   Scenario: Channel sync from hub recovers after hub restart
-    When I initiate channel sync from peripheral "peripheral1"
+    Given I am authorized for the "Admin" section on peripheral1
+    When I initiate channel sync from peripheral1
     Then I should see a "Successfully scheduled a channels synchronization." text
-    And channel sync from peripheral "peripheral1" should succeed
+    And channel sync from peripheral1 should succeed
 
   Scenario: Cleanup: remove synced channels from peripheral1
-    When I remove synced channels from "peripheral1"
+    Given I am authorized for the "Admin" section on hub
+    When I remove synced channels from peripheral1
     Then I should see a "Channels synced correctly to peripheral!" text
 
   Scenario: Cleanup: deregister peripheral1 from hub

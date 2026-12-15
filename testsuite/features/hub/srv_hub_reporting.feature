@@ -23,46 +23,46 @@ Feature: Hub reportdb aggregation from peripheral servers
   # mgm_id rows instead of the expected >= 2.
 
   Scenario:  Log in as admin user on hub
-    Given I am authorized for the "Admin" section
+    Given I am authorized for the "Admin" section on hub
 
   Scenario: Pre-requisite: peripheral1 is registered as peripheral for reporting tests
     When I follow the left menu "Admin > Hub Configuration > Peripherals Configuration"
     Then I should see "peripheral1" hostname
 
   Scenario: Trigger reporting update on peripheral1 peripheral
-    Given I am authorized for the "Admin" section on "peripheral1"
-    And I set the admin page size to "100" on "peripheral1"
-    When I schedule the reporting update task on "peripheral1"
+    Given I am authorized for the "Admin" section on peripheral1
+    And I set the admin page size to "100" on peripheral1
+    When I schedule the reporting update task on peripheral1
     Then I should see a "FINISHED" text
 
   Scenario: Trigger hub reporting aggregation task
-    When I schedule the reporting update task on "hub"
+    When I schedule the reporting update task on hub
     Then I should see a "FINISHED" text
 
   @sle_minion
   Scenario: Verify hub reportdb contains one row per peripheral
-    Given "sle_minion" is registered on "peripheral1"
-    And I am authorized for the "Admin" section on "server"
+    Given "sle_minion" is registered on peripheral1
+    And I am authorized for the "Admin" section on hub
     When I schedule a task to update ReportDB
     Then the hub reportdb should contain one row per peripheral
 
   @sle_minion
   Scenario: Verify synced_date is recent in hub reportdb system table
-    Given "sle_minion" is registered on "peripheral1"
+    Given "sle_minion" is registered on peripheral1
     Then the hub reportdb "system" table should have a recent synced_date
 
   @sle_minion
   Scenario: Re-run hub reporting task and verify synced_date refreshes
-    Given "sle_minion" is registered on "peripheral1"
-    And I am authorized for the "Admin" section on "peripheral1"
-    And I schedule the reporting update task on "peripheral1"
+    Given "sle_minion" is registered on peripheral1
+    And I am authorized for the "Admin" section on peripheral1
+    And I schedule the reporting update task on peripheral1
     When I remember the latest synced_date of the hub reportdb "system" table
-    And I schedule the reporting update task on "hub"
+    And I schedule the reporting update task on hub
     Then the hub reportdb "system" table should have a newer synced_date than remembered
 
   @sle_minion
   Scenario: Verify hub reportdb has a system row for sle_minion of peripheral1
-    Given "sle_minion" is registered on "peripheral1"
+    Given "sle_minion" is registered on peripheral1
     Then the hub reportdb system table should contain a row for "sle_minion" of "peripheral1"
 
   # The scenarios below always run and are idempotent: they leave the hub without sle_minion data
@@ -70,17 +70,17 @@ Feature: Hub reportdb aggregation from peripheral servers
   Scenario: Cleanup: remove sle_minion from peripheral1
     When I delete "sle_minion" system using the api from "peripheral1"
     And I perform a full salt minion cleanup on "sle_minion"
-    Then I should not see "sle_minion" registered on "peripheral1"
+    Then I should not see "sle_minion" registered on peripheral1
 
   @sle_minion
   Scenario: Cleanup: refresh reporting on peripheral1 after removing sle_minion
-    Given I am authorized for the "Admin" section on "peripheral1"
-    When I schedule the reporting update task on "peripheral1"
+    Given I am authorized for the "Admin" section on peripheral1
+    When I schedule the reporting update task on peripheral1
     Then I should see a "FINISHED" text
 
   @sle_minion
   Scenario: Cleanup: refresh hub reporting after removing sle_minion
-    When I schedule the reporting update task on "hub"
+    When I schedule the reporting update task on hub
     Then I should see a "FINISHED" text
 
   @sle_minion

@@ -21,7 +21,7 @@ Feature: Smoke tests for slmicro62_minion on peripheral2
   - Enable Prometheus and Prometheus Exporter
 
   Scenario: Log in as admin on peripheral2 for SL Micro 6.2 smoke tests
-    Given I am authorized for the "Admin" section on "peripheral2"
+    Given I am authorized for the "Admin" section on peripheral2
 
   Scenario: Check that Software package refresh works on a slmicro62_minion
     Given I am on the Systems overview page of this "slmicro62_minion" on peripheral2

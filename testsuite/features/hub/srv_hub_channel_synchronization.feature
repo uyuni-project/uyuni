@@ -15,7 +15,7 @@ Feature: Hub ISSv3 channel synchronization to peripheral
   I want to synchronize channels via the hub UI and peripheral UI (plan A-06)
 
   Scenario: Log in as admin user for channel sync tests
-    Given I am authorized for the "Admin" section
+    Given I am authorized for the "Admin" section on hub
 
   Scenario: Pre-requisite: peripheral1 is registered as peripheral for channel sync tests
     When I follow the left menu "Admin > Hub Configuration > Peripherals Configuration"
@@ -41,7 +41,7 @@ Feature: Hub ISSv3 channel synchronization to peripheral
     Then I should see a "There are no patches associated with this channel." text
 
   Scenario: Configure cloned channel sync from hub to peripheral1 via hub UI
-    When I configure hub to sync channel "Fake-Clone-RPM-SLES15SP7-Channel" to "peripheral1"
+    When I configure hub to sync channel "Fake-Clone-RPM-SLES15SP7-Channel" to peripheral1
     # workaround: https://bugzilla.suse.com/show_bug.cgi?id=1271703
     Then I should see a "Channels synced correctly to peripheral!" text
 
@@ -49,23 +49,24 @@ Feature: Hub ISSv3 channel synchronization to peripheral
     When I wait until the repository metadata of channel "clone-fake-rpm-suse-channel" is generated on the hub
 
   Scenario: Trigger channel sync from hub to peripheral1
-    Given I am authorized for the "Admin" section on "peripheral1"
-    When I initiate channel sync from peripheral "peripheral1"
+    Given I am authorized for the "Admin" section on peripheral1
+    When I initiate channel sync from peripheral1
     Then I should see a "Successfully scheduled a channels synchronization." text
 
   Scenario: Wait for cloned channel to appear on peripheral1
     When I wait until the channel "clone-fake-rpm-suse-channel" has been synced on peripheral1
-    Then channel "clone-fake-rpm-suse-channel" should exist on "peripheral1"
+    Then channel "clone-fake-rpm-suse-channel" should exist on peripheral1
 
   Scenario: Verify cloned channel on peripheral1 has expected packages
-    Then channel "clone-fake-rpm-suse-channel" on "peripheral1" should have "3" packages
+    Then channel "clone-fake-rpm-suse-channel" on peripheral1 should have "3" packages
 
   Scenario: Sync the SLES 15 SP7 base channel and its modules from hub to peripheral1 for minion bootstrap
-    When I configure hub to sync all "-SP7-" channels to "peripheral1"
+    Given I am authorized for the "Admin" section on hub
+    When I configure hub to sync all "-SP7-" channels to peripheral1
 
   Scenario: Trigger SLES 15 SP7 channel sync from hub to peripheral1
-    Given I am authorized for the "Admin" section on "peripheral1"
-    When I initiate channel sync from peripheral "peripheral1"
+    Given I am authorized for the "Admin" section on peripheral1
+    When I initiate channel sync from peripheral1
     Then I should see a "Successfully scheduled a channels synchronization." text
 
   @long_running
@@ -77,10 +78,10 @@ Feature: Hub ISSv3 channel synchronization to peripheral
     Then all channels have been synced without errors
 
   Scenario: Verify SLE-Product-SLES15-SP7-Pool channel on peripheral1 has expected packages
-    Then channel "sle-product-sles15-sp7-pool-x86_64" on "peripheral1" should have "3" packages
+    Then channel "sle-product-sles15-sp7-pool-x86_64" on peripheral1 should have "3" packages
 
   Scenario: Create a custom channel on hub for org-mapping test
-    Given I am authorized for the "Admin" section on "server"
+    Given I am authorized for the "Admin" section on hub
     When I follow the left menu "Software > Manage > Channels"
     And I follow "Create Channel"
     And I enter "Test Hub Custom Channel" as "Channel Name"
@@ -91,21 +92,23 @@ Feature: Hub ISSv3 channel synchronization to peripheral
     Then I should see a "Channel Test Hub Custom Channel created" text
 
   Scenario: Create a second organization on peripheral1 for org-mapping test
-    When I create organization "Test Default Organization" on "peripheral1"
+    When I create organization "Test Default Organization" on peripheral1
 
   # The organization must exist on peripheral1 before the channel is synced there for the
   # first time -- per the Hub Online Synchronization docs, the target-organization
   # drop-down only offers a real choice for a custom channel that does not yet exist
   # on the peripheral. Once synced, a channel's organization stays unchanged.
   Scenario: Configure custom channel sync to peripheral1 with organization mapping
-    When I configure hub to sync channel "Test Hub Custom Channel" to "peripheral1" with target organization "Test Default Organization"
+    Given I am authorized for the "Admin" section on hub
+    When I configure hub to sync channel "Test Hub Custom Channel" to peripheral1 with target organization "Test Default Organization"
     Then I should see a "Channels synced correctly to peripheral!" text
 
   Scenario: Trigger sync for custom channel and verify it arrives on peripheral1
-    When I initiate channel sync from peripheral "peripheral1"
+    Given I am authorized for the "Admin" section on peripheral1
+    When I initiate channel sync from peripheral1
     And I should see a "Successfully scheduled a channels synchronization." text
     And I wait until the channel "test-hub-custom-channel" has been synced on peripheral1
-    Then channel "test-hub-custom-channel" should exist on "peripheral1" for the test organization admin
+    Then channel "test-hub-custom-channel" should exist on peripheral1 for the test organization admin
 
   # (bsc#1259230): HTTP 500 on peripheral channel sync when rhnContentSource.source_url
   # exceeded VARCHAR(2048); the column is now VARCHAR(4096). The 2100-character URL is a plain
@@ -118,30 +121,33 @@ Feature: Hub ISSv3 channel synchronization to peripheral
     And I associate repo "test-hub-long-url-repo" with channel "test-hub-long-url-channel"
 
   Scenario: Sync the channel with the long repository URL from hub to peripheral1
-    Given I am authorized for the "Admin" section
+    Given I am authorized for the "Admin" section on hub
     # The peripheral refresh finds nothing to sync until the hub has generated the channel metadata
     When I wait until the repository metadata of channel "test-hub-long-url-channel" is generated on the hub
-    And I add channel "test-hub-long-url-channel" to the sync list of "peripheral1" for organization "Test Default Organization" via the hub API
-    And I trigger channel sync to "peripheral1" via the hub API
+    And I add channel "test-hub-long-url-channel" to the sync list of peripheral1 for organization "Test Default Organization" via the hub API
+    And I trigger channel sync to peripheral1 via the hub API
     And I wait until the channel "test-hub-long-url-channel" has been synced on peripheral1
-    Then channel "test-hub-long-url-channel" should exist on "peripheral1" for the test organization admin
+    Then channel "test-hub-long-url-channel" should exist on peripheral1 for the test organization admin
 
   Scenario: Regenerate mirror credentials for peripheral1 and verify sync still works
-    When I regenerate mirror credentials for peripheral "peripheral1"
-    And I initiate channel sync from peripheral "peripheral1"
+    Given I am authorized for the "Admin" section on hub
+    When I regenerate mirror credentials for peripheral1
+    And I am authorized for the "Admin" section on peripheral1
+    And I initiate channel sync from peripheral1
     Then I should see a "Successfully scheduled a channels synchronization." text
 
   Scenario: Create a channel on hub and sync it to peripheral1 via sync.hub API
     When I create the following channels:
       | LABEL                | NAME                 | SUMMARY              | ARCH           | PARENT |
       | test-hub-api-channel | Test Hub API Channel | Test Hub API Channel | channel-x86_64 |        |
-    And I add channel "test-hub-api-channel" to the sync list of "peripheral1" for organization "Test Default Organization" via the hub API
-    Then the hub API should list channel "test-hub-api-channel" for sync to "peripheral1"
-    When I trigger channel sync to "peripheral1" via the hub API
-    Then channel "test-hub-api-channel" should exist on "peripheral1" for the test organization admin
+    And I add channel "test-hub-api-channel" to the sync list of peripheral1 for organization "Test Default Organization" via the hub API
+    Then the hub API should list channel "test-hub-api-channel" for sync to peripheral1
+    When I trigger channel sync to peripheral1 via the hub API
+    Then channel "test-hub-api-channel" should exist on peripheral1 for the test organization admin
 
   Scenario: Cleanup: remove synced channels from peripheral1
-    When I remove synced channels from "peripheral1"
+    Given I am authorized for the "Admin" section on hub
+    When I remove synced channels from peripheral1
     Then I should see a "Channels synced correctly to peripheral!" text
 
   Scenario: Cleanup: delete custom channel from hub

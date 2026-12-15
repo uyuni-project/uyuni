@@ -20,7 +20,7 @@ require_relative 'api_test'
 # that was already logged into reuses the same browser session (cookies, login
 # state) for free.
 def switch_to_server(host)
-  effective_host = host.nil? || host == 'server' ? 'server' : host
+  effective_host = host.nil? || host == 'hub' ? 'server' : host
   Capybara.session_name = effective_host == 'server' ? :default : effective_host
   Capybara.app_host = "https://#{get_target(effective_host).full_hostname}"
   $current_ui_host = effective_host

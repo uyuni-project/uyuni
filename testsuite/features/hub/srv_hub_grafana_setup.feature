@@ -24,7 +24,7 @@ Feature: Grafana formula setup in hub reporting mode on the monitoring server
   I want to enable and configure the Grafana formula in hub mode and verify the deployment
 
   Scenario: Log in as admin for Grafana formula setup
-    Given I am authorized for the "Admin" section
+    Given I am authorized for the "Admin" section on hub
 
   Scenario: Configure Grafana formula for hub reporting mode
     Given I am on the Systems overview page of this "monitoring_server"

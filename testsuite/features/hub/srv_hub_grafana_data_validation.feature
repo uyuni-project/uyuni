@@ -36,7 +36,7 @@ Feature: Grafana hub reporting data cross-validation and cleanup
   I want to check the hub reportdb data behind the Grafana dashboards and then remove the Grafana setup
 
   Scenario: Log in as admin for data validation
-    Given I am authorized for the "Admin" section
+    Given I am authorized for the "Admin" section on hub
 
   Scenario: Hub reportdb contains systems
     Then the hub reportdb system count should be positive
@@ -56,7 +56,7 @@ Feature: Grafana hub reporting data cross-validation and cleanup
     And I wait until a new "Apply highstate" event is completed for "monitoring_server"
 
   Scenario: Run hub reporting aggregation task after fresh action
-    When I schedule the reporting update task on "hub"
+    When I schedule the reporting update task on hub
     Then I should see a "FINISHED" text
 
   Scenario: Reportdb latest actions include the recent highstate action
