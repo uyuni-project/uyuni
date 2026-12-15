@@ -21,7 +21,7 @@ jobs:
       options: --hostname=salt-test-container
     steps:
       - name: Check out repository code
-        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 #v5.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
       - name: Fix the Salt version in _version.txt file
         run: mkdir $GITHUB_WORKSPACE/salt && rpm -q python3-salt-testsuite --queryformat '%{VERSION}' > $GITHUB_WORKSPACE/salt/_version.txt
       - name: Run susemanager-sls unit tests
@@ -37,7 +37,7 @@ jobs:
       options: --hostname=salt-test-container
     steps:
       - name: Check out repository code
-        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 #v5.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
       - name: Fix the Salt version in _version.txt file
         run: mkdir $GITHUB_WORKSPACE/salt && rpm -q python311-salt-testsuite --queryformat '%{VERSION}' > $GITHUB_WORKSPACE/salt/_version.txt
       - name: Run susemanager-sls unit tests
