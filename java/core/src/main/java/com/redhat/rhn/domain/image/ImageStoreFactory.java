@@ -155,7 +155,7 @@ public class ImageStoreFactory extends HibernateFactory {
     }
 
     /**
-     * Create a custom OS image store for an organization and copy the file types of its default store.
+     * Create a custom OS image store for an organization and copy the template file types.
      * Creating a store does not clear the local directory of a previously deleted store with the same
      * label, so any files left there may become visible again.
      *
@@ -171,10 +171,6 @@ public class ImageStoreFactory extends HibernateFactory {
             throw new IllegalArgumentException("An image store with the label " + label + " already exists");
         }
 
-        ImageStore defaultStore = lookupDefaultOSImageStore(org)
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "No default OS Image store found for the organization"));
-
         ImageStore store = new ImageStore();
         store.setLabel(label);
         store.setStoreType(TYPE_OS_IMAGE);
@@ -182,7 +178,7 @@ public class ImageStoreFactory extends HibernateFactory {
         store.setOrg(org);
         instance.saveObject(store);
 
-        ImageFileTypeFactory.copyFileTypes(defaultStore, store);
+        ImageFileTypeFactory.copyTemplateFileTypes(store);
         return store;
     }
 

@@ -129,6 +129,34 @@ public class ImageStoreFactoryTest extends BaseTestCaseWithUser {
     }
 
     @Test
+    public void testCreateOSImageStoreCopiesTemplateFileTypes() {
+        ImageStore defaultStore = ImageStoreFactory.lookupDefaultOSImageStore(user.getOrg()).orElseThrow();
+        ImageFileType xz = ImageFileTypeFactory.lookupFileType(defaultStore, ".xz").orElseThrow();
+        xz.setEnabled(false);
+        TestUtils.flushSession();
+
+        ImageStore store = ImageStoreFactory.createOSImageStore("custom", user.getOrg());
+        TestUtils.flushSession();
+
+        assertEquals(22, ImageFileTypeFactory.listFileTypes(store).size());
+        assertTrue(ImageFileTypeFactory.lookupFileType(store, ".xz").orElseThrow().isEnabled());
+        assertFalse(ImageFileTypeFactory.lookupFileType(defaultStore, ".xz").orElseThrow().isEnabled());
+    }
+
+    @Test
+    public void testCreateOSImageStoreWithoutDefaultStore() {
+        ImageStore defaultStore = ImageStoreFactory.lookupDefaultOSImageStore(user.getOrg()).orElseThrow();
+        HibernateFactory.getSession().remove(defaultStore);
+        TestUtils.flushSession();
+        assertTrue(ImageStoreFactory.lookupDefaultOSImageStore(user.getOrg()).isEmpty());
+
+        ImageStore store = ImageStoreFactory.createOSImageStore("custom", user.getOrg());
+        TestUtils.flushSession();
+
+        assertEquals(22, ImageFileTypeFactory.listFileTypes(store).size());
+    }
+
+    @Test
     public void testCreateOSImageStoreInvalidLabel() {
         for (String label : List.of("../x", "a/b", "a b", ".hidden", "")) {
             assertThrows(IllegalArgumentException.class,

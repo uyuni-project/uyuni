@@ -70,6 +70,21 @@ public class ImageFileTypeFactory extends HibernateFactory {
     }
 
     /**
+     * Return the template file types ordered by their extension. Template rows have no image store
+     * and are used to seed the file types of a new OS image store.
+     *
+     * @return the template file types
+     */
+    public static List<ImageFileType> listTemplateFileTypes() {
+        CriteriaBuilder builder = getSession().getCriteriaBuilder();
+        CriteriaQuery<ImageFileType> criteria = builder.createQuery(ImageFileType.class);
+        Root<ImageFileType> root = criteria.from(ImageFileType.class);
+        criteria.where(builder.isNull(root.get("store")));
+        criteria.orderBy(builder.asc(root.get("extension")));
+        return getSession().createQuery(criteria).getResultList();
+    }
+
+    /**
      * Return the file types enabled for an image store, keyed by their extension.
      *
      * @param store the image store
@@ -141,7 +156,21 @@ public class ImageFileTypeFactory extends HibernateFactory {
      * @param to the image store to copy to
      */
     public static void copyFileTypes(ImageStore from, ImageStore to) {
-        for (ImageFileType type : listFileTypes(from)) {
+        copyFileTypes(listFileTypes(from), to);
+    }
+
+    /**
+     * Copy the template file types to an image store, preserving extension, filetype, comment and
+     * enabled state. Disabled file types are copied as well.
+     *
+     * @param to the image store to copy the template file types to
+     */
+    public static void copyTemplateFileTypes(ImageStore to) {
+        copyFileTypes(listTemplateFileTypes(), to);
+    }
+
+    private static void copyFileTypes(List<ImageFileType> types, ImageStore to) {
+        for (ImageFileType type : types) {
             ImageFileType copy = new ImageFileType();
             copy.setStore(to);
             copy.setExtension(type.getExtension());
