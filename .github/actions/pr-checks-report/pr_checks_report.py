@@ -20,8 +20,10 @@ the label needs-rebase, a failed status Rebase and, in the comment, the commands
 after a push to that branch or every hour, the open pull requests into it whose need for a rebase changed
 are reported, which also covers a push with conflicts, when GitHub runs no check, and drafts lose the labels.
 The runs of a pull request from outside the project wait for the approval of a maintainer: they are
-not failures, and the comment says that they wait.
-It never runs code of the pull request: it only reads the GitHub API.
+not failures, and the comment says that they wait. A scan also runs for such a pull request, once for
+each commit and description, the checks that only read it as data (pre_approval.py), and shows their
+results in the comment and in the status Before approval.
+It never runs code of the pull request: it only reads the GitHub API and files as data.
 """
 
 import json
@@ -30,6 +32,8 @@ import re
 import subprocess
 import sys
 import time
+
+import pre_approval
 
 MARKER = "<!-- uyuni-pr-checks-report -->"
 MAX_FAILURES = 10
@@ -40,6 +44,8 @@ REBASE_LABEL = "needs-rebase"
 REBASE_COLOR = "d93f0b"
 REBASE_DESCRIPTION = "The pull request has to be rebased onto its base branch"
 REBASE_STATUS = "Rebase"
+APPROVAL_STATUS = "Before approval"
+MAX_WAITING = 20
 # Rendered by GitHub as a coloured box
 ALERT_FAILED = (
     "> [!CAUTION]",
@@ -87,7 +93,10 @@ query($owner: String!, $name: String!, $base: String!, $endCursor: String) {
   repository(owner: $owner, name: $name) {
     pullRequests(states: OPEN, baseRefName: $base, first: 25, after: $endCursor) {
       pageInfo { hasNextPage endCursor }
-      nodes { number isDraft mergeable mergeStateStatus labels(first: 100) { nodes { name } } }
+      nodes {
+        number isDraft headRefOid body mergeable mergeStateStatus
+        labels(first: 100) { nodes { name } }
+      }
     }
   }
 }
@@ -218,15 +227,48 @@ def running_report(repo, pull, runs, reason):
     return "\n".join(lines) + "\n"
 
 
-def waiting_report(repo, pull, reason):
-    """The comment while the checks wait for the approval of a maintainer"""
-    lines = [MARKER, "## Test results", ""]
-    lines += [*(ALERT_FAILED if reason else ALERT_APPROVAL), ""]
+def waiting_report(repo, pull, reason, results=()):
+    """The comment while the checks wait for the approval of a maintainer, with the results of the
+    checks that only read the pull request, which run before it"""
+    failed = [(name, problems) for name, problems in results if problems]
+    passed = [name for name, problems in results if problems == []]
+    unchecked = [name for name, problems in results if problems is None]
+    retry = any(name == "Linked issue" for name, _ in failed)
+    lines = [MARKER, pre_approval.fingerprint(pull, retry), "## Test results", ""]
+    lines += [*(ALERT_FAILED if reason or failed else ALERT_APPROVAL), ""]
     if reason:
         lines += rebase_lines(repo, pull["base"]["ref"], reason)
     commit = pull["head"]["sha"][:9]
-    lines.append(f"Commit {commit}: ⏳ its checks wait for the approval of a maintainer")
-    return "\n".join(lines) + "\n"
+    waits = (
+        "The checks that build and run its code wait for the approval of a maintainer."
+    )
+    if failed:
+        total = len(failed) + len(passed)
+        summary = f"❌ {len(failed)} of {total} checks failed. {waits}"
+    elif passed:
+        summary = f"✅ The {len(passed)} checks that only read it passed. {waits}"
+    else:
+        summary = f"⏳ {waits}"
+    lines += [f"Commit {commit}: {summary}", ""]
+    if failed:
+        lines += ["| Check | Result |", "| --- | --- |"]
+        lines += [f"| {text(name)} | ❌ failed |" for name, _ in failed]
+        lines.append("")
+    for name, problems in failed:
+        lines += [f"**{text(name)}**", ""]
+        lines += [f"- {code(problem)}" for problem in problems[:MAX_FAILURES]]
+        if len(problems) > MAX_FAILURES:
+            lines.append(f"- and {len(problems) - MAX_FAILURES} more")
+        lines.append("")
+    if unchecked:
+        lines += [
+            "Not checked, see the log of the scan: " + ", ".join(map(text, unchecked)),
+            "",
+        ]
+    if passed:
+        lines += [f"<details><summary>{len(passed)} checks passed</summary>", ""]
+        lines += [f"- {text(name)}" for name in passed] + ["", "</details>"]
+    return "\n".join(lines).rstrip() + "\n"
 
 
 def build_report(repo, pull, runs, slow=None, reason=None):
@@ -364,42 +406,66 @@ def rebase_reason(repo, pull):
     return None, current
 
 
+def set_status(repo, sha, context, wanted, cleared, url):
+    """Set a commit status to wanted, as (state, description), when it is not already so; with
+    None, a status that was set turns into a success with the description cleared"""
+    statuses = api(f"repos/{repo}/commits/{sha}/statuses?per_page=100")
+    latest = next((s for s in statuses if s["context"] == context), None)
+    if wanted is None:
+        if not latest or latest["description"] == cleared:
+            return
+        wanted = ("success", cleared)
+    state, description = wanted
+    if latest and (latest["state"], latest["description"]) == wanted:
+        return
+    if os.environ.get("DRY_RUN"):
+        print(f"Would set the status {context} to {state}: {description}")
+        return
+    fields = ["-f", f"state={state}", "-f", f"context={context}"]
+    fields += ["-f", f"description={description[:140]}"]
+    if url:
+        fields += ["-f", f"target_url={url}"]
+    gh("api", f"repos/{repo}/statuses/{sha}", *fields)
+    print(f"The status {context} is {state}: {description}")
+
+
 def set_rebase_status(repo, sha, reason, base, url):
     """A failed status Rebase on the commit when it has to be rebased, a successful one
     when it had failed and it does not have to anymore"""
-    statuses = api(f"repos/{repo}/commits/{sha}/statuses?per_page=100")
-    latest = next((s for s in statuses if s["context"] == REBASE_STATUS), None)
+    wanted = None
     if reason:
         problem = "conflicts with" if reason == "conflicts" else "behind"
-        state, description = "failure", f"Needed: {problem} {base}"
-    elif latest and latest["state"] == "failure":
-        state, description = "success", "Not needed anymore"
-    else:
-        return
-    if latest and (latest["state"], latest["description"]) == (state, description):
-        return
-    if os.environ.get("DRY_RUN"):
-        print(f"Would set the status {REBASE_STATUS} to {state}: {description}")
-        return
-    gh(
-        "api",
-        f"repos/{repo}/statuses/{sha}",
-        "-f",
-        f"state={state}",
-        "-f",
-        f"context={REBASE_STATUS}",
-        "-f",
-        f"description={description}",
-        "-f",
-        f"target_url={url}",
-    )
-    print(f"The status {REBASE_STATUS} is {state}: {description}")
+        wanted = ("failure", f"Needed: {problem} {base}")
+    set_status(repo, sha, REBASE_STATUS, wanted, "Not needed anymore", url)
+
+
+def set_approval_status(repo, sha, results, url):
+    """The status Before approval: the checks that only read the pull request, which run while the
+    others wait; none when they do not wait"""
+    wanted = None
+    ran = [name for name, problems in results or [] if problems is not None]
+    if ran:
+        failed = [name for name, problems in results if problems]
+        state = "failure" if failed else "success"
+        total = len(ran)
+        wanted = (
+            state,
+            f"{len(failed)} of {total} checks failed; the others wait for the approval",
+        )
+        if not failed:
+            wanted = (state, f"{total} checks passed; the others wait for the approval")
+    set_status(repo, sha, APPROVAL_STATUS, wanted, "The checks run now", url)
+
+
+def comments_of_report(repo, number):
+    """The comments of the report on a pull request"""
+    comments = api(f"repos/{repo}/issues/{number}/comments?per_page=100")
+    return [c for c in comments if MARKER in c["body"]]
 
 
 def post(repo, number, body):
     """Create the comment, or update the one of an earlier commit; return its address"""
-    comments = api(f"repos/{repo}/issues/{number}/comments?per_page=100")
-    existing = [c for c in comments if MARKER in c["body"]]
+    existing = comments_of_report(repo, number)
     if existing and existing[0]["body"].strip() == body.strip():
         print("The comment is up to date")
         return existing[0]["html_url"]
@@ -460,8 +526,10 @@ def report(repo, pull, excluded, acceptance, label, trigger=0, forced=False):
     if pull["state"] != "open" or pull["head"]["sha"] != sha:
         print("The pull request changed meanwhile: its next event reports it")
         return
+    results = None
     if waiting:
-        body = waiting_report(repo, pull, reason)
+        results = pre_approval.run_checks(repo, pull)
+        body = waiting_report(repo, pull, reason, results)
         passed = False
     elif unfinished or not runs:
         body = running_report(repo, pull, runs, reason)
@@ -479,6 +547,15 @@ def report(repo, pull, excluded, acceptance, label, trigger=0, forced=False):
     set_label(repo, pull, label, passed)
     set_label(repo, pull, REBASE_LABEL, bool(reason), REBASE_COLOR, REBASE_DESCRIPTION)
     set_rebase_status(repo, sha, reason, pull["base"]["ref"], url)
+    set_approval_status(repo, sha, results, url)
+
+
+def checked(repo, node):
+    """Whether the comment has the results of the checks before the approval for the head commit
+    and the description of the pull request"""
+    comments = comments_of_report(repo, node["number"])
+    pull = {"body": node["body"], "head": {"sha": node["headRefOid"]}}
+    return bool(comments) and pre_approval.unchanged(comments[0]["body"], pull)
 
 
 def scan(repo, base, excluded, acceptance, label):
@@ -521,6 +598,12 @@ def scan(repo, base, excluded, acceptance, label):
         print(f"GitHub computes whether {len(unknown)} pull requests can be merged")
     if pulls is None:
         sys.exit("GitHub did not list the pull requests")
+    waiting = set()
+    try:
+        waiting = pre_approval.waiting_head_shas(repo)
+    except subprocess.CalledProcessError as error:
+        print("GitHub did not list the runs that wait: " + error.stderr[:200])
+    budget = MAX_WAITING
     for pull in pulls:
         names = {item["name"] for item in pull["labels"]["nodes"]}
         needed = (
@@ -530,6 +613,9 @@ def scan(repo, base, excluded, acceptance, label):
             state = "a draft" if names & {label, REBASE_LABEL} else None
         elif pull["mergeable"] != "UNKNOWN" and needed != (REBASE_LABEL in names):
             state = "to rebase" if needed else "rebased"
+        elif pull["headRefOid"] in waiting and budget and not checked(repo, pull):
+            state = "its checks wait for the approval"
+            budget -= 1
         else:
             state = None
         if state:

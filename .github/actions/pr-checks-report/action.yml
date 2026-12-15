@@ -7,7 +7,8 @@ description: >-
   Comment on a pull request with its checks: that they run, then the ones that failed, with the failed step and what
   it printed, and the commands to rebase it when it has conflicts. For a workflow on the default branch, run by
   workflow_run, or for the rebases by a push to the base branch and a schedule: it never runs code of the pull request,
-  it only reads the GitHub API.
+  it only reads the GitHub API and its files as data. A pull request from outside the project, whose checks wait for
+  the approval of a maintainer, gets the results of the checks that only read it.
 
 inputs:
   repository:
@@ -50,6 +51,10 @@ inputs:
       when they finish
     required: false
     default: ''
+  tools:
+    description: A folder with the programs of the checks before the approval, put first in the path of the report
+    required: false
+    default: ''
   label:
     description: >-
       The label of the pull requests whose checks have all passed: set when they have, removed as soon as they are not
@@ -70,9 +75,10 @@ runs:
         HEAD_SHA: ${{ inputs.head-sha }}
         RUN_ID: ${{ inputs.run-id }}
         BASE: ${{ inputs.base }}
+        TOOLS: ${{ inputs.tools }}
         EXCLUDE: ${{ inputs.exclude }}
         ACCEPTANCE: ${{ inputs.acceptance }}
         LABEL: ${{ inputs.label }}
         ACTION_PATH: ${{ github.action_path }}
         PYTHONUNBUFFERED: 1
-      run: python3 "$ACTION_PATH/pr_checks_report.py" "$REPOSITORY" "$HEAD_OWNER" "$HEAD_BRANCH" "$HEAD_SHA"
+      run: PATH="${TOOLS:+$TOOLS:}$PATH" python3 "$ACTION_PATH/pr_checks_report.py" "$REPOSITORY" "$HEAD_OWNER" "$HEAD_BRANCH" "$HEAD_SHA"

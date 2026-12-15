@@ -8,7 +8,9 @@ name: Report the PR checks
 # request: the action only reads the GitHub API. The acceptance tests take an hour: the comment does
 # not wait for them, it shows that they run and is updated when they finish. A workflow that is new has to
 # be added to this list. A push to master, and every hour, finds the pull requests that have to be rebased: it
-# also covers a push with conflicts, which runs no check.
+# also covers a push with conflicts, which runs no check. For a pull request from outside the project, whose
+# runs wait for the approval of a maintainer, the scan also runs the checks that only read it as data, with the
+# tools below, because GitHub runs no workflow for it before the approval.
 on:
   workflow_run:  # zizmor: ignore[dangerous-triggers] it never runs code of the pull request
     workflows:
@@ -64,11 +66,17 @@ jobs:
   report:
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Check out the default branch
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 #v5.0.0
         with:
           persist-credentials: false
+      - name: Install the tools of the checks before the approval
+        if: ${{ github.event_name != 'workflow_run' }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/tools"
+          "$RUNNER_TEMP/tools/bin/pip" install --quiet "reuse~=5.0" "python-bugzilla~=3.2.0" requests
       - name: Comment on the pull request when all its checks have finished
         uses: ./.github/actions/pr-checks-report
         with:
@@ -78,6 +86,7 @@ jobs:
           head-sha: ${{ github.event.workflow_run.head_sha }}
           run-id: ${{ github.event.workflow_run.id }}
           base: ${{ github.event_name != 'workflow_run' && github.ref_name || '' }}
+          tools: ${{ runner.temp }}/tools/bin
           token: ${{ github.token }}
           exclude: Acceptance tests feedback trigger, PR event trigger
           acceptance: TestFlow
