@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-11 09:38+0100\n"
-"PO-Revision-Date: 2026-12-04 12:13+0000\n"
+"PO-Revision-Date: 2026-12-15 22:19+0000\n"
 "Last-Translator: David Medina <medipas@gmail.com>\n"
 "Language-Team: Catalan <https://l10n.opensuse.org/projects/uyuni/web/ca/>\n"
 "Language: ca\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: ../html/javascript/spacewalk-essentials.js:431
 msgid "remaining"
@@ -30,87 +30,75 @@ msgstr "El navegador Internet Explorer no està suportat. Proveu d'utilitzar el 
 #. Whitespace
 #: ../html/javascript/spacewalk-pwstrength-handler.js:114
 msgid "No spaces, tabs, or newlines"
-msgstr ""
+msgstr "No hi ha espais, pestanyes ni salts de línia"
 
 #. Minimum length
 #: ../html/javascript/spacewalk-pwstrength-handler.js:117
 msgid "Minimum length"
-msgstr ""
+msgstr "Longitud mínima"
 
 #. Maximum length
 #: ../html/javascript/spacewalk-pwstrength-handler.js:120
 msgid "Maximum length"
-msgstr ""
+msgstr "Longitud màxima"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:124
-#, fuzzy
-#| msgid "Require Uppercase Characters"
 msgid "Uppercase character"
 msgstr "Requereix caràcters en majúscula"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:129
-#, fuzzy
-#| msgid "Require Lowercase Characters"
 msgid "Lowercase character"
 msgstr "Requereix caràcters en minúscula"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:134
 msgid "Digit"
-msgstr ""
+msgstr "Digit"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:141
-#, fuzzy
-#| msgid "Require Special Characters"
 msgid "Special Characters"
 msgstr "Requereix caràcters especials"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:161
 msgid "Maximum {count} occurrences per character"
-msgstr ""
+msgstr "Màxim {count} ocurrències per caràcter"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:171
-#, fuzzy
-#| msgid "Restrict Consecutive Characters"
 msgid "No consecutive identical characters"
 msgstr "Restringeix els caràcters consecutius"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:188
-#, fuzzy
-#| msgid "CA password"
 msgid "Confirm the password"
 msgstr "Contrasenya de CA"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:191
 msgid "Passwords do not match"
-msgstr ""
+msgstr "Les contrasenyes no coincideixen"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:194
-#, fuzzy
-#| msgid "Password"
 msgid "Password match"
 msgstr "Contrasenya"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:197
 msgid "Passwords match, but the password does not meet the requirements"
-msgstr ""
+msgstr "Les contrasenyes coincideixen, però la contrasenya no compleix els requisits"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:204
 #: ../html/javascript/spacewalk-pwstrength-handler.js:205
 msgid "Password requirements could not be loaded."
-msgstr ""
+msgstr "No s'han pogut carregar els requisits de la contrasenya."
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:212
 #: ../html/javascript/spacewalk-pwstrength-handler.js:213
 msgid "Loading password requirements."
-msgstr ""
+msgstr "S'estan carregant els requisits de la contrasenya."
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:222
 msgid "Leave blank to keep your current password."
-msgstr ""
+msgstr "Deixeu-ho en blanc per a mantenir la contrasenya actual."
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:244
 msgid "Password meets all requirements"
-msgstr ""
+msgstr "La contrasenya compleix tots els requisits"
 
 #: ../html/src/components/CoCoScansList.tsx:86
 #: ../html/src/components/package/PackageListActionScheduler.tsx:93
@@ -2736,7 +2724,7 @@ msgstr "Actualment no hi ha cap concentrador configurat per a aquest servidor. A
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:95
 msgid "This server is currently registered as peripheral of hub {fqdn}. This page shows the details of the hub server."
-msgstr "Actualment, aquest servidor està registrat com a perifèric del concentrador {fqdn}. Aquesta pàgina mostra els detalls del servidor concentrador."
+msgstr "Actualment, aquest servidor està registrat com a perifèric del concentrador {fqdn}."
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:114
 msgid "Successfully scheduled a channels synchronization."
@@ -2760,7 +2748,7 @@ msgstr "{fqdn} - Detalls del perifèric"
 
 #: ../html/src/manager/admin/hub/peripheral-details.tsx:57
 msgid "The server {fqdn} is currently registered as peripheral of this hub. This page shows the details of the peripheral server."
-msgstr "El servidor {fqdn} està actualment registrat com a perifèric d'aquest concentrador. Aquesta pàgina mostra els detalls del servidor perifèric."
+msgstr "El servidor {fqdn} està actualment registrat com a perifèric d'aquest concentrador."
 
 #: ../html/src/manager/admin/hub/peripherals.tsx:30
 msgid "Peripherals Configuration"
@@ -2853,14 +2841,12 @@ msgid "Require Special Characters"
 msgstr "Requereix caràcters especials"
 
 #: ../html/src/manager/admin/password-policy/password-policy.tsx:136
-#, fuzzy
-#| msgid "Require Special Characters"
 msgid "Required Special Characters"
 msgstr "Requereix caràcters especials"
 
 #: ../html/src/manager/admin/password-policy/password-policy.tsx:146
 msgid "When enabled, passwords must contain at least one of the specified characters. Other special characters are also allowed."
-msgstr ""
+msgstr "Quan està activada, les contrasenyes han de contenir almenys un dels caràcters especificats. També es permeten altres personatges especials."
 
 #: ../html/src/manager/admin/password-policy/password-policy.tsx:153
 msgid "Restrict Characters Occurrences"
@@ -4154,8 +4140,6 @@ msgid "Filter deleted successfully"
 msgstr "El filtre s'ha suprimit correctament"
 
 #: ../html/src/manager/content-management/list-filters/filter-form.tsx:51
-#, fuzzy
-#| msgid "Must be at least 4 characters"
 msgid "Must not exceed {max} characters."
 msgstr "Ha de tenir un mínim de 4 caràcters"
 
@@ -4874,11 +4858,11 @@ msgstr "No s'ha trobat la pàgina que heu sol·licitat, {currentUrl}."
 
 #: ../html/src/manager/errors/not-found.tsx:16
 msgid "If you typed this address into your browser, double-check the spelling and capitalization. The address you are copying may also be outdated."
-msgstr "Si heu escrit aquesta adreça al navegador, comproveu-ne l'ortografia i l'ús de majúscules. També és possible que l'adreça que esteu copiant hagi quedat obsoleta."
+msgstr "Si heu escrit aquesta adreça al navegador, comproveu-ne l'ortografia i l'ús de majúscules."
 
 #: ../html/src/manager/errors/not-found.tsx:22
 msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your browser to try a different link, or use the top (or left) navigation bars to find the page you are looking for."
-msgstr "Si heu seguit un enllaç, és possible que sigui incorrecte o que estigui obsolet. Feu clic al botó enrere del vostre navegador per provar un altre enllaç, o utilitzeu les barres de navegació superiors (o laterals) per trobar la pàgina que busqueu."
+msgstr "Si heu seguit un enllaç, és possible que sigui incorrecte o que estigui obsolet. Feu clic al botó enrere al"
 
 #: ../html/src/manager/errors/not-found.tsx:29
 msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was created. Use the top (or left) navigation bars to find the page you are looking for, and if you find the document be sure to update your bookmark."
@@ -4886,7 +4870,7 @@ msgstr "Si heu fet servir un marcador, és possible que la pàgina s'hagi mogut 
 
 #: ../html/src/manager/errors/not-found.tsx:36
 msgid "If you feel you've reached this page in error, please contact us with details of how you received this message."
-msgstr "Si creieu que heu arribat a aquesta pàgina per error, poseu-vos en contacte amb nosaltres i indiqueu-nos com heu rebut aquest missatge."
+msgstr "Si creieu que heu arribat a aquesta pàgina per error, poseu-vos en contacte amb nosaltres i indiqueu-nos com heu rebut"
 
 #: ../html/src/manager/groups/config-channels/group-config-channels.tsx:35
 msgid "Applying the config channels has been scheduled for each minion server in this group"
