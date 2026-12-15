@@ -183,7 +183,9 @@ namespace :parallel do
       timestamp = Time.now.strftime('%Y%m%d%H%M%S')
       json_results = "-f json -o #{result_folder}/output_#{timestamp}-#{run_set}-$TEST_ENV_NUMBER.json"
       html_results = "-f html -o #{result_folder}/output_#{timestamp}-#{run_set}-$TEST_ENV_NUMBER.html"
-      features = YAML.safe_load(File.read(File.join(Dir.pwd, 'run_sets', "#{run_set}.yml"))).join(' ')
+      features = YAML.safe_load(File.read(File.join(Dir.pwd, 'run_sets', "#{run_set}.yml")))
+      fail "Skipping rake task for #{entry}, the YAML file is empty." if features.nil? || features.empty?
+      features = features.join(' ')
       profiles = ENV.fetch('PROFILE', nil)
       include_profiles = profiles.nil? ? '--profile default' : "--profile #{profiles.gsub(',', ' --profile ')}"
       tags = ENV.fetch('TAGS', nil)
