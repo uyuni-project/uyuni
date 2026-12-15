@@ -17,7 +17,7 @@
 #   - `supportconfig` (via `-t <dir>`) from every container that has the
 #     binary — output is a DIRECTORY tree, not a nested tarball, so
 #     automated supportconfig analyzers can walk the files directly
-#   - `kubectl logs --all-containers` (current + previous)
+#   - `kubectl logs` (current across all containers; previous per restarted container)
 #   - `kubectl describe pod` and `kubectl get pod -o yaml`
 #
 # Once per distinct node hosting a selected pod, it also runs:
@@ -318,6 +318,80 @@ run_supportconfig_in_container() {
     esac
 }
 
+# Collect previous logs only for containers with restartCount > 0 so a
+# non-restarted init/sidecar container does not abort the whole pod lookup.
+collect_previous_pod_logs() {
+    local pod="$1"
+    local dst_dir="$2"
+    local status_lines
+    local restarted_containers=()
+
+    if ! status_lines=$(kubectl get pod -n "$NS" "$pod" \
+            -o jsonpath='{range .status.initContainerStatuses[*]}{.name}{"\t"}{.restartCount}{"\n"}{end}{range .status.containerStatuses[*]}{.name}{"\t"}{.restartCount}{"\n"}{end}' \
+            2>"${dst_dir}/stderr"); then
+        local err
+        err=$(tr '\n' ' ' < "${dst_dir}/stderr" | sed 's/ *$//')
+        rm -f "${dst_dir}/stderr"
+        record "logs-previous:${pod}" "ERROR ($err)"
+        return
+    fi
+    rm -f "${dst_dir}/stderr"
+
+    local cname restarts
+    while IFS=$'\t' read -r cname restarts; do
+        [[ -z "$cname" ]] && continue
+        if [[ "$restarts" =~ ^[0-9]+$ ]] && (( restarts > 0 )); then
+            restarted_containers+=("$cname")
+        fi
+    done <<< "$status_lines"
+
+    if [[ ${#restarted_containers[@]} -eq 0 ]]; then
+        record "logs-previous:${pod}" "NONE (no prior container instance)"
+        return
+    fi
+
+    local got_logs=0
+    local prev_errors=()
+    local tmp_prev="${dst_dir}/logs-previous.part"
+    : > "${dst_dir}/logs-previous.txt"
+
+    local c
+    for c in "${restarted_containers[@]}"; do
+        if kubectl logs -n "$NS" "$pod" -c "$c" --timestamps --prefix=true --previous \
+                > "$tmp_prev" 2>"${dst_dir}/stderr"; then
+            rm -f "${dst_dir}/stderr"
+            if [[ -s "$tmp_prev" ]]; then
+                cat "$tmp_prev" >> "${dst_dir}/logs-previous.txt"
+                got_logs=1
+            fi
+        else
+            local cerr
+            cerr=$(tr '\n' ' ' < "${dst_dir}/stderr" | sed 's/ *$//')
+            rm -f "${dst_dir}/stderr"
+            prev_errors+=("${c}: ${cerr}")
+        fi
+        rm -f "$tmp_prev"
+    done
+
+    if [[ ${#prev_errors[@]} -eq 0 ]]; then
+        if [[ "$got_logs" -eq 1 ]]; then
+            record "logs-previous:${pod}" "OK"
+        else
+            rm -f "${dst_dir}/logs-previous.txt"
+            record "logs-previous:${pod}" "NONE (no prior container instance)"
+        fi
+    else
+        local err_summary
+        err_summary=$(IFS='; '; echo "${prev_errors[*]}")
+        if [[ "$got_logs" -eq 1 ]]; then
+            record "logs-previous:${pod}" "PARTIAL ($err_summary)"
+        else
+            rm -f "${dst_dir}/logs-previous.txt"
+            record "logs-previous:${pod}" "ERROR ($err_summary)"
+        fi
+    fi
+}
+
 # Per-pod collection: supportconfig (per container), logs, describe, yaml.
 collect_pod_data() {
     local pod="$1"
@@ -347,13 +421,7 @@ collect_pod_data() {
     fi
 
     # Logs (previous)
-    if kubectl logs -n "$NS" "$pod" --all-containers --timestamps --prefix=true --previous > "${dst_dir}/logs-previous.txt" 2>/dev/null \
-            && [[ -s "${dst_dir}/logs-previous.txt" ]]; then
-        record "logs-previous:${pod}" "OK"
-    else
-        rm -f "${dst_dir}/logs-previous.txt"
-        record "logs-previous:${pod}" "NONE (no prior container instance)"
-    fi
+    collect_previous_pod_logs "$pod" "$dst_dir"
 
     # Describe
     if kubectl describe pod -n "$NS" "$pod" > "${dst_dir}/describe.txt" 2>/dev/null; then
