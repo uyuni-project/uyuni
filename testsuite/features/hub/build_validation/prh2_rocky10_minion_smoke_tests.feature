@@ -21,7 +21,7 @@ Feature: Smoke tests for rocky10_minion on peripheral2
   - Enable Prometheus and Prometheus Exporter
 
   Scenario: Log in as admin on peripheral2 for Rocky Linux 10 smoke tests
-    Given I am authorized for the "Admin" section on "peripheral2"
+    Given I am authorized for the "Admin" section on peripheral2
 
   Scenario: Check that Software package refresh works on a rocky10_minion
     Given I am on the Systems overview page of this "rocky10_minion" on peripheral2

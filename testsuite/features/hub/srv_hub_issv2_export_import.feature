@@ -15,7 +15,7 @@ Feature: Hub ISSv2 CLI channel export and import
   I want to export a channel from the hub and import it on a peripheral (plan A-09)
 
   Scenario: Log in as admin user on hub
-    Given I am authorized for the "Admin" section
+    Given I am authorized for the "Admin" section on hub
 
   Scenario: Pre-requisite: org names match on hub and peripheral1 for ISS v2 import
     Given the default organization name on hub and "peripheral1" match
@@ -44,7 +44,7 @@ Feature: Hub ISSv2 CLI channel export and import
 
   Scenario: Import ISS v2 data on peripheral1
     When I import data with ISS v2 from "/var/spacewalk/iss-export-hub-test" on peripheral1
-    Then channel "iss-v2-test-channel" should exist on "peripheral1"
+    Then channel "iss-v2-test-channel" should exist on peripheral1
 
   Scenario: Cleanup: delete ISS v2 test channel from hub
     When I follow the left menu "Software > Manage > Channels"

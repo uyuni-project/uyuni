@@ -47,6 +47,21 @@ that the steps are grouped by areas of the product (like "salt") or things
 to test (like "content steps"), and do not relate to the organization of
 the cucumber "feature" files.
 
+## Hub and peripheral scenarios
+
+Several servers can be involved in one scenario: the hub (`hub`, an alias of `server`) and its peripherals
+(`peripheral1`, `peripheral2`).
+
+* The server a step acts on is written unquoted, after the verb: `on peripheral1`, `to peripheral1`,
+  `from peripheral1`. Quotes are kept for the other parameters (channels, minions, keys).
+* A step that names its server (`on peripheral1`, `to peripheral1`) may switch to it itself, and restore the
+  previous one when it is done. A step that does not (generic UI steps, hub menu steps) acts on the server the
+  browser is on: the scenario says where it is with `Given I am authorized for the "Admin" section on hub` or
+  `... on peripheral1`, and repeats it whenever it moves to another server.
+* The hub menu steps and `I initiate channel sync from <peripheral>` fail with a message naming the line to add
+  when the browser is on another server (`ensure_web_ui_on`).
+* Scenarios of the same feature share the browser session, but each feature starts on the hub, not logged in as admin.
+
 ## Reusing steps
 
 Another rule is to reuse existing steps instead of creating

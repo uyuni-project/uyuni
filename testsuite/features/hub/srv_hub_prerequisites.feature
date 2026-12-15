@@ -21,7 +21,7 @@ Feature: Hub prerequisites
     And I wait until all synchronized channels for "sles15-sp7" have finished
     And I wait until all synchronized channels have solved their dependencies on hub
     Then all channels have been synced without errors
-    And channel "sle-product-sles15-sp7-pool-x86_64" should exist on "server"
+    And channel "sle-product-sles15-sp7-pool-x86_64" should exist on server
 
   @susemanager
   @long_running
@@ -30,7 +30,7 @@ Feature: Hub prerequisites
     And I wait until all synchronized channels for "sl-micro-6.2" have finished
     And I wait until all synchronized channels have solved their dependencies on hub
     Then all channels have been synced without errors
-    And channel "sl-micro-6.2-pool-x86_64" should exist on "server"
+    And channel "sl-micro-6.2-pool-x86_64" should exist on server
 
   # Normally already done by reposync/srv_sync_products.feature, which runs before the hub features.
   @susemanager
@@ -40,7 +40,7 @@ Feature: Hub prerequisites
     And I wait until all synchronized channels for "suse-multi-linux-manager-server-52" have finished
     And I wait until all synchronized channels have solved their dependencies on hub
     Then all channels have been synced without errors
-    And channel "suse-multi-linux-manager-server-5.2-x86_64" should exist on "server"
+    And channel "suse-multi-linux-manager-server-5.2-x86_64" should exist on server
 
   @susemanager
   Scenario: Pre-requisite: the SL Micro 6.2 bootstrap repository exists on the hub

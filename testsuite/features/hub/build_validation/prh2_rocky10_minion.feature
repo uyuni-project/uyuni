@@ -14,7 +14,7 @@ Feature: Bootstrap a Rocky Linux 10 Salt minion on peripheral2
     When I perform a full salt minion cleanup on "rocky10_minion"
 
   Scenario: Log in as admin user
-    Given I am authorized for the "Admin" section on "peripheral2"
+    Given I am authorized for the "Admin" section on peripheral2
 
   Scenario: Bootstrap a Rocky Linux 10 minion on peripheral2
     When I follow the left menu "Systems > Bootstrapping"
