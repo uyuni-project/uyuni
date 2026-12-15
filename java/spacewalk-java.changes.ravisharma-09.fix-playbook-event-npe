@@ -1,0 +1,3 @@
+- Fix the playbook event page failing when the playbook
+  return is empty, and list the hosts of all plays
+  (gh#uyuni-project/uyuni#13177)
