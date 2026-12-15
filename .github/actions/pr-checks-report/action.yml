@@ -4,9 +4,10 @@
 
 name: Report the checks of a pull request
 description: >-
-  Comment on the pull request of a workflow run: that its checks run, then, once they have all finished, the ones
-  that failed, with the failed step and what it printed. For a workflow_run workflow on the default branch: it never
-  runs code of the pull request, it only reads the GitHub API.
+  Comment on a pull request with its checks: that they run, then the ones that failed, with the failed step and what
+  it printed, and the commands to rebase it when it has conflicts. For a workflow on the default branch, run by
+  workflow_run, or for the rebases by a push to the base branch and a schedule: it never runs code of the pull request,
+  it only reads the GitHub API.
 
 inputs:
   repository:
@@ -14,21 +15,30 @@ inputs:
     required: true
   head-owner:
     description: The owner of the repository the pull request comes from
-    required: true
+    required: false
+    default: ''
   head-branch:
     description: The branch the pull request comes from
-    required: true
+    required: false
+    default: ''
   head-sha:
     description: The commit the checks ran for
-    required: true
+    required: false
+    default: ''
   run-id:
     description: >-
       The run whose end started the report: when it is the first check of the commit to finish, the comment says that
       the checks run
     required: false
     default: ''
+  base:
+    description: >-
+      Instead of one pull request, after a push to this branch or on a schedule: report the open pull requests into
+      it that have to be rebased now, or do not have to anymore, and remove the labels of the drafts
+    required: false
+    default: ''
   token:
-    description: A token that can read the runs and write comments
+    description: A token that can read the runs, write comments and set commit statuses
     required: true
   exclude:
     description: The workflows that are not reported, separated by commas
@@ -59,8 +69,10 @@ runs:
         HEAD_BRANCH: ${{ inputs.head-branch }}
         HEAD_SHA: ${{ inputs.head-sha }}
         RUN_ID: ${{ inputs.run-id }}
+        BASE: ${{ inputs.base }}
         EXCLUDE: ${{ inputs.exclude }}
         ACCEPTANCE: ${{ inputs.acceptance }}
         LABEL: ${{ inputs.label }}
         ACTION_PATH: ${{ github.action_path }}
+        PYTHONUNBUFFERED: 1
       run: python3 "$ACTION_PATH/pr_checks_report.py" "$REPOSITORY" "$HEAD_OWNER" "$HEAD_BRANCH" "$HEAD_SHA"

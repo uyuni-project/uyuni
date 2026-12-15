@@ -7,7 +7,8 @@ name: Report the PR checks
 # Runs from the default branch with the right to comment, so it must never check out or run the code of the pull
 # request: the action only reads the GitHub API. The acceptance tests take an hour: the comment does
 # not wait for them, it shows that they run and is updated when they finish. A workflow that is new has to
-# be added to this list.
+# be added to this list. A push to master, and every hour, finds the pull requests that have to be rebased: it
+# also covers a push with conflicts, which runs no check.
 on:
   workflow_run:  # zizmor: ignore[dangerous-triggers] it never runs code of the pull request
     workflows:
@@ -42,20 +43,26 @@ on:
       - Verify DONE checkboxes
     types:
       - completed
+  push:
+    branches:
+      - master
+  schedule:
+    - cron: "17 * * * *"
 
 permissions:
   actions: read
   contents: read
   pull-requests: write
+  statuses: write
 
-# The checks of a commit can finish together: one report at a time
+# The checks of a commit can finish together: one report at a time. A newer scan replaces the older one.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.workflow_run.head_sha }}
-  cancel-in-progress: false
+  group: ${{ github.workflow }}-${{ github.event.workflow_run.head_sha || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_run' }}
 
 jobs:
   report:
-    if: ${{ github.event.workflow_run.event == 'pull_request' }}
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request' }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out the default branch
@@ -70,6 +77,7 @@ jobs:
           head-branch: ${{ github.event.workflow_run.head_branch }}
           head-sha: ${{ github.event.workflow_run.head_sha }}
           run-id: ${{ github.event.workflow_run.id }}
+          base: ${{ github.event_name != 'workflow_run' && github.ref_name || '' }}
           token: ${{ github.token }}
           exclude: Acceptance tests feedback trigger, PR event trigger
           acceptance: TestFlow

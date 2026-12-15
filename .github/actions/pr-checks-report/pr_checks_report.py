@@ -7,6 +7,7 @@
 """Comment on a pull request with the result of all its checks, once they have finished.
 
 Usage: pr_checks_report.py REPOSITORY HEAD_OWNER HEAD_BRANCH HEAD_SHA
+       BASE=<branch> pr_checks_report.py REPOSITORY
 
 The workflows that are not reported, separated by commas, are in the variable EXCLUDE.
 The slow ones, the acceptance tests, are in ACCEPTANCE: the comment does not wait for them, it shows
@@ -14,6 +15,10 @@ that they run and is updated when they finish, and a failure of one is a failure
 The label of the pull requests whose checks all passed is in LABEL (tests-passed by default, none if empty):
 it is set when every check has passed, and removed as soon as they are not all green. When the first check
 of a new commit finishes, the comment says that they run: the run that started the report is in RUN_ID.
+A pull request with conflicts, or behind its base when the branch rules require it to be up to date, gets
+the label needs-rebase, a failed status Rebase and, in the comment, the commands to rebase it. With BASE,
+after a push to that branch or every hour, the open pull requests into it whose need for a rebase changed
+are reported, which also covers a push with conflicts, when GitHub runs no check, and drafts lose the labels.
 It never runs code of the pull request: it only reads the GitHub API.
 """
 
@@ -22,12 +27,17 @@ import os
 import re
 import subprocess
 import sys
+import time
 
 MARKER = "<!-- uyuni-pr-checks-report -->"
 MAX_FAILURES = 10
 MAX_BODY = 60000
 LABEL_COLOR = "0e8a16"
 LABEL_DESCRIPTION = "The checks of the last commit have all passed"
+REBASE_LABEL = "needs-rebase"
+REBASE_COLOR = "d93f0b"
+REBASE_DESCRIPTION = "The pull request has to be rebased onto its base branch"
+REBASE_STATUS = "Rebase"
 # Rendered by GitHub as a coloured box
 ALERT_FAILED = (
     "> [!CAUTION]",
@@ -59,6 +69,18 @@ INTERESTING = re.compile(
 )
 GENERIC = ("Process completed with exit code", "Node.js 20 is deprecated")
 TIME = re.compile(r"^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)\S*Z? (.*)$")
+# The open pull requests into a branch, and whether GitHub can merge them: GitHub times out
+# computing it for more than about 30 at a time
+PULL_REQUESTS = """
+query($owner: String!, $name: String!, $base: String!, $endCursor: String) {
+  repository(owner: $owner, name: $name) {
+    pullRequests(states: OPEN, baseRefName: $base, first: 25, after: $endCursor) {
+      pageInfo { hasNextPage endCursor }
+      nodes { number isDraft mergeable mergeStateStatus labels(first: 100) { nodes { name } } }
+    }
+  }
+}
+"""
 
 
 def gh(*args):
@@ -155,21 +177,38 @@ def failed_jobs(repo, run):
     return result
 
 
-def running_report(pull):
-    """The comment while the checks of the commit run"""
+def rebase_alert(repo, base, reason):
+    """The alert of a pull request that has to be rebased, with the commands"""
+    problem = "has conflicts with" if reason == "conflicts" else "is behind"
+    return (
+        "> [!CAUTION]",
+        f"> **This pull request {problem} {text(base)}: rebase it.** A human reviews it"
+        " only after it can be merged and all its checks pass.",
+        "",
+        "```bash",
+        f"git fetch https://github.com/{repo}.git {text(base)}",
+        "git rebase -S FETCH_HEAD  # on a conflict: fix the files, git add them, git rebase --continue",
+        "git push --force-with-lease",
+        "```",
+    )
+
+
+def running_report(repo, pull, runs, reason):
+    """The comment while the checks of the commit run, or while conflicts stop them"""
+    if reason:
+        alert = rebase_alert(repo, pull["base"]["ref"], reason)
+    else:
+        alert = ALERT_RUNNING
+    if not runs and reason == "conflicts":
+        state = "GitHub runs the checks once the conflicts are solved"
+    else:
+        state = "⏳ checks running"
     commit = pull["head"]["sha"][:9]
-    lines = [
-        MARKER,
-        "## Test results",
-        "",
-        *ALERT_RUNNING,
-        "",
-        f"Commit {commit}: ⏳ checks running",
-    ]
+    lines = [MARKER, "## Test results", "", *alert, "", f"Commit {commit}: {state}"]
     return "\n".join(lines) + "\n"
 
 
-def build_report(repo, pull, runs, slow=None):
+def build_report(repo, pull, runs, slow=None, reason=None):
     """The comment: runs have finished, the slow ones (acceptance tests) may still run"""
     slow = slow or {}
     everything = {**runs, **slow}
@@ -196,7 +235,9 @@ def build_report(repo, pull, runs, slow=None):
         )
     else:
         summary = f"✅ All {total} checks passed"
-    if failed or other:
+    if reason:
+        alert = rebase_alert(repo, pull["base"]["ref"], reason)
+    elif failed or other:
         alert = ALERT_FAILED
     elif running:
         alert = ALERT_WAITING
@@ -255,7 +296,9 @@ def build_report(repo, pull, runs, slow=None):
     return body
 
 
-def set_label(repo, pull, label, wanted):
+def set_label(
+    repo, pull, label, wanted, color=LABEL_COLOR, description=LABEL_DESCRIPTION
+):
     """Set or remove the label of a pull request, when it is not already so"""
     if not label or wanted == any(item["name"] == label for item in pull["labels"]):
         return
@@ -277,9 +320,9 @@ def set_label(repo, pull, label, wanted):
                 "-f",
                 f"name={label}",
                 "-f",
-                f"color={LABEL_COLOR}",
+                f"color={color}",
                 "-f",
-                f"description={LABEL_DESCRIPTION}",
+                f"description={description}",
             )
         gh("api", f"repos/{repo}/issues/{number}/labels", "-f", f"labels[]={label}")
     else:
@@ -287,15 +330,68 @@ def set_label(repo, pull, label, wanted):
     print(f"The label {label} is " + ("set" if wanted else "removed"))
 
 
+def rebase_reason(repo, pull):
+    """Why the pull request has to be rebased (conflicts, behind or None), and the pull request
+    now: GitHub computes in the background whether it can be merged"""
+    number = pull["number"]
+    for wait in (0, 3, 6, 12):
+        time.sleep(wait)
+        current = api(f"repos/{repo}/pulls/{number}")
+        if current["mergeable"] is not None:
+            break
+    else:
+        print("GitHub has not computed yet whether the pull request can be merged")
+        labelled = any(item["name"] == REBASE_LABEL for item in current["labels"])
+        return ("conflicts" if labelled else None), current
+    if not current["mergeable"]:
+        return "conflicts", current
+    if current["mergeable_state"] == "behind":
+        return "behind", current
+    return None, current
+
+
+def set_rebase_status(repo, sha, reason, base, url):
+    """A failed status Rebase on the commit when it has to be rebased, a successful one
+    when it had failed and it does not have to anymore"""
+    statuses = api(f"repos/{repo}/commits/{sha}/statuses?per_page=100")
+    latest = next((s for s in statuses if s["context"] == REBASE_STATUS), None)
+    if reason:
+        problem = "conflicts with" if reason == "conflicts" else "behind"
+        state, description = "failure", f"Needed: {problem} {base}"
+    elif latest and latest["state"] == "failure":
+        state, description = "success", "Not needed anymore"
+    else:
+        return
+    if latest and (latest["state"], latest["description"]) == (state, description):
+        return
+    if os.environ.get("DRY_RUN"):
+        print(f"Would set the status {REBASE_STATUS} to {state}: {description}")
+        return
+    gh(
+        "api",
+        f"repos/{repo}/statuses/{sha}",
+        "-f",
+        f"state={state}",
+        "-f",
+        f"context={REBASE_STATUS}",
+        "-f",
+        f"description={description}",
+        "-f",
+        f"target_url={url}",
+    )
+    print(f"The status {REBASE_STATUS} is {state}: {description}")
+
+
 def post(repo, number, body):
-    """Create the comment, or update the one of an earlier commit"""
+    """Create the comment, or update the one of an earlier commit; return its address"""
     comments = api(f"repos/{repo}/issues/{number}/comments?per_page=100")
     existing = [c for c in comments if MARKER in c["body"]]
     if existing and existing[0]["body"].strip() == body.strip():
         print("The comment is up to date")
-    elif existing:
+        return existing[0]["html_url"]
+    if existing:
         comment_id = existing[0]["id"]
-        gh(
+        comment = gh(
             "api",
             "-X",
             "PATCH",
@@ -305,7 +401,7 @@ def post(repo, number, body):
         )
         print(f"Updated the comment {comment_id}")
     else:
-        gh(
+        comment = gh(
             "api",
             "-X",
             "POST",
@@ -314,18 +410,21 @@ def post(repo, number, body):
             f"body={body}",
         )
         print("Created the comment")
+    return json.loads(comment)["html_url"]
 
 
-def report(repo, pull, excluded, acceptance, label, trigger=0):
-    """Comment on an open pull request with the checks of its head, and set its label;
-    trigger is the run whose end started the report"""
+def report(repo, pull, excluded, acceptance, label, trigger=0, forced=False):
+    """Comment on an open pull request with the checks of its head, set its labels and status;
+    trigger is the run whose end started the report, forced (a scan) reports also while the
+    checks run"""
     if pull["draft"]:
         set_label(repo, pull, label, False)
+        set_label(repo, pull, REBASE_LABEL, False)
         print("The pull request is a draft: nothing to report")
         return
     sha = pull["head"]["sha"]
     runs = latest_runs(repo, sha, excluded)
-    if not runs:
+    if not runs and not forced:
         print("No check ran for this commit")
         return
     slow = {name: run for name, run in runs.items() if name in acceptance}
@@ -336,34 +435,95 @@ def report(repo, pull, excluded, acceptance, label, trigger=0):
     # of a pull request still marked as passed; the last one reports
     finished = [run for run in runs.values() if run["status"] == "completed"]
     first = min(finished, key=lambda run: (run["updated_at"], run["id"]), default=None)
-    if unfinished and not (labelled or (first and first["id"] == trigger)):
+    if unfinished and not (forced or labelled or (first and first["id"] == trigger)):
         print(
             "Still running, the last one to finish reports: "
             + ", ".join(sorted(unfinished))
         )
         return
-    number = pull["number"]
-    pull = api(f"repos/{repo}/pulls/{number}")
+    reason, pull = rebase_reason(repo, pull)
     if pull["state"] != "open" or pull["head"]["sha"] != sha:
         print("The pull request changed meanwhile: its next event reports it")
         return
-    if unfinished:
-        body = running_report(pull)
+    if unfinished or not runs:
+        body = running_report(repo, pull, runs, reason)
         passed = False
     else:
-        body = build_report(repo, pull, runs, slow)
-        passed = all(
+        body = build_report(repo, pull, runs, slow, reason)
+        passed = not reason and all(
             run["conclusion"] == "success" for run in {**runs, **slow}.values()
         )
+    url = None
     if os.environ.get("DRY_RUN"):
         print(body)
     else:
-        post(repo, number, body)
+        url = post(repo, pull["number"], body)
     set_label(repo, pull, label, passed)
+    set_label(repo, pull, REBASE_LABEL, bool(reason), REBASE_COLOR, REBASE_DESCRIPTION)
+    set_rebase_status(repo, sha, reason, pull["base"]["ref"], url)
+
+
+def scan(repo, base, excluded, acceptance, label):
+    """After a push to the base branch, or every hour: report the open pull requests into it
+    whose need for a rebase changed, once GitHub has computed again whether they can be
+    merged, and the drafts that still have a label"""
+    owner, name = repo.split("/")
+    pulls = None
+    for _ in range(4):
+        time.sleep(30)
+        try:
+            output = gh(
+                "api",
+                "graphql",
+                "--paginate",
+                "-H",
+                "GraphQL-Features: merge_info_preview",
+                "-f",
+                f"owner={owner}",
+                "-f",
+                f"name={name}",
+                "-f",
+                f"base={base}",
+                "-f",
+                f"query={PULL_REQUESTS}",
+                "--jq",
+                ".data.repository.pullRequests.nodes[] | tojson",
+            )
+        except subprocess.CalledProcessError as error:
+            print("GitHub did not list the pull requests: " + error.stderr[:200])
+            continue
+        pulls = [json.loads(line) for line in output.splitlines() if line]
+        unknown = [
+            pull
+            for pull in pulls
+            if not pull["isDraft"] and pull["mergeable"] == "UNKNOWN"
+        ]
+        if not unknown:
+            break
+        print(f"GitHub computes whether {len(unknown)} pull requests can be merged")
+    if pulls is None:
+        sys.exit("GitHub did not list the pull requests")
+    for pull in pulls:
+        names = {item["name"] for item in pull["labels"]["nodes"]}
+        needed = (
+            pull["mergeable"] == "CONFLICTING" or pull["mergeStateStatus"] == "BEHIND"
+        )
+        if pull["isDraft"]:
+            state = "a draft" if names & {label, REBASE_LABEL} else None
+        elif pull["mergeable"] != "UNKNOWN" and needed != (REBASE_LABEL in names):
+            state = "to rebase" if needed else "rebased"
+        else:
+            state = None
+        if state:
+            number = pull["number"]
+            print(f"Pull request {number}: {state}")
+            pull = api(f"repos/{repo}/pulls/{number}")
+            report(repo, pull, excluded, acceptance, label, forced=True)
+    print(f"Checked {len(pulls)} pull requests into {base}")
 
 
 def main():
-    repo, owner, branch, sha = sys.argv[1:5]
+    repo = sys.argv[1]
     excluded = {
         name.strip()
         for name in os.environ.get("EXCLUDE", "").split(",")
@@ -375,6 +535,10 @@ def main():
         if name.strip()
     }
     label = os.environ.get("LABEL", "tests-passed")
+    if os.environ.get("BASE"):
+        scan(repo, os.environ["BASE"], excluded, acceptance, label)
+        return 0
+    owner, branch, sha = sys.argv[2:5]
     pull = find_pull_request(repo, owner, branch, sha)
     if pull is None:
         print("No open pull request has this commit as its head: nothing to report")
