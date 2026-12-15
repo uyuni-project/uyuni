@@ -2036,8 +2036,13 @@ public class ChannelFactory extends HibernateFactory {
      * @param cid  channel id to remove them from
      */
     public static void removeErrataFromChannel(Set<Long> eids, Long cid) {
-        WriteMode m = ModeFactory.getWriteMode(CHANNEL_QUERIES, "remove_errata");
-        m.executeUpdate(Map.of("cid", cid), new ArrayList<>(eids));
+        // Make sure pending changes are written first
+        getSession().flush();
+        getSession().createNativeMutationQuery(
+                "DELETE FROM rhnChannelErrata WHERE channel_id = :cid AND errata_id IN (:eids)")
+                .setParameter("cid", cid)
+                .setParameterList("eids", eids)
+                .executeUpdate();
     }
 
     /**
