@@ -2,3 +2,5 @@
   types and enabled state.
 - Raw disk images (`.raw`) are not collected by default as they are
   intermediary results.
+- Rename the default OS image store to the product agnostic name
+  `Default OS Image Store`.

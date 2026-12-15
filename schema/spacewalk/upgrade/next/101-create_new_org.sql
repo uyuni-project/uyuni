@@ -240,7 +240,7 @@ begin
         insert into suseImageStore (id, label, uri, store_type_id, org_id)
         values (
             nextval('suse_imgstore_id_seq'),
-            'SUSE Manager OS Image Store',
+            'Default OS Image Store',
             new_org_id || '/',
             (SELECT id FROM suseImageStoreType WHERE label = 'os_image'),
             new_org_id

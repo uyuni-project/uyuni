@@ -40,7 +40,7 @@ public class ImageStoreFactory extends HibernateFactory {
     public static final ImageStoreType TYPE_OS_IMAGE = lookupStoreTypeByLabel("os_image").get();
     public static final ImageStoreType TYPE_REGISTRY = lookupStoreTypeByLabel("registry").get();
 
-    public static final String DEFAULT_OS_IMAGE_STORE_LABEL = "SUSE Multi-Linux Manager OS Image Store";
+    public static final String DEFAULT_OS_IMAGE_STORE_LABEL = "Default OS Image Store";
 
     private static final Logger LOG = LogManager.getLogger(ImageStoreFactory.class);
     private static final Pattern OS_IMAGE_STORE_LABEL_PATTERN =

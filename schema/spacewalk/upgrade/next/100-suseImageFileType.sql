@@ -74,7 +74,7 @@ INSERT INTO suseImageFileType (store_id, extension, filetype, comment, enabled)
     SELECT s.id, t.extension, t.filetype, t.comment, t.enabled
     FROM suseImageStore s CROSS JOIN suseImageFileType t
     WHERE s.store_type_id = (SELECT id FROM suseImageStoreType WHERE label = 'os_image')
-    AND s.label = 'SUSE Manager OS Image Store'
+    AND s.label = 'Default OS Image Store'
     AND t.store_id IS NULL
     ON CONFLICT (store_id, extension) DO NOTHING;
 
