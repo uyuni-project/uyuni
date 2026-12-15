@@ -42,9 +42,10 @@ $PODMAN_CMD exec server bash -c "[ -d /usr/share/susemanager/www/tomcat/webapps 
 # to try again and hope it succeeds.
 
 # The loop runs on the host: "sudo -i" would expand the variables before they reach the container.
-MAX_WAIT=1200
+MAX_WAIT=900
+ATTEMPT=0
 START_TIME=$(date +%s)
-while ! $PODMAN_CMD exec server bash -c "cd /java && ant -f manager-build.xml ivy"; do
+ivy_deadline_check() {
     ELAPSED_SECONDS=$(($(date +%s) - START_TIME))
     if [ "$ELAPSED_SECONDS" -ge "$MAX_WAIT" ]; then
         echo "Ant Ivy build failed: Timed out after $((MAX_WAIT / 60)) minutes." >&2
@@ -52,7 +53,18 @@ while ! $PODMAN_CMD exec server bash -c "cd /java && ant -f manager-build.xml iv
         curl https://api.ipify.org ||:
         exit 1
     fi
-    echo "Ant Ivy build failed. Retrying immediately! (Elapsed: $ELAPSED_SECONDS/$MAX_WAIT seconds)"
+}
+while ! $PODMAN_CMD exec server bash -c "cd /java && ant -f manager-build.xml ivy"; do
+    ivy_deadline_check
+    # Back off (15s, 30s, ... capped at 120s): retrying at once hammers a host that is already rejecting this runner.
+    ATTEMPT=$((ATTEMPT + 1))
+    DELAY=$((ATTEMPT * 15 > 120 ? 120 : ATTEMPT * 15))
+    # Never sleep past the deadline, and re-check it before starting another attempt.
+    REMAINING=$((MAX_WAIT - ELAPSED_SECONDS))
+    [ "$DELAY" -gt "$REMAINING" ] && DELAY=$REMAINING
+    echo "Ant Ivy build failed. Retrying in $DELAY seconds (Elapsed: $ELAPSED_SECONDS/$MAX_WAIT seconds)"
+    sleep "$DELAY"
+    ivy_deadline_check
 done
 echo "Ant Ivy build succeeded."
 ###

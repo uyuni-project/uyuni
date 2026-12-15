@@ -150,13 +150,19 @@ jobs:
 
       # Ivy runs inside the server container (/root is a container volume), so this
       # host directory is copied into and out of the container around the build.
-      - name: Cache ivy cache (dependencies from Maven Central)
+      # Restore and save are separate steps so the save can run even if the build
+      # fails: a plain actions/cache only saves when the job succeeds, so a failing
+      # run (e.g. Maven Central rejecting the runner) would never warm the next one.
+      - name: Restore ivy cache (dependencies from Maven Central)
+        id: ivy2-cache
         if: ${{ !inputs.skip_tests && needs.filters.outputs.require_acceptance_tests == 'true' }}
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 #v6.1.0
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 #v6.1.0
         with:
           path: ~/ivy2-cache
-          key: ${{ runner.os }}-build-cache-uyuni-ivy2-${{ hashFiles('java/buildconf/ivy/*.xml') }}
+          # Never an exact hit, so the newest snapshot is picked by prefix below.
+          key: ${{ runner.os }}-build-cache-uyuni-ivy2-${{ hashFiles('java/buildconf/ivy/*.xml') }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.server_id }}
           restore-keys: |
+            ${{ runner.os }}-build-cache-uyuni-ivy2-${{ hashFiles('java/buildconf/ivy/*.xml') }}-
             ${{ runner.os }}-build-cache-uyuni-ivy2-
 
       # See https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching
@@ -271,15 +277,28 @@ jobs:
         run: ./testsuite/podman_runner/09_build_server_code.sh
 
       - name: Extract Ivy cache from server container
-        # Always refresh the host copy so the cache post step saves it. The suse
+        id: ivy2-extract
+        # Runs even if the build failed, to keep what was downloaded. The suse
         # artifacts are excluded: they come from java/buildconf/ivy/repository,
         # which is cached by the jar files cache above.
-        if: ${{ !inputs.skip_tests && needs.filters.outputs.require_acceptance_tests == 'true' }}
+        if: ${{ always() && !inputs.skip_tests && needs.filters.outputs.require_acceptance_tests == 'true' }}
+        continue-on-error: true
+        timeout-minutes: 5
         run: |
           sudo podman exec server rm -rf /root/.ivy2/cache/suse
           rm -rf ~/ivy2-cache
           mkdir -p ~/ivy2-cache
           sudo podman cp server:/root/.ivy2/cache/. ~/ivy2-cache/
+
+      - name: Save ivy cache
+        # A cache key is immutable, so each run saves under its own key; the restore
+        # prefix above picks the newest one, and a failed cold run cannot block later saves.
+        if: ${{ always() && !inputs.skip_tests && needs.filters.outputs.require_acceptance_tests == 'true' && steps.ivy2-extract.outcome == 'success' }}
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 #v6.1.0
+        with:
+          path: ~/ivy2-cache
+          key: ${{ runner.os }}-build-cache-uyuni-ivy2-${{ hashFiles('java/buildconf/ivy/*.xml') }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.server_id }}
       #     - name: copy_ca
       #     run: podman exec server bash -c "cp /etc/pki/tls/certs/spacewalk.crt /tmp"
       #     - name: update_ca_in_controller
