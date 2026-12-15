@@ -99,34 +99,49 @@ class ImageStores extends Component<Props, State> {
   };
 
   deleteStores = (idList) => {
-    return Network.post("/rhn/manager/api/cm/imagestores/delete", idList).then((data) => {
-      if (data.success) {
-        this.setState((prevState) => ({
-          messages: (
-            <Messages
-              items={[
-                {
-                  severity: "success",
-                  text: messageMap[idList.length > 1 ? "delete_success_p" : "delete_success"],
-                },
-              ]}
-            />
-          ),
-          imagestores: prevState.imagestores.filter((store) => !idList.includes(store.id)),
-          selectedItems: prevState.selectedItems.filter((item) => !idList.includes(item)),
-        }));
-      } else {
-        this.setState({
-          messages: (
-            <Messages
-              items={data.messages.map((msg) => {
-                return { severity: "error", text: messageMap[msg] ?? msg };
-              })}
-            />
-          ),
-        });
-      }
+    return Network.post("/rhn/manager/api/cm/imagestores/delete", idList)
+      .then((data) => {
+        if (data.success) {
+          this.setState((prevState) => ({
+            messages: (
+              <Messages
+                items={[
+                  {
+                    severity: "success",
+                    text: messageMap[idList.length > 1 ? "delete_success_p" : "delete_success"],
+                  },
+                ]}
+              />
+            ),
+            imagestores: prevState.imagestores.filter((store) => !idList.includes(store.id)),
+            selectedItems: prevState.selectedItems.filter((item) => !idList.includes(item)),
+          }));
+        } else {
+          this.setMessages(data.messages);
+        }
+      })
+      .catch(this.handleError);
+  };
+
+  setMessages = (messages) => {
+    this.setState({
+      messages: (
+        <Messages
+          items={messages.map((msg) => {
+            return { severity: "error", text: messageMap[msg] ?? msg };
+          })}
+        />
+      ),
     });
+  };
+
+  handleError = (error) => {
+    const response = error?.responseJSON ?? error;
+    if (response?.messages?.length) {
+      this.setMessages(response.messages);
+    } else {
+      this.setState({ messages: <Messages items={Network.responseErrorMessage(error)} /> });
+    }
   };
 
   isFiltered(criteria) {

@@ -107,21 +107,15 @@ class CreateImageStore extends Component<Props, State> {
     if (model.storeType !== "os_image") {
       model.uri = model.uri?.trim();
     }
-    return Network.post("/rhn/manager/api/cm/imagestores/update/" + window.storeId, model).then((data) => {
-      if (data.success) {
-        Utils.urlBounce("/rhn/manager/cm/imagestores");
-      } else {
-        this.setState({
-          messages: (
-            <Messages
-              items={data.messages.map((msg) => {
-                return { severity: "error", text: messageMap[msg] };
-              })}
-            />
-          ),
-        });
-      }
-    });
+    return Network.post("/rhn/manager/api/cm/imagestores/update/" + window.storeId, model)
+      .then((data) => {
+        if (data.success) {
+          Utils.urlBounce("/rhn/manager/cm/imagestores");
+        } else {
+          this.setMessages(data.messages);
+        }
+      })
+      .catch(this.handleError);
   };
 
   onCreate = (model) => {
@@ -133,21 +127,36 @@ class CreateImageStore extends Component<Props, State> {
     if (model.storeType !== "os_image") {
       model.uri = model.uri?.trim();
     }
-    return Network.post("/rhn/manager/api/cm/imagestores/create", model).then((data) => {
-      if (data.success) {
-        Utils.urlBounce("/rhn/manager/cm/imagestores");
-      } else {
-        this.setState({
-          messages: (
-            <Messages
-              items={data.messages.map((msg) => {
-                return { severity: "error", text: messageMap[msg] };
-              })}
-            />
-          ),
-        });
-      }
+    return Network.post("/rhn/manager/api/cm/imagestores/create", model)
+      .then((data) => {
+        if (data.success) {
+          Utils.urlBounce("/rhn/manager/cm/imagestores");
+        } else {
+          this.setMessages(data.messages);
+        }
+      })
+      .catch(this.handleError);
+  };
+
+  setMessages = (messages) => {
+    this.setState({
+      messages: (
+        <Messages
+          items={messages.map((msg) => {
+            return { severity: "error", text: messageMap[msg] ?? msg };
+          })}
+        />
+      ),
     });
+  };
+
+  handleError = (error) => {
+    const response = error?.responseJSON ?? error;
+    if (response?.messages?.length) {
+      this.setMessages(response.messages);
+    } else {
+      this.setState({ messages: <Messages items={Network.responseErrorMessage(error)} /> });
+    }
   };
 
   onFormChange = (model) => {
