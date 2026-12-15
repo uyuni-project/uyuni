@@ -33,7 +33,7 @@ MARKER = "<!-- uyuni-pr-checks-report -->"
 MAX_FAILURES = 10
 MAX_BODY = 60000
 LABEL_COLOR = "0e8a16"
-LABEL_DESCRIPTION = "The checks of the last commit have all passed"
+LABEL_DESCRIPTION = "All the checks of the last commit passed and it needs no rebase"
 REBASE_LABEL = "needs-rebase"
 REBASE_COLOR = "d93f0b"
 REBASE_DESCRIPTION = "The pull request has to be rebased onto its base branch"
@@ -41,9 +41,9 @@ REBASE_STATUS = "Rebase"
 # Rendered by GitHub as a coloured box
 ALERT_FAILED = (
     "> [!CAUTION]",
-    "> **A human reviews this pull request only after all its checks pass.**"
-    " Fix the checks listed below and push: this comment is updated when they"
-    " finish again.",
+    "> **A human reviews this pull request only when it needs no rebase and all its"
+    " checks pass.** Fix what is listed below and push: this comment is updated when"
+    " the checks finish again.",
 )
 ALERT_WAITING = (
     "> [!NOTE]",
@@ -57,7 +57,8 @@ ALERT_PASSED = (
 )
 ALERT_RUNNING = (
     "> [!NOTE]",
-    "> **The checks of this commit are running.** This comment is updated when they"
+    "> **The checks of this commit are running.** A human reviews this pull request"
+    " when they all pass and it needs no rebase: this comment is updated when they"
     " finish.",
 )
 FAILED = ("failure", "timed_out", "startup_failure", "action_required")
@@ -177,34 +178,33 @@ def failed_jobs(repo, run):
     return result
 
 
-def rebase_alert(repo, base, reason):
-    """The alert of a pull request that has to be rebased, with the commands"""
-    problem = "has conflicts with" if reason == "conflicts" else "is behind"
-    return (
-        "> [!CAUTION]",
-        f"> **This pull request {problem} {text(base)}: rebase it.** A human reviews it"
-        " only after it can be merged and all its checks pass.",
+def rebase_lines(repo, base, reason):
+    """Why the pull request has to be rebased, and the commands, under the alert"""
+    problem = "It has conflicts with" if reason == "conflicts" else "It is behind"
+    return [
+        f"**{problem} {text(base)}:** rebase it.",
         "",
         "```bash",
         f"git fetch https://github.com/{repo}.git {text(base)}",
         "git rebase -S FETCH_HEAD  # on a conflict: fix the files, git add them, git rebase --continue",
         "git push --force-with-lease",
         "```",
-    )
+        "",
+    ]
 
 
 def running_report(repo, pull, runs, reason):
     """The comment while the checks of the commit run, or while conflicts stop them"""
+    lines = [MARKER, "## Test results", ""]
+    lines += [*(ALERT_FAILED if reason else ALERT_RUNNING), ""]
     if reason:
-        alert = rebase_alert(repo, pull["base"]["ref"], reason)
-    else:
-        alert = ALERT_RUNNING
+        lines += rebase_lines(repo, pull["base"]["ref"], reason)
     if not runs and reason == "conflicts":
         state = "GitHub runs the checks once the conflicts are solved"
     else:
         state = "⏳ checks running"
     commit = pull["head"]["sha"][:9]
-    lines = [MARKER, "## Test results", "", *alert, "", f"Commit {commit}: {state}"]
+    lines.append(f"Commit {commit}: {state}")
     return "\n".join(lines) + "\n"
 
 
@@ -235,23 +235,16 @@ def build_report(repo, pull, runs, slow=None, reason=None):
         )
     else:
         summary = f"✅ All {total} checks passed"
-    if reason:
-        alert = rebase_alert(repo, pull["base"]["ref"], reason)
-    elif failed or other:
+    if reason or failed or other:
         alert = ALERT_FAILED
     elif running:
         alert = ALERT_WAITING
     else:
         alert = ALERT_PASSED
-    lines = [
-        MARKER,
-        "## Test results",
-        "",
-        *alert,
-        "",
-        f"Commit {commit}: {summary}",
-        "",
-    ]
+    lines = [MARKER, "## Test results", "", *alert, ""]
+    if reason:
+        lines += rebase_lines(repo, pull["base"]["ref"], reason)
+    lines += [f"Commit {commit}: {summary}", ""]
 
     def title(name):
         return text(name) + (" (acceptance tests)" if name in slow else "")
