@@ -92,6 +92,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 public class HubManagerTest extends JMockBaseTestCaseWithUser {
@@ -249,7 +250,15 @@ public class HubManagerTest extends JMockBaseTestCaseWithUser {
                 .formatted(allowedFirstParameters, String.join("\n\t", unprotectedMethods))
         );
 
+        // Methods that intentionally do not require the SUSE Manager Administrator role, because they filter the
+        // returned data according to the permissions of the user
+        Set<String> userFilteredMethods = Set.of("listPeripheralServers");
+
         for (Method method : publicClassMethods) {
+            if (userFilteredMethods.contains(method.getName())) {
+                continue;
+            }
+
             // Generate default values for all parameters except the first one. Since the method should fail due to
             // validation the other parameters should be irrelevant
             List<Object> params = Arrays.stream(method.getParameterTypes())
@@ -1084,6 +1093,39 @@ public class HubManagerTest extends JMockBaseTestCaseWithUser {
         IllegalStateException exception = assertThrows(IllegalStateException.class,
             () -> hubManager.deleteIssV1Master(getValidToken(REMOTE_SERVER_FQDN)));
         assertEquals(REMOTE_SERVER_FQDN + " is not registered as an ISS v3 hub", exception.getMessage());
+    }
+
+    @Test
+    public void testListPeripheralServersOnlyReturnsSystemsAvailableToTheUser() throws Exception {
+        String fqdnOwn = "peripheral-own.example.com";
+        String fqdnForeign = "peripheral-foreign.example.com";
+
+        User otherOrgUser = UserTestUtils.createUser("otherOrgAdmin", "other-org");
+
+        hubFactory.save(new IssPeripheral(fqdnOwn, "root-ca-own"));
+        hubFactory.save(new IssPeripheral(fqdnForeign, "root-ca-foreign"));
+
+        // One peripheral system in the organization of the regular user, one in another organization
+        Server ownServer = ServerTestUtils.createTestSystem(user);
+        ownServer.getFqdns().add(new ServerFQDN(ownServer, fqdnOwn));
+        ServerFactory.save(ownServer);
+
+        Server foreignServer = ServerTestUtils.createTestSystem(otherOrgUser);
+        foreignServer.getFqdns().add(new ServerFQDN(foreignServer, fqdnForeign));
+        ServerFactory.save(foreignServer);
+
+        TestUtils.flushAndClearSession();
+
+        // Satellite administrators see all the peripherals
+        assertEquals(Set.of(fqdnOwn, fqdnForeign), fqdnsOf(hubManager.listPeripheralServers(satAdmin)));
+
+        // Other users only see the peripherals which are available to them
+        assertEquals(Set.of(fqdnOwn), fqdnsOf(hubManager.listPeripheralServers(user)));
+        assertEquals(Set.of(fqdnForeign), fqdnsOf(hubManager.listPeripheralServers(otherOrgUser)));
+    }
+
+    private static Set<Object> fqdnsOf(List<Map<String, Object>> peripherals) {
+        return peripherals.stream().map(m -> m.get("fqdn")).collect(Collectors.toSet());
     }
 
     @Test

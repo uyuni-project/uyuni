@@ -332,12 +332,14 @@ public class HubHandlerTest extends BaseHandlerTestCase {
         mapping.add(details2);
 
         context.checking(new Expectations() {{
+            oneOf(hubManagerMock).listPeripheralServers(regular);
+            will(returnValue(mapping));
             oneOf(hubManagerMock).listPeripheralServers(satAdmin);
             will(returnValue(mapping));
         }});
 
-        assertThrows(PermissionCheckFailureException.class,
-                () -> hubHandler.listPeripheralServers(regular));
+        // listing peripheral servers is not restricted to satellite admins
+        assertEquals(2, hubHandler.listPeripheralServers(regular).size());
 
         List<Map<String, Object>> result = hubHandler.listPeripheralServers(satAdmin);
         assertEquals(2, result.size());

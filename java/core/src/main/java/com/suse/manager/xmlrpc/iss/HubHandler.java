@@ -560,7 +560,6 @@ public class HubHandler extends BaseHandler {
      */
     @ReadOnly
     public List<Map<String, Object>> listPeripheralServers(User loggedInUser) {
-        ensureSatAdmin(loggedInUser);
         return hubManager.listPeripheralServers(loggedInUser);
     }
 
