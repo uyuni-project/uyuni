@@ -1,0 +1,2 @@
+- Fix the `reportdb_user.absent` state to remove existing users
+  instead of trying to remove missing ones
