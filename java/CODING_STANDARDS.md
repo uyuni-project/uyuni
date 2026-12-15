@@ -37,6 +37,7 @@ Manager: business rules, validation and orchestration.
 1. A Manager does not know which protocol called it: no Spark `Request`/`Response`, XMLRPC types, HTTP status codes or JSON.
 2. A Manager does not throw or return errors specific to one entry point (e.g. `FaultException` and its subclasses are XMLRPC errors). This holds even when the Manager is only called by one entry point today. Suggest a standard or domain exception instead; when several errors must be reported together, `UyuniErrorReport` can be used.
 3. If a caller has to make several calls in a specific order to complete one operation, that sequence belongs in one Manager method.
+4. When a change adds to a Manager a group of methods for a sub-topic the Manager does not cover yet (e.g. addresses in a `UserManager`), suggest moving that logic to a dedicated class used by the Manager: another Manager (e.g. `UserAddressManager`) or an internal helper (e.g. `SystemEntitler`, used by `SystemEntitlementManager`). Do not flag a Manager for its existing size, nor for methods that fit its current topic. This is a suggestion, not a violation.
 
 ### Factories
 
@@ -48,3 +49,8 @@ Factory: persistence, i.e. the Repository role. Recognised by `extends Hibernate
 
 1. A new class named `*Service` gets a warning: in this codebase the Service Layer role is played by Managers, so business logic goes in a `*Manager`. Suggest the `*Manager` name.
 2. A new class named `*Factory` that does not do persistence gets an informational comment: "Factory" also names the persistence component here, so the name can mislead readers. Do not report it as a violation.
+
+## Tests
+
+1. A new or changed public Manager method comes with a test in the matching `*ManagerTest` that exercises its business rules directly, not only through an entry point.
+2. An entry point test covers only the entry point's own behaviour: input shape checks, conversion of input and output, and mapping of exceptions to protocol errors. It does not repeat the Manager's business cases. An entry point that only passes arguments to a Manager and returns the result does not need a test. The test may go through the real Manager; mocking it is not required.
