@@ -19,6 +19,8 @@ A pull request with conflicts, or behind its base when the branch rules require 
 the label needs-rebase, a failed status Rebase and, in the comment, the commands to rebase it. With BASE,
 after a push to that branch or every hour, the open pull requests into it whose need for a rebase changed
 are reported, which also covers a push with conflicts, when GitHub runs no check, and drafts lose the labels.
+The runs of a pull request from outside the project wait for the approval of a maintainer: they are
+not failures, and the comment says that they wait.
 It never runs code of the pull request: it only reads the GitHub API.
 """
 
@@ -55,13 +57,21 @@ ALERT_PASSED = (
     "> **All checks passed: this pull request is ready for a human review.**"
     " It is merged only after that review.",
 )
+ALERT_APPROVAL = (
+    "> [!NOTE]",
+    "> **The checks of this pull request wait for a maintainer.** GitHub runs the checks of a"
+    " pull request from outside the project only after a maintainer approves them. A human"
+    " reviews it when they all pass and it needs no rebase: this comment is updated when"
+    " they finish.",
+)
 ALERT_RUNNING = (
     "> [!NOTE]",
     "> **The checks of this commit are running.** A human reviews this pull request"
     " when they all pass and it needs no rebase: this comment is updated when they"
     " finish.",
 )
-FAILED = ("failure", "timed_out", "startup_failure", "action_required")
+FAILED = ("failure", "timed_out", "startup_failure")
+WAITING = "action_required"
 # What a failed step prints that helps: a message, a test, a lint or a license finding
 INTERESTING = re.compile(
     r"\berror\b|\bfailed\b|would reformat|Traceback|: [CRWEF]\d{4}:|"
@@ -205,6 +215,17 @@ def running_report(repo, pull, runs, reason):
         state = "⏳ checks running"
     commit = pull["head"]["sha"][:9]
     lines.append(f"Commit {commit}: {state}")
+    return "\n".join(lines) + "\n"
+
+
+def waiting_report(repo, pull, reason):
+    """The comment while the checks wait for the approval of a maintainer"""
+    lines = [MARKER, "## Test results", ""]
+    lines += [*(ALERT_FAILED if reason else ALERT_APPROVAL), ""]
+    if reason:
+        lines += rebase_lines(repo, pull["base"]["ref"], reason)
+    commit = pull["head"]["sha"][:9]
+    lines.append(f"Commit {commit}: ⏳ its checks wait for the approval of a maintainer")
     return "\n".join(lines) + "\n"
 
 
@@ -423,6 +444,7 @@ def report(repo, pull, excluded, acceptance, label, trigger=0, forced=False):
     slow = {name: run for name, run in runs.items() if name in acceptance}
     runs = {name: run for name, run in runs.items() if name not in acceptance}
     unfinished = [name for name, run in runs.items() if run["status"] != "completed"]
+    waiting = any(run["conclusion"] == WAITING for run in {**runs, **slow}.values())
     labelled = any(item["name"] == label for item in pull["labels"])
     # The check of a new commit that finished first says that the checks run, and so does any
     # of a pull request still marked as passed; the last one reports
@@ -438,7 +460,10 @@ def report(repo, pull, excluded, acceptance, label, trigger=0, forced=False):
     if pull["state"] != "open" or pull["head"]["sha"] != sha:
         print("The pull request changed meanwhile: its next event reports it")
         return
-    if unfinished or not runs:
+    if waiting:
+        body = waiting_report(repo, pull, reason)
+        passed = False
+    elif unfinished or not runs:
         body = running_report(repo, pull, runs, reason)
         passed = False
     else:
