@@ -59,6 +59,7 @@ import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -254,6 +255,16 @@ public class MatcherJsonIO {
                 .collect(Collectors.toList());
     }
 
+    private Set<SUSEProduct> getSubscriptionProductsWithSupportedChannelFamilies(SCCSubscription subscription) {
+        if (null == subscription) {
+            return Set.of();
+        }
+
+        return subscription.getProducts().stream()
+                .filter(this::keepProductsWithSupportedChannelFamilies)
+                .collect(Collectors.toSet());
+    }
+
     /**
      * @return an object representation of the JSON input for the matcher
      * about subscriptions on this Server
@@ -265,6 +276,12 @@ public class MatcherJsonIO {
                 RemoteCredentials credentials = Optional.ofNullable(order.getCredentials())
                     .flatMap(cr -> cr.castAs(RemoteCredentials.class))
                     .orElse(null);
+
+                Set<SUSEProduct> filteredProducts = getSubscriptionProductsWithSupportedChannelFamilies(subscription);
+                if ((null != subscription) && (filteredProducts.isEmpty())) {
+                    return null;
+                }
+
                 return new SubscriptionJson(
                     order.getSccId(),
                     order.getSku(),
@@ -273,13 +290,13 @@ public class MatcherJsonIO {
                     order.getStartDate(),
                     order.getEndDate(),
                     credentials == null ? "extFile" : credentials.getUsername(),
-                    subscription == null ? new HashSet<>() :
-                        subscription.getProducts().stream()
-                                // we want to merge the unlimited virtual products with the single ones
-                                .map(i -> lifecycleProductsTranslation.getOrDefault(i.getProductId(), i.getProductId()))
-                                .collect(Collectors.toSet())
+                    filteredProducts.stream()
+                            // we want to merge the unlimited virtual products with the single ones
+                            .map(i -> lifecycleProductsTranslation.getOrDefault(i.getProductId(), i.getProductId()))
+                            .collect(Collectors.toSet())
                 );
             })
+            .filter(Objects::nonNull)
             .collect(Collectors.toList());
     }
 

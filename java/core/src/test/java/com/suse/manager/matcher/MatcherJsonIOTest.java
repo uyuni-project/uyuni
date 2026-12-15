@@ -84,6 +84,8 @@ public class MatcherJsonIOTest extends JMockBaseTestCaseWithUser {
     private static final String JARPATH = "/com/redhat/rhn/manager/content/sccdata/";
     private static final String SUBSCRIPTIONS_JSON = "organizations_subscriptions.json";
     private static final String ORDERS_JSON = "organizations_orders.json";
+    private static final String FILTERED_SUBSCRIPTIONS_JSON = "filtered_organizations_subscriptions.json";
+    private static final String FILTERED_ORDERS_JSON = "filtered_organizations_orders.json";
 
     // SCC Product IDs:
     private static final long MGMT_SINGLE_PROD_ID = 1076L;
@@ -762,6 +764,62 @@ public class MatcherJsonIOTest extends JMockBaseTestCaseWithUser {
         assertTrue(result.stream().noneMatch(p -> p.getId().equals(SUSEProductTestUtils.K3S_PRODUCT_ID)));
         assertTrue(result.stream().noneMatch(p -> p.getId().equals(SUSEProductTestUtils.OBSERVABILITY_PRODUCT_ID)));
     }
+
+    @Test
+    @DisplayName("Filter out products with unsupported product channel families from json subscriptions")
+    public void testFilterProductsWithUnsupportedChannelFamiliesFromSubscriptions() throws Exception {
+        File subJsonFiltered = new File(TestUtils.findTestData(
+                new File(JARPATH, FILTERED_SUBSCRIPTIONS_JSON).getAbsolutePath()).getPath());
+        File orderJsonFiltered = new File(TestUtils.findTestData(
+                new File(JARPATH, FILTERED_ORDERS_JSON).getAbsolutePath()).getPath());
+
+        Path fromdir = Files.createTempDirectory("sumatest");
+        File subtempFile = new File(fromdir.toString(), SUBSCRIPTIONS_JSON);
+        File ordertempFile = new File(fromdir.toString(), ORDERS_JSON);
+        Files.copy(subJsonFiltered.toPath(), subtempFile.toPath());
+        Files.copy(orderJsonFiltered.toPath(), ordertempFile.toPath());
+
+        Config.get().setString(ContentSyncManager.RESOURCE_PATH, fromdir.toString());
+        try {
+            SUSEProductTestUtils.clearAllProducts();
+            SUSEProductTestUtils.createVendorSUSEProducts();
+            SUSEProductTestUtils.createVendorEntitlementProducts();
+
+            ContentSyncManager cm = new SUSEProductTestUtils.TestContentSyncManager();
+
+            // this will also refresh the DB cache of subscriptions
+            Collection<SCCSubscriptionJson> s;
+            s = cm.updateSubscriptions();
+            TestUtils.flushSession();
+            assertNotNull(s);
+
+            List<SubscriptionJson> result = getMatcherJsonIO().getJsonSubscriptions();
+
+            assertEquals(1, result.size());
+
+            SubscriptionJson resultSubscription1 = result.stream()
+                    .filter(rs -> rs.getPartNumber().equals("888-MIX-MICRO54-K3S-993"))
+                    .findFirst().orElseThrow();
+
+            assertEquals("Test subscription: mixed SleMicro 5.4 and SUSE Rancher Prime: K3s x86_64",
+                    resultSubscription1.getName());
+            assertEquals("888-MIX-MICRO54-K3S-993", resultSubscription1.getPartNumber());
+            assertEquals(3, resultSubscription1.getQuantity());
+            //
+            assertTrue(resultSubscription1.getProductIds().contains(2574L)); //SUSE Linux Enterprise Micro 5.4 x86_64
+            assertFalse(resultSubscription1.getProductIds().contains(SUSEProductTestUtils.K3S_PRODUCT_ID));
+            assertEquals("extFile", resultSubscription1.getSccUsername());
+        }
+        finally {
+            Config.get().remove(ContentSyncManager.RESOURCE_PATH);
+            SUSEProductTestUtils.deleteIfTempFile(subJsonFiltered);
+            SUSEProductTestUtils.deleteIfTempFile(orderJsonFiltered);
+            subtempFile.delete();
+            ordertempFile.delete();
+            fromdir.toFile().delete();
+        }
+    }
+
 
     private VirtualInstance createVirtualInstance(Server host, Server guest, String uuid) {
         VirtualInstance virtualInstance = new VirtualInstance();
