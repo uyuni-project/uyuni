@@ -16,6 +16,13 @@ function matchesAllTerms(text: string | undefined, terms: string[]) {
   return !!text && terms.every((term) => text.toLowerCase().includes(term));
 }
 
+export type ProductFilterOptions = {
+  archCriteria?: string[];
+  showInstalledOnly?: boolean;
+  showSelectedOnly?: boolean;
+  selectedItems?: { identifier?: string }[];
+};
+
 function checkExtension(extension: any, terms: string[]) {
   const isCriteriaInLabel = matchesAllTerms(extension.label, terms);
   const isCriteriaInChannels =
@@ -41,4 +48,35 @@ export function searchCriteriaInExtension(baseExtension: any, criteria?: string)
 
 export function isProductRequestCancellation(error: JQueryXHR | Error | undefined): error is undefined {
   return error === undefined;
+}
+
+// returns true, if the product or any of its nested extensions is selected
+function isProductOrExtensionSelected(product: any, selectedIds: Set<string | undefined>): boolean {
+  return (
+    selectedIds.has(product.identifier) ||
+    (product.extensions ?? []).some((ext) => isProductOrExtensionSelected(ext, selectedIds))
+  );
+}
+
+export function filterProducts(data: any[] = [], filters: ProductFilterOptions = {}) {
+  const { archCriteria = [], showInstalledOnly = false, showSelectedOnly = false, selectedItems = [] } = filters;
+
+  let filtered = [...data];
+
+  if (archCriteria.length > 0) {
+    filtered = filtered.filter((product) => archCriteria.includes(product.arch));
+  }
+
+  if (showInstalledOnly || showSelectedOnly) {
+    const selectedIds = new Set(selectedItems.map((item) => item.identifier));
+
+    filtered = filtered.filter((product) => {
+      const isInstalled = showInstalledOnly && product.status === "INSTALLED";
+      const isSelected = showSelectedOnly && isProductOrExtensionSelected(product, selectedIds);
+
+      return isInstalled || isSelected;
+    });
+  }
+
+  return filtered;
 }
