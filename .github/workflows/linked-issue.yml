@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+name: Linked issue
+
+# The pull requests of external contributors, that is, of the people without
+# triage access, link an issue that was triaged: the line "Issue(s):" of the
+# description has one without the label TRIAGE_NEEDED. "Triage of issues" runs
+# this check again when somebody removes the label.
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+jobs:
+  linked-issue:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+
+      - name: Check the issue linked by the description
+        run: python3 .github/scripts/issue_triage.py check-pr "$REPOSITORY" "$PULL_REQUEST"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          PULL_REQUEST: ${{ github.event.pull_request.number }}
