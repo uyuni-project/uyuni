@@ -1123,3 +1123,335 @@ def test_softwarechannel_delete_child_channel_only(shell):
     shell.client.channel.software.delete.assert_called_once_with(
         shell.session, "child-channel-1"
     )
+
+
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_syncrepos_noargs(shell):
+    """
+    Test do_softwarechannel_syncrepos without channels shows help.
+
+    :param shell:
+    :return:
+    """
+    out = spacecmd.softwarechannel.do_softwarechannel_syncrepos(shell, "")
+
+    assert out == 1
+    assert shell.help_softwarechannel_syncrepos.called
+    assert not shell.client.channel.software.syncRepo.called
+
+
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_syncrepos_glob(shell):
+    """
+    Test do_softwarechannel_syncrepos syncs every channel matching the glob.
+
+    :param shell:
+    :return:
+    """
+    shell.do_softwarechannel_list = MagicMock(
+        return_value=["sles15-sp6-pool", "sles15-sp6-updates", "leap-15.6-oss"]
+    )
+
+    out = spacecmd.softwarechannel.do_softwarechannel_syncrepos(shell, "sles15-*")
+
+    assert out == 0
+    params = {
+        "no-errata": False,
+        "fail": False,
+        "sync-kickstart": False,
+        "latest": False,
+    }
+    assert shell.client.channel.software.syncRepo.call_args_list == [
+        call(shell.session, "sles15-sp6-pool", params),
+        call(shell.session, "sles15-sp6-updates", params),
+    ]
+
+
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_syncrepos_options(shell):
+    """
+    Test do_softwarechannel_syncrepos passes the options to the API.
+
+    :param shell:
+    :return:
+    """
+    shell.do_softwarechannel_list = MagicMock(return_value=["leap-15.6-oss"])
+
+    out = spacecmd.softwarechannel.do_softwarechannel_syncrepos(
+        shell, "-e -f -k -l leap-15.6-oss"
+    )
+
+    assert out == 0
+    shell.client.channel.software.syncRepo.assert_called_once_with(
+        shell.session,
+        "leap-15.6-oss",
+        {"no-errata": True, "fail": True, "sync-kickstart": True, "latest": True},
+    )
+
+
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_syncrepos_unknown_channel(shell):
+    """
+    Test do_softwarechannel_syncrepos with a channel that does not exist.
+
+    :param shell:
+    :return:
+    """
+    shell.do_softwarechannel_list = MagicMock(return_value=["leap-15.6-oss"])
+
+    out = spacecmd.softwarechannel.do_softwarechannel_syncrepos(shell, "missing")
+
+    assert out == 0
+    assert not shell.client.channel.software.syncRepo.called
+
+
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_setsyncschedule(shell):
+    """
+    Test do_softwarechannel_setsyncschedule with a cron expression.
+
+    :param shell:
+    :return:
+    """
+    out = spacecmd.softwarechannel.do_softwarechannel_setsyncschedule(
+        shell, "--latest leap-15.6-oss 0 30 2 ? * *"
+    )
+
+    assert out == 0
+    shell.client.channel.software.syncRepo.assert_called_once_with(
+        shell.session,
+        "leap-15.6-oss",
+        "0 30 2 ? * *",
+        {"no-errata": False, "fail": False, "sync-kickstart": False, "latest": True},
+    )
+
+
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_setsyncschedule_channel_only(shell):
+    """
+    Test do_softwarechannel_setsyncschedule with only a channel sends an empty schedule.
+
+    :param shell:
+    :return:
+    """
+    out = spacecmd.softwarechannel.do_softwarechannel_setsyncschedule(
+        shell, "leap-15.6-oss"
+    )
+
+    assert out == 0
+    shell.client.channel.software.syncRepo.assert_called_once_with(
+        shell.session,
+        "leap-15.6-oss",
+        "",
+        {"no-errata": False, "fail": False, "sync-kickstart": False, "latest": False},
+    )
+
+
+@pytest.mark.parametrize("args", ["", "leap-15.6-oss 0 30 2 ? *"])
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_setsyncschedule_wrong_args(shell, args):
+    """
+    Test do_softwarechannel_setsyncschedule needs a channel and a full cron expression.
+
+    :param shell:
+    :param args:
+    :return:
+    """
+    out = spacecmd.softwarechannel.do_softwarechannel_setsyncschedule(shell, args)
+
+    assert out == 1
+    assert shell.help_softwarechannel_setsyncschedule.called
+    assert not shell.client.channel.software.syncRepo.called
+
+
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_removesyncschedule(shell):
+    """
+    Test do_softwarechannel_removesyncschedule clears the schedule.
+
+    :param shell:
+    :return:
+    """
+    out = spacecmd.softwarechannel.do_softwarechannel_removesyncschedule(
+        shell, "leap-15.6-oss"
+    )
+
+    assert out == 0
+    shell.client.channel.software.syncRepo.assert_called_once_with(
+        shell.session, "leap-15.6-oss", ""
+    )
+
+
+@pytest.mark.parametrize("args", ["", "leap-15.6-oss leap-15.6-updates"])
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_removesyncschedule_wrong_args(shell, args):
+    """
+    Test do_softwarechannel_removesyncschedule needs exactly one channel.
+
+    :param shell:
+    :param args:
+    :return:
+    """
+    out = spacecmd.softwarechannel.do_softwarechannel_removesyncschedule(shell, args)
+
+    assert out == 1
+    assert shell.help_softwarechannel_removesyncschedule.called
+    assert not shell.client.channel.software.syncRepo.called
+
+
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_listsyncschedule(shell):
+    """
+    Test do_softwarechannel_listsyncschedule prints every channel with its schedule.
+
+    :param shell:
+    :return:
+    """
+    shell.client.channel.listAllChannels = MagicMock(
+        return_value=[
+            {"id": 120, "label": "sles15-sp6-pool"},
+            {"id": 7, "label": "leap-15.6-oss"},
+        ]
+    )
+    shell.client.taskomatic.org.listActiveSchedules = MagicMock(
+        return_value=[
+            {"data_map": {"channel_id": "7"}, "cron_expr": "0 30 2 ? * *"},
+        ]
+    )
+
+    mprint = MagicMock()
+    with patch("spacecmd.softwarechannel.print", mprint):
+        out = spacecmd.softwarechannel.do_softwarechannel_listsyncschedule(shell, "")
+
+    assert out == 0
+    lines = [c[0][0].rstrip() for c in mprint.call_args_list]
+    assert lines[0].split() == ["key", "Channel", "Name", "Update", "Schedule"]
+    assert lines[2:] == [
+        "    7  leap-15.6-oss                            0 30 2 ? * *",
+        "  120  sles15-sp6-pool",
+    ]
+
+
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_addrepo(shell):
+    """
+    Test do_softwarechannel_addrepo associates the repository.
+
+    :param shell:
+    :return:
+    """
+    out = spacecmd.softwarechannel.do_softwarechannel_addrepo(
+        shell, "leap-15.6-oss leap-oss-repo"
+    )
+
+    assert out == 0
+    shell.client.channel.software.associateRepo.assert_called_once_with(
+        shell.session, "leap-15.6-oss", "leap-oss-repo"
+    )
+
+
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_removerepo(shell):
+    """
+    Test do_softwarechannel_removerepo disassociates the repository.
+
+    :param shell:
+    :return:
+    """
+    out = spacecmd.softwarechannel.do_softwarechannel_removerepo(
+        shell, "leap-15.6-oss leap-oss-repo"
+    )
+
+    assert out == 0
+    shell.client.channel.software.disassociateRepo.assert_called_once_with(
+        shell.session, "leap-15.6-oss", "leap-oss-repo"
+    )
+
+
+@pytest.mark.parametrize(
+    "command, api_call",
+    [("addrepo", "associateRepo"), ("removerepo", "disassociateRepo")],
+)
+@pytest.mark.parametrize("args", ["", "leap-15.6-oss"])
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_repo_commands_wrong_args(shell, command, api_call, args):
+    """
+    Test do_softwarechannel_addrepo and removerepo need a channel and a repository.
+
+    :param shell:
+    :param command:
+    :param api_call:
+    :param args:
+    :return:
+    """
+    func = getattr(spacecmd.softwarechannel, "do_softwarechannel_" + command)
+
+    out = func(shell, args)
+
+    assert out == 1
+    assert getattr(shell, "help_softwarechannel_" + command).called
+    assert not getattr(shell.client.channel.software, api_call).called
+
+
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_listrepos(shell):
+    """
+    Test do_softwarechannel_listrepos prints the sorted repository labels.
+
+    :param shell:
+    :return:
+    """
+    shell.client.channel.software.getDetails = MagicMock(
+        return_value={
+            "contentSources": [{"label": "leap-oss-update"}, {"label": "leap-oss"}]
+        }
+    )
+
+    mprint = MagicMock()
+    with patch("spacecmd.softwarechannel.print", mprint):
+        out = spacecmd.softwarechannel.do_softwarechannel_listrepos(
+            shell, "leap-15.6-oss"
+        )
+
+    assert out == 0
+    shell.client.channel.software.getDetails.assert_called_once_with(
+        shell.session, "leap-15.6-oss"
+    )
+    assert_expect(mprint.call_args_list, "leap-oss\nleap-oss-update")
+
+
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_listrepos_without_repos(shell):
+    """
+    Test do_softwarechannel_listrepos for a channel without repositories.
+
+    :param shell:
+    :return:
+    """
+    shell.client.channel.software.getDetails = MagicMock(
+        return_value={"contentSources": []}
+    )
+
+    mprint = MagicMock()
+    with patch("spacecmd.softwarechannel.print", mprint):
+        out = spacecmd.softwarechannel.do_softwarechannel_listrepos(
+            shell, "sles15-sp6-pool"
+        )
+
+    assert out == 1
+    assert_expect(mprint.call_args_list, "No repos have been found for this channel.")
+
+
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_listrepos_noargs(shell):
+    """
+    Test do_softwarechannel_listrepos without a channel shows help.
+
+    :param shell:
+    :return:
+    """
+    out = spacecmd.softwarechannel.do_softwarechannel_listrepos(shell, "")
+
+    assert out == 1
+    assert shell.help_softwarechannel_listrepos.called
+    assert not shell.client.channel.software.getDetails.called
