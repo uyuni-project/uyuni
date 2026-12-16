@@ -28,7 +28,6 @@ Feature: Mass import of Retail terminals behind a containerized proxy
 
   @pxeboot_bootstrap
   Scenario: Bootstrap the PXE boot minion
-    # Workaround for bsc#1220864 - Containerized Proxy has not mgr-bootstrap command
     When I create the bootstrap script for "proxy.example.org" hostname and "1-TERMINAL-KEY-x86_64" activation key on "server"
     And I bootstrap pxeboot minion via bootstrap script on the proxy
     # Workaround: Increase timeout temporarily get rid of timeout issues
