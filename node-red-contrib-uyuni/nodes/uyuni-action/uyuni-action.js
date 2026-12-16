@@ -95,7 +95,12 @@ module.exports = function (RED) {
           if (!Array.isArray(packageIds)) {
             packageIds = [packageIds];
           }
-          // Convert all array elements to integer
+          // parseInt would turn "12x" into 12, so only whole numbers are accepted
+          if (packageIds.length === 0 || !packageIds.every(id => /^\d+$/.test(String(id)))) {
+            node.status({ fill: 'red', shape: 'ring', text: 'invalid packageIds' });
+            done(new Error('packageIds must be a non-empty list of numeric package IDs'));
+            return;
+          }
           const intPackageIds = packageIds.map(id => parseInt(id, 10));
 
           // system.schedulePackageInstall expects: sessionKey, serverId, packageIds, earliestOccurrence

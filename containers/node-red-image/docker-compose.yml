@@ -50,7 +50,8 @@ services:
       # The admin API can deploy flows and a flow can run arbitrary code, so
       # the container refuses to start with an unauthenticated editor. Set a
       # bcrypt hash here, or NODERED_DISABLE_EDITOR=true to run flows only.
-      NODERED_ADMIN_PASSWORD_HASH: ${NODERED_ADMIN_PASSWORD_HASH:?set NODERED_ADMIN_PASSWORD_HASH in .env}
+      NODERED_ADMIN_PASSWORD_HASH: ${NODERED_ADMIN_PASSWORD_HASH:-}
+      NODERED_DISABLE_EDITOR: ${NODERED_DISABLE_EDITOR:-false}
       MQTT_BROKER_HOST: mqtt-broker
     volumes:
       - node-red-data:/data

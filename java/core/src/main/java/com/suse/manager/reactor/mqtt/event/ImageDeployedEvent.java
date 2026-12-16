@@ -19,12 +19,15 @@ package com.suse.manager.reactor.mqtt.event;
 import com.suse.manager.reactor.messaging.ImageDeployedEventMessage;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
  * Event published when an image is deployed to a system.
  */
 public class ImageDeployedEvent implements MqttEvent {
+
+    private static final List<String> PUBLISHED_GRAINS = List.of("os", "osrelease", "osarch");
 
     private final ImageDeployedEventMessage message;
 
@@ -51,7 +54,12 @@ public class ImageDeployedEvent implements MqttEvent {
         var event = message.getImageDeployedEvent();
         Map<String, Object> payload = new HashMap<>();
         event.getMachineId().ifPresent(id -> payload.put("machineId", id));
-        payload.put("grains", event.getGrains());
+        // Only named grains: custom grains can hold secrets and go to every subscriber
+        Map<String, String> grains = new HashMap<>();
+        for (String grain : PUBLISHED_GRAINS) {
+            event.getGrains().getOptionalAsString(grain).ifPresent(value -> grains.put(grain, value));
+        }
+        payload.put("grains", grains);
         return payload;
     }
 }

@@ -48,7 +48,6 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.RejectedExecutionException;
@@ -90,7 +89,7 @@ public class MqttPublisherService {
     private final String password;
     private final Set<String> enabledEvents;
     private final Gson gson;
-    private final ExecutorService executorService;
+    private final ThreadPoolExecutor executorService;
     // Paho's own automatic reconnect runs on a non-daemon timer that close() does not
     // stop, which can keep a stopping Tomcat alive. Reconnecting is done here instead.
     private final ScheduledExecutorService reconnectScheduler;
@@ -102,6 +101,8 @@ public class MqttPublisherService {
     // Only used on the publisher thread; shutdown() reads it once that thread has ended.
     private MqttAsyncClient client;
     private boolean isConnecting = false;
+    // Set when sending stopped at Paho's in-flight limit, so a delivery triggers the next send
+    private volatile boolean inflightFull = false;
     // Messages not yet handed to the broker, oldest first. Only used on the publisher
     // thread, so events keep their order across a lost connection.
     private final Deque<Map.Entry<String, MqttMessage>> pending = new ArrayDeque<>();
@@ -349,7 +350,14 @@ public class MqttPublisherService {
 
                     @Override
                     public void deliveryComplete(IMqttDeliveryToken token) {
-                        // Nothing to do once the broker has the message
+                        // A delivery frees an in-flight slot, so send what was held back for lack of one.
+                        // A queued publish task sends it too; adding to a full queue would drop an event.
+                        if (inflightFull) {
+                            inflightFull = false;
+                            if (executorService.getQueue().isEmpty()) {
+                                executorService.execute(MqttPublisherService.this::sendPending);
+                            }
+                        }
                     }
                 });
             }
@@ -402,8 +410,8 @@ public class MqttPublisherService {
 
     /**
      * Hand the pending messages to the broker, oldest first. Runs on the publisher
-     * thread. Stops at the first message that cannot be sent for lack of a connection,
-     * leaving it and the rest for the next attempt.
+     * thread. Stops at the first message that cannot be sent for lack of a connection
+     * or of a free in-flight slot, leaving it and the rest for the next attempt.
      */
     private void sendPending() {
         while (!pending.isEmpty() && client != null && client.isConnected()) {
@@ -414,8 +422,15 @@ public class MqttPublisherService {
                 LOG.debug("MQTT message published to {}: {}", next.getKey(), next.getValue());
             }
             catch (MqttException e) {
-                if (e.getReasonCode() == MqttException.REASON_CODE_CLIENT_NOT_CONNECTED ||
-                        e.getReasonCode() == MqttException.REASON_CODE_MAX_INFLIGHT) {
+                if (e.getReasonCode() == MqttException.REASON_CODE_MAX_INFLIGHT) {
+                    inflightFull = true;
+                    // A delivery may have completed before the flag was set: retry rather than wait
+                    if (client.getInFlightMessageCount() >= queueLimit) {
+                        return;
+                    }
+                    continue;
+                }
+                if (e.getReasonCode() == MqttException.REASON_CODE_CLIENT_NOT_CONNECTED) {
                     return;
                 }
                 LOG.error("Error publishing MQTT message to topic {}: {}", next.getKey(), e.getMessage(), e);
@@ -450,7 +465,7 @@ public class MqttPublisherService {
 
                 if (pending.size() >= queueLimit) {
                     pending.removeFirst();
-                    LOG.warn("MQTT broker unreachable and {} events are waiting. " +
+                    LOG.warn("MQTT broker is not taking events and {} are waiting. " +
                             "Dropping the oldest one.", queueLimit);
                 }
                 pending.addLast(new AbstractMap.SimpleImmutableEntry<>(topic, message));

@@ -55,18 +55,17 @@ collection by the container runtime.
 
 ## Pointing Uyuni at it
 
-Set these on the Uyuni server so the publisher can authenticate:
+Set these system properties on the Uyuni server:
 
 ```
 uyuni.mqtt.enabled=true
 uyuni.mqtt.broker.url=tcp://<broker host>:1883
 uyuni.mqtt.broker.username=uyuni-publisher
-uyuni.mqtt.broker.password=<publisher password>
 ```
 
-The username and password may also be supplied as the environment variables
-`UYUNI_MQTT_BROKER_USERNAME` and `UYUNI_MQTT_BROKER_PASSWORD`. Prefer the
-variable for the password, a system property is visible on the command line.
+Pass the password as the environment variable `UYUNI_MQTT_BROKER_PASSWORD`
+rather than as `uyuni.mqtt.broker.password`: a system property is visible on
+the command line. `../node-red-image/DEPLOYMENT.md` shows how.
 
 ## Topics
 

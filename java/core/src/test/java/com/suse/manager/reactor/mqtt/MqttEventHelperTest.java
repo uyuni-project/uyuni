@@ -22,10 +22,13 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.suse.manager.reactor.messaging.ApplyStatesEventMessage;
+import com.suse.manager.reactor.messaging.ImageDeployedEventMessage;
 import com.suse.manager.reactor.messaging.RegisterMinionEventMessage;
 import com.suse.manager.reactor.mqtt.event.ClmBuildStartedEvent;
+import com.suse.manager.reactor.mqtt.event.ImageDeployedEvent;
 import com.suse.manager.reactor.mqtt.event.OrgCreatedEvent;
 import com.suse.manager.reactor.mqtt.event.UserCreatedEvent;
+import com.suse.manager.reactor.utils.ValueMap;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -120,6 +123,19 @@ public class MqttEventHelperTest {
 
         Map<?, ?> data = (Map<?, ?>) testService.lastPayload;
         assertEquals("minion-test-1", data.get("minionId"));
+    }
+
+    @Test
+    public void testImageDeployedPublishesOnlyNamedGrains() {
+        var grains = new ValueMap(Map.of("machine_id", "abc123", "osarch", "x86_64",
+                "os", "SLES", "secret_token", "do-not-publish"));
+        var message = new ImageDeployedEventMessage(
+                new com.suse.manager.webui.utils.salt.custom.ImageDeployedEvent(grains));
+        MqttEventHelper.publish(ImageDeployedEvent.from(message));
+
+        Map<?, ?> data = (Map<?, ?>) testService.lastPayload;
+        assertEquals("abc123", data.get("machineId"));
+        assertEquals(Map.of("os", "SLES", "osarch", "x86_64"), data.get("grains"));
     }
 
     @Test

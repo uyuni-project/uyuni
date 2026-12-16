@@ -170,6 +170,32 @@ describe('uyuni-action and uyuni-query Nodes', function () {
     });
   });
 
+  it('should raise an error when a package id is not numeric', function (done) {
+    helper.load([uyuniAction, uyuniApiConfig], flowWith("schedulePackageInstall"), function () {
+      const calls = stubCallMethod();
+      const n1 = helper.getNode("n1");
+      n1.error = function (err) {
+        String(err).should.match(/numeric package IDs/);
+        calls.should.have.length(0);
+        done();
+      };
+      n1.receive({ payload: { systemId: 5, packageIds: [11, "12x"] } });
+    });
+  });
+
+  it('should raise an error when the package id list is empty', function (done) {
+    helper.load([uyuniAction, uyuniApiConfig], flowWith("schedulePackageInstall"), function () {
+      const calls = stubCallMethod();
+      const n1 = helper.getNode("n1");
+      n1.error = function (err) {
+        String(err).should.match(/numeric package IDs/);
+        calls.should.have.length(0);
+        done();
+      };
+      n1.receive({ payload: { systemId: 5, packageIds: [] } });
+    });
+  });
+
   it('should raise an error when package ids are missing', function (done) {
     helper.load([uyuniAction, uyuniApiConfig], flowWith("schedulePackageInstall"), function () {
       const calls = stubCallMethod();
