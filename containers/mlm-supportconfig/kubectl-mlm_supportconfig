@@ -250,7 +250,7 @@ run_supportconfig_in_container() {
     local bname="k8s-${pod}-${container}-${STAMP}"
     local scc_dir="/scc-${bname}"
 
-    if ! kubectl exec -n "$NS" -c "$container" "$pod" -- which supportconfig >/dev/null 2>&1; then
+    if ! kubectl exec -n "$NS" -c "$container" "$pod" -- sh -c 'command -v supportconfig' >/dev/null 2>&1; then
         record "$label" "SKIPPED (no supportconfig in container)"
         return
     fi
