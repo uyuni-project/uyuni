@@ -10,6 +10,7 @@ import {
   ALL_STATUSES,
   getMitreCveUrl,
   getSuseCveUrl,
+  getSystemCveCsvUrl,
   getSystemCveDataUrl,
   getSystemErrataUrl,
   SystemCve,
@@ -49,6 +50,21 @@ describe("System CVE page", () => {
   test("adds the selected severities as query parameter, in a stable order", () => {
     expect(getSystemCveDataUrl(42, ["PATCHED"], ["UNKNOWN", "CRITICAL"])).toBe(
       "/rhn/manager/api/systems/42/details/audit/cve?statuses=PATCHED&severities=CRITICAL,UNKNOWN"
+    );
+  });
+
+  test("builds the CSV URL with the same filters as the data URL", () => {
+    expect(getSystemCveCsvUrl(42, ["PATCHED"], ["CRITICAL"])).toBe(
+      "/rhn/manager/api/systems/42/details/audit/cve.csv?statuses=PATCHED&severities=CRITICAL"
+    );
+  });
+
+  test("adds the CVE search to the CSV URL only when there is one", () => {
+    expect(getSystemCveCsvUrl(42, ["PATCHED"], [], { field: "cveName", criteria: "" })).toBe(
+      "/rhn/manager/api/systems/42/details/audit/cve.csv?statuses=PATCHED"
+    );
+    expect(getSystemCveCsvUrl(42, ["PATCHED"], [], { field: "cveName", criteria: "2024" })).toBe(
+      "/rhn/manager/api/systems/42/details/audit/cve.csv?statuses=PATCHED&qc=cveName&q=2024"
     );
   });
 

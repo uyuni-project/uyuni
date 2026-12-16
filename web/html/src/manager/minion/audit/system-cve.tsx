@@ -10,6 +10,7 @@ import { PATCH_STATUS_LABEL } from "manager/audit/cveaudit/patch-status";
 
 import { pageSize } from "core/user-preferences";
 
+import { LinkButton } from "components/buttons";
 import { IconTag } from "components/icontag";
 import { Select } from "components/input";
 import { Messages, Utils as MessagesUtils } from "components/messages/messages";
@@ -96,6 +97,20 @@ export const getSystemCveDataUrl = (
   return `${url}&severities=${ALL_SEVERITIES.filter((severity) => severities.includes(severity)).join(",")}`;
 };
 
+/** The CSV export of the same list, with the same filters and the CVE name search, but not the paging */
+export const getSystemCveCsvUrl = (
+  serverId: number,
+  statuses: SystemCveStatus[],
+  severities: SystemCveSeverity[] = [],
+  search?: { field?: string; criteria?: string }
+): string => {
+  const url = getSystemCveDataUrl(serverId, statuses, severities).replace("/audit/cve?", "/audit/cve.csv?");
+  if (!search?.field || !search?.criteria) {
+    return url;
+  }
+  return `${url}&${new URLSearchParams({ qc: search.field, q: search.criteria }).toString()}`;
+};
+
 /** External CVE details pages, the same ones the CVE Audit page links to */
 export const getMitreCveUrl = (cveName: string): string =>
   "https://cve.mitre.org/cgi-bin/cvename.cgi?name=" + cveName.replace(/^CVE-/, "");
@@ -104,6 +119,25 @@ export const getSuseCveUrl = (cveName: string): string => "https://www.suse.com/
 
 /** The system errata list, where the patches from the assigned channels can be installed */
 export const getSystemErrataUrl = (serverId: number): string => `/rhn/systems/details/ErrataList.do?sid=${serverId}`;
+
+type DownloadCSVButtonProps = {
+  serverId: number;
+  statuses: SystemCveStatus[];
+  severities: SystemCveSeverity[];
+  /** Set by the Table, the current search of the list */
+  search?: { field?: string; criteria?: string };
+};
+
+const DownloadCSVButton = ({ serverId, statuses, severities, search }: DownloadCSVButtonProps) => (
+  <LinkButton
+    text={t("Download CSV")}
+    href={getSystemCveCsvUrl(serverId, statuses, severities, search)}
+    download="system-cves.csv"
+    className="btn btn-default"
+    icon="spacewalk-icon-download-csv"
+    disableSenna
+  />
+);
 
 type Props = {
   serverId: number;
@@ -178,6 +212,14 @@ export function SystemCve({ serverId, ovalState }: Props) {
         defaultSearchField="cveName"
         searchField={<SearchField placeholder={t("Filter by CVE")} />}
         emptyText={t("No CVEs found for this system.")}
+        titleButtons={[
+          <DownloadCSVButton
+            key="download-csv-button"
+            serverId={serverId}
+            statuses={statuses}
+            severities={severities}
+          />,
+        ]}
       >
         <Column
           columnKey="status"

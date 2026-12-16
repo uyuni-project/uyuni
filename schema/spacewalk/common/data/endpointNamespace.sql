@@ -4420,6 +4420,11 @@ INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     ON CONFLICT DO NOTHING;
 INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'systems.audit.cve' AND ns.access_mode = 'R'
+    AND ep.endpoint = '/manager/api/systems/:sid/details/audit/cve.csv' AND ep.http_method = 'GET'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
     WHERE ns.namespace = 'systems.states.highstate' AND ns.access_mode = 'W'
     AND ep.endpoint = '/manager/api/states/applyall' AND ep.http_method = 'POST'
     ON CONFLICT DO NOTHING;

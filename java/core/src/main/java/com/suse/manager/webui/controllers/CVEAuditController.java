@@ -100,6 +100,8 @@ public class CVEAuditController {
                 withCsrfToken(withDocsLocale(withUserAndServer(CVEAuditController::systemCveView))), jade);
         get("/manager/api/systems/:sid/details/audit/cve",
                 asJson(withUserAndServer(CVEAuditController::systemCves)));
+        get("/manager/api/systems/:sid/details/audit/cve.csv",
+                withUserAndServer(CVEAuditController::systemCvesCSV));
     }
 
     /**
@@ -129,16 +131,50 @@ public class CVEAuditController {
      * @return the JSON page
      */
     public static String systemCves(Request request, Response response, User user, Server server) {
-        Set<PatchStatus> statuses = parseCommaSeparated(request.queryParams("statuses"), PatchStatus.class);
-        Set<OvalSeverity> severities = parseCommaSeparated(request.queryParams("severities"), OvalSeverity.class);
         PageControlHelper pageHelper = new PageControlHelper(request, "cveName");
-        PageControl pc = pageHelper.getPageControl();
-
-        DataResult<SystemCVEResult> cves = SystemCVEAuditManager.listCves(server, statuses, severities, pc);
+        DataResult<SystemCVEResult> cves = listSystemCves(request, server, pageHelper.getPageControl());
         List<SystemCVEJson> items = cves.stream().map(SystemCVEJson::new).collect(Collectors.toList());
 
         return json(response, new PagedDataResultJson<>(items, cves.getTotalSize(), Collections.emptySet()),
                 new TypeToken<>() { });
+    }
+
+    /**
+     * Returns all the CVEs affecting the system, matching the filters of {@link #systemCves}, as CSV.
+     * The paging parameters are ignored.
+     *
+     * @param request the request object
+     * @param response the response object
+     * @param user the authorized user
+     * @param server the server
+     * @return the CSV report
+     */
+    public static String systemCvesCSV(Request request, Response response, User user, Server server) {
+        PageControl pc = new PageControlHelper(request, "cveName").getPageControl();
+        pc.setStart(1);
+        pc.setPageSize(0);
+
+        List<Map<String, String>> rows = listSystemCves(request, server, pc).stream()
+                .map(cve -> {
+                    Map<String, String> row = new HashMap<>();
+                    row.put("cveName", cve.getCveName());
+                    row.put("severity", cve.getSeverity().name());
+                    row.put("status", cve.getStatus().name());
+                    row.put("patches", cve.getErrata().stream()
+                            .map(e -> e.advisory() + " (" + e.channelLabel() + (e.assigned() ? "" : ", not assigned") +
+                                    ")")
+                            .collect(Collectors.joining("; ")));
+                    return row;
+                })
+                .collect(Collectors.toList());
+        return CSVDownloadController.writeCsv(response, rows,
+                List.of("cveName", "severity", "status", "patches"), "system-cves.csv");
+    }
+
+    private static DataResult<SystemCVEResult> listSystemCves(Request request, Server server, PageControl pc) {
+        Set<PatchStatus> statuses = parseCommaSeparated(request.queryParams("statuses"), PatchStatus.class);
+        Set<OvalSeverity> severities = parseCommaSeparated(request.queryParams("severities"), OvalSeverity.class);
+        return SystemCVEAuditManager.listCves(server, statuses, severities, pc);
     }
 
     private static <E extends Enum<E>> Set<E> parseCommaSeparated(String value, Class<E> type) {

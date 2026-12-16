@@ -14,6 +14,7 @@
 package com.suse.manager.webui.controllers;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.redhat.rhn.common.conf.Config;
 import com.redhat.rhn.common.conf.ConfigDefaults;
@@ -119,6 +120,34 @@ public class CVEAuditControllerSystemCveTest extends BaseControllerTestCase {
         assertEquals(2, result.getAsJsonArray("items").size());
         assertEquals(prefix + "0",
                 result.getAsJsonArray("items").get(0).getAsJsonObject().get("cveName").getAsString());
+    }
+
+    @Test
+    public void testSystemCvesCsvIgnoresPaging() throws Exception {
+        Config.get().setString(ConfigDefaults.CVE_AUDIT_ENABLE_OVAL_METADATA, "true");
+        String cveName = "CVE-2099-" + TestUtils.randomNumeric(7);
+        Server server = createServerWithAffectedCve(cveName);
+
+        Request request = getRequestWithCsrfAndParams(API_URL + ".csv",
+                Map.of("p", "5", "ps", "1", "statuses", "AFFECTED_PATCH_UNAVAILABLE_IN_UYUNI"), server.getId());
+        String csv = CVEAuditController.systemCvesCSV(request, response, user, server);
+
+        String[] lines = csv.trim().split("\n");
+        assertEquals(2, lines.length);
+        assertEquals("CVE,Severity,Status,Patches", lines[0].trim());
+        assertTrue(lines[1].startsWith(cveName + ","), lines[1]);
+    }
+
+    @Test
+    public void testSystemCvesCsvStatusFilterExcludesRows() throws Exception {
+        Config.get().setString(ConfigDefaults.CVE_AUDIT_ENABLE_OVAL_METADATA, "true");
+        Server server = createServerWithAffectedCve("CVE-2099-" + TestUtils.randomNumeric(7));
+
+        Request request = getRequestWithCsrfAndParams(API_URL + ".csv", Map.of("statuses", "PATCHED"),
+                server.getId());
+        String csv = CVEAuditController.systemCvesCSV(request, response, user, server);
+
+        assertEquals(1, csv.trim().split("\n").length);
     }
 
     @Test
