@@ -52,7 +52,15 @@ SPDX-License-Identifier: GPL-2.0-only
                     <bean:message key="systemgroup.details.updates.critical" arg0="/rhn/groups/ListErrata.do?sgid=${id}" arg1="${errata_counts['se']}"/>&nbsp;&nbsp;&nbsp;
                 </c:if>
                 <c:if test="${errata_counts['be'] > 0 || errata_counts['ee'] > 0 || errata_counts['op'] > 0}">
-                    <bean:message key="systemgroup.details.updates.noncritical" arg0="/rhn/groups/ListErrata.do?sgid=${id}" arg1="${errata_counts['be'] + errata_counts['ee'] + errata_counts['op']}"/>
+                    <c:choose>
+                        <c:when test="${errata_counts['be'] == 0 && errata_counts['ee'] == 0}">
+                            <c:set var="noncriticalUrl" value="/rhn/groups/ListRemoveSystems.do?sgid=${id}" />
+                        </c:when>
+                        <c:otherwise>
+                            <c:set var="noncriticalUrl" value="/rhn/groups/ListErrata.do?sgid=${id}" />
+                        </c:otherwise>
+                    </c:choose>
+                    <bean:message key="systemgroup.details.updates.noncritical" arg0="${noncriticalUrl}" arg1="${errata_counts['be'] + errata_counts['ee'] + errata_counts['op']}"/>
                 </c:if>
             </c:otherwise>
         </c:choose>

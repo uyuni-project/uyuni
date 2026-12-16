@@ -1,0 +1,2 @@
+- Link the status icon of system groups that only have outdated
+  packages to the group systems list (bsc#1290446)
