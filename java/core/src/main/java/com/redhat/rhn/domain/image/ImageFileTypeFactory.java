@@ -29,10 +29,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.regex.Pattern;
 
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Root;
-
 /**
  * Factory for {@link ImageFileType}
  */
@@ -61,12 +57,11 @@ public class ImageFileTypeFactory extends HibernateFactory {
      * @return the file types of the store
      */
     public static List<ImageFileType> listFileTypes(ImageStore store) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageFileType> criteria = builder.createQuery(ImageFileType.class);
-        Root<ImageFileType> root = criteria.from(ImageFileType.class);
-        criteria.where(builder.equal(root.get("store"), store));
-        criteria.orderBy(builder.asc(root.get("extension")));
-        return getSession().createQuery(criteria).getResultList();
+        return getSession()
+                .createQuery("FROM ImageFileType t WHERE t.store = :store ORDER BY t.extension ASC",
+                        ImageFileType.class)
+                .setParameter("store", store)
+                .getResultList();
     }
 
     /**
@@ -76,12 +71,10 @@ public class ImageFileTypeFactory extends HibernateFactory {
      * @return the template file types
      */
     public static List<ImageFileType> listTemplateFileTypes() {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageFileType> criteria = builder.createQuery(ImageFileType.class);
-        Root<ImageFileType> root = criteria.from(ImageFileType.class);
-        criteria.where(builder.isNull(root.get("store")));
-        criteria.orderBy(builder.asc(root.get("extension")));
-        return getSession().createQuery(criteria).getResultList();
+        return getSession()
+                .createQuery("FROM ImageFileType t WHERE t.store IS NULL ORDER BY t.extension ASC",
+                        ImageFileType.class)
+                .getResultList();
     }
 
     /**
@@ -106,13 +99,12 @@ public class ImageFileTypeFactory extends HibernateFactory {
      * @return the file type if it exists in the store
      */
     public static Optional<ImageFileType> lookupFileType(ImageStore store, String extension) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageFileType> criteria = builder.createQuery(ImageFileType.class);
-        Root<ImageFileType> root = criteria.from(ImageFileType.class);
-        criteria.where(builder.and(
-                builder.equal(root.get("store"), store),
-                builder.equal(root.get("extension"), extension)));
-        return getSession().createQuery(criteria).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM ImageFileType t WHERE t.store = :store AND t.extension = :extension",
+                        ImageFileType.class)
+                .setParameter("store", store)
+                .setParameter("extension", extension)
+                .uniqueResultOptional();
     }
 
     /**

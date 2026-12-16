@@ -52,10 +52,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Root;
-
 /**
  * Factory class for ImageInfo entity
  */
@@ -459,12 +455,10 @@ public class ImageInfoFactory extends HibernateFactory {
      * @return Returns a list of ImageInfos
      */
     public static List<ImageInfo> listImageInfosByStore(ImageStore store) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageInfo> criteria = builder.createQuery(ImageInfo.class);
-        Root<ImageInfo> root = criteria.from(ImageInfo.class);
-        criteria.where(builder.equal(root.get("store"), store));
-        criteria.orderBy(builder.asc(root.get("modified")));
-        return getSession().createQuery(criteria).getResultList();
+        return getSession()
+                .createQuery("FROM ImageInfo i WHERE i.store = :store ORDER BY i.modified ASC", ImageInfo.class)
+                .setParameter("store", store)
+                .getResultList();
     }
 
     /**
@@ -714,14 +708,12 @@ public class ImageInfoFactory extends HibernateFactory {
      * @return the image file
      */
     public static Optional<ImageFile> lookupImageFile(ImageStore store, String file) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageFile> query = builder.createQuery(ImageFile.class);
-
-        Root<ImageFile> root = query.from(ImageFile.class);
-        query.where(builder.and(
-                builder.equal(root.get("file"), file),
-                builder.equal(root.join("imageInfo").get("store"), store)));
-        return getSession().createQuery(query).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM ImageFile f WHERE f.file = :file AND f.imageInfo.store = :store",
+                        ImageFile.class)
+                .setParameter("file", file)
+                .setParameter("store", store)
+                .uniqueResultOptional();
     }
 
     /**
@@ -731,14 +723,12 @@ public class ImageInfoFactory extends HibernateFactory {
      * @return the delta image info
      */
     public static Optional<DeltaImageInfo> lookupDeltaImageFile(ImageStore store, String file) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<DeltaImageInfo> query = builder.createQuery(DeltaImageInfo.class);
-
-        Root<DeltaImageInfo> root = query.from(DeltaImageInfo.class);
-        query.where(builder.and(
-                builder.equal(root.get("file"), file),
-                builder.equal(root.join("sourceImageInfo").get("store"), store)));
-        return getSession().createQuery(query).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM DeltaImageInfo d WHERE d.file = :file AND d.sourceImageInfo.store = :store",
+                        DeltaImageInfo.class)
+                .setParameter("file", file)
+                .setParameter("store", store)
+                .uniqueResultOptional();
     }
 
 }

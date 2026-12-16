@@ -32,10 +32,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.regex.Pattern;
 
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Root;
-
 /**
  * ImageStoreFactory
  */
@@ -133,14 +129,13 @@ public class ImageStoreFactory extends HibernateFactory {
         if (org == null || org.getId() == null) {
             return Optional.empty();
         }
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ImageStore> criteria = builder.createQuery(ImageStore.class);
-        Root<ImageStore> root = criteria.from(ImageStore.class);
-        criteria.where(builder.and(
-                builder.equal(root.get("uri"), getDefaultOSImageStoreUri(org)),
-                builder.equal(root.get("org"), org),
-                builder.equal(root.get("storeType"), TYPE_OS_IMAGE)));
-        return getSession().createQuery(criteria).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM ImageStore s WHERE s.uri = :uri AND s.org = :org AND s.storeType.label = :typeLabel",
+                        ImageStore.class)
+                .setParameter("uri", getDefaultOSImageStoreUri(org))
+                .setParameter("org", org)
+                .setParameter("typeLabel", TYPE_OS_IMAGE.getLabel())
+                .uniqueResultOptional();
     }
 
     /**
