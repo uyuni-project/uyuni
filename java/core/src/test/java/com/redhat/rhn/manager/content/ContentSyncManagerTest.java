@@ -2425,6 +2425,122 @@ public class ContentSyncManagerTest extends JMockBaseTestCaseWithUser {
         urlMap.forEach((url, result) -> assertEquals(result, csm.getTokenFromURLTest(url)));
     }
 
+    @Test
+    public void testDoSynchronizeChannelFamiliesWhenJsonAvailableExpectTrue() throws Exception {
+        File familiesJson = new File(TestUtils.findTestData(JARPATH + "smallBase/channel_families.json").getPath());
+        ContentSyncManager.setChannelFamiliesJson(familiesJson);
+        try {
+            ContentSyncManager csm = new SUSEProductTestUtils.TestContentSyncManager();
+            assertNull(ChannelFamilyFactory.lookupByLabel("SLE-HAE-PPC", null));
+
+            assertTrue(csm.doSynchronizeChannelFamilies());
+
+            assertNotNull(ChannelFamilyFactory.lookupByLabel("SLE-HAE-PPC", null));
+        }
+        finally {
+            ContentSyncManager.setChannelFamiliesJson(new File("/usr/share/susemanager/scc/channel_families.json"));
+        }
+    }
+
+    @Test
+    public void testDoSynchronizeProductsWhenFromdirAvailableExpectTrue() throws Exception {
+        Path fromdir = Files.createTempDirectory("sumatest");
+        copyTestData("smallBase/" + PRODUCTS_JSON, fromdir, "organizations_products_unscoped.json");
+        File treeTemp = copyTestData("smallBase/" + TREE_JSON, fromdir, TREE_JSON);
+        try {
+            Config.get().setString(ContentSyncManager.RESOURCE_PATH, fromdir.toString());
+            SUSEProductTestUtils.clearAllProducts();
+            ContentSyncManager csm = new SUSEProductTestUtils.TestContentSyncManager();
+            csm.setSumaProductTreeJson(Optional.of(treeTemp));
+            csm.updateChannelFamilies(readChannelFamilies());
+            assertNull(SUSEProductFactory.lookupByProductId(1117));
+
+            assertTrue(csm.doSynchronizeProducts());
+
+            assertNotNull(SUSEProductFactory.lookupByProductId(1117));
+        }
+        finally {
+            FileUtils.deleteDirectory(fromdir.toFile());
+        }
+    }
+
+    @Test
+    public void testDoSynchronizeProductsWhenNoSourceExpectFalse() {
+        ContentSyncManager csm = new SUSEProductTestUtils.TestContentSyncManager();
+
+        assertFalse(csm.doSynchronizeProducts());
+    }
+
+    @Test
+    public void testDoSynchronizeRepositoriesWhenFromdirAvailableExpectTrue() throws Exception {
+        Path fromdir = Files.createTempDirectory("sumatest");
+        copyTestData("smallBase/" + PRODUCTS_JSON, fromdir, "organizations_products_unscoped.json");
+        copyTestData("smallBase/" + REPOS_JSON, fromdir, "organizations_repositories.json");
+        File treeTemp = copyTestData("smallBase/" + TREE_JSON, fromdir, TREE_JSON);
+        Path repodata = Files.createDirectories(fromdir.resolve("SUSE/Products/SLE-SERVER/12/x86_64/product/repodata"));
+        Files.createFile(repodata.resolve("repomd.xml"));
+        try {
+            Config.get().setString(ContentSyncManager.RESOURCE_PATH, fromdir.toString());
+            ContentSyncManager csm = new SUSEProductTestUtils.TestContentSyncManager();
+            csm.setSumaProductTreeJson(Optional.of(treeTemp));
+            csm.updateChannelFamilies(readChannelFamilies());
+            csm.updateSUSEProducts(csm.getProducts());
+            assertTrue(SCCCachingFactory.lookupRepositoryAuth().isEmpty());
+
+            assertTrue(csm.doSynchronizeRepositories());
+
+            assertFalse(SCCCachingFactory.lookupRepositoryAuth().isEmpty());
+        }
+        finally {
+            FileUtils.deleteDirectory(fromdir.toFile());
+        }
+    }
+
+    @Test
+    public void testDoSynchronizeSubscriptionsWhenFromdirAvailableExpectTrue() throws Exception {
+        Path fromdir = Files.createTempDirectory("sumatest");
+        copyTestData("sccdata/" + SUBSCRIPTIONS_JSON, fromdir, SUBSCRIPTIONS_JSON);
+        copyTestData("sccdata/" + ORDERS_JSON, fromdir, ORDERS_JSON);
+        try {
+            Config.get().setString(ContentSyncManager.RESOURCE_PATH, fromdir.toString());
+            SCCCachingFactory.clearSubscriptions();
+            SUSEProductTestUtils.clearAllProducts();
+            SUSEProductTestUtils.createVendorSUSEProducts();
+            ContentSyncManager csm = new SUSEProductTestUtils.TestContentSyncManager();
+            assertNull(SCCCachingFactory.lookupSubscriptionBySccId(1234L));
+
+            assertTrue(csm.doSynchronizeSubscriptions());
+
+            assertNotNull(SCCCachingFactory.lookupSubscriptionBySccId(1234L));
+        }
+        finally {
+            FileUtils.deleteDirectory(fromdir.toFile());
+        }
+    }
+
+    @Test
+    public void testDoSynchronizeSubscriptionsWhenNoSourceExpectFalse() {
+        SCCCachingFactory.clearSubscriptions();
+        ContentSyncManager csm = new SUSEProductTestUtils.TestContentSyncManager();
+
+        assertFalse(csm.doSynchronizeSubscriptions());
+
+        assertTrue(SCCCachingFactory.lookupSubscriptions().isEmpty());
+    }
+
+    private static File copyTestData(String source, Path targetDir, String targetName) throws Exception {
+        File target = new File(targetDir.toFile(), targetName);
+        Files.copy(new File(TestUtils.findTestData(JARPATH + source).getPath()).toPath(), target.toPath());
+        return target;
+    }
+
+    private static List<ChannelFamilyJson> readChannelFamilies() throws Exception {
+        try (InputStreamReader reader = new InputStreamReader(ContentSyncManager.class
+                .getResourceAsStream(JARPATH + "smallBase/channel_families.json"))) {
+            return new Gson().fromJson(reader, new TypeToken<List<ChannelFamilyJson>>() { }.getType());
+        }
+    }
+
     /**
      * {@inheritDoc}
      */

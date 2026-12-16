@@ -39,6 +39,7 @@ import com.redhat.rhn.domain.server.ServerFQDN;
 import com.redhat.rhn.domain.server.ServerFactory;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.frontend.listview.PageControl;
+import com.redhat.rhn.manager.content.ContentSyncManager;
 import com.redhat.rhn.manager.entitlement.EntitlementManager;
 import com.redhat.rhn.manager.setup.MirrorCredentialsManager;
 import com.redhat.rhn.manager.system.SystemManager;
@@ -64,7 +65,6 @@ import com.suse.manager.model.hub.OrgInfoJson;
 import com.suse.manager.model.hub.ServerInfoJson;
 import com.suse.manager.model.hub.TokenType;
 import com.suse.manager.model.hub.UpdatableServerData;
-import com.suse.manager.webui.controllers.ProductsController;
 import com.suse.manager.webui.controllers.admin.beans.ChannelOrg;
 import com.suse.manager.webui.controllers.admin.beans.ChannelOrgGroup;
 import com.suse.manager.webui.controllers.admin.beans.ChannelSyncDetail;
@@ -1676,7 +1676,7 @@ public class HubManager {
      */
     public boolean synchronizeChannelFamilies(IssAccessToken accessToken) {
         ensureValidToken(accessToken);
-        return ProductsController.doSynchronizeChannelFamilies();
+        return new ContentSyncManager().doSynchronizeChannelFamilies();
     }
 
     /**
@@ -1687,7 +1687,7 @@ public class HubManager {
      */
     public boolean synchronizeProducts(IssAccessToken accessToken) {
         ensureValidToken(accessToken);
-        return ProductsController.doSynchronizeProducts();
+        return new ContentSyncManager().doSynchronizeProducts();
     }
 
     /**
@@ -1698,7 +1698,7 @@ public class HubManager {
      */
     public boolean synchronizeRepositories(IssAccessToken accessToken) {
         ensureValidToken(accessToken);
-        return ProductsController.doSynchronizeRepositories();
+        return new ContentSyncManager().doSynchronizeRepositories();
     }
 
     /**
@@ -1709,7 +1709,7 @@ public class HubManager {
      */
     public boolean synchronizeSubscriptions(IssAccessToken accessToken) {
         ensureValidToken(accessToken);
-        return ProductsController.doSynchronizeSubscriptions();
+        return new ContentSyncManager().doSynchronizeSubscriptions();
     }
 
     /**
