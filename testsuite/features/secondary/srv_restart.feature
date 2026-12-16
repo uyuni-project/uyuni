@@ -7,9 +7,13 @@
 #
 # This feature can cause failures in the following features:
 # All features following this one if the server fails to restart.
+#
+# Workaround: @skip_if_rke2 because on RKE2 the pod only restarts about 5 minutes after the UI restart
+# (liveness probe) and the scenario does not wait for the new container.
+# https://github.com/SUSE/spacewalk/issues/33196 Remove the tag once the feature supports RKE2.
 
 @skip_if_github_validation
-@skip_if_containerized_server
+@skip_if_rke2
 Feature: Restart the spacewalk services via UI
 
   Scenario: Restart the SUSE Multi-Linux Manager through the WebUI Admin option
