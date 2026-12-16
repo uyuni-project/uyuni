@@ -35,6 +35,7 @@
 # reporting and verification_cleanup; channel_synchronization, reporting and verification_cleanup
 # now require this feature to run before them.
 - features/hub/srv_hub_minion_on_peripheral.feature
+- features/hub/srv_hub_minion_on_peripheral_uyuni.feature
 
 # A-06: ISSv3 online channel synchronization hub -> peripheral
 - features/hub/srv_hub_channel_synchronization.feature

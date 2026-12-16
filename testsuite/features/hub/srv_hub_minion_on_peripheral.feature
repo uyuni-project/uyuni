@@ -5,7 +5,11 @@
 # If minion registration on the peripheral server fails, or if the SLES15-SP7 channels are
 # missing on peripheral1 (the prerequisite scenarios below fail loudly instead of skipping):
 # - features/hub/srv_hub_reporting.feature
+#
+# SUSE Manager only: it uses the SLES15-SP7 channels. On Uyuni, sle_minion is a Tumbleweed host and
+# features/hub/srv_hub_minion_on_peripheral_uyuni.feature does the same with Tumbleweed channels.
 
+@susemanager
 @scope_hub
 @hub_server_to_server
 @peripheral1
@@ -20,7 +24,6 @@ Feature: Hub - minion managed via peripheral server
     And I perform a full salt minion cleanup on "sle_minion"
     Then "sle_minion" should not be registered
 
-  @susemanager
   Scenario: Pre-requisite: SLES15-SP7 channels are present on peripheral1
     Then channel "sle-product-sles15-sp7-pool-x86_64" should exist on peripheral1
     And channel "managertools-sle15-pool-x86_64-sp7" should exist on peripheral1
