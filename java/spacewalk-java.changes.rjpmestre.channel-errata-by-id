@@ -1,0 +1,2 @@
+- Avoid loading large patch and package collections when changing
+  channel patches or merging channel packages

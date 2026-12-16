@@ -27,6 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -35,6 +36,7 @@ import com.redhat.rhn.common.db.datasource.ModeFactory;
 import com.redhat.rhn.common.db.datasource.WriteMode;
 import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.common.hibernate.LookupException;
+import com.redhat.rhn.domain.access.AccessGroupFactory;
 import com.redhat.rhn.domain.action.Action;
 import com.redhat.rhn.domain.action.ActionChain;
 import com.redhat.rhn.domain.action.ActionChainEntry;
@@ -42,6 +44,7 @@ import com.redhat.rhn.domain.action.ActionChainFactory;
 import com.redhat.rhn.domain.action.ActionFactory;
 import com.redhat.rhn.domain.action.errata.ErrataAction;
 import com.redhat.rhn.domain.channel.Channel;
+import com.redhat.rhn.domain.channel.ChannelFactory;
 import com.redhat.rhn.domain.channel.ChannelFactoryTest;
 import com.redhat.rhn.domain.errata.AdvisoryStatus;
 import com.redhat.rhn.domain.errata.Bug;
@@ -1616,6 +1619,9 @@ public class ErrataManagerTest extends JMockBaseTestCaseWithUser {
         ErrataManager.truncateErrata(src.getErratas(), tgt, user);
 
         assertEquals(src.getErratas(), tgt.getErratas());
+        // errata2 is left without channels, so it is deleted
+        TestUtils.flushAndClearSession();
+        assertNull(ErrataFactory.lookupById(errata2.getId()));
     }
 
     /**
@@ -1723,5 +1729,34 @@ public class ErrataManagerTest extends JMockBaseTestCaseWithUser {
                 .filter(overview -> overview.getId().equals(errata.getId()))
                 .findFirst()
                 .orElseThrow();
+    }
+
+    @Test
+    public void testAddChannelsToErrataReturnsErrataWithNewChannel() {
+        Channel channel = ChannelFactoryTest.createTestChannel(user);
+        Errata errata = ErrataFactoryTest.createTestErrata(user.getOrg().getId());
+        assertFalse(errata.getChannels().contains(channel));
+
+        Errata result = ErrataManager.addChannelsToErrata(errata, List.of(channel.getId()), user);
+
+        assertTrue(result.getChannels().contains(channel));
+    }
+
+    @Test
+    public void testRemoveErratumFromChannelKeepsItInRelatedChannels() throws Exception {
+        user.addToGroup(AccessGroupFactory.getChannelAdmin());
+        Channel base = ChannelTestUtils.createBaseChannel(user);
+        Channel child = ChannelTestUtils.createChildChannel(user, base);
+        Errata errata = ErrataFactoryTest.createTestErrata(user.getOrg().getId());
+        ChannelFactory.addErrataToChannel(Set.of(errata.getId()), base.getId());
+        ChannelFactory.addErrataToChannel(Set.of(errata.getId()), child.getId());
+
+        ErrataManager.removeErratumFromChannel(errata, child, user);
+
+        List<Long> errataChannelIds = HibernateFactory.getSession()
+                .createNativeQuery("SELECT channel_id FROM rhnChannelErrata WHERE errata_id = :eid", Long.class)
+                .setParameter("eid", errata.getId())
+                .getResultList();
+        assertEquals(List.of(base.getId()), errataChannelIds);
     }
 }

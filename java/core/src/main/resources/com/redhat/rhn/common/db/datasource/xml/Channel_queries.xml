@@ -1153,6 +1153,7 @@ INSERT INTO rhnChannelPackage
 INSERT INTO rhnChannelErrata
        (errata_id, channel_id)
 VALUES (:eid, :cid)
+ON CONFLICT DO NOTHING
   </query>
 </write-mode>
 

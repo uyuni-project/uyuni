@@ -871,22 +871,6 @@ public class Errata extends BaseDomainHelper {
     }
 
     /**
-     * Clears out the Channels associated with this errata.
-     */
-    public void clearChannels() {
-        List<Channel> channelsCopy = new ArrayList<>(this.getChannels());
-        for (Channel channel : channelsCopy) {
-            channel.removeErrata(this);
-        }
-
-        for (ErrataFile errataFile : this.files) {
-            if (errataFile.getChannels() != null) {
-                errataFile.getChannels().clear();
-            }
-        }
-    }
-
-    /**
      * {@inheritDoc}
      */
     @Override

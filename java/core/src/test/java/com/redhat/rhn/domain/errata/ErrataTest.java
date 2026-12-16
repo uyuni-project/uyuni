@@ -149,6 +149,7 @@ public class ErrataTest extends BaseTestCaseWithUser {
                     "SOME FAKE CHECKSUM: 123456789012",
                     "testAddChannelsToErrata" + TestUtils.randomString(), new HashSet<>());
         ef.addPackage(p);
+        ef.addChannel(c);
         e.addFile(ef);
 
         e.addPackage(p);
@@ -158,11 +159,12 @@ public class ErrataTest extends BaseTestCaseWithUser {
         e = TestUtils.reload(e);
 
         assertEquals(1, e.getChannels().size());
-
-
+        Long channelId = c.getId();
+        assertTrue(e.getFiles().stream()
+                .anyMatch(f -> f.getChannels().stream().anyMatch(ch -> ch.getId().equals(channelId))));
 
         // Now test clearing it out
-        e.clearChannels();
+        ErrataFactory.removeFromAllChannels(e);
         e = TestUtils.saveAndReload(e);
         assertTrue(e.getChannels() == null || e.getChannels().isEmpty());
         Iterator<ErrataFile> i = e.getFiles().iterator();
@@ -541,10 +543,10 @@ public class ErrataTest extends BaseTestCaseWithUser {
     }
 
     /**
-     * Test clearChannels() removes all channel relationships and persists correctly.
+     * Test ErrataFactory.removeFromAllChannels() removes all channel relationships and persists correctly.
      */
     @Test
-    void testClearChannels() {
+    void testRemoveFromAllChannels() {
         // Create errata with channels
         Errata errata = ErrataFactoryTest.createTestErrata(user.getId());
         Channel channel1 = ChannelFactoryTest.createTestChannel(user);
@@ -563,7 +565,7 @@ public class ErrataTest extends BaseTestCaseWithUser {
 
         // Reload and clear all channels
         Errata reloadedErrata = ErrataFactory.lookupById(errataId);
-        reloadedErrata.clearChannels();
+        ErrataFactory.removeFromAllChannels(reloadedErrata);
         ErrataFactory.save(reloadedErrata);
 
         TestUtils.flushAndClearSession();

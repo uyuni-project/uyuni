@@ -1911,17 +1911,16 @@ public class ChannelSoftwareHandler extends BaseHandler {
 
         List<Package> differentPackages = new ArrayList<>();
 
-        Set<Package> toPacks = mergeTo.getPackages();
-        Set<Package> fromPacks = mergeFrom.getPackages();
+        Set<Long> toPackageIds = new HashSet<>(ChannelFactory.getPackageIds(mergeTo.getId()));
         List<Long> pids = new ArrayList<>();
-        for (Package pack : fromPacks) {
-            if (!toPacks.contains(pack)) {
+        for (Package pack : mergeFrom.getPackages()) {
+            if (!toPackageIds.contains(pack.getId())) {
                 pids.add(pack.getId());
                 differentPackages.add(pack);
             }
         }
-        mergeTo.addPackages(differentPackages);
-        ChannelFactory.save(mergeTo);
+        // Using native query to avoid loading the whole Channel.packages collection
+        ChannelManager.addPackages(mergeTo, pids, loggedInUser);
         ChannelManager.refreshWithNewestPackages(mergeTo, "java::mergePackages");
 
         if (alignModules) {
