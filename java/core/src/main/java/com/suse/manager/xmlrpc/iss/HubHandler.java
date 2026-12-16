@@ -13,6 +13,7 @@
 
 package com.suse.manager.xmlrpc.iss;
 
+import com.redhat.rhn.common.security.PermissionException;
 import com.redhat.rhn.domain.channel.Channel;
 import com.redhat.rhn.domain.org.Org;
 import com.redhat.rhn.domain.user.User;
@@ -32,7 +33,6 @@ import com.suse.manager.api.ReadOnly;
 import com.suse.manager.hub.HubManager;
 import com.suse.manager.hub.migration.IssMigratorFactory;
 import com.suse.manager.model.hub.ChannelInfoJson;
-import com.suse.manager.model.hub.HubFactory;
 import com.suse.manager.model.hub.IssPeripheralChannels;
 import com.suse.manager.model.hub.IssRole;
 import com.suse.manager.model.hub.ManagerInfoJson;
@@ -848,9 +848,12 @@ public class HubHandler extends BaseHandler {
      */
     @ReadOnly
     public boolean isISSPeripheral(User loggedInUser) {
-        ensureSatAdmin(loggedInUser);
-        HubFactory hubFactory = new HubFactory();
-        return hubFactory.isISSPeripheral();
+        try {
+            return hubManager.isISSPeripheral(loggedInUser);
+        }
+        catch (PermissionException e) {
+            throw new PermissionCheckFailureException(e.getMessage());
+        }
     }
 
     /**

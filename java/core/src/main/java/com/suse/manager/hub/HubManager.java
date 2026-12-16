@@ -245,6 +245,17 @@ public class HubManager {
     }
 
     /**
+     * Check if this server is configured as peripheral server and reads data from a Hub
+     * @param user the user
+     * @return true if this is an ISS peripheral, false otherwise
+     */
+    public boolean isISSPeripheral(User user) {
+        ensureSatAdmin(user);
+
+        return hubFactory.isISSPeripheral();
+    }
+
+    /**
      * Checks if the server can be registered as peripheral
      * @param accessToken the access token granting access and identifying the caller
      * @return return {@link ServerInfoJson}

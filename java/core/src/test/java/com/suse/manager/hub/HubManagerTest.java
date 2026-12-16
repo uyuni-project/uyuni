@@ -448,6 +448,15 @@ public class HubManagerTest extends JMockBaseTestCaseWithUser {
     }
 
     @Test
+    public void testIsISSPeripheralWhenHubIsConfiguredExpectTrue() {
+        assertFalse(hubManager.isISSPeripheral(satAdmin));
+
+        hubFactory.save(new IssHub("dummy.hub.fqdn", null));
+
+        assertTrue(hubManager.isISSPeripheral(satAdmin));
+    }
+
+    @Test
     public void canUpdateServer() {
         hubFactory.save(new IssHub("dummy.hub.fqdn", null));
         hubFactory.save(new IssPeripheral("dummy.peripheral.fqdn", null));
