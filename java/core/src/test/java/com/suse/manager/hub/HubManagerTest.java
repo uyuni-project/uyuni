@@ -89,6 +89,7 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -454,6 +455,22 @@ public class HubManagerTest extends JMockBaseTestCaseWithUser {
         hubFactory.save(new IssHub("dummy.hub.fqdn", null));
 
         assertTrue(hubManager.isISSPeripheral(satAdmin));
+    }
+
+    @Test
+    public void testScheduleUpdateTaskWhenPeripheralExpectRefreshScheduled() throws TaskomaticApiException {
+        hubFactory.save(new IssHub("dummy.hub.fqdn", null));
+
+        hubManager.scheduleUpdateTask(satAdmin, new Date(), true);
+
+        assertEquals(List.of("mgr-sync-refresh-bunch"), mockTaskomaticApi.invokeBunches);
+    }
+
+    @Test
+    public void testScheduleUpdateTaskWhenNotPeripheralExpectIllegalState() {
+        assertThrows(IllegalStateException.class, () -> hubManager.scheduleUpdateTask(satAdmin, new Date(), true));
+
+        assertEquals(0, mockTaskomaticApi.invoked);
     }
 
     @Test
