@@ -39,10 +39,8 @@ $nav-tabs-offset: 30px;
         color: $body-color;
         background: transparent;
       }
-
       // TODO: Check disabled states
     }
-
     &.active {
       a {
         &, &:hover, &:active, &:focus {
