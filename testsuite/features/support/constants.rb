@@ -1696,6 +1696,10 @@ CLIENT_TOOLS_DEPENDENCIES_BY_BASE_CHANNEL = {
     ansible
     python313-packaging
     python313-rpm
+    rpm
+    librpm10
+    librpmio10
+    liblua5_5-5
     ansible-core
     libgomp1
     python313-resolvelib
