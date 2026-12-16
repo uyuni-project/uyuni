@@ -1,0 +1,2 @@
+- Fix NullPointerException when reading unset kickstarting flag
+  in SystemOverview (gh#uyuni-project/uyuni#13197)
