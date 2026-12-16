@@ -84,6 +84,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import javax.xml.transform.TransformerException;
 import javax.xml.transform.sax.TransformerHandler;
@@ -573,34 +574,37 @@ public class PackageManagerTest extends BaseTestCaseWithUser {
         assertEquals(2, result.size());
     }
 
+    private Set<Package> preparePackagesToDelete(int numPackagesToDelete, Org org) {
+        Set<Package> doomedPackages = new HashSet<>(numPackagesToDelete);
+        for (int i = 0; i < numPackagesToDelete; i++) {
+            Package pack = PackageTest.createTestPackage(org);
+            doomedPackages.add(pack);
+        }
+        return doomedPackages;
+    }
+
+    private int getNumOrphanPackages(Org org) {
+        return PackageFactory.lookupOrphanPackages(org).size();
+    }
+
     @Test
     public void testDeletePackages() {
         // Configuration
         final int numPackagesToDelete = 50;
 
         // Setup
+        Set<Package> doomedPackages = preparePackagesToDelete(numPackagesToDelete, user.getOrg());
+        Set<Long> doomedPackageIds = doomedPackages.stream().map(Package::getId).collect(Collectors.toSet());
+        int numPackagesBeforeDelete = getNumOrphanPackages(user.getOrg());
+
         user.addPermanentRole(RoleFactory.ORG_ADMIN);
-
-        Set<Long> doomedPackageIds = new HashSet<>(numPackagesToDelete);
-        for (int ii = 0; ii < numPackagesToDelete; ii++) {
-            Package pack = PackageTest.createTestPackage(user.getOrg());
-            doomedPackageIds.add(pack.getId());
-        }
-
-        int numPackagesBeforeDelete =
-            PackageFactory.lookupOrphanPackages(user.getOrg()).size();
-        assertTrue(numPackagesBeforeDelete >= numPackagesToDelete);
-
 
         // Test
         PackageManager.deletePackages(doomedPackageIds, user);
 
         // Verify
-        int numPackagesAfterDelete =
-        PackageFactory.lookupOrphanPackages(user.getOrg()).size();
-                assertEquals(numPackagesBeforeDelete - numPackagesToDelete,
-                             numPackagesAfterDelete);
-
+        int numPackagesAfterDelete = getNumOrphanPackages(user.getOrg());
+        assertEquals(numPackagesBeforeDelete - numPackagesToDelete, numPackagesAfterDelete);
     }
 
 
