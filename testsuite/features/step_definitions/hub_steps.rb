@@ -820,7 +820,7 @@ Then(/^the package "([^"]*)" installed on "([^"]*)" should have the same header 
   query = "rpm -q --queryformat '%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH} %{SHA256HEADER}' #{package}"
   minion_out, = get_target(minion_host).run(query)
   nevra, minion_digest = minion_out.split
-  hub_out, = get_target('server').run("rpm -qp --queryformat '%{SHA256HEADER}' $(find /var/spacewalk/packages -name '#{nevra}.rpm' | head -1)")
+  hub_out, = get_target('server').run("rpm -qp --queryformat '%{SHA256HEADER}' $(find /var/spacewalk/packages -name '#{nevra}.rpm' | head -1) 2>/dev/null")
   raise StandardError, "#{nevra} header digest on #{minion_host} (#{minion_digest}) differs from hub (#{hub_out.strip})" unless hub_out.strip == minion_digest
 end
 
