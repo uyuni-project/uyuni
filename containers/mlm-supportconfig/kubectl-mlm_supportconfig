@@ -97,12 +97,19 @@ warn()   { printf "!! %s\n"  "$*" >&2; }
 record() { printf "%-44s %s\n" "$1:" "$2" >> "$SUMMARY"; }
 
 cleanup() {
+    local targets=()
+    local p
     for p in "${DEBUG_PODS[@]:-}"; do
         [[ -z "$p" ]] && continue
-        kubectl delete -n "$NS" "pod/$p" --wait=false --ignore-not-found >/dev/null 2>&1 || true
+        targets+=( "pod/$p" )
     done
+    if [[ ${#targets[@]} -gt 0 ]]; then
+        kubectl delete -n "$NS" --wait=true --timeout=60s --ignore-not-found "${targets[@]}" >/dev/null 2>&1 || true
+    fi
     rm -rf "$WORK"
 }
+trap 'exit 130' INT
+trap 'exit 143' TERM
 trap cleanup EXIT
 
 {
@@ -532,7 +539,13 @@ log "Discovering pods and nodes"
 if [[ -n "$POD" ]]; then
     PODS=( "$POD" )
 else
-    PODS=( $(kubectl get pods -n "$NS" -o jsonpath='{.items[*].metadata.name}' 2>/dev/null) )
+    PODS=()
+    raw_pods=( $(kubectl get pods -n "$NS" -o jsonpath='{.items[*].metadata.name}' 2>/dev/null) )
+    for p in "${raw_pods[@]:-}"; do
+        # Skip leftover or terminating debug pods created by kubectl debug.
+        [[ -z "$p" || "$p" == node-debugger-* ]] && continue
+        PODS+=( "$p" )
+    done
     if [[ ${#PODS[@]} -eq 0 ]]; then
         warn "No pods found in namespace ${NS} (or no list permission)."
         record "namespace" "EMPTY or no list permission"
