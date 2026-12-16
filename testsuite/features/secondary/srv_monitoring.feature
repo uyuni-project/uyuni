@@ -20,14 +20,24 @@
 # If this feature fails,
 # it could let the monitoring feature disabled for the Debian-like minion
 
-@skip_if_containerized_server
 @skip_if_github_validation
 @scope_monitoring
 Feature: Disable and re-enable monitoring of the server
 
   Scenario: Log in as admin user
     Given I am authorized for the "Admin" section
-  # This assumes that monitoring is enabled via sumaform
+
+  # Monitoring is not necessarily enabled by the deployment (sumaform "monitored" defaults to false)
+  Scenario: Make sure monitoring is enabled before the test
+    When I follow the left menu "Admin > Manager Configuration > Monitoring"
+    And I wait until I see "Server self monitoring" text
+    And I click on "Enable"
+    And I wait until button "Enable" becomes enabled
+    Then I should see a "Monitoring enabled successfully." text
+
+  Scenario: Restart spacewalk services to apply the initial monitoring configuration
+    When I restart the spacewalk service
+
   Scenario: Disable monitoring from the UI
     When I follow the left menu "Admin > Manager Configuration > Monitoring"
     And I wait until I see "Server self monitoring" text
