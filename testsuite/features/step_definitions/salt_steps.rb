@@ -251,17 +251,6 @@ end
 
 # Salt formulas
 
-When(/^I manually install the "([^"]*)" formula on the server$/) do |package|
-  get_target('server').run('zypper --non-interactive refresh')
-  get_target('server').run("zypper --non-interactive install --force #{package}-formula")
-end
-
-When(/^I manually uninstall the "([^"]*)" formula from the server$/) do |package|
-  get_target('server').run("zypper --non-interactive remove #{package}-formula")
-  # Remove automatically installed dependency if needed
-  get_target('server').run("zypper --non-interactive remove #{package}-modules") if package == 'uyuni-config'
-end
-
 When(/^I synchronize all Salt dynamic modules on "([^"]*)"$/) do |host|
   system_name = get_system_name(host)
   get_target('server').run("salt #{system_name} saltutil.sync_all")
