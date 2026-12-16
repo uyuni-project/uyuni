@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: GPL-2.0-only
+
+[Unit]
+Description=Uyuni search server
+Documentation=https://github.com/uyuni-project/uyuni/tree/master/search-server
+# Like the other services of the server, see spacewalk/admin/uyuni-service-override.conf. The server does not need the
+# database to be up to start, it retries.
+Requires=uyuni-check-database.service
+After=local-fs.target network.target uyuni-update-config.service uyuni-check-database.service
+
+[Service]
+Type=simple
+# Not the index directory of rhn-search, whatever /etc/rhn/rhn.conf says for the old server. The environment wins
+# over the files. To change it, use a drop-in (systemctl edit uyuni-search).
+Environment=SEARCH_INDEX_WORK_DIR=/var/lib/rhn/uyuni-search/indexes
+ExecStart=/usr/sbin/uyuni-search
+Restart=on-failure
+# the JVM ends with 143 on SIGTERM
+SuccessExitStatus=143
+
+[Install]
+WantedBy=multi-user.target

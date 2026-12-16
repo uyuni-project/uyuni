@@ -1,0 +1,19 @@
+#!/bin/bash
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Starts uyuni-search, or runs one of its commands:
+#   uyuni-search                 run the server, what the systemd unit does
+#   uyuni-search cleanindex      delete all indexes and checkpoints, with the service stopped
+#   uyuni-search index-once      index everything once and exit, with the service stopped
+#
+# The heap is uyuni-search.java.maxmemory (MB) in /etc/rhn/rhn.conf, 512 if it is not set.
+set -eu
+
+memory=$(sed -n 's/^[[:space:]]*uyuni-search\.java\.maxmemory[[:space:]]*=[[:space:]]*\([0-9][0-9]*\).*/\1/p' \
+    /etc/rhn/rhn.conf 2>/dev/null | tail -n 1)
+
+exec /usr/bin/java -Dfile.encoding=UTF-8 "-Xmx${memory:-512}m" \
+    -cp '/usr/share/uyuni-search/uyuni-search.jar:/usr/share/uyuni-search/lib/*' \
+    org.uyuni.search.Main "$@"
