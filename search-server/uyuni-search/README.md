@@ -32,7 +32,7 @@ java -cp ... org.uyuni.search.Main index-once                                  #
 
 Configuration is the `rhn.conf` syntax of the old server with the same keys (`search.*`, `db_*`), read from
 `/usr/share/rhn/config-defaults/uyuni_search.conf` (not `rhn_search.conf`, which belongs to the old server) and
-`/etc/rhn/rhn.conf`. The index directory defaults to `/var/lib/rhn/uyuni-search/indexes`, not the one of the old
+`/etc/rhn/rhn.conf`. The index directory defaults to `/var/lib/uyuni-search/indexes`, not the one of the old
 server. Because the keys are the same, a `search.*` value that someone set in `rhn.conf` for the old server applies to
 this one too. Every key can also be set by an
 environment variable: the key in upper case, with every other character replaced by `_`
@@ -55,12 +55,14 @@ With such a package installed, a tester would run:
 
 ```bash
 systemctl disable --now rhn-search
-systemctl enable --now uyuni-search           # builds its own index, 127.0.0.1:2828
+systemctl enable --now uyuni-search           # builds its own index from scratch, 127.0.0.1:2828
 curl http://127.0.0.1:2828/healthz            # firstRunComplete true for all indexes
 ```
 
 To go back: `systemctl disable --now uyuni-search`, then `systemctl enable --now rhn-search`. The new server keeps its
-own checkpoints (`uyuni-search/<name>` in `rhnIndexerWork`) and indexes, and does not touch those of the old one.
+own checkpoints (`uyuni-search/<name>` in `rhnIndexerWork`) and indexes (`/var/lib/uyuni-search/indexes`), and does not
+touch those of the old one. The first start builds all indexes from scratch (about 12 minutes on real data, spec 10.1).
+The old directory `/var/lib/rhn/search` is not used any more and can be removed after the switch.
 
 ## Layout
 

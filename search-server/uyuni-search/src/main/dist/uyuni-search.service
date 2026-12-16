@@ -14,7 +14,7 @@ After=local-fs.target network.target uyuni-update-config.service uyuni-check-dat
 Type=simple
 # Not the index directory of rhn-search, whatever /etc/rhn/rhn.conf says for the old server. The environment wins
 # over the files. To change it, use a drop-in (systemctl edit uyuni-search).
-Environment=SEARCH_INDEX_WORK_DIR=/var/lib/rhn/uyuni-search/indexes
+Environment=SEARCH_INDEX_WORK_DIR=/var/lib/uyuni-search/indexes
 ExecStart=/usr/sbin/uyuni-search
 Restart=on-failure
 # the JVM ends with 143 on SIGTERM

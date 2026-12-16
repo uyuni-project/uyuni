@@ -86,7 +86,7 @@ public class SearchServer implements AutoCloseable {
      * @return the directory holding one subdirectory per index
      */
     public static Path indexDirectory(Settings settings) {
-        return Path.of(settings.getString("search.index_work_dir", "/var/lib/rhn/uyuni-search/indexes"));
+        return Path.of(settings.getString("search.index_work_dir", "/var/lib/uyuni-search/indexes"));
     }
 
     /**

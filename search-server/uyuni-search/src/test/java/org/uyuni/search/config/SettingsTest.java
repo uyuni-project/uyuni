@@ -82,12 +82,12 @@ class SettingsTest {
         assertEquals("127.0.0.1", settings.getString("search.rpc_address"));
         // the port of the old search server, which uyuni-search replaces
         assertEquals("2828", settings.getString("search.rpc_port"));
-        assertEquals("/var/lib/rhn/uyuni-search/indexes", settings.getString("search.index_work_dir"));
+        assertEquals("/var/lib/uyuni-search/indexes", settings.getString("search.index_work_dir"));
     }
 
     @Test
     void theDefaultIndexDirectoryIsNotTheOneOfTheOldServer() {
-        assertEquals(Path.of("/var/lib/rhn/uyuni-search/indexes"),
+        assertEquals(Path.of("/var/lib/uyuni-search/indexes"),
                 SearchServer.indexDirectory(new Settings(Map.of())));
     }
 }

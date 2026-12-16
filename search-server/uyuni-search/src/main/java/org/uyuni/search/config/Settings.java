@@ -26,7 +26,7 @@ import java.util.Set;
  * <p>Precedence, highest first: environment variable (key in upper case, every character that is not a letter
  * or digit replaced by {@code _}, e.g. {@code SEARCH_RPC_PORT}, {@code DB_HOST}), {@code /etc/rhn/rhn.conf}, the
  * defaults file {@code uyuni_search.conf}, built-in defaults. Not {@code rhn_search.conf}: that is the file of the old
- * search server, with its index directory and thresholds, and it may be installed next to this one.
+ * search server, with its own keys (index directory, thresholds, handlers), and it may be installed next to this one.
  */
 public final class Settings {
 

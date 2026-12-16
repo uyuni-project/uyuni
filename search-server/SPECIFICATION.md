@@ -612,7 +612,7 @@ From `src/config/search/rhn_search.conf` (all in `rhn.conf` syntax, `key = value
 The prototype reads the defaults from `/usr/share/rhn/config-defaults/uyuni_search.conf`, not from `rhn_search.conf`.
 That file belongs to the old package, it may be installed on the same system, and it names the index directory of the old
 server. Reading it would make the prototype use, and then delete as a foreign format, the indexes of the old server.
-For the same reason the default of `search.index_work_dir` is `/var/lib/rhn/uyuni-search/indexes` in the prototype.
+For the same reason the default of `search.index_work_dir` is `/var/lib/uyuni-search/indexes` in the prototype.
 Both servers read `/etc/rhn/rhn.conf`, and the keys have the same names, so a value that an administrator set there for
 the old server (`search.index_work_dir`, `search.rpc_port`) applies to the new one too. The unit file pins the index
 directory (§13, item 14).
@@ -620,7 +620,7 @@ directory (§13, item 14).
 | Key | Default | Meaning |
 |---|---|---|
 | `search.rpc_address` / `search.rpc_port` | `127.0.0.1` / `2828` | Listen address |
-| `search.index_work_dir` | `/var/lib/rhn/search/indexes` (prototype `/var/lib/rhn/uyuni-search/indexes`) | Index storage (required) |
+| `search.index_work_dir` | `/var/lib/rhn/search/indexes` (prototype `/var/lib/uyuni-search/indexes`) | Index storage (required) |
 | `search.schedule.interval` | `300000` | Indexing interval, ms |
 | `search.score_threshold` | `.10` | Old server only, absolute score. Ignored by the prototype, with a warning |
 | `search.system_score_threshold` | `.01` | Old server only, as above |
@@ -652,6 +652,9 @@ most 100000 hits are fetched from the index per query.
   (the Java server's `spacewalk-java.spec` links files for `rhn-search`; see line 577).
 - `rhn-search.service`, `rhn-search` launcher, logrotate file, and the `cleanindex` command (keep the command name for operators).
 - `REUSE.toml` entries for `search-server/spacewalk-search/*`.
+- The index directory. The server image and the Helm chart mount the volume `var-search` at `/var/lib/rhn/search`
+  (`containers/server-helm/templates/server.yaml`), mgradm does the same outside this repository. They move to
+  `/var/lib/uyuni-search`, and the old directory `/var/lib/rhn/search` with its volume is removed during the migration.
 - Ant/Ivy/Checkstyle build files in `search-server/spacewalk-search` (removed with the Java code).
 - Changelog fragment for the replacing change (`write-changelog` skill).
 - CI: acceptance tests for package, errata and system search must pass unchanged.
