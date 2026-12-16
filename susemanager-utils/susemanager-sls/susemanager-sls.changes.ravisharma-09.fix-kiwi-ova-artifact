@@ -1,0 +1,2 @@
+- Inspect the .ova file instead of the intermediate .vmdk for
+  Kiwi OVA image builds (gh#uyuni-project/uyuni#12190)
