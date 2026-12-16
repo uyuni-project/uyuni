@@ -7,11 +7,11 @@
     "info": "Automatically applies Salt Highstate via XML-RPC action whenever a new minion registers."
   },
   {
-    "id": "mqtt_conf_1",
+    "id": "mqtt_conf_highstate",
     "type": "uyuni-config",
     "broker": "mosquitto",
     "port": "1883",
-    "topicPrefix": "uyuni/+"
+    "topicPrefix": "uyuni/uyuni-server"
   },
   {
     "id": "api_conf_1",
@@ -24,7 +24,7 @@
     "type": "uyuni-events",
     "z": "flow_auto_highstate",
     "name": "Listen Minion Registered",
-    "server": "mqtt_conf_1",
+    "server": "mqtt_conf_highstate",
     "eventCategory": "systems/registered",
     "x": 170,
     "y": 140,

@@ -122,7 +122,7 @@ Pre-built importable flows are included under [`examples/`](./examples):
 3. **`email-notification-alert.json`**: Listens for `states/applied` events and formats email notifications with applied state module details.
 4. **`minion-registration-alert.json`**: Formats registration alert messages with timestamps.
 5. **`clm-build-monitor.json`**: Shows when a Content Lifecycle Management build starts.
-6. **`auto-highstate-on-register.json`**: Automatically schedules a highstate via XML-RPC (`system.scheduleApplyHighstate`) when a new minion registers.
+6. **`auto-highstate-on-register.json`**: Automatically schedules a highstate via XML-RPC (`system.scheduleApplyHighstate`) when a new minion registers. It listens to one server only (`uyuni/uyuni-server`), so set the prefix to the FQDN of the server its API configuration points at.
 
 Import any flow in Node-RED via **Menu → Import → Examples → node-red-contrib-uyuni**.
 

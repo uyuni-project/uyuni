@@ -168,8 +168,9 @@ public class SaltReactor {
         // message in registration order, each inside its own transaction, so
         // registering this first would announce an event before the handler
         // that actually persists the change had run. Running last means the
-        // preceding handler has already committed. For ApplyStatesEventMessage
-        // the persisting handler is registered in
+        // preceding handler has finished. ActionExecutor logs a handler failure
+        // and carries on, so the event is still sent if that handler failed.
+        // For ApplyStatesEventMessage the persisting handler is registered in
         // MessageQueue.configureDefaultActions, which RhnServletListener calls
         // before saltReactor.start(), so it still precedes this one.
         MqttPublisherService mqttPublisherService = MqttPublisherService.getInstance();
