@@ -35,13 +35,11 @@ import com.redhat.rhn.domain.token.Token;
 import com.redhat.rhn.domain.token.TokenFactory;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.testing.BaseTestCase;
-import com.redhat.rhn.testing.SaltTestCaseExtension;
 import com.redhat.rhn.testing.ServerTestUtils;
 import com.redhat.rhn.testing.TestUtils;
 import com.redhat.rhn.testing.UserTestUtils;
 
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -52,7 +50,6 @@ import java.util.Set;
 /**
  * JUnit test case for the Org class.
  */
-@ExtendWith(SaltTestCaseExtension.class)
 public class OrgFactoryTest extends BaseTestCase {
 
     @Test

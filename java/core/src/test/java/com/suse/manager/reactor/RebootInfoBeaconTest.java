@@ -19,7 +19,6 @@ import com.redhat.rhn.domain.server.MinionServer;
 import com.redhat.rhn.domain.server.MinionServerFactoryTest;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.testing.BaseTestCase;
-import com.redhat.rhn.testing.SaltTestCaseExtension;
 import com.redhat.rhn.testing.UserForTest;
 
 import com.suse.cloud.CloudPaygManager;
@@ -44,11 +43,9 @@ import com.google.gson.reflect.TypeToken;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.util.Optional;
 
-@ExtendWith(SaltTestCaseExtension.class)
 public class RebootInfoBeaconTest extends BaseTestCase {
 
     private SaltReactor reactor;

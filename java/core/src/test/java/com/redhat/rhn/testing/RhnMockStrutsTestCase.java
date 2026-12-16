@@ -36,9 +36,7 @@ import com.redhat.rhn.frontend.struts.RhnAction;
 import org.apache.struts.action.DynaActionForm;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.extension.ExtendWith;
 
-import java.nio.file.Path;
 import java.util.List;
 import java.util.Locale;
 import java.util.TimeZone;
@@ -47,11 +45,7 @@ import java.util.TimeZone;
  * RhnMockStrutsTestCase - simple base class that adds a User to the test since all our
  * Struts Actions use a User.
  */
-@ExtendWith(SaltTestCaseExtension.class)
 public class RhnMockStrutsTestCase extends BaseStrutsTestCase {
-
-    @SaltTestRootPath
-    protected Path tmpSaltRoot;
 
     @UserForTest
     protected User user;

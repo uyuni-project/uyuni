@@ -23,15 +23,12 @@ import com.redhat.rhn.domain.org.Org;
 import com.redhat.rhn.domain.role.RoleFactory;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.testing.BaseTestCase;
-import com.redhat.rhn.testing.SaltTestCaseExtension;
 import com.redhat.rhn.testing.TestStatics;
 import com.redhat.rhn.testing.UserForTest;
 import com.redhat.rhn.testing.UserForTest.UserRole;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.extension.ExtendWith;
 
-@ExtendWith(SaltTestCaseExtension.class)
 public class BaseHandlerTestCase extends BaseTestCase {
     /*
      * admin - Org Admin

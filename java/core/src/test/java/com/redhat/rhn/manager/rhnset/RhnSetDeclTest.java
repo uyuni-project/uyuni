@@ -26,11 +26,9 @@ import com.redhat.rhn.domain.server.ServerFactoryTest;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.domain.user.UserFactory;
 import com.redhat.rhn.testing.BaseTestCase;
-import com.redhat.rhn.testing.SaltTestCaseExtension;
 import com.redhat.rhn.testing.UserForTest;
 
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 
 /**
  * RhnSetDeclTest - Simple set of Unit tests that exercise
@@ -40,7 +38,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
  * out bad IDs placed in the set.
  *
  */
-@ExtendWith(SaltTestCaseExtension.class)
 public class RhnSetDeclTest extends BaseTestCase {
 
     @UserForTest

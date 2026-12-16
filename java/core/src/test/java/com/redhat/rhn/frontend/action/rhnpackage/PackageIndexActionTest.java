@@ -26,10 +26,8 @@ import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.domain.server.ServerFactoryTest;
 import com.redhat.rhn.testing.ActionHelper;
 import com.redhat.rhn.testing.BaseTestCase;
-import com.redhat.rhn.testing.SaltTestCaseExtension;
 
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -37,7 +35,6 @@ import java.util.Map;
 /**
  * PackageIndexActionTest
  */
-@ExtendWith(SaltTestCaseExtension.class)
 public class PackageIndexActionTest extends BaseTestCase {
 
     @Test
