@@ -61,6 +61,7 @@ class UnknownCallException(Exception):
 # pylint: disable-next=missing-class-docstring
 class SpacewalkShell(Cmd):
     __module_list = [
+        "actionchain",
         "activationkey",
         "configchannel",
         "cryptokey",
