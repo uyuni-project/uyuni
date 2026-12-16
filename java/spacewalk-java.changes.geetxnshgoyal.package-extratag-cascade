@@ -1,0 +1,2 @@
+- Fix removing a Debian package deleting other packages that share
+  an extra tag key (gh#uyuni-project/uyuni#13027)

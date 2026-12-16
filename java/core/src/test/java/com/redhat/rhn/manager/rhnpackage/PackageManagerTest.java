@@ -655,6 +655,69 @@ public class PackageManagerTest extends BaseTestCaseWithUser {
         assertEquals(prim, test);
     }
 
+    /**
+     * Removing a package must not delete other packages that share an extra tag key
+     * (gh#uyuni-project/uyuni#13027).
+     */
+    @Test
+    public void testRemovePackageKeepsPackagesSharingExtraTagKey() throws Exception {
+        user.addPermanentRole(RoleFactory.ORG_ADMIN);
+        String extraTagKeyString = "Priority-" + TestUtils.randomString();
+        PackageExtraTagsKeys key = createExtraTagKey(extraTagKeyString);
+        Package removed = PackageTest.createTestPackage(user.getOrg());
+        Package kept = PackageTest.createTestPackage(user.getOrg());
+        PackageExtraTag removedExtraTag = createExtraTag(key, "optional", removed);
+        PackageExtraTag keptExtraTag = createExtraTag(key, "optional", kept);
+        removed.getExtraTags().add(removedExtraTag);
+        kept.getExtraTags().add(keptExtraTag);
+        PackageFactory.save(removed);
+        PackageFactory.save(kept);
+        TestUtils.flushAndClearSession();
+
+        //extra tag key is present, and 2 extra tags
+        checkOneExtraTagsKeyExist(extraTagKeyString);
+        checkExtraTagsExist(2, extraTagKeyString, "optional");
+
+        //remove the first package
+        PackageManager.schedulePackageRemoval(user, PackageFactory.lookupByIdAndUser(removed.getId(), user));
+        TestUtils.flushAndClearSession();
+
+        assertNull(HibernateFactory.getSession().find(Package.class, removed.getId()));
+        Package reloaded = HibernateFactory.getSession().find(Package.class, kept.getId());
+        assertNotNull(reloaded);
+
+        //extra tag key is present, and 1 extra tag only
+        checkOneExtraTagsKeyExist(extraTagKeyString);
+        checkExtraTagsExist(1, extraTagKeyString, "optional");
+
+        //remove the second package
+        PackageManager.schedulePackageRemoval(user, PackageFactory.lookupByIdAndUser(reloaded.getId(), user));
+        TestUtils.flushAndClearSession();
+
+        assertNull(HibernateFactory.getSession().find(Package.class, reloaded.getId()));
+
+        //extra tag key is still present, but extra tags are all gone
+        checkOneExtraTagsKeyExist(extraTagKeyString);
+        checkExtraTagsExist(0, "", "");
+    }
+
+    private static void checkOneExtraTagsKeyExist(String extraTagKeyString) {
+        List<PackageExtraTagsKeys> allExtraTagsKeys = HibernateFactory.getSession()
+                .createQuery("FROM PackageExtraTagsKeys", PackageExtraTagsKeys.class).list();
+        assertEquals(1, allExtraTagsKeys.size());
+        assertEquals(extraTagKeyString, allExtraTagsKeys.get(0).getName());
+    }
+
+    private static void checkExtraTagsExist(int num, String extraTagKeyString, String extraTagValueString) {
+        List<PackageExtraTag> allExtraTags = HibernateFactory.getSession()
+                .createQuery("FROM PackageExtraTag", PackageExtraTag.class).list();
+        assertEquals(num, allExtraTags.size());
+        for (int i = 0; i < num; i++) {
+            assertEquals(extraTagKeyString, allExtraTags.get(i).getKey().getName());
+            assertEquals(extraTagValueString, allExtraTags.get(i).getValue());
+        }
+    }
+
     public static PackageExtraTag createExtraTag(PackageExtraTagsKeys key, String value, Package pkg) {
         PackageExtraTag tag = new PackageExtraTag();
         tag.setKey(key);
