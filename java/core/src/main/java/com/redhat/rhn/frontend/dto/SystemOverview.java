@@ -973,7 +973,7 @@ public class SystemOverview extends BaseTupleDto implements Serializable {
      * @return true if the system is running an autoinstallation.
      */
     public boolean isKickstarting() {
-        return kickstarting;
+        return Boolean.TRUE.equals(kickstarting);
     }
 
     /**
