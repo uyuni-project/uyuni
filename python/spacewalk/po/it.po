@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: Spacewalk\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-14 12:33+0100\n"
-"PO-Revision-Date: 2026-04-07 15:32+0000\n"
+"PO-Revision-Date: 2026-12-16 19:14+0000\n"
 "Last-Translator: Michele Bussolotto <michele.bussolotto@suse.com>\n"
 "Language-Team: Italian <https://l10n.opensuse.org/projects/uyuni/backend/it/>\n"
 "Language: it\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: ../server/apacheAuth.py:82
 #, python-format
@@ -87,7 +87,7 @@ msgid "You are not authorized to manage packages in the null org"
 msgstr "Non sei autorizzato a gestire i pacchetti nella org null"
 
 #: ../server/importlib/userAuth.py:117
-#, fuzzy, python-format
+#, python-format
 msgid "You are not allowed to manage packages in the %s org"
 msgstr "Non sei autorizzato a gestire i pacchetti nell'organizazione %s"
 
