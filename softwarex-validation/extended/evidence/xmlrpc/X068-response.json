@@ -1,0 +1,23 @@
+{
+  "fault": null,
+  "response": [
+    {
+      "channel_labels": [],
+      "errata_advisories": [],
+      "patch_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "system_id": 1000010003
+    },
+    {
+      "channel_labels": [],
+      "errata_advisories": [],
+      "patch_status": "NOT_AFFECTED",
+      "system_id": 1000010000
+    },
+    {
+      "channel_labels": [],
+      "errata_advisories": [],
+      "patch_status": "PATCHED",
+      "system_id": 1000010002
+    }
+  ]
+}

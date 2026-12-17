@@ -1,0 +1,12 @@
+[
+  {
+    "cpe": "cpe:/o:opensuse:leap:15.6",
+    "cve": "CVE-2099-1112",
+    "fix_epoch": null,
+    "fix_release": null,
+    "fix_type": null,
+    "fix_version": null,
+    "package": "curl",
+    "vex_status": "PATCHED"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "cpe": "cpe:/o:opensuse:leap:15.5",
+    "cve": "CVE-2099-1069",
+    "fix_epoch": null,
+    "fix_release": null,
+    "fix_type": null,
+    "fix_version": null,
+    "package": "curl",
+    "vex_status": "AFFECTED"
+  },
+  {
+    "cpe": "cpe:/o:opensuse:leap:15.6",
+    "cve": "CVE-2099-1069",
+    "fix_epoch": null,
+    "fix_release": "150600.4.41.1",
+    "fix_type": "rpm",
+    "fix_version": "8.14.1",
+    "package": "curl",
+    "vex_status": "AFFECTED"
+  }
+]

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?><methodResponse><params><param><value><array><data><value><struct><member><name>errata_advisories</name><value><array><data></data></array></value></member>
+<member><name>system_id</name><value><i4>1000010003</i4></value></member>
+<member><name>channel_labels</name><value><array><data></data></array></value></member>
+<member><name>patch_status</name><value><string>AFFECTED_PATCH_UNAVAILABLE</string></value></member>
+</struct>
+</value><value><struct><member><name>errata_advisories</name><value><array><data></data></array></value></member>
+<member><name>system_id</name><value><i4>1000010000</i4></value></member>
+<member><name>channel_labels</name><value><array><data></data></array></value></member>
+<member><name>patch_status</name><value><string>NOT_AFFECTED</string></value></member>
+</struct>
+</value><value><struct><member><name>errata_advisories</name><value><array><data></data></array></value></member>
+<member><name>system_id</name><value><i4>1000010002</i4></value></member>
+<member><name>channel_labels</name><value><array><data></data></array></value></member>
+<member><name>patch_status</name><value><string>PATCHED</string></value></member>
+</struct>
+</value></data></array></value></param></params></methodResponse>

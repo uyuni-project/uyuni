@@ -1,0 +1,12 @@
+<?xml version='1.0'?>
+<methodCall>
+<methodName>audit.listSystemsByPatchStatusVEX</methodName>
+<params>
+<param>
+<value><string>REDACTED_SESSION_KEY</string></value>
+</param>
+<param>
+<value><string>CVE-2099-1082</string></value>
+</param>
+</params>
+</methodCall>

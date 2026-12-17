@@ -1,0 +1,22 @@
+[
+  {
+    "cpe": "cpe:/o:opensuse:leap:15.6",
+    "cve": "CVE-2099-1042",
+    "fix_epoch": null,
+    "fix_release": null,
+    "fix_type": null,
+    "fix_version": null,
+    "package": "curl",
+    "vex_status": "PATCHED"
+  },
+  {
+    "cpe": "cpe:/o:opensuse:leap:15.6",
+    "cve": "CVE-2099-1042",
+    "fix_epoch": null,
+    "fix_release": null,
+    "fix_type": null,
+    "fix_version": null,
+    "package": "uyuni-vex-ext-absent",
+    "vex_status": "NOT_AFFECTED"
+  }
+]
