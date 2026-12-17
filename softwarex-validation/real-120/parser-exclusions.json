@@ -1,0 +1,2757 @@
+{
+  "candidates": [
+    {
+      "cve": "CVE-2017-15865",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2018-15853",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2018-15859",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2018-15861",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2018-15863",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2022-1996",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2022-28948",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2022-37032",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2022-48622",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2022-49043",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2022-49737",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-39327",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-44487",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-45142",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-45935",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-47108",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-48795",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-50711",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-50782",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-52424",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-52425",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-52483",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-52492",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-52608",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-52654",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-52802",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53714",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53743",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53750",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53752",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53759",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53762",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53766",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53768",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53777",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53778",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53782",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53784",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53785",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53787",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53791",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53792",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53793",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53794",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53795",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53797",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53799",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53807",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53808",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53813",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53815",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53817",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53819",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53821",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53823",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53825",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53828",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53831",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53834",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53836",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53839",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53842",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53843",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53844",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53846",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53847",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53848",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53850",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53851",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53852",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53855",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53856",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53857",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53858",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53860",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53861",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53863",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53864",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53865",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53994",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53995",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53996",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53997",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53998",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-53999",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54000",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54001",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54005",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54006",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54008",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54016",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54017",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54019",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54022",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54025",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54026",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54027",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54030",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54031",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54032",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54035",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54037",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54038",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54042",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54045",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54048",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54049",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54051",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54052",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54060",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54064",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54066",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54067",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54069",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54070",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54081",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54093",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54095",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54104",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54106",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54112",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54113",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54117",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54121",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54125",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54134",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54140",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54141",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54142",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54143",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54145",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54155",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54156",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54169",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54170",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54173",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54177",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54178",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54179",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54183",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54204",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54207",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54211",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54220",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54221",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54224",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54229",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54230",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54240",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54241",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54255",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54264",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54266",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54267",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54271",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54276",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54278",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54282",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54283",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54291",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54299",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54300",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54309",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54312",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54314",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54316",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54319",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54322",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54324",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-54326",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2023-6601",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-0397",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-0450",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-11168",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-11236",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-11403",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-12224",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-12254",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-12718",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-13176",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-1753",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-21011",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-21012",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-21068",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-21085",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-21144",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-21208",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-21210",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-21538",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-21626",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-2312",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-23184",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-23185",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-24575",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-24786",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-24787",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-24788",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-24789",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-24790",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-24791",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-24806",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-26652",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-26675",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-26696",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-26756",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-26757",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-26779",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-26828",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-26842",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-26848",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-26956",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-26979",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-27029",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-27050",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-27398",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-28103",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-28180",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-28849",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-2961",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-31080",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-31081",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-31083",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-31950",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-31951",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-32002",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-32004",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-32020",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-32021",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-32465",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-32650",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-33861",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-34088",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-34459",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-35176",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-35221",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-36138",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-36941",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-38526",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-38542",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-39312",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-3933",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-39338",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-39908",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-4030",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-4032",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-4067",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-4068",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-40785",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-40794",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-40896",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-41110",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-41123",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-41946",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-41996",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-42103",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-42459",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-42460",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-42461",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-42511",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-4317",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-43398",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-43806",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-45310",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-45336",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-45337",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-45338",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-45339",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-45341",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-4603",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-47220",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-4741",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-47535",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-47537",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-47544",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-47606",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-48936",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-48948",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-48949",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-48957",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-48958",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-50349",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-50382",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-50383",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-50602",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-51744",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-52006",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-52804",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-53070",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-53149",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-5458",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-5535",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-55553",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-5642",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-56431",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-56826",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-58249",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-58266",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-6119",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-6655",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-6763",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-6923",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-7055",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-7348",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-7592",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-8088",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-8184",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-8775",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-8932",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-9287",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-9341",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2024-9676",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-1094",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-11021",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-11065",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-11468",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-1147",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-1148",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-1149",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-1150",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-1151",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-1152",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-1153",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-1176",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-1178",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-1179",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-1180",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-1181",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-12105",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-12781",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-13465",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-13837",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-14177",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-14180",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-15281",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-15282",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-15467",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-1795",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-21502",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-21587",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-22047",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-22866",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-22868",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-22869",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-22872",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-23050",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-23167",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-24294",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-24970",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-25473",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-2591",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-2592",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-27144",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-27152",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-27219",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-27220",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-27221",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-27587",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-28162",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-28164",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-2830",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-3015",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-30204",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-30691",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-30698",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-31133",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-31650",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-32051",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-32386",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-32387",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-32441",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-32908",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-3416",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-3522",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-3523",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-3548",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-37813",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-37861",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-38243",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-38322",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-38379",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-39689",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-39817",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-39829",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-39890",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-39964",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-39977",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40006",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40024",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40033",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40042",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40053",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40081",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40097",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40099",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40102",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40103",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40134",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40135",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40153",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40158",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40167",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40170",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40178",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40179",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40187",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40202",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40211",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40215",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40219",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40220",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40223",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40233",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40242",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40244",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40253",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40256",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40257",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40258",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40259",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40262",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40263",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40269",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40272",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40273",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40275",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40277",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40280",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40282",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40283",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40284",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40288",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40297",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40301",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40304",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40306",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40308",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40309",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40310",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40312",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40315",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40316",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40317",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40318",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40320",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40321",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40322",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40323",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40324",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40328",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40329",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40331",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40342",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40343",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40345",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40349",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-40351",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-4138",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-4207",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-4330",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-43904",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-43965",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-4435",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-4447",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-4517",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-4574",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-46393",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-46727",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-47287",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-47291",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-47711",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-47712",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-47908",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-47911",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-47913",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-47914",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-48988",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-49794",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-49795",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-49796",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-50059",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-5222",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-52434",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-52565",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-52881",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-53014",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-53015",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-53019",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-53101",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-53192",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-54388",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-54874",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-55159",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-55163",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-55212",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-55298",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-55304",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-57803",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-58056",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-58057",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-58058",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-58160",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-58181",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-58190",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-58436",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-5889",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-5914",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-5915",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-5916",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-5917",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-5918",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-59419",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-59728",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-5986",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-6021",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-61099",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-61100",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-61101",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-61102",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-61105",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-6170",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-61726",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-61728",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-61731",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-61748",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-61780",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-61919",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-62171",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-62594",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-63757",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-6442",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-64506",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-64720",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-65018",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-6545",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-6547",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-65955",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-66293",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-66628",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-67724",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-67725",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-67726",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-67735",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68119",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68121",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68160",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68168",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68172",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68176",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68180",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68185",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68192",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68194",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68195",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68217",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68218",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68222",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68233",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68235",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68237",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68238",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68244",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68249",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68252",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68257",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68258",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68259",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68284",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68285",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68286",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68287",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68289",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68290",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68303",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68305",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68307",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68308",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68312",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68313",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68328",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68330",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68331",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68332",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68335",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68339",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68345",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68346",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68347",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68354",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68362",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68380",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68618",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68724",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68732",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68734",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68740",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68746",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68750",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-68950",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-69204",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-69418",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-69419",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-69420",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-69421",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-7039",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-70873",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-7345",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-7425",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-7962",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-8713",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-8714",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-8715",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-8732",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-8746",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-8851",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-9165",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-9230",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2025-9900",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-0861",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-1299",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-1502",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-1536",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-2003",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-2007",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-22770",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-22772",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-22795",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-22796",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-22801",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-2297",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-23010",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-23054",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-23268",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-23874",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-23876",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-23952",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-24049",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-24122",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-2447",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-24481",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-24484",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-24515",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-25547",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-25576",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-25727",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-25796",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-25797",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-25966",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-26958",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-27135",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-27141",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-27606",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-27798",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-27799",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-28387",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-28388",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-28389",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-28493",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-28494",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-28686",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-28687",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-28688",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-28689",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-28692",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-28693",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-30929",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-30935",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-30936",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-30937",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-31789",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-31790",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-31853",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-31958",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-32259",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-32776",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-32777",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-32778",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-33186",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-33343",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-33413",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-33416",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-33636",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-33870",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-33871",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-3446",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-3479",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-4786",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-6019",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    },
+    {
+      "cve": "CVE-2026-6100",
+      "reason": "NO_PARSER_SUPPORTED_EXACT_PACKAGE_RELATIONSHIP"
+    }
+  ],
+  "count": 688
+}

@@ -1,0 +1,235 @@
+{
+  "rpms": [
+    {
+      "architecture": "x86_64",
+      "evr": "0:5.15.12+kde151-150600.1.5",
+      "filename": "libQt5Bootstrap-devel-static-5.15.12+kde151-150600.1.5.x86_64.rpm",
+      "header_nevra": {
+        "architecture": "x86_64",
+        "epoch": "0",
+        "name": "libQt5Bootstrap-devel-static",
+        "release": "150600.1.5",
+        "version": "5.15.12+kde151"
+      },
+      "metadata_checksum": {
+        "type": "sha512",
+        "value": "e853232b40dbe47f903d5a488d780ebb394d11b968bce35ee2e44f7dfb5038cc7bfc8f7b80b3c5683cc51fedacf10ce944e3b14971186ac44149e0c1b3b63925"
+      },
+      "package": "libQt5Bootstrap-devel-static",
+      "rpm_metadata_inspected": true,
+      "sha256": "5237f716a976a713f59d471c1f8ecb335d12aba25d2409d432df85f7e63ed463",
+      "url": "https://mirrors.nju.edu.cn/opensuse/distribution/leap/15.6/repo/oss/x86_64/libQt5Bootstrap-devel-static-5.15.12+kde151-150600.1.5.x86_64.rpm",
+      "verification": "REPOSITORY_CHECKSUM_MATCH"
+    },
+    {
+      "architecture": "x86_64",
+      "evr": "0:6.6.3-bp156.1.3",
+      "filename": "libQt6Pdf6-6.6.3-bp156.1.3.x86_64.rpm",
+      "header_nevra": {
+        "architecture": "x86_64",
+        "epoch": "0",
+        "name": "libQt6Pdf6",
+        "release": "bp156.1.3",
+        "version": "6.6.3"
+      },
+      "metadata_checksum": {
+        "type": "sha512",
+        "value": "40f8be5caadcf4f7828d249d862e7e9b5191416b80de1d31ed9a1a397000bacaabc20da87d5aa12f989e03190bb4b315fcafcfdad5deb38ad9902090bcbdd76b"
+      },
+      "package": "libQt6Pdf6",
+      "rpm_metadata_inspected": true,
+      "sha256": "bd41d0cd6bae57b6df27aeb70226ce237a78122bf5613236ff16ad99404bb0b9",
+      "url": "https://mirrors.nju.edu.cn/opensuse/distribution/leap/15.6/repo/oss/x86_64/libQt6Pdf6-6.6.3-bp156.1.3.x86_64.rpm",
+      "verification": "REPOSITORY_CHECKSUM_MATCH"
+    },
+    {
+      "architecture": "x86_64",
+      "evr": "0:15.8-150300.4.20.2",
+      "filename": "shim-15.8-150300.4.20.2.x86_64.rpm",
+      "header_nevra": {
+        "architecture": "x86_64",
+        "epoch": "0",
+        "name": "shim",
+        "release": "150300.4.20.2",
+        "version": "15.8"
+      },
+      "metadata_checksum": {
+        "type": "sha512",
+        "value": "ca136357a960924974ea340117bd2a20005e1facda5750e828b7aa7ba6ec00f7d6b90c1c56b8e0646d8fe55e618901e4f230c9681db948f19e9998929a16a83d"
+      },
+      "package": "shim",
+      "rpm_metadata_inspected": true,
+      "sha256": "85a0c23aa8660b528eaf19ea5144d37f02f74c121f65c041f3b33a8d858371a4",
+      "url": "https://mirrors.nju.edu.cn/opensuse/distribution/leap/15.6/repo/oss/x86_64/shim-15.8-150300.4.20.2.x86_64.rpm",
+      "verification": "REPOSITORY_CHECKSUM_MATCH"
+    },
+    {
+      "architecture": "x86_64",
+      "evr": "0:3.2.5-bp156.3.1",
+      "filename": "ruby2.5-rubygem-rexml-3.2.5-bp156.3.1.x86_64.rpm",
+      "header_nevra": {
+        "architecture": "x86_64",
+        "epoch": "0",
+        "name": "ruby2.5-rubygem-rexml",
+        "release": "bp156.3.1",
+        "version": "3.2.5"
+      },
+      "metadata_checksum": {
+        "type": "sha512",
+        "value": "7bcc4845c11addc094511df8e5a5a16e9c3ef32a33ba65a4550f4ab68fd46ff69bdbc19e62dce2de98b40c57ff54e13c365c26b499ec9cc2c1af8b551f82102a"
+      },
+      "package": "ruby2.5-rubygem-rexml",
+      "rpm_metadata_inspected": true,
+      "sha256": "67802af00b9370f8e57df45fb3b92488a4a5d7e46759cb6b64ace08e2d4e5aa5",
+      "url": "https://mirrors.nju.edu.cn/opensuse/distribution/leap/15.6/repo/oss/x86_64/ruby2.5-rubygem-rexml-3.2.5-bp156.3.1.x86_64.rpm",
+      "verification": "REPOSITORY_CHECKSUM_MATCH"
+    },
+    {
+      "architecture": "x86_64",
+      "evr": "0:2.3.0-150000.3.13.1",
+      "filename": "libopenjp2-7-2.3.0-150000.3.13.1.x86_64.rpm",
+      "header_nevra": {
+        "architecture": "x86_64",
+        "epoch": "0",
+        "name": "libopenjp2-7",
+        "release": "150000.3.13.1",
+        "version": "2.3.0"
+      },
+      "metadata_checksum": {
+        "type": "sha512",
+        "value": "91673e3e75eba628cab090298d1ea370a90edbee222037bc2c6e466f0f559e96430bb404b4c6541bab3ff72ac6169ed9be28f372c5cbba919fdb910ed51b98d2"
+      },
+      "package": "libopenjp2-7",
+      "rpm_metadata_inspected": true,
+      "sha256": "d279b9c1fe064a5db902d82a97e007bd92fd2301b03110da5a408cbf178a6841",
+      "url": "https://mirrors.nju.edu.cn/opensuse/distribution/leap/15.6/repo/oss/x86_64/libopenjp2-7-2.3.0-150000.3.13.1.x86_64.rpm",
+      "verification": "REPOSITORY_CHECKSUM_MATCH"
+    },
+    {
+      "architecture": "x86_64",
+      "evr": "0:1.1.1-150400.12.5.1",
+      "filename": "libfpm_pb0-1.1.1-150400.12.5.1.x86_64.rpm",
+      "header_nevra": {
+        "architecture": "x86_64",
+        "epoch": "0",
+        "name": "libfpm_pb0",
+        "release": "150400.12.5.1",
+        "version": "1.1.1"
+      },
+      "metadata_checksum": {
+        "type": "sha512",
+        "value": "33f3558d9792d9b7a69141530209dca5896be5a854c98e23a69686ef215208af087a375ad332d144563a29d04b7da202f191ca167e4e87808d17540856b804ee"
+      },
+      "package": "libfpm_pb0",
+      "rpm_metadata_inspected": true,
+      "sha256": "9f3d07ea12f5d419102a4684dbc01ae608b3752cb47e7319f739bd16c2ad0d84",
+      "url": "https://mirrors.nju.edu.cn/opensuse/distribution/leap/15.6/repo/oss/x86_64/libfpm_pb0-1.1.1-150400.12.5.1.x86_64.rpm",
+      "verification": "REPOSITORY_CHECKSUM_MATCH"
+    },
+    {
+      "architecture": "x86_64",
+      "evr": "0:2.86-150400.14.3",
+      "filename": "dnsmasq-2.86-150400.14.3.x86_64.rpm",
+      "header_nevra": {
+        "architecture": "x86_64",
+        "epoch": "0",
+        "name": "dnsmasq",
+        "release": "150400.14.3",
+        "version": "2.86"
+      },
+      "metadata_checksum": {
+        "type": "sha512",
+        "value": "fd7a1865b146c802f7381c565e2ab2510c23c5782ad44adebae1e2b4ab4a7e7de4b114c84eb41b10662dd777761456e0f510f01622daa7c81ba240f5a8f8bbad"
+      },
+      "package": "dnsmasq",
+      "rpm_metadata_inspected": true,
+      "sha256": "f773f5313dcec89b68d830f72622b87c754b26bbbfcce807960c54ca66786243",
+      "url": "https://mirrors.nju.edu.cn/opensuse/distribution/leap/15.6/repo/oss/x86_64/dnsmasq-2.86-150400.14.3.x86_64.rpm",
+      "verification": "REPOSITORY_CHECKSUM_MATCH"
+    },
+    {
+      "architecture": "x86_64",
+      "evr": "0:1.3.42-150600.1.10",
+      "filename": "GraphicsMagick-1.3.42-150600.1.10.x86_64.rpm",
+      "header_nevra": {
+        "architecture": "x86_64",
+        "epoch": "0",
+        "name": "GraphicsMagick",
+        "release": "150600.1.10",
+        "version": "1.3.42"
+      },
+      "metadata_checksum": {
+        "type": "sha512",
+        "value": "a318651aab50d75841aa4bc3292c685e7a1b38a05882fc3aab362c03f97ccf7d3397927d9d2ae282ce2ac3ff7a5591fc3406a55e467b6e5fe283efb5ecb7a741"
+      },
+      "package": "GraphicsMagick",
+      "rpm_metadata_inspected": true,
+      "sha256": "7c71b0877c4c8863d5cc111b52ece08f0013ce825df9d4bdece0e7320157f3a7",
+      "url": "https://mirrors.nju.edu.cn/opensuse/distribution/leap/15.6/repo/oss/x86_64/GraphicsMagick-1.3.42-150600.1.10.x86_64.rpm",
+      "verification": "REPOSITORY_CHECKSUM_MATCH"
+    },
+    {
+      "architecture": "x86_64",
+      "evr": "0:125.0.6422.112-bp156.1.1",
+      "filename": "chromedriver-125.0.6422.112-bp156.1.1.x86_64.rpm",
+      "header_nevra": {
+        "architecture": "x86_64",
+        "epoch": "0",
+        "name": "chromedriver",
+        "release": "bp156.1.1",
+        "version": "125.0.6422.112"
+      },
+      "metadata_checksum": {
+        "type": "sha512",
+        "value": "6f2d01a98c1a6466a03cdfc9a78e4c489834c1a4c7865f98343af8a08a89a6f1ac40d9324c402a32b3b6d5b9b83dc11d588bde1b601c19be84fb546bd50e9179"
+      },
+      "package": "chromedriver",
+      "rpm_metadata_inspected": true,
+      "sha256": "d6d94a69df5d84d85901c38aea52cf3b9b1d834f008adfde8aed21c1576950a5",
+      "url": "https://mirrors.nju.edu.cn/opensuse/distribution/leap/15.6/repo/oss/x86_64/chromedriver-125.0.6422.112-bp156.1.1.x86_64.rpm",
+      "verification": "REPOSITORY_CHECKSUM_MATCH"
+    },
+    {
+      "architecture": "x86_64",
+      "evr": "0:4.8.3-150500.3.9.1",
+      "filename": "podman-4.8.3-150500.3.9.1.x86_64.rpm",
+      "header_nevra": {
+        "architecture": "x86_64",
+        "epoch": "0",
+        "name": "podman",
+        "release": "150500.3.9.1",
+        "version": "4.8.3"
+      },
+      "metadata_checksum": {
+        "type": "sha512",
+        "value": "6d8bac113a7b46752298b808c085d5db5b24ddfbbc26472cf3bcf783c2f821739078f87f8c8673f61efd490b7387b57cdb1255829bfcb630a0fb7d28808f939b"
+      },
+      "package": "podman",
+      "rpm_metadata_inspected": true,
+      "sha256": "930dc7d01fd5448c6c97f8fd0c42f11f94e144a3d08125ac0df900b9d9cbd7c4",
+      "url": "https://mirrors.nju.edu.cn/opensuse/distribution/leap/15.6/repo/oss/x86_64/podman-4.8.3-150500.3.9.1.x86_64.rpm",
+      "verification": "REPOSITORY_CHECKSUM_MATCH"
+    },
+    {
+      "architecture": "x86_64",
+      "evr": "0:21.0.3.0-150600.1.8",
+      "filename": "java-21-openjdk-21.0.3.0-150600.1.8.x86_64.rpm",
+      "header_nevra": {
+        "architecture": "x86_64",
+        "epoch": "0",
+        "name": "java-21-openjdk",
+        "release": "150600.1.8",
+        "version": "21.0.3.0"
+      },
+      "metadata_checksum": {
+        "type": "sha512",
+        "value": "879e67fd1b08548f9a1f1a658095558f28f9d58435059bc407d5994e00b15296957c0690c7351a7c3e96a5ec3c76dc7c52bc89653c19f4b767c844ba380c3234"
+      },
+      "package": "java-21-openjdk",
+      "rpm_metadata_inspected": true,
+      "sha256": "c7c6bbc200365b0dbe9fbe1f941fe06b9e0ba0fc1bfd1e3648254b63638641af",
+      "url": "https://mirrors.nju.edu.cn/opensuse/distribution/leap/15.6/repo/oss/x86_64/java-21-openjdk-21.0.3.0-150600.1.8.x86_64.rpm",
+      "verification": "REPOSITORY_CHECKSUM_MATCH"
+    }
+  ]
+}

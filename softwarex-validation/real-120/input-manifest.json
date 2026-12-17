@@ -1,0 +1,750 @@
+{
+  "selected_csaf_documents": [
+    {
+      "archive_member": "csaf-vex/cve-2025-38612.json",
+      "cve": "CVE-2025-38612",
+      "local_path": "input/csaf/cve-2025-38612.json",
+      "sha256": "37072d212a714d4939d1cc3da9b2b8446ee4ecc29773b8a2e33b08e5a0c09e5a"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38581.json",
+      "cve": "CVE-2025-38581",
+      "local_path": "input/csaf/cve-2025-38581.json",
+      "sha256": "47501b3ad4ed6a4d3f2d3775a036b0cc9e2887987a9e884fe6bb4367f92708d4"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38576.json",
+      "cve": "CVE-2025-38576",
+      "local_path": "input/csaf/cve-2025-38576.json",
+      "sha256": "e08653db029516b5e41ab9c1b89b64d84daa96a3c51ade2a9e1398a2f9d96c24"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38180.json",
+      "cve": "CVE-2025-38180",
+      "local_path": "input/csaf/cve-2025-38180.json",
+      "sha256": "84691d231d824b9c367c39be4e2a7cfb702d34d73acec2fc8935f3cf262862ce"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38591.json",
+      "cve": "CVE-2025-38591",
+      "local_path": "input/csaf/cve-2025-38591.json",
+      "sha256": "814d83ad0b33b7cecadf80e690f972d1249d84d2b744ae1956f62906a0680f18"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38571.json",
+      "cve": "CVE-2025-38571",
+      "local_path": "input/csaf/cve-2025-38571.json",
+      "sha256": "887e918434fcac82d2ad187aa809382687b7897361f3d6ab294b58842b9d9828"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2026-28420.json",
+      "cve": "CVE-2026-28420",
+      "local_path": "input/csaf/cve-2026-28420.json",
+      "sha256": "c7a5232fa827d0e9f0638f73d37205f8da94d84a3c2f130157d844ecb350c180"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2023-44488.json",
+      "cve": "CVE-2023-44488",
+      "local_path": "input/csaf/cve-2023-44488.json",
+      "sha256": "a9bc8a184e4bcfe3e73811bfac1c1b5ed2d93c5e606b48f2c4bf24e0248c273c"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38608.json",
+      "cve": "CVE-2025-38608",
+      "local_path": "input/csaf/cve-2025-38608.json",
+      "sha256": "e65edcfee197a51710095cc4db88c6c99d65fd284796c7c640c7ede3e0ff4a82"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2026-28422.json",
+      "cve": "CVE-2026-28422",
+      "local_path": "input/csaf/cve-2026-28422.json",
+      "sha256": "e2b8285ed71225e640a0267011e017afb25eaa235bc92fbf69dae282314285d7"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38513.json",
+      "cve": "CVE-2025-38513",
+      "local_path": "input/csaf/cve-2025-38513.json",
+      "sha256": "98313306160ea65c43278663d94f6dcc3378ff6f7880bc5972bc60dd760f2261"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2026-25970.json",
+      "cve": "CVE-2026-25970",
+      "local_path": "input/csaf/cve-2026-25970.json",
+      "sha256": "344d3d52a56827d90ef36b8455af98aa4e8f469ed54c92528b6ee5474422c3c0"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38530.json",
+      "cve": "CVE-2025-38530",
+      "local_path": "input/csaf/cve-2025-38530.json",
+      "sha256": "fe7210f35ed511d46a85c5335e460c1b4d4e37cb2cddd4b269958471da5f3225"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2023-4515.json",
+      "cve": "CVE-2023-4515",
+      "local_path": "input/csaf/cve-2023-4515.json",
+      "sha256": "de82243f789cb270a8c9edab0253b967029eaaae46c766aa90c75dbef9bf3c34"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38632.json",
+      "cve": "CVE-2025-38632",
+      "local_path": "input/csaf/cve-2025-38632.json",
+      "sha256": "c0057f3303e81a3f51fcc09f8aae095cf62ab1975d125b59821b4e185b9abb6d"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-11709.json",
+      "cve": "CVE-2025-11709",
+      "local_path": "input/csaf/cve-2025-11709.json",
+      "sha256": "d3f8e10f38510b46349581e40a3ef20bc6ed0b948943b541509038b456764799"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2026-28419.json",
+      "cve": "CVE-2026-28419",
+      "local_path": "input/csaf/cve-2026-28419.json",
+      "sha256": "874c5efc3a91bbb10413a935afb1165f1b319a0d85d08899d3034b783fdf668d"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38529.json",
+      "cve": "CVE-2025-38529",
+      "local_path": "input/csaf/cve-2025-38529.json",
+      "sha256": "104dffe787d2436d1019a6c4e2c7e0999cceca1551420c45820d88de5a5f5c02"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2026-25987.json",
+      "cve": "CVE-2026-25987",
+      "local_path": "input/csaf/cve-2026-25987.json",
+      "sha256": "0b52904e19fb8984f3d4d29b6af30c31fa623401c7777899a1001e8e43eee516"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38540.json",
+      "cve": "CVE-2025-38540",
+      "local_path": "input/csaf/cve-2025-38540.json",
+      "sha256": "3aab0863796fd6749deb24135beda963c36d619bbafeab62cff4509241280b8a"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2026-25988.json",
+      "cve": "CVE-2026-25988",
+      "local_path": "input/csaf/cve-2026-25988.json",
+      "sha256": "5317d14d0e74cb749107910e051dabde305b4f65ed4171fd30911d15d9159ae5"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38588.json",
+      "cve": "CVE-2025-38588",
+      "local_path": "input/csaf/cve-2025-38588.json",
+      "sha256": "1738a207b34f244cfa06b3b2fb7ad8a14e39ccbc35a0b9c4a3720b0bc34b948b"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38184.json",
+      "cve": "CVE-2025-38184",
+      "local_path": "input/csaf/cve-2025-38184.json",
+      "sha256": "4d7407fe63a7dd9768b9185ed5880fb3e0951276c9982e43139000ffde0376fe"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2026-25798.json",
+      "cve": "CVE-2026-25798",
+      "local_path": "input/csaf/cve-2026-25798.json",
+      "sha256": "fdb687c5c3aed465769084bc146c25e76fbef76fb9a76810355be889e71ab670"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38656.json",
+      "cve": "CVE-2025-38656",
+      "local_path": "input/csaf/cve-2025-38656.json",
+      "sha256": "28927ab8621646d139eece47c01e04edd26ad1b1cf8a7bc2121e2f618dc4de79"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2024-50115.json",
+      "cve": "CVE-2024-50115",
+      "local_path": "input/csaf/cve-2024-50115.json",
+      "sha256": "4f35483c48a96cfca300bd72c6550267d2666e190793802b3282b028884bf831"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2023-50387.json",
+      "cve": "CVE-2023-50387",
+      "local_path": "input/csaf/cve-2023-50387.json",
+      "sha256": "cd13d001801b2455427dab0f4e5c21ab5d654024265ee0924e1ba98c618ff2b8"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2026-24485.json",
+      "cve": "CVE-2026-24485",
+      "local_path": "input/csaf/cve-2026-24485.json",
+      "sha256": "d232d86268c9a0b56b03cdf37768c6faad5c4140a53f4cda5bc8f197b435008d"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-27795.json",
+      "cve": "CVE-2025-27795",
+      "local_path": "input/csaf/cve-2025-27795.json",
+      "sha256": "d140b1024a4d9736a1f3c5a97d898c62f16fcb5981192268a0d735b30b157fbc"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38515.json",
+      "cve": "CVE-2025-38515",
+      "local_path": "input/csaf/cve-2025-38515.json",
+      "sha256": "a67868179f0ce7573a8362d9112cbbf5129c720c7ecffa58df028eeb79c46654"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38566.json",
+      "cve": "CVE-2025-38566",
+      "local_path": "input/csaf/cve-2025-38566.json",
+      "sha256": "21189ee313515c02c486381a5e975e3c1f71fbc4edcd2afc341d9abcce278985"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38528.json",
+      "cve": "CVE-2025-38528",
+      "local_path": "input/csaf/cve-2025-38528.json",
+      "sha256": "b68b53ed263943bd7a61e85b2f60f83d7e9cb7367e2f90e4892c8ebd754ff78d"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38503.json",
+      "cve": "CVE-2025-38503",
+      "local_path": "input/csaf/cve-2025-38503.json",
+      "sha256": "20c4e5ee33f6822972c096ca299576f2b83d3e81af8187640a2f7a75dcfe5249"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2026-25965.json",
+      "cve": "CVE-2026-25965",
+      "local_path": "input/csaf/cve-2026-25965.json",
+      "sha256": "0206f1efb3e8bc20727762b84aac5e15b4e951f7547560f021776db3d69eca9a"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38251.json",
+      "cve": "CVE-2025-38251",
+      "local_path": "input/csaf/cve-2025-38251.json",
+      "sha256": "ac18e8ccebcd511b3dddaa92fdc4f0d09d7da96b1397de3b94db8a8e4f74c8cf"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2024-58239.json",
+      "cve": "CVE-2024-58239",
+      "local_path": "input/csaf/cve-2024-58239.json",
+      "sha256": "fc77d80f7f7ed72408282e43092e14d0f94fb5ee2a1423ebec157b9e0acf3d01"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2024-44987.json",
+      "cve": "CVE-2024-44987",
+      "local_path": "input/csaf/cve-2024-44987.json",
+      "sha256": "d24707e3a5bcfbb5bb4cb99e41c5a6f1f4fb2254a7dee7770ccf2f00fde7f169"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-53816.json",
+      "cve": "CVE-2025-53816",
+      "local_path": "input/csaf/cve-2025-53816.json",
+      "sha256": "dbce3b4937a1b11a2c4d6d059f61aab8b8bdac0c60fecabe74cf3e5c5e227a08"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2026-25969.json",
+      "cve": "CVE-2026-25969",
+      "local_path": "input/csaf/cve-2026-25969.json",
+      "sha256": "ddbb8bd8f875ded5d74738452e45808c83b053b880d75eb88ed9079f98601275"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38535.json",
+      "cve": "CVE-2025-38535",
+      "local_path": "input/csaf/cve-2025-38535.json",
+      "sha256": "1b2ff6293218bd83d1b1b5960e5e01e4dc9fe578e9299bfc7c4785d68beb3bfc"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-24049.json",
+      "cve": "CVE-2025-24049",
+      "local_path": "input/csaf/cve-2025-24049.json",
+      "sha256": "8a36352736a5b233ec5449459f163e215efb1ef2a2fb46cd31f5450ba8fa7abc"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38601.json",
+      "cve": "CVE-2025-38601",
+      "local_path": "input/csaf/cve-2025-38601.json",
+      "sha256": "3b018a606574712a770335f172e58b9e4f028e70227d3c53783b84a8fd794012"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38160.json",
+      "cve": "CVE-2025-38160",
+      "local_path": "input/csaf/cve-2025-38160.json",
+      "sha256": "324735d52df98efb2dc8134bc764c641b32268ed56661ff63b46c95a44ee82b3"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38491.json",
+      "cve": "CVE-2025-38491",
+      "local_path": "input/csaf/cve-2025-38491.json",
+      "sha256": "6092de00609a91b7c3558e8f1255c37cad312dad2d3b641fec79b19bfa45c1a9"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38582.json",
+      "cve": "CVE-2025-38582",
+      "local_path": "input/csaf/cve-2025-38582.json",
+      "sha256": "2b23e7b630cf2c1427ba343178bda38b47605bc2c6364d68a10815fb54794091"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2026-25897.json",
+      "cve": "CVE-2026-25897",
+      "local_path": "input/csaf/cve-2026-25897.json",
+      "sha256": "ef57ed5af3d6f891241e9463b623fd061d4cfa17c0db4bf45a7022e1e12462cc"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38510.json",
+      "cve": "CVE-2025-38510",
+      "local_path": "input/csaf/cve-2025-38510.json",
+      "sha256": "40d09eceb4af4c015e1b05d020b58b6f8f1febe868eafecdf8d68469a104e407"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2024-26661.json",
+      "cve": "CVE-2024-26661",
+      "local_path": "input/csaf/cve-2024-26661.json",
+      "sha256": "7b614e72d78ac05c96f9fc3af71b5b8023ba25c83ed4517d8c0d095d6ca717a5"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-68183.json",
+      "cve": "CVE-2025-68183",
+      "local_path": "input/csaf/cve-2025-68183.json",
+      "sha256": "0e509046292948ddd0b7e6ddb60d2046ca2454c2832d26704730efd75d6f739a"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2026-26284.json",
+      "cve": "CVE-2026-26284",
+      "local_path": "input/csaf/cve-2026-26284.json",
+      "sha256": "dcc7e1f99adeeb7deac7094a54c41e9bdb1fb9f7dba3ff9fd07a64d5a19c6703"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38602.json",
+      "cve": "CVE-2025-38602",
+      "local_path": "input/csaf/cve-2025-38602.json",
+      "sha256": "a0fd0a91d7148f139512cb32b08f5d8af51de19968bb9c46b2ce215e4dcd1561"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2023-52924.json",
+      "cve": "CVE-2023-52924",
+      "local_path": "input/csaf/cve-2023-52924.json",
+      "sha256": "0d762c66df6a8c9359bcfa9aed37ec5e3dd9d8aff09974bd23833ab4c277758e"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38531.json",
+      "cve": "CVE-2025-38531",
+      "local_path": "input/csaf/cve-2025-38531.json",
+      "sha256": "893d93858a8938497fbb2c2e525834c2f80ada7a108e3fcfcaa0a10fd03e1c58"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2024-46781.json",
+      "cve": "CVE-2024-46781",
+      "local_path": "input/csaf/cve-2024-46781.json",
+      "sha256": "7cd9e151a13819aea643de899cb235f128cfdfac7e7defc39b1a20e94e5e55fb"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38520.json",
+      "cve": "CVE-2025-38520",
+      "local_path": "input/csaf/cve-2025-38520.json",
+      "sha256": "cb0ef57a53ed8948aeec282dd171264dc4dc6a0bb67ccefc30eb64e79b53bb7c"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38543.json",
+      "cve": "CVE-2025-38543",
+      "local_path": "input/csaf/cve-2025-38543.json",
+      "sha256": "5b7cae45c8261487aa0e5f93535342286cf927a901aab10251a68223a9ff4707"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38516.json",
+      "cve": "CVE-2025-38516",
+      "local_path": "input/csaf/cve-2025-38516.json",
+      "sha256": "4cbb46859eb406a18f3014ca027beae7e548f185aba4d75885a505b952041288"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-11710.json",
+      "cve": "CVE-2025-11710",
+      "local_path": "input/csaf/cve-2025-11710.json",
+      "sha256": "942c08b9dddfa7d71221557d05402cd0c70588fcb39339be3811eb00cf5b4ebe"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2024-35956.json",
+      "cve": "CVE-2024-35956",
+      "local_path": "input/csaf/cve-2024-35956.json",
+      "sha256": "87ea3c6220fc19f97c287dc2ca5f52fd8fb653657d4f5ff37cac37e15a5613ec"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2024-32462.json",
+      "cve": "CVE-2024-32462",
+      "local_path": "input/csaf/cve-2024-32462.json",
+      "sha256": "1b162b324d2f44b4d65d2069960e72c5c35aa21bf4c1b4d5b6945bc3727d0ee5"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38555.json",
+      "cve": "CVE-2025-38555",
+      "local_path": "input/csaf/cve-2025-38555.json",
+      "sha256": "a7ab4477cca030be80b85acbe8d3b1fcb20479bbdba82f5467d24ca119661523"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2023-4130.json",
+      "cve": "CVE-2023-4130",
+      "local_path": "input/csaf/cve-2023-4130.json",
+      "sha256": "5221fed8c80d54cde6d25069e3bf9dfda571ecc4f5f6a3f3b78e794f56714a39"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38441.json",
+      "cve": "CVE-2025-38441",
+      "local_path": "input/csaf/cve-2025-38441.json",
+      "sha256": "f2bf355957fc4e7212c29af9b6b7094cbc6708312832d980b3ae47ded0c23a81"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-6140.json",
+      "cve": "CVE-2025-6140",
+      "local_path": "input/csaf/cve-2025-6140.json",
+      "sha256": "e36d87f38bf351976cf84e4f76564a61eaf1edda7fdaa61ed386004a32bab578"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38459.json",
+      "cve": "CVE-2025-38459",
+      "local_path": "input/csaf/cve-2025-38459.json",
+      "sha256": "a12c29d431fb65ebf36ce506599718166a32b73123a5dd55ba66aad4d6df9198"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38439.json",
+      "cve": "CVE-2025-38439",
+      "local_path": "input/csaf/cve-2025-38439.json",
+      "sha256": "060a45e2c07a0287f7bda449df38c78d6974b91477f87a6fa75edd0e8e85225d"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38500.json",
+      "cve": "CVE-2025-38500",
+      "local_path": "input/csaf/cve-2025-38500.json",
+      "sha256": "54b93a075877bd43d3cbfa0b67ec6e567f22cb02a74af5cb8fe78f0ef53092e4"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38553.json",
+      "cve": "CVE-2025-38553",
+      "local_path": "input/csaf/cve-2025-38553.json",
+      "sha256": "60619c6e9b69d32448590e212d873df04c816d5c06ccdc7aa198249ebcd63fb5"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38377.json",
+      "cve": "CVE-2025-38377",
+      "local_path": "input/csaf/cve-2025-38377.json",
+      "sha256": "86e1314c485377f39cc81d389775b61bbd06367594bd12c16c7701b1a394f0bd"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2024-47076.json",
+      "cve": "CVE-2024-47076",
+      "local_path": "input/csaf/cve-2024-47076.json",
+      "sha256": "1e061b56d188d78874b355c3f73985adbac3e2743e4bfd6d5216c232f3e124c1"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-39857.json",
+      "cve": "CVE-2025-39857",
+      "local_path": "input/csaf/cve-2025-39857.json",
+      "sha256": "e0612639fe37f3780546fe5c5df3b101e56657f913636bc10cf9046b76d3a7eb"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-11708.json",
+      "cve": "CVE-2025-11708",
+      "local_path": "input/csaf/cve-2025-11708.json",
+      "sha256": "cfa85eb85c3bced791e178638e81548f637204034f5c28908bdc7a735bea56df"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2026-25968.json",
+      "cve": "CVE-2026-25968",
+      "local_path": "input/csaf/cve-2026-25968.json",
+      "sha256": "24381af2acbebc89ac3414c213cbdb6af34db80bf57ecba5a11180b8e3a27986"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2024-46733.json",
+      "cve": "CVE-2024-46733",
+      "local_path": "input/csaf/cve-2024-46733.json",
+      "sha256": "f23e0c787ce178581f599463d80462af0dc7b3310788e383018b5084c73dbb6d"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2026-25971.json",
+      "cve": "CVE-2026-25971",
+      "local_path": "input/csaf/cve-2026-25971.json",
+      "sha256": "f9ffda817e7abfbe3e8a6562eb7e1a9df5ee4c18b4a7e1c7999ee457d852eb3a"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-53817.json",
+      "cve": "CVE-2025-53817",
+      "local_path": "input/csaf/cve-2025-53817.json",
+      "sha256": "3c258bb17aaf6ac1fb54d2f78b860d612e9e07d56d7bed4ab8c59d6367f23766"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2023-45288.json",
+      "cve": "CVE-2023-45288",
+      "local_path": "input/csaf/cve-2023-45288.json",
+      "sha256": "bb88dd9948f4cb7642394d743593ba98f3e842c24a1395034431a4aca05bbce1"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2023-40175.json",
+      "cve": "CVE-2023-40175",
+      "local_path": "input/csaf/cve-2023-40175.json",
+      "sha256": "132fb1479a7a4975b91a10372962c6656165b670a2cd05cc4ae912dc3ac29e07"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38624.json",
+      "cve": "CVE-2025-38624",
+      "local_path": "input/csaf/cve-2025-38624.json",
+      "sha256": "9628361b971d07f1c801d19b33fe3dad31e61ebbed6021244045ec80e8352120"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2026-28418.json",
+      "cve": "CVE-2026-28418",
+      "local_path": "input/csaf/cve-2026-28418.json",
+      "sha256": "0a4e694d386a13a34dc82356207e23e8e0a8a44574ae2026f80501fe59ffe398"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38635.json",
+      "cve": "CVE-2025-38635",
+      "local_path": "input/csaf/cve-2025-38635.json",
+      "sha256": "e19a587c650665555cbefcf599968d50a4ee6a404dffc84b2413c3a8eace296f"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-11714.json",
+      "cve": "CVE-2025-11714",
+      "local_path": "input/csaf/cve-2025-11714.json",
+      "sha256": "a2f2c92a6cc20acbaee692574fa222b14fe8ec3d84598d511aacacf81b8baa5c"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38663.json",
+      "cve": "CVE-2025-38663",
+      "local_path": "input/csaf/cve-2025-38663.json",
+      "sha256": "3e42737f463ff5a352997943a59af0bdab338277586b45620e1be7dba8faa532"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38609.json",
+      "cve": "CVE-2025-38609",
+      "local_path": "input/csaf/cve-2025-38609.json",
+      "sha256": "850a87f29bf11c46f934d6c6b7d31037330cd565adb7d15e3853ddd621078ca3"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38360.json",
+      "cve": "CVE-2025-38360",
+      "local_path": "input/csaf/cve-2025-38360.json",
+      "sha256": "15571c5f0db5b862e455964d584dde38f0f158203402fad1b8e03cb412a9ffc5"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38352.json",
+      "cve": "CVE-2025-38352",
+      "local_path": "input/csaf/cve-2025-38352.json",
+      "sha256": "6abc6d44a8c623ad73d1a7da1b8628361b5c17cc5c288b7002df8630cd96c3ae"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38583.json",
+      "cve": "CVE-2025-38583",
+      "local_path": "input/csaf/cve-2025-38583.json",
+      "sha256": "a0c57eff7ae1c670c67b958b5d37243c2fbf37cf02435e2038609c172dc6bd04"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2026-25637.json",
+      "cve": "CVE-2026-25637",
+      "local_path": "input/csaf/cve-2026-25637.json",
+      "sha256": "279fafea487082a5600bcb11952421d0bc4d1d5df150bcd8e0f9c56e3dcc1bb0"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2026-26066.json",
+      "cve": "CVE-2026-26066",
+      "local_path": "input/csaf/cve-2026-26066.json",
+      "sha256": "2ca06457787f166913c5e782688ca67a06d0d651ee71a4fe6c44c46cc431180d"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38550.json",
+      "cve": "CVE-2025-38550",
+      "local_path": "input/csaf/cve-2025-38550.json",
+      "sha256": "438620f2ff8426a6ed270b80123be534c5c00336c220c2c5690eaccd97c6ec88"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38572.json",
+      "cve": "CVE-2025-38572",
+      "local_path": "input/csaf/cve-2025-38572.json",
+      "sha256": "9f74cf8fffb3af725550a44eee2af88f11bdeab641c3ebfbc767f68bab6d08cf"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2026-26983.json",
+      "cve": "CVE-2026-26983",
+      "local_path": "input/csaf/cve-2026-26983.json",
+      "sha256": "247316c36d143edf50bd172f8a6b0de3a47fdebaf3d74e28efae3b10147bcc9d"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38634.json",
+      "cve": "CVE-2025-38634",
+      "local_path": "input/csaf/cve-2025-38634.json",
+      "sha256": "42b8799fae8e0988b0434e7b78f22211cc31d66b30bf1c823800759f038ff3e9"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38323.json",
+      "cve": "CVE-2025-38323",
+      "local_path": "input/csaf/cve-2025-38323.json",
+      "sha256": "88f3f43fc26e490c5d8b2e73647801ccd85f8679bd6c3c9c1f46d3675d6db641"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2026-25986.json",
+      "cve": "CVE-2026-25986",
+      "local_path": "input/csaf/cve-2026-25986.json",
+      "sha256": "c894d86f6be4146be7160e58d344decd352def17990336798ac00640009b6e68"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-11712.json",
+      "cve": "CVE-2025-11712",
+      "local_path": "input/csaf/cve-2025-11712.json",
+      "sha256": "b4fe2308cd13c9cd07d50578653ba2bd97499effe44a5f48b6cf452ea8f509c6"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38604.json",
+      "cve": "CVE-2025-38604",
+      "local_path": "input/csaf/cve-2025-38604.json",
+      "sha256": "98176ffa0bc2b9860f341d723e8ea845ec78090ed43880c1c8a5440f95753f4d"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2022-41723.json",
+      "cve": "CVE-2022-41723",
+      "local_path": "input/csaf/cve-2022-41723.json",
+      "sha256": "50ddc69ffde1985afda9c66857b8141bbf1f2fc7fede8ec17fe9e6bc36cc88c8"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38644.json",
+      "cve": "CVE-2025-38644",
+      "local_path": "input/csaf/cve-2025-38644.json",
+      "sha256": "b77ea7aa11ff5e314f124b004ee9b208646e5c17b3efe1a7e26adc1f29800b1d"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38650.json",
+      "cve": "CVE-2025-38650",
+      "local_path": "input/csaf/cve-2025-38650.json",
+      "sha256": "9f3be462071cb558c4bdc1720d8dfafde3b37f9665a427bb4b66b4b1f2b0bca2"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2026-25989.json",
+      "cve": "CVE-2026-25989",
+      "local_path": "input/csaf/cve-2026-25989.json",
+      "sha256": "53ecae04cf959b515ec87788998517b41606faf2323a50b2abbc055730244c96"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38610.json",
+      "cve": "CVE-2025-38610",
+      "local_path": "input/csaf/cve-2025-38610.json",
+      "sha256": "62fb8dadb234a8c59f00e547c77a39bdf37d690a16565ebb9b46122d5cede6ba"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38621.json",
+      "cve": "CVE-2025-38621",
+      "local_path": "input/csaf/cve-2025-38621.json",
+      "sha256": "ffb6cafc69bfae8cdd03134804931050392bc3728688c2f48114de90e55aa654"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38464.json",
+      "cve": "CVE-2025-38464",
+      "local_path": "input/csaf/cve-2025-38464.json",
+      "sha256": "151c8db321e861c2ff97fd0ae6bec56bf4fefe4eb354d85430001c06821976f7"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2023-6349.json",
+      "cve": "CVE-2023-6349",
+      "local_path": "input/csaf/cve-2023-6349.json",
+      "sha256": "1d3da351281a105c618cea1938f1aa488ae7608834610ee5585e395c3f6ad20d"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38075.json",
+      "cve": "CVE-2025-38075",
+      "local_path": "input/csaf/cve-2025-38075.json",
+      "sha256": "682eb2ef59bceed73c8ab58b7c755ec1aedee1cc634d1dab414acce4702dc236"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2026-25983.json",
+      "cve": "CVE-2026-25983",
+      "local_path": "input/csaf/cve-2026-25983.json",
+      "sha256": "5ea89e7e73228ae058c9c56b5c41185cf289806738aab747aac60a64d2c486ca"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38617.json",
+      "cve": "CVE-2025-38617",
+      "local_path": "input/csaf/cve-2025-38617.json",
+      "sha256": "8a198307851dfaf9b2f10c2c1c1b7cb2e82bd55250bdf1700289bc122993ea42"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-22870.json",
+      "cve": "CVE-2025-22870",
+      "local_path": "input/csaf/cve-2025-22870.json",
+      "sha256": "2c5dad0e764bf17b64780b88d2344d05b132e2018d3ff008bee9866f74d1d9b3"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2024-46780.json",
+      "cve": "CVE-2024-46780",
+      "local_path": "input/csaf/cve-2024-46780.json",
+      "sha256": "a7487106bb720153ea78b566392d714f34cbd512f668b4437882e379ef0e40f1"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2026-25985.json",
+      "cve": "CVE-2026-25985",
+      "local_path": "input/csaf/cve-2026-25985.json",
+      "sha256": "b795fdc202b616a621450486bad714795ed4215cd27fa0a992292fe0f9594e3b"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38630.json",
+      "cve": "CVE-2025-38630",
+      "local_path": "input/csaf/cve-2025-38630.json",
+      "sha256": "949283e846f5a5cea8d9a0ec27ec911a2d6867cabecc3f3228735329afba6fd0"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2024-35365.json",
+      "cve": "CVE-2024-35365",
+      "local_path": "input/csaf/cve-2024-35365.json",
+      "sha256": "0857b7895f2e56988c62c63618fe836751cecbfbe2b365b832ed8387a4c5e46c"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38618.json",
+      "cve": "CVE-2025-38618",
+      "local_path": "input/csaf/cve-2025-38618.json",
+      "sha256": "52d62f11e76e305a6aa247870a648ae8300a608a07739cf1072c3b8b20a9836d"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38665.json",
+      "cve": "CVE-2025-38665",
+      "local_path": "input/csaf/cve-2025-38665.json",
+      "sha256": "376d722a87ce1349a5d778f89234f8b98a419cfc0ad841815150bd0b9e7c29d2"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2026-27727.json",
+      "cve": "CVE-2026-27727",
+      "local_path": "input/csaf/cve-2026-27727.json",
+      "sha256": "d4a4f60059549e5450c1fbbe4851e90c66f796510ff863fb6aff1c798e25e7aa"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2026-25795.json",
+      "cve": "CVE-2026-25795",
+      "local_path": "input/csaf/cve-2026-25795.json",
+      "sha256": "54efd966668f992dcd25a0075f9a47b3cd27b6168e56ce91459c94f287726eb9"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-11713.json",
+      "cve": "CVE-2025-11713",
+      "local_path": "input/csaf/cve-2025-11713.json",
+      "sha256": "94704cf22712213d02b4655b66bd7e7a7047a5394fd07648b9ff4f3984444e38"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38538.json",
+      "cve": "CVE-2025-38538",
+      "local_path": "input/csaf/cve-2025-38538.json",
+      "sha256": "fd9faee7df41b88eaf8ad8ecac36423e3f4a344d45b3a4dc22a0bc2e74ad1e93"
+    },
+    {
+      "archive_member": "csaf-vex/cve-2025-38512.json",
+      "cve": "CVE-2025-38512",
+      "local_path": "input/csaf/cve-2025-38512.json",
+      "sha256": "d1178d9bf24d406486011259b50bd85a9ec894acd3735e442181b54e97f1187a"
+    }
+  ],
+  "source_snapshot": {
+    "csaf_archive": {
+      "retrieved": "2026-09-09T08:12:24Z",
+      "sha256": "34087145d329f648ab1b78b455be8423ba69fedf88100eb7377de76dc4da5260",
+      "url": "https://ftp.suse.com/pub/projects/security/csaf-vex.tar.bz2"
+    },
+    "ga_dvd": {
+      "filename": "openSUSE-Leap-15.6-DVD-x86_64-Build710.3-Media.iso",
+      "note": "Official GA ISO used only for offline dependency dry-run; image not redistributed",
+      "sha256": "a74d4072e639c75ca127df3d869c1e57bcc44a093a969550f348a3ead561fe4f"
+    },
+    "oval": {
+      "local_path": "input/oval/opensuse.leap.15.6.xml.gz",
+      "retrieved": "2026-10-08T17:43:06Z",
+      "sha256": "e4996dfd0000593507f89c025786c55bc01c8fee232552f9fbf2d33eb8180a67",
+      "url": "https://ftp.suse.com/pub/projects/security/oval/opensuse.leap.15.6.xml.gz"
+    },
+    "rpm_repository": {
+      "primary_local_path": "input/repository/primary.xml.gz",
+      "primary_sha256": "ac2d9610fdae504b795cd3e20cd2be6146d3ce4f857be67db2b92e3c32187fea",
+      "repomd_local_path": "input/repository/repomd.xml",
+      "repomd_path": "repodata/repomd.xml",
+      "repomd_sha256": "ca2653101b9afba6656aea529109ba0c0f1ca1a92aa8614e7c887fda5264c230",
+      "url": "https://mirrors.nju.edu.cn/opensuse/distribution/leap/15.6/repo/oss/"
+    }
+  }
+}

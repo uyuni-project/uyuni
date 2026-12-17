@@ -1,0 +1,38 @@
+uyuni-real120-ImageMagick-7.1.1.21-150600.1.11.x86_64.rpm	0	
+uyuni-real120-MozillaThunderbird-115.10.1-150200.8.157.1.x86_64.rpm	0	
+uyuni-real120-assimp-devel-5.3.1-bp156.2.3.x86_64.rpm	4	nothing provides 'glibc-devel' needed by the to be installed assimp-devel-5.3.1-bp156.2.3.x86_64
+uyuni-real120-cluster-md-kmp-azure-6.4.0-150600.6.3.x86_64.rpm	4	nothing provides 'dlm-kmp-azure = 6.4.0-150600.6.3' needed by the to be installed cluster-md-kmp-azure-6.4.0-150600.6.3.x86_64
+uyuni-real120-cluster-md-kmp-rt-6.4.0-150600.6.12.x86_64.rpm	4	nothing provides 'dlm-kmp-rt = 6.4.0-150600.6.12' needed by the to be installed cluster-md-kmp-rt-6.4.0-150600.6.12.x86_64
+uyuni-real120-corepack20-20.12.1-150600.1.11.x86_64.rpm	4	nothing provides 'nodejs-common >= 5.0' needed by the to be installed corepack20-20.12.1-150600.1.11.x86_64
+uyuni-real120-cosign-2.2.3-150400.3.17.1.x86_64.rpm	0	
+uyuni-real120-docker-24.0.7_ce-150000.198.2.x86_64.rpm	4	nothing provides 'catatonit' needed by the to be installed docker-24.0.7_ce-150000.198.2.x86_64
+uyuni-real120-ffmpeg-4-4.4-150600.11.1.x86_64.rpm	0	
+uyuni-real120-gdk-pixbuf-devel-2.42.10-150600.1.4.x86_64.rpm	4	nothing provides 'pkgconfig(libjpeg)' needed by the to be installed gdk-pixbuf-devel-2.42.10-150600.1.4.x86_64
+uyuni-real120-git-2.43.0-150600.1.10.x86_64.rpm	4	nothing provides 'git-core = 2.43.0' needed by the to be installed git-2.43.0-150600.1.10.x86_64
+uyuni-real120-glib2-devel-2.78.3-150600.2.2.x86_64.rpm	4	nothing provides 'glibc-devel' needed by the to be installed glib2-devel-2.78.3-150600.2.2.x86_64
+uyuni-real120-golang-github-boynux-squid_exporter-1.6-150000.1.9.1.x86_64.rpm	0	
+uyuni-real120-grafana-9.5.8-150200.3.53.2.x86_64.rpm	4	nothing provides 'group(grafana)' needed by the to be installed grafana-9.5.8-150200.3.53.2.x86_64
+uyuni-real120-gvim-9.1.0330-150500.20.12.1.x86_64.rpm	0	
+uyuni-real120-icu-65.1-150200.4.10.1.x86_64.rpm	0	
+uyuni-real120-java-11-openj9-11.0.9.0-bp156.3.56.x86_64.rpm	4	nothing provides 'java-11-openj9-headless = 11.0.9.0-bp156.3.56' needed by the to be installed java-11-openj9-11.0.9.0-bp156.3.56.x86_64
+uyuni-real120-java-11-openjdk-11.0.22.0-150000.3.110.1.x86_64.rpm	0	
+uyuni-real120-java-17-openjdk-17.0.10.0-150400.3.39.2.x86_64.rpm	4	nothing provides 'java-17-openjdk-headless = 17.0.10.0-150400.3.39.2' needed by the to be installed java-17-openjdk-17.0.10.0-150400.3.39.2.x86_64
+uyuni-real120-jetty-annotations-9.4.54-150200.3.25.1.noarch.rpm	4	nothing provides 'mvn(javax.annotation:javax.annotation-api)' needed by the to be installed jetty-annotations-9.4.54-150200.3.25.1.noarch
+uyuni-real120-kernel-default-base-6.4.0-150600.21.3.150600.10.77.x86_64.rpm	0	
+uyuni-real120-libQt6Concurrent6-6.6.3-150600.1.18.x86_64.rpm	4	nothing provides 'libQt6Core.so.6()(64bit)' needed by the to be installed libQt6Concurrent6-6.6.3-150600.1.18.x86_64
+uyuni-real120-libecpg6-16.2-150600.14.11.x86_64.rpm	0	
+uyuni-real120-libjavascriptcoregtk-6_0-1-2.42.5-150600.10.36.x86_64.rpm	0	
+uyuni-real120-libopenssl-3-devel-3.1.4-150600.3.6.x86_64.rpm	4	nothing provides 'pkgconfig(zlib)' needed by the to be installed libopenssl-3-devel-3.1.4-150600.3.6.x86_64
+uyuni-real120-libpng16-16-1.6.40-150600.1.3.x86_64.rpm	0	
+uyuni-real120-libpython3_6m1_0-3.6.15-150300.10.60.1.x86_64.rpm	0	
+uyuni-real120-libruby2_5-2_5-2.5.9-150000.4.29.1.x86_64.rpm	0	
+uyuni-real120-libsoup-3_0-0-3.4.4-150600.1.3.x86_64.rpm	0	
+uyuni-real120-libvpx-devel-1.11.0-150400.3.3.1.x86_64.rpm	0	
+uyuni-real120-libxml2-2-2.10.3-150500.5.14.1.x86_64.rpm	0	
+uyuni-real120-mybatis-3.5.6-150200.5.3.5.noarch.rpm	0	
+uyuni-real120-netty-4.1.108-150200.4.23.1.x86_64.rpm	4	nothing provides 'mvn(org.jctools:jctools-core)' needed by the to be installed netty-4.1.108-150200.4.23.1.x86_64
+uyuni-real120-perf-6.4.0.git19721.c2fa164e2b-150600.1.2.x86_64.rpm	4	nothing provides 'libopencsd_c_api.so.1()(64bit)' needed by the to be installed perf-6.4.0.git19721.c2fa164e2b-150600.1.2.x86_64
+uyuni-real120-php8-test-8.2.10-150600.1.76.x86_64.rpm	0	
+uyuni-real120-python312-doc-3.12.3-150600.1.6.x86_64.rpm	0	
+uyuni-real120-ruby2.5-rubygem-rack-2.0.8-150000.3.21.2.x86_64.rpm	0	
+uyuni-real120-xkbcomp-1.4.1-1.9.x86_64.rpm	0	

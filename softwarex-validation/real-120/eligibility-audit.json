@@ -1,0 +1,19 @@
+{
+  "combined_dry_run_exit_code": 0,
+  "combined_dry_run_new_packages": 458,
+  "combined_dry_run_note": "Solver succeeded; file-conflict check excluded 458 undownloaded dependency RPMs",
+  "counts": {
+    "dependency_dry_run_passed": 120,
+    "genuine_vulnerable_rpms": 120,
+    "oval_definitions": 120,
+    "package_level_oval_criteria": 120,
+    "parser_supported_vex_statuses": 120,
+    "real_csaf_vex_documents": 120,
+    "real_cves": 120,
+    "relevant_leap156_package_relationships": 120
+  },
+  "dry_run_evidence": "targets/dry-run-official-base.tsv",
+  "freeze_ready": true,
+  "rpm_manifest": "rpms/manifest.json",
+  "source_audit": "eligibility-source-audit.json"
+}

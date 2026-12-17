@@ -1,0 +1,14 @@
+{
+  "cves_with_relevant_oval_package_criteria": 890,
+  "cves_with_repository_vulnerable_rpm": 847,
+  "dependency_dry_run_verified_cases": 120,
+  "eligible_hash_order_skips": 0,
+  "oval_csaf_intersection_cves": 6430,
+  "parser_exact_eligible_cves": 159,
+  "replaced_from_provisional_sample": 99,
+  "selected_cves": 120,
+  "selected_packages": 19,
+  "selected_rpms": 19,
+  "source_parser_verified_cases": 120,
+  "target_states": 1
+}

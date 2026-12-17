@@ -1,0 +1,1211 @@
+{
+  "cases": [
+    {
+      "case_id": "R001",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38612",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R002",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38581",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R003",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38576",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R004",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38180",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R005",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38591",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R006",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38571",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R007",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2026-28420",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R008",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2023-44488",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R009",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38608",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R010",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2026-28422",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R011",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38513",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R012",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2026-25970",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R013",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38530",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R014",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2023-4515",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R015",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38632",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R016",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-11709",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R017",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2026-28419",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R018",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38529",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R019",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2026-25987",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R020",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38540",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R021",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2026-25988",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R022",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38588",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R023",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38184",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R024",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2026-25798",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R025",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38656",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R026",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2024-50115",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R027",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2023-50387",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R028",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2026-24485",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R029",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-27795",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R030",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38515",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R031",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38566",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R032",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38528",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R033",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38503",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R034",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2026-25965",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R035",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38251",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R036",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2024-58239",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R037",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2024-44987",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R038",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-53816",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R039",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2026-25969",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R040",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38535",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R041",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-24049",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R042",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38601",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R043",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38160",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R044",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38491",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R045",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38582",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R046",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2026-25897",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R047",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38510",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R048",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2024-26661",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R049",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-68183",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R050",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2026-26284",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R051",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38602",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R052",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2023-52924",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R053",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38531",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R054",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2024-46781",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R055",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38520",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R056",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38543",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R057",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38516",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R058",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-11710",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R059",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2024-35956",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R060",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2024-32462",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R061",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38555",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R062",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2023-4130",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R063",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38441",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R064",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-6140",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R065",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38459",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R066",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38439",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R067",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38500",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R068",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38553",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R069",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38377",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R070",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2024-47076",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R071",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-39857",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R072",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-11708",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R073",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2026-25968",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R074",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2024-46733",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R075",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2026-25971",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R076",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-53817",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R077",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2023-45288",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R078",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2023-40175",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R079",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38624",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R080",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2026-28418",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R081",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38635",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R082",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-11714",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R083",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38663",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R084",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38609",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R085",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38360",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R086",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38352",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R087",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38583",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R088",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2026-25637",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R089",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2026-26066",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R090",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38550",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R091",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38572",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R092",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2026-26983",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R093",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38634",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R094",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38323",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R095",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2026-25986",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R096",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-11712",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R097",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38604",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R098",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2022-41723",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R099",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38644",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R100",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38650",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R101",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2026-25989",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R102",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38610",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R103",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38621",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R104",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38464",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R105",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2023-6349",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R106",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38075",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R107",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2026-25983",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R108",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38617",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R109",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-22870",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R110",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2024-46780",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R111",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2026-25985",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R112",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38630",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R113",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2024-35365",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R114",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38618",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R115",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38665",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R116",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2026-27727",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R117",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2026-25795",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R118",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-11713",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R119",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38538",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    },
+    {
+      "case_id": "R120",
+      "csaf_document_checksum_valid": true,
+      "cve": "CVE-2025-38512",
+      "leap_package_relationship": true,
+      "package_oval_criterion": true,
+      "parser_error": null,
+      "parser_status_supported": true,
+      "real_leap_oval_definition": true
+    }
+  ],
+  "counts": {
+    "csaf_document_checksum_valid": 120,
+    "leap_package_relationship": 120,
+    "package_oval_criterion": 120,
+    "parser_status_supported": 120,
+    "real_leap_oval_definition": 120
+  }
+}

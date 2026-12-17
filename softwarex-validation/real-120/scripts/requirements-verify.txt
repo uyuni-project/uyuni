@@ -1,0 +1,2 @@
+packageurl-python==0.17.6
+psycopg2-binary==2.9.13

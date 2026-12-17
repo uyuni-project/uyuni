@@ -1,0 +1,13 @@
+{
+  "execution_date_utc": "2026-12-17",
+  "target_image": "uyuni-eval-leap156-ga:build710.3-complete",
+  "repository": "http://mirrors.nju.edu.cn/opensuse/distribution/leap/15.6/repo/oss/",
+  "selected_rpm_count": 19,
+  "exit_code": 0,
+  "proposed_new_packages": 458,
+  "proposed_download_mib": 754.9,
+  "proposed_installed_space_gib": 4.7,
+  "file_conflict_check_limit": "458 dependency RPMs were not downloaded, so Zypper excluded them from file-conflict checking",
+  "command": "zypper --non-interactive --no-gpg-checks install --dry-run --oldpackage --no-recommends $(cat /cache/uyuni-real120-parser-qualified-list)",
+  "scanner_executed": false
+}

@@ -1,0 +1,12 @@
+uyuni-real120-7zip-23.01-lp156.1.4.x86_64.rpm	0	
+uyuni-real120-GraphicsMagick-1.3.42-150600.1.10.x86_64.rpm	4	nothing provides 'libGraphicsMagick-Q16.so.3()(64bit)' needed by the to be installed GraphicsMagick-1.3.42-150600.1.10.x86_64
+uyuni-real120-ImageMagick-7.1.1.21-150600.1.11.x86_64.rpm	0	
+uyuni-real120-MozillaThunderbird-115.10.1-150200.8.157.1.x86_64.rpm	0	
+uyuni-real120-azure-cli-2.36.0-150200.9.3.2.noarch.rpm	4	nothing provides 'python3-distro' needed by the to be installed azure-cli-2.36.0-150200.9.3.2.noarch
+uyuni-real120-cluster-md-kmp-default-6.4.0-150600.21.3.x86_64.rpm	4	nothing provides 'dlm-kmp-default = 6.4.0-150600.21.3' needed by the to be installed cluster-md-kmp-default-6.4.0-150600.21.3.x86_64
+uyuni-real120-docker-24.0.7_ce-150000.198.2.x86_64.rpm	4	nothing provides 'catatonit' needed by the to be installed docker-24.0.7_ce-150000.198.2.x86_64
+uyuni-real120-gvim-9.1.0330-150500.20.12.1.x86_64.rpm	0	
+uyuni-real120-kernel-source-6.4.0-150600.21.2.noarch.rpm	4	nothing provides 'kernel-devel = 6.4.0-150600.21' needed by the to be installed kernel-source-6.4.0-150600.21.2.noarch
+uyuni-real120-libvpx-devel-1.11.0-150400.3.3.1.x86_64.rpm	0	
+uyuni-real120-ruby2.5-rubygem-rack-2.0.8-150000.3.21.2.x86_64.rpm	0	
+uyuni-real120-unbound-1.6.8-150600.21.6.x86_64.rpm	4	nothing provides 'libunbound.so.2()(64bit)' needed by the to be installed unbound-1.6.8-150600.21.6.x86_64
