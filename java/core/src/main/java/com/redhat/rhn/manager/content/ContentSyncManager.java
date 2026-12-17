@@ -2924,4 +2924,69 @@ public class ContentSyncManager {
                 timeoutSeconds);
 
     }
+
+    /**
+     * Trigger a synchronization of Products
+     *
+     * @return a boolean flag of the success/failed result
+     */
+    public boolean doSynchronizeProducts() {
+        try {
+            updateSUSEProducts(getProducts());
+            return true;
+        }
+        catch (Exception e) {
+            LOG.fatal(e.getMessage(), e);
+            return false;
+        }
+    }
+
+    /**
+     * Trigger a synchronization of Channel Families
+     *
+     * @return a boolean flag of the success/failed result
+     */
+    public boolean doSynchronizeChannelFamilies() {
+        try {
+            updateChannelFamilies(readChannelFamilies());
+            return true;
+        }
+        catch (Exception e) {
+            LOG.fatal(e.getMessage(), e);
+            return false;
+        }
+    }
+
+    /**
+     * Trigger a synchronization of Repositories
+     *
+     * @return a boolean flag of the success/failed result
+     */
+    public boolean doSynchronizeRepositories() {
+        try {
+            updateRepositories(null);
+            return true;
+        }
+        catch (Exception e) {
+            LOG.fatal(e.getMessage(), e);
+            return false;
+        }
+    }
+
+    /**
+     * Trigger a synchronization of Subscriptions
+     *
+     * @return a boolean flag of the success/failed result
+     */
+    public boolean doSynchronizeSubscriptions() {
+        try {
+            updateSubscriptions();
+            return true;
+        }
+        catch (Exception e) {
+            LOG.fatal(e.getMessage(), e);
+            return false;
+        }
+    }
+
 }
