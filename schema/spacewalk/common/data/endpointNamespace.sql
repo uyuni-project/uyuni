@@ -9771,16 +9771,11 @@ INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
         '/manager/api/audit/scap/policy/:id/scan-history'
       );
 
--- SCAP Management - WRITE
+-- SCAP Management - WRITE (tailoring files and policies; these are org-scoped)
 INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
     WHERE ns.namespace = 'audit.scap.management' AND ns.access_mode = 'W'
       AND ep.endpoint IN (
-        '/manager/audit/scap/content/create',
-        '/manager/audit/scap/content/edit/:id',
-        '/manager/api/audit/scap/content/create',
-        '/manager/api/audit/scap/content/update',
-        '/manager/api/audit/scap/content/delete',
         '/manager/audit/scap/tailoring-file/create',
         '/manager/audit/scap/tailoring-file/edit/:id',
         '/manager/api/audit/scap/tailoring-file/create',
@@ -9791,6 +9786,19 @@ INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
         '/manager/api/audit/scap/policy/create',
         '/manager/api/audit/scap/policy/update',
         '/manager/api/audit/scap/policy/delete'
+      );
+
+-- SCAP Content - WRITE (shared across orgs; uyuni admin only, not granted to any
+-- access group below)
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'audit.scap.content' AND ns.access_mode = 'W'
+      AND ep.endpoint IN (
+        '/manager/audit/scap/content/create',
+        '/manager/audit/scap/content/edit/:id',
+        '/manager/api/audit/scap/content/create',
+        '/manager/api/audit/scap/content/update',
+        '/manager/api/audit/scap/content/delete'
       );
 
 -- SCAP Execution - READ

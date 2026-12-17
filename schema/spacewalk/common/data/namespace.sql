@@ -3142,6 +3142,7 @@ INSERT INTO access.namespace (namespace, access_mode, description) VALUES
     ('api.system.scap.schedule_xccdf_scan_with_policy', 'W', 'Schedule SCAP scan using a policy'),
     ('api.system.scap.schedule_xccdf_scan_custom', 'W', 'Schedule SCAP scan with custom parameters'),
     ('audit.scap.management', 'R', 'View SCAP content, tailoring files, and policies'),
-    ('audit.scap.management', 'W', 'Create, edit, or delete SCAP content, tailoring files, and policies'),
+    ('audit.scap.management', 'W', 'Create, edit, or delete SCAP tailoring files and policies'),
+    ('audit.scap.content', 'W', 'Create, edit, or delete shared SCAP content (uyuni admin only)'),
     ('audit.scap.execution', 'R', 'View SCAP scan results and remediation scripts'),
     ('audit.scap.execution', 'W', 'Schedule SCAP scans and apply remediations');
