@@ -11,9 +11,6 @@
 # * if there is no proxy ($proxy is nil)
 # * if there is no private network ($private_net is nil)
 # * if there is no PXE boot minion ($pxeboot_mac is nil)
-#
-# This bug prevents using mgr-bootstrap command:
-#  https://bugzilla.suse.com/show_bug.cgi?id=1220864
 
 @containerized_server
 @skip_if_github_validation
