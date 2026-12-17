@@ -1,0 +1,2396 @@
+{
+  "defined_at_utc": "2026-12-17T12:27:27.025409+00:00",
+  "system_id": 1000010002,
+  "system_profile": "leap156-eval",
+  "cpe": "cpe:/o:opensuse:leap:15.6",
+  "installed_package": "curl",
+  "installed_evr": "8.14.1-150600.4.40.1",
+  "categories": {
+    "A": "Single statement about the installed package",
+    "B": "Single statement for a package that is not installed",
+    "C": "Single statement for another platform",
+    "D": "Installed-package statement plus a statement for a package that is not installed",
+    "E": "Installed-package statement plus a statement for another platform",
+    "F": "Installed-package statement plus both non-applicable statements",
+    "G": "Ambiguous remediation (two different fix versions)",
+    "H": "Same fix version listed twice"
+  },
+  "cases": {
+    "X001": {
+      "cve": "CVE-2099-1001",
+      "category": "A",
+      "description": "known_affected curl, no fix",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X002": {
+      "cve": "CVE-2099-1002",
+      "category": "A",
+      "description": "known_affected curl, older version",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.0-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X003": {
+      "cve": "CVE-2099-1003",
+      "category": "A",
+      "description": "known_affected curl, older release",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.1-150600.4.39.1"
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X004": {
+      "cve": "CVE-2099-1004",
+      "category": "A",
+      "description": "known_affected curl, equal",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.1-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X005": {
+      "cve": "CVE-2099-1005",
+      "category": "A",
+      "description": "known_affected curl, newer release",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.1-150600.4.41.1"
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X006": {
+      "cve": "CVE-2099-1006",
+      "category": "A",
+      "description": "known_affected curl, newer version",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.2-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X007": {
+      "cve": "CVE-2099-1007",
+      "category": "A",
+      "description": "fixed curl, no fix",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X008": {
+      "cve": "CVE-2099-1008",
+      "category": "A",
+      "description": "fixed curl, older version",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.0-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X009": {
+      "cve": "CVE-2099-1009",
+      "category": "A",
+      "description": "fixed curl, older release",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.1-150600.4.39.1"
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X010": {
+      "cve": "CVE-2099-1010",
+      "category": "A",
+      "description": "fixed curl, equal",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.1-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X011": {
+      "cve": "CVE-2099-1011",
+      "category": "A",
+      "description": "fixed curl, newer release",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.1-150600.4.41.1"
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X012": {
+      "cve": "CVE-2099-1012",
+      "category": "A",
+      "description": "fixed curl, newer version",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.2-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X013": {
+      "cve": "CVE-2099-1013",
+      "category": "A",
+      "description": "known_not_affected curl",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "status_only": false
+    },
+    "X014": {
+      "cve": "CVE-2099-1014",
+      "category": "A",
+      "description": "known_not_affected curl, vendor fix listed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "status_only": false
+    },
+    "X015": {
+      "cve": "CVE-2099-1015",
+      "category": "A",
+      "description": "under_investigation curl",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "UNDER_INVESTIGATION",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X016": {
+      "cve": "CVE-2099-1016",
+      "category": "A",
+      "description": "under_investigation curl, vendor fix listed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "UNDER_INVESTIGATION",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X017": {
+      "cve": "CVE-2099-1017",
+      "category": "B",
+      "description": "known_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "status_only": true
+    },
+    "X018": {
+      "cve": "CVE-2099-1018",
+      "category": "B",
+      "description": "known_affected for a package not installed, vendor fix listed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.2-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "status_only": true
+    },
+    "X019": {
+      "cve": "CVE-2099-1019",
+      "category": "B",
+      "description": "fixed for a package not installed, vendor fix listed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "PATCHED",
+          "fix": "8.14.2-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "status_only": true
+    },
+    "X020": {
+      "cve": "CVE-2099-1020",
+      "category": "B",
+      "description": "fixed for a package not installed, vendor fix listed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "PATCHED",
+          "fix": "8.14.0-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "status_only": true
+    },
+    "X021": {
+      "cve": "CVE-2099-1021",
+      "category": "B",
+      "description": "known_not_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "status_only": true
+    },
+    "X022": {
+      "cve": "CVE-2099-1022",
+      "category": "B",
+      "description": "under_investigation for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "UNDER_INVESTIGATION",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "status_only": true
+    },
+    "X023": {
+      "cve": "CVE-2099-1023",
+      "category": "C",
+      "description": "known_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "status_only": true
+    },
+    "X024": {
+      "cve": "CVE-2099-1024",
+      "category": "C",
+      "description": "known_affected for curl on another platform, vendor fix listed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.2-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "status_only": true
+    },
+    "X025": {
+      "cve": "CVE-2099-1025",
+      "category": "C",
+      "description": "fixed for curl on another platform, vendor fix listed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.2-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "status_only": true
+    },
+    "X026": {
+      "cve": "CVE-2099-1026",
+      "category": "C",
+      "description": "fixed for curl on another platform, vendor fix listed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.0-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "status_only": true
+    },
+    "X027": {
+      "cve": "CVE-2099-1027",
+      "category": "C",
+      "description": "known_not_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "status_only": true
+    },
+    "X028": {
+      "cve": "CVE-2099-1028",
+      "category": "C",
+      "description": "under_investigation for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "UNDER_INVESTIGATION",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "status_only": true
+    },
+    "X029": {
+      "cve": "CVE-2099-1029",
+      "category": "D",
+      "description": "known_affected curl, no fix + known_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X030": {
+      "cve": "CVE-2099-1030",
+      "category": "D",
+      "description": "known_affected curl, no fix + known_not_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X031": {
+      "cve": "CVE-2099-1031",
+      "category": "D",
+      "description": "known_affected curl, older version + known_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.0-150600.4.40.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X032": {
+      "cve": "CVE-2099-1032",
+      "category": "D",
+      "description": "known_affected curl, older version + known_not_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.0-150600.4.40.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X033": {
+      "cve": "CVE-2099-1033",
+      "category": "D",
+      "description": "known_affected curl, older release + known_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.1-150600.4.39.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X034": {
+      "cve": "CVE-2099-1034",
+      "category": "D",
+      "description": "known_affected curl, older release + known_not_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.1-150600.4.39.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X035": {
+      "cve": "CVE-2099-1035",
+      "category": "D",
+      "description": "known_affected curl, equal + known_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.1-150600.4.40.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X036": {
+      "cve": "CVE-2099-1036",
+      "category": "D",
+      "description": "known_affected curl, equal + known_not_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.1-150600.4.40.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X037": {
+      "cve": "CVE-2099-1037",
+      "category": "D",
+      "description": "known_affected curl, newer release + known_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.1-150600.4.41.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X038": {
+      "cve": "CVE-2099-1038",
+      "category": "D",
+      "description": "known_affected curl, newer release + known_not_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.1-150600.4.41.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X039": {
+      "cve": "CVE-2099-1039",
+      "category": "D",
+      "description": "known_affected curl, newer version + known_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.2-150600.4.40.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X040": {
+      "cve": "CVE-2099-1040",
+      "category": "D",
+      "description": "known_affected curl, newer version + known_not_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.2-150600.4.40.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X041": {
+      "cve": "CVE-2099-1041",
+      "category": "D",
+      "description": "fixed curl, no fix + known_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X042": {
+      "cve": "CVE-2099-1042",
+      "category": "D",
+      "description": "fixed curl, no fix + known_not_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X043": {
+      "cve": "CVE-2099-1043",
+      "category": "D",
+      "description": "fixed curl, older version + known_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.0-150600.4.40.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X044": {
+      "cve": "CVE-2099-1044",
+      "category": "D",
+      "description": "fixed curl, older version + known_not_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.0-150600.4.40.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X045": {
+      "cve": "CVE-2099-1045",
+      "category": "D",
+      "description": "fixed curl, older release + known_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.1-150600.4.39.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X046": {
+      "cve": "CVE-2099-1046",
+      "category": "D",
+      "description": "fixed curl, older release + known_not_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.1-150600.4.39.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X047": {
+      "cve": "CVE-2099-1047",
+      "category": "D",
+      "description": "fixed curl, equal + known_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.1-150600.4.40.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X048": {
+      "cve": "CVE-2099-1048",
+      "category": "D",
+      "description": "fixed curl, equal + known_not_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.1-150600.4.40.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X049": {
+      "cve": "CVE-2099-1049",
+      "category": "D",
+      "description": "fixed curl, newer release + known_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.1-150600.4.41.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X050": {
+      "cve": "CVE-2099-1050",
+      "category": "D",
+      "description": "fixed curl, newer release + known_not_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.1-150600.4.41.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X051": {
+      "cve": "CVE-2099-1051",
+      "category": "D",
+      "description": "fixed curl, newer version + known_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.2-150600.4.40.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X052": {
+      "cve": "CVE-2099-1052",
+      "category": "D",
+      "description": "fixed curl, newer version + known_not_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.2-150600.4.40.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X053": {
+      "cve": "CVE-2099-1053",
+      "category": "D",
+      "description": "known_not_affected curl + known_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "status_only": false
+    },
+    "X054": {
+      "cve": "CVE-2099-1054",
+      "category": "D",
+      "description": "known_not_affected curl + known_not_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "status_only": false
+    },
+    "X055": {
+      "cve": "CVE-2099-1055",
+      "category": "D",
+      "description": "known_not_affected curl, vendor fix listed + known_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "status_only": false
+    },
+    "X056": {
+      "cve": "CVE-2099-1056",
+      "category": "D",
+      "description": "known_not_affected curl, vendor fix listed + known_not_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "status_only": false
+    },
+    "X057": {
+      "cve": "CVE-2099-1057",
+      "category": "D",
+      "description": "under_investigation curl + known_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "UNDER_INVESTIGATION",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X058": {
+      "cve": "CVE-2099-1058",
+      "category": "D",
+      "description": "under_investigation curl + known_not_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "UNDER_INVESTIGATION",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X059": {
+      "cve": "CVE-2099-1059",
+      "category": "D",
+      "description": "under_investigation curl, vendor fix listed + known_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "UNDER_INVESTIGATION",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X060": {
+      "cve": "CVE-2099-1060",
+      "category": "D",
+      "description": "under_investigation curl, vendor fix listed + known_not_affected for a package not installed",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "UNDER_INVESTIGATION",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X061": {
+      "cve": "CVE-2099-1061",
+      "category": "E",
+      "description": "known_affected curl, no fix + known_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X062": {
+      "cve": "CVE-2099-1062",
+      "category": "E",
+      "description": "known_affected curl, no fix + known_not_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X063": {
+      "cve": "CVE-2099-1063",
+      "category": "E",
+      "description": "known_affected curl, older version + known_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.0-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X064": {
+      "cve": "CVE-2099-1064",
+      "category": "E",
+      "description": "known_affected curl, older version + known_not_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.0-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X065": {
+      "cve": "CVE-2099-1065",
+      "category": "E",
+      "description": "known_affected curl, older release + known_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.1-150600.4.39.1"
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X066": {
+      "cve": "CVE-2099-1066",
+      "category": "E",
+      "description": "known_affected curl, older release + known_not_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.1-150600.4.39.1"
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X067": {
+      "cve": "CVE-2099-1067",
+      "category": "E",
+      "description": "known_affected curl, equal + known_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.1-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X068": {
+      "cve": "CVE-2099-1068",
+      "category": "E",
+      "description": "known_affected curl, equal + known_not_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.1-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X069": {
+      "cve": "CVE-2099-1069",
+      "category": "E",
+      "description": "known_affected curl, newer release + known_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.1-150600.4.41.1"
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X070": {
+      "cve": "CVE-2099-1070",
+      "category": "E",
+      "description": "known_affected curl, newer release + known_not_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.1-150600.4.41.1"
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X071": {
+      "cve": "CVE-2099-1071",
+      "category": "E",
+      "description": "known_affected curl, newer version + known_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.2-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X072": {
+      "cve": "CVE-2099-1072",
+      "category": "E",
+      "description": "known_affected curl, newer version + known_not_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.2-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X073": {
+      "cve": "CVE-2099-1073",
+      "category": "E",
+      "description": "fixed curl, no fix + known_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X074": {
+      "cve": "CVE-2099-1074",
+      "category": "E",
+      "description": "fixed curl, no fix + known_not_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X075": {
+      "cve": "CVE-2099-1075",
+      "category": "E",
+      "description": "fixed curl, older version + known_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.0-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X076": {
+      "cve": "CVE-2099-1076",
+      "category": "E",
+      "description": "fixed curl, older version + known_not_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.0-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X077": {
+      "cve": "CVE-2099-1077",
+      "category": "E",
+      "description": "fixed curl, older release + known_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.1-150600.4.39.1"
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X078": {
+      "cve": "CVE-2099-1078",
+      "category": "E",
+      "description": "fixed curl, older release + known_not_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.1-150600.4.39.1"
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X079": {
+      "cve": "CVE-2099-1079",
+      "category": "E",
+      "description": "fixed curl, equal + known_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.1-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X080": {
+      "cve": "CVE-2099-1080",
+      "category": "E",
+      "description": "fixed curl, equal + known_not_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.1-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X081": {
+      "cve": "CVE-2099-1081",
+      "category": "E",
+      "description": "fixed curl, newer release + known_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.1-150600.4.41.1"
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X082": {
+      "cve": "CVE-2099-1082",
+      "category": "E",
+      "description": "fixed curl, newer release + known_not_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.1-150600.4.41.1"
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X083": {
+      "cve": "CVE-2099-1083",
+      "category": "E",
+      "description": "fixed curl, newer version + known_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.2-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X084": {
+      "cve": "CVE-2099-1084",
+      "category": "E",
+      "description": "fixed curl, newer version + known_not_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.2-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X085": {
+      "cve": "CVE-2099-1085",
+      "category": "E",
+      "description": "known_not_affected curl + known_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "status_only": false
+    },
+    "X086": {
+      "cve": "CVE-2099-1086",
+      "category": "E",
+      "description": "known_not_affected curl + known_not_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "status_only": false
+    },
+    "X087": {
+      "cve": "CVE-2099-1087",
+      "category": "E",
+      "description": "known_not_affected curl, vendor fix listed + known_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "status_only": false
+    },
+    "X088": {
+      "cve": "CVE-2099-1088",
+      "category": "E",
+      "description": "known_not_affected curl, vendor fix listed + known_not_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "status_only": false
+    },
+    "X089": {
+      "cve": "CVE-2099-1089",
+      "category": "E",
+      "description": "under_investigation curl + known_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "UNDER_INVESTIGATION",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X090": {
+      "cve": "CVE-2099-1090",
+      "category": "E",
+      "description": "under_investigation curl + known_not_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "UNDER_INVESTIGATION",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X091": {
+      "cve": "CVE-2099-1091",
+      "category": "E",
+      "description": "under_investigation curl, vendor fix listed + known_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "UNDER_INVESTIGATION",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X092": {
+      "cve": "CVE-2099-1092",
+      "category": "E",
+      "description": "under_investigation curl, vendor fix listed + known_not_affected for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "UNDER_INVESTIGATION",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X093": {
+      "cve": "CVE-2099-1093",
+      "category": "F",
+      "description": "known_affected curl, no fix + known_affected for a package not installed and for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X094": {
+      "cve": "CVE-2099-1094",
+      "category": "F",
+      "description": "known_affected curl, older version + known_affected for a package not installed and for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.0-150600.4.40.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X095": {
+      "cve": "CVE-2099-1095",
+      "category": "F",
+      "description": "known_affected curl, older release + known_affected for a package not installed and for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.1-150600.4.39.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X096": {
+      "cve": "CVE-2099-1096",
+      "category": "F",
+      "description": "known_affected curl, equal + known_affected for a package not installed and for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.1-150600.4.40.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X097": {
+      "cve": "CVE-2099-1097",
+      "category": "F",
+      "description": "known_affected curl, newer release + known_affected for a package not installed and for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.1-150600.4.41.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X098": {
+      "cve": "CVE-2099-1098",
+      "category": "F",
+      "description": "known_affected curl, newer version + known_affected for a package not installed and for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.2-150600.4.40.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X099": {
+      "cve": "CVE-2099-1099",
+      "category": "F",
+      "description": "fixed curl, no fix + known_affected for a package not installed and for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X100": {
+      "cve": "CVE-2099-1100",
+      "category": "F",
+      "description": "fixed curl, older version + known_affected for a package not installed and for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.0-150600.4.40.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X101": {
+      "cve": "CVE-2099-1101",
+      "category": "F",
+      "description": "fixed curl, older release + known_affected for a package not installed and for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.1-150600.4.39.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X102": {
+      "cve": "CVE-2099-1102",
+      "category": "F",
+      "description": "fixed curl, equal + known_affected for a package not installed and for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.1-150600.4.40.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X103": {
+      "cve": "CVE-2099-1103",
+      "category": "F",
+      "description": "fixed curl, newer release + known_affected for a package not installed and for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.1-150600.4.41.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X104": {
+      "cve": "CVE-2099-1104",
+      "category": "F",
+      "description": "fixed curl, newer version + known_affected for a package not installed and for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.2-150600.4.40.1"
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X105": {
+      "cve": "CVE-2099-1105",
+      "category": "F",
+      "description": "known_not_affected curl + known_affected for a package not installed and for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "status_only": false
+    },
+    "X106": {
+      "cve": "CVE-2099-1106",
+      "category": "F",
+      "description": "known_not_affected curl, vendor fix listed + known_affected for a package not installed and for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "status_only": false
+    },
+    "X107": {
+      "cve": "CVE-2099-1107",
+      "category": "F",
+      "description": "under_investigation curl + known_affected for a package not installed and for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "UNDER_INVESTIGATION",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X108": {
+      "cve": "CVE-2099-1108",
+      "category": "F",
+      "description": "under_investigation curl, vendor fix listed + known_affected for a package not installed and for curl on another platform",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "UNDER_INVESTIGATION",
+          "fix": null
+        },
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "uyuni-vex-ext-absent",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X109": {
+      "cve": "CVE-2099-1109",
+      "category": "G",
+      "description": "known_affected curl with two different vendor fixes",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X110": {
+      "cve": "CVE-2099-1110",
+      "category": "G",
+      "description": "known_affected curl with two different vendor fixes",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X111": {
+      "cve": "CVE-2099-1111",
+      "category": "G",
+      "description": "known_affected curl with two different vendor fixes",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X112": {
+      "cve": "CVE-2099-1112",
+      "category": "G",
+      "description": "fixed curl with two different vendor fixes",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X113": {
+      "cve": "CVE-2099-1113",
+      "category": "G",
+      "description": "fixed curl with two different vendor fixes",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X114": {
+      "cve": "CVE-2099-1114",
+      "category": "G",
+      "description": "fixed curl with two different vendor fixes",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X115": {
+      "cve": "CVE-2099-1115",
+      "category": "G",
+      "description": "known_not_affected curl with two different vendor fixes",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "status_only": false
+    },
+    "X116": {
+      "cve": "CVE-2099-1116",
+      "category": "G",
+      "description": "under_investigation curl with two different vendor fixes",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "UNDER_INVESTIGATION",
+          "fix": null
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X117": {
+      "cve": "CVE-2099-1117",
+      "category": "H",
+      "description": "known_affected curl with the same vendor fix listed twice",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.1-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X118": {
+      "cve": "CVE-2099-1118",
+      "category": "H",
+      "description": "known_affected curl with the same vendor fix listed twice",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "AFFECTED",
+          "fix": "8.14.0-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    },
+    "X119": {
+      "cve": "CVE-2099-1119",
+      "category": "H",
+      "description": "fixed curl with the same vendor fix listed twice",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.2-150600.4.40.1"
+        }
+      ],
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "status_only": false
+    },
+    "X120": {
+      "cve": "CVE-2099-1120",
+      "category": "H",
+      "description": "fixed curl with the same vendor fix listed twice",
+      "expected_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "curl",
+          "vex_status": "PATCHED",
+          "fix": "8.14.1-150600.4.39.1"
+        }
+      ],
+      "expected_xmlrpc_status": "PATCHED",
+      "status_only": false
+    }
+  }
+}

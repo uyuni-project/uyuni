@@ -1,0 +1,71 @@
+{
+  "document": {
+    "category": "csaf_vex",
+    "csaf_version": "2.0",
+    "title": "Uyuni-VEX extended functional validation X028",
+    "publisher": {
+      "category": "vendor",
+      "name": "Uyuni-VEX test fixture",
+      "namespace": "https://example.invalid/uyuni-vex"
+    },
+    "tracking": {
+      "id": "UYUNI-VEX-TEST-CVE-2099-1028",
+      "status": "final",
+      "version": "1",
+      "initial_release_date": "2026-12-17T00:00:00Z",
+      "current_release_date": "2026-12-17T00:00:00Z",
+      "revision_history": [
+        {
+          "number": "1",
+          "date": "2026-12-17T00:00:00Z",
+          "summary": "Initial controlled fixture"
+        }
+      ]
+    }
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "category": "vendor",
+        "name": "Example",
+        "branches": [
+          {
+            "category": "product_name",
+            "name": "Test Leap 15.5",
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "15.5",
+                "product": {
+                  "name": "Test Leap 15.5",
+                  "product_id": "Test Leap 15.5",
+                  "product_identification_helper": {
+                    "cpe": "cpe:/o:opensuse:leap:15.5"
+                  }
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "curl 8.14.1-150600.4.40.1",
+                "product": {
+                  "name": "curl 8.14.1-150600.4.40.1",
+                  "product_id": "Test Leap 15.5:curl-8.14.1-150600.4.40.1"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-2099-1028",
+      "product_status": {
+        "under_investigation": [
+          "Test Leap 15.5:curl-8.14.1-150600.4.40.1"
+        ]
+      }
+    }
+  ]
+}
