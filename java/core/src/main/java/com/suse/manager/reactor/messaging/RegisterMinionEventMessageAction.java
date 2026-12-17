@@ -57,7 +57,6 @@ import com.suse.manager.attestation.AttestationManager;
 import com.suse.manager.model.attestation.ServerCoCoAttestationConfig;
 import com.suse.manager.reactor.utils.ValueMap;
 import com.suse.manager.utils.SaltUtils;
-import com.suse.manager.webui.controllers.StatesAPI;
 import com.suse.manager.webui.services.SaltActionChainGeneratorService;
 import com.suse.manager.webui.services.SaltStateGeneratorService;
 import com.suse.manager.webui.services.iface.SaltApi;
@@ -456,7 +455,7 @@ public class RegisterMinionEventMessageAction implements MessageAction {
             SaltStateGeneratorService.INSTANCE.removeConfigChannelAssignments(registeredMinion);
             SaltActionChainGeneratorService.INSTANCE.removeActionChainSLSFilesForMinion(
                     registeredMinion.getMachineId(), Optional.empty());
-            StatesAPI.removePackageState(registeredMinion.getMachineId());
+            SaltStateGeneratorService.INSTANCE.removePackageState(registeredMinion.getMachineId());
 
             registeredMinion.setMachineId(machineId);
             registeredMinion.setDigitalServerId(machineId);
@@ -470,7 +469,7 @@ public class RegisterMinionEventMessageAction implements MessageAction {
                         return rev;
                     });
             SaltStateGeneratorService.INSTANCE.generateConfigState(serverRev);
-            StatesAPI.generateServerPackageState(registeredMinion);
+            SaltStateGeneratorService.INSTANCE.generateServerPackageState(registeredMinion);
 
             SystemManager.addHistoryEvent(registeredMinion, "Minion migrated", "The machine-id of Minion '" +
                     minionId + "' has been updated from '" + oldMachineId + "' to '" + machineId + "'");

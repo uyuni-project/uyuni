@@ -51,18 +51,26 @@ import com.redhat.rhn.domain.server.Pillar;
 import com.redhat.rhn.domain.server.ServerGroup;
 import com.redhat.rhn.domain.server.ServerGroupFactory;
 import com.redhat.rhn.domain.state.OrgStateRevision;
+import com.redhat.rhn.domain.state.PackageState;
+import com.redhat.rhn.domain.state.PackageStates;
 import com.redhat.rhn.domain.state.ServerGroupStateRevision;
 import com.redhat.rhn.domain.state.ServerStateRevision;
 import com.redhat.rhn.domain.state.StateFactory;
 import com.redhat.rhn.domain.state.StateRevision;
+import com.redhat.rhn.domain.state.VersionConstraints;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.manager.recurringactions.RecurringActionManager;
 
+import com.suse.manager.reactor.messaging.ApplyStatesEventMessage;
 import com.suse.manager.saltboot.SaltbootException;
-import com.suse.manager.webui.controllers.StatesAPI;
 import com.suse.manager.webui.services.pillar.MinionPillarManager;
 import com.suse.manager.webui.utils.SaltConfigChannelState;
+import com.suse.manager.webui.utils.SaltInclude;
 import com.suse.manager.webui.utils.SaltPillar;
+import com.suse.manager.webui.utils.SaltPkgInstalled;
+import com.suse.manager.webui.utils.SaltPkgLatest;
+import com.suse.manager.webui.utils.SaltPkgRemoved;
+import com.suse.manager.webui.utils.SaltStateGenerator;
 import com.suse.manager.webui.utils.salt.custom.OSImageInspectSlsResult;
 
 import org.apache.commons.lang3.BooleanUtils;
@@ -78,6 +86,7 @@ import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -95,6 +104,14 @@ public enum SaltStateGeneratorService {
 
     /** Logger */
     private static final Logger LOG = LogManager.getLogger(SaltStateGeneratorService.class);
+
+    /** ID of the state that installs the SUSE Manager repo file in SUSE systems. */
+    private static final String ZYPPER_SUMA_CHANNEL_REPO_FILE
+            = "/etc/zypp/repos.d/susemanager:channels.repo";
+
+    /** ID of the state that installs the SUSE Manager repo file in Red Hat systems. */
+    private static final String YUM_SUMA_CHANNEL_REPO_FILE
+            = "/etc/yum.repos.d/susemanager:channels.repo";
 
     private Path suseManagerStatesFilesRoot;
     private boolean skipSetOwner = false;
@@ -557,7 +574,7 @@ public enum SaltStateGeneratorService {
      */
     public void removeServer(MinionServer minion) {
         MinionPillarManager.INSTANCE.removePillar(minion);
-        StatesAPI.removePackageState(minion.getMachineId());
+        removePackageState(minion.getMachineId());
         removeRecurringStateFiles(minion);
         removeConfigChannelAssignmentsByMachineId(minion.getMachineId());
         removeActionChains(minion.getMachineId());
@@ -629,7 +646,7 @@ public enum SaltStateGeneratorService {
         // refresh pillar, config and package states
         MinionPillarManager.INSTANCE.generatePillar(minion);
         generateConfigState(newStateRev);
-        StatesAPI.generateServerPackageState(minion);
+        generateServerPackageState(minion);
     }
 
     private String getGroupStateFileName(long groupId) {
@@ -727,5 +744,89 @@ public enum SaltStateGeneratorService {
                 Set.of(OWNER_READ, OWNER_WRITE, OWNER_EXECUTE, GROUP_READ, GROUP_EXECUTE));
         }
         }
+    }
+
+    /**
+     * Generate the package states into an SLS file for a given server.
+     *
+     * @param server the server
+     */
+    public void generateServerPackageState(MinionServer server) {
+        LOG.debug("Generating package state SLS file for: {}", server.getId());
+        Set<PackageState> packageStates = StateFactory
+                .latestPackageStates(server)
+                .orElseGet(HashSet::new);
+
+        SaltPkgInstalled pkgInstalled = new SaltPkgInstalled();
+        SaltPkgRemoved pkgRemoved = new SaltPkgRemoved();
+        SaltPkgLatest pkgLatest = new SaltPkgLatest();
+
+        MinionServerFactory.lookupById(server.getId()).ifPresent(minion -> {
+            if (minion.isOsFamilySuse()) {
+                pkgInstalled.addRequire("file", ZYPPER_SUMA_CHANNEL_REPO_FILE);
+                pkgRemoved.addRequire("file", ZYPPER_SUMA_CHANNEL_REPO_FILE);
+                pkgLatest.addRequire("file", ZYPPER_SUMA_CHANNEL_REPO_FILE);
+            }
+            else if (minion.getOsFamily().equals("RedHat")) {
+                pkgInstalled.addRequire("file", YUM_SUMA_CHANNEL_REPO_FILE);
+                pkgRemoved.addRequire("file", YUM_SUMA_CHANNEL_REPO_FILE);
+                pkgLatest.addRequire("file", YUM_SUMA_CHANNEL_REPO_FILE);
+            }
+        });
+
+        for (PackageState state : packageStates) {
+            if (state.getPackageState() == PackageStates.INSTALLED) {
+                if (state.getVersionConstraint() == VersionConstraints.LATEST) {
+                    pkgLatest.addPackage(state.getName().getName());
+                }
+                else {
+                    pkgInstalled.addPackage(state.getName().getName());
+                }
+            }
+            else if (state.getPackageState() == PackageStates.REMOVED) {
+                pkgRemoved.addPackage(state.getName().getName());
+            }
+        }
+
+        try {
+            Path baseDir = Paths.get(
+                    SaltConstants.SUMA_STATE_FILES_ROOT_PATH, SaltConstants.SALT_PACKAGES_STATES_DIR);
+            Files.createDirectories(baseDir);
+            Path filePath = baseDir.resolve(getPackagesSlsName(server.getMachineId()));
+            SaltStateGenerator saltStateGenerator =
+                    new SaltStateGenerator(filePath.toFile());
+            saltStateGenerator.generate(new SaltInclude(ApplyStatesEventMessage.CHANNELS),
+                    pkgInstalled, pkgRemoved, pkgLatest);
+        }
+        catch (IOException e) {
+            LOG.error(e.getMessage(), e);
+        }
+    }
+
+    /**
+     * Remove package state file for the given minion
+     *
+     * @param machineId the salt machineId
+     */
+    public void removePackageState(String machineId) {
+        Path baseDir = Paths.get(
+                SaltConstants.SUMA_STATE_FILES_ROOT_PATH, SaltConstants.SALT_PACKAGES_STATES_DIR);
+        Path filePath = baseDir.resolve(getPackagesSlsName(machineId));
+
+        try {
+            Files.deleteIfExists(filePath);
+        }
+        catch (IOException e) {
+            LOG.error(e.getMessage(), e);
+        }
+    }
+
+    /**
+     * Get the name of the package sls file.
+     * @param machineId the salt machineId
+     * @return the name of the package sls file
+     */
+    public String getPackagesSlsName(String machineId) {
+        return SaltConstants.SALT_SERVER_PACKAGES_STATE_FILE_PREFIX + machineId + ".sls";
     }
 }

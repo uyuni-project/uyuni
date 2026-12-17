@@ -131,7 +131,6 @@ import com.suse.manager.ssl.SSLCertGenerationException;
 import com.suse.manager.ssl.SSLCertManager;
 import com.suse.manager.ssl.SSLCertPair;
 import com.suse.manager.utils.PagedSqlQueryBuilder;
-import com.suse.manager.webui.controllers.StatesAPI;
 import com.suse.manager.webui.services.SaltStateGeneratorService;
 import com.suse.manager.webui.services.StateRevisionService;
 import com.suse.manager.webui.services.iface.SaltApi;
@@ -3793,7 +3792,7 @@ public class SystemManager extends BaseManager {
         }
 
         StateFactory.save(stateRev);
-        StatesAPI.generateServerPackageState(minion);
+        SaltStateGeneratorService.INSTANCE.generateServerPackageState(minion);
     }
 
     /**
