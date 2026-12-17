@@ -1,0 +1,11 @@
+      cve      |            cpe            |       package_name       |     vex_status      | fix_epoch | fix_version |  fix_release  | fix_type 
+---------------+---------------------------+--------------------------+---------------------+-----------+-------------+---------------+----------
+ CVE-2099-0101 | cpe:/o:opensuse:leap:15.6 | curl                     | NOT_AFFECTED        |           |             |               | 
+ CVE-2099-0102 | cpe:/o:opensuse:leap:15.6 | curl                     | AFFECTED            |           | 8.14.2      | 150600.4.40.1 | rpm
+ CVE-2099-0103 | cpe:/o:opensuse:leap:15.6 | curl                     | AFFECTED            |           |             |               | 
+ CVE-2099-0104 | cpe:/o:opensuse:leap:15.6 | curl                     | PATCHED             |           | 8.14.2      | 150600.4.40.1 | rpm
+ CVE-2099-0105 | cpe:/o:opensuse:leap:15.6 | curl                     | PATCHED             |           | 8.14.0      | 150600.4.40.1 | rpm
+ CVE-2099-0106 | cpe:/o:opensuse:leap:15.6 | curl                     | UNDER_INVESTIGATION |           |             |               | 
+ CVE-2099-0108 | cpe:/o:opensuse:leap:15.6 | uyuni-vex-control-absent | NOT_AFFECTED        |           |             |               | 
+ CVE-2099-0109 | cpe:/o:opensuse:leap:15.5 | curl                     | NOT_AFFECTED        |           |             |               | 
+(8 rows)

@@ -1,0 +1,17 @@
+      check_name       | remaining 
+-----------------------+-----------
+ synthetic_cves        |         0
+ synthetic_annotations |         0
+ control_package_names |         0
+(3 rows)
+
+     id     |     name     |            cpe            | package_id | epoch | version |    release    | type 
+------------+--------------+---------------------------+------------+-------+---------+---------------+------
+ 1000010002 | leap156-eval | cpe:/o:opensuse:leap:15.6 |         21 |       | 8.14.1  | 150600.4.40.1 | rpm
+(1 row)
+
+ id  |            cpe            
+-----+---------------------------
+  16 | cpe:/o:opensuse:leap:15.6
+ 108 | cpe:/o:opensuse:leap:15.5
+(2 rows)

@@ -1,0 +1,30 @@
+Existing synthetic CVE rows (must be zero before ingestion):
+ existing_cves 
+---------------
+             0
+(1 row)
+
+Existing annotations on those CVEs (must be zero before ingestion):
+ cve | cpe | package_name | vex_status | fix_epoch | fix_version | fix_release | fix_type 
+-----+-----+--------------+------------+-----------+-------------+-------------+----------
+(0 rows)
+
+Registered system and installed curl EVR:
+     id     |     name     |            cpe            | package_name | epoch | version |    release    | type 
+------------+--------------+---------------------------+--------------+-------+---------+---------------+------
+ 1000010002 | leap156-eval | cpe:/o:opensuse:leap:15.6 | curl         |       | 8.14.1  | 150600.4.40.1 | rpm
+(1 row)
+
+Existing wrong-package name count (must be zero before ingestion):
+ existing_control_package_names 
+--------------------------------
+                              0
+(1 row)
+
+Existing reference rows touched by parser lookups/upsert:
+   kind   | id  |           value           
+----------+-----+---------------------------
+ package  |  21 | curl
+ platform | 108 | cpe:/o:opensuse:leap:15.5
+ platform |  16 | cpe:/o:opensuse:leap:15.6
+(3 rows)

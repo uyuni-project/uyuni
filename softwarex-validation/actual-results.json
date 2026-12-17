@@ -1,0 +1,340 @@
+{
+  "cases": [
+    {
+      "annotation_cpe": "cpe:/o:opensuse:leap:15.6",
+      "annotation_package": "curl",
+      "case": "T1",
+      "csaf_status": "known_not_affected",
+      "cve": "CVE-2099-0101",
+      "expected_xmlrpc_fault_code": null,
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "installed_evr": "8.14.1-150600.4.40.1",
+      "installed_package": "curl",
+      "observed_xmlrpc_fault": null,
+      "observed_xmlrpc_status": "NOT_AFFECTED",
+      "parser_status": "NOT_AFFECTED",
+      "persisted_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "cve": "CVE-2099-0101",
+          "fix_epoch": null,
+          "fix_release": null,
+          "fix_type": null,
+          "fix_version": null,
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED"
+        }
+      ],
+      "persistence_ok": true,
+      "result": "PASS",
+      "system_cpe": "cpe:/o:opensuse:leap:15.6",
+      "system_id": 1000010002,
+      "system_profile": "leap156-eval",
+      "target_system_response": [
+        {
+          "channel_labels": [],
+          "errata_advisories": [],
+          "patch_status": "NOT_AFFECTED",
+          "system_id": 1000010002
+        }
+      ]
+    },
+    {
+      "annotation_cpe": "cpe:/o:opensuse:leap:15.6",
+      "annotation_package": "curl",
+      "case": "T2",
+      "csaf_status": "known_affected",
+      "cve": "CVE-2099-0102",
+      "expected_xmlrpc_fault_code": null,
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "installed_evr": "8.14.1-150600.4.40.1",
+      "installed_package": "curl",
+      "observed_xmlrpc_fault": null,
+      "observed_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "parser_status": "AFFECTED",
+      "persisted_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "cve": "CVE-2099-0102",
+          "fix_epoch": null,
+          "fix_release": "150600.4.40.1",
+          "fix_type": "rpm",
+          "fix_version": "8.14.2",
+          "package": "curl",
+          "vex_status": "AFFECTED"
+        }
+      ],
+      "persistence_ok": true,
+      "result": "PASS",
+      "system_cpe": "cpe:/o:opensuse:leap:15.6",
+      "system_id": 1000010002,
+      "system_profile": "leap156-eval",
+      "target_system_response": [
+        {
+          "channel_labels": [],
+          "errata_advisories": [],
+          "patch_status": "AFFECTED_PATCH_UNAVAILABLE",
+          "system_id": 1000010002
+        }
+      ]
+    },
+    {
+      "annotation_cpe": "cpe:/o:opensuse:leap:15.6",
+      "annotation_package": "curl",
+      "case": "T3",
+      "csaf_status": "known_affected",
+      "cve": "CVE-2099-0103",
+      "expected_xmlrpc_fault_code": null,
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "installed_evr": "8.14.1-150600.4.40.1",
+      "installed_package": "curl",
+      "observed_xmlrpc_fault": null,
+      "observed_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "parser_status": "AFFECTED",
+      "persisted_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "cve": "CVE-2099-0103",
+          "fix_epoch": null,
+          "fix_release": null,
+          "fix_type": null,
+          "fix_version": null,
+          "package": "curl",
+          "vex_status": "AFFECTED"
+        }
+      ],
+      "persistence_ok": true,
+      "result": "PASS",
+      "system_cpe": "cpe:/o:opensuse:leap:15.6",
+      "system_id": 1000010002,
+      "system_profile": "leap156-eval",
+      "target_system_response": [
+        {
+          "channel_labels": [],
+          "errata_advisories": [],
+          "patch_status": "AFFECTED_PATCH_UNAVAILABLE",
+          "system_id": 1000010002
+        }
+      ]
+    },
+    {
+      "annotation_cpe": "cpe:/o:opensuse:leap:15.6",
+      "annotation_package": "curl",
+      "case": "T4a",
+      "csaf_status": "fixed",
+      "cve": "CVE-2099-0104",
+      "expected_xmlrpc_fault_code": null,
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "installed_evr": "8.14.1-150600.4.40.1",
+      "installed_package": "curl",
+      "observed_xmlrpc_fault": null,
+      "observed_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "parser_status": "PATCHED",
+      "persisted_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "cve": "CVE-2099-0104",
+          "fix_epoch": null,
+          "fix_release": "150600.4.40.1",
+          "fix_type": "rpm",
+          "fix_version": "8.14.2",
+          "package": "curl",
+          "vex_status": "PATCHED"
+        }
+      ],
+      "persistence_ok": true,
+      "result": "PASS",
+      "system_cpe": "cpe:/o:opensuse:leap:15.6",
+      "system_id": 1000010002,
+      "system_profile": "leap156-eval",
+      "target_system_response": [
+        {
+          "channel_labels": [],
+          "errata_advisories": [],
+          "patch_status": "AFFECTED_PATCH_UNAVAILABLE",
+          "system_id": 1000010002
+        }
+      ]
+    },
+    {
+      "annotation_cpe": "cpe:/o:opensuse:leap:15.6",
+      "annotation_package": "curl",
+      "case": "T4b",
+      "csaf_status": "fixed",
+      "cve": "CVE-2099-0105",
+      "expected_xmlrpc_fault_code": null,
+      "expected_xmlrpc_status": "PATCHED",
+      "installed_evr": "8.14.1-150600.4.40.1",
+      "installed_package": "curl",
+      "observed_xmlrpc_fault": null,
+      "observed_xmlrpc_status": "PATCHED",
+      "parser_status": "PATCHED",
+      "persisted_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "cve": "CVE-2099-0105",
+          "fix_epoch": null,
+          "fix_release": "150600.4.40.1",
+          "fix_type": "rpm",
+          "fix_version": "8.14.0",
+          "package": "curl",
+          "vex_status": "PATCHED"
+        }
+      ],
+      "persistence_ok": true,
+      "result": "PASS",
+      "system_cpe": "cpe:/o:opensuse:leap:15.6",
+      "system_id": 1000010002,
+      "system_profile": "leap156-eval",
+      "target_system_response": [
+        {
+          "channel_labels": [],
+          "errata_advisories": [],
+          "patch_status": "PATCHED",
+          "system_id": 1000010002
+        }
+      ]
+    },
+    {
+      "annotation_cpe": "cpe:/o:opensuse:leap:15.6",
+      "annotation_package": "curl",
+      "case": "T5",
+      "csaf_status": "under_investigation",
+      "cve": "CVE-2099-0106",
+      "expected_xmlrpc_fault_code": null,
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "installed_evr": "8.14.1-150600.4.40.1",
+      "installed_package": "curl",
+      "observed_xmlrpc_fault": null,
+      "observed_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE",
+      "parser_status": "UNDER_INVESTIGATION",
+      "persisted_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "cve": "CVE-2099-0106",
+          "fix_epoch": null,
+          "fix_release": null,
+          "fix_type": null,
+          "fix_version": null,
+          "package": "curl",
+          "vex_status": "UNDER_INVESTIGATION"
+        }
+      ],
+      "persistence_ok": true,
+      "result": "PASS",
+      "system_cpe": "cpe:/o:opensuse:leap:15.6",
+      "system_id": 1000010002,
+      "system_profile": "leap156-eval",
+      "target_system_response": [
+        {
+          "channel_labels": [],
+          "errata_advisories": [],
+          "patch_status": "AFFECTED_PATCH_UNAVAILABLE",
+          "system_id": 1000010002
+        }
+      ]
+    },
+    {
+      "annotation_cpe": "cpe:/o:opensuse:leap:15.6",
+      "annotation_package": "curl",
+      "case": "T6",
+      "csaf_status": null,
+      "cve": "CVE-2099-0107",
+      "expected_xmlrpc_fault_code": 3000,
+      "expected_xmlrpc_status": null,
+      "installed_evr": "8.14.1-150600.4.40.1",
+      "installed_package": "curl",
+      "observed_xmlrpc_fault": {
+        "code": 3000,
+        "text": "redstone.xmlrpc.XmlRpcFault: CVE identifier not found"
+      },
+      "observed_xmlrpc_status": null,
+      "parser_status": null,
+      "persisted_rows": [],
+      "persistence_ok": true,
+      "result": "PASS",
+      "system_cpe": "cpe:/o:opensuse:leap:15.6",
+      "system_id": 1000010002,
+      "system_profile": "leap156-eval",
+      "target_system_response": []
+    },
+    {
+      "annotation_cpe": "cpe:/o:opensuse:leap:15.6",
+      "annotation_package": "uyuni-vex-control-absent",
+      "case": "T7a",
+      "csaf_status": "known_not_affected",
+      "cve": "CVE-2099-0108",
+      "expected_xmlrpc_fault_code": null,
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "installed_evr": "8.14.1-150600.4.40.1",
+      "installed_package": "curl",
+      "observed_xmlrpc_fault": null,
+      "observed_xmlrpc_status": "NOT_AFFECTED",
+      "parser_status": "NOT_AFFECTED",
+      "persisted_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "cve": "CVE-2099-0108",
+          "fix_epoch": null,
+          "fix_release": null,
+          "fix_type": null,
+          "fix_version": null,
+          "package": "uyuni-vex-control-absent",
+          "vex_status": "NOT_AFFECTED"
+        }
+      ],
+      "persistence_ok": true,
+      "result": "PARTIAL",
+      "system_cpe": "cpe:/o:opensuse:leap:15.6",
+      "system_id": 1000010002,
+      "system_profile": "leap156-eval",
+      "target_system_response": [
+        {
+          "channel_labels": [],
+          "errata_advisories": [],
+          "patch_status": "NOT_AFFECTED",
+          "system_id": 1000010002
+        }
+      ]
+    },
+    {
+      "annotation_cpe": "cpe:/o:opensuse:leap:15.5",
+      "annotation_package": "curl",
+      "case": "T7b",
+      "csaf_status": "known_not_affected",
+      "cve": "CVE-2099-0109",
+      "expected_xmlrpc_fault_code": null,
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "installed_evr": "8.14.1-150600.4.40.1",
+      "installed_package": "curl",
+      "observed_xmlrpc_fault": null,
+      "observed_xmlrpc_status": "NOT_AFFECTED",
+      "parser_status": "NOT_AFFECTED",
+      "persisted_rows": [
+        {
+          "cpe": "cpe:/o:opensuse:leap:15.5",
+          "cve": "CVE-2099-0109",
+          "fix_epoch": null,
+          "fix_release": null,
+          "fix_type": null,
+          "fix_version": null,
+          "package": "curl",
+          "vex_status": "NOT_AFFECTED"
+        }
+      ],
+      "persistence_ok": true,
+      "result": "PARTIAL",
+      "system_cpe": "cpe:/o:opensuse:leap:15.6",
+      "system_id": 1000010002,
+      "system_profile": "leap156-eval",
+      "target_system_response": [
+        {
+          "channel_labels": [],
+          "errata_advisories": [],
+          "patch_status": "NOT_AFFECTED",
+          "system_id": 1000010002
+        }
+      ]
+    }
+  ]
+}
