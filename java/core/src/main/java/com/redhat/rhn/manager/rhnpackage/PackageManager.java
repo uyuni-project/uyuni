@@ -23,13 +23,11 @@ import com.redhat.rhn.common.db.datasource.ModeFactory;
 import com.redhat.rhn.common.db.datasource.Row;
 import com.redhat.rhn.common.db.datasource.SelectMode;
 import com.redhat.rhn.common.db.datasource.WriteMode;
-import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.common.localization.LocalizationService;
 import com.redhat.rhn.common.security.PermissionException;
 import com.redhat.rhn.common.util.CompressionUtil;
 import com.redhat.rhn.domain.access.AccessGroupFactory;
 import com.redhat.rhn.domain.channel.Channel;
-import com.redhat.rhn.domain.channel.ChannelFactory;
 import com.redhat.rhn.domain.errata.Errata;
 import com.redhat.rhn.domain.org.Org;
 import com.redhat.rhn.domain.org.OrgFactory;
@@ -70,12 +68,10 @@ import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Session;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -95,12 +91,6 @@ public class PackageManager extends BaseManager {
     private static final List<String>
         DEPENDENCY_TYPES = List.of("requires", "conflicts", "obsoletes", "provides",
             "recommends", "suggests", "supplements", "enhances", "predepends", "breaks");
-
-
-    private static final String[]
-        CLEANUP_QUERIES = {"requires", "provides", "conflicts", "obsoletes",
-            "recommends", "suggests", "supplements", "enhances", "predepends", "breaks",
-            "channels", "files", "caps", "changelogs"};
 
     /**
      * @return Returns the dependency types array
@@ -811,30 +801,12 @@ public class PackageManager extends BaseManager {
             throw new PermissionCheckFailureException();
         }
 
-        Session session = HibernateFactory.getSession();
-        cleanupFileEntries(pkg.getId());
-        StringBuilder packageFileName = new StringBuilder();
-        if (pkg.getPath() != null) {
-            packageFileName.append(pkg.getPath().trim());
+        try {
+            deletePackages(Set.of(pkg.getId()), user);
         }
-        String pfn = packageFileName.toString().trim();
-        if (!pfn.isEmpty()) {
-            schedulePackageFileForDeletion(pfn);
+        catch (PermissionException eIn) {
+            throw new PermissionCheckFailureException(eIn);
         }
-
-        // For every channel the package is in, mark the channel as "changed" in case its
-        // metadata needs tto be updated (RHEL5+, mostly)
-        DataResult<Row> channels = PackageManager.orgPackageChannels(user.getOrg().getId(), pkg.getId());
-        for (Row m : channels) {
-            String channelLabel = m.get("label").toString();
-            Channel channel = ChannelFactory.lookupByLabel(user.getOrg(), channelLabel);
-            // force channel save to change last_modified
-            // otherwise the repodata won't be generated
-            channel.setLastModified(new Date());
-            ChannelFactory.save(channel);
-            ChannelManager.queueChannelChange(channelLabel, "java::deletePackage", pkg.getPackageName().getName());
-        }
-        session.remove(pkg);
     }
 
     /**
@@ -854,16 +826,6 @@ public class PackageManager extends BaseManager {
         }
         schedulePackageFileForDeletion(pkg.getPath());
         PackageFactory.deletePackageSource(pkg);
-    }
-
-    private static void cleanupFileEntries(Long pid) {
-        Map<String, Object> params = new HashMap<>();
-        params.put("pid", pid);
-        for (String cleanupQueryIn : CLEANUP_QUERIES) {
-            WriteMode writeMode = ModeFactory.getWriteMode("Package_queries",
-                    "cleanup_package_" + cleanupQueryIn);
-            writeMode.executeUpdate(params);
-        }
     }
 
     private static void schedulePackageFileForDeletion(String fileName) {
