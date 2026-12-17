@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-11 09:38+0100\n"
-"PO-Revision-Date: 2026-12-11 19:14+0000\n"
+"PO-Revision-Date: 2026-12-17 18:14+0000\n"
 "Last-Translator: Ferdinand Galko <galko.ferdinand@gmail.com>\n"
 "Language-Team: Slovak <https://l10n.opensuse.org/projects/uyuni/web/sk/>\n"
 "Language: sk\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Weblate 2026.12.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: ../html/javascript/spacewalk-essentials.js:431
 msgid "remaining"
@@ -30,29 +30,25 @@ msgstr "Prehliadač Internet Explorer nie je podporovaný. Skúste použiť Fire
 #. Whitespace
 #: ../html/javascript/spacewalk-pwstrength-handler.js:114
 msgid "No spaces, tabs, or newlines"
-msgstr ""
+msgstr "Žiadne medzery, tabulatúry ani nové riadky"
 
 #. Minimum length
 #: ../html/javascript/spacewalk-pwstrength-handler.js:117
 msgid "Minimum length"
-msgstr ""
+msgstr "Minimálna dĺžka"
 
 #. Maximum length
 #: ../html/javascript/spacewalk-pwstrength-handler.js:120
 msgid "Maximum length"
-msgstr ""
+msgstr "Maximálna dĺžka"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:124
-#, fuzzy
-#| msgid "Require Uppercase Characters"
 msgid "Uppercase character"
-msgstr "Vyžadujú sa veľké písmená"
+msgstr "Veľké písmeno"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:129
-#, fuzzy
-#| msgid "Require Lowercase Characters"
 msgid "Lowercase character"
-msgstr "Vyžadujú sa malé písmená"
+msgstr "Malé písmeno"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:134
 msgid "Digit"
