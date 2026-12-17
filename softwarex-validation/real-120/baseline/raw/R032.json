@@ -1,0 +1,27 @@
+{
+  "case_id": "R032",
+  "cve": "CVE-2025-38528",
+  "method": "audit.listSystemsByPatchStatus",
+  "timestamp_utc": "2026-12-17T20:30:40.621107Z",
+  "response": [
+    {
+      "errata_advisories": [],
+      "system_id": 1000010003,
+      "channel_labels": [],
+      "patch_status": "AFFECTED_PATCH_UNAVAILABLE_IN_UYUNI"
+    },
+    {
+      "errata_advisories": [],
+      "system_id": 1000010000,
+      "channel_labels": [],
+      "patch_status": "NOT_AFFECTED"
+    },
+    {
+      "errata_advisories": [],
+      "system_id": 1000010002,
+      "channel_labels": [],
+      "patch_status": "NOT_AFFECTED"
+    }
+  ],
+  "error": null
+}

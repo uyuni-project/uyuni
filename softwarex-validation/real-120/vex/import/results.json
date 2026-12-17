@@ -1,0 +1,2647 @@
+{
+  "started_utc": "2026-12-17T20:34:00.796715Z",
+  "ended_utc": "2026-12-17T20:35:46.866939Z",
+  "runtime_seconds": 106.07,
+  "cases": [
+    {
+      "case_id": "R001",
+      "cve": "CVE-2025-38612",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38612.json",
+      "csaf_sha256": "37072d212a714d4939d1cc3da9b2b8446ee4ecc29773b8a2e33b08e5a0c09e5a",
+      "timestamp_utc": "2026-12-17T20:34:00.796746Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38612",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R002",
+      "cve": "CVE-2025-38581",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38581.json",
+      "csaf_sha256": "47501b3ad4ed6a4d3f2d3775a036b0cc9e2887987a9e884fe6bb4367f92708d4",
+      "timestamp_utc": "2026-12-17T20:34:01.730858Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38581",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R003",
+      "cve": "CVE-2025-38576",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38576.json",
+      "csaf_sha256": "e08653db029516b5e41ab9c1b89b64d84daa96a3c51ade2a9e1398a2f9d96c24",
+      "timestamp_utc": "2026-12-17T20:34:02.588764Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38576",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R004",
+      "cve": "CVE-2025-38180",
+      "package": "cluster-md-kmp-default",
+      "csaf_document": "cve-2025-38180.json",
+      "csaf_sha256": "84691d231d824b9c367c39be4e2a7cfb702d34d73acec2fc8935f3cf262862ce",
+      "timestamp_utc": "2026-12-17T20:34:03.416350Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38180",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "cluster-md-kmp-default",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R005",
+      "cve": "CVE-2025-38591",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38591.json",
+      "csaf_sha256": "814d83ad0b33b7cecadf80e690f972d1249d84d2b744ae1956f62906a0680f18",
+      "timestamp_utc": "2026-12-17T20:34:04.319812Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38591",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "6.4.0",
+          "fix_release": "150600.8.52.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R006",
+      "cve": "CVE-2025-38571",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38571.json",
+      "csaf_sha256": "887e918434fcac82d2ad187aa809382687b7897361f3d6ab294b58842b9d9828",
+      "timestamp_utc": "2026-12-17T20:34:05.189857Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38571",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R007",
+      "cve": "CVE-2026-28420",
+      "package": "gvim",
+      "csaf_document": "cve-2026-28420.json",
+      "csaf_sha256": "c7a5232fa827d0e9f0638f73d37205f8da94d84a3c2f130157d844ecb350c180",
+      "timestamp_utc": "2026-12-17T20:34:06.084454Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2026-28420",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "gvim",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "9.2.0110",
+          "fix_release": "150500.20.43.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R008",
+      "cve": "CVE-2023-44488",
+      "package": "libvpx-devel",
+      "csaf_document": "cve-2023-44488.json",
+      "csaf_sha256": "a9bc8a184e4bcfe3e73811bfac1c1b5ed2d93c5e606b48f2c4bf24e0248c273c",
+      "timestamp_utc": "2026-12-17T20:34:06.294862Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2023-44488",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "libvpx-devel",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "1.11.0",
+          "fix_release": "150400.3.7.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R009",
+      "cve": "CVE-2025-38608",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38608.json",
+      "csaf_sha256": "e65edcfee197a51710095cc4db88c6c99d65fd284796c7c640c7ede3e0ff4a82",
+      "timestamp_utc": "2026-12-17T20:34:06.550846Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38608",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "6.4.0",
+          "fix_release": "150600.8.52.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R010",
+      "cve": "CVE-2026-28422",
+      "package": "gvim",
+      "csaf_document": "cve-2026-28422.json",
+      "csaf_sha256": "e2b8285ed71225e640a0267011e017afb25eaa235bc92fbf69dae282314285d7",
+      "timestamp_utc": "2026-12-17T20:34:07.324192Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2026-28422",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "gvim",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "9.2.0110",
+          "fix_release": "150500.20.43.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R011",
+      "cve": "CVE-2025-38513",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38513.json",
+      "csaf_sha256": "98313306160ea65c43278663d94f6dcc3378ff6f7880bc5972bc60dd760f2261",
+      "timestamp_utc": "2026-12-17T20:34:07.529133Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38513",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R012",
+      "cve": "CVE-2026-25970",
+      "package": "ImageMagick",
+      "csaf_document": "cve-2026-25970.json",
+      "csaf_sha256": "344d3d52a56827d90ef36b8455af98aa4e8f469ed54c92528b6ee5474422c3c0",
+      "timestamp_utc": "2026-12-17T20:34:08.382592Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2026-25970",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "ImageMagick",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "7.1.1.21",
+          "fix_release": "150600.3.42.2",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R013",
+      "cve": "CVE-2025-38530",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38530.json",
+      "csaf_sha256": "fe7210f35ed511d46a85c5335e460c1b4d4e37cb2cddd4b269958471da5f3225",
+      "timestamp_utc": "2026-12-17T20:34:08.774719Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38530",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R014",
+      "cve": "CVE-2023-4515",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2023-4515.json",
+      "csaf_sha256": "de82243f789cb270a8c9edab0253b967029eaaae46c766aa90c75dbef9bf3c34",
+      "timestamp_utc": "2026-12-17T20:34:09.678616Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2023-4515",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R015",
+      "cve": "CVE-2025-38632",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38632.json",
+      "csaf_sha256": "c0057f3303e81a3f51fcc09f8aae095cf62ab1975d125b59821b4e185b9abb6d",
+      "timestamp_utc": "2026-12-17T20:34:10.596450Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38632",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R016",
+      "cve": "CVE-2025-11709",
+      "package": "MozillaThunderbird",
+      "csaf_document": "cve-2025-11709.json",
+      "csaf_sha256": "d3f8e10f38510b46349581e40a3ef20bc6ed0b948943b541509038b456764799",
+      "timestamp_utc": "2026-12-17T20:34:11.448715Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-11709",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "MozillaThunderbird",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "140.4.0",
+          "fix_release": "150200.8.242.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R017",
+      "cve": "CVE-2026-28419",
+      "package": "gvim",
+      "csaf_document": "cve-2026-28419.json",
+      "csaf_sha256": "874c5efc3a91bbb10413a935afb1165f1b319a0d85d08899d3034b783fdf668d",
+      "timestamp_utc": "2026-12-17T20:34:11.619448Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2026-28419",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "gvim",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "9.2.0110",
+          "fix_release": "150500.20.43.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R018",
+      "cve": "CVE-2025-38529",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38529.json",
+      "csaf_sha256": "104dffe787d2436d1019a6c4e2c7e0999cceca1551420c45820d88de5a5f5c02",
+      "timestamp_utc": "2026-12-17T20:34:11.816127Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38529",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R019",
+      "cve": "CVE-2026-25987",
+      "package": "ImageMagick",
+      "csaf_document": "cve-2026-25987.json",
+      "csaf_sha256": "0b52904e19fb8984f3d4d29b6af30c31fa623401c7777899a1001e8e43eee516",
+      "timestamp_utc": "2026-12-17T20:34:12.684471Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2026-25987",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "ImageMagick",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "7.1.1.21",
+          "fix_release": "150600.3.42.2",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R020",
+      "cve": "CVE-2025-38540",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38540.json",
+      "csaf_sha256": "3aab0863796fd6749deb24135beda963c36d619bbafeab62cff4509241280b8a",
+      "timestamp_utc": "2026-12-17T20:34:13.050237Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38540",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R021",
+      "cve": "CVE-2026-25988",
+      "package": "ImageMagick",
+      "csaf_document": "cve-2026-25988.json",
+      "csaf_sha256": "5317d14d0e74cb749107910e051dabde305b4f65ed4171fd30911d15d9159ae5",
+      "timestamp_utc": "2026-12-17T20:34:13.903508Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2026-25988",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "ImageMagick",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "7.1.1.21",
+          "fix_release": "150600.3.42.2",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R022",
+      "cve": "CVE-2025-38588",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38588.json",
+      "csaf_sha256": "1738a207b34f244cfa06b3b2fb7ad8a14e39ccbc35a0b9c4a3720b0bc34b948b",
+      "timestamp_utc": "2026-12-17T20:34:14.258584Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38588",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R023",
+      "cve": "CVE-2025-38184",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38184.json",
+      "csaf_sha256": "4d7407fe63a7dd9768b9185ed5880fb3e0951276c9982e43139000ffde0376fe",
+      "timestamp_utc": "2026-12-17T20:34:15.149945Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38184",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "6.4.0",
+          "fix_release": "150600.8.52.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R024",
+      "cve": "CVE-2026-25798",
+      "package": "ImageMagick",
+      "csaf_document": "cve-2026-25798.json",
+      "csaf_sha256": "fdb687c5c3aed465769084bc146c25e76fbef76fb9a76810355be889e71ab670",
+      "timestamp_utc": "2026-12-17T20:34:15.845834Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2026-25798",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "ImageMagick",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "7.1.1.21",
+          "fix_release": "150600.3.42.2",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R025",
+      "cve": "CVE-2025-38656",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38656.json",
+      "csaf_sha256": "28927ab8621646d139eece47c01e04edd26ad1b1cf8a7bc2121e2f618dc4de79",
+      "timestamp_utc": "2026-12-17T20:34:16.232323Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38656",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R026",
+      "cve": "CVE-2024-50115",
+      "package": "cluster-md-kmp-default",
+      "csaf_document": "cve-2024-50115.json",
+      "csaf_sha256": "4f35483c48a96cfca300bd72c6550267d2666e190793802b3282b028884bf831",
+      "timestamp_utc": "2026-12-17T20:34:17.063877Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2024-50115",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "cluster-md-kmp-default",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R027",
+      "cve": "CVE-2023-50387",
+      "package": "unbound",
+      "csaf_document": "cve-2023-50387.json",
+      "csaf_sha256": "cd13d001801b2455427dab0f4e5c21ab5d654024265ee0924e1ba98c618ff2b8",
+      "timestamp_utc": "2026-12-17T20:34:17.966321Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2023-50387",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "unbound",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R028",
+      "cve": "CVE-2026-24485",
+      "package": "ImageMagick",
+      "csaf_document": "cve-2026-24485.json",
+      "csaf_sha256": "d232d86268c9a0b56b03cdf37768c6faad5c4140a53f4cda5bc8f197b435008d",
+      "timestamp_utc": "2026-12-17T20:34:18.764220Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2026-24485",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "ImageMagick",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "7.1.1.21",
+          "fix_release": "150600.3.42.2",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R029",
+      "cve": "CVE-2025-27795",
+      "package": "GraphicsMagick",
+      "csaf_document": "cve-2025-27795.json",
+      "csaf_sha256": "d140b1024a4d9736a1f3c5a97d898c62f16fcb5981192268a0d735b30b157fbc",
+      "timestamp_utc": "2026-12-17T20:34:19.139002Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-27795",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "GraphicsMagick",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "1.3.42",
+          "fix_release": "150600.3.4.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R030",
+      "cve": "CVE-2025-38515",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38515.json",
+      "csaf_sha256": "a67868179f0ce7573a8362d9112cbbf5129c720c7ecffa58df028eeb79c46654",
+      "timestamp_utc": "2026-12-17T20:34:19.697771Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38515",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R031",
+      "cve": "CVE-2025-38566",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38566.json",
+      "csaf_sha256": "21189ee313515c02c486381a5e975e3c1f71fbc4edcd2afc341d9abcce278985",
+      "timestamp_utc": "2026-12-17T20:34:20.600205Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38566",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R032",
+      "cve": "CVE-2025-38528",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38528.json",
+      "csaf_sha256": "b68b53ed263943bd7a61e85b2f60f83d7e9cb7367e2f90e4892c8ebd754ff78d",
+      "timestamp_utc": "2026-12-17T20:34:21.520411Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38528",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "6.4.0",
+          "fix_release": "150600.8.52.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R033",
+      "cve": "CVE-2025-38503",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38503.json",
+      "csaf_sha256": "20c4e5ee33f6822972c096ca299576f2b83d3e81af8187640a2f7a75dcfe5249",
+      "timestamp_utc": "2026-12-17T20:34:22.478739Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38503",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R034",
+      "cve": "CVE-2026-25965",
+      "package": "ImageMagick",
+      "csaf_document": "cve-2026-25965.json",
+      "csaf_sha256": "0206f1efb3e8bc20727762b84aac5e15b4e951f7547560f021776db3d69eca9a",
+      "timestamp_utc": "2026-12-17T20:34:23.330476Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2026-25965",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "ImageMagick",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "7.1.1.21",
+          "fix_release": "150600.3.42.2",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R035",
+      "cve": "CVE-2025-38251",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38251.json",
+      "csaf_sha256": "ac18e8ccebcd511b3dddaa92fdc4f0d09d7da96b1397de3b94db8a8e4f74c8cf",
+      "timestamp_utc": "2026-12-17T20:34:23.700873Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38251",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "6.4.0",
+          "fix_release": "150600.8.52.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R036",
+      "cve": "CVE-2024-58239",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2024-58239.json",
+      "csaf_sha256": "fc77d80f7f7ed72408282e43092e14d0f94fb5ee2a1423ebec157b9e0acf3d01",
+      "timestamp_utc": "2026-12-17T20:34:24.621826Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2024-58239",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R037",
+      "cve": "CVE-2024-44987",
+      "package": "cluster-md-kmp-default",
+      "csaf_document": "cve-2024-44987.json",
+      "csaf_sha256": "d24707e3a5bcfbb5bb4cb99e41c5a6f1f4fb2254a7dee7770ccf2f00fde7f169",
+      "timestamp_utc": "2026-12-17T20:34:25.387425Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2024-44987",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "cluster-md-kmp-default",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "6.4.0",
+          "fix_release": "150600.23.25.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R038",
+      "cve": "CVE-2025-53816",
+      "package": "7zip",
+      "csaf_document": "cve-2025-53816.json",
+      "csaf_sha256": "dbce3b4937a1b11a2c4d6d059f61aab8b8bdac0c60fecabe74cf3e5c5e227a08",
+      "timestamp_utc": "2026-12-17T20:34:26.129593Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-53816",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "7zip",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R039",
+      "cve": "CVE-2026-25969",
+      "package": "ImageMagick",
+      "csaf_document": "cve-2026-25969.json",
+      "csaf_sha256": "ddbb8bd8f875ded5d74738452e45808c83b053b880d75eb88ed9079f98601275",
+      "timestamp_utc": "2026-12-17T20:34:26.205780Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2026-25969",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "ImageMagick",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "7.1.1.21",
+          "fix_release": "150600.3.42.2",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R040",
+      "cve": "CVE-2025-38535",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38535.json",
+      "csaf_sha256": "1b2ff6293218bd83d1b1b5960e5e01e4dc9fe578e9299bfc7c4785d68beb3bfc",
+      "timestamp_utc": "2026-12-17T20:34:26.571848Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38535",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R041",
+      "cve": "CVE-2025-24049",
+      "package": "azure-cli",
+      "csaf_document": "cve-2025-24049.json",
+      "csaf_sha256": "8a36352736a5b233ec5449459f163e215efb1ef2a2fb46cd31f5450ba8fa7abc",
+      "timestamp_utc": "2026-12-17T20:34:27.462076Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-24049",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "azure-cli",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R042",
+      "cve": "CVE-2025-38601",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38601.json",
+      "csaf_sha256": "3b018a606574712a770335f172e58b9e4f028e70227d3c53783b84a8fd794012",
+      "timestamp_utc": "2026-12-17T20:34:27.980930Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38601",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R043",
+      "cve": "CVE-2025-38160",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38160.json",
+      "csaf_sha256": "324735d52df98efb2dc8134bc764c641b32268ed56661ff63b46c95a44ee82b3",
+      "timestamp_utc": "2026-12-17T20:34:28.874915Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38160",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "6.4.0",
+          "fix_release": "150600.8.52.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R044",
+      "cve": "CVE-2025-38491",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38491.json",
+      "csaf_sha256": "6092de00609a91b7c3558e8f1255c37cad312dad2d3b641fec79b19bfa45c1a9",
+      "timestamp_utc": "2026-12-17T20:34:29.785285Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38491",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "6.4.0",
+          "fix_release": "150600.8.52.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R045",
+      "cve": "CVE-2025-38582",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38582.json",
+      "csaf_sha256": "2b23e7b630cf2c1427ba343178bda38b47605bc2c6364d68a10815fb54794091",
+      "timestamp_utc": "2026-12-17T20:34:30.713459Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38582",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R046",
+      "cve": "CVE-2026-25897",
+      "package": "ImageMagick",
+      "csaf_document": "cve-2026-25897.json",
+      "csaf_sha256": "ef57ed5af3d6f891241e9463b623fd061d4cfa17c0db4bf45a7022e1e12462cc",
+      "timestamp_utc": "2026-12-17T20:34:31.621465Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2026-25897",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "ImageMagick",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "7.1.1.21",
+          "fix_release": "150600.3.42.2",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R047",
+      "cve": "CVE-2025-38510",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38510.json",
+      "csaf_sha256": "40d09eceb4af4c015e1b05d020b58b6f8f1febe868eafecdf8d68469a104e407",
+      "timestamp_utc": "2026-12-17T20:34:32.024481Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38510",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R048",
+      "cve": "CVE-2024-26661",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2024-26661.json",
+      "csaf_sha256": "7b614e72d78ac05c96f9fc3af71b5b8023ba25c83ed4517d8c0d095d6ca717a5",
+      "timestamp_utc": "2026-12-17T20:34:32.921812Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2024-26661",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R049",
+      "cve": "CVE-2025-68183",
+      "package": "cluster-md-kmp-default",
+      "csaf_document": "cve-2025-68183.json",
+      "csaf_sha256": "0e509046292948ddd0b7e6ddb60d2046ca2454c2832d26704730efd75d6f739a",
+      "timestamp_utc": "2026-12-17T20:34:33.581104Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-68183",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "cluster-md-kmp-default",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R050",
+      "cve": "CVE-2026-26284",
+      "package": "ImageMagick",
+      "csaf_document": "cve-2026-26284.json",
+      "csaf_sha256": "dcc7e1f99adeeb7deac7094a54c41e9bdb1fb9f7dba3ff9fd07a64d5a19c6703",
+      "timestamp_utc": "2026-12-17T20:34:34.353190Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2026-26284",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "ImageMagick",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "7.1.1.21",
+          "fix_release": "150600.3.42.2",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R051",
+      "cve": "CVE-2025-38602",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38602.json",
+      "csaf_sha256": "a0fd0a91d7148f139512cb32b08f5d8af51de19968bb9c46b2ce215e4dcd1561",
+      "timestamp_utc": "2026-12-17T20:34:34.699100Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38602",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R052",
+      "cve": "CVE-2023-52924",
+      "package": "kernel-source-rt",
+      "csaf_document": "cve-2023-52924.json",
+      "csaf_sha256": "0d762c66df6a8c9359bcfa9aed37ec5e3dd9d8aff09974bd23833ab4c277758e",
+      "timestamp_utc": "2026-12-17T20:34:35.551621Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2023-52924",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-rt",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R053",
+      "cve": "CVE-2025-38531",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38531.json",
+      "csaf_sha256": "893d93858a8938497fbb2c2e525834c2f80ada7a108e3fcfcaa0a10fd03e1c58",
+      "timestamp_utc": "2026-12-17T20:34:36.439368Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38531",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "6.4.0",
+          "fix_release": "150600.8.52.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R054",
+      "cve": "CVE-2024-46781",
+      "package": "cluster-md-kmp-default",
+      "csaf_document": "cve-2024-46781.json",
+      "csaf_sha256": "7cd9e151a13819aea643de899cb235f128cfdfac7e7defc39b1a20e94e5e55fb",
+      "timestamp_utc": "2026-12-17T20:34:37.335884Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2024-46781",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "cluster-md-kmp-default",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R055",
+      "cve": "CVE-2025-38520",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38520.json",
+      "csaf_sha256": "cb0ef57a53ed8948aeec282dd171264dc4dc6a0bb67ccefc30eb64e79b53bb7c",
+      "timestamp_utc": "2026-12-17T20:34:38.136802Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38520",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "6.4.0",
+          "fix_release": "150600.8.52.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R056",
+      "cve": "CVE-2025-38543",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38543.json",
+      "csaf_sha256": "5b7cae45c8261487aa0e5f93535342286cf927a901aab10251a68223a9ff4707",
+      "timestamp_utc": "2026-12-17T20:34:39.039104Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38543",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R057",
+      "cve": "CVE-2025-38516",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38516.json",
+      "csaf_sha256": "4cbb46859eb406a18f3014ca027beae7e548f185aba4d75885a505b952041288",
+      "timestamp_utc": "2026-12-17T20:34:39.907680Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38516",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R058",
+      "cve": "CVE-2025-11710",
+      "package": "MozillaThunderbird",
+      "csaf_document": "cve-2025-11710.json",
+      "csaf_sha256": "942c08b9dddfa7d71221557d05402cd0c70588fcb39339be3811eb00cf5b4ebe",
+      "timestamp_utc": "2026-12-17T20:34:40.720265Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-11710",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "MozillaThunderbird",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "140.4.0",
+          "fix_release": "150200.8.242.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R059",
+      "cve": "CVE-2024-35956",
+      "package": "cluster-md-kmp-default",
+      "csaf_document": "cve-2024-35956.json",
+      "csaf_sha256": "87ea3c6220fc19f97c287dc2ca5f52fd8fb653657d4f5ff37cac37e15a5613ec",
+      "timestamp_utc": "2026-12-17T20:34:40.896440Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2024-35956",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "cluster-md-kmp-default",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R060",
+      "cve": "CVE-2024-32462",
+      "package": "flatpak",
+      "csaf_document": "cve-2024-32462.json",
+      "csaf_sha256": "1b162b324d2f44b4d65d2069960e72c5c35aa21bf4c1b4d5b6945bc3727d0ee5",
+      "timestamp_utc": "2026-12-17T20:34:41.738033Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2024-32462",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "flatpak",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R061",
+      "cve": "CVE-2025-38555",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38555.json",
+      "csaf_sha256": "a7ab4477cca030be80b85acbe8d3b1fcb20479bbdba82f5467d24ca119661523",
+      "timestamp_utc": "2026-12-17T20:34:41.888308Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38555",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R062",
+      "cve": "CVE-2023-4130",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2023-4130.json",
+      "csaf_sha256": "5221fed8c80d54cde6d25069e3bf9dfda571ecc4f5f6a3f3b78e794f56714a39",
+      "timestamp_utc": "2026-12-17T20:34:42.688816Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2023-4130",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R063",
+      "cve": "CVE-2025-38441",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38441.json",
+      "csaf_sha256": "f2bf355957fc4e7212c29af9b6b7094cbc6708312832d980b3ae47ded0c23a81",
+      "timestamp_utc": "2026-12-17T20:34:43.590604Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38441",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "6.4.0",
+          "fix_release": "150600.8.52.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R064",
+      "cve": "CVE-2025-6140",
+      "package": "spdlog-devel",
+      "csaf_document": "cve-2025-6140.json",
+      "csaf_sha256": "e36d87f38bf351976cf84e4f76564a61eaf1edda7fdaa61ed386004a32bab578",
+      "timestamp_utc": "2026-12-17T20:34:44.508607Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-6140",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "spdlog-devel",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R065",
+      "cve": "CVE-2025-38459",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38459.json",
+      "csaf_sha256": "a12c29d431fb65ebf36ce506599718166a32b73123a5dd55ba66aad4d6df9198",
+      "timestamp_utc": "2026-12-17T20:34:44.572019Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38459",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "6.4.0",
+          "fix_release": "150600.8.52.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R066",
+      "cve": "CVE-2025-38439",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38439.json",
+      "csaf_sha256": "060a45e2c07a0287f7bda449df38c78d6974b91477f87a6fa75edd0e8e85225d",
+      "timestamp_utc": "2026-12-17T20:34:45.447743Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38439",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "6.4.0",
+          "fix_release": "150600.8.52.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R067",
+      "cve": "CVE-2025-38500",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38500.json",
+      "csaf_sha256": "54b93a075877bd43d3cbfa0b67ec6e567f22cb02a74af5cb8fe78f0ef53092e4",
+      "timestamp_utc": "2026-12-17T20:34:46.365307Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38500",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "6.4.0",
+          "fix_release": "150600.8.52.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R068",
+      "cve": "CVE-2025-38553",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38553.json",
+      "csaf_sha256": "60619c6e9b69d32448590e212d873df04c816d5c06ccdc7aa198249ebcd63fb5",
+      "timestamp_utc": "2026-12-17T20:34:47.306435Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38553",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R069",
+      "cve": "CVE-2025-38377",
+      "package": "cluster-md-kmp-default",
+      "csaf_document": "cve-2025-38377.json",
+      "csaf_sha256": "86e1314c485377f39cc81d389775b61bbd06367594bd12c16c7701b1a394f0bd",
+      "timestamp_utc": "2026-12-17T20:34:48.033910Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38377",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "cluster-md-kmp-default",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R070",
+      "cve": "CVE-2024-47076",
+      "package": "cups-filters",
+      "csaf_document": "cve-2024-47076.json",
+      "csaf_sha256": "1e061b56d188d78874b355c3f73985adbac3e2743e4bfd6d5216c232f3e124c1",
+      "timestamp_utc": "2026-12-17T20:34:48.824034Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2024-47076",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "cups-filters",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R071",
+      "cve": "CVE-2025-39857",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-39857.json",
+      "csaf_sha256": "e0612639fe37f3780546fe5c5df3b101e56657f913636bc10cf9046b76d3a7eb",
+      "timestamp_utc": "2026-12-17T20:34:49.028967Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-39857",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R072",
+      "cve": "CVE-2025-11708",
+      "package": "MozillaThunderbird",
+      "csaf_document": "cve-2025-11708.json",
+      "csaf_sha256": "cfa85eb85c3bced791e178638e81548f637204034f5c28908bdc7a735bea56df",
+      "timestamp_utc": "2026-12-17T20:34:49.867847Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-11708",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "MozillaThunderbird",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "140.4.0",
+          "fix_release": "150200.8.242.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R073",
+      "cve": "CVE-2026-25968",
+      "package": "ImageMagick",
+      "csaf_document": "cve-2026-25968.json",
+      "csaf_sha256": "24381af2acbebc89ac3414c213cbdb6af34db80bf57ecba5a11180b8e3a27986",
+      "timestamp_utc": "2026-12-17T20:34:50.041270Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2026-25968",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "ImageMagick",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "7.1.1.21",
+          "fix_release": "150600.3.42.2",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R074",
+      "cve": "CVE-2024-46733",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2024-46733.json",
+      "csaf_sha256": "f23e0c787ce178581f599463d80462af0dc7b3310788e383018b5084c73dbb6d",
+      "timestamp_utc": "2026-12-17T20:34:50.422242Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2024-46733",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "6.4.0",
+          "fix_release": "150600.8.52.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R075",
+      "cve": "CVE-2026-25971",
+      "package": "ImageMagick",
+      "csaf_document": "cve-2026-25971.json",
+      "csaf_sha256": "f9ffda817e7abfbe3e8a6562eb7e1a9df5ee4c18b4a7e1c7999ee457d852eb3a",
+      "timestamp_utc": "2026-12-17T20:34:51.397319Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2026-25971",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "ImageMagick",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "7.1.1.21",
+          "fix_release": "150600.3.42.2",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R076",
+      "cve": "CVE-2025-53817",
+      "package": "7zip",
+      "csaf_document": "cve-2025-53817.json",
+      "csaf_sha256": "3c258bb17aaf6ac1fb54d2f78b860d612e9e07d56d7bed4ab8c59d6367f23766",
+      "timestamp_utc": "2026-12-17T20:34:51.704656Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-53817",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "7zip",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R077",
+      "cve": "CVE-2023-45288",
+      "package": "prometheus-blackbox_exporter",
+      "csaf_document": "cve-2023-45288.json",
+      "csaf_sha256": "bb88dd9948f4cb7642394d743593ba98f3e842c24a1395034431a4aca05bbce1",
+      "timestamp_utc": "2026-12-17T20:34:51.841446Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2023-45288",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "prometheus-blackbox_exporter",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "0.26.0",
+          "fix_release": "150000.1.27.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R078",
+      "cve": "CVE-2023-40175",
+      "package": "ruby2.5-rubygem-puma",
+      "csaf_document": "cve-2023-40175.json",
+      "csaf_sha256": "132fb1479a7a4975b91a10372962c6656165b670a2cd05cc4ae912dc3ac29e07",
+      "timestamp_utc": "2026-12-17T20:34:52.769753Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2023-40175",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "ruby2.5-rubygem-puma",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R079",
+      "cve": "CVE-2025-38624",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38624.json",
+      "csaf_sha256": "9628361b971d07f1c801d19b33fe3dad31e61ebbed6021244045ec80e8352120",
+      "timestamp_utc": "2026-12-17T20:34:53.229351Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38624",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R080",
+      "cve": "CVE-2026-28418",
+      "package": "gvim",
+      "csaf_document": "cve-2026-28418.json",
+      "csaf_sha256": "0a4e694d386a13a34dc82356207e23e8e0a8a44574ae2026f80501fe59ffe398",
+      "timestamp_utc": "2026-12-17T20:34:54.102325Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2026-28418",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "gvim",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "9.2.0110",
+          "fix_release": "150500.20.43.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R081",
+      "cve": "CVE-2025-38635",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38635.json",
+      "csaf_sha256": "e19a587c650665555cbefcf599968d50a4ee6a404dffc84b2413c3a8eace296f",
+      "timestamp_utc": "2026-12-17T20:34:54.311898Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38635",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R082",
+      "cve": "CVE-2025-11714",
+      "package": "MozillaThunderbird",
+      "csaf_document": "cve-2025-11714.json",
+      "csaf_sha256": "a2f2c92a6cc20acbaee692574fa222b14fe8ec3d84598d511aacacf81b8baa5c",
+      "timestamp_utc": "2026-12-17T20:34:55.229977Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-11714",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "MozillaThunderbird",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "140.4.0",
+          "fix_release": "150200.8.242.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R083",
+      "cve": "CVE-2025-38663",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38663.json",
+      "csaf_sha256": "3e42737f463ff5a352997943a59af0bdab338277586b45620e1be7dba8faa532",
+      "timestamp_utc": "2026-12-17T20:34:55.410298Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38663",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R084",
+      "cve": "CVE-2025-38609",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38609.json",
+      "csaf_sha256": "850a87f29bf11c46f934d6c6b7d31037330cd565adb7d15e3853ddd621078ca3",
+      "timestamp_utc": "2026-12-17T20:34:56.382348Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38609",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R085",
+      "cve": "CVE-2025-38360",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38360.json",
+      "csaf_sha256": "15571c5f0db5b862e455964d584dde38f0f158203402fad1b8e03cb412a9ffc5",
+      "timestamp_utc": "2026-12-17T20:34:57.288288Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38360",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R086",
+      "cve": "CVE-2025-38352",
+      "package": "cluster-md-kmp-default",
+      "csaf_document": "cve-2025-38352.json",
+      "csaf_sha256": "6abc6d44a8c623ad73d1a7da1b8628361b5c17cc5c288b7002df8630cd96c3ae",
+      "timestamp_utc": "2026-12-17T20:34:58.187992Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38352",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "cluster-md-kmp-default",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R087",
+      "cve": "CVE-2025-38583",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38583.json",
+      "csaf_sha256": "a0c57eff7ae1c670c67b958b5d37243c2fbf37cf02435e2038609c172dc6bd04",
+      "timestamp_utc": "2026-12-17T20:34:59.073265Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38583",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R088",
+      "cve": "CVE-2026-25637",
+      "package": "ImageMagick",
+      "csaf_document": "cve-2026-25637.json",
+      "csaf_sha256": "279fafea487082a5600bcb11952421d0bc4d1d5df150bcd8e0f9c56e3dcc1bb0",
+      "timestamp_utc": "2026-12-17T20:34:59.987471Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2026-25637",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "ImageMagick",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "7.1.1.21",
+          "fix_release": "150600.3.42.2",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R089",
+      "cve": "CVE-2026-26066",
+      "package": "ImageMagick",
+      "csaf_document": "cve-2026-26066.json",
+      "csaf_sha256": "2ca06457787f166913c5e782688ca67a06d0d651ee71a4fe6c44c46cc431180d",
+      "timestamp_utc": "2026-12-17T20:35:00.421814Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2026-26066",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "ImageMagick",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "7.1.1.21",
+          "fix_release": "150600.3.42.2",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R090",
+      "cve": "CVE-2025-38550",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38550.json",
+      "csaf_sha256": "438620f2ff8426a6ed270b80123be534c5c00336c220c2c5690eaccd97c6ec88",
+      "timestamp_utc": "2026-12-17T20:35:00.786924Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38550",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R091",
+      "cve": "CVE-2025-38572",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38572.json",
+      "csaf_sha256": "9f74cf8fffb3af725550a44eee2af88f11bdeab641c3ebfbc767f68bab6d08cf",
+      "timestamp_utc": "2026-12-17T20:35:01.704619Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38572",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R092",
+      "cve": "CVE-2026-26983",
+      "package": "ImageMagick",
+      "csaf_document": "cve-2026-26983.json",
+      "csaf_sha256": "247316c36d143edf50bd172f8a6b0de3a47fdebaf3d74e28efae3b10147bcc9d",
+      "timestamp_utc": "2026-12-17T20:35:02.336516Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2026-26983",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "ImageMagick",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "7.1.1.21",
+          "fix_release": "150600.3.42.2",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R093",
+      "cve": "CVE-2025-38634",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38634.json",
+      "csaf_sha256": "42b8799fae8e0988b0434e7b78f22211cc31d66b30bf1c823800759f038ff3e9",
+      "timestamp_utc": "2026-12-17T20:35:02.882520Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38634",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R094",
+      "cve": "CVE-2025-38323",
+      "package": "cluster-md-kmp-default",
+      "csaf_document": "cve-2025-38323.json",
+      "csaf_sha256": "88f3f43fc26e490c5d8b2e73647801ccd85f8679bd6c3c9c1f46d3675d6db641",
+      "timestamp_utc": "2026-12-17T20:35:04.898627Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38323",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "cluster-md-kmp-default",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R095",
+      "cve": "CVE-2026-25986",
+      "package": "ImageMagick",
+      "csaf_document": "cve-2026-25986.json",
+      "csaf_sha256": "c894d86f6be4146be7160e58d344decd352def17990336798ac00640009b6e68",
+      "timestamp_utc": "2026-12-17T20:35:07.113703Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2026-25986",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "ImageMagick",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "7.1.1.21",
+          "fix_release": "150600.3.42.2",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R096",
+      "cve": "CVE-2025-11712",
+      "package": "MozillaThunderbird",
+      "csaf_document": "cve-2025-11712.json",
+      "csaf_sha256": "b4fe2308cd13c9cd07d50578653ba2bd97499effe44a5f48b6cf452ea8f509c6",
+      "timestamp_utc": "2026-12-17T20:35:07.907317Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-11712",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "MozillaThunderbird",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "140.4.0",
+          "fix_release": "150200.8.242.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R097",
+      "cve": "CVE-2025-38604",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38604.json",
+      "csaf_sha256": "98176ffa0bc2b9860f341d723e8ea845ec78090ed43880c1c8a5440f95753f4d",
+      "timestamp_utc": "2026-12-17T20:35:08.239959Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38604",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R098",
+      "cve": "CVE-2022-41723",
+      "package": "etcd",
+      "csaf_document": "cve-2022-41723.json",
+      "csaf_sha256": "50ddc69ffde1985afda9c66857b8141bbf1f2fc7fede8ec17fe9e6bc36cc88c8",
+      "timestamp_utc": "2026-12-17T20:35:10.295706Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2022-41723",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "etcd",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R099",
+      "cve": "CVE-2025-38644",
+      "package": "cluster-md-kmp-default",
+      "csaf_document": "cve-2025-38644.json",
+      "csaf_sha256": "b77ea7aa11ff5e314f124b004ee9b208646e5c17b3efe1a7e26adc1f29800b1d",
+      "timestamp_utc": "2026-12-17T20:35:10.947794Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38644",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "cluster-md-kmp-default",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R100",
+      "cve": "CVE-2025-38650",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38650.json",
+      "csaf_sha256": "9f3be462071cb558c4bdc1720d8dfafde3b37f9665a427bb4b66b4b1f2b0bca2",
+      "timestamp_utc": "2026-12-17T20:35:13.133931Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38650",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R101",
+      "cve": "CVE-2026-25989",
+      "package": "ImageMagick",
+      "csaf_document": "cve-2026-25989.json",
+      "csaf_sha256": "53ecae04cf959b515ec87788998517b41606faf2323a50b2abbc055730244c96",
+      "timestamp_utc": "2026-12-17T20:35:15.572525Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2026-25989",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "ImageMagick",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "7.1.1.21",
+          "fix_release": "150600.3.42.2",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R102",
+      "cve": "CVE-2025-38610",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38610.json",
+      "csaf_sha256": "62fb8dadb234a8c59f00e547c77a39bdf37d690a16565ebb9b46122d5cede6ba",
+      "timestamp_utc": "2026-12-17T20:35:16.198000Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38610",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R103",
+      "cve": "CVE-2025-38621",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38621.json",
+      "csaf_sha256": "ffb6cafc69bfae8cdd03134804931050392bc3728688c2f48114de90e55aa654",
+      "timestamp_utc": "2026-12-17T20:35:17.820818Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38621",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R104",
+      "cve": "CVE-2025-38464",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38464.json",
+      "csaf_sha256": "151c8db321e861c2ff97fd0ae6bec56bf4fefe4eb354d85430001c06821976f7",
+      "timestamp_utc": "2026-12-17T20:35:19.495792Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38464",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "6.4.0",
+          "fix_release": "150600.8.52.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R105",
+      "cve": "CVE-2023-6349",
+      "package": "libvpx-devel",
+      "csaf_document": "cve-2023-6349.json",
+      "csaf_sha256": "1d3da351281a105c618cea1938f1aa488ae7608834610ee5585e395c3f6ad20d",
+      "timestamp_utc": "2026-12-17T20:35:21.047298Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2023-6349",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "libvpx-devel",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "1.11.0",
+          "fix_release": "150400.3.7.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R106",
+      "cve": "CVE-2025-38075",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38075.json",
+      "csaf_sha256": "682eb2ef59bceed73c8ab58b7c755ec1aedee1cc634d1dab414acce4702dc236",
+      "timestamp_utc": "2026-12-17T20:35:21.465493Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38075",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R107",
+      "cve": "CVE-2026-25983",
+      "package": "ImageMagick",
+      "csaf_document": "cve-2026-25983.json",
+      "csaf_sha256": "5ea89e7e73228ae058c9c56b5c41185cf289806738aab747aac60a64d2c486ca",
+      "timestamp_utc": "2026-12-17T20:35:23.194522Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2026-25983",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "ImageMagick",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "7.1.1.21",
+          "fix_release": "150600.3.42.2",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R108",
+      "cve": "CVE-2025-38617",
+      "package": "cluster-md-kmp-default",
+      "csaf_document": "cve-2025-38617.json",
+      "csaf_sha256": "8a198307851dfaf9b2f10c2c1c1b7cb2e82bd55250bdf1700289bc122993ea42",
+      "timestamp_utc": "2026-12-17T20:35:23.853875Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38617",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "cluster-md-kmp-default",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R109",
+      "cve": "CVE-2025-22870",
+      "package": "prometheus-blackbox_exporter",
+      "csaf_document": "cve-2025-22870.json",
+      "csaf_sha256": "2c5dad0e764bf17b64780b88d2344d05b132e2018d3ff008bee9866f74d1d9b3",
+      "timestamp_utc": "2026-12-17T20:35:26.361582Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-22870",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "prometheus-blackbox_exporter",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "0.26.0",
+          "fix_release": "150000.1.27.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R110",
+      "cve": "CVE-2024-46780",
+      "package": "cluster-md-kmp-default",
+      "csaf_document": "cve-2024-46780.json",
+      "csaf_sha256": "a7487106bb720153ea78b566392d714f34cbd512f668b4437882e379ef0e40f1",
+      "timestamp_utc": "2026-12-17T20:35:31.777837Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2024-46780",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "cluster-md-kmp-default",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R111",
+      "cve": "CVE-2026-25985",
+      "package": "ImageMagick",
+      "csaf_document": "cve-2026-25985.json",
+      "csaf_sha256": "b795fdc202b616a621450486bad714795ed4215cd27fa0a992292fe0f9594e3b",
+      "timestamp_utc": "2026-12-17T20:35:33.806857Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2026-25985",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "ImageMagick",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "7.1.1.21",
+          "fix_release": "150600.3.42.2",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R112",
+      "cve": "CVE-2025-38630",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38630.json",
+      "csaf_sha256": "949283e846f5a5cea8d9a0ec27ec911a2d6867cabecc3f3228735329afba6fd0",
+      "timestamp_utc": "2026-12-17T20:35:34.592360Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38630",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R113",
+      "cve": "CVE-2024-35365",
+      "package": "ffmpeg",
+      "csaf_document": "cve-2024-35365.json",
+      "csaf_sha256": "0857b7895f2e56988c62c63618fe836751cecbfbe2b365b832ed8387a4c5e46c",
+      "timestamp_utc": "2026-12-17T20:35:36.567063Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2024-35365",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "ffmpeg",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R114",
+      "cve": "CVE-2025-38618",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38618.json",
+      "csaf_sha256": "52d62f11e76e305a6aa247870a648ae8300a608a07739cf1072c3b8b20a9836d",
+      "timestamp_utc": "2026-12-17T20:35:37.786571Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38618",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "6.4.0",
+          "fix_release": "150600.8.52.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R115",
+      "cve": "CVE-2025-38665",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38665.json",
+      "csaf_sha256": "376d722a87ce1349a5d778f89234f8b98a419cfc0ad841815150bd0b9e7c29d2",
+      "timestamp_utc": "2026-12-17T20:35:39.303599Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38665",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R116",
+      "cve": "CVE-2026-27727",
+      "package": "c3p0",
+      "csaf_document": "cve-2026-27727.json",
+      "csaf_sha256": "d4a4f60059549e5450c1fbbe4851e90c66f796510ff863fb6aff1c798e25e7aa",
+      "timestamp_utc": "2026-12-17T20:35:41.515972Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2026-27727",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "c3p0",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R117",
+      "cve": "CVE-2026-25795",
+      "package": "ImageMagick",
+      "csaf_document": "cve-2026-25795.json",
+      "csaf_sha256": "54efd966668f992dcd25a0075f9a47b3cd27b6168e56ce91459c94f287726eb9",
+      "timestamp_utc": "2026-12-17T20:35:41.590680Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2026-25795",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "ImageMagick",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "7.1.1.21",
+          "fix_release": "150600.3.42.2",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R118",
+      "cve": "CVE-2025-11713",
+      "package": "MozillaThunderbird",
+      "csaf_document": "cve-2025-11713.json",
+      "csaf_sha256": "94704cf22712213d02b4655b66bd7e7a7047a5394fd07648b9ff4f3984444e38",
+      "timestamp_utc": "2026-12-17T20:35:42.390770Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-11713",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "MozillaThunderbird",
+          "vex_status": "AFFECTED",
+          "fix_epoch": null,
+          "fix_version": "140.4.0",
+          "fix_release": "150200.8.242.1",
+          "fix_type": "rpm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R119",
+      "cve": "CVE-2025-38538",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38538.json",
+      "csaf_sha256": "fd9faee7df41b88eaf8ad8ecac36423e3f4a344d45b3a4dc22a0bc2e74ad1e93",
+      "timestamp_utc": "2026-12-17T20:35:42.806711Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38538",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "R120",
+      "cve": "CVE-2025-38512",
+      "package": "kernel-source-azure",
+      "csaf_document": "cve-2025-38512.json",
+      "csaf_sha256": "d1178d9bf24d406486011259b50bd85a9ec894acd3735e442181b54e97f1187a",
+      "timestamp_utc": "2026-12-17T20:35:45.522345Z",
+      "parser_success": true,
+      "persisted_rows": [
+        {
+          "cve": "CVE-2025-38512",
+          "cpe": "cpe:/o:opensuse:leap:15.6",
+          "package": "kernel-source-azure",
+          "vex_status": "NOT_AFFECTED",
+          "fix_epoch": null,
+          "fix_version": null,
+          "fix_release": null,
+          "fix_type": null
+        }
+      ],
+      "error": null
+    }
+  ]
+}

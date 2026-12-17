@@ -1,0 +1,27 @@
+{
+  "case_id": "R028",
+  "cve": "CVE-2026-24485",
+  "method": "audit.listSystemsByPatchStatusVEX",
+  "timestamp_utc": "2026-12-17T20:36:00.312052Z",
+  "response": [
+    {
+      "errata_advisories": [],
+      "system_id": 1000010003,
+      "channel_labels": [],
+      "patch_status": "AFFECTED_PATCH_UNAVAILABLE"
+    },
+    {
+      "errata_advisories": [],
+      "system_id": 1000010000,
+      "channel_labels": [],
+      "patch_status": "NOT_AFFECTED"
+    },
+    {
+      "errata_advisories": [],
+      "system_id": 1000010002,
+      "channel_labels": [],
+      "patch_status": "NOT_AFFECTED"
+    }
+  ],
+  "error": null
+}

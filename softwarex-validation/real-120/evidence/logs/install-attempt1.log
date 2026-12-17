@@ -1,0 +1,693 @@
+warning: Found NDB Packages.db database while attempting bdb backend: using ndb backend.
+warning: Found NDB Packages.db database while attempting bdb backend: using ndb backend.
+Loading repository data...
+Reading installed packages...
+warning: Found NDB Packages.db database while attempting bdb backend: using ndb backend.
+Resolving package dependencies...
+
+The following package is going to be downgraded:
+  cups-filters
+
+The following 346 NEW packages are going to be installed:
+  7zip GraphicsMagick ImageMagick ImageMagick-config-7-SUSE MozillaThunderbird azure-cli azure-cli-command-modules-nspkg azure-cli-core azure-cli-nspkg azure-cli-telemetry bubblewrap c3p0 cluster-md-kmp-default dconf desktop-file-utils dlm-kmp-default etcd fdupes ffmpeg flatpak fmt-devel fuse3 gdk-pixbuf-loader-rsvg gdk-pixbuf-query-loaders glibc-devel gtk3-data gtk3-schema gtk3-tools gvim hicolor-icon-theme java-21-openjdk-headless javapackages-filesystem javapackages-tools kernel-default kernel-devel-azure kernel-devel-rt kernel-macros kernel-source-azure kernel-source-rt ldns libFLAC8 libGraphicsMagick-Q16-3 libGraphicsMagick3-config libHalf23 libIex-2_2-23 libIlmImf-2_2-23 libIlmThread-2_2-23 libMagickCore-7_Q16HDRI10 libMagickWand-7_Q16HDRI10 libSDL2-2_0-0 libX11-xcb1 libXcomposite1 libXcursor1 libXdamage1 libXfixes3 libXft2 libXi6 libXinerama1 libXrandr2 libXtst6 libaom3 libappstream5 libarchive13 libasound2 libass9 libatk-1_0-0 libatk-bridge-2_0-0 libatspi0 libavc1394-0 libavcodec57 libavdevice57 libavfilter6 libavformat57 libavresample3 libavutil55 libbluetooth3 libbluray2 libcairo-gobject2 libcdio16 libcdio_cdda2 libcdio_paranoia2 libcelt0-2 libcolord2 libconfig++11 libdatrie1 libdav1d5 libdbus-glib-1-2 libdc1394-22 libdconf1 libdrm2 libedit0 libepoxy0 libevent-2_1-7 libfdk-aac2 libffado2 libfftw3-3 libflatpak0 libfmt8 libfribidi0 libfstrm0 libfuse3-3 libgdk_pixbuf-2_0-0 libglibmm-2_4-1 libgomp1 libgpm2 libgraphite2-3 libgsm1 libgthread-2_0-0 libgtk-3-0 libharfbuzz0 libheif1 libiec61883-0 libjack0 libjson-glib-1_0-0 liblc3-1 libldac2 libldns3 liblilv-0-0 liblqr-1-0 libltdl7 libmp3lame0 libmysofa1 libnl-config libnl3-200 libogg0 libopenjpeg1 libopus0 libostree libostree-1-1 libpango-1_0-0 libpcap1 libpcsclite1 libpipewire-0_3-0 libpolkit-agent-1-0 libpolkit-gobject-1-0 libpostproc54 libprotobuf-c1 libpulse0 libraw1394-11 libraw23 librsvg-2-2 libruby2_5-2_5 libsbc1 libserd-0-0 libsndfile1 libsord-0-0 libspdlog1_11 libspeex1 libsratom-0-0 libstdc++-devel libstdc++6-devel-gcc7 libstemmer1d libswresample2 libswscale4 libthai-data libthai0 libtheoradec1 libtheoraenc1 libtwolame0 libunbound2 libva-drm2 libva-x11-2 libva2 libvdpau1 libvorbis0 libvorbisenc2 libvpx-devel libvpx4 libvpx7 libvulkan1 libwayland-client0 libwayland-cursor0 libwayland-egl1 libwebp7 libwebpdemux2 libwebpmux3 libwebrtc-audio-processing-1-3 libwmf-0_2-7 libxcb-dri3-0 libxcb-shape0 libxcb-xfixes0 libxcrypt-devel libxkbcommon0 libxml++-3_0-1 libxmlb2 libyaml-0-2 linux-glibc-devel mchange-commons openssh openssh-clients openssh-common openssh-server perl-Bootloader pipewire-modules-0_3 pipewire-spa-plugins-0_2 polkit prometheus-blackbox_exporter python3-Deprecated python3-Fabric python3-PyGithub python3-PyJWT python3-Pygments python3-adal python3-antlr4-python3-runtime python3-applicationinsights python3-argcomplete python3-azure-appconfiguration python3-azure-batch python3-azure-common python3-azure-core python3-azure-cosmos python3-azure-data-nspkg python3-azure-data-tables python3-azure-datalake-store python3-azure-graphrbac python3-azure-keyvault python3-azure-keyvault-administration python3-azure-keyvault-certificates python3-azure-keyvault-keys python3-azure-keyvault-nspkg python3-azure-keyvault-secrets python3-azure-loganalytics python3-azure-mgmt-advisor python3-azure-mgmt-apimanagement python3-azure-mgmt-appconfiguration python3-azure-mgmt-applicationinsights python3-azure-mgmt-authorization python3-azure-mgmt-batch python3-azure-mgmt-batchai python3-azure-mgmt-billing python3-azure-mgmt-botservice python3-azure-mgmt-cdn python3-azure-mgmt-cognitiveservices python3-azure-mgmt-compute python3-azure-mgmt-consumption python3-azure-mgmt-containerinstance python3-azure-mgmt-containerregistry python3-azure-mgmt-containerservice python3-azure-mgmt-core python3-azure-mgmt-cosmosdb python3-azure-mgmt-databoxedge python3-azure-mgmt-datalake-analytics python3-azure-mgmt-datalake-nspkg python3-azure-mgmt-datalake-store python3-azure-mgmt-datamigration python3-azure-mgmt-deploymentmanager python3-azure-mgmt-devtestlabs python3-azure-mgmt-dns python3-azure-mgmt-eventgrid python3-azure-mgmt-eventhub python3-azure-mgmt-extendedlocation python3-azure-mgmt-hdinsight python3-azure-mgmt-imagebuilder python3-azure-mgmt-iotcentral python3-azure-mgmt-iothub python3-azure-mgmt-iothubprovisioningservices python3-azure-mgmt-keyvault python3-azure-mgmt-kusto python3-azure-mgmt-loganalytics python3-azure-mgmt-managedservices python3-azure-mgmt-managementgroups python3-azure-mgmt-maps python3-azure-mgmt-marketplaceordering python3-azure-mgmt-media python3-azure-mgmt-monitor python3-azure-mgmt-msi python3-azure-mgmt-netapp python3-azure-mgmt-network python3-azure-mgmt-nspkg python3-azure-mgmt-policyinsights python3-azure-mgmt-privatedns python3-azure-mgmt-rdbms python3-azure-mgmt-recoveryservices python3-azure-mgmt-recoveryservicesbackup python3-azure-mgmt-redhatopenshift python3-azure-mgmt-redis python3-azure-mgmt-relay python3-azure-mgmt-reservations python3-azure-mgmt-resource python3-azure-mgmt-search python3-azure-mgmt-security python3-azure-mgmt-servicebus python3-azure-mgmt-servicefabric python3-azure-mgmt-servicefabricmanagedclusters python3-azure-mgmt-servicelinker python3-azure-mgmt-signalr python3-azure-mgmt-sql python3-azure-mgmt-sqlvirtualmachine python3-azure-mgmt-storage python3-azure-mgmt-synapse python3-azure-mgmt-trafficmanager python3-azure-mgmt-web python3-azure-multiapi-storage python3-azure-nspkg python3-azure-storage-common python3-azure-storage-nspkg python3-azure-synapse-accesscontrol python3-azure-synapse-artifacts python3-azure-synapse-managedprivateendpoints python3-azure-synapse-nspkg python3-azure-synapse-spark python3-blinker python3-colorama python3-decorator python3-fluidity-sm python3-humanfriendly python3-invoke python3-isodate python3-javaproperties python3-jsondiff python3-knack python3-lexicon python3-msal python3-msal-extensions python3-msrest python3-msrestazure python3-oauthlib python3-pkginfo python3-portalocker python3-pydocumentdb python3-python-dateutil python3-requests-oauthlib python3-scp python3-semver python3-sshtunnel python3-tabulate python3-websocket-client python3-wheel python3-wrapt python3-xmltodict ruby-common ruby2.5 ruby2.5-rubygem-gem2rpm ruby2.5-rubygem-nio4r ruby2.5-rubygem-puma ruby2.5-stdlib spdlog-devel system-user-flatpak system-user-prometheus unbound unbound-anchor vim-data vim-data-common xdg-dbus-proxy xdg-desktop-portal xkeyboard-config
+
+The following package requires a system reboot:
+  kernel-default
+
+1 package to downgrade, 346 new.
+Overall download size: 709.0 MiB. Already cached: 0 B. After the operation, additional 4.5 GiB will be used.
+
+    Note: System reboot required.
+
+Backend:  classic_rpmtrans
+Continue? [y/n/v/...? shows all options] (y): y
+Retrieving: ImageMagick-config-7-SUSE-7.1.1.21-150600.1.11.x86_64 (ga-oss) (1/347), 146.1 KiB    
+Retrieving: ImageMagick-config-7-SUSE-7.1.1.21-150600.1.11.x86_64.rpm [........done (197.8 KiB/s)]
+Retrieving: bubblewrap-0.8.0-150500.3.3.1.x86_64 (ga-oss) (2/347),  69.3 KiB    
+Retrieving: bubblewrap-0.8.0-150500.3.3.1.x86_64.rpm [.....done]
+Retrieving: dconf-0.40.0-150600.9.3.x86_64 (ga-oss) (3/347),  84.4 KiB    
+Retrieving: dconf-0.40.0-150600.9.3.x86_64.rpm [..done]
+Retrieving: libdconf1-0.40.0-150600.9.3.x86_64 (ga-oss) (4/347),  44.0 KiB    
+Retrieving: libdconf1-0.40.0-150600.9.3.x86_64.rpm [..done (26.8 KiB/s)]
+Retrieving: desktop-file-utils-0.26-150400.3.3.1.x86_64 (ga-oss) (5/347), 101.1 KiB    
+Retrieving: desktop-file-utils-0.26-150400.3.3.1.x86_64.rpm [...done (740.8 KiB/s)]
+Retrieving: fdupes-2.1.2-150400.1.86.x86_64 (ga-oss) (6/347),  30.6 KiB    
+Retrieving: fdupes-2.1.2-150400.1.86.x86_64.rpm [...done (11.3 KiB/s)]
+Retrieving: gdk-pixbuf-query-loaders-2.42.10-150600.1.4.x86_64 (ga-oss) (7/347),  34.9 KiB    
+Retrieving: gdk-pixbuf-query-loaders-2.42.10-150600.1.4.x86_64.rpm [..done (9.9 KiB/s)]
+Retrieving: gtk3-data-3.24.38+111-150600.1.3.noarch (ga-oss) (8/347), 118.3 KiB    
+Retrieving: gtk3-data-3.24.38+111-150600.1.3.noarch.rpm [....done (1.3 MiB/s)]
+Retrieving: gtk3-schema-3.24.38+111-150600.1.3.noarch (ga-oss) (9/347), 118.1 KiB    
+Retrieving: gtk3-schema-3.24.38+111-150600.1.3.noarch.rpm [...done (1.3 MiB/s)]
+Retrieving: hicolor-icon-theme-0.17-150600.19.2.noarch (ga-oss) (10/347),  46.2 KiB    
+Retrieving: hicolor-icon-theme-0.17-150600.19.2.noarch.rpm [...done]
+Retrieving: javapackages-filesystem-6.2.0-150200.3.12.1.x86_64 (ga-oss) (11/347),  21.6 KiB    
+Retrieving: javapackages-filesystem-6.2.0-150200.3.12.1.x86_64.rpm [..done (21.6 KiB/s)]
+Retrieving: kernel-macros-6.4.0-150600.21.2.noarch (ga-oss) (12/347),   2.7 MiB    
+Retrieving: kernel-macros-6.4.0-150600.21.2.noarch.rpm [............done (2.8 MiB/s)]
+Retrieving: libGraphicsMagick3-config-1.3.42-150600.1.10.x86_64 (ga-oss) (13/347),  65.8 KiB    
+Retrieving: libGraphicsMagick3-config-1.3.42-150600.1.10.x86_64.rpm [...done]
+Retrieving: libHalf23-2.2.1-150000.3.3.1.x86_64 (ga-oss) (14/347),  23.7 KiB    
+Retrieving: libHalf23-2.2.1-150000.3.3.1.x86_64.rpm [..done (14.1 KiB/s)]
+Retrieving: libIex-2_2-23-2.2.1-150000.3.3.1.x86_64 (ga-oss) (15/347),  32.2 KiB    
+Retrieving: libIex-2_2-23-2.2.1-150000.3.3.1.x86_64.rpm [..done (14.1 KiB/s)]
+Retrieving: libX11-xcb1-1.8.7-150600.1.2.x86_64 (ga-oss) (16/347),  28.5 KiB    
+Retrieving: libX11-xcb1-1.8.7-150600.1.2.x86_64.rpm [..done (16.0 KiB/s)]
+Retrieving: libXcomposite1-0.4.4-1.23.x86_64 (ga-oss) (17/347),  11.6 KiB    
+Retrieving: libXcomposite1-0.4.4-1.23.x86_64.rpm [..done (11.6 KiB/s)]
+Retrieving: libXdamage1-1.1.4-1.23.x86_64 (ga-oss) (18/347),  11.4 KiB    
+Retrieving: libXdamage1-1.1.4-1.23.x86_64.rpm [..done]
+Retrieving: libXfixes3-6.0.0-150400.1.4.x86_64 (ga-oss) (19/347),  16.1 KiB    
+Retrieving: libXfixes3-6.0.0-150400.1.4.x86_64.rpm [..done (16.1 KiB/s)]
+Retrieving: libXft2-2.3.2-1.33.x86_64 (ga-oss) (20/347),  43.5 KiB    
+Retrieving: libXft2-2.3.2-1.33.x86_64.rpm [....done (13.6 KiB/s)]
+Retrieving: libXi6-1.7.9-3.2.1.x86_64 (ga-oss) (21/347),  35.6 KiB    
+Retrieving: libXi6-1.7.9-3.2.1.x86_64.rpm [..done]
+Retrieving: libXinerama1-1.1.3-1.22.x86_64 (ga-oss) (22/347),  11.2 KiB    
+Retrieving: libXinerama1-1.1.3-1.22.x86_64.rpm [...done]
+Retrieving: libXrandr2-1.5.1-2.17.x86_64 (ga-oss) (23/347),  23.3 KiB    
+Retrieving: libXrandr2-1.5.1-2.17.x86_64.rpm [..done]
+Retrieving: libXtst6-1.2.3-1.24.x86_64 (ga-oss) (24/347),  17.2 KiB    
+Retrieving: libXtst6-1.2.3-1.24.x86_64.rpm [..done (9.9 KiB/s)]
+Retrieving: libaom3-3.7.1-150600.1.3.x86_64 (ga-oss) (25/347),   1.8 MiB    
+Retrieving: libaom3-3.7.1-150600.1.3.x86_64.rpm [.......done (3.0 MiB/s)]
+Retrieving: libarchive13-3.7.2-150600.1.7.x86_64 (ga-oss) (26/347), 340.3 KiB    
+Retrieving: libarchive13-3.7.2-150600.1.7.x86_64.rpm [..done (2.8 KiB/s)]
+Retrieving: libasound2-1.2.10-150600.2.3.x86_64 (ga-oss) (27/347), 449.6 KiB    
+Retrieving: libasound2-1.2.10-150600.2.3.x86_64.rpm [....done (3.1 MiB/s)]
+Retrieving: libatk-1_0-0-2.50.0-150600.1.2.x86_64 (ga-oss) (28/347),  71.3 KiB    
+Retrieving: libatk-1_0-0-2.50.0-150600.1.2.x86_64.rpm [..done (14.1 KiB/s)]
+Retrieving: libbluetooth3-5.71-150600.1.3.x86_64 (ga-oss) (29/347), 153.3 KiB    
+Retrieving: libbluetooth3-5.71-150600.1.3.x86_64.rpm [..done (2.8 KiB/s)]
+Retrieving: libbluray2-1.3.0-150300.10.9.1.x86_64 (ga-oss) (30/347), 165.3 KiB    
+Retrieving: libbluray2-1.3.0-150300.10.9.1.x86_64.rpm [..done (2.9 KiB/s)]
+Retrieving: libcairo-gobject2-1.18.0-150600.1.3.x86_64 (ga-oss) (31/347),  43.6 KiB    
+Retrieving: libcairo-gobject2-1.18.0-150600.1.3.x86_64.rpm [..done]
+Retrieving: libcdio16-0.94-150000.6.13.1.x86_64 (ga-oss) (32/347),  65.0 KiB    
+Retrieving: libcdio16-0.94-150000.6.13.1.x86_64.rpm [...done]
+Retrieving: libcelt0-2-0.11.3-150000.3.5.1.x86_64 (ga-oss) (33/347),  55.3 KiB    
+Retrieving: libcelt0-2-0.11.3-150000.3.5.1.x86_64.rpm [..done]
+Retrieving: libcolord2-1.4.6-150600.1.5.x86_64 (ga-oss) (34/347), 145.2 KiB    
+Retrieving: libcolord2-1.4.6-150600.1.5.x86_64.rpm [...done (615.9 KiB/s)]
+Retrieving: libconfig++11-1.7-2.12.x86_64 (ga-oss) (35/347),  55.6 KiB    
+Retrieving: libconfig++11-1.7-2.12.x86_64.rpm [..done]
+Retrieving: libdatrie1-0.2.9-1.25.x86_64 (ga-oss) (36/347),  43.5 KiB    
+Retrieving: libdatrie1-0.2.9-1.25.x86_64.rpm [..done]
+Retrieving: libdav1d5-0.9.2-150400.3.3.1.x86_64 (ga-oss) (37/347), 427.3 KiB    
+Retrieving: libdav1d5-0.9.2-150400.3.3.1.x86_64.rpm [....done (2.7 MiB/s)]
+Retrieving: libdbus-glib-1-2-0.112-150600.1.3.x86_64 (ga-oss) (38/347),  84.7 KiB    
+Retrieving: libdbus-glib-1-2-0.112-150600.1.3.x86_64.rpm [..done (16.9 KiB/s)]
+Retrieving: libdrm2-2.4.118-150600.1.4.x86_64 (ga-oss) (39/347),  77.1 KiB    
+Retrieving: libdrm2-2.4.118-150600.1.4.x86_64.rpm [..done]
+Retrieving: libedit0-3.1.snap20150325-2.12.x86_64 (ga-oss) (40/347),  94.3 KiB    
+Retrieving: libedit0-3.1.snap20150325-2.12.x86_64.rpm [..done]
+Retrieving: libepoxy0-1.5.10-150500.1.2.x86_64 (ga-oss) (41/347), 194.9 KiB    
+Retrieving: libepoxy0-1.5.10-150500.1.2.x86_64.rpm [...done (1.8 MiB/s)]
+Retrieving: libevent-2_1-7-2.1.12-150600.1.2.x86_64 (ga-oss) (42/347), 263.4 KiB    
+Retrieving: libevent-2_1-7-2.1.12-150600.1.2.x86_64.rpm [...done (2.3 MiB/s)]
+Retrieving: libfdk-aac2-2.0.0-150400.3.2.1.x86_64 (ga-oss) (43/347), 363.4 KiB    
+Retrieving: libfdk-aac2-2.0.0-150400.3.2.1.x86_64.rpm [...done (3.3 MiB/s)]
+Retrieving: libfftw3-3-3.3.9-150300.3.3.1.x86_64 (ga-oss) (44/347),   1.4 MiB    
+Retrieving: libfftw3-3-3.3.9-150300.3.3.1.x86_64.rpm [.....done (3.4 MiB/s)]
+Retrieving: libfmt8-8.0.1-150400.1.8.x86_64 (ga-oss) (45/347),  75.5 KiB    
+Retrieving: libfmt8-8.0.1-150400.1.8.x86_64.rpm [...done]
+Retrieving: libfribidi0-1.0.10-150400.3.3.1.x86_64 (ga-oss) (46/347),  39.1 KiB    
+Retrieving: libfribidi0-1.0.10-150400.3.3.1.x86_64.rpm [..done (19.7 KiB/s)]
+Retrieving: libfstrm0-0.6.1-150300.9.5.1.x86_64 (ga-oss) (47/347),  26.5 KiB    
+Retrieving: libfstrm0-0.6.1-150300.9.5.1.x86_64.rpm [..done (16.4 KiB/s)]
+Retrieving: libfuse3-3-3.10.5-150400.1.7.x86_64 (ga-oss) (48/347),  75.2 KiB    
+Retrieving: libfuse3-3-3.10.5-150400.1.7.x86_64.rpm [...done (69.4 KiB/s)]
+Retrieving: libglibmm-2_4-1-2.66.6-150600.1.2.x86_64 (ga-oss) (49/347), 230.1 KiB    
+Retrieving: libglibmm-2_4-1-2.66.6-150600.1.2.x86_64.rpm [....done (2.5 MiB/s)]
+Retrieving: libgomp1-13.2.1+git8285-150000.1.9.1.x86_64 (ga-oss) (50/347), 158.0 KiB    
+Retrieving: libgomp1-13.2.1+git8285-150000.1.9.1.x86_64.rpm [..done (3.0 KiB/s)]
+Retrieving: libgpm2-1.20.7-7.3.1.x86_64 (ga-oss) (51/347),  18.3 KiB    
+Retrieving: libgpm2-1.20.7-7.3.1.x86_64.rpm [..done (18.3 KiB/s)]
+Retrieving: libgraphite2-3-1.3.14-150600.1.5.x86_64 (ga-oss) (52/347),  73.8 KiB    
+Retrieving: libgraphite2-3-1.3.14-150600.1.5.x86_64.rpm [..done]
+Retrieving: libgsm1-1.0.14-150000.3.6.1.x86_64 (ga-oss) (53/347),  28.2 KiB    
+Retrieving: libgsm1-1.0.14-150000.3.6.1.x86_64.rpm [..done (2.8 KiB/s)]
+Retrieving: libgthread-2_0-0-2.78.3-150600.2.2.x86_64 (ga-oss) (54/347), 143.0 KiB    
+Retrieving: libgthread-2_0-0-2.78.3-150600.2.2.x86_64.rpm [...done (897.2 KiB/s)]
+Retrieving: libjack0-1.9.12-150000.3.3.1.x86_64 (ga-oss) (55/347),  94.7 KiB    
+Retrieving: libjack0-1.9.12-150000.3.3.1.x86_64.rpm [..done (12.3 KiB/s)]
+Retrieving: libjson-glib-1_0-0-1.8.0-150600.1.3.x86_64 (ga-oss) (56/347),  76.5 KiB    
+Retrieving: libjson-glib-1_0-0-1.8.0-150600.1.3.x86_64.rpm [..done]
+Retrieving: liblc3-1-1.0.4-150600.1.3.x86_64 (ga-oss) (57/347),  71.9 KiB    
+Retrieving: liblc3-1-1.0.4-150600.1.3.x86_64.rpm [..done]
+Retrieving: libldac2-2.0.2.3-150300.3.2.1.x86_64 (ga-oss) (58/347),  35.7 KiB    
+Retrieving: libldac2-2.0.2.3-150300.3.2.1.x86_64.rpm [..done (19.7 KiB/s)]
+Retrieving: libldns3-1.8.3-150600.1.4.x86_64 (ga-oss) (59/347), 163.1 KiB    
+Retrieving: libldns3-1.8.3-150600.1.4.x86_64.rpm [...done (584.2 KiB/s)]
+Retrieving: liblqr-1-0-0.4.2-1.27.x86_64 (ga-oss) (60/347),  33.5 KiB    
+Retrieving: liblqr-1-0-0.4.2-1.27.x86_64.rpm [..done (16.9 KiB/s)]
+Retrieving: libltdl7-2.4.6-150000.3.6.2.x86_64 (ga-oss) (61/347),  32.6 KiB    
+Retrieving: libltdl7-2.4.6-150000.3.6.2.x86_64.rpm [..done (12.2 KiB/s)]
+Retrieving: libmp3lame0-3.100-150000.3.5.1.x86_64 (ga-oss) (62/347), 145.4 KiB    
+Retrieving: libmp3lame0-3.100-150000.3.5.1.x86_64.rpm [...done (646.4 KiB/s)]
+Retrieving: libmysofa1-1.3.2-150600.1.4.x86_64 (ga-oss) (63/347),   1.1 MiB    
+Retrieving: libmysofa1-1.3.2-150600.1.4.x86_64.rpm [......done (2.1 MiB/s)]
+Retrieving: libnl-config-3.3.0-1.29.noarch (ga-oss) (64/347),  14.4 KiB    
+Retrieving: libnl-config-3.3.0-1.29.noarch.rpm [..done (14.4 KiB/s)]
+Retrieving: libogg0-1.3.2-150000.3.4.1.x86_64 (ga-oss) (65/347),  23.6 KiB    
+Retrieving: libogg0-1.3.2-150000.3.4.1.x86_64.rpm [..done (15.5 KiB/s)]
+Retrieving: libopenjpeg1-1.5.2-150000.4.10.1.x86_64 (ga-oss) (66/347),  83.2 KiB    
+Retrieving: libopenjpeg1-1.5.2-150000.4.10.1.x86_64.rpm [..done]
+Retrieving: libopus0-1.3.1-150000.3.8.1.x86_64 (ga-oss) (67/347), 204.7 KiB    
+Retrieving: libopus0-1.3.1-150000.3.8.1.x86_64.rpm [....done (1.5 MiB/s)]
+Retrieving: libpcsclite1-1.9.4-150400.1.9.x86_64 (ga-oss) (68/347),  32.8 KiB    
+Retrieving: libpcsclite1-1.9.4-150400.1.9.x86_64.rpm [..done (11.1 KiB/s)]
+Retrieving: libpolkit-agent-1-0-121-150500.3.3.1.x86_64 (ga-oss) (69/347),  30.7 KiB    
+Retrieving: libpolkit-agent-1-0-121-150500.3.3.1.x86_64.rpm [..done]
+Retrieving: libpolkit-gobject-1-0-121-150500.3.3.1.x86_64 (ga-oss) (70/347),  49.6 KiB    
+Retrieving: libpolkit-gobject-1-0-121-150500.3.3.1.x86_64.rpm [..done (3.7 KiB/s)]
+Retrieving: polkit-121-150500.3.3.1.x86_64 (ga-oss) (71/347), 127.9 KiB    
+Retrieving: polkit-121-150500.3.3.1.x86_64.rpm [..done (2.8 KiB/s)]
+Retrieving: libprotobuf-c1-1.5.0-150600.1.4.x86_64 (ga-oss) (72/347),  30.3 KiB    
+Retrieving: libprotobuf-c1-1.5.0-150600.1.4.x86_64.rpm [..done (10.8 KiB/s)]
+Retrieving: libraw1394-11-2.1.2-150600.1.3.x86_64 (ga-oss) (73/347),  30.6 KiB    
+Retrieving: libraw1394-11-2.1.2-150600.1.3.x86_64.rpm [..done (9.9 KiB/s)]
+Retrieving: libruby2_5-2_5-2.5.9-150000.4.29.1.x86_64 (ga-oss) (74/347), 938.0 KiB    
+Retrieving: libruby2_5-2_5-2.5.9-150000.4.29.1.x86_64.rpm [.....done (3.0 MiB/s)]
+Retrieving: libsbc1-1.3-3.2.1.x86_64 (ga-oss) (75/347),  36.6 KiB    
+Retrieving: libsbc1-1.3-3.2.1.x86_64.rpm [..done]
+Retrieving: libserd-0-0-0.30.6-150300.3.2.1.x86_64 (ga-oss) (76/347),  57.1 KiB    
+Retrieving: libserd-0-0-0.30.6-150300.3.2.1.x86_64.rpm [..done]
+Retrieving: libspeex1-1.2-150000.3.5.2.x86_64 (ga-oss) (77/347),  57.6 KiB    
+Retrieving: libspeex1-1.2-150000.3.5.2.x86_64.rpm [..done (8.5 KiB/s)]
+Retrieving: libstemmer1d-2.2.0-150600.1.3.x86_64 (ga-oss) (78/347), 117.1 KiB    
+Retrieving: libstemmer1d-2.2.0-150600.1.3.x86_64.rpm [...done (868.8 KiB/s)]
+Retrieving: libthai-data-0.1.29-150400.1.4.x86_64 (ga-oss) (79/347), 139.8 KiB    
+Retrieving: libthai-data-0.1.29-150400.1.4.x86_64.rpm [..done (2.9 KiB/s)]
+Retrieving: libtheoradec1-1.1.1-150000.3.3.1.x86_64 (ga-oss) (80/347),  54.0 KiB    
+Retrieving: libtheoradec1-1.1.1-150000.3.3.1.x86_64.rpm [..done (11.3 KiB/s)]
+Retrieving: libtwolame0-0.3.13-150000.3.2.2.x86_64 (ga-oss) (81/347),  51.6 KiB    
+Retrieving: libtwolame0-0.3.13-150000.3.2.2.x86_64.rpm [..done (13.6 KiB/s)]
+Retrieving: libva2-2.20.0-150600.1.3.x86_64 (ga-oss) (82/347),  87.7 KiB    
+Retrieving: libva2-2.20.0-150600.1.3.x86_64.rpm [..done]
+Retrieving: libvdpau1-1.1.1-150000.3.4.1.x86_64 (ga-oss) (83/347),  25.3 KiB    
+Retrieving: libvdpau1-1.1.1-150000.3.4.1.x86_64.rpm [..done (13.6 KiB/s)]
+Retrieving: libvpx4-1.6.1-150000.6.11.1.x86_64 (ga-oss) (84/347), 609.1 KiB    
+Retrieving: libvpx4-1.6.1-150000.6.11.1.x86_64.rpm [.....done (2.6 MiB/s)]
+Retrieving: libvpx7-1.11.0-150400.3.3.1.x86_64 (ga-oss) (85/347), 819.1 KiB    
+Retrieving: libvpx7-1.11.0-150400.3.3.1.x86_64.rpm [...done (4.3 MiB/s)]
+Retrieving: libvulkan1-1.3.275.0-150600.1.2.x86_64 (ga-oss) (86/347), 138.5 KiB    
+Retrieving: libvulkan1-1.3.275.0-150600.1.2.x86_64.rpm [...done]
+Retrieving: libwayland-client0-1.22.0-150600.1.6.x86_64 (ga-oss) (87/347),  39.7 KiB    
+Retrieving: libwayland-client0-1.22.0-150600.1.6.x86_64.rpm [..done (15.5 KiB/s)]
+Retrieving: libwayland-egl1-99~1.22.0-150600.1.6.x86_64 (ga-oss) (88/347),  18.6 KiB    
+Retrieving: libwayland-egl1-99~1.22.0-150600.1.6.x86_64.rpm [..done (16.9 KiB/s)]
+Retrieving: libwebp7-1.0.3-150200.3.10.1.x86_64 (ga-oss) (89/347), 198.9 KiB    
+Retrieving: libwebp7-1.0.3-150200.3.10.1.x86_64.rpm [...done (750.7 KiB/s)]
+Retrieving: libwebrtc-audio-processing-1-3-1.3-150600.1.3.x86_64 (ga-oss) (90/347), 364.0 KiB    
+Retrieving: libwebrtc-audio-processing-1-3-1.3-150600.1.3.x86_64.rpm [...done (3.0 MiB/s)]
+Retrieving: libwmf-0_2-7-0.2.12-150000.4.4.1.x86_64 (ga-oss) (91/347), 141.3 KiB    
+Retrieving: libwmf-0_2-7-0.2.12-150000.4.4.1.x86_64.rpm [..done (2.9 KiB/s)]
+Retrieving: libxcb-dri3-0-1.13-150000.3.9.1.x86_64 (ga-oss) (92/347),  14.3 KiB    
+Retrieving: libxcb-dri3-0-1.13-150000.3.9.1.x86_64.rpm [..done (14.3 KiB/s)]
+Retrieving: libxcb-shape0-1.13-150000.3.9.1.x86_64 (ga-oss) (93/347),  13.7 KiB    
+Retrieving: libxcb-shape0-1.13-150000.3.9.1.x86_64.rpm [..done (13.7 KiB/s)]
+Retrieving: libxcb-xfixes0-1.13-150000.3.9.1.x86_64 (ga-oss) (94/347),  16.8 KiB    
+Retrieving: libxcb-xfixes0-1.13-150000.3.9.1.x86_64.rpm [..done (9.9 KiB/s)]
+Retrieving: libxcrypt-devel-4.4.15-150300.4.7.1.x86_64 (ga-oss) (95/347),  32.6 KiB    
+Retrieving: libxcrypt-devel-4.4.15-150300.4.7.1.x86_64.rpm [..done]
+Retrieving: libyaml-0-2-0.1.7-1.17.x86_64 (ga-oss) (96/347),  50.7 KiB    
+Retrieving: libyaml-0-2-0.1.7-1.17.x86_64.rpm [..done (15.4 KiB/s)]
+Retrieving: linux-glibc-devel-6.4-150600.2.17.x86_64 (ga-oss) (97/347),   1.2 MiB    
+Retrieving: linux-glibc-devel-6.4-150600.2.17.x86_64.rpm [......done (3.1 MiB/s)]
+Retrieving: openssh-common-9.6p1-150600.4.2.x86_64 (ga-oss) (98/347), 537.4 KiB    
+Retrieving: openssh-common-9.6p1-150600.4.2.x86_64.rpm [...done (3.7 MiB/s)]
+Retrieving: perl-Bootloader-1.8.1-150600.1.1.x86_64 (ga-oss) (99/347),  42.0 KiB    
+Retrieving: perl-Bootloader-1.8.1-150600.1.1.x86_64.rpm [..done (19.2 KiB/s)]
+Retrieving: python3-PyJWT-2.4.0-150200.3.8.1.noarch (ga-oss) (100/347),  58.0 KiB    
+Retrieving: python3-PyJWT-2.4.0-150200.3.8.1.noarch.rpm [..done (14.1 KiB/s)]
+Retrieving: python3-Pygments-2.6.1-4.3.1.noarch (ga-oss) (101/347),   1.3 MiB    
+Retrieving: python3-Pygments-2.6.1-4.3.1.noarch.rpm [.....done (3.5 MiB/s)]
+Retrieving: python3-antlr4-python3-runtime-4.8-3.3.1.noarch (ga-oss) (102/347), 201.4 KiB    
+Retrieving: python3-antlr4-python3-runtime-4.8-3.3.1.noarch.rpm [...done (1.8 MiB/s)]
+Retrieving: python3-applicationinsights-0.11.10-150200.9.3.2.noarch (ga-oss) (103/347),  85.7 KiB    
+Retrieving: python3-applicationinsights-0.11.10-150200.9.3.2.noarch.rpm [..done (12.1 KiB/s)]
+Retrieving: python3-azure-nspkg-3.0.2-150200.9.3.2.noarch (ga-oss) (104/347),  11.4 KiB    
+Retrieving: python3-azure-nspkg-3.0.2-150200.9.3.2.noarch.rpm [..done (11.4 KiB/s)]
+Retrieving: python3-blinker-1.4-150000.3.6.1.noarch (ga-oss) (105/347),  29.3 KiB    
+Retrieving: python3-blinker-1.4-150000.3.6.1.noarch.rpm [..done (22.6 KiB/s)]
+Retrieving: python3-colorama-0.4.4-1.1.noarch (ga-oss) (106/347),  43.2 KiB    
+Retrieving: python3-colorama-0.4.4-1.1.noarch.rpm [..done (22.4 KiB/s)]
+Retrieving: python3-decorator-4.4.2-7.3.13.noarch (ga-oss) (107/347),  30.7 KiB    
+Retrieving: python3-decorator-4.4.2-7.3.13.noarch.rpm [..done (11.3 KiB/s)]
+Retrieving: python3-fluidity-sm-0.2.0-3.3.1.noarch (ga-oss) (108/347),  18.5 KiB    
+Retrieving: python3-fluidity-sm-0.2.0-3.3.1.noarch.rpm [..done (3.7 KiB/s)]
+Retrieving: python3-humanfriendly-10.0-150100.6.3.3.noarch (ga-oss) (109/347), 146.1 KiB    
+Retrieving: python3-humanfriendly-10.0-150100.6.3.3.noarch.rpm [...done (654.2 KiB/s)]
+Retrieving: python3-isodate-0.6.0-3.7.1.noarch (ga-oss) (110/347),  57.6 KiB    
+Retrieving: python3-isodate-0.6.0-3.7.1.noarch.rpm [..done]
+Retrieving: python3-javaproperties-0.7.0-3.3.1.noarch (ga-oss) (111/347),  41.8 KiB    
+Retrieving: python3-javaproperties-0.7.0-3.3.1.noarch.rpm [..done (19.7 KiB/s)]
+Retrieving: python3-jsondiff-1.3.0-150100.3.6.3.noarch (ga-oss) (112/347),  24.0 KiB    
+Retrieving: python3-jsondiff-1.3.0-150100.3.6.3.noarch.rpm [..done (19.7 KiB/s)]
+Retrieving: python3-lexicon-1.0.0-3.3.1.noarch (ga-oss) (113/347),  17.6 KiB    
+Retrieving: python3-lexicon-1.0.0-3.3.1.noarch.rpm [..done (14.1 KiB/s)]
+Retrieving: python3-pkginfo-1.5.0.1-1.26.noarch (ga-oss) (114/347),  58.6 KiB    
+Retrieving: python3-pkginfo-1.5.0.1-1.26.noarch.rpm [..done]
+Retrieving: python3-portalocker-1.4.0-3.6.1.noarch (ga-oss) (115/347),  23.8 KiB    
+Retrieving: python3-portalocker-1.4.0-3.6.1.noarch.rpm [..done (16.9 KiB/s)]
+Retrieving: python3-pydocumentdb-2.3.5-150200.6.3.2.noarch (ga-oss) (116/347), 119.9 KiB    
+Retrieving: python3-pydocumentdb-2.3.5-150200.6.3.2.noarch.rpm [...done (695.2 KiB/s)]
+Retrieving: python3-python-dateutil-2.8.1-1.24.noarch (ga-oss) (117/347), 312.4 KiB    
+Retrieving: python3-python-dateutil-2.8.1-1.24.noarch.rpm [..done (2.9 KiB/s)]
+Retrieving: python3-scp-0.13.2-5.4.1.noarch (ga-oss) (118/347),  22.6 KiB    
+Retrieving: python3-scp-0.13.2-5.4.1.noarch.rpm [..done (16.4 KiB/s)]
+Retrieving: python3-semver-2.13.0-150000.1.5.2.noarch (ga-oss) (119/347),  34.5 KiB    
+Retrieving: python3-semver-2.13.0-150000.1.5.2.noarch.rpm [...done]
+Retrieving: python3-tabulate-0.7.7-1.18.noarch (ga-oss) (120/347),  36.7 KiB    
+Retrieving: python3-tabulate-0.7.7-1.18.noarch.rpm [..done]
+Retrieving: python3-websocket-client-1.3.2-150100.6.10.5.noarch (ga-oss) (121/347), 106.8 KiB    
+Retrieving: python3-websocket-client-1.3.2-150100.6.10.5.noarch.rpm [...done (916.2 KiB/s)]
+Retrieving: python3-wheel-0.32.3-150100.6.5.1.noarch (ga-oss) (122/347),  57.2 KiB    
+Retrieving: python3-wheel-0.32.3-150100.6.5.1.noarch.rpm [..done]
+Retrieving: python3-wrapt-1.10.10-2.27.x86_64 (ga-oss) (123/347),  49.0 KiB    
+Retrieving: python3-wrapt-1.10.10-2.27.x86_64.rpm [..done (14.1 KiB/s)]
+Retrieving: python3-xmltodict-0.12.0-150100.5.6.2.noarch (ga-oss) (124/347),  23.4 KiB    
+Retrieving: python3-xmltodict-0.12.0-150100.5.6.2.noarch.rpm [..done (16.9 KiB/s)]
+Retrieving: system-user-flatpak-1.14.6-150600.1.2.noarch (ga-oss) (125/347), 160.4 KiB    
+Retrieving: system-user-flatpak-1.14.6-150600.1.2.noarch.rpm [....done (647.6 KiB/s)]
+Retrieving: system-user-prometheus-1.0.0-150000.12.1.noarch (ga-oss) (126/347),   7.8 KiB    
+Retrieving: system-user-prometheus-1.0.0-150000.12.1.noarch.rpm [..done (7.8 KiB/s)]
+Retrieving: vim-data-common-9.1.0330-150500.20.12.1.noarch (ga-oss) (127/347), 288.9 KiB    
+Retrieving: vim-data-common-9.1.0330-150500.20.12.1.noarch.rpm [...done (2.4 MiB/s)]
+Retrieving: xdg-dbus-proxy-0.1.5-150600.1.3.x86_64 (ga-oss) (128/347),  39.9 KiB    
+Retrieving: xdg-dbus-proxy-0.1.5-150600.1.3.x86_64.rpm [..done (13.4 KiB/s)]
+Retrieving: xkeyboard-config-2.40-150600.1.2.noarch (ga-oss) (129/347), 430.9 KiB    
+Retrieving: xkeyboard-config-2.40-150600.1.2.noarch.rpm [...done (1.3 MiB/s)]
+Retrieving: libgdk_pixbuf-2_0-0-2.42.10-150600.1.4.x86_64 (ga-oss) (130/347), 166.1 KiB    
+Retrieving: libgdk_pixbuf-2_0-0-2.42.10-150600.1.4.x86_64.rpm [..done (3.0 KiB/s)]
+Retrieving: javapackages-tools-6.2.0-150200.3.12.1.x86_64 (ga-oss) (131/347),  41.8 KiB    
+Retrieving: javapackages-tools-6.2.0-150200.3.12.1.x86_64.rpm [..done (41.8 KiB/s)]
+Retrieving: kernel-devel-rt-6.4.0-150600.6.11.noarch (ga-oss) (132/347),  17.5 MiB    
+Retrieving: kernel-devel-rt-6.4.0-150600.6.11.noarch.rpm [..............done (14.8 MiB/s)]
+Retrieving: kernel-devel-azure-6.4.0-150600.6.2.noarch (ga-oss) (133/347),  17.6 MiB    
+Retrieving: kernel-devel-azure-6.4.0-150600.6.2.noarch.rpm [..............done (15.1 MiB/s)]
+Retrieving: libIlmThread-2_2-23-2.2.1-150000.3.3.1.x86_64 (ga-oss) (134/347),  17.0 KiB    
+Retrieving: libIlmThread-2_2-23-2.2.1-150000.3.3.1.x86_64.rpm [..done (3.7 KiB/s)]
+Retrieving: libXcursor1-1.1.15-1.18.x86_64 (ga-oss) (135/347),  25.8 KiB    
+Retrieving: libXcursor1-1.1.15-1.18.x86_64.rpm [..done (12.2 KiB/s)]
+Retrieving: libatspi0-2.50.0-150600.1.2.x86_64 (ga-oss) (136/347),  96.8 KiB    
+Retrieving: libatspi0-2.50.0-150600.1.2.x86_64.rpm [..done (13.6 KiB/s)]
+Retrieving: libostree-1-1-2023.7-150500.3.6.1.x86_64 (ga-oss) (137/347), 434.5 KiB    
+Retrieving: libostree-1-1-2023.7-150500.3.6.1.x86_64.rpm [....done (2.4 MiB/s)]
+Retrieving: libSDL2-2_0-0-2.28.5-150600.1.4.x86_64 (ga-oss) (138/347), 610.9 KiB    
+Retrieving: libSDL2-2_0-0-2.28.5-150600.1.4.x86_64.rpm [....done (1.9 MiB/s)]
+Retrieving: libcdio_cdda2-10.2+0.93+1-150000.3.4.1.x86_64 (ga-oss) (139/347),  22.4 KiB    
+Retrieving: libcdio_cdda2-10.2+0.93+1-150000.3.4.1.x86_64.rpm [..done (15.5 KiB/s)]
+Retrieving: libheif1-1.12.0-150400.3.11.1.x86_64 (ga-oss) (140/347), 182.4 KiB    
+Retrieving: libheif1-1.12.0-150400.3.11.1.x86_64.rpm [..done (2.8 KiB/s)]
+Retrieving: libspdlog1_11-1.11.0-bp156.2.5.x86_64 (ga-oss) (141/347), 154.3 KiB    
+Retrieving: libspdlog1_11-1.11.0-bp156.2.5.x86_64.rpm [...done (1.5 MiB/s)]
+Retrieving: fmt-devel-8.0.1-150400.1.8.x86_64 (ga-oss) (142/347), 166.7 KiB    
+Retrieving: fmt-devel-8.0.1-150400.1.8.x86_64.rpm [..done (2.8 KiB/s)]
+Retrieving: fuse3-3.10.5-150400.1.7.x86_64 (ga-oss) (143/347),  57.7 KiB    
+Retrieving: fuse3-3.10.5-150400.1.7.x86_64.rpm [..done (24.0 KiB/s)]
+Retrieving: libxml++-3_0-1-3.2.4-150600.1.2.x86_64 (ga-oss) (144/347),  97.9 KiB    
+Retrieving: libxml++-3_0-1-3.2.4-150600.1.2.x86_64.rpm [...done (569.3 KiB/s)]
+Retrieving: libraw23-0.21.1-150600.1.20.x86_64 (ga-oss) (145/347), 343.3 KiB    
+Retrieving: libraw23-0.21.1-150600.1.20.x86_64.rpm [...done (3.2 MiB/s)]
+Retrieving: libharfbuzz0-8.3.0-150600.1.3.x86_64 (ga-oss) (146/347), 588.0 KiB    
+Retrieving: libharfbuzz0-8.3.0-150600.1.3.x86_64.rpm [..done (3.1 KiB/s)]
+Retrieving: libnl3-200-3.3.0-1.29.x86_64 (ga-oss) (147/347), 277.6 KiB    
+Retrieving: libnl3-200-3.3.0-1.29.x86_64.rpm [..done (2.7 KiB/s)]
+Retrieving: libvorbis0-1.3.6-150000.4.5.2.x86_64 (ga-oss) (148/347),  91.5 KiB    
+Retrieving: libvorbis0-1.3.6-150000.4.5.2.x86_64.rpm [..done (4.2 KiB/s)]
+Retrieving: libtheoraenc1-1.1.1-150000.3.3.1.x86_64 (ga-oss) (149/347), 122.7 KiB    
+Retrieving: libtheoraenc1-1.1.1-150000.3.3.1.x86_64.rpm [..done (2.9 KiB/s)]
+Retrieving: libFLAC8-1.3.2-150000.3.14.1.x86_64 (ga-oss) (150/347), 103.3 KiB    
+Retrieving: libFLAC8-1.3.2-150000.3.14.1.x86_64.rpm [..done (2.8 KiB/s)]
+Retrieving: libunbound2-1.6.8-150600.21.6.x86_64 (ga-oss) (151/347), 378.2 KiB    
+Retrieving: libunbound2-1.6.8-150600.21.6.x86_64.rpm [...done (3.2 MiB/s)]
+Retrieving: unbound-anchor-1.6.8-150600.21.6.x86_64 (ga-oss) (152/347), 102.5 KiB    
+Retrieving: unbound-anchor-1.6.8-150600.21.6.x86_64.rpm [..done (2.9 KiB/s)]
+Retrieving: libiec61883-0-1.2.0-1.27.x86_64 (ga-oss) (153/347),  37.6 KiB    
+Retrieving: libiec61883-0-1.2.0-1.27.x86_64.rpm [..done (7.1 KiB/s)]
+Retrieving: libdc1394-22-2.2.5-150000.3.4.1.x86_64 (ga-oss) (154/347),  85.0 KiB    
+Retrieving: libdc1394-22-2.2.5-150000.3.4.1.x86_64.rpm [..done (19.7 KiB/s)]
+Retrieving: libavc1394-0-0.5.4-1.27.x86_64 (ga-oss) (155/347),  20.2 KiB    
+Retrieving: libavc1394-0-0.5.4-1.27.x86_64.rpm [...done (4.2 KiB/s)]
+Retrieving: libsord-0-0-0.16.0-150000.3.2.1.x86_64 (ga-oss) (156/347),  30.0 KiB    
+Retrieving: libsord-0-0-0.16.0-150000.3.2.1.x86_64.rpm [..done (19.7 KiB/s)]
+Retrieving: libxmlb2-0.3.15-150600.1.3.x86_64 (ga-oss) (157/347),  80.8 KiB    
+Retrieving: libxmlb2-0.3.15-150600.1.3.x86_64.rpm [..done (14.1 KiB/s)]
+Retrieving: libthai0-0.1.29-150400.1.4.x86_64 (ga-oss) (158/347),  23.1 KiB    
+Retrieving: libthai0-0.1.29-150400.1.4.x86_64.rpm [..done (14.1 KiB/s)]
+Retrieving: libva-drm2-2.20.0-150600.1.3.x86_64 (ga-oss) (159/347),  37.5 KiB    
+Retrieving: libva-drm2-2.20.0-150600.1.3.x86_64.rpm [..done (19.7 KiB/s)]
+Retrieving: libwayland-cursor0-1.22.0-150600.1.6.x86_64 (ga-oss) (160/347),  24.5 KiB    
+Retrieving: libwayland-cursor0-1.22.0-150600.1.6.x86_64.rpm [..done (16.9 KiB/s)]
+Retrieving: libwebpmux3-1.0.3-150200.3.10.1.x86_64 (ga-oss) (161/347),  31.2 KiB    
+Retrieving: libwebpmux3-1.0.3-150200.3.10.1.x86_64.rpm [..done (11.3 KiB/s)]
+Retrieving: libwebpdemux2-1.0.3-150200.3.10.1.x86_64 (ga-oss) (162/347),  21.2 KiB    
+Retrieving: libwebpdemux2-1.0.3-150200.3.10.1.x86_64.rpm [..done (16.4 KiB/s)]
+Retrieving: pipewire-spa-plugins-0_2-1.0.5+git36.60deeb2-150600.1.3.x86_64 (ga-oss) (163/347),   1.1 MiB    
+Retrieving: pipewire-spa-plugins-0_2-1.0.5+git36.60deeb2-150600.1.3.x86_64.rpm [.....done (4.1 MiB/s)]
+Retrieving: libva-x11-2-2.20.0-150600.1.3.x86_64 (ga-oss) (164/347),  42.1 KiB    
+Retrieving: libva-x11-2-2.20.0-150600.1.3.x86_64.rpm [..done (21.0 KiB/s)]
+Retrieving: ruby2.5-stdlib-2.5.9-150000.4.29.1.x86_64 (ga-oss) (165/347),   2.9 MiB    
+Retrieving: ruby2.5-stdlib-2.5.9-150000.4.29.1.x86_64.rpm [.....done (8.9 MiB/s)]
+Retrieving: glibc-devel-2.38-150600.12.1.x86_64 (ga-oss) (166/347), 649.6 KiB    
+Retrieving: glibc-devel-2.38-150600.12.1.x86_64.rpm [..done]
+Retrieving: openssh-server-9.6p1-150600.4.2.x86_64 (ga-oss) (167/347), 654.8 KiB    
+Retrieving: openssh-server-9.6p1-150600.4.2.x86_64.rpm [..done (3.1 KiB/s)]
+Retrieving: openssh-clients-9.6p1-150600.4.2.x86_64 (ga-oss) (168/347), 918.4 KiB    
+Retrieving: openssh-clients-9.6p1-150600.4.2.x86_64.rpm [...done (8.0 MiB/s)]
+Retrieving: kernel-default-6.4.0-150600.21.3.x86_64 (ga-oss) (169/347), 112.9 MiB    
+Retrieving: kernel-default-6.4.0-150600.21.3.x86_64.rpm [.............................................................................done (14.1 MiB/s)]
+Retrieving: python3-msal-1.17.0-150200.6.3.2.noarch (ga-oss) (170/347), 119.1 KiB    
+Retrieving: python3-msal-1.17.0-150200.6.3.2.noarch.rpm [...done (1.3 MiB/s)]
+Retrieving: python3-azure-synapse-nspkg-1.0.0-150200.6.3.2.noarch (ga-oss) (171/347),  12.1 KiB    
+Retrieving: python3-azure-synapse-nspkg-1.0.0-150200.6.3.2.noarch.rpm [..done (7.9 KiB/s)]
+Retrieving: python3-azure-storage-nspkg-3.1.0-150200.6.3.2.noarch (ga-oss) (172/347),  12.2 KiB    
+Retrieving: python3-azure-storage-nspkg-3.1.0-150200.6.3.2.noarch.rpm [.done]
+Retrieving: python3-azure-mgmt-nspkg-3.0.2-150200.9.3.2.noarch (ga-oss) (173/347),  11.9 KiB    
+Retrieving: python3-azure-mgmt-nspkg-3.0.2-150200.9.3.2.noarch.rpm [..done (11.9 KiB/s)]
+Retrieving: python3-azure-keyvault-nspkg-1.0.0-150200.6.3.2.noarch (ga-oss) (174/347),  12.4 KiB    
+Retrieving: python3-azure-keyvault-nspkg-1.0.0-150200.6.3.2.noarch.rpm [..done (3.7 KiB/s)]
+Retrieving: python3-azure-data-nspkg-1.0.0-150200.6.3.2.noarch (ga-oss) (175/347),  11.8 KiB    
+Retrieving: python3-azure-data-nspkg-1.0.0-150200.6.3.2.noarch.rpm [..done (2.8 KiB/s)]
+Retrieving: python3-azure-core-1.23.1-150200.6.3.2.noarch (ga-oss) (176/347), 203.7 KiB    
+Retrieving: python3-azure-core-1.23.1-150200.6.3.2.noarch.rpm [...done (810.7 KiB/s)]
+Retrieving: python3-azure-common-1.1.28-150200.9.3.2.noarch (ga-oss) (177/347),  31.9 KiB    
+Retrieving: python3-azure-common-1.1.28-150200.9.3.2.noarch.rpm [..done (14.1 KiB/s)]
+Retrieving: azure-cli-nspkg-3.0.4-6.4.1.noarch (ga-oss) (178/347),  12.3 KiB    
+Retrieving: azure-cli-nspkg-3.0.4-6.4.1.noarch.rpm [..done (12.3 KiB/s)]
+Retrieving: python3-oauthlib-2.0.6-150000.3.6.1.noarch (ga-oss) (179/347), 154.3 KiB    
+Retrieving: python3-oauthlib-2.0.6-150000.3.6.1.noarch.rpm [...done (1.4 MiB/s)]
+Retrieving: python3-invoke-1.3.0-3.3.1.noarch (ga-oss) (180/347), 147.2 KiB    
+Retrieving: python3-invoke-1.3.0-3.3.1.noarch.rpm [..done (2.8 KiB/s)]
+Retrieving: python3-adal-1.2.7-150200.10.3.2.noarch (ga-oss) (181/347),  80.0 KiB    
+Retrieving: python3-adal-1.2.7-150200.10.3.2.noarch.rpm [..done (28.2 KiB/s)]
+Retrieving: python3-argcomplete-1.9.2-150000.3.5.1.noarch (ga-oss) (182/347),  56.7 KiB    
+Retrieving: python3-argcomplete-1.9.2-150000.3.5.1.noarch.rpm [..done]
+Retrieving: python3-Deprecated-1.2.13-150100.3.5.2.noarch (ga-oss) (183/347),  26.7 KiB    
+Retrieving: python3-Deprecated-1.2.13-150100.3.5.2.noarch.rpm [..done]
+Retrieving: vim-data-9.1.0330-150500.20.12.1.noarch (ga-oss) (184/347),   7.1 MiB    
+Retrieving: vim-data-9.1.0330-150500.20.12.1.noarch.rpm [.............done (6.1 MiB/s)]
+Retrieving: libxkbcommon0-1.5.0-150600.1.5.x86_64 (ga-oss) (185/347), 120.1 KiB    
+Retrieving: libxkbcommon0-1.5.0-150600.1.5.x86_64.rpm [..done (2.9 KiB/s)]
+Retrieving: java-21-openjdk-headless-21.0.3.0-150600.1.8.x86_64 (ga-oss) (186/347),  41.4 MiB    
+Retrieving: java-21-openjdk-headless-21.0.3.0-150600.1.8.x86_64.rpm [...............................done (14.3 MiB/s)]
+Retrieving: libIlmImf-2_2-23-2.2.1-150000.3.43.1.x86_64 (ga-oss) (187/347), 542.1 KiB    
+Retrieving: libIlmImf-2_2-23-2.2.1-150000.3.43.1.x86_64.rpm [...done (4.8 MiB/s)]
+Retrieving: libatk-bridge-2_0-0-2.50.0-150600.1.2.x86_64 (ga-oss) (188/347),  87.7 KiB    
+Retrieving: libatk-bridge-2_0-0-2.50.0-150600.1.2.x86_64.rpm [..done (5.1 KiB/s)]
+Retrieving: libostree-2023.7-150500.3.6.1.x86_64 (ga-oss) (189/347), 331.5 KiB    
+Retrieving: libostree-2023.7-150500.3.6.1.x86_64.rpm [...done (2.4 MiB/s)]
+Retrieving: libflatpak0-1.14.6-150600.1.2.x86_64 (ga-oss) (190/347), 508.5 KiB    
+Retrieving: libflatpak0-1.14.6-150600.1.2.x86_64.rpm [..done (2.8 KiB/s)]
+Retrieving: libcdio_paranoia2-10.2+0.93+1-150000.3.4.1.x86_64 (ga-oss) (191/347),  22.2 KiB    
+Retrieving: libcdio_paranoia2-10.2+0.93+1-150000.3.4.1.x86_64.rpm [..done (14.1 KiB/s)]
+Retrieving: libass9-0.14.0-150000.3.13.1.x86_64 (ga-oss) (192/347),  97.8 KiB    
+Retrieving: libass9-0.14.0-150000.3.13.1.x86_64.rpm [..done (2.8 KiB/s)]
+Retrieving: libpcap1-1.10.4-150600.1.4.x86_64 (ga-oss) (193/347), 170.7 KiB    
+Retrieving: libpcap1-1.10.4-150600.1.4.x86_64.rpm [..done (2.8 KiB/s)]
+Retrieving: libvorbisenc2-1.3.6-150000.4.5.2.x86_64 (ga-oss) (194/347),  77.9 KiB    
+Retrieving: libvorbisenc2-1.3.6-150000.4.5.2.x86_64.rpm [..done (11.3 KiB/s)]
+Retrieving: libffado2-2.4.7-150600.1.3.x86_64 (ga-oss) (195/347), 744.3 KiB    
+Retrieving: libffado2-2.4.7-150600.1.3.x86_64.rpm [...done (5.2 MiB/s)]
+Retrieving: libsratom-0-0-0.6.0-150000.3.2.1.x86_64 (ga-oss) (196/347),  23.3 KiB    
+Retrieving: libsratom-0-0-0.6.0-150000.3.2.1.x86_64.rpm [..done (9.9 KiB/s)]
+Retrieving: libappstream5-1.0.2-150600.1.3.x86_64 (ga-oss) (197/347), 298.0 KiB    
+Retrieving: libappstream5-1.0.2-150600.1.3.x86_64.rpm [...done (2.7 MiB/s)]
+Retrieving: libpango-1_0-0-1.51.1-150600.1.3.x86_64 (ga-oss) (198/347), 277.7 KiB    
+Retrieving: libpango-1_0-0-1.51.1-150600.1.3.x86_64.rpm [..done (2.9 KiB/s)]
+Retrieving: libGraphicsMagick-Q16-3-1.3.42-150600.1.10.x86_64 (ga-oss) (199/347),   1.2 MiB    
+Retrieving: libGraphicsMagick-Q16-3-1.3.42-150600.1.10.x86_64.rpm [...done (6.0 MiB/s)]
+Retrieving: libavutil55-3.4.2-150200.11.34.2.x86_64 (ga-oss) (200/347), 205.1 KiB    
+Retrieving: libavutil55-3.4.2-150200.11.34.2.x86_64.rpm [..done (2.9 KiB/s)]
+Retrieving: ruby2.5-rubygem-gem2rpm-0.10.1-3.45.x86_64 (ga-oss) (201/347),  51.3 KiB    
+Retrieving: ruby2.5-rubygem-gem2rpm-0.10.1-3.45.x86_64.rpm [..done (7.9 KiB/s)]
+Retrieving: ruby-common-2.1-3.15.noarch (ga-oss) (202/347),  35.9 KiB    
+Retrieving: ruby-common-2.1-3.15.noarch.rpm [..done (13.6 KiB/s)]
+Retrieving: ruby2.5-2.5.9-150000.4.29.1.x86_64 (ga-oss) (203/347), 311.7 KiB    
+Retrieving: ruby2.5-2.5.9-150000.4.29.1.x86_64.rpm [...done (1.6 MiB/s)]
+Retrieving: libstdc++6-devel-gcc7-7.5.0+r278197-150000.4.41.1.x86_64 (ga-oss) (204/347),   6.7 MiB    
+Retrieving: libstdc++6-devel-gcc7-7.5.0+r278197-150000.4.41.1.x86_64.rpm [.......done (10.9 MiB/s)]
+Retrieving: openssh-9.6p1-150600.4.2.x86_64 (ga-oss) (205/347), 179.5 KiB    
+Retrieving: openssh-9.6p1-150600.4.2.x86_64.rpm [..done (2.8 KiB/s)]
+Retrieving: dlm-kmp-default-6.4.0-150600.21.3.x86_64 (ga-oss) (206/347),   2.9 MiB    
+Retrieving: dlm-kmp-default-6.4.0-150600.21.3.x86_64.rpm [....done (9.1 MiB/s)]
+Retrieving: python3-msal-extensions-1.0.0-150200.6.3.2.noarch (ga-oss) (207/347),  37.9 KiB    
+Retrieving: python3-msal-extensions-1.0.0-150200.6.3.2.noarch.rpm [..done]
+Retrieving: python3-azure-mgmt-datalake-nspkg-3.0.1-150200.9.3.2.noarch (ga-oss) (208/347),  12.1 KiB    
+Retrieving: python3-azure-mgmt-datalake-nspkg-3.0.1-150200.9.3.2.noarch.rpm [..done (12.1 KiB/s)]
+Retrieving: python3-azure-mgmt-core-1.3.0.0-150200.6.3.2.noarch (ga-oss) (209/347),  35.7 KiB    
+Retrieving: python3-azure-mgmt-core-1.3.0.0-150200.6.3.2.noarch.rpm [..done]
+Retrieving: python3-azure-cosmos-4.2.0-150200.6.3.2.noarch (ga-oss) (210/347), 162.6 KiB    
+Retrieving: python3-azure-cosmos-4.2.0-150200.6.3.2.noarch.rpm [..done (3.0 KiB/s)]
+Retrieving: python3-azure-storage-common-2.1.0-150200.6.3.2.noarch (ga-oss) (211/347),  74.9 KiB    
+Retrieving: python3-azure-storage-common-2.1.0-150200.6.3.2.noarch.rpm [..done (12.7 KiB/s)]
+Retrieving: azure-cli-telemetry-1.0.6-3.4.1.noarch (ga-oss) (212/347),  26.6 KiB    
+Retrieving: azure-cli-telemetry-1.0.6-3.4.1.noarch.rpm [..done (21.2 KiB/s)]
+Retrieving: azure-cli-command-modules-nspkg-2.0.3-6.4.1.noarch (ga-oss) (213/347),  12.3 KiB    
+Retrieving: azure-cli-command-modules-nspkg-2.0.3-6.4.1.noarch.rpm [..done (12.3 KiB/s)]
+Retrieving: python3-requests-oauthlib-0.8.0-3.4.1.noarch (ga-oss) (214/347),  42.6 KiB    
+Retrieving: python3-requests-oauthlib-0.8.0-3.4.1.noarch.rpm [..done (9.9 KiB/s)]
+Retrieving: python3-Fabric-2.5.0-3.3.1.noarch (ga-oss) (215/347),  84.8 KiB    
+Retrieving: python3-Fabric-2.5.0-3.3.1.noarch.rpm [..done]
+Retrieving: python3-azure-datalake-store-0.0.52-150200.9.3.2.noarch (ga-oss) (216/347),  95.5 KiB    
+Retrieving: python3-azure-datalake-store-0.0.52-150200.9.3.2.noarch.rpm [..done (7.1 KiB/s)]
+Retrieving: python3-knack-0.9.0-150100.3.7.3.noarch (ga-oss) (217/347), 112.9 KiB    
+Retrieving: python3-knack-0.9.0-150100.3.7.3.noarch.rpm [...done (557.8 KiB/s)]
+Retrieving: python3-PyGithub-1.43.5-150100.3.5.2.noarch (ga-oss) (218/347), 209.9 KiB    
+Retrieving: python3-PyGithub-1.43.5-150100.3.5.2.noarch.rpm [..done (2.9 KiB/s)]
+Retrieving: mchange-commons-0.2.20-150400.1.6.noarch (ga-oss) (219/347), 539.5 KiB    
+Retrieving: mchange-commons-0.2.20-150400.1.6.noarch.rpm [..done (3.1 KiB/s)]
+Retrieving: ldns-1.8.3-150600.1.4.x86_64 (ga-oss) (220/347), 175.7 KiB    
+Retrieving: ldns-1.8.3-150600.1.4.x86_64.rpm [..done (2.7 KiB/s)]
+Retrieving: libsndfile1-1.0.28-150000.5.20.1.x86_64 (ga-oss) (221/347), 176.7 KiB    
+Retrieving: libsndfile1-1.0.28-150000.5.20.1.x86_64.rpm [..done (2.9 KiB/s)]
+Retrieving: liblilv-0-0-0.24.10-150300.3.2.1.x86_64 (ga-oss) (222/347),  49.4 KiB    
+Retrieving: liblilv-0-0-0.24.10-150300.3.2.1.x86_64.rpm [..done (12.7 KiB/s)]
+Retrieving: librsvg-2-2-2.57.1-150600.1.7.x86_64 (ga-oss) (223/347),   1.5 MiB    
+Retrieving: librsvg-2-2-2.57.1-150600.1.7.x86_64.rpm [....done (6.2 MiB/s)]
+Retrieving: libswscale4-3.4.2-150200.11.34.2.x86_64 (ga-oss) (224/347), 178.5 KiB    
+Retrieving: libswscale4-3.4.2-150200.11.34.2.x86_64.rpm [..done (2.9 KiB/s)]
+Retrieving: libswresample2-3.4.2-150200.11.34.2.x86_64 (ga-oss) (225/347),  90.4 KiB    
+Retrieving: libswresample2-3.4.2-150200.11.34.2.x86_64.rpm [..done]
+Retrieving: libpostproc54-3.4.2-150200.11.34.2.x86_64 (ga-oss) (226/347),  84.5 KiB    
+Retrieving: libpostproc54-3.4.2-150200.11.34.2.x86_64.rpm [..done]
+Retrieving: libavresample3-3.4.2-150200.11.34.2.x86_64 (ga-oss) (227/347),  89.6 KiB    
+Retrieving: libavresample3-3.4.2-150200.11.34.2.x86_64.rpm [..done]
+Retrieving: ruby2.5-rubygem-nio4r-2.1.0-1.28.x86_64 (ga-oss) (228/347), 216.1 KiB    
+Retrieving: ruby2.5-rubygem-nio4r-2.1.0-1.28.x86_64.rpm [...done (1.2 MiB/s)]
+Retrieving: libstdc++-devel-7-3.9.1.x86_64 (ga-oss) (229/347),   8.6 KiB    
+Retrieving: libstdc++-devel-7-3.9.1.x86_64.rpm [.done]
+Retrieving: python3-sshtunnel-0.1.5-1.10.noarch (ga-oss) (230/347),  45.0 KiB    
+Retrieving: python3-sshtunnel-0.1.5-1.10.noarch.rpm [..done (13.6 KiB/s)]
+Retrieving: python3-msrest-0.6.21-150200.9.3.2.noarch (ga-oss) (231/347), 114.9 KiB    
+Retrieving: python3-msrest-0.6.21-150200.9.3.2.noarch.rpm [..done (2.9 KiB/s)]
+Retrieving: libpulse0-17.0-150600.2.3.x86_64 (ga-oss) (232/347), 303.4 KiB    
+Retrieving: libpulse0-17.0-150600.2.3.x86_64.rpm [..done (2.8 KiB/s)]
+Retrieving: libMagickCore-7_Q16HDRI10-7.1.1.21-150600.1.11.x86_64 (ga-oss) (233/347),   1.9 MiB    
+Retrieving: libMagickCore-7_Q16HDRI10-7.1.1.21-150600.1.11.x86_64.rpm [...done (9.0 MiB/s)]
+Retrieving: gdk-pixbuf-loader-rsvg-2.57.1-150600.1.7.x86_64 (ga-oss) (234/347),  78.0 KiB    
+Retrieving: gdk-pixbuf-loader-rsvg-2.57.1-150600.1.7.x86_64.rpm [..done (16.9 KiB/s)]
+Retrieving: libavcodec57-3.4.2-150200.11.34.2.x86_64 (ga-oss) (235/347),   1.4 MiB    
+Retrieving: libavcodec57-3.4.2-150200.11.34.2.x86_64.rpm [...done (6.5 MiB/s)]
+Retrieving: python3-msrestazure-0.6.4-150200.9.3.2.noarch (ga-oss) (236/347),  60.7 KiB    
+Retrieving: python3-msrestazure-0.6.4-150200.9.3.2.noarch.rpm [..done]
+Retrieving: python3-azure-synapse-spark-0.7.0-150200.6.3.2.noarch (ga-oss) (237/347),  46.2 KiB    
+Retrieving: python3-azure-synapse-spark-0.7.0-150200.6.3.2.noarch.rpm [..done (15.3 KiB/s)]
+Retrieving: python3-azure-synapse-managedprivateendpoints-0.4.0-150100.3.5.1.noarch (ga-oss) (238/347),  50.5 KiB    
+Retrieving: python3-azure-synapse-managedprivateendpoints-0.4.0-150100.3.5.1.noarch.rpm [..done]
+Retrieving: python3-azure-synapse-artifacts-0.12.0-150200.6.3.2.noarch (ga-oss) (239/347), 377.7 KiB    
+Retrieving: python3-azure-synapse-artifacts-0.12.0-150200.6.3.2.noarch.rpm [...done (1.3 MiB/s)]
+Retrieving: python3-azure-synapse-accesscontrol-0.7.0-150200.6.3.2.noarch (ga-oss) (240/347),  44.4 KiB    
+Retrieving: python3-azure-synapse-accesscontrol-0.7.0-150200.6.3.2.noarch.rpm [..done]
+Retrieving: python3-azure-multiapi-storage-0.9.0-150200.9.3.2.noarch (ga-oss) (241/347),   2.8 MiB    
+Retrieving: python3-azure-multiapi-storage-0.9.0-150200.9.3.2.noarch.rpm [.....done (8.8 MiB/s)]
+Retrieving: python3-azure-mgmt-web-6.1.0-150200.9.3.2.noarch (ga-oss) (242/347),   3.6 MiB    
+Retrieving: python3-azure-mgmt-web-6.1.0-150200.9.3.2.noarch.rpm [....done (11.5 MiB/s)]
+Retrieving: python3-azure-mgmt-trafficmanager-1.0.0-150200.10.3.2.noarch (ga-oss) (243/347),  61.8 KiB    
+Retrieving: python3-azure-mgmt-trafficmanager-1.0.0-150200.10.3.2.noarch.rpm [..done]
+Retrieving: python3-azure-mgmt-synapse-2.1.0b2-150200.6.3.2.noarch (ga-oss) (244/347), 355.7 KiB    
+Retrieving: python3-azure-mgmt-synapse-2.1.0b2-150200.6.3.2.noarch.rpm [..done (3.1 KiB/s)]
+Retrieving: python3-azure-mgmt-storage-20.0.0-150200.9.3.2.noarch (ga-oss) (245/347), 749.7 KiB    
+Retrieving: python3-azure-mgmt-storage-20.0.0-150200.9.3.2.noarch.rpm [..done (3.3 KiB/s)]
+Retrieving: python3-azure-mgmt-sqlvirtualmachine-1.0.0b2-150200.6.3.2.noarch (ga-oss) (246/347),  71.9 KiB    
+Retrieving: python3-azure-mgmt-sqlvirtualmachine-1.0.0b2-150200.6.3.2.noarch.rpm [..done (15.3 KiB/s)]
+Retrieving: python3-azure-mgmt-sql-4.0.0b2-150200.9.3.2.noarch (ga-oss) (247/347), 570.0 KiB    
+Retrieving: python3-azure-mgmt-sql-4.0.0b2-150200.9.3.2.noarch.rpm [...done (5.1 MiB/s)]
+Retrieving: python3-azure-mgmt-signalr-1.0.0.0-150200.6.3.2.noarch (ga-oss) (248/347),  77.8 KiB    
+Retrieving: python3-azure-mgmt-signalr-1.0.0.0-150200.6.3.2.noarch.rpm [..done]
+Retrieving: python3-azure-mgmt-servicelinker-1.1.0-150200.5.3.2.noarch (ga-oss) (249/347),  52.3 KiB    
+Retrieving: python3-azure-mgmt-servicelinker-1.1.0-150200.5.3.2.noarch.rpm [..done (12.7 KiB/s)]
+Retrieving: python3-azure-mgmt-servicefabricmanagedclusters-1.0.0-150200.5.3.2.noarch (ga-oss) (250/347), 103.1 KiB    
+Retrieving: python3-azure-mgmt-servicefabricmanagedclusters-1.0.0-150200.5.3.2.noarch.rpm [..done (3.3 KiB/s)]
+Retrieving: python3-azure-mgmt-servicefabric-2.0.0-150200.9.3.2.noarch (ga-oss) (251/347), 101.7 KiB    
+Retrieving: python3-azure-mgmt-servicefabric-2.0.0-150200.9.3.2.noarch.rpm [..done (3.1 KiB/s)]
+Retrieving: python3-azure-mgmt-servicebus-7.1.0-150200.9.3.2.noarch (ga-oss) (252/347), 283.4 KiB    
+Retrieving: python3-azure-mgmt-servicebus-7.1.0-150200.9.3.2.noarch.rpm [..done (3.1 KiB/s)]
+Retrieving: python3-azure-mgmt-security-2.0.0b1-150200.6.3.2.noarch (ga-oss) (253/347), 255.5 KiB    
+Retrieving: python3-azure-mgmt-security-2.0.0b1-150200.6.3.2.noarch.rpm [..done (3.1 KiB/s)]
+Retrieving: python3-azure-mgmt-search-8.0.0-150200.9.3.2.noarch (ga-oss) (254/347),  71.4 KiB    
+Retrieving: python3-azure-mgmt-search-8.0.0-150200.9.3.2.noarch.rpm [..done (19.7 KiB/s)]
+Retrieving: python3-azure-mgmt-resource-20.1.0-150200.9.3.2.noarch (ga-oss) (255/347),   1.1 MiB    
+Retrieving: python3-azure-mgmt-resource-20.1.0-150200.9.3.2.noarch.rpm [...done (3.0 MiB/s)]
+Retrieving: python3-azure-mgmt-reservations-1.0.0b1-150200.6.3.2.noarch (ga-oss) (256/347),  96.2 KiB    
+Retrieving: python3-azure-mgmt-reservations-1.0.0b1-150200.6.3.2.noarch.rpm [..done (28.0 KiB/s)]
+Retrieving: python3-azure-mgmt-relay-1.1.0-150200.6.3.2.noarch (ga-oss) (257/347),  60.1 KiB    
+Retrieving: python3-azure-mgmt-relay-1.1.0-150200.6.3.2.noarch.rpm [..done (16.9 KiB/s)]
+Retrieving: python3-azure-mgmt-redis-13.1.0-150200.9.3.2.noarch (ga-oss) (258/347),  90.8 KiB    
+Retrieving: python3-azure-mgmt-redis-13.1.0-150200.9.3.2.noarch.rpm [..done (19.7 KiB/s)]
+Retrieving: python3-azure-mgmt-redhatopenshift-1.0.0.0-150200.6.3.2.noarch (ga-oss) (259/347),  53.6 KiB    
+Retrieving: python3-azure-mgmt-redhatopenshift-1.0.0.0-150200.6.3.2.noarch.rpm [..done (25.8 KiB/s)]
+Retrieving: python3-azure-mgmt-recoveryservicesbackup-5.0.0-150200.10.3.2.noarch (ga-oss) (260/347), 314.0 KiB    
+Retrieving: python3-azure-mgmt-recoveryservicesbackup-5.0.0-150200.10.3.2.noarch.rpm [...done (868.0 KiB/s)]
+Retrieving: python3-azure-mgmt-recoveryservices-2.0.0-150200.9.3.2.noarch (ga-oss) (261/347),  78.1 KiB    
+Retrieving: python3-azure-mgmt-recoveryservices-2.0.0-150200.9.3.2.noarch.rpm [..done (16.9 KiB/s)]
+Retrieving: python3-azure-mgmt-rdbms-10.1.0-150200.9.3.2.noarch (ga-oss) (262/347), 380.4 KiB    
+Retrieving: python3-azure-mgmt-rdbms-10.1.0-150200.9.3.2.noarch.rpm [..done (3.0 KiB/s)]
+Retrieving: python3-azure-mgmt-privatedns-1.0.0.0-150200.6.3.2.noarch (ga-oss) (263/347),  54.4 KiB    
+Retrieving: python3-azure-mgmt-privatedns-1.0.0.0-150200.6.3.2.noarch.rpm [..done (19.6 KiB/s)]
+Retrieving: python3-azure-mgmt-policyinsights-1.0.0-150200.6.3.2.noarch (ga-oss) (264/347),  91.8 KiB    
+Retrieving: python3-azure-mgmt-policyinsights-1.0.0-150200.6.3.2.noarch.rpm [..done (14.1 KiB/s)]
+Retrieving: python3-azure-mgmt-network-19.3.0-150200.9.3.2.noarch (ga-oss) (265/347),  11.7 MiB    
+Retrieving: python3-azure-mgmt-network-19.3.0-150200.9.3.2.noarch.rpm [................done (8.6 MiB/s)]
+Retrieving: python3-azure-mgmt-netapp-7.0.0-150200.6.3.2.noarch (ga-oss) (266/347), 130.6 KiB    
+Retrieving: python3-azure-mgmt-netapp-7.0.0-150200.6.3.2.noarch.rpm [...done (303.5 KiB/s)]
+Retrieving: python3-azure-mgmt-msi-6.0.1-150200.6.3.2.noarch (ga-oss) (267/347),  71.8 KiB    
+Retrieving: python3-azure-mgmt-msi-6.0.1-150200.6.3.2.noarch.rpm [..done]
+Retrieving: python3-azure-mgmt-monitor-3.1.0-150200.9.3.2.noarch (ga-oss) (268/347), 592.6 KiB    
+Retrieving: python3-azure-mgmt-monitor-3.1.0-150200.9.3.2.noarch.rpm [....done (3.4 MiB/s)]
+Retrieving: python3-azure-mgmt-media-9.0.0-150200.10.3.2.noarch (ga-oss) (269/347), 195.7 KiB    
+Retrieving: python3-azure-mgmt-media-9.0.0-150200.10.3.2.noarch.rpm [..done (3.0 KiB/s)]
+Retrieving: python3-azure-mgmt-marketplaceordering-1.1.0-150200.6.3.2.noarch (ga-oss) (270/347),  41.1 KiB    
+Retrieving: python3-azure-mgmt-marketplaceordering-1.1.0-150200.6.3.2.noarch.rpm [..done (9.9 KiB/s)]
+Retrieving: python3-azure-mgmt-maps-2.0.0-150200.6.3.2.noarch (ga-oss) (271/347),  51.6 KiB    
+Retrieving: python3-azure-mgmt-maps-2.0.0-150200.6.3.2.noarch.rpm [..done]
+Retrieving: python3-azure-mgmt-managementgroups-1.0.0.0-150200.6.3.2.noarch (ga-oss) (272/347),  66.3 KiB    
+Retrieving: python3-azure-mgmt-managementgroups-1.0.0.0-150200.6.3.2.noarch.rpm [..done (16.9 KiB/s)]
+Retrieving: python3-azure-mgmt-managedservices-6.0.0.0-150200.6.3.2.noarch (ga-oss) (273/347),  54.8 KiB    
+Retrieving: python3-azure-mgmt-managedservices-6.0.0.0-150200.6.3.2.noarch.rpm [..done]
+Retrieving: python3-azure-mgmt-loganalytics-13.0.0b2-150200.6.3.2.noarch (ga-oss) (274/347), 133.2 KiB    
+Retrieving: python3-azure-mgmt-loganalytics-13.0.0b2-150200.6.3.2.noarch.rpm [....done (2.2 MiB/s)]
+Retrieving: python3-azure-mgmt-kusto-2.1.0-150200.6.3.2.noarch (ga-oss) (275/347), 120.8 KiB    
+Retrieving: python3-azure-mgmt-kusto-2.1.0-150200.6.3.2.noarch.rpm [..done (3.0 KiB/s)]
+Retrieving: python3-azure-mgmt-iothubprovisioningservices-1.1.0-150200.6.3.2.noarch (ga-oss) (276/347),  69.9 KiB    
+Retrieving: python3-azure-mgmt-iothubprovisioningservices-1.1.0-150200.6.3.2.noarch.rpm [..done]
+Retrieving: python3-azure-mgmt-iothub-2.2.0-150200.9.3.2.noarch (ga-oss) (277/347), 370.0 KiB    
+Retrieving: python3-azure-mgmt-iothub-2.2.0-150200.9.3.2.noarch.rpm [...done (1.5 MiB/s)]
+Retrieving: python3-azure-mgmt-iotcentral-9.0.0.0-150200.6.3.2.noarch (ga-oss) (278/347),  48.4 KiB    
+Retrieving: python3-azure-mgmt-iotcentral-9.0.0.0-150200.6.3.2.noarch.rpm [..done (11.3 KiB/s)]
+Retrieving: python3-azure-mgmt-imagebuilder-1.0.0.0-150200.6.3.2.noarch (ga-oss) (279/347),  58.6 KiB    
+Retrieving: python3-azure-mgmt-imagebuilder-1.0.0.0-150200.6.3.2.noarch.rpm [..done (13.5 KiB/s)]
+Retrieving: python3-azure-mgmt-hdinsight-9.0.0-150200.6.3.2.noarch (ga-oss) (280/347), 121.6 KiB    
+Retrieving: python3-azure-mgmt-hdinsight-9.0.0-150200.6.3.2.noarch.rpm [..done (3.1 KiB/s)]
+Retrieving: python3-azure-mgmt-extendedlocation-1.0.0.0-150200.5.3.2.noarch (ga-oss) (281/347),  64.1 KiB    
+Retrieving: python3-azure-mgmt-extendedlocation-1.0.0.0-150200.5.3.2.noarch.rpm [..done (9.9 KiB/s)]
+Retrieving: python3-azure-mgmt-eventhub-10.0.0-150200.9.3.2.noarch (ga-oss) (282/347), 270.0 KiB    
+Retrieving: python3-azure-mgmt-eventhub-10.0.0-150200.9.3.2.noarch.rpm [...done (1000.5 KiB/s)]
+Retrieving: python3-azure-mgmt-eventgrid-10.1.0-150200.9.3.2.noarch (ga-oss) (283/347), 128.8 KiB    
+Retrieving: python3-azure-mgmt-eventgrid-10.1.0-150200.9.3.2.noarch.rpm [..done (3.1 KiB/s)]
+Retrieving: python3-azure-mgmt-dns-8.0.0b1-150200.9.3.2.noarch (ga-oss) (284/347),  98.4 KiB    
+Retrieving: python3-azure-mgmt-dns-8.0.0b1-150200.9.3.2.noarch.rpm [..done (3.0 KiB/s)]
+Retrieving: python3-azure-mgmt-deploymentmanager-1.0.0.0-150200.6.3.2.noarch (ga-oss) (285/347),  71.9 KiB    
+Retrieving: python3-azure-mgmt-deploymentmanager-1.0.0.0-150200.6.3.2.noarch.rpm [..done (14.1 KiB/s)]
+Retrieving: python3-azure-mgmt-datamigration-10.0.0-150200.6.3.2.noarch (ga-oss) (286/347), 169.4 KiB    
+Retrieving: python3-azure-mgmt-datamigration-10.0.0-150200.6.3.2.noarch.rpm [..done (3.1 KiB/s)]
+Retrieving: python3-azure-mgmt-datalake-store-1.0.0-150200.9.3.2.noarch (ga-oss) (287/347),  69.6 KiB    
+Retrieving: python3-azure-mgmt-datalake-store-1.0.0-150200.9.3.2.noarch.rpm [..done]
+Retrieving: python3-azure-mgmt-databoxedge-1.0.0.0-150200.6.3.2.noarch (ga-oss) (288/347), 476.8 KiB    
+Retrieving: python3-azure-mgmt-databoxedge-1.0.0.0-150200.6.3.2.noarch.rpm [...done (1.0 MiB/s)]
+Retrieving: python3-azure-mgmt-cosmosdb-7.0.0b2-150200.9.3.2.noarch (ga-oss) (289/347), 240.6 KiB    
+Retrieving: python3-azure-mgmt-cosmosdb-7.0.0b2-150200.9.3.2.noarch.rpm [...done (2.4 MiB/s)]
+Retrieving: python3-azure-mgmt-containerservice-19.1.0-150200.9.3.2.noarch (ga-oss) (290/347), 983.8 KiB    
+Retrieving: python3-azure-mgmt-containerservice-19.1.0-150200.9.3.2.noarch.rpm [....done (3.8 MiB/s)]
+Retrieving: python3-azure-mgmt-containerregistry-9.1.0-150200.9.3.2.noarch (ga-oss) (291/347), 512.1 KiB    
+Retrieving: python3-azure-mgmt-containerregistry-9.1.0-150200.9.3.2.noarch.rpm [...done (3.5 MiB/s)]
+Retrieving: python3-azure-mgmt-containerinstance-9.1.0-150200.9.3.2.noarch (ga-oss) (292/347),  72.7 KiB    
+Retrieving: python3-azure-mgmt-containerinstance-9.1.0-150200.9.3.2.noarch.rpm [..done (5.1 KiB/s)]
+Retrieving: python3-azure-mgmt-consumption-9.0.0-150200.9.3.2.noarch (ga-oss) (293/347), 117.0 KiB    
+Retrieving: python3-azure-mgmt-consumption-9.0.0-150200.9.3.2.noarch.rpm [..done (3.1 KiB/s)]
+Retrieving: python3-azure-mgmt-compute-26.1.0-150200.9.3.2.noarch (ga-oss) (294/347),   2.1 MiB    
+Retrieving: python3-azure-mgmt-compute-26.1.0-150200.9.3.2.noarch.rpm [......done (4.7 MiB/s)]
+Retrieving: python3-azure-mgmt-cognitiveservices-13.1.0-150200.9.3.2.noarch (ga-oss) (295/347),  99.5 KiB    
+Retrieving: python3-azure-mgmt-cognitiveservices-13.1.0-150200.9.3.2.noarch.rpm [..done (3.2 KiB/s)]
+Retrieving: python3-azure-mgmt-cdn-12.0.0-150200.9.3.2.noarch (ga-oss) (296/347), 208.1 KiB    
+Retrieving: python3-azure-mgmt-cdn-12.0.0-150200.9.3.2.noarch.rpm [..done]
+Retrieving: python3-azure-mgmt-billing-6.0.0b1-150200.9.3.2.noarch (ga-oss) (297/347), 128.3 KiB    
+Retrieving: python3-azure-mgmt-billing-6.0.0b1-150200.9.3.2.noarch.rpm [..done (3.1 KiB/s)]
+Retrieving: python3-azure-mgmt-batchai-7.0.0b1-150200.6.3.2.noarch (ga-oss) (298/347),  94.3 KiB    
+Retrieving: python3-azure-mgmt-batchai-7.0.0b1-150200.6.3.2.noarch.rpm [..done (13.5 KiB/s)]
+Retrieving: python3-azure-mgmt-batch-16.1.0-150200.9.3.2.noarch (ga-oss) (299/347), 126.4 KiB    
+Retrieving: python3-azure-mgmt-batch-16.1.0-150200.9.3.2.noarch.rpm [..done (3.0 KiB/s)]
+Retrieving: python3-azure-mgmt-applicationinsights-3.0.0-150200.6.3.2.noarch (ga-oss) (300/347), 303.6 KiB    
+Retrieving: python3-azure-mgmt-applicationinsights-3.0.0-150200.6.3.2.noarch.rpm [..done (3.2 KiB/s)]
+Retrieving: python3-azure-mgmt-appconfiguration-2.1.0b2-150200.6.3.2.noarch (ga-oss) (301/347),  71.8 KiB    
+Retrieving: python3-azure-mgmt-appconfiguration-2.1.0b2-150200.6.3.2.noarch.rpm [..done]
+Retrieving: python3-azure-mgmt-apimanagement-3.0.0-150200.6.3.2.noarch (ga-oss) (302/347), 399.1 KiB    
+Retrieving: python3-azure-mgmt-apimanagement-3.0.0-150200.6.3.2.noarch.rpm [...done (3.4 MiB/s)]
+Retrieving: python3-azure-mgmt-advisor-9.0.0-150200.6.3.2.noarch (ga-oss) (303/347),  56.3 KiB    
+Retrieving: python3-azure-mgmt-advisor-9.0.0-150200.6.3.2.noarch.rpm [..done]
+Retrieving: python3-azure-loganalytics-0.1.1-150200.6.3.2.noarch (ga-oss) (304/347),  28.5 KiB    
+Retrieving: python3-azure-loganalytics-0.1.1-150200.6.3.2.noarch.rpm [..done (14.1 KiB/s)]
+Retrieving: python3-azure-keyvault-secrets-4.3.0-150200.6.3.2.noarch (ga-oss) (305/347), 198.4 KiB    
+Retrieving: python3-azure-keyvault-secrets-4.3.0-150200.6.3.2.noarch.rpm [...done (1.9 MiB/s)]
+Retrieving: python3-azure-keyvault-keys-4.5.1-150200.6.3.2.noarch (ga-oss) (306/347), 313.9 KiB    
+Retrieving: python3-azure-keyvault-keys-4.5.1-150200.6.3.2.noarch.rpm [..done]
+Retrieving: python3-azure-keyvault-certificates-4.3.0-150200.6.3.2.noarch (ga-oss) (307/347), 222.0 KiB    
+Retrieving: python3-azure-keyvault-certificates-4.3.0-150200.6.3.2.noarch.rpm [..done (3.2 KiB/s)]
+Retrieving: python3-azure-keyvault-administration-4.0.0.0-150200.6.3.2.noarch (ga-oss) (308/347),  98.8 KiB    
+Retrieving: python3-azure-keyvault-administration-4.0.0.0-150200.6.3.2.noarch.rpm [..done (3.2 KiB/s)]
+Retrieving: python3-azure-data-tables-12.3.0-150200.6.3.2.noarch (ga-oss) (309/347), 139.0 KiB    
+Retrieving: python3-azure-data-tables-12.3.0-150200.6.3.2.noarch.rpm [..done (3.1 KiB/s)]
+Retrieving: python3-azure-appconfiguration-1.3.0-150200.6.3.2.noarch (ga-oss) (310/347),  71.0 KiB    
+Retrieving: python3-azure-appconfiguration-1.3.0-150200.6.3.2.noarch.rpm [..done (12.1 KiB/s)]
+Retrieving: libpipewire-0_3-0-1.0.5+git36.60deeb2-150600.1.3.x86_64 (ga-oss) (311/347), 539.9 KiB    
+Retrieving: libpipewire-0_3-0-1.0.5+git36.60deeb2-150600.1.3.x86_64.rpm [...done (2.9 MiB/s)]
+Retrieving: pipewire-modules-0_3-1.0.5+git36.60deeb2-150600.1.3.x86_64 (ga-oss) (312/347), 1005.0 KiB    
+Retrieving: pipewire-modules-0_3-1.0.5+git36.60deeb2-150600.1.3.x86_64.rpm [....done (4.1 MiB/s)]
+Retrieving: libMagickWand-7_Q16HDRI10-7.1.1.21-150600.1.11.x86_64 (ga-oss) (313/347), 401.0 KiB    
+Retrieving: libMagickWand-7_Q16HDRI10-7.1.1.21-150600.1.11.x86_64.rpm [..done (3.1 KiB/s)]
+Retrieving: gtk3-tools-3.24.38+111-150600.1.3.x86_64 (ga-oss) (314/347), 512.6 KiB    
+Retrieving: gtk3-tools-3.24.38+111-150600.1.3.x86_64.rpm [..done (3.1 KiB/s)]
+Retrieving: libgtk-3-0-3.24.38+111-150600.1.3.x86_64 (ga-oss) (315/347),   2.6 MiB    
+Retrieving: libgtk-3-0-3.24.38+111-150600.1.3.x86_64.rpm [.....done (7.3 MiB/s)]
+Retrieving: libavformat57-3.4.2-150200.11.34.2.x86_64 (ga-oss) (316/347), 867.1 KiB    
+Retrieving: libavformat57-3.4.2-150200.11.34.2.x86_64.rpm [...done (5.0 MiB/s)]
+Retrieving: python3-azure-mgmt-keyvault-9.3.0-150200.10.3.2.noarch (ga-oss) (317/347), 230.4 KiB    
+Retrieving: python3-azure-mgmt-keyvault-9.3.0-150200.10.3.2.noarch.rpm [..done (3.1 KiB/s)]
+Retrieving: python3-azure-mgmt-devtestlabs-4.0.0-150200.9.3.2.noarch (ga-oss) (318/347), 127.4 KiB    
+Retrieving: python3-azure-mgmt-devtestlabs-4.0.0-150200.9.3.2.noarch.rpm [..done (3.1 KiB/s)]
+Retrieving: python3-azure-mgmt-datalake-analytics-0.6.0-150200.9.3.2.noarch (ga-oss) (319/347), 238.2 KiB    
+Retrieving: python3-azure-mgmt-datalake-analytics-0.6.0-150200.9.3.2.noarch.rpm [..done (3.2 KiB/s)]
+Retrieving: python3-azure-mgmt-botservice-0.3.0-150200.6.3.2.noarch (ga-oss) (320/347),  52.2 KiB    
+Retrieving: python3-azure-mgmt-botservice-0.3.0-150200.6.3.2.noarch.rpm [..done (20.6 KiB/s)]
+Retrieving: python3-azure-mgmt-authorization-0.61.0-150200.9.3.2.noarch (ga-oss) (321/347),  88.8 KiB    
+Retrieving: python3-azure-mgmt-authorization-0.61.0-150200.9.3.2.noarch.rpm [..done (16.4 KiB/s)]
+Retrieving: python3-azure-graphrbac-0.61.1-150200.9.3.2.noarch (ga-oss) (322/347), 116.6 KiB    
+Retrieving: python3-azure-graphrbac-0.61.1-150200.9.3.2.noarch.rpm [..done (3.0 KiB/s)]
+Retrieving: python3-azure-batch-12.0.0-150200.10.3.2.noarch (ga-oss) (323/347), 184.5 KiB    
+Retrieving: python3-azure-batch-12.0.0-150200.10.3.2.noarch.rpm [..done]
+Retrieving: azure-cli-core-2.36.0-150200.9.3.2.noarch (ga-oss) (324/347), 293.3 KiB    
+Retrieving: azure-cli-core-2.36.0-150200.9.3.2.noarch.rpm [..done]
+Retrieving: python3-azure-keyvault-4.1.0-150200.9.3.2.noarch (ga-oss) (325/347),  16.0 KiB    
+Retrieving: python3-azure-keyvault-4.1.0-150200.9.3.2.noarch.rpm [..done (12.7 KiB/s)]
+Retrieving: xdg-desktop-portal-1.18.2-150600.2.4.x86_64 (ga-oss) (326/347), 397.6 KiB    
+Retrieving: xdg-desktop-portal-1.18.2-150600.2.4.x86_64.rpm [..done (2.9 KiB/s)]
+Retrieving: libavfilter6-3.4.2-150200.11.34.2.x86_64 (ga-oss) (327/347), 811.3 KiB    
+Retrieving: libavfilter6-3.4.2-150200.11.34.2.x86_64.rpm [...done (2.8 MiB/s)]
+Retrieving: libavdevice57-3.4.2-150200.11.34.2.x86_64 (ga-oss) (328/347),  95.7 KiB    
+Retrieving: libavdevice57-3.4.2-150200.11.34.2.x86_64.rpm [..done (10.8 KiB/s)]
+Retrieving: etcd-3.4.3-bp156.3.10.x86_64 (Plain RPM files cache) (329/347),  11.5 MiB    
+etcd-3.4.3-bp156.3.10.x86_64.rpm:
+    Header V3 RSA/SHA512 Signature, key ID 8a49eb0325db7ae0: NOKEY
+    V3 RSA/SHA512 Signature, key ID 8a49eb0325db7ae0: NOKEY
+
+warning: Found NDB Packages.db database while attempting bdb backend: using ndb backend.
+warning: /var/tmp/zypp.QwxJzd/zypper/_tmpRPMcache_/%CLI%/etcd-3.4.3-bp156.3.10.x86_64.rpm: Header V3 RSA/SHA512 Signature, key ID 25db7ae0: NOKEY
+Looking for gpg key ID 25DB7AE0 in cache /var/cache/zypp/pubkeys.
+Repository Plain RPM files cache does not define additional 'gpgkey=' URLs.
+etcd-3.4.3-bp156.3.10.x86_64 (Plain RPM files cache): Signature verification failed [4-Signatures public key is not available]
+Abort, retry, ignore? [a/r/i] (a): a
+Problem occurred during or after installation or removal of packages:
+Installation has been aborted as directed.
+Please see the above error message for a hint.

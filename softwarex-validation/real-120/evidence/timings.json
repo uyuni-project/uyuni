@@ -1,0 +1,13 @@
+{
+  "execution_started_utc": "2026-12-17T20:16:10Z",
+  "cleanup_finished_utc": "2026-12-17T20:42:07Z",
+  "total_wall_seconds": 1557,
+  "target_package_installation_window_start_utc": "2026-12-17T20:24:17Z",
+  "target_package_installation_window_end_utc": "2026-12-17T20:28:34Z",
+  "target_package_installation_window_seconds": 257,
+  "target_preparation_note": "The 257-second measured window includes installation and signing-key retries; earlier staging and lab setup are included only in total wall time.",
+  "baseline_oval_seconds": 12.006,
+  "csaf_vex_import_seconds": 106.07,
+  "vex_aware_seconds": 13.939,
+  "cpu_memory": "not measured reliably"
+}

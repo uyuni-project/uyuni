@@ -1,0 +1,48 @@
+{
+  "frozen_git_sha": "a9534974d00351dc2423fde805c4b07d54d8b5f9",
+  "frozen_cves_sha256": "9c3344c479c64f799c0adebf22b32a4fd4b0060235821626ae069bfe95d01437",
+  "target": {
+    "system_id": 1000010003,
+    "hostname": "leap156-ga-eval",
+    "distribution": "openSUSE Leap",
+    "version": "15.6",
+    "cpe": "cpe:/o:opensuse:leap:15.6",
+    "selected_packages_installed": 19,
+    "selected_packages_total": 19
+  },
+  "summary": {
+    "selected_cases": 120,
+    "successfully_evaluated": 120,
+    "baseline_vulnerable_findings": 120,
+    "baseline_non_vulnerable_cases": 0,
+    "vex_suppressed_findings": 69,
+    "vex_retained_findings": 51,
+    "other_changes": 0,
+    "errors": 0,
+    "suppression_rate_percent": 57.5,
+    "retention_rate_percent": 42.5,
+    "baseline_runtime_seconds": 12.006,
+    "csaf_import_runtime_seconds": 106.07,
+    "vex_runtime_seconds": 13.939
+  },
+  "timings": {
+    "execution_started_utc": "2026-12-17T20:16:10Z",
+    "cleanup_finished_utc": "2026-12-17T20:42:07Z",
+    "total_wall_seconds": 1557,
+    "target_package_installation_window_start_utc": "2026-12-17T20:24:17Z",
+    "target_package_installation_window_end_utc": "2026-12-17T20:28:34Z",
+    "target_package_installation_window_seconds": 257,
+    "target_preparation_note": "The 257-second measured window includes installation and signing-key retries; earlier staging and lab setup are included only in total wall time.",
+    "baseline_oval_seconds": 12.006,
+    "csaf_vex_import_seconds": 106.07,
+    "vex_aware_seconds": 13.939,
+    "cpu_memory": "not measured reliably"
+  },
+  "result_files": {
+    "baseline": "baseline/results.json",
+    "vex_import": "vex/import/results.json",
+    "vex": "vex/results.json",
+    "comparison": "comparison/results.json"
+  },
+  "cleanup": "Target, disposable Uyuni server, and previously stopped database were stopped; persisted lab VEX rows retained for review because one selected CVE had a pre-existing annotation."
+}

@@ -1,0 +1,27 @@
+{
+  "case_id": "R091",
+  "cve": "CVE-2025-38572",
+  "method": "audit.listSystemsByPatchStatusVEX",
+  "timestamp_utc": "2026-12-17T20:36:07.208394Z",
+  "response": [
+    {
+      "errata_advisories": [],
+      "system_id": 1000010003,
+      "channel_labels": [],
+      "patch_status": "NOT_AFFECTED"
+    },
+    {
+      "errata_advisories": [],
+      "system_id": 1000010000,
+      "channel_labels": [],
+      "patch_status": "NOT_AFFECTED"
+    },
+    {
+      "errata_advisories": [],
+      "system_id": 1000010002,
+      "channel_labels": [],
+      "patch_status": "NOT_AFFECTED"
+    }
+  ],
+  "error": null
+}
