@@ -51,12 +51,9 @@ LOG = None
 
 def log_time():
     now = time.localtime(time.time())
-    # tm_gmtoff is the offset in effect at this time, so it follows DST changes
-    sign = "+" if now.tm_gmtoff >= 0 else "-"
-    hours, secs = divmod(abs(now.tm_gmtoff), 3600)
-    # pylint: disable-next=consider-using-f-string
-    tz_offset_string = " %s%02d:%02d" % (sign, hours, secs // 60)
-    return time.strftime("%Y/%m/%d %H:%M:%S", now) + tz_offset_string
+    # %z is the offset in effect at this time, so it follows DST changes
+    offset = time.strftime("%z", now)
+    return time.strftime("%Y/%m/%d %H:%M:%S", now) + " " + offset[:3] + ":" + offset[3:]
 
 
 # function for setting the close-on-exec flag
