@@ -31,6 +31,7 @@
 # to peripheral1, so it is still present for srv_hub_reporting.feature and
 # srv_hub_outage_resilience.feature below.
 - features/hub/srv_hub_minion_on_peripheral.feature
+- features/hub/srv_hub_minion_on_peripheral_uyuni.feature
 
 - features/hub/srv_hub_channel_synchronization.feature
 - features/hub/srv_hub_xmlrpc_operations.feature
