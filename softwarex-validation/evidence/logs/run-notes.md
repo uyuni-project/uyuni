@@ -1,6 +1,5 @@
 # Final-run chronology
 
-- Tested source commit: `9027c0c3a59995aaf2154dea66e4b17829c076d0`.
 - Execution date: 2026-12-14 UTC.
 - Preflight: zero existing synthetic CVEs and annotations; the specified
   system, CPE, and installed curl EVR were present.

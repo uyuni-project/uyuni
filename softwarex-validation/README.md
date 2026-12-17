@@ -72,3 +72,15 @@ verifies PostgreSQL and XML-RPC. Fresh-run evidence is written to
 this directory. The two screenshot helpers log in, call the real endpoint,
 print the CVE and full returned object list as readable JSON, and log out. Run
 cleanup only after collecting any desired fresh-run evidence.
+
+## Limits
+
+The final run used the real parser, PostgreSQL, audit implementation, and
+XML-RPC endpoint in a disposable Uyuni lab. The installed `rhn.jar` of the lab
+image did not include the VEX method and datasource registration, so the
+Uyuni-VEX Java classes and datasource XML resources were compiled from the
+checkout and overlaid in the disposable webapp. This validates that source path
+in the lab, not an installed RPM. The CPE-only fixtures did not exercise PURL
+parsing; the lab image lacked `packageurl-python`, so a guard in
+`scripts/packageurl.py` would fail if PURL processing were attempted. No
+independent CSAF schema validation or accuracy estimate was performed.

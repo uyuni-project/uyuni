@@ -7,10 +7,8 @@ The recorded run used a retained local Uyuni lab with stopped containers
 and mounts source from the current checkout. It never targets an external
 Uyuni instance. Ports 8443 and 8080 must be available.
 
-The checkout must contain commit
-`9027c0c3a59995aaf2154dea66e4b17829c076d0` and the production VEX
-source under `java/core/src/main` and `python/spacewalk/server/vex/vex` must
-match that commit. The server image is
+The scripts use the production VEX source of the current checkout, under
+`java/core/src/main` and `python/spacewalk/server/vex/vex`. The server image is
 `ghcr.io/uyuni-project/uyuni/ci-test-server-all-in-one-dev:master`, as in the
 recorded run. It needs Java, Python 3, and psycopg2. The existing lab must
 contain system `leap156-eval` (ID 1000010002), CPE

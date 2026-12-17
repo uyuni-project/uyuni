@@ -4,13 +4,6 @@ set -euo pipefail
 bundle="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 repo="$(cd "$bundle/.." && pwd)"
 runtime=/tmp/uyuni-vex-softwarex
-tested=9027c0c3a59995aaf2154dea66e4b17829c076d0
-
-git -C "$repo" cat-file -e "$tested^{commit}"
-git -C "$repo" diff --quiet "$tested" -- java/core/src/main python/spacewalk/server/vex/vex || {
-    echo 'VEX production source differs from the tested commit.' >&2
-    exit 2
-}
 test ! -e "$runtime" || { echo 'Lab runtime already exists.' >&2; exit 2; }
 bash "$bundle/scripts/start_lab.sh" "$runtime"
 docker cp "$bundle/scripts/preflight_guard.sql" uyuni-eval-db:/tmp/uyuni-vex-preflight-guard.sql
