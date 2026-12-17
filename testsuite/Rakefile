@@ -66,7 +66,16 @@ namespace :cucumber do
   Dir.glob(File.join(Dir.pwd, 'run_sets', '**', '*.yml')).each do |entry|
     features = YAML.safe_load(File.read(entry))
     fail "Skipping rake task for #{entry}, the YAML file is empty." if features.nil? || features.empty?
+    # A run set can list a feature that does not exist on this branch (e.g. after a partial backport).
+    # Cucumber would abort the whole run on it, so skip it with a warning instead.
+    missing_features, features = features.partition { |feature| !File.exist?(feature) }
+    warn "WARNING: #{File.basename(entry)}: skipping missing feature(s): #{missing_features.join(', ')}" unless missing_features.empty?
     filename = File.basename(entry, '.yml').to_sym
+    if features.empty?
+      # Keep the task defined (as a no-op) so callers invoking the run set do not abort on an unknown task.
+      task(filename) { warn "WARNING: cucumber:#{filename} has no existing feature to run, nothing done." }
+      next
+    end
     task_name = "cucumber:#{filename}"
     html_results = "#{result_folder}/output#{node_result_extension}_#{timestamp}-#{filename}.html"
     # Declare file export path to match the html report
