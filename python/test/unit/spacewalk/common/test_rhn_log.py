@@ -20,8 +20,8 @@ from spacewalk.common import rhnLog
 
 
 @pytest.fixture
-def berlin_tz(monkeypatch):
-    monkeypatch.setenv("TZ", "Europe/Berlin")
+def local_tz(monkeypatch, request):
+    monkeypatch.setenv("TZ", request.param)
     time.tzset()
     yield
     monkeypatch.undo()
@@ -29,15 +29,24 @@ def berlin_tz(monkeypatch):
 
 
 @pytest.mark.parametrize(
-    "timestamp, expected",
+    "local_tz, timestamp, expected",
     [
         # 2026-10-30 13:58:11 UTC, after the switch to winter time
-        (1793368691, "2026/10/30 14:58:11 +01:00"),
+        ("Europe/Berlin", 1793368691, "2026/10/30 14:58:11 +01:00"),
         # 2026-07-01 12:00:00 UTC, summer time
-        (1782907200, "2026/07/01 14:00:00 +02:00"),
+        ("Europe/Berlin", 1782907200, "2026/07/01 14:00:00 +02:00"),
+        # 2026-01-01 12:00:00 UTC, negative offset in winter
+        ("America/New_York", 1767268800, "2026/01/01 07:00:00 -05:00"),
+        # 2026-07-01 12:00:00 UTC, negative offset in summer
+        ("America/New_York", 1782907200, "2026/07/01 08:00:00 -04:00"),
+        # 2026-01-01 12:00:00 UTC, negative offset with minutes
+        ("America/St_Johns", 1767268800, "2026/01/01 08:30:00 -03:30"),
+        # 2026-01-01 12:00:00 UTC, no offset
+        ("UTC", 1767268800, "2026/01/01 12:00:00 +00:00"),
     ],
+    indirect=["local_tz"],
 )
 # pylint: disable-next=redefined-outer-name,unused-argument
-def test_log_time_uses_offset_in_effect(berlin_tz, timestamp, expected):
+def test_log_time_uses_offset_in_effect(local_tz, timestamp, expected):
     with patch("spacewalk.common.rhnLog.time.time", return_value=timestamp):
         assert rhnLog.log_time() == expected
