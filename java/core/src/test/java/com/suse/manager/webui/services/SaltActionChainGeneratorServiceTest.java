@@ -115,7 +115,7 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
                             -   require:
                                 -   module: mgr_actionchain_131_action_1_chunk_1
                         """
-                        ).replaceAll("131", actionChain.getId() + ""),
+                        ).replace("131", actionChain.getId() + ""),
                 fileContent);
 
         assertFalse(stateFilesRoot
@@ -200,7 +200,7 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
                             -   require:
                                 -   module: mgr_actionchain_131_action_2_chunk_1
                         """
-                        ).replaceAll("131", actionChain.getId() + ""),
+                        ).replace("131", actionChain.getId() + ""),
                 fileContent);
         fileContent = FileUtils
                 .readFileToString(stateFilesRoot
@@ -212,7 +212,7 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
                         mgr_actionchain_131_action_3_chunk_2:
                             module.run:
                             -   name: state.apply
-                        """).replaceAll("131", actionChain.getId() + ""), fileContent);
+                        """).replace("131", actionChain.getId() + ""), fileContent);
     }
 
     @Test
@@ -277,7 +277,7 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
                             -   current_action_id: 2
                             -   reboot_required: true
                         """
-                ).replaceAll("131", actionChain.getId() + ""),
+                ).replace("131", actionChain.getId() + ""),
                 fileContent);
     }
 
@@ -354,7 +354,7 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
                             -   require:
                                 -   module: mgr_actionchain_131_action_1_chunk_1
                         """
-                ).replaceAll("131", actionChain.getId() + ""),
+                ).replace("131", actionChain.getId() + ""),
                 fileContent);
         fileContent = FileUtils
                 .readFileToString(stateFilesRoot
@@ -367,7 +367,7 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
                             module.run:
                             -   name: state.apply
                         """
-                ).replaceAll("131", actionChain.getId() + ""), fileContent);
+                ).replace("131", actionChain.getId() + ""), fileContent);
     }
 
 
@@ -441,7 +441,7 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
                             -   require:
                                 -   module: mgr_actionchain_142_action_1_chunk_1
                         """
-                        ).replaceAll("142", actionChain.getId() + ""),
+                        ).replace("142", actionChain.getId() + ""),
                 fileContent);
 
         fileContent = FileUtils
@@ -669,7 +669,7 @@ public class SaltActionChainGeneratorServiceTest extends BaseTestCaseWithUser {
                                         -   - another-package
                                             - 4.3.2-1
                         """
-                ).replaceAll("142", actionChain.getId() + ""),
+                ).replace("142", actionChain.getId() + ""),
                 fileContent);
     }
 
