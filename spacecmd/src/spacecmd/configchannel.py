@@ -913,15 +913,6 @@ def do_configchannel_addfile(self, args, update_path=""):
                 self.session, options.channel, options.path, file_info
             )
         else:
-            # TODO: This should be removed
-            # compatibility for Satellite 5.3
-            if not self.check_api_version("10.11"):
-                if "selinux_ctx" in file_info:
-                    del file_info["selinux_ctx"]
-
-                if "revision" in file_info:
-                    del file_info["revision"]
-
             if options.directory:
                 if "contents" in file_info:
                     del file_info["contents"]
