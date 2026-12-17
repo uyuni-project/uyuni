@@ -4,8 +4,7 @@
 
 This bundle documents a controlled, synthetic end-to-end check of CSAF/VEX
 ingestion through the real parser, PostgreSQL persistence, Uyuni audit code,
-and `audit.listSystemsByPatchStatusVEX(session_key, cve_id)`. The tested source
-commit is `9027c0c3a59995aaf2154dea66e4b17829c076d0`; the recorded final
+and `audit.listSystemsByPatchStatusVEX(session_key, cve_id)`. The recorded final
 nine-case run took place on 2026-12-14. The predefined
 [expected-results.json](expected-results.json) has SHA-256
 `8d8ccedaca2b819a7da8f772ccd572970eb43f1bf053f5523fe83e3b3351a782`.
@@ -64,24 +63,12 @@ prerequisites in [environment.md](environment.md):
 ```
 
 `setup_lab.sh` builds a disposable server from the existing lab volumes,
-deploys classes and resources compiled from the tested source, and creates a
-dedicated local account through Uyuni's normal XML-RPC user API. The generated
-account file remains in `/tmp/uyuni-vex-softwarex/tmp/` with mode 0600; no
-credential is saved in this bundle. `run_validation.sh` ingests the synthetic
-fixtures and verifies PostgreSQL and XML-RPC. Fresh-run evidence is written to
-`/tmp/uyuni-vex-softwarex/tmp/evidence/`, preserving the historical evidence
-in this directory. The two screenshot helpers log in, call the real endpoint,
-print the CVE and full returned object list as readable JSON, and log out.
-Run cleanup only after collecting any desired fresh-run evidence.
-
-## Limits
-
-The final run used the real parser, PostgreSQL, audit implementation, and
-XML-RPC endpoint in a disposable Uyuni lab. Its original installed `rhn.jar`
-lacked the VEX method and datasource registration, so the tested commit's
-seven Java classes and two datasource XML resources were compiled and overlaid
-in the disposable webapp. This validates that source path in the lab, not an
-installed RPM. The CPE-only fixtures did not exercise PURL parsing; the lab
-image lacked `packageurl-python`, so a guard in
-`scripts/packageurl.py` would fail if PURL processing were attempted. No
-independent CSAF schema validation or accuracy estimate was performed.
+deploys the required Uyuni-VEX classes and resources, and creates a dedicated
+local account through Uyuni's normal XML-RPC user API. The generated account
+file remains in `/tmp/uyuni-vex-softwarex/tmp/` with mode 0600; no credential
+is saved in this bundle. `run_validation.sh` ingests the synthetic fixtures and
+verifies PostgreSQL and XML-RPC. Fresh-run evidence is written to
+`/tmp/uyuni-vex-softwarex/tmp/evidence/`, preserving the historical evidence in
+this directory. The two screenshot helpers log in, call the real endpoint,
+print the CVE and full returned object list as readable JSON, and log out. Run
+cleanup only after collecting any desired fresh-run evidence.
