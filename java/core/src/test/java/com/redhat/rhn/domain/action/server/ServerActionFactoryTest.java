@@ -27,16 +27,13 @@ import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.domain.server.ServerFactoryTest;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.testing.BaseTestCase;
-import com.redhat.rhn.testing.SaltTestCaseExtension;
 import com.redhat.rhn.testing.TestUtils;
 import com.redhat.rhn.testing.UserForTest;
-import com.redhat.rhn.testing.UserForTestCaseExtension;
 
 import com.suse.manager.maintenance.MaintenanceTestUtils;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.time.Instant;
 import java.time.ZonedDateTime;
@@ -46,11 +43,9 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
 
-@ExtendWith(UserForTestCaseExtension.class)
-@ExtendWith(SaltTestCaseExtension.class)
 public class ServerActionFactoryTest extends BaseTestCase {
 
-    @UserForTest(useClassNameForOrg = true)
+    @UserForTest
     protected User user;
 
     private Server testServer;

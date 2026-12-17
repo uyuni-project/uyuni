@@ -24,28 +24,19 @@ import com.redhat.rhn.domain.server.ServerFactoryTest;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.testing.BaseTestCase;
 import com.redhat.rhn.testing.RhnMockHttpServletRequest;
-import com.redhat.rhn.testing.SaltTestCaseExtension;
-import com.redhat.rhn.testing.SaltTestRootPath;
 import com.redhat.rhn.testing.UserForTest;
-import com.redhat.rhn.testing.UserForTestCaseExtension;
 
 import org.apache.struts.action.ActionMessage;
 import org.apache.struts.action.ActionMessages;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 
-import java.nio.file.Path;
 import java.util.Iterator;
 
 import jakarta.servlet.http.HttpServletRequest;
 
-@ExtendWith(SaltTestCaseExtension.class)
-@ExtendWith(UserForTestCaseExtension.class)
 public class SystemDetailsMessageFilterTest extends BaseTestCase {
-    @SaltTestRootPath
-    protected Path tmpSaltRoot;
 
-    @UserForTest(useClassNameForOrg = true)
+    @UserForTest
     private User user;
 
     @Test

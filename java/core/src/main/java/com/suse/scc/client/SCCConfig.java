@@ -48,8 +48,6 @@ public class SCCConfig {
 
     private Map<String, String> additionalHeaders;
 
-    /** True to skip owner setting in tests */
-    private boolean skipOwner = false;
     private List<Certificate> additionalCerts;
 
 
@@ -61,18 +59,15 @@ public class SCCConfig {
      * @param uuidIn the UUID
      * @param loggingDirIn the logging dir
      * @param additionalCertsIn  additional certificates to trust
-     * @param skipOwnerIn skip owner setting for testing
      * @param additionalHeadersIn map of additional headers to set for the request
      */
-    public SCCConfig(URI urlIn, String usernameIn, String passwordIn, String uuidIn,
-            String loggingDirIn, boolean skipOwnerIn,
+    public SCCConfig(URI urlIn, String usernameIn, String passwordIn, String uuidIn, String loggingDirIn,
                      Map<String, String> additionalHeadersIn, List<Certificate> additionalCertsIn) {
         url = urlIn;
         username = usernameIn;
         password = passwordIn;
         uuid = uuidIn;
         loggingDir = loggingDirIn;
-        skipOwner = skipOwnerIn;
         additionalHeaders = additionalHeadersIn;
         additionalCerts = additionalCertsIn;
     }
@@ -115,13 +110,6 @@ public class SCCConfig {
      */
     public String getLoggingDir() {
         return loggingDir;
-    }
-
-    /**
-     * @return value of skipOwner
-     */
-    public boolean isSkipOwner() {
-        return skipOwner;
     }
 
     public List<Certificate> getAdditionalCerts() {

@@ -19,30 +19,11 @@ package com.redhat.rhn.testing;
 
 import com.redhat.rhn.domain.user.User;
 
-import org.junit.jupiter.api.extension.ExtendWith;
-
-import java.nio.file.Path;
-
 /**
  * Basic test class with a User
  */
-@ExtendWith(UserForTestCaseExtension.class)
-@ExtendWith(SaltTestCaseExtension.class)
 public abstract class BaseTestCaseWithUser extends BaseTestCase {
 
-    @UserForTest(useClassNameForOrg = true)
+    @UserForTest
     protected User user;
-
-    @SaltTestRootPath
-    protected Path tmpSaltRoot;
-
-     @Override
-    protected void cleanupDatabaseCommits() {
-        TestUtils.deleteOrgOfUser(user);
-    }
-
-    @Override
-    protected void afterCleanupDatabaseCommits() {
-        user = null;
-    }
 }

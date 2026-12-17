@@ -51,6 +51,7 @@ import org.apache.struts.action.ActionMessage;
 import org.apache.struts.action.ActionMessages;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
+import org.hibernate.TransactionException;
 import org.hibernate.query.Query;
 import org.hibernate.type.StandardBasicTypes;
 
@@ -504,7 +505,7 @@ public class TestUtils {
         Optional.ofNullable(userIn)
                 .map(u -> u.getOrg().getId())
                 .map(OrgFactory::lookupById)
-                .ifPresent(org -> OrgFactory.deleteOrg(org.getId(), userIn));
+                .ifPresent(org -> OrgFactory.deleteOrg(org));
     }
 
     /**
@@ -872,7 +873,24 @@ public class TestUtils {
         HibernateFactory.closeSession();
     }
 
-
+    /**
+     * Rollback and closes the current session
+     */
+    public static void rollbackAndCloseSession() {
+        TransactionException rollbackException = null;
+        if (HibernateFactory.inTransaction()) {
+            try {
+                HibernateFactory.rollbackTransaction();
+            }
+            catch (TransactionException e) {
+                rollbackException = e;
+            }
+        }
+        HibernateFactory.closeSession();
+        if (rollbackException != null) {
+            throw rollbackException;
+        }
+    }
 }
 
 

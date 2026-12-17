@@ -578,8 +578,7 @@ public class ServerFactoryTest extends BaseTestCaseWithUser {
         if (type.getAssociatedEntitlement().equals(EntitlementManager.SALT) && stype == TYPE_SERVER_NORMAL) {
             stype = TYPE_SERVER_MINION;
         }
-        Server newS = createUnentitledTestServer(owner, ensureOwnerAccess, stype,
-                dateCreated);
+        Server newS = createUnentitledTestServer(owner, ensureOwnerAccess, stype, dateCreated);
 
         if (!type.getAssociatedEntitlement().isBase()) {
             EntitlementServerGroup mgmt = ServerGroupFactory.lookupEntitled(

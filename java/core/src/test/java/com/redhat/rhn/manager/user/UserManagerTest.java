@@ -57,7 +57,6 @@ import com.redhat.rhn.frontend.listview.PageControl;
 import com.redhat.rhn.manager.rhnset.RhnSetManager;
 import com.redhat.rhn.manager.system.SystemManager;
 import com.redhat.rhn.testing.BaseTestCase;
-import com.redhat.rhn.testing.SaltTestCaseExtension;
 import com.redhat.rhn.testing.TestStatics;
 import com.redhat.rhn.testing.TestUtils;
 import com.redhat.rhn.testing.UserTestUtils;
@@ -68,7 +67,6 @@ import com.suse.manager.webui.services.iface.SaltApi;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.time.ZoneId;
 import java.util.ArrayList;
@@ -83,7 +81,6 @@ import java.util.stream.Collectors;
 /** JUnit test case for the User
  *  class.
  */
-@ExtendWith(SaltTestCaseExtension.class)
 public class UserManagerTest extends BaseTestCase {
 
     private SystemManager systemManager;

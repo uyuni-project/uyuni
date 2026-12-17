@@ -27,7 +27,7 @@ import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.manager.kickstart.cobbler.CobblerCommand;
 import com.redhat.rhn.manager.kickstart.cobbler.CobblerXMLRPCHelper;
 
-import com.suse.manager.webui.services.SaltConstants;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -38,15 +38,10 @@ import org.cobbler.Distro;
 
 import java.io.File;
 import java.io.IOException;
-import java.nio.file.FileSystem;
-import java.nio.file.FileSystems;
 import java.nio.file.Files;
-import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
-import java.nio.file.attribute.UserPrincipal;
-import java.nio.file.attribute.UserPrincipalLookupService;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
@@ -611,8 +606,9 @@ public class KickstartableTree extends BaseDomainHelper {
      * Create or Update the Salt Filesystem with kernel and initrd
      */
     public void createOrUpdateSaltFS() {
-        String root = SaltConstants.SUMA_STATE_FILES_ROOT_PATH;
-        Path fullDir = Paths.get(root, "bootloader", org.getId().toString(), this.label);
+        Path fullDir = SaltDirectoriesProvider.getInstance()
+            .resolveStateFile("bootloader", org.getId().toString(), this.label);
+
         try {
             Files.createDirectories(fullDir);
         }
@@ -637,7 +633,7 @@ public class KickstartableTree extends BaseDomainHelper {
                 Path copyTo = fullDir.resolve(copyFrom.getFileName());
                 if (!Files.exists(copyTo) || Files.isSymbolicLink(copyTo)) {
                     Files.copy(copyFrom, copyTo, StandardCopyOption.REPLACE_EXISTING);
-                    modifyOwner(copyTo, true);
+                    com.redhat.rhn.common.util.FileUtils.modifyOwner(copyTo, "root", "tomcat");
                 }
             }
         }
@@ -647,33 +643,12 @@ public class KickstartableTree extends BaseDomainHelper {
     }
 
     /**
-     * Change the owner to user tomcat when the current owner is root
-     * @param pathIn the path to change
-     * @param setOwner set to true if the owner should be changed, otherwise false
-     * @throws IOException
-     */
-    protected void modifyOwner(Path pathIn, boolean setOwner) throws IOException {
-        if (!setOwner) {
-            return;
-        }
-        UserPrincipal tomcatUser = null;
-        UserPrincipal rootUser = null;
-        FileSystem fileSystem = FileSystems.getDefault();
-        UserPrincipalLookupService service = fileSystem.getUserPrincipalLookupService();
-        tomcatUser = service.lookupPrincipalByName("tomcat");
-        rootUser = service.lookupPrincipalByName("root");
-
-        if (Files.getOwner(pathIn, LinkOption.NOFOLLOW_LINKS).equals(rootUser)) {
-            Files.setOwner(pathIn, tomcatUser);
-        }
-    }
-
-    /**
      * Remove the Salt Filesystem
      */
     public void removeSaltFS() {
-        String root = SaltConstants.SUMA_STATE_FILES_ROOT_PATH;
-        Path fullDir = Paths.get(root, "bootloader", org.getId().toString(), this.label);
+        Path fullDir = SaltDirectoriesProvider.getInstance()
+            .resolveStateFile("bootloader", org.getId().toString(), this.label);
+
         try {
             FileUtils.deleteDirectory(fullDir.toFile());
         }

@@ -35,8 +35,9 @@ import com.redhat.rhn.manager.system.SystemsExistException;
 import com.redhat.rhn.manager.system.entitling.SystemEntitlementManager;
 
 import com.suse.manager.ssl.SSLCertPair;
+import com.suse.manager.webui.services.SaltDirectories;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 import com.suse.manager.webui.services.iface.SaltApi;
-import com.suse.manager.webui.services.impl.SaltSSHService;
 import com.suse.manager.webui.services.impl.runner.MgrUtilRunner;
 
 import org.apache.commons.lang3.RandomStringUtils;
@@ -213,8 +214,13 @@ public class ProxyContainerConfigCreateAcquisitor implements ProxyContainerConfi
         }
 
         if (localManagerFqdn.equals(serverFqdn)) {
+            SaltDirectories saltDirectories = SaltDirectoriesProvider.getInstance();
+
+            String sshKeyPath = saltDirectories.getSshPrivateKey().toString();
+            String sumaSshPubKey = saltDirectories.getPublishedSshPublicKey().toString();
+
             MgrUtilRunner.SshKeygenResult serverSshKey =
-                    saltApi.generateSSHKey(SaltSSHService.SSH_KEY_PATH, SaltSSHService.SUMA_SSH_PUB_KEY)
+                    saltApi.generateSSHKey(sshKeyPath, sumaSshPubKey)
                             .orElseThrow(raiseAndLog(this, "Could not generate salt-ssh public key."));
 
             if (!(serverSshKey.getReturnCode() == 0 || serverSshKey.getReturnCode() == -1)) {

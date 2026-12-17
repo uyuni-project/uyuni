@@ -16,6 +16,8 @@ package com.suse.utils;
 import com.redhat.rhn.common.RhnRuntimeException;
 import com.redhat.rhn.manager.satellite.SystemCommandThreadedExecutor;
 
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
+
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -49,8 +51,6 @@ public final class CertificateUtils {
 
     private static final Path LOCAL_TRUSTED_ROOT = CERTS_PATH.resolve("LOCAL-RHN-ORG-TRUSTED-SSL-CERT");
 
-    private static final Path GPG_PUBKEY = Path.of("/srv/susemanager/salt/gpg/mgr-gpg-pub.key");
-
     private static final Path CUSTOMER_GPG_DIR = Path.of("/var/spacewalk/gpg");
 
     private static final Path CUSTOMER_GPG_RING = CUSTOMER_GPG_DIR.resolve("customer-build-keys.gpg");
@@ -58,6 +58,8 @@ public final class CertificateUtils {
     private static final Path PUBRING_DIR = Path.of("/var/lib/spacewalk/gpgdir");
 
     private static final Path PUBRING = PUBRING_DIR.resolve("pubring.gpg");
+
+    private static final String GPG_PUBKEY_NAME = "mgr-gpg-pub.key";
 
     private static final String ROOT_CA_FILENAME_TEMPLATE = "%s_%s_root_ca.pem";
 
@@ -91,7 +93,8 @@ public final class CertificateUtils {
      * @throws IOException when reading the data from file fails
      */
     public static String loadGpgKey() throws IOException {
-        return loadTextFile(GPG_PUBKEY);
+        Path gpgPubKey = SaltDirectoriesProvider.getInstance().resolveStateFile("gpg", GPG_PUBKEY_NAME);
+        return loadTextFile(gpgPubKey);
     }
 
     /**

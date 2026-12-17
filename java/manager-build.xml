@@ -445,12 +445,13 @@ SPDX-License-Identifier: GPL-2.0-only
     </target>
 
     <target name="test-report" depends="test" description="Run unit tests and produce a report">
-        <junitreport todir="${tests.results.dir}">
+        <junitreport todir="${tests.results.dir}" tofile="TESTS-TestSuites.xml.aggregate">
             <fileset dir="${tests.results.dir}">
                 <include name="TEST-*.xml"/>
             </fileset>
             <report format="frames" todir="${tests.results.dir}/html"/>
         </junitreport>
+        <delete file="${tests.results.dir}/TESTS-TestSuites.xml.aggregate"/>
     </target>
 
     <target name="test" description="Run unit tests" depends="refresh-branding-jar, jar">

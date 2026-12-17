@@ -26,15 +26,12 @@ import com.redhat.rhn.manager.rhnset.RhnSetDecl;
 import com.redhat.rhn.manager.user.UserManager;
 import com.redhat.rhn.testing.ActionHelper;
 import com.redhat.rhn.testing.BaseTestCase;
-import com.redhat.rhn.testing.SaltTestCaseExtension;
 
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 
 /**
  * BaseSystemListActionTest
  */
-@ExtendWith(SaltTestCaseExtension.class)
 public abstract class BaseSystemListActionTestCase extends BaseTestCase {
 
     @Test

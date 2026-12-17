@@ -93,14 +93,16 @@ import com.redhat.rhn.testing.ErrataTestUtils;
 import com.redhat.rhn.testing.ImageTestUtils;
 import com.redhat.rhn.testing.JMockBaseTestCaseWithUser;
 import com.redhat.rhn.testing.TestUtils;
+import com.redhat.rhn.testing.UseIsolatedSaltDirectories;
 
 import com.suse.manager.action.TransactionalActionManager;
 import com.suse.manager.reactor.utils.RhelUtilsTest;
 import com.suse.manager.saltboot.SaltbootException;
 import com.suse.manager.utils.SaltKeyUtils;
 import com.suse.manager.utils.SaltUtils;
+import com.suse.manager.webui.services.SaltDirectories;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 import com.suse.manager.webui.services.SaltServerActionService;
-import com.suse.manager.webui.services.impl.SaltSSHService;
 import com.suse.manager.webui.services.impl.SaltService;
 import com.suse.manager.webui.services.impl.runner.MgrUtilRunner;
 import com.suse.salt.netapi.calls.modules.Openscap;
@@ -152,6 +154,7 @@ import java.util.stream.Collectors;
 /**
  * Tests for {@link JobReturnEventMessageAction}.
  */
+@UseIsolatedSaltDirectories
 public class JobReturnEventMessageActionTest extends JMockBaseTestCaseWithUser {
 
     // JsonParser for parsing events from files
@@ -167,13 +170,15 @@ public class JobReturnEventMessageActionTest extends JMockBaseTestCaseWithUser {
     private String originalOsImageStorePath;
     private SaltUtils saltUtils;
     private SaltServerActionService saltServerActionService;
+    private SaltDirectories saltDirectories;
 
 
     @BeforeEach
     public void setUp() throws Exception {
         setImposteriser(ByteBuddyClassImposteriser.INSTANCE);
-        Config.get().setString("server.secret_key",
-                DigestUtils.sha256Hex(TestUtils.randomString()));
+        Config.get().setString("server.secret_key", DigestUtils.sha256Hex(TestUtils.randomString()));
+
+        saltDirectories = SaltDirectoriesProvider.getInstance();
         saltServiceMock = context().mock(SaltService.class);
         systemEntitlementManager = new SystemEntitlementManager(
                 new SystemUnentitler(saltServiceMock), new SystemEntitler(saltServiceMock)
@@ -1938,8 +1943,10 @@ public class JobReturnEventMessageActionTest extends JMockBaseTestCaseWithUser {
         ServerFactory.save(server);
 
         context().checking(new Expectations() {{
-            allowing(saltServiceMock).generateSSHKey(with(equal(SaltSSHService.SSH_KEY_PATH)),
-                    with(equal(SaltSSHService.SUMA_SSH_PUB_KEY)));
+            allowing(saltServiceMock).generateSSHKey(
+                with(equal(saltDirectories.getSshPrivateKey().toString())),
+                with(equal(saltDirectories.getPublishedSshPublicKey().toString()))
+            );
             allowing(saltServiceMock).collectKiwiImage(with(equal(server)), with(any(String.class)),
                     with(any(String.class)));
             will(writeCollectedFile());
@@ -1996,8 +2003,10 @@ public class JobReturnEventMessageActionTest extends JMockBaseTestCaseWithUser {
         ServerFactory.save(server);
 
         context().checking(new Expectations() {{
-            allowing(saltServiceMock).generateSSHKey(with(equal(SaltSSHService.SSH_KEY_PATH)),
-                    with(equal(SaltSSHService.SUMA_SSH_PUB_KEY)));
+            allowing(saltServiceMock).generateSSHKey(
+                with(equal(saltDirectories.getSshPrivateKey().toString())),
+                with(equal(saltDirectories.getPublishedSshPublicKey().toString()))
+            );
             allowing(saltServiceMock).collectKiwiImage(with(equal(server)), with(any(String.class)),
                     with(any(String.class)));
             will(writeCollectedFile());
@@ -2039,8 +2048,10 @@ public class JobReturnEventMessageActionTest extends JMockBaseTestCaseWithUser {
         ServerFactory.save(server);
 
         context().checking(new Expectations() {{
-            allowing(saltServiceMock).generateSSHKey(with(equal(SaltSSHService.SSH_KEY_PATH)),
-                    with(equal(SaltSSHService.SUMA_SSH_PUB_KEY)));
+            allowing(saltServiceMock).generateSSHKey(
+                with(equal(saltDirectories.getSshPrivateKey().toString())),
+                with(equal(saltDirectories.getPublishedSshPublicKey().toString()))
+            );
             allowing(saltServiceMock).removeFile(with(any(Path.class)));
             will(returnValue(Optional.of(true)));
             allowing(saltServiceMock).copyFile(with(any(Path.class)), with(any(Path.class)));
@@ -2114,9 +2125,12 @@ public class JobReturnEventMessageActionTest extends JMockBaseTestCaseWithUser {
         ServerFactory.save(server);
 
         MgrUtilRunner.ExecResult mockResult = new MgrUtilRunner.ExecResult();
+
         context().checking(new Expectations() {{
-            allowing(saltServiceMock).generateSSHKey(with(equal(SaltSSHService.SSH_KEY_PATH)),
-                    with(equal(SaltSSHService.SUMA_SSH_PUB_KEY)));
+            allowing(saltServiceMock).generateSSHKey(
+                with(equal(saltDirectories.getSshPrivateKey().toString())),
+                with(equal(saltDirectories.getPublishedSshPublicKey().toString()))
+            );
             allowing(saltServiceMock).collectKiwiImage(with(equal(server)),
                     with(equal("/var/lib/Kiwi/build06/images/POS_Image_JeOS6.x86_64-6.0.0-build06.tgz")),
                     with(equal(OSImageStoreUtils.getOSImageStorePathForOrg(user.getOrg()) +
@@ -2169,8 +2183,10 @@ public class JobReturnEventMessageActionTest extends JMockBaseTestCaseWithUser {
         ImageInfoFactory.setTaskomaticApi(getTaskomaticApi());
 
         context().checking(new Expectations() {{
-            allowing(saltServiceMock).generateSSHKey(with(equal(SaltSSHService.SSH_KEY_PATH)),
-                    with(equal(SaltSSHService.SUMA_SSH_PUB_KEY)));
+            allowing(saltServiceMock).generateSSHKey(
+                with(equal(saltDirectories.getSshPrivateKey().toString())),
+                with(equal(saltDirectories.getPublishedSshPublicKey().toString()))
+            );
             allowing(saltServiceMock).copyFile(with(any(Path.class)), with(any(Path.class)));
             will(returnValue(Optional.empty()));
         }});
@@ -2206,8 +2222,10 @@ public class JobReturnEventMessageActionTest extends JMockBaseTestCaseWithUser {
         ServerFactory.save(server);
 
         context().checking(new Expectations() {{
-            allowing(saltServiceMock).generateSSHKey(with(equal(SaltSSHService.SSH_KEY_PATH)),
-                    with(equal(SaltSSHService.SUMA_SSH_PUB_KEY)));
+            allowing(saltServiceMock).generateSSHKey(
+                with(equal(saltDirectories.getSshPrivateKey().toString())),
+                with(equal(saltDirectories.getPublishedSshPublicKey().toString()))
+            );
             allowing(saltServiceMock).copyFile(with(any(Path.class)), with(any(Path.class)));
             will(returnValue(Optional.empty()));
         }});
@@ -2260,8 +2278,10 @@ public class JobReturnEventMessageActionTest extends JMockBaseTestCaseWithUser {
         ServerFactory.save(server);
 
         context().checking(new Expectations() {{
-            allowing(saltServiceMock).generateSSHKey(with(equal(SaltSSHService.SSH_KEY_PATH)),
-                    with(equal(SaltSSHService.SUMA_SSH_PUB_KEY)));
+            allowing(saltServiceMock).generateSSHKey(
+                with(equal(saltDirectories.getSshPrivateKey().toString())),
+                with(equal(saltDirectories.getPublishedSshPublicKey().toString()))
+            );
             allowing(saltServiceMock).copyFile(with(any(Path.class)), with(any(Path.class)));
             will(returnValue(Optional.empty()));
         }});
@@ -2309,8 +2329,10 @@ public class JobReturnEventMessageActionTest extends JMockBaseTestCaseWithUser {
         ServerFactory.save(server);
 
         context().checking(new Expectations() {{
-            allowing(saltServiceMock).generateSSHKey(with(equal(SaltSSHService.SSH_KEY_PATH)),
-                    with(equal(SaltSSHService.SUMA_SSH_PUB_KEY)));
+            allowing(saltServiceMock).generateSSHKey(
+                with(equal(saltDirectories.getSshPrivateKey().toString())),
+                with(equal(saltDirectories.getPublishedSshPublicKey().toString()))
+            );
             allowing(saltServiceMock).removeFile(with(any(Path.class)));
             will(returnValue(Optional.of(true)));
             allowing(saltServiceMock).copyFile(with(any(Path.class)), with(any(Path.class)));

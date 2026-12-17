@@ -40,16 +40,13 @@ import com.redhat.rhn.manager.rhnpackage.PackageManagerTest;
 import com.redhat.rhn.testing.ChannelTestUtils;
 import com.redhat.rhn.testing.KickstartBaseTest;
 import com.redhat.rhn.testing.RhnMockHttpServletRequest;
-import com.redhat.rhn.testing.SaltTestCaseExtension;
 import com.redhat.rhn.testing.TestUtils;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.util.Map;
 
-@ExtendWith(SaltTestCaseExtension.class)
 public class KickstartHelperTest extends KickstartBaseTest {
 
     private KickstartHelper helper;

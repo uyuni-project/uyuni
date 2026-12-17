@@ -33,8 +33,6 @@ import com.redhat.rhn.testing.ActionHelper;
 import com.redhat.rhn.testing.MockObjectTestCase;
 import com.redhat.rhn.testing.RhnMockHttpServletRequest;
 import com.redhat.rhn.testing.RhnMockHttpServletResponse;
-import com.redhat.rhn.testing.SaltTestCaseExtension;
-import com.redhat.rhn.testing.SaltTestRootPath;
 import com.redhat.rhn.testing.TestUtils;
 
 import org.apache.struts.action.ActionForward;
@@ -44,19 +42,13 @@ import org.jmock.Expectations;
 import org.jmock.imposters.ByteBuddyClassImposteriser;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 
 import java.io.IOException;
-import java.nio.file.Path;
 
 /**
  * AffectedSystemsActionTest
  */
-@ExtendWith(SaltTestCaseExtension.class)
 public class AffectedSystemsActionTest extends MockObjectTestCase {
-
-    @SaltTestRootPath
-    protected Path tmpSaltRoot;
 
     @BeforeEach
     public void setUp() throws IOException {

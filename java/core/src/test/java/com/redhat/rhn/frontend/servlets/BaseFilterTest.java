@@ -22,17 +22,14 @@ import com.redhat.rhn.frontend.struts.RequestContext;
 import com.redhat.rhn.testing.MockObjectTestCase;
 import com.redhat.rhn.testing.RhnMockHttpServletRequest;
 import com.redhat.rhn.testing.RhnMockHttpServletResponse;
-import com.redhat.rhn.testing.SaltTestCaseExtension;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.extension.ExtendWith;
 
 import jakarta.servlet.FilterChain;
 
 /**
  * BaseFilterTest
  */
-@ExtendWith(SaltTestCaseExtension.class)
 public abstract class BaseFilterTest extends MockObjectTestCase {
 
     protected RhnMockHttpServletRequest request;

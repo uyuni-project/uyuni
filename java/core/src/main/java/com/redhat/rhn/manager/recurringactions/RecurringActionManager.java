@@ -58,6 +58,7 @@ import com.redhat.rhn.taskomatic.TaskomaticApiException;
 
 import com.suse.manager.utils.PagedSqlQueryBuilder;
 import com.suse.manager.webui.services.SaltConstants;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 import com.suse.manager.webui.services.SaltStateGeneratorService;
 import com.suse.manager.webui.utils.SaltFileUtils;
 import com.suse.manager.webui.utils.gson.RecurringActionScheduleJson;
@@ -66,8 +67,7 @@ import com.suse.manager.webui.utils.gson.SimpleMinionJson;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.StringUtils;
 
-import java.io.File;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
@@ -481,13 +481,12 @@ public class RecurringActionManager extends BaseManager {
      */
     public static void removeStateFile(RecurringAction action) {
         if (action.getActionType().equals(RecurringActionType.ActionType.CUSTOMSTATE)) {
-            File stateFile = Paths
-                    .get(SaltConstants.SUMA_STATE_FILES_ROOT_PATH)
-                    .resolve(SaltConstants.SALT_RECURRING_STATES_DIR)
-                    .resolve(SaltFileUtils.defaultExtension(
-                            SaltConstants.SALT_RECURRING_STATE_FILE_PREFIX + action.getId()))
-                    .toFile();
-            FileUtils.deleteQuietly(stateFile);
+            Path stateFile = SaltDirectoriesProvider.getInstance().resolveStateFile(
+                    SaltConstants.SALT_RECURRING_STATES_DIR,
+                    SaltFileUtils.defaultExtension(SaltConstants.SALT_RECURRING_STATE_FILE_PREFIX + action.getId())
+                );
+
+            FileUtils.deleteQuietly(stateFile.toFile());
         }
     }
 

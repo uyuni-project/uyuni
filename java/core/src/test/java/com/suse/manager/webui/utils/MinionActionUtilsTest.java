@@ -32,17 +32,14 @@ import com.redhat.rhn.domain.action.server.ServerAction;
 import com.redhat.rhn.domain.server.ServerFactoryTest;
 import com.redhat.rhn.frontend.context.Context;
 import com.redhat.rhn.testing.BaseTestCaseWithUser;
+import com.redhat.rhn.testing.UseIsolatedSaltDirectories;
 
-import com.suse.manager.utils.SaltUtils;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 import com.suse.manager.webui.services.TestSaltApi;
-import com.suse.manager.webui.services.TestSystemQuery;
 import com.suse.manager.webui.services.iface.SaltApi;
-import com.suse.manager.webui.services.iface.SystemQuery;
 import com.suse.manager.webui.utils.gson.ScheduledRequestJson;
 
 import org.apache.commons.lang3.RandomStringUtils;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Files;
@@ -59,22 +56,10 @@ import java.util.TimeZone;
 /**
  * Tests for MinionActionUtils.
  */
+@UseIsolatedSaltDirectories
 public class MinionActionUtilsTest extends BaseTestCaseWithUser {
 
-    private final SystemQuery systemQuery = new TestSystemQuery();
     private final SaltApi saltApi = new TestSaltApi();
-    private final SaltUtils saltUtils = new SaltUtils(systemQuery, saltApi);
-
-    @BeforeEach
-    public void setUp() throws Exception {
-
-        saltUtils.setScriptsDir(Files.createTempDirectory("scripts"));
-    }
-
-    @AfterEach
-    public void tearDown() throws Exception {
-        Files.delete(saltUtils.getScriptsDir());
-    }
 
     /**
      * Verify script is deleted in case all servers are finished (COMPLETED or FAILED).
@@ -82,7 +67,7 @@ public class MinionActionUtilsTest extends BaseTestCaseWithUser {
     @Test
     public void testCleanupScriptActions() throws Exception {
 
-        MinionActionUtils minionActionUtils = new MinionActionUtils(saltApi, saltUtils);
+        MinionActionUtils minionActionUtils = new MinionActionUtils(saltApi);
 
         Action action = ActionFactoryTest.createAction(user, ActionTypeEnum.TYPE_SCRIPT_RUN);
         ServerAction sa = ActionFactoryTest.createServerAction(ServerFactoryTest.createTestServer(user), action);
@@ -91,7 +76,10 @@ public class MinionActionUtilsTest extends BaseTestCaseWithUser {
         ServerAction sa2 = ActionFactoryTest.createServerAction(ServerFactoryTest.createTestServer(user), action);
         sa2.setStatusFailed();
         action.addServerAction(sa2);
-        Path scriptFile = Files.createFile(saltUtils.getScriptPath(action.getId()));
+
+        Path scriptFile = SaltDirectoriesProvider.getInstance().getScriptPath(action.getId());
+        Files.createDirectories(scriptFile.getParent());
+        Files.createFile(scriptFile);
 
         // Testing
         minionActionUtils.cleanupScriptActions();
@@ -103,9 +91,11 @@ public class MinionActionUtilsTest extends BaseTestCaseWithUser {
      */
     @Test
     public void testCleanupScriptWithoutAction() throws Exception {
-        MinionActionUtils minionActionUtils = new MinionActionUtils(saltApi, saltUtils);
-        saltUtils.setScriptsDir(Files.createTempDirectory("scripts"));
-        Path scriptFile = Files.createFile(saltUtils.getScriptPath(123456L));
+        MinionActionUtils minionActionUtils = new MinionActionUtils(saltApi);
+
+        Path scriptFile = SaltDirectoriesProvider.getInstance().getScriptPath(123456L);
+        Files.createDirectories(scriptFile.getParent());
+        Files.createFile(scriptFile);
 
         // Testing
         minionActionUtils.cleanupScriptActions();
@@ -117,8 +107,7 @@ public class MinionActionUtilsTest extends BaseTestCaseWithUser {
      */
     @Test
     public void testCleanupScriptActionsPickedUp() throws Exception {
-        MinionActionUtils minionActionUtils = new MinionActionUtils(saltApi, saltUtils);
-        saltUtils.setScriptsDir(Files.createTempDirectory("scripts"));
+        MinionActionUtils minionActionUtils = new MinionActionUtils(saltApi);
         Action action = ActionFactoryTest.createAction(user, ActionTypeEnum.TYPE_SCRIPT_RUN);
         ServerAction sa = ActionFactoryTest.createServerAction(ServerFactoryTest.createTestServer(user), action);
         sa.setStatusPickedUp();
@@ -126,7 +115,10 @@ public class MinionActionUtilsTest extends BaseTestCaseWithUser {
         ServerAction sa2 = ActionFactoryTest.createServerAction(ServerFactoryTest.createTestServer(user), action);
         sa2.setStatusCompleted();
         action.addServerAction(sa2);
-        Path scriptFile = Files.createFile(saltUtils.getScriptPath(action.getId()));
+
+        Path scriptFile = SaltDirectoriesProvider.getInstance().getScriptPath(action.getId());
+        Files.createDirectories(scriptFile.getParent());
+        Files.createFile(scriptFile);
 
         // Testing
         minionActionUtils.cleanupScriptActions();

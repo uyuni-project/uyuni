@@ -17,6 +17,7 @@
 package com.suse.manager.webui.utils;
 
 
+import static com.suse.manager.webui.services.SaltConstants.SCRIPTS_DIR;
 import static com.suse.utils.Opt.flatMap;
 
 import com.redhat.rhn.common.conf.Config;
@@ -34,12 +35,11 @@ import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.frontend.context.Context;
 
 import com.suse.manager.action.TransactionalActionManager;
-import com.suse.manager.utils.SaltUtils;
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 import com.suse.manager.webui.services.iface.SaltApi;
 import com.suse.manager.webui.utils.gson.ScheduledRequestJson;
 import com.suse.manager.webui.utils.salt.custom.ScheduleMetadata;
 import com.suse.salt.netapi.calls.modules.SaltUtil;
-import com.suse.salt.netapi.calls.runner.Jobs.Info;
 import com.suse.salt.netapi.datatypes.target.MinionList;
 import com.suse.salt.netapi.results.Result;
 import com.suse.utils.Json;
@@ -85,17 +85,14 @@ public class MinionActionUtils {
     private static final Logger LOG = LogManager.getLogger(MinionActionUtils.class);
 
     private final SaltApi saltApi;
-    private final SaltUtils saltUtils;
 
     /**
      * Utilities for minion actions
      *
      * @param saltApiIn
-     * @param saltUtilsIn
      */
-    public MinionActionUtils(SaltApi saltApiIn, SaltUtils saltUtilsIn) {
+    public MinionActionUtils(SaltApi saltApiIn) {
         this.saltApi = saltApiIn;
-        this.saltUtils = saltUtilsIn;
     }
 
     /**
@@ -117,18 +114,6 @@ public class MinionActionUtils {
 
     private static final Function<JsonElement, Optional<Long>> EXTRACT_ACTION_CHAIN_ID =
             extractLong(ScheduleMetadata.SUMA_ACTION_CHAIN_ID);
-
-    /**
-    * Lookup job metadata to see if a package list refresh was requested.
-    *
-    * @param jobInfo job info containing the metadata
-    * @return true if a package list refresh was requested, otherwise false
-    */
-    private boolean forcePackageListRefresh(Info jobInfo) {
-        return jobInfo.getMetadata(ScheduleMetadata.class)
-                        .map(ScheduleMetadata::isForcePackageListRefresh)
-                        .orElse(false);
-    }
 
     /**
      * Checks the current status of the ServerAction by looking
@@ -304,7 +289,7 @@ public class MinionActionUtils {
      * @throws IOException in case of problems listing the scripts
      */
     public void cleanupScriptActions() throws IOException {
-        Path scriptsDir = saltUtils.getScriptsDir();
+        Path scriptsDir = SaltDirectoriesProvider.getInstance().getStateFilesDirectory().resolve(SCRIPTS_DIR);
         if (Files.isDirectory(scriptsDir)) {
             Pattern p = Pattern.compile("script_(\\d*).sh");
             try (Stream<Path> pathStream = Files.list(scriptsDir)) {

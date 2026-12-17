@@ -24,15 +24,12 @@ import com.redhat.rhn.domain.action.ActionTypeEnum;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.testing.ActionHelper;
 import com.redhat.rhn.testing.BaseTestCase;
-import com.redhat.rhn.testing.SaltTestCaseExtension;
 
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 
 /**
  * UserPrefSetupActionTest
  */
-@ExtendWith(SaltTestCaseExtension.class)
 public class ActionDetailsSetupActionTest extends BaseTestCase {
 
     @Test

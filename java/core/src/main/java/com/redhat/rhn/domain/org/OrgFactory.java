@@ -92,44 +92,41 @@ public class OrgFactory extends HibernateFactory {
     }
 
     /**
-     * Remove the org from db and dependencies like Salt custom states.
+     * Remove the org from db and its Salt and Cobbler dependencies.
      * @param oid Org Id to delete
      * @param user User who initiated this action
      */
     // OLDTODO this be probably somewhere else
     public static void deleteOrgAndDependencies(Long oid, User user) {
         Org org = OrgFactory.lookupById(oid);
-        SaltStateGeneratorService.INSTANCE.removeOrg(org);
-        deleteOrg(oid, user);
-    }
 
-    /**
-     * the org id is passed to pl/sql to wipe out
-     * @param oid Org Id to delete
-     * @param user User who initiated this action
-     */
-    public static void deleteOrg(Long oid, User user) {
-        Org org = OrgFactory.lookupById(oid);
+        SaltStateGeneratorService.INSTANCE.removeOrg(org);
 
         // delete kickstart profiles (to clean up cobbler profiles)
-        DataResult<KickstartDto> results = KickstartLister.getInstance()
-                .kickstartsInOrg(org, null);
+        DataResult<KickstartDto> results = KickstartLister.getInstance().kickstartsInOrg(org, null);
         for (KickstartDto ks : results) {
-            KickstartData ksdata = KickstartFactory
-                    .lookupKickstartDataByLabelAndOrgId(ks.getLabel(), oid);
+            KickstartData ksdata = KickstartFactory.lookupKickstartDataByLabelAndOrgId(ks.getLabel(), oid);
             if (ksdata != null) {
-                KickstartDeleteCommand kdc = new KickstartDeleteCommand(ksdata,
-                        user);
+                KickstartDeleteCommand kdc = new KickstartDeleteCommand(ksdata, user);
                 kdc.store();
             }
         }
 
+        deleteOrg(org);
+    }
+
+    /**
+     * Delete the org and its database dependencies. The method does not clean up external resource and its
+     * meant only for unit tests. Please call {@link #deleteOrgAndDependencies(Long, User)} to perform
+     * the full deletion.
+     * @param org the Org to delete
+     */
+    public static void deleteOrg(Org org) {
         IssFactory.unmapLocalOrg(org);
 
         Map<String, Object> in = new HashMap<>();
-        in.put(ORG_ID, oid);
-        CallableMode m = ModeFactory.getCallableMode(
-                "Org_queries", "delete_organization");
+        in.put(ORG_ID, org.getId());
+        CallableMode m = ModeFactory.getCallableMode("Org_queries", "delete_organization");
         m.execute(in, new HashMap<>());
     }
 

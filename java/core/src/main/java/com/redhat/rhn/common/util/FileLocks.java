@@ -25,12 +25,6 @@ import java.io.RandomAccessFile;
 import java.nio.channels.FileChannel;
 import java.nio.channels.FileLock;
 import java.nio.channels.OverlappingFileLockException;
-import java.nio.file.FileSystem;
-import java.nio.file.FileSystems;
-import java.nio.file.Files;
-import java.nio.file.LinkOption;
-import java.nio.file.attribute.UserPrincipal;
-import java.nio.file.attribute.UserPrincipalLookupService;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.concurrent.TimeUnit;
@@ -51,7 +45,6 @@ public class FileLocks {
             new FileLocks("/var/lib/spacewalk/scc/sccrefresh.lock");
 
     private final String filePath;
-    private boolean skipSetOwner = false;
 
     /**
      * create the lock
@@ -59,13 +52,6 @@ public class FileLocks {
      */
     public FileLocks(String filePathIn) {
         this.filePath = filePathIn;
-    }
-
-    /**
-     * @param skip set skip set owner - used for testsuite
-     */
-    public void setSkipSetOwner(boolean skip) {
-        skipSetOwner = skip;
     }
 
     /**
@@ -111,15 +97,8 @@ public class FileLocks {
                 try {
                     LOG.info("File lock {} acquired.", filePath);
                     try {
-                        if (!skipSetOwner) {
-                            // Set the user to tomcat so both taskomatic (root) and tomcat (tomcat) can use it.
-                            FileSystem fileSystem = FileSystems.getDefault();
-                            UserPrincipalLookupService service = fileSystem.getUserPrincipalLookupService();
-                            UserPrincipal tomcatUser = service.lookupPrincipalByName("tomcat");
-                            if (!Files.getOwner(file.toPath(), LinkOption.NOFOLLOW_LINKS).equals(tomcatUser)) {
-                                Files.setOwner(file.toPath(), tomcatUser);
-                            }
-                        }
+                        // Set the user to tomcat so both taskomatic (root) and tomcat (tomcat) can use it.
+                        FileUtils.setOwner(file.toPath(), "tomcat");
                     }
                     catch (IOException e) {
                         LOG.error("Error adjusting lock file user.", e);

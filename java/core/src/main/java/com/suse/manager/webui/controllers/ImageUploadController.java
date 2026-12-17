@@ -17,7 +17,6 @@
 
 package com.suse.manager.webui.controllers;
 
-import static com.suse.manager.webui.services.SaltConstants.SALT_FILE_GENERATION_TEMP_PATH;
 import static com.suse.manager.webui.utils.SparkApplicationHelper.internalServerError;
 import static com.suse.manager.webui.utils.SparkApplicationHelper.result;
 import static com.suse.manager.webui.utils.SparkApplicationHelper.withUser;
@@ -28,6 +27,7 @@ import com.redhat.rhn.domain.image.OSImageStoreUtils;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.manager.EntityExistsException;
 
+import com.suse.manager.webui.services.SaltDirectoriesProvider;
 import com.suse.manager.webui.services.iface.SaltApi;
 import com.suse.manager.webui.utils.gson.ResultJson;
 
@@ -58,14 +58,9 @@ public class ImageUploadController {
 
     private static final Logger LOG = LogManager.getLogger(ImageUploadController.class);
     private static SaltApi saltApi = GlobalInstanceHolder.SALT_API;
-    private static String tempPath = SALT_FILE_GENERATION_TEMP_PATH;
 
     static void setSaltApi(SaltApi saltApiIn) {
         saltApi = saltApiIn;
-    }
-
-    static void setTempPath(String tempPathIn) {
-        tempPath = tempPathIn;
     }
 
     private ImageUploadController() { }
@@ -90,9 +85,11 @@ public class ImageUploadController {
      */
     public static String uploadImage(Request request, Response response, User user) {
         try {
+            Path tempDir = SaltDirectoriesProvider.getInstance().getTemporaryDirectory();
+
             DiskFileItemFactory fileItemFactory = DiskFileItemFactory.builder()
                     .setBufferSize(0)
-                    .setPath(Paths.get(tempPath))
+                    .setPath(tempDir)
                     .get();
 
             List<? extends FileItem> items =
@@ -122,7 +119,7 @@ public class ImageUploadController {
 
                     Path tempFile = null;
                     try {
-                        tempFile = Files.createTempFile(Paths.get(tempPath), "upload-", ".img");
+                        tempFile = Files.createTempFile(tempDir, "upload-", ".img");
                         if (!tempFile.toFile().setReadable(true, false)) {
                             throw new IOException("Cannot set temp file as readable");
                         }
