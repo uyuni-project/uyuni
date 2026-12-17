@@ -19,8 +19,8 @@ This is a large, long-lived Uyuni/Spacewalk monorepo. Treat code, manifests,
 build files, and CI workflows in the target branch as authoritative.
 
 Step-by-step procedures for recurring tasks (frontend checks, Java tests,
-Checkstyle, Python lint, writing changelogs, REUSE licensing) are skills in
-`.agents/skills/<name>/SKILL.md`. If your tool does not load skills
+Checkstyle, Python lint, writing changelogs, REUSE licensing, translations) are
+skills in `.agents/skills/<name>/SKILL.md`. If your tool does not load skills
 automatically, read the matching file before doing that task.
 
 ## Testsuite-only changes
