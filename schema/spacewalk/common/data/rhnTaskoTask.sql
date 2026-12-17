@@ -166,4 +166,7 @@ VALUES (sequence_nextval('rhn_tasko_task_id_seq'), 'diskcheck-task', 'com.redhat
 INSERT INTO rhnTaskoTask (id, name, class)
 VALUES (sequence_nextval('rhn_tasko_task_id_seq'), 'clm-diff', 'com.redhat.rhn.taskomatic.task.ClmDiff');
 
+INSERT INTO rhnTaskoTask (id, name, class)
+VALUES (sequence_nextval('rhn_tasko_task_id_seq'), 'orphan-package-cleanup', 'com.redhat.rhn.taskomatic.task.OrphanPackageCleanup');
+
 commit;

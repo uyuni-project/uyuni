@@ -223,6 +223,9 @@ public class TaskConstants {
     public static final String TASK_QUERY_PKGCLEANUP_FIND_ORPHAN_VENDOR_PACKAGES =
             "pkgcleanup_find_orphan_vendor_packages";
 
+    public static final String TASK_QUERY_ORPHAN_PKG_CLEANUP_FIND_IDS =
+            "orphan_pkg_cleanup_find_ids";
+
     public static final String TASK_QUERY_CLMDIFF_DRIVER_QUERY =
             "clmdiff_driver_query";
 
