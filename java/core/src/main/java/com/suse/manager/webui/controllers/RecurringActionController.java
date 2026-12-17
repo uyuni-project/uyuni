@@ -60,6 +60,7 @@ import com.redhat.rhn.manager.configuration.ConfigurationManager;
 import com.redhat.rhn.manager.contentmgmt.ContentManager;
 import com.redhat.rhn.manager.recurringactions.RecurringActionManager;
 import com.redhat.rhn.manager.recurringactions.StateConfigFactory;
+import com.redhat.rhn.taskomatic.TaskoFactory;
 import com.redhat.rhn.taskomatic.TaskomaticApi;
 import com.redhat.rhn.taskomatic.TaskomaticApiException;
 
@@ -87,7 +88,6 @@ import org.apache.logging.log4j.Logger;
 import org.quartz.CronExpression;
 
 import java.text.ParseException;
-import java.time.Instant;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
@@ -440,35 +440,10 @@ public class RecurringActionController {
     }
 
     private static void populateTaskoRunStatus(RecurringActionDetailsDto dto, RecurringAction action) {
-        try {
-            String jobLabel = "recurring-action-" + action.getId();
-            Object[] runData = HibernateFactory.getSession()
-                    .createNativeQuery(
-                            "SELECT r.status, r.start_time " +
-                            "FROM rhnTaskoRun r " +
-                            "JOIN rhnTaskoSchedule s ON r.schedule_id = s.id " +
-                            "WHERE s.job_label = :jobLabel " +
-                            "ORDER BY r.start_time DESC " +
-                            "LIMIT 1",
-                            Object[].class)
-                    .setParameter("jobLabel", jobLabel)
-                    .uniqueResultOptional()
-                    .orElse(null);
-            if (runData != null) {
-                if (runData[0] != null) {
-                    dto.setLastExecutionStatus((String) runData[0]);
-                }
-                if (runData[1] instanceof Instant instant) {
-                    dto.setLastExecutionTime(Date.from(instant));
-                }
-                else if (runData[1] instanceof Date date) {
-                    dto.setLastExecutionTime(date);
-                }
-            }
-        }
-        catch (Exception e) {
-            LOG.warn("Unable to query TaskoRun status for recurring action {}", action.getId(), e);
-        }
+        TaskoFactory.lookupLatestRunByScheduleLabel(action.computeTaskoScheduleName()).ifPresent(run -> {
+            dto.setLastExecutionStatus(run.getStatus());
+            dto.setLastExecutionTime(run.getStartTime());
+        });
     }
 
     /**
