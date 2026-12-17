@@ -45,9 +45,7 @@ except AttributeError:
 
 def help_api(self):
     print(_("api: call server API with arguments directly"))
-    print(
-        _(
-            """usage: api [options] API_STRING)
+    print(_("""usage: api [options] API_STRING)
 
 options:
   -A, --args  Arguments for the API other than session id in comma separated
@@ -60,9 +58,15 @@ examples:
   api --args "sysgroup_A" systemgroup.listSystems
   api -A "rhel-i386-server-5,2011-04-01,2011-05-01" -F "%(name)s" \\
       channel.software.listAllPackages
-"""
-        )
-    )
+"""))
+
+
+def _write_api_output(output, res, output_format):
+    if output_format:
+        for r in res:
+            output.write(output_format % r + "\n")
+    else:
+        json_dump(res, output, indent=2, cls=CustomJsonEncoder)
 
 
 def do_api(self, args):
@@ -81,18 +85,6 @@ def do_api(self, args):
     api_name = args[0]
     api_args = parse_api_args(options.args)
 
-    if options.output:
-        try:
-            # pylint: disable-next=unspecified-encoding
-            output = open(options.output, "w")
-        except IOError:
-            logging.warning(_N("Could not open to write: %s"), options.output)
-            logging.info(_N("Fallback output to stdout"))
-
-            output = sys.stdout
-    else:
-        output = sys.stdout
-
     api = getattr(self.client, api_name, None)
 
     if not callable(api):
@@ -110,20 +102,20 @@ def do_api(self, args):
             res = api(*api_args)
         else:
             res = api(self.session, *api_args)
-
-        if not isinstance(res, list):
-            res = [res]
-
-        if options.format:
-            for r in res:
-                output.write(options.format % r + "\n")
-        else:
-            json_dump(res, output, indent=2, cls=CustomJsonEncoder)
-
-        if output != sys.stdout:
-            output.close()
-
     except xmlrpclib.Fault as e:
         logging.error(e)
-        if output != sys.stdout:
-            output.close()
+        return
+
+    if not isinstance(res, list):
+        res = [res]
+
+    if options.output:
+        try:
+            with open(options.output, "w", encoding="utf-8") as output:
+                _write_api_output(output, res, options.format)
+            return
+        except IOError:
+            logging.warning(_N("Could not open to write: %s"), options.output)
+            logging.info(_N("Fallback output to stdout"))
+
+    _write_api_output(sys.stdout, res, options.format)
