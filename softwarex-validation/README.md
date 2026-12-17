@@ -4,19 +4,18 @@
 
 This bundle documents a controlled, synthetic end-to-end check of CSAF/VEX
 ingestion through the real parser, PostgreSQL persistence, Uyuni audit code,
-and `audit.listSystemsByPatchStatusVEX(session_key, cve_id)`. The recorded final
-nine-case run took place on 2026-12-14. The predefined
+and `audit.listSystemsByPatchStatusVEX(session_key, cve_id)`. A fresh nine-case run was performed on 2026-12-17 from branch `softwarex-release`. The predefined
 [expected-results.json](expected-results.json) has SHA-256
-`8d8ccedaca2b819a7da8f772ccd572970eb43f1bf053f5523fe83e3b3351a782`.
+`7a5a754adb81ab9ceaf907c1d91088f59aded6c4740634aece6e88d7ee695358`.
 
 The target was `leap156-eval` (system ID `1000010002`), CPE
 `cpe:/o:opensuse:leap:15.6`, with installed RPM `curl` EVR
 `8.14.1-150600.4.40.1`. See [environment.md](environment.md) for deployment
 details and prerequisites.
 
-## Recorded results
+## Fresh results
 
-The final run completed **9 cases: 7 PASS, 0 FAIL, 2 PARTIAL**.
+The fresh run completed **9 cases: 7 PASS, 0 FAIL, 2 PARTIAL**.
 `PASS` means the persisted database state and real XML-RPC result matched the
 predefined expectation. `PARTIAL` means the reported status matched, but the
 XML-RPC response did not expose enough provenance to establish the stronger
@@ -40,14 +39,12 @@ because the XML-RPC response exposes the final `patch_status` but not the
 provenance of the `NOT_AFFECTED` decision. The endpoint alone cannot show
 whether unrelated annotations suppressed a finding from another audit source.
 
-The [actual-results.json](actual-results.json) records every case. The
+The fresh [actual-results.json](actual-results.json) records every case. The
 [fixtures](fixtures/) contain the eight CSAF documents; T6 intentionally has
 none. [PostgreSQL evidence](evidence/postgres/) includes the per-case persisted
 rows, preflight, independent inserted-row query, and cleanup verification.
 [XML-RPC evidence](evidence/xmlrpc/) includes the raw responses, parsed JSON,
-and requests with session keys replaced by `REDACTED_SESSION_KEY`. The
-[screenshots](screenshots/) are renderings of captured real-run evidence; they
-are not photographs of a live terminal.
+and requests with session keys replaced by `REDACTED_SESSION_KEY`. The [screenshots](screenshots/) are renderings of fresh real-run XML-RPC responses. The public helper calls were attempted but denied Docker socket access in this session; the screenshot labels disclose this limitation.
 
 ## Reproduce from a fresh checkout
 

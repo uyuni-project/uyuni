@@ -1,0 +1,66 @@
+{
+  "defined_at_utc": "2026-12-17T11:50:46.402217+00:00",
+  "source_branch": "softwarex-release",
+  "source_commit": "8eda931eecac2dd2d38f2d3805f8b693bf3df577",
+  "system_id": 1000010002,
+  "system_profile": "leap156-eval",
+  "cpe": "cpe:/o:opensuse:leap:15.6",
+  "installed_package": "curl",
+  "installed_evr": "8.14.1-150600.4.40.1",
+  "cases": {
+    "T1": {
+      "cve": "CVE-2099-0101",
+      "csaf_status": "known_not_affected",
+      "expected_xmlrpc_status": "NOT_AFFECTED"
+    },
+    "T2": {
+      "cve": "CVE-2099-0102",
+      "csaf_status": "known_affected",
+      "fix_version": "8.14.2-150600.4.40.1",
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE"
+    },
+    "T3": {
+      "cve": "CVE-2099-0103",
+      "csaf_status": "known_affected",
+      "fix_version": null,
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE"
+    },
+    "T4a": {
+      "cve": "CVE-2099-0104",
+      "csaf_status": "fixed",
+      "fix_version": "8.14.2-150600.4.40.1",
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE"
+    },
+    "T4b": {
+      "cve": "CVE-2099-0105",
+      "csaf_status": "fixed",
+      "fix_version": "8.14.0-150600.4.40.1",
+      "expected_xmlrpc_status": "PATCHED"
+    },
+    "T5": {
+      "cve": "CVE-2099-0106",
+      "csaf_status": "under_investigation",
+      "expected_xmlrpc_status": "AFFECTED_PATCH_UNAVAILABLE"
+    },
+    "T6": {
+      "cve": "CVE-2099-0107",
+      "csaf_status": null,
+      "expected_xmlrpc_fault_code": 3000,
+      "expected_xmlrpc_fault_text": "CVE identifier not found"
+    },
+    "T7a": {
+      "cve": "CVE-2099-0108",
+      "csaf_status": "known_not_affected",
+      "annotation_package": "uyuni-vex-control-absent",
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "criterion": "status only; XML-RPC does not expose evidence source"
+    },
+    "T7b": {
+      "cve": "CVE-2099-0109",
+      "csaf_status": "known_not_affected",
+      "annotation_cpe": "cpe:/o:opensuse:leap:15.5",
+      "expected_xmlrpc_status": "NOT_AFFECTED",
+      "criterion": "status only; XML-RPC does not expose evidence source"
+    }
+  }
+}
