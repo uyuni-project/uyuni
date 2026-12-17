@@ -789,8 +789,7 @@ public enum SaltStateGeneratorService {
         }
 
         try {
-            Path baseDir = Paths.get(
-                    SaltConstants.SUMA_STATE_FILES_ROOT_PATH, SaltConstants.SALT_PACKAGES_STATES_DIR);
+            Path baseDir = suseManagerStatesFilesRoot.resolve(SaltConstants.SALT_PACKAGES_STATES_DIR);
             Files.createDirectories(baseDir);
             Path filePath = baseDir.resolve(getPackagesSlsName(server.getMachineId()));
             SaltStateGenerator saltStateGenerator =
@@ -809,8 +808,7 @@ public enum SaltStateGeneratorService {
      * @param machineId the salt machineId
      */
     public void removePackageState(String machineId) {
-        Path baseDir = Paths.get(
-                SaltConstants.SUMA_STATE_FILES_ROOT_PATH, SaltConstants.SALT_PACKAGES_STATES_DIR);
+        Path baseDir = suseManagerStatesFilesRoot.resolve(SaltConstants.SALT_PACKAGES_STATES_DIR);
         Path filePath = baseDir.resolve(getPackagesSlsName(machineId));
 
         try {
