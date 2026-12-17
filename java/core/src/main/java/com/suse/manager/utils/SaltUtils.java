@@ -903,8 +903,15 @@ public class SaltUtils {
      * @param minion  minion for which information should be updated
      */
     public void updateSystemInfo(SystemInfo systemInfo, MinionServer minion) {
-        systemInfo.getKerneRelese().ifPresent(minion::setRunningKernel);
-        systemInfo.getKernelLiveVersion().ifPresent(minion::setKernelLiveVersion);
+        systemInfo.getKerneRelese().ifPresent(kernelRelease -> {
+            if (!kernelRelease.equals(minion.getRunningKernel())) {
+                minion.setKernelLiveVersion(null);
+                minion.setRunningKernel(kernelRelease);
+            }
+        });
+        if (systemInfo.hasKernelLiveVersionResult()) {
+            minion.setKernelLiveVersion(systemInfo.getKernelLiveVersion().orElse(null));
+        }
         minion.updateTransactionalMode(systemInfo.getTransactional());
         ServerFactory.save(minion);
 
