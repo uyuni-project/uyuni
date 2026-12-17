@@ -30,6 +30,18 @@
 
     .ui-sortable .list-group-item {
       cursor: grab;
+      font-weight: 500;
+
+      .rank-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 24px;
+        height: 24px;
+        margin: 0 16px 0 8px;
+        background-color: $panel-gray-bg;
+        border-radius: 4px;
+      }
     }
 
     > .panel-body .list-group {
