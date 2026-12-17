@@ -908,4 +908,17 @@ select sa.action_id, sa.server_id
   </query>
 </write-mode>
 
+<mode name="orphan_pkg_cleanup_find_ids">
+  <query params="last_id, cutoff_hours, batch_size">
+    SELECT p.id
+      FROM rhnPackage p
+ LEFT JOIN rhnChannelPackage cp ON p.id = cp.package_id
+     WHERE p.id &gt; :last_id
+       AND cp.channel_id IS NULL
+       AND p.modified &lt; current_timestamp - (:cutoff_hours * interval '1 hour')
+  ORDER BY p.id
+     LIMIT :batch_size
+  </query>
+</mode>
+
 </datasource_modes>

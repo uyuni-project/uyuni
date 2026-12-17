@@ -811,17 +811,6 @@ public class PackageManager extends BaseManager {
             throw new PermissionCheckFailureException();
         }
 
-        Session session = HibernateFactory.getSession();
-        cleanupFileEntries(pkg.getId());
-        StringBuilder packageFileName = new StringBuilder();
-        if (pkg.getPath() != null) {
-            packageFileName.append(pkg.getPath().trim());
-        }
-        String pfn = packageFileName.toString().trim();
-        if (!pfn.isEmpty()) {
-            schedulePackageFileForDeletion(pfn);
-        }
-
         // For every channel the package is in, mark the channel as "changed" in case its
         // metadata needs tto be updated (RHEL5+, mostly)
         DataResult<Row> channels = PackageManager.orgPackageChannels(user.getOrg().getId(), pkg.getId());
@@ -834,7 +823,21 @@ public class PackageManager extends BaseManager {
             ChannelFactory.save(channel);
             ChannelManager.queueChannelChange(channelLabel, "java::deletePackage", pkg.getPackageName().getName());
         }
-        session.remove(pkg);
+        deletePackage(pkg);
+    }
+
+    /**
+     * Deletes a package from the database and queues its file on disk for removal.
+     *
+     * @param pkg package to delete
+     */
+    public static void deletePackage(Package pkg) {
+        cleanupFileEntries(pkg.getId());
+        String pfn = pkg.getPath() != null ? pkg.getPath().trim() : "";
+        if (!pfn.isEmpty()) {
+            schedulePackageFileForDeletion(pfn);
+        }
+        HibernateFactory.getSession().remove(pkg);
     }
 
     /**

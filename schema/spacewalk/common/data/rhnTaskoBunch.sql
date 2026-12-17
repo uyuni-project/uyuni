@@ -158,4 +158,7 @@ VALUES (sequence_nextval('rhn_tasko_bunch_id_seq'), 'diskcheck-task-bunch', 'Sch
 INSERT INTO rhnTaskoBunch (id, name, description, org_bunch)
 VALUES (sequence_nextval('rhn_tasko_bunch_id_seq'), 'clm-diff-bunch', 'Generates CLM differences between channels of different environments', null);
 
+INSERT INTO rhnTaskoBunch (id, name, description, org_bunch)
+VALUES (sequence_nextval('rhn_tasko_bunch_id_seq'), 'orphan-package-cleanup-bunch', 'Removes orphan packages not belonging to any channel', null);
+
 commit;
