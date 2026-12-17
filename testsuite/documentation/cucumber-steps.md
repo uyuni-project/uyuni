@@ -530,6 +530,8 @@ Note that the text area variant handles the new lines characters while the other
   When I wait until onboarding is completed for "rhlike_minion"
   When I wait at most 300 seconds until onboarding is completed for "rhlike_minion"
   When I wait until "proxy" is registered and its refreshes are completed
+  When I activate the registration states of the transactional host "proxy"
+  When I finish the bootstrap of the transactional host "slmicro62_minion"
   When I wait until the registration states are applied on "proxy"
   When I wait until event "Package Install/Upgrade scheduled by admin" is completed
 ```
@@ -547,6 +549,12 @@ budget instead, from the system's page:
   When I wait at most 900 seconds until the event "Remote Command on" is picked up
   And I wait at most 300 seconds until the event "Remote Command on" is completed in the history
 ```
+
+The step "I finish the bootstrap of the transactional host" is the whole post-bootstrap
+process of an SL Micro or SLE Micro minion: it reboots the host to start the minion, then runs
+"I activate the registration states of the transactional host", which is also used alone for
+transactional proxies. The latter waits for the first refreshes, reboots the host, then waits
+for the registration states and for the new Package List Refresh, so the next action does not reboot the host mid-refresh.
 
 ### Salt
 
