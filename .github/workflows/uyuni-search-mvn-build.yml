@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+name: Uyuni Search Maven Build
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'search-server/uyuni-search/**'
+      - 'microservices/uyuni-java-parent/**'
+      - 'java/buildconf/checkstyle.xml'
+      - 'java/buildconf/checkstyle-suppressions.xml'
+      - 'java/buildconf/LICENSE.txt'
+      - '.github/workflows/uyuni-search-mvn-build.yml'
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+    paths:
+      - 'search-server/uyuni-search/**'
+      - 'microservices/uyuni-java-parent/**'
+      - 'java/buildconf/checkstyle.xml'
+      - 'java/buildconf/checkstyle-suppressions.xml'
+      - 'java/buildconf/LICENSE.txt'
+      - '.github/workflows/uyuni-search-mvn-build.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 #v5.0.0
+      - name: Set up JDK 17
+        uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 #v5.0.0
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Build, run the unit tests and verify the code style of uyuni-search
+        run: >
+          mvn -B --no-transfer-progress --file search-server/uyuni-search/pom.xml verify checkstyle:check

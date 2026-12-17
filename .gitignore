@@ -11,6 +11,7 @@
 *.git.*.rpm
 *.Ds_Store
 branding/target
+search-server/uyuni-search/target
 java/build
 java/buildconf/ivy/repository/
 java/repository
