@@ -1,2 +1,0 @@
-- Fix websocket connections failing with HTTP 404 after the Tomcat
-  update (bsc#1296258)
