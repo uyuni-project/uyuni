@@ -562,8 +562,9 @@ public class ActionChainManager {
      * @param errataIds a list of erratas IDs
      * @param earliest the earliest execution date
      * @param actionChain the action chain
-     * @param onlyRelevant If true, InvalidErrataException is thrown if an errata
-     * does not apply to a system.
+     * @param onlyRelevant If true and any of the given errata applies to none of the given systems,
+     *        an InvalidErrataException is thrown and nothing is scheduled.
+     *        Each system gets only the errata relevant to it.
      * @return list of scheduled action ids
      * @throws TaskomaticApiException if there was a Taskomatic error
      * (typically: Taskomatic is down)

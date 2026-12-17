@@ -3935,8 +3935,9 @@ public class SystemHandler extends BaseHandler {
      * @param errataIds List of errata IDs to apply (as Integers)
      * @param earliestOccurrence Earliest occurrence of the errata update
      * @param allowModules Allow this API call, despite modular content being present
-     * @param onlyRelevant If true not all erratas are applied to all systems.
-     *        Systems get only the erratas relevant for them.
+     * @param onlyRelevant If true and any of the given errata applies to none of the given systems,
+     *        InvalidErrataException is thrown and nothing is scheduled.
+     *        Each system gets only the errata relevant to it.
      * @return list of action ids, exception thrown otherwise
      * @since 24
      *
@@ -3949,7 +3950,8 @@ public class SystemHandler extends BaseHandler {
      * @apidoc.param #param_desc("boolean", "allowModules",
      *          "Allow this API call, despite modular content being present")
      * @apidoc.param #param_desc("boolean", "onlyRelevant",
-     *          "If true not all erratas are applied to all systems. Systems get only the erratas relevant for them.")
+     *          "If true and any of the given errata applies to none of the given systems, the call fails
+     *          without scheduling anything. Each system gets only the errata relevant to it.")
      * @param allowVendorChange boolean
      * @apidoc.returntype #array_single("int", "actionId")
      */
@@ -4092,7 +4094,9 @@ public class SystemHandler extends BaseHandler {
      * @param errataIds List of errata IDs to apply (as Integers)
      * @param earliestOccurrence Earliest occurrence of the errata update
      * @param allowModules Allow this API call, despite modular content being present
-     * @param onlyRelevant boolean
+     * @param onlyRelevant If true and any of the given errata applies to none of the given systems,
+     *        InvalidErrataException is thrown and nothing is scheduled.
+     *        Each system gets only the errata relevant to it.
      * @return list of action ids, exception thrown otherwise
      * @since 24
      *
@@ -4104,7 +4108,9 @@ public class SystemHandler extends BaseHandler {
      * @apidoc.param #param("$date", "earliestOccurrence")
      * @apidoc.param #param_desc("boolean", "allowModules",
      *          "Allow this API call, despite modular content being present")
-     * @apidoc.param #param("boolean", "onlyRelevant")
+     * @apidoc.param #param_desc("boolean", "onlyRelevant",
+     *          "If true and any of the given errata applies to none of the given systems, the call fails
+     *          without scheduling anything. Each system gets only the errata relevant to it.")
      * @apidoc.returntype #array_single("int", "actionId")
      */
     public List<Long> scheduleApplyErrata(User loggedInUser, List<Integer> sid, List<Integer> errataIds,
