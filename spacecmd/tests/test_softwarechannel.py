@@ -313,6 +313,358 @@ def test_softwarechannel_listmanageablechannels_data_verbose(shell):
 
 
 # pylint: disable-next=redefined-outer-name
+def test_softwarechannel_listarches(shell):
+    """
+    Test do_softwarechannel_listarches prints the arch labels sorted.
+
+    :param shell:
+    :return:
+    """
+    shell.client.channel.software.listArches = MagicMock(
+        return_value=[
+            {"label": "channel-x86_64", "name": "x86_64"},
+            {"label": "channel-aarch64", "name": "AArch64"},
+            {"label": "channel-s390x", "name": "s390x"},
+        ]
+    )
+
+    mprint = MagicMock()
+    with patch("spacecmd.softwarechannel.print", mprint):
+        out = spacecmd.softwarechannel.do_softwarechannel_listarches(shell, "")
+
+    assert out == 0
+    assert_expect(
+        mprint.call_args_list, "channel-aarch64", "channel-s390x", "channel-x86_64"
+    )
+
+
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_listarches_verbose(shell):
+    """
+    Test do_softwarechannel_listarches verbose output adds the arch names.
+
+    :param shell:
+    :return:
+    """
+    shell.client.channel.software.listArches = MagicMock(
+        return_value=[
+            {"label": "channel-x86_64", "name": "x86_64"},
+            {"label": "channel-aarch64", "name": "AArch64"},
+        ]
+    )
+
+    mprint = MagicMock()
+    with patch("spacecmd.softwarechannel.print", mprint):
+        out = spacecmd.softwarechannel.do_softwarechannel_listarches(shell, "-v")
+
+    assert out == 0
+    assert_expect(
+        mprint.call_args_list,
+        "channel-aarch64 (AArch64)",
+        "channel-x86_64 (x86_64)",
+    )
+
+
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_getorgaccess(shell):
+    """
+    Test do_softwarechannel_getorgaccess prints the sharing and the orgs of protected channels.
+
+    :param shell:
+    :return:
+    """
+    shell.do_softwarechannel_listmanageablechannels = MagicMock(
+        return_value=["dev-leap-15.6", "prod-leap-15.6", "prod-sles15-sp6"]
+    )
+    shell.client.channel.access.getOrgSharing = MagicMock(
+        side_effect=["public", "protected"]
+    )
+    shell.client.channel.org.list = MagicMock(
+        return_value=[
+            {"org_name": "Development", "access_enabled": False},
+            {"org_name": "Production", "access_enabled": True},
+        ]
+    )
+
+    mprint = MagicMock()
+    with patch("spacecmd.softwarechannel.print", mprint):
+        out = spacecmd.softwarechannel.do_softwarechannel_getorgaccess(shell, "prod-*")
+
+    assert out == 0
+    shell.client.channel.org.list.assert_called_once_with(
+        shell.session, "prod-sles15-sp6"
+    )
+    assert_expect(
+        mprint.call_args_list,
+        "prod-leap-15.6 : public",
+        "prod-sles15-sp6 : protected",
+        "\tDevelopment : False",
+        "\tProduction : True",
+    )
+
+
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_getorgaccess_all_channels(shell):
+    """
+    Test do_softwarechannel_getorgaccess without arguments lists every manageable channel.
+
+    :param shell:
+    :return:
+    """
+    shell.do_softwarechannel_listmanageablechannels = MagicMock(
+        return_value=["dev-leap-15.6", "prod-leap-15.6"]
+    )
+    shell.client.channel.access.getOrgSharing = MagicMock(return_value="private")
+
+    mprint = MagicMock()
+    with patch("spacecmd.softwarechannel.print", mprint):
+        out = spacecmd.softwarechannel.do_softwarechannel_getorgaccess(shell, "")
+
+    assert out == 0
+    assert not shell.client.channel.org.list.called
+    assert_expect(
+        mprint.call_args_list, "dev-leap-15.6 : private", "prod-leap-15.6 : private"
+    )
+
+
+@pytest.mark.parametrize("option, sharing", [("-e", "public"), ("-d", "private")])
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_setorgaccess_public_private(shell, option, sharing):
+    """
+    Test do_softwarechannel_setorgaccess with --enable and --disable.
+
+    :param shell:
+    :param option:
+    :param sharing:
+    :return:
+    """
+    shell.do_softwarechannel_listmanageablechannels = MagicMock(
+        return_value=["dev-leap-15.6", "prod-leap-15.6"]
+    )
+
+    out = spacecmd.softwarechannel.do_softwarechannel_setorgaccess(
+        shell, option + " dev-*"
+    )
+
+    assert out == 0
+    shell.client.channel.access.setOrgSharing.assert_called_once_with(
+        shell.session, "dev-leap-15.6", sharing
+    )
+    assert not shell.client.org.trusts.listOrgs.called
+
+
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_setorgaccess_protected(shell):
+    """
+    Test do_softwarechannel_setorgaccess with --protected enables only the given orgs.
+
+    :param shell:
+    :return:
+    """
+    shell.do_softwarechannel_listmanageablechannels = MagicMock(
+        return_value=["prod-leap-15.6"]
+    )
+    shell.client.org.trusts.listOrgs = MagicMock(
+        return_value=[
+            {"org_name": "Development", "org_id": 2},
+            {"org_name": "Production", "org_id": 3},
+            {"org_name": "QA", "org_id": 4},
+        ]
+    )
+
+    out = spacecmd.softwarechannel.do_softwarechannel_setorgaccess(
+        shell, "-p Production -p QA prod-leap-15.6"
+    )
+
+    assert out == 0
+    shell.client.channel.access.setOrgSharing.assert_called_once_with(
+        shell.session, "prod-leap-15.6", "protected"
+    )
+    assert shell.client.channel.org.enableAccess.call_args_list == [
+        call(shell.session, "prod-leap-15.6", 3),
+        call(shell.session, "prod-leap-15.6", 4),
+    ]
+    shell.client.channel.org.disableAccess.assert_called_once_with(
+        shell.session, "prod-leap-15.6", 2
+    )
+
+
+@pytest.mark.parametrize("args", ["", "-e", "prod-leap-15.6"])
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_setorgaccess_wrong_args(shell, args):
+    """
+    Test do_softwarechannel_setorgaccess needs a channel and a sharing option.
+
+    :param shell:
+    :param args:
+    :return:
+    """
+    shell.do_softwarechannel_listmanageablechannels = MagicMock(
+        return_value=["prod-leap-15.6"]
+    )
+
+    out = spacecmd.softwarechannel.do_softwarechannel_setorgaccess(shell, args)
+
+    assert out == 1
+    assert shell.help_softwarechannel_setorgaccess.called
+    assert not shell.client.channel.access.setOrgSharing.called
+
+
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_getorgaccesstree(shell):
+    """
+    Test do_softwarechannel_getorgaccesstree prints the base channel and its children.
+
+    :param shell:
+    :return:
+    """
+    shell.list_base_channels = MagicMock(return_value=["leap-15.6", "sles15-sp6"])
+    shell.list_child_channels = MagicMock(return_value=["leap-15.6-updates"])
+    shell.do_softwarechannel_listmanageablechannels = MagicMock(
+        return_value=["leap-15.6", "leap-15.6-updates", "sles15-sp6"]
+    )
+    shell.client.channel.access.getOrgSharing = MagicMock(return_value="public")
+
+    mprint = MagicMock()
+    with patch("spacecmd.softwarechannel.print", mprint):
+        out = spacecmd.softwarechannel.do_softwarechannel_getorgaccesstree(
+            shell, "leap-*"
+        )
+
+    assert out == 0
+    shell.list_child_channels.assert_called_once_with(parent="leap-15.6")
+    assert_expect(
+        mprint.call_args_list, "leap-15.6 : public", "leap-15.6-updates : public"
+    )
+
+
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_getorgaccesstree_not_base_channel(shell):
+    """
+    Test do_softwarechannel_getorgaccesstree with a channel that is not a base channel.
+
+    :param shell:
+    :return:
+    """
+    shell.list_base_channels = MagicMock(return_value=["leap-15.6"])
+
+    with patch("spacecmd.softwarechannel.logging") as logger:
+        out = spacecmd.softwarechannel.do_softwarechannel_getorgaccesstree(
+            shell, "leap-15.6-updates"
+        )
+
+    assert out == 1
+    assert logger.error.called
+    assert shell.help_softwarechannel_getorgaccesstree.called
+    assert not shell.client.channel.access.getOrgSharing.called
+
+
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_setorgaccesstree(shell):
+    """
+    Test do_softwarechannel_setorgaccesstree sets the sharing of the base channel and its children.
+
+    :param shell:
+    :return:
+    """
+    shell.list_base_channels = MagicMock(return_value=["leap-15.6", "sles15-sp6"])
+    shell.list_child_channels = MagicMock(return_value=["leap-15.6-updates"])
+    shell.do_softwarechannel_listmanageablechannels = MagicMock(
+        return_value=["leap-15.6", "leap-15.6-updates", "sles15-sp6"]
+    )
+
+    out = spacecmd.softwarechannel.do_softwarechannel_setorgaccesstree(
+        shell, "-d leap-15.6"
+    )
+
+    assert out == 0
+    assert shell.client.channel.access.setOrgSharing.call_args_list == [
+        call(shell.session, "leap-15.6", "private"),
+        call(shell.session, "leap-15.6-updates", "private"),
+    ]
+
+
+@pytest.mark.parametrize("args", ["", "leap-15.6", "-e leap-15.6-updates"])
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_setorgaccesstree_wrong_args(shell, args):
+    """
+    Test do_softwarechannel_setorgaccesstree needs a base channel and a sharing option.
+
+    :param shell:
+    :param args:
+    :return:
+    """
+    shell.list_base_channels = MagicMock(return_value=["leap-15.6"])
+
+    with patch("spacecmd.softwarechannel.logging"):
+        out = spacecmd.softwarechannel.do_softwarechannel_setorgaccesstree(shell, args)
+
+    assert out == 1
+    assert shell.help_softwarechannel_setorgaccesstree.called
+    assert not shell.client.channel.access.setOrgSharing.called
+
+
+@pytest.mark.parametrize("confirm, expected", [(True, 0), (False, 1)])
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_regenerateneededcache(shell, confirm, expected):
+    """
+    Test do_softwarechannel_regenerateneededcache asks for confirmation.
+
+    :param shell:
+    :param confirm:
+    :param expected:
+    :return:
+    """
+    shell.user_confirm = MagicMock(return_value=confirm)
+
+    out = spacecmd.softwarechannel.do_softwarechannel_regenerateneededcache(shell, "")
+
+    assert out == expected
+    assert shell.client.channel.software.regenerateNeededCache.called == confirm
+
+
+@pytest.mark.parametrize("option, force", [("", False), ("-f ", True)])
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_regenerateyumcache(shell, option, force):
+    """
+    Test do_softwarechannel_regenerateyumcache for every channel matching the glob.
+
+    :param shell:
+    :param option:
+    :param force:
+    :return:
+    """
+    shell.do_softwarechannel_list = MagicMock(
+        return_value=["leap-15.6", "leap-15.6-updates", "sles15-sp6"]
+    )
+
+    out = spacecmd.softwarechannel.do_softwarechannel_regenerateyumcache(
+        shell, option + "leap-*"
+    )
+
+    assert out == 0
+    assert shell.client.channel.software.regenerateYumCache.call_args_list == [
+        call(shell.session, "leap-15.6", force),
+        call(shell.session, "leap-15.6-updates", force),
+    ]
+
+
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_regenerateyumcache_noargs(shell):
+    """
+    Test do_softwarechannel_regenerateyumcache without channels shows help.
+
+    :param shell:
+    :return:
+    """
+    out = spacecmd.softwarechannel.do_softwarechannel_regenerateyumcache(shell, "")
+
+    assert out == 1
+    assert shell.help_softwarechannel_regenerateyumcache.called
+    assert not shell.client.channel.software.regenerateYumCache.called
+
+
+# pylint: disable-next=redefined-outer-name
 def test_listchildchannels(shell):
     """
     Test do_softwarechannel_listchildchannels noargs.
