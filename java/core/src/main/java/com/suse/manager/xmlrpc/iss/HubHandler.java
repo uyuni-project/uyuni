@@ -13,6 +13,7 @@
 
 package com.suse.manager.xmlrpc.iss;
 
+import com.redhat.rhn.common.security.PermissionException;
 import com.redhat.rhn.domain.channel.Channel;
 import com.redhat.rhn.domain.org.Org;
 import com.redhat.rhn.domain.user.User;
@@ -25,14 +26,12 @@ import com.redhat.rhn.frontend.xmlrpc.PermissionCheckFailureException;
 import com.redhat.rhn.frontend.xmlrpc.TokenAlreadyExistsException;
 import com.redhat.rhn.frontend.xmlrpc.TokenCreationException;
 import com.redhat.rhn.frontend.xmlrpc.TokenExchangeFailedException;
-import com.redhat.rhn.taskomatic.TaskomaticApi;
 import com.redhat.rhn.taskomatic.TaskomaticApiException;
 
 import com.suse.manager.api.ReadOnly;
 import com.suse.manager.hub.HubManager;
 import com.suse.manager.hub.migration.IssMigratorFactory;
 import com.suse.manager.model.hub.ChannelInfoJson;
-import com.suse.manager.model.hub.HubFactory;
 import com.suse.manager.model.hub.IssPeripheralChannels;
 import com.suse.manager.model.hub.IssRole;
 import com.suse.manager.model.hub.ManagerInfoJson;
@@ -72,13 +71,12 @@ public class HubHandler extends BaseHandler {
     private final HubManager hubManager;
 
     private final IssMigratorFactory migratorFactory;
-    private final TaskomaticApi taskomaticApi;
 
     /**
      * Default constructor
      */
     public HubHandler() {
-        this(new HubManager(), new IssMigratorFactory(), new TaskomaticApi());
+        this(new HubManager(), new IssMigratorFactory());
     }
 
     /**
@@ -86,19 +84,17 @@ public class HubHandler extends BaseHandler {
      * @param hubManagerIn the hub manager
      */
     public HubHandler(HubManager hubManagerIn) {
-        this(hubManagerIn, new IssMigratorFactory(), new TaskomaticApi());
+        this(hubManagerIn, new IssMigratorFactory());
     }
 
     /**
      * Builds a handler with the specified dependencies
      * @param hubManagerIn the hub manager
      * @param migratorFactoryIn the migrator factory
-     * @param taskomaticApiIn taskomatic api
      */
-    public HubHandler(HubManager hubManagerIn, IssMigratorFactory migratorFactoryIn, TaskomaticApi taskomaticApiIn) {
+    public HubHandler(HubManager hubManagerIn, IssMigratorFactory migratorFactoryIn) {
         this.hubManager = hubManagerIn;
         this.migratorFactory = migratorFactoryIn;
-        this.taskomaticApi = taskomaticApiIn;
     }
 
     protected String logAndGetErrorMessage(Throwable ex, String message, Object... args) {
@@ -848,9 +844,12 @@ public class HubHandler extends BaseHandler {
      */
     @ReadOnly
     public boolean isISSPeripheral(User loggedInUser) {
-        ensureSatAdmin(loggedInUser);
-        HubFactory hubFactory = new HubFactory();
-        return hubFactory.isISSPeripheral();
+        try {
+            return hubManager.isISSPeripheral(loggedInUser);
+        }
+        catch (PermissionException e) {
+            throw new PermissionCheckFailureException(e.getMessage());
+        }
     }
 
     /**
@@ -896,18 +895,18 @@ public class HubHandler extends BaseHandler {
      * @apidoc.returntype #return_int_success()
      */
     public int scheduleUpdateTask(User loggedInUser, Date earliest, boolean withReposync) {
-        if (isISSPeripheral(loggedInUser)) {
-            try {
-                ensureSatAdmin(loggedInUser);
-                taskomaticApi.scheduleProductRefresh(earliest, withReposync);
-                return 1;
-            }
-            catch (TaskomaticApiException e) {
-                throw new com.redhat.rhn.frontend.xmlrpc.TaskomaticApiException(e.getMessage());
-            }
+        try {
+            hubManager.scheduleUpdateTask(loggedInUser, earliest, withReposync);
+            return 1;
         }
-        else {
-            throw new InvalidOperationException("only available on peripheral servers");
+        catch (PermissionException e) {
+            throw new PermissionCheckFailureException(e.getMessage());
+        }
+        catch (IllegalStateException e) {
+            throw new InvalidOperationException(e.getMessage());
+        }
+        catch (TaskomaticApiException e) {
+            throw new com.redhat.rhn.frontend.xmlrpc.TaskomaticApiException(e.getMessage());
         }
     }
 }

@@ -90,6 +90,7 @@ import java.security.cert.CertificateException;
 import java.text.MessageFormat;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -242,6 +243,33 @@ public class HubManager {
         ensureSatAdmin(user);
 
         return lookupServerByIdAndRole(id, role);
+    }
+
+    /**
+     * Check if this server is configured as peripheral server and reads data from a Hub
+     * @param user the user
+     * @return true if this is an ISS peripheral, false otherwise
+     */
+    public boolean isISSPeripheral(User user) {
+        ensureSatAdmin(user);
+
+        return hubFactory.isISSPeripheral();
+    }
+
+    /**
+     * Schedules mgr-sync refresh on this peripheral server
+     * @param user the user
+     * @param earliest earliest time the task will be executed
+     * @param withReposync if true reposync will be run after mgr-sync refresh
+     * @throws TaskomaticApiException when it's not possible to schedule the refresh
+     * @throws IllegalStateException when this server is not an ISS peripheral
+     */
+    public void scheduleUpdateTask(User user, Date earliest, boolean withReposync) throws TaskomaticApiException {
+        if (!isISSPeripheral(user)) {
+            throw new IllegalStateException("only available on peripheral servers");
+        }
+
+        taskomaticApi.scheduleProductRefresh(earliest, withReposync);
     }
 
     /**

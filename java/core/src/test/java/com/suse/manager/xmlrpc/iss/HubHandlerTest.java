@@ -24,7 +24,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.redhat.rhn.FaultException;
 import com.redhat.rhn.GlobalInstanceHolder;
 import com.redhat.rhn.common.conf.ConfigDefaults;
+import com.redhat.rhn.common.security.PermissionException;
+import com.redhat.rhn.domain.role.RoleFactory;
 import com.redhat.rhn.frontend.xmlrpc.BaseHandlerTestCase;
+import com.redhat.rhn.frontend.xmlrpc.InvalidOperationException;
 import com.redhat.rhn.frontend.xmlrpc.InvalidParameterException;
 import com.redhat.rhn.frontend.xmlrpc.InvalidTokenException;
 import com.redhat.rhn.frontend.xmlrpc.PermissionCheckFailureException;
@@ -63,6 +66,7 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 import java.io.IOException;
 import java.security.cert.CertificateException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -108,7 +112,7 @@ public class HubHandlerTest extends BaseHandlerTestCase {
 
         hubManagerMock = context.mock(HubManager.class);
         migratorFactoryMock = context.mock(IssMigratorFactory.class);
-        hubHandler = new HubHandler(hubManagerMock, migratorFactoryMock, null);
+        hubHandler = new HubHandler(hubManagerMock, migratorFactoryMock);
     }
 
     @Test
@@ -131,6 +135,37 @@ public class HubHandlerTest extends BaseHandlerTestCase {
         assertDoesNotThrow(
             () -> hubHandler.generateAccessToken(satAdmin, LOCAL_SERVER_FQDN)
         );
+    }
+
+    @Test
+    public void testIsISSPeripheralWhenManagerReturnsTrueExpectTrue() {
+        Expectations expectations = new Expectations();
+        expectations.allowing(hubManagerMock).isISSPeripheral(satAdmin);
+        expectations.will(returnValue(true));
+        context.checking(expectations);
+
+        assertTrue(hubHandler.isISSPeripheral(satAdmin));
+    }
+
+    @Test
+    public void testIsISSPeripheralWhenNotSatAdminExpectPermissionCheckFailure() {
+        Expectations expectations = new Expectations();
+        expectations.allowing(hubManagerMock).isISSPeripheral(regular);
+        expectations.will(throwException(new PermissionException(RoleFactory.SAT_ADMIN)));
+        context.checking(expectations);
+
+        assertThrows(PermissionCheckFailureException.class, () -> hubHandler.isISSPeripheral(regular));
+    }
+
+    @Test
+    public void testScheduleUpdateTaskWhenNotPeripheralExpectInvalidOperation() throws TaskomaticApiException {
+        Date earliest = new Date();
+        Expectations expectations = new Expectations();
+        expectations.allowing(hubManagerMock).scheduleUpdateTask(satAdmin, earliest, true);
+        expectations.will(throwException(new IllegalStateException("only available on peripheral servers")));
+        context.checking(expectations);
+
+        assertThrows(InvalidOperationException.class, () -> hubHandler.scheduleUpdateTask(satAdmin, earliest));
     }
 
     @Test

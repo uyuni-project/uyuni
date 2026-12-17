@@ -238,7 +238,7 @@ public class HandlerFactory {
         factory.addHandler("saltkey", new SaltKeyHandler(saltKeyUtils));
         factory.addHandler("schedule", new ScheduleHandler());
         factory.addHandler("subscriptionmatching.pinnedsubscription", new PinnedSubscriptionHandler());
-        factory.addHandler("sync.hub", new HubHandler(hubManager, migratorFactory, taskomaticApi));
+        factory.addHandler("sync.hub", new HubHandler(hubManager, migratorFactory));
         factory.addHandler("sync.content", new ContentSyncHandler());
         factory.addHandler("system", systemHandler);
         factory.addHandler("system.appstreams", new SystemAppStreamHandler());
