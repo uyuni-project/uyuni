@@ -135,6 +135,10 @@ def connect(user, password, server):
     return client, key
 
 
+# base channel label -> sections skipped because of it
+SKIPPED = {}
+
+
 # pylint: disable-next=redefined-outer-name,redefined-outer-name,redefined-outer-name,redefined-outer-name
 def add_channels(channels, section, arch, client):
     # pylint: disable-next=redefined-outer-name
@@ -184,7 +188,8 @@ def add_channels(channels, section, arch, client):
                     "section": section,
                 }
             else:
-                # Otheriwse there isn't such base channel so skip also child
+                # Otherwise there isn't such base channel so skip also child
+                SKIPPED.setdefault(channel["base_channel"], set()).add(section)
                 continue
             # set base channel values so they can be used as macros
             for k, v in list(channels[channel["base_channel"]].items()):
@@ -386,6 +391,20 @@ Create everything as well as unlimited activation key for every channel:
                 base_channels[name] = True
                 if name not in child_channels:
                     child_channels[name] = []
+
+    # report only the skipped sections the user actually asked for
+    for base_label, skipped_sections in sorted(SKIPPED.items()):
+        requested = sorted(
+            s
+            for s in skipped_sections
+            if any(fnmatch.fnmatch(s, pattern) for pattern in args)
+        )
+        if requested:
+            section_names = ", ".join(requested)
+            sys.stderr.write(
+                f"WARNING: base channel {base_label!r} does not exist, "
+                f"skipping section(s): {section_names}\n"
+            )
 
     if not matching_channels:
         sys.stderr.write("No channels matching your selection.\n")

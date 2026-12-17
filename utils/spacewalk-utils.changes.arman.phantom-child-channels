@@ -1,0 +1,4 @@
+- Warn instead of silently skipping child channels whose base
+  channel is missing in spacewalk-common-channels
+- Drop i386 from Uyuni client channel architectures, as no base
+  channel provides it
