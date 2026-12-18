@@ -103,7 +103,7 @@ public class CSVDownloadController {
         return writeCsv(response, all, columns, "systems.csv");
     }
 
-    private static String writeCsv(Response response, List<?> data, List<String> columns, String filename) {
+    static String writeCsv(Response response, List<?> data, List<String> columns, String filename) {
         CSVWriter csvWriterObj = new CSVWriter(new StringWriter());
         csvWriterObj.setColumns(columns);
         try {
