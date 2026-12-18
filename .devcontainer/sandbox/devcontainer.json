@@ -4,6 +4,9 @@
     "dockerfile": "Containerfile",
     "context": "..",
     "target": "sandbox",
+    // Image of the "pre-built devcontainer" workflow, used as build cache (docker
+    // only)
+    "cacheFrom": "ghcr.io/uyuni-project/uyuni/devcontainer-sandbox",
     "args": {
       "SANDBOX_CLAUDE_CODE_VERSION": "${localEnv:SANDBOX_CLAUDE_CODE_VERSION:latest}",
       "SANDBOX_OPENCODE_VERSION": "${localEnv:SANDBOX_OPENCODE_VERSION:latest}",

@@ -5,10 +5,7 @@
 services:
   uyuni-dev:
     hostname: uyuni.dev.local
-    build:
-      context: ..
-      dockerfile: sandbox/Containerfile
-      target: server
+    image: ghcr.io/uyuni-project/uyuni/devcontainer-server:latest
     entrypoint: []
     command: /usr/lib/systemd/systemd
     stop_signal: SIGRTMIN+3
