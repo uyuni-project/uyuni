@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# The container is the sandbox: Codex runs commands without asking and without
+# a sandbox of its own, which needs user namespaces that the container lacks
+approval_policy = "never"
+sandbox_mode = "danger-full-access"
+web_search = "disabled"
+check_for_update_on_startup = false
+analytics.enabled = false
