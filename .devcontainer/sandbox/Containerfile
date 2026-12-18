@@ -92,6 +92,11 @@ RUN zypper -n install --no-recommends bind-utils dnsmasq gh iproute2 ipset iptab
     zypper -n clean -a && \
     if rpm -q gpg2 >/dev/null; then rpm --erase --nodeps gpg2; fi
 
+# wlc, the Weblate client of the translations skill; the key is optional
+RUN python3 -m venv /opt/wlc && \
+    /opt/wlc/bin/pip install --no-cache-dir "wlc>=3,<4" && \
+    ln -s /opt/wlc/bin/wlc /usr/local/bin/wlc
+
 # Installed as root, so that node cannot change them
 RUN npm install --global \
         "@anthropic-ai/claude-code@${SANDBOX_CLAUDE_CODE_VERSION}" \

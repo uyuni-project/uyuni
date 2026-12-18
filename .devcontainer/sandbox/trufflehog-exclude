@@ -4,7 +4,8 @@
 
 # Paths the secret scan of access.sh skips, as regular expressions: caches, the
 # data of the agents and of VS Code, packages whose sources contain example
-# credentials, and the Bedrock credentials, mounted on purpose (see README.md)
+# credentials, and the Bedrock and Weblate credentials, mounted on purpose
+# (see README.md)
 ^/home/node/\.aws/
 ^/home/node/\.cache/
 ^/home/node/\.claude/
@@ -15,3 +16,4 @@
 ^/home/node/\.opencode/node_modules/
 ^/home/node/\.sonarlint/
 ^/home/node/\.vscode-server/
+^/home/node/\.weblate/

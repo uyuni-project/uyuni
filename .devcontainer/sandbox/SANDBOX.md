@@ -19,6 +19,8 @@ for another one.
   tests, follow the `run-java-tests` skill: the user starts the database on
   the host. When you need another domain, ask the user to add it to
   `SANDBOX_ALLOW_DOMAINS`.
+- `wlc` works only if the user gave a Weblate key. Never read, print or ask
+  for it; without it, hand over the commands.
 - You have no root and no sudo, so you cannot install system packages: say
   which one you need. Python packages go in a virtual environment (`uv`).
 - Git is read-only, because git on the host runs what it finds in the
