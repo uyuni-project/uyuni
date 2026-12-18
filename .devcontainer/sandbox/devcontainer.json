@@ -1,73 +1,96 @@
 {
-  "name": "Agent Platform Sandbox",
+  "name": "Uyuni Sandbox",
   "build": {
-    "dockerfile": "Dockerfile",
+    "dockerfile": "Containerfile",
+    "context": "..",
+    "target": "sandbox",
     "args": {
-      "AGENT_PLATFORM_CLAUDE_CODE_VERSION": "${localEnv:AGENT_PLATFORM_CLAUDE_CODE_VERSION:latest}",
-      "AGENT_PLATFORM_CODEX_VERSION": "${localEnv:AGENT_PLATFORM_CODEX_VERSION:latest}",
-      "AGENT_PLATFORM_OPENCODE_VERSION": "${localEnv:AGENT_PLATFORM_OPENCODE_VERSION:latest}",
-      "AGENT_PLATFORM_BACKLOG_MD_VERSION": "${localEnv:AGENT_PLATFORM_BACKLOG_MD_VERSION:latest}",
-      "AGENT_PLATFORM_BACKLOG_MD_MCP_VERSION": "${localEnv:AGENT_PLATFORM_BACKLOG_MD_MCP_VERSION:latest}",
-      "AGENT_PLATFORM_BEADS_VERSION": "${localEnv:AGENT_PLATFORM_BEADS_VERSION:latest}",
-      "AGENT_PLATFORM_CONTEXT7_VERSION": "${localEnv:AGENT_PLATFORM_CONTEXT7_VERSION:latest}",
-      "AGENT_PLATFORM_PLAYWRIGHT_MCP_VERSION": "${localEnv:AGENT_PLATFORM_PLAYWRIGHT_MCP_VERSION:latest}",
-      "AGENT_PLATFORM_ZSH_IN_DOCKER_VERSION": "${localEnv:AGENT_PLATFORM_ZSH_IN_DOCKER_VERSION:1.2.0}",
-      "AGENT_PLATFORM_TRUFFLEHOG_VERSION": "${localEnv:AGENT_PLATFORM_TRUFFLEHOG_VERSION:latest}",
-      "AGENT_PLATFORM_EDITOR": "${localEnv:AGENT_PLATFORM_EDITOR:nano}",
-      "AGENT_PLATFORM_LANGUAGE": "${localEnv:AGENT_PLATFORM_LANGUAGE:en_US.UTF-8}",
-      "AGENT_PLATFORM_TZ": "${localEnv:AGENT_PLATFORM_TZ:Europe/Warsaw}",
-      "AGENT_PLATFORM_OLLAMA_BASE_URL": "${localEnv:AGENT_PLATFORM_OLLAMA_BASE_URL}"
+      "SANDBOX_CLAUDE_CODE_VERSION": "${localEnv:SANDBOX_CLAUDE_CODE_VERSION:latest}",
+      "SANDBOX_OPENCODE_VERSION": "${localEnv:SANDBOX_OPENCODE_VERSION:latest}",
+      "SANDBOX_TRUFFLEHOG_VERSION": "${localEnv:SANDBOX_TRUFFLEHOG_VERSION:latest}",
+      "SANDBOX_AWS_REGION": "${localEnv:SANDBOX_AWS_REGION:eu-central-1}",
+      "SANDBOX_CLAUDE_MODEL": "${localEnv:SANDBOX_CLAUDE_MODEL:eu.anthropic.claude-sonnet-5-5}",
+      "SANDBOX_CLAUDE_OPUS_MODEL": "${localEnv:SANDBOX_CLAUDE_OPUS_MODEL:eu.anthropic.claude-opus-5-5}",
+      "SANDBOX_CLAUDE_HAIKU_MODEL": "${localEnv:SANDBOX_CLAUDE_HAIKU_MODEL:eu.anthropic.claude-haiku-5-5}",
+      "SANDBOX_OPENCODE_PROVIDERS": "${localEnv:SANDBOX_OPENCODE_PROVIDERS:amazon-bedrock}",
+      "SANDBOX_OPENCODE_MODEL": "${localEnv:SANDBOX_OPENCODE_MODEL}",
+      "SANDBOX_OLLAMA_MODELS": "${localEnv:SANDBOX_OLLAMA_MODELS}"
     }
   },
+  // Creates the Bedrock and inputs directories for the mounts below
+  "initializeCommand": ["bash", "${localWorkspaceFolder}/.devcontainer/sandbox/prepare-host.sh", "${localWorkspaceFolder}"],
+  "runArgs": [
+    "--add-host=host.containers.internal:host-gateway",
+    "--pids-limit=8192"
+  ],
+  "init": true,
   "containerEnv": {
-    "AGENT_PLATFORM_ALLOW_INTERNET": "${localEnv:AGENT_PLATFORM_ALLOW_INTERNET:true}",
-    "AGENT_PLATFORM_ALLOW_SSH_AGENT": "${localEnv:AGENT_PLATFORM_ALLOW_SSH_AGENT:true}",
-    "AGENT_PLATFORM_ALLOW_HOST_NETWORK": "${localEnv:AGENT_PLATFORM_ALLOW_HOST_NETWORK:true}",
-    "NODE_OPTIONS": "--max-old-space-size=4096",
-    "POWERLEVEL9K_DISABLE_GITSTATUS": "true",
-    "OPENCODE_CONFIG": "/etc/opencode/managed_config.json",
+    // Replaces the one of the image: keep its network options (Containerfile)
+    "NODE_OPTIONS": "--max-old-space-size=4096 --dns-result-order=ipv4first --no-network-family-autoselection",
     "OPENCODE_CONFIG_DIR": "/home/node/.opencode"
   },
-  "runArgs": ["--cap-add=NET_ADMIN"],
   "customizations": {
     "vscode": {
       "extensions": [
         "anthropic.claude-code",
-        "openai.chatgpt",
-        "github.copilot",
-        "github.copilot-chat"
+        "sst-dev.opencode",
+        "vscjava.vscode-java-pack",
+        "shengchen.vscode-checkstyle",
+        "samuel-weinhardt.vscode-jsp-lang",
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.black-formatter",
+        "ms-python.pylint",
+        "bscan.perlnavigator",
+        "timonwong.shellcheck",
+        "ms-ossdata.vscode-pgsql",
+        "redhat.vscode-yaml",
+        "redhat.vscode-xml",
+        "korekontrol.saltstack",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "sonarsource.sonarlint-vscode",
+        "ian-h-chamberlain.rpm-specfile",
+        "lslezak.rpm-changes",
+        "coolbear.systemd-unit-file",
+        "mrorz.language-gettext",
+        "DavidAnson.vscode-markdownlint",
+        "CucumberOpen.cucumber-official",
+        "shopify.ruby-lsp"
       ],
       "settings": {
-        "github.copilot.enable": {
-          "*": true
-        },
-        "editor.inlineSuggest.enabled": true,
-        "terminal.integrated.defaultProfile.linux": "zsh",
-        "terminal.integrated.profiles.linux": {
-          "bash": {
-            "path": "bash",
-            "icon": "terminal-bash"
-          },
-          "zsh": {
-            "path": "zsh"
-          }
-        }
+        // Black and Pylint of the image, as python/linting/lint.sh -l runs them
+        "python.defaultInterpreterPath": "/usr/bin/python3",
+        "black-formatter.importStrategy": "fromEnvironment",
+        "pylint.importStrategy": "fromEnvironment",
+        "java.import.exclusions": [
+          "**/node_modules/**",
+          "**/.metadata/**",
+          "**/archetype-resources/**",
+          "**/META-INF/maven/**"
+        ]
       }
     }
   },
   "remoteUser": "node",
   "mounts": [
-    "source=agent-platform-bashhistory,target=/commandhistory,type=volume",
-    "source=agent-platform-claude-code-config,target=/home/node/.claude,type=volume",
-    "source=agent-platform-codex-config,target=/home/node/.codex,type=volume",
-    "source=agent-platform-opencode-config,target=/home/node/.opencode,type=volume"
+    "source=uyuni-sandbox-bashhistory,target=/commandhistory,type=volume",
+    "source=uyuni-sandbox-claude-code-config,target=/home/node/.claude,type=volume",
+    "source=uyuni-sandbox-opencode-config,target=/home/node/.opencode,type=volume",
+    // The sessions and the sign-ins of opencode
+    "source=uyuni-sandbox-opencode-data,target=/home/node/.local/share/opencode,type=volume",
+    "source=uyuni-sandbox-m2,target=/home/node/.m2,type=volume",
+    "source=uyuni-sandbox-sonarlint,target=/home/node/.sonarlint,type=volume",
+    "source=${localEnv:HOME}/.config/uyuni-sandbox/bedrock/.aws,target=/home/node/.aws,type=bind,readonly",
+    // The files the user gives the agents (README.md)
+    "source=${localEnv:HOME}/.cache/uyuni-sandbox/workspaces${localWorkspaceFolder}/inputs,target=/inputs,type=bind,readonly"
   ],
-  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=delegated",
-  "workspaceFolder": "/workspace",
   "postStartCommand": [
     "bash",
     "-c",
-    "echo \"${SSH_AUTH_SOCK:-}\" > /tmp/.vscode-ssh-auth-sock && sudo /usr/local/bin/init-firewall.sh && /usr/local/bin/access.sh"
+    "/usr/local/bin/first-start.sh \"$1\"",
+    "sandbox",
+    "${containerWorkspaceFolder}"
   ],
   "waitFor": "postStartCommand"
 }
