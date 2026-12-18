@@ -73,121 +73,31 @@ RUN cd /usr/lib/systemd/system/sysinit.target.wants && \
 VOLUME [ "/sys/fs/cgroup" ]
 CMD ["/usr/lib/systemd/systemd"]
 
-# The sandbox for AI agents
+# The sandbox for AI agents: the firewall, the agents and their settings come
+# from the agent-sandbox Feature (features/agent-sandbox), which devcontainer.json
+# installs on top of this stage. What Uyuni adds to it is here.
 FROM toolchain AS sandbox
 
-ARG TARGETARCH
-ARG SANDBOX_CLAUDE_CODE_VERSION=latest
-ARG SANDBOX_OPENCODE_VERSION=latest
-ARG SANDBOX_TRUFFLEHOG_VERSION=latest
-
-ENV NPM_CONFIG_PREFIX="/usr/local/share/npm-global" \
-    PATH="/usr/local/share/npm-global/bin:/home/node/.local/bin:${PATH}" \
-    HISTFILE="/commandhistory/.bash_history"
+ENV PATH="/home/node/.local/bin:${PATH}"
 
 USER root
-
-# Without gpg, VS Code does not forward the GPG agent of the host
-RUN zypper -n install --no-recommends bind-utils dnsmasq gh iproute2 ipset iptables jq && \
-    zypper -n clean -a && \
-    if rpm -q gpg2 >/dev/null; then rpm --erase --nodeps gpg2; fi
 
 # wlc, the Weblate client of the translations skill; the key is optional
 RUN python3 -m venv /opt/wlc && \
     /opt/wlc/bin/pip install --no-cache-dir "wlc>=3,<4" && \
     ln -s /opt/wlc/bin/wlc /usr/local/bin/wlc
 
-# Installed as root, so that node cannot change them
-RUN npm install --global \
-        "@anthropic-ai/claude-code@${SANDBOX_CLAUDE_CODE_VERSION}" \
-        "@opencode/cli@${SANDBOX_OPENCODE_VERSION}" && \
-    npm cache clean --force && \
-    version=${SANDBOX_TRUFFLEHOG_VERSION} && \
-    if [ "$version" = latest ]; then \
-      version=$(curl -fsSL https://api.github.com/repos/trufflesecurity/trufflehog/releases/latest | jq -r '.tag_name' | sed 's/^v//'); \
-    fi && \
-    curl -fsSL "https://github.com/trufflesecurity/trufflehog/releases/download/v${version}/trufflehog_${version}_linux_${TARGETARCH}.tar.gz" | \
-      tar xz --no-same-owner -C /usr/local/bin trufflehog
-
-# Claude Code and opencode use Amazon Bedrock with the AWS profile "bedrock".
-# The defaults are the settings "bedrock claude" of SUSE/bedrock-toolkit
-# prints. The settings and the rules of the sandbox are root-owned: Claude Code
-# reads them from /etc/claude-code, opencode 2 from its system configuration.
-ARG SANDBOX_AWS_REGION=eu-central-1
-ARG SANDBOX_CLAUDE_MODEL=eu.anthropic.claude-sonnet-5-5
-ARG SANDBOX_CLAUDE_OPUS_MODEL=eu.anthropic.claude-opus-5-5
-ARG SANDBOX_CLAUDE_HAIKU_MODEL=eu.anthropic.claude-haiku-5-5
-# Without Bedrock, opencode can use other providers: SANDBOX_OPENCODE_PROVIDERS
-# lists the ones it may use ("*" for all), SANDBOX_OLLAMA_MODELS declares models
-# of an Ollama on the host, and SANDBOX_OPENCODE_MODEL picks the default model
-ARG SANDBOX_OPENCODE_PROVIDERS=amazon-bedrock
-ARG SANDBOX_OPENCODE_MODEL=
-ARG SANDBOX_OLLAMA_MODELS=
-COPY "sandbox/settings" "/tmp/settings"
-COPY --chmod=0444 "sandbox/SANDBOX.md" "/usr/local/share/sandbox/SANDBOX.md"
-RUN mkdir --parents /etc/claude-code /etc/opencode && \
-    jq --arg region "${SANDBOX_AWS_REGION}" --arg sonnet "${SANDBOX_CLAUDE_MODEL}" \
-      --arg opus "${SANDBOX_CLAUDE_OPUS_MODEL}" --arg haiku "${SANDBOX_CLAUDE_HAIKU_MODEL}" \
-      --rawfile secrets /tmp/settings/secret-paths \
-      '($secrets | split("\n") | map(select(. != "" and (startswith("#") | not)))) as $paths | \
-       .env += {AWS_REGION: $region, ANTHROPIC_MODEL: $sonnet, ANTHROPIC_DEFAULT_SONNET_MODEL: $sonnet, \
-         ANTHROPIC_DEFAULT_OPUS_MODEL: $opus, ANTHROPIC_DEFAULT_HAIKU_MODEL: $haiku} | \
-       .permissions.deny = [$paths[] as $path | ("Read", "Edit", "Write") | "\(.)(\($path))"]' \
-      /tmp/settings/claude-code.json > /etc/claude-code/managed-settings.json && \
-    jq --arg region "${SANDBOX_AWS_REGION}" --arg sonnet "${SANDBOX_CLAUDE_MODEL}" \
-      --arg providers "${SANDBOX_OPENCODE_PROVIDERS}" --arg model "${SANDBOX_OPENCODE_MODEL}" \
-      --arg ollama "${SANDBOX_OLLAMA_MODELS}" --rawfile secrets /tmp/settings/secret-paths \
-      '($secrets | split("\n") | map(select(. != "" and (startswith("#") | not)))) as $paths | \
-       ($ollama | split(",") | map(select(. != ""))) as $ollama_models | \
-       (($providers | split(",") | map(select(. != ""))) + \
-         (if $ollama_models == [] then [] else ["ollama"] end)) as $allowed | \
-       .providers["amazon-bedrock"].settings.region = $region | \
-       .providers["amazon-bedrock"].models["claude-sonnet"].modelID = $sonnet | \
-       if $ollama_models == [] then . else \
-         .providers.ollama = {name: "Ollama", package: "@ai-sdk/openai-compatible", \
-           settings: {baseURL: "http://host.containers.internal:11434/v1"}, \
-           models: ($ollama_models | map({(.): {modelID: ., name: (. + " (Ollama)")}}) | add)} end | \
-       .policies = (if ($allowed | index("*")) then [] else \
-         [{action: "provider.use", resource: "*", effect: "deny"}] + \
-         ($allowed | unique | map({action: "provider.use", resource: ., effect: "allow"})) end) | \
-       .permissions += [("read", "edit", "glob", "grep", "list") as $action | $paths[] | \
-         {action: $action, resource: ., effect: "deny"}] | \
-       .model = (if $model != "" then $model \
-         elif $ollama_models != [] then "ollama/" + $ollama_models[0] else .model end)' \
-      /tmp/settings/opencode.json > /etc/opencode/opencode.json && \
-    ln --symbolic /usr/local/share/sandbox/SANDBOX.md /etc/claude-code/CLAUDE.md && \
-    chmod 0444 /etc/claude-code/managed-settings.json /etc/opencode/opencode.json && \
-    rm --recursive /tmp/settings
-
-# The firewall, set up by root when the container starts (sandbox-start). node
-# has no sudo, and no-new-privileges (devcontainer.json) keeps it from root.
-COPY --chmod=0440 "sandbox/sudoers" "/etc/sudoers"
-COPY --chmod=0500 "sandbox/sandbox-start" "/usr/local/sbin/sandbox-start"
-COPY --chmod=0500 "sandbox/init-firewall.sh" "/usr/local/sbin/init-firewall"
-COPY --chmod=0555 "sandbox/access.sh" "/usr/local/bin/access.sh"
-COPY --chmod=0444 "sandbox/allowlist" "/usr/local/share/sandbox/allowlist"
-COPY --chmod=0444 "sandbox/trufflehog-exclude" "/usr/local/share/sandbox/trufflehog-exclude"
-# COPY --chmod gives its mode to the directory it creates too
-RUN visudo --check && \
-    chmod 0755 /usr/local/share/sandbox && \
-    printf '%s\n' "bedrock-runtime.${SANDBOX_AWS_REGION}.amazonaws.com" "bedrock.${SANDBOX_AWS_REGION}.amazonaws.com" \
-      >> /usr/local/share/sandbox/allowlist
+# The domains and the rules the Feature adds to its own
+COPY --chmod=0444 "sandbox/allowlist.d" "/etc/agent-sandbox/allowlist.d"
+COPY --chmod=0444 "sandbox/instructions.d" "/etc/agent-sandbox/instructions.d"
 
 # First start: the Maven and npm dependencies
 COPY --chmod=0555 "sandbox/initialize.sh" "/usr/local/lib/uyuni/initialize.sh"
 COPY --chmod=0555 "sandbox/first-start.sh" "/usr/local/bin/first-start.sh"
 
-# The PATH profile script is needed because /etc/profile resets PATH in login
-# shells, and VS Code reads its environment from one
-RUN mkdir --parents /commandhistory && \
-    touch /commandhistory/.bash_history && \
-    chown --recursive node:node /commandhistory && \
-    echo 'export PATH="/usr/local/share/npm-global/bin:${PATH}"' > /etc/profile.d/npm-global.sh
-
 # Owned by node, so that the volumes mounted here are too
 USER node
-RUN mkdir --parents /home/node/.claude /home/node/.opencode /home/node/.local/share/opencode /home/node/.m2 /home/node/.sonarlint
+RUN mkdir --parents /home/node/.m2 /home/node/.sonarlint
 WORKDIR /home/node
 
 USER root
-CMD ["/usr/local/sbin/sandbox-start"]

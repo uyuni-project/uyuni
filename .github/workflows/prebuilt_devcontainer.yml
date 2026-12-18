@@ -12,6 +12,7 @@ on:
     branches: [ master ]
     paths:
       - '.devcontainer/sandbox/**'
+      - '.devcontainer/features/**'
       - '.devcontainer/server/**'
   workflow_dispatch:
 
