@@ -1,0 +1,3 @@
+- Abort reposync instead of unlinking all packages when the
+  package list of a repository cannot be retrieved (bsc#1293611,
+  gh#uyuni-project/uyuni#13105)
