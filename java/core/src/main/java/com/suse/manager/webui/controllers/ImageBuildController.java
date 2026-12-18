@@ -815,6 +815,10 @@ public class ImageBuildController {
         json.addProperty("revision", imageOverview.getCurrRevisionNum());
         json.addProperty("modified", VIEW_HELPER.renderDate(imageOverview.getModified()));
 
+        if (imageOverview.getProfile() != null) {
+            json.addProperty("profile", imageOverview.getProfile().getLabel());
+        }
+
         if (imageOverview.getOutdatedPackages() != null) {
             json.addProperty("packages", imageOverview.getOutdatedPackages());
         }

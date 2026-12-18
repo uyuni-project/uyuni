@@ -454,9 +454,11 @@ export class ImageViewList extends Component<ImageViewListProps, ImageViewListSt
 
   searchData(row, criteria) {
     if (criteria) {
+      const needle = criteria.toLocaleLowerCase();
       return (
-        row.name.toLocaleLowerCase().includes(criteria.toLocaleLowerCase()) ||
-        row.version.toLocaleLowerCase().includes(criteria.toLocaleLowerCase())
+        row.name.toLocaleLowerCase().includes(needle) ||
+        row.version.toLocaleLowerCase().includes(needle) ||
+        (row.profile && row.profile.toLocaleLowerCase().includes(needle))
       );
     }
     return true;
@@ -705,6 +707,12 @@ export class ImageViewList extends Component<ImageViewListProps, ImageViewListSt
         >
           <Column columnKey="type" comparator={Utils.sortByText} header={t("Type")} cell={(row) => typeMap[row.type]} />
           <Column columnKey="name" comparator={Utils.sortByText} header={t("Name")} cell={(row) => row.name} />
+          <Column
+            columnKey="profile"
+            comparator={Utils.sortByText}
+            header={t("Profile")}
+            cell={(row) => row.profile || "-"}
+          />
           <Column columnKey="version" header={t("Version")} comparator={Utils.sortByText} cell={(row) => row.version} />
           <Column
             columnKey="revision"
