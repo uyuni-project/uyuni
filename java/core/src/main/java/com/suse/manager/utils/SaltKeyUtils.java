@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019 SUSE LLC
+ * Copyright (c) 2019--2026 SUSE LLC
  *
  * This software is licensed to you under the GNU General Public License,
  * version 2 (GPLv2). There is NO WARRANTY for this software, express or
@@ -9,18 +9,16 @@
  * http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt.
  *
  * SPDX-License-Identifier: GPL-2.0-only
- *
- * Red Hat trademarks are not licensed under GPLv2. No permission is
- * granted to use or replicate Red Hat trademarks that are incorporated
- * in this software or its documentation.
  */
 package com.suse.manager.utils;
 
 import com.redhat.rhn.common.security.PermissionException;
 import com.redhat.rhn.common.util.StringUtil;
+import com.redhat.rhn.domain.access.Namespace;
 import com.redhat.rhn.domain.role.RoleFactory;
 import com.redhat.rhn.domain.server.MinionServerFactory;
 import com.redhat.rhn.domain.user.User;
+import com.redhat.rhn.manager.user.UserManager;
 
 import com.suse.manager.webui.services.iface.SaltApi;
 import com.suse.salt.netapi.calls.wheel.Key;
@@ -179,9 +177,7 @@ public class SaltKeyUtils {
                             "perform this action for system id[" + minionServer.getId() + "]");
                 }
             }).orElseGet(() -> {
-                if (!user.hasRole(RoleFactory.ORG_ADMIN)) {
-                    throw new PermissionException(RoleFactory.ORG_ADMIN);
-                }
+                UserManager.ensureRoleBasedAccess(user, "salt.keys", Namespace.AccessMode.W);
                 saltApi.deleteKey(minionId);
                 return true;
             });

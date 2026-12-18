@@ -1,0 +1,2 @@
+- Allow users with Salt key write access to manage minion keys
+  (bsc#1293440)

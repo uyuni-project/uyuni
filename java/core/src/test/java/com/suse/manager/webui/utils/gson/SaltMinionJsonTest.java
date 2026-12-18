@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016 SUSE LLC
+ * Copyright (c) 2016--2026 SUSE LLC
  *
  * This software is licensed to you under the GNU General Public License,
  * version 2 (GPLv2). There is NO WARRANTY for this software, express or
@@ -9,10 +9,6 @@
  * http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt.
  *
  * SPDX-License-Identifier: GPL-2.0-only
- *
- * Red Hat trademarks are not licensed under GPLv2. No permission is
- * granted to use or replicate Red Hat trademarks that are incorporated
- * in this software or its documentation.
  */
 
 package com.suse.manager.webui.utils.gson;
@@ -82,22 +78,22 @@ public class SaltMinionJsonTest extends MockObjectTestCase {
         assertEquals(3, minions.size());
 
         Map<String, SaltMinionJson> minionMap = minions.stream()
-                .collect(Collectors.toMap(SaltMinionJson::getId, Function.identity()));
+                .collect(Collectors.toMap(SaltMinionJson::id, Function.identity()));
 
         SaltMinionJson minion = minionMap.get("m1");
-        assertEquals("fingerprint1", minion.getFingerprint());
-        assertEquals(1L, (long)minion.getSid());
-        assertEquals("accepted", minion.getState());
+        assertEquals("fingerprint1", minion.fingerprint());
+        assertEquals(1L, (long)minion.sid());
+        assertEquals("accepted", minion.state());
 
         minion = minionMap.get("m2");
-        assertEquals("fingerprint2", minion.getFingerprint());
-        assertEquals(2L, (long)minion.getSid());
-        assertEquals("accepted", minion.getState());
+        assertEquals("fingerprint2", minion.fingerprint());
+        assertEquals(2L, (long)minion.sid());
+        assertEquals("accepted", minion.state());
 
         minion = minionMap.get("m3");
-        assertEquals("fingerprint3", minion.getFingerprint());
-        assertNull(minion.getSid());
-        assertEquals("pending", minion.getState());
+        assertEquals("fingerprint3", minion.fingerprint());
+        assertNull(minion.sid());
+        assertEquals("pending", minion.state());
 
         assertNull(minionMap.get("m4"));
     }
