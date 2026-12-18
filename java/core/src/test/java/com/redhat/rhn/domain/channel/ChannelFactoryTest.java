@@ -24,6 +24,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.domain.common.ChecksumType;
 import com.redhat.rhn.domain.kickstart.KickstartInstallType;
 import com.redhat.rhn.domain.kickstart.KickstartTestUtils;
@@ -33,6 +34,7 @@ import com.redhat.rhn.domain.org.OrgFactory;
 import com.redhat.rhn.domain.rhnpackage.Package;
 import com.redhat.rhn.domain.rhnpackage.PackageTest;
 import com.redhat.rhn.domain.user.User;
+import com.redhat.rhn.manager.appstreams.AppStreamsManager;
 import com.redhat.rhn.manager.channel.ChannelManager;
 import com.redhat.rhn.manager.rhnpackage.PackageManagerTest;
 import com.redhat.rhn.manager.user.UserManager;
@@ -855,5 +857,98 @@ public class ChannelFactoryTest extends BaseTestCase {
         Org arg0 = new Org();
         ChannelArch arg2 = new ChannelArch();
         ChannelFactory.lookupDistChannelMapByOrgReleaseArch(arg0, "", arg2);
+    }
+
+    private static void addModularData(Channel channel, String filename, String... streamVersions) {
+        Modules modules = channel.getModules();
+        if (modules == null) {
+            modules = new Modules();
+            modules.setChannel(channel);
+            channel.setModules(modules);
+        }
+        modules.setRelativeFilename(filename);
+        for (String version : streamVersions) {
+            AppStream appStream = new AppStream();
+            appStream.setChannel(channel);
+            appStream.setName("php");
+            appStream.setStream("8.2");
+            appStream.setVersion(version);
+            appStream.setContext("ctx");
+            appStream.setArch("x86_64");
+            HibernateFactory.getSession().persist(appStream);
+        }
+        ChannelFactory.save(channel);
+        HibernateFactory.getSession().flush();
+    }
+
+    private static List<String> appStreamVersions(Channel channel) {
+        return AppStreamsManager.listChannelAppStreams(channel.getId()).stream()
+                .map(AppStream::getVersion).sorted().collect(Collectors.toList());
+    }
+
+    /**
+     * A modular clone gets the module data added to the original after the clone was created
+     */
+    @Test
+    public void testAlignModulesWithOriginalModularClone() {
+        User user = UserTestUtils.createUser(this);
+        Channel original = createTestChannel(user);
+        addModularData(original, "rhn/modules/old.yaml", "1");
+        // a database trigger gives the new clone the modules file of its original
+        Channel clone = createTestClonedChannel(original, user);
+        Long originalId = original.getId();
+        Long cloneId = clone.getId();
+        TestUtils.flushAndEvict(original);
+        TestUtils.flushAndEvict(clone);
+
+        // the original gets a new module version and catalog
+        original = ChannelFactory.lookupById(originalId);
+        addModularData(original, "rhn/modules/new.yaml", "2");
+        clone = ChannelFactory.lookupById(cloneId);
+        assertTrue(clone.isModular());
+        assertEquals("rhn/modules/old.yaml", clone.getModules().getRelativeFilename());
+        assertTrue(appStreamVersions(clone).isEmpty());
+
+        ChannelFactory.alignModulesWithOriginal(clone);
+
+        assertEquals(List.of("1", "2"), appStreamVersions(clone));
+        assertEquals("rhn/modules/new.yaml", clone.getModules().getRelativeFilename());
+    }
+
+    /**
+     * A clone without module data (e.g. a CLM module filter) must stay without module data
+     */
+    @Test
+    public void testAlignModulesWithOriginalNonModularClone() {
+        User user = UserTestUtils.createUser(this);
+        Channel original = createTestChannel(user);
+        Channel clone = createTestClonedChannel(original, user);
+        addModularData(original, "rhn/modules/orig.yaml", "1");
+        assertFalse(clone.isModular());
+
+        ChannelFactory.alignModulesWithOriginal(clone);
+
+        assertFalse(clone.isModular());
+        assertTrue(appStreamVersions(clone).isEmpty());
+    }
+
+    /**
+     * Nothing happens when the original is not modular or the channel is not a clone
+     */
+    @Test
+    public void testAlignModulesWithOriginalNothingToAlign() {
+        User user = UserTestUtils.createUser(this);
+        Channel original = createTestChannel(user);
+        Channel clone = createTestClonedChannel(original, user);
+        addModularData(clone, "rhn/modules/clone.yaml", "1");
+
+        ChannelFactory.alignModulesWithOriginal(clone);
+        assertEquals("rhn/modules/clone.yaml", clone.getModules().getRelativeFilename());
+        assertEquals(List.of("1"), appStreamVersions(clone));
+
+        Channel standalone = createTestChannel(user);
+        addModularData(standalone, "rhn/modules/standalone.yaml", "1");
+        ChannelFactory.alignModulesWithOriginal(standalone);
+        assertEquals("rhn/modules/standalone.yaml", standalone.getModules().getRelativeFilename());
     }
 }

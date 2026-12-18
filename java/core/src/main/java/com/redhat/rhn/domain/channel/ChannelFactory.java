@@ -2275,6 +2275,22 @@ public class ChannelFactory extends HibernateFactory {
     }
 
     /**
+     * Aligns the modules data of a modular cloned channel with the one of its original channel.
+     * Channels that are not modular, such as those stripped by a CLM module filter, are left untouched.
+     *
+     * @param channel the channel to align
+     */
+    public static void alignModulesWithOriginal(Channel channel) {
+        if (!channel.isModular()) {
+            return;
+        }
+        channel.asCloned()
+                .map(ClonedChannel::getOriginal)
+                .filter(Channel::isModular)
+                .ifPresent(channel::cloneModulesFrom);
+    }
+
+    /**
      * Converts a channel to a channel info structure
      *
      * @param channel                    the channel to be converted
