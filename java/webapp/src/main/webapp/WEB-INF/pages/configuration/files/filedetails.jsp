@@ -18,8 +18,9 @@ SPDX-License-Identifier: GPL-2.0-only
 </head>
 <body>
 <%@ include file="/WEB-INF/pages/common/fragments/configuration/files/header.jspf"%>
+<%@ include file="/WEB-INF/pages/common/fragments/configuration/files/unsaved_changes_banner.jspf"%>
 
-<html:form action="/configuration/file/FileDetails.do?cfid=${file.id}&amp;crid=${revision.id}">
+<html:form styleClass="js-config-unsaved-form" action="/configuration/file/FileDetails.do?cfid=${file.id}&amp;crid=${revision.id}">
     <rhn:csrf />
         <html:hidden property="submitted" value="true"/>
 

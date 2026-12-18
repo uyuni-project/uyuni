@@ -1,0 +1,19 @@
+<%--
+SPDX-FileCopyrightText: 2026 SUSE LLC
+
+SPDX-License-Identifier: GPL-2.0-only
+--%>
+
+<%@ taglib uri="http://rhn.redhat.com/rhn" prefix="rhn" %>
+<%@ taglib uri="http://struts.apache.org/tags-bean" prefix="bean" %>
+
+<div id="config-unsaved-changes-banner"
+     class="alert alert-warning"
+     role="alert"
+     hidden
+     style="display: none;">
+    <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+    <bean:message key="configfile.jsp.unsavedchanges" />
+</div>
+<span id="config-unsaved-changes-confirm" hidden><bean:message key="configfile.jsp.stayorleave" /></span>
+<script type="text/javascript" src="/javascript/config-file-unsaved.js?cb=${rhn:getConfig('web.buildtimestamp')}"></script>

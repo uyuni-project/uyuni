@@ -14,6 +14,8 @@ SPDX-License-Identifier: GPL-2.0-only
 <body>
 <%@ include
     file="/WEB-INF/pages/common/fragments/configuration/channel/details-header.jspf"%>
+<%@ include
+    file="/WEB-INF/pages/common/fragments/configuration/files/unsaved_changes_banner.jspf"%>
 
     <div class="createfragment">
         <!-- create file to channel  -->
@@ -23,7 +25,7 @@ SPDX-License-Identifier: GPL-2.0-only
             </div>
             <div class="panel-body">
                 <html:form
-                    styleClass="form-horizontal"
+                    styleClass="form-horizontal js-config-unsaved-form"
                     action="/configuration/ChannelCreateFiles.do?ccid=${ccid}">
                     <rhn:csrf />
                     <rhn:submitted />
