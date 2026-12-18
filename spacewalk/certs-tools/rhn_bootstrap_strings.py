@@ -917,15 +917,6 @@ echo
 
     echo "* attempting to install corporate public CA cert"
 
-    ### Check for Dynamic CA-Trust Updates - applies to RedHat and SLE-ES systems ###
-    if [ -x /usr/bin/update-ca-trust ]; then
-        if [ "$(/usr/bin/update-ca-trust check | grep 'PEM/JAVA Status: DISABLED')" != "" ]; then
-            echo "ERROR: Dynamic CA-Trust > Updates are disabled. Enable Dynamic CA-Trust Updates with '/usr/bin/update-ca-trust force-enable'"
-            echo "Finally, restart the onboarding sequence."
-            exit 1
-        fi
-    fi
-
     rm -f ${ORG_CA_CERT}
     $FETCH ${HTTPS_PUB_DIRECTORY}/${ORG_CA_CERT}
 
