@@ -36,6 +36,9 @@ include:
   - util.syncgrains
   - util.syncstates
   - util.syncmodules
+{%- if not pillar.get('imagename') and grains.get('kernel') == 'Linux' %}
+  - snapshots.inventory
+{%- endif %}
 
 grains_update:
   module.run:
@@ -71,12 +74,6 @@ kernel_live_version:
       - saltutil: sync_modules
 {%- else %}
       - module: sync_modules
-{%- endif %}
-
-{%- if grains.get('transactional', False) %}
-package-profile-snapper-list-snapshots:
-  cmd.run:
-    - name: snapper --json --no-dbus list
 {%- endif %}
 
 {% endif %}

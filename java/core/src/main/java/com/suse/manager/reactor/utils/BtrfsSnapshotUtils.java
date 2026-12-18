@@ -17,6 +17,7 @@ import com.redhat.rhn.domain.server.MinionServer;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 
 import org.apache.logging.log4j.LogManager;
@@ -31,8 +32,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 /**
- * Utility methods for processing Btrfs snapshot information on
- * transactional minions (SLE Micro, Leap Micro, openSUSE MicroOS).
+ * Utility methods for processing Btrfs snapshot information on Salt minions.
  */
 public class BtrfsSnapshotUtils {
 
@@ -87,8 +87,8 @@ public class BtrfsSnapshotUtils {
      *
      * Snapshot 0 (the "current running subvolume" meta-entry) is excluded.
      *
-     * @param rawJson          raw stdout from {@code snapper --json --no-dbus list}
-     * @return parsed result, or empty if the JSON is absent / contains no valid snapshots
+     * @param rawJson          the Snapper root inventory in JSON format
+     * @return parsed result, or empty if the root inventory is missing or only contains unusable entries
      */
     public static Optional<ParseResult> parse(Optional<String> rawJson) {
         String json = rawJson.orElse(null);
@@ -96,11 +96,19 @@ public class BtrfsSnapshotUtils {
             return Optional.empty();
         }
 
-        JsonObject obj = JsonParser.parseString(json).getAsJsonObject();
-        JsonArray arr = obj.getAsJsonArray("root");
-        if (arr == null) {
+        JsonElement root;
+        try {
+            JsonElement document = JsonParser.parseString(json);
+            root = document.isJsonObject() ? document.getAsJsonObject().get("root") : null;
+        }
+        catch (JsonParseException e) {
+            LOG.debug("Invalid Snapper inventory", e);
             return Optional.empty();
         }
+        if (root == null || !root.isJsonArray()) {
+            return Optional.empty();
+        }
+        JsonArray arr = root.getAsJsonArray();
 
         Long activeSnapshot = null;
         Long defaultSnapshot = null;
@@ -114,11 +122,10 @@ public class BtrfsSnapshotUtils {
             JsonElement activeEl = snap.get("active");
             boolean isActiveInSnapper = activeEl != null && activeEl.isJsonPrimitive() && activeEl.getAsBoolean();
 
-            JsonElement numEl = snap.get("number");
-            if (numEl == null || !numEl.isJsonPrimitive()) {
+            Long num = getLong(snap, "number");
+            if (num == null || num < 0) {
                 continue;
             }
-            long num = numEl.getAsLong();
             if (num == 0) {
                 // Snapshot 0 is the "current running subvolume" meta-entry, not a real snapshot.
                 continue;
@@ -148,8 +155,9 @@ public class BtrfsSnapshotUtils {
             details.add(entry);
         }
 
-        if (details.isEmpty()) {
-            LOG.debug("No valid snapshots found in snapper output");
+        // The Salt Snapper module reports an empty array for a root with no snapshots.
+        if (details.isEmpty() && !arr.isEmpty()) {
+            LOG.debug("No valid snapshots found in Snapper inventory");
             return Optional.empty();
         }
 
@@ -160,11 +168,12 @@ public class BtrfsSnapshotUtils {
      * Parse and persist Btrfs snapshot information in the minion transactional info.
      *
      * @param server            the minion server to update
-     * @param rawJson           raw stdout from {@code snapper --json --no-dbus list}
+     * @param rawJson           the Snapper root inventory in JSON format
      * @return parsed snapshot information, if present
      */
     public static Optional<ParseResult> updateSnapshotInfo(MinionServer server, Optional<String> rawJson) {
-        Optional<ParseResult> parseResult = parse(rawJson);
+        Optional<ParseResult> parseResult = parse(rawJson)
+                .filter(result -> !server.isTransactionalUpdate() || !result.getSnapshotDetails().isEmpty());
         parseResult.ifPresent(result -> {
             server.setActiveSnapshot(result.getActiveSnapshot());
             server.setDefaultSnapshot(result.getDefaultSnapshot());
