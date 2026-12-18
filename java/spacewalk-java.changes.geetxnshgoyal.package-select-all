@@ -1,0 +1,2 @@
+- Fix "Select all" on the filtered package list selecting
+  nothing (gh#uyuni-project/uyuni#12211)
