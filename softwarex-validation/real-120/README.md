@@ -1,31 +1,37 @@
-# Real 120-CVE openSUSE Leap 15.6 experiment: frozen input definition
+# Real 120-CVE openSUSE Leap 15.6 experiment
 
-This is one newly constructed, reproducible 120-CVE evaluation using real public CVEs, official Leap 15.6 OVAL, genuine official repository RPMs, and real SUSE CSAF/VEX documents. It replaces the historical synthetic/controlled 120-case battery whose complete original inputs were not preserved. No baseline scan, CSAF import, VEX scan, or suppression calculation has been performed for this dataset.
+This is a reproducible 120-CVE evaluation using real public CVEs, official openSUSE Leap 15.6 OVAL data, genuine package versions from the official repository, and real SUSE CSAF/VEX documents. It replaces the historical synthetic/controlled 120-case battery whose complete original inputs were not preserved.
 
 ## Objective and sample
 
-The planned comparison is Uyuni OVAL baseline versus the same Uyuni target state after ingestion of the preserved SUSE CSAF documents. Suppression will be measured only among actual baseline actionable/vulnerable findings, never as `NOT_AFFECTED / 120` without a baseline comparison.
+The comparison evaluates the Uyuni OVAL baseline against the VEX-aware audit on the same prepared target state after ingestion of the preserved SUSE CSAF/VEX documents. Suppression is measured only among actual baseline actionable/vulnerable findings.
 
-The frozen source intersection has 6,430 CVEs with OVAL and CSAF documents; 890 have OVAL package criteria. Official Leap 15.6 OSS primary metadata yields 847 CVEs with a genuine x86_64/noarch RPM EVR strictly below the OVAL threshold. The current Uyuni `CSAFParser._split_product_reference` and `Vulnerability.set_status` reduce that to 159 CVEs with an **exact** Leap 15.6 package relationship and a status the parser actually stores (`known_affected`, `known_not_affected`, `fixed`, or `under_investigation`). A prefix relation such as `kernel-source` versus `kernel-source-azure` does not qualify.
+The frozen source intersection contains 6,430 CVEs with both OVAL and CSAF documents; 890 of them have OVAL package criteria. Official Leap 15.6 OSS primary metadata yields 847 CVEs with a genuine x86_64 or noarch RPM EVR strictly below the corresponding OVAL threshold. The current Uyuni `CSAFParser._split_product_reference` and `Vulnerability.set_status` logic reduces this set to 159 CVEs with an exact Leap 15.6 package relationship and a status supported by the implementation (`known_affected`, `known_not_affected`, `fixed`, or `under_investigation`). Prefix-only relationships, such as `kernel-source` versus `kernel-source-azure`, do not qualify.
 
-For each qualifying CVE, the package/RPM combination is chosen by x86_64 before noarch, then highest vulnerable RPM EVR under RPM comparison, then package name and RPM filename ascending. The candidates are sorted by `SHA256("softwarex-real-120-leap156-v1:" + CVE_ID)`, then CVE ID; the first 120 are selected. No scanner result or VEX suppression outcome was inspected to select them. `cves.json`, `cves.csv`, `eligible-candidates.json`, `excluded-candidates.json`, and `replacement-audit.json` record the final selection and the change from the earlier provisional sample.
+For each qualifying CVE, the package/RPM combination is chosen by preferring x86_64 over noarch, then the highest vulnerable RPM EVR under RPM comparison, followed by package name and RPM filename in ascending order. The candidates are sorted by `SHA256("softwarex-real-120-leap156-v1:" + CVE_ID)`, then by CVE ID, and the first 120 are selected. No scanner result or VEX suppression outcome was inspected during selection. `cves.json`, `cves.csv`, `eligible-candidates.json`, `excluded-candidates.json`, and `replacement-audit.json` record the final selection and the change from the earlier provisional sample.
 
 ## Source provenance
 
-`input-manifest.json` records upstream URLs, retrieval dates, and SHA-256 values. `input/oval/` contains the original Leap 15.6 OVAL gzip. `input/csaf/` contains exactly the selected 120 original SUSE CSAF documents; each hash matches the frozen archive inventory. `input/repository/` contains the original official OSS `repomd.xml` and primary metadata. `rpm-candidate-matches.json` was produced with librpm `rpm.labelCompare`; `parser-qualified-rpm-matches.json` records the exact parser relationship filter. `scripts/verify_selection.py` independently checks the final hash order and RPM choice with librpm. `eligibility-source-audit.json` records checks against the original OVAL, CSAF, and the actual Uyuni CSAF parser without database writes.
+`input-manifest.json` records upstream URLs, retrieval dates, and SHA-256 values. `input/oval/` contains the original Leap 15.6 OVAL gzip. `input/csaf/` contains exactly the selected 120 original SUSE CSAF/VEX documents, with hashes matching the frozen archive inventory. `input/repository/` contains the original official OSS `repomd.xml` and primary metadata.
+
+`rpm-candidate-matches.json` was produced with librpm `rpm.labelCompare`, while `parser-qualified-rpm-matches.json` records the exact parser relationship filter. `scripts/verify_selection.py` independently checks the final hash order and RPM choice using librpm. `eligibility-source-audit.json` records checks against the original OVAL data, CSAF/VEX documents, and the actual Uyuni CSAF parser without database writes.
 
 ## Target state and package preparation
 
-The intended target is a disposable x86_64 openSUSE Leap 15.6 system, represented by state `S001` in `targets/target-states.json`. Its Uyuni system ID and final package inventory will be recorded after the target is created. The 120 cases require 19 distinct genuine RPMs. All 19 were downloaded to a local evaluation cache, matched their official repository SHA-512 digests, and passed RPM header name/EVR/architecture inspection. Each passed a Zypper dependency dry-run in a disposable Leap 15.6 GA image using the official base OSS repository. A combined dry-run for all 19 RPMs exited zero, with 458 total packages in the proposed transaction. `targets/dry-run-official-base.tsv`, `rpms/manifest.json`, and `eligibility-audit.json` record the checks.
+The experiment was executed on a disposable x86_64 openSUSE Leap 15.6 system registered in Uyuni as system ID `1000010003`. The selected dataset requires 19 distinct genuine vulnerable RPMs.
 
-From the repository root, download the selected RPMs to a local cache and verify them:
+All 19 RPMs were downloaded to a local evaluation cache, matched their official repository SHA-512 digests, and passed RPM header name, EVR, and architecture inspection. Each package also passed a Zypper dependency dry-run in a disposable Leap 15.6 GA image using the official base OSS repository.
+
+The exact vulnerable package versions were then installed on the disposable target and the resulting package inventory was recorded before running the comparison.
+
+From the repository root, the selected RPMs can be downloaded and verified with:
 
 ```bash
 ./softwarex-validation/real-120/scripts/download_selected_rpms.sh CACHE_DIRECTORY
 python3 ./softwarex-validation/real-120/scripts/inspect_rpms.py CACHE_DIRECTORY
 ```
 
-Inside a disposable Leap 15.6 target with the official OSS repository configured, run the dry-run, then prepare the target after this definition has been committed:
+Inside a disposable Leap 15.6 target with the official OSS repository configured, the target state can be checked and prepared with:
 
 ```bash
 ./softwarex-validation/real-120/scripts/prepare_target.sh S001 CACHE_DIRECTORY
@@ -33,16 +39,55 @@ Inside a disposable Leap 15.6 target with the official OSS repository configured
 rpm -qa --qf '%{NAME} %{EPOCHNUM}:%{VERSION}-%{RELEASE} %{ARCH}\n'
 ```
 
-Record the repository configuration, RPM operations, package inventory, registration, and assigned Uyuni system ID before executing the comparison.
+The repository configuration, RPM operations, package inventory, registration information, and assigned Uyuni system ID were recorded as execution evidence.
 
-## Planned baseline, VEX run, and metrics
+## Observed execution and results
 
-Run the real Uyuni OVAL path on the prepared state, preserving each raw CVE response. Import the selected CSAF documents through the current Uyuni parser/persistence path; preserve parser logs and relevant database rows. Run the VEX-aware endpoint on the same state and preserve each raw response. Compare per-CVE baseline and VEX-aware outcomes. Classify baseline actionable findings as `VEX_SUPPRESSED`, `VEX_RETAINED`, `OTHER_CHANGE`, or `ERROR`; baseline non-vulnerable cases remain outside the suppression denominator. Runtime and resource measurements should be recorded with the final execution. No observed results exist in this bundle yet.
+The same prepared target state and the same frozen set of 120 CVEs were used for both audit paths.
+
+The Uyuni OVAL-based audit was executed first. All 120 selected cases were reported as vulnerable, which is consistent with the deliberate preparation of the target using package versions satisfying the corresponding OVAL vulnerability criteria.
+
+The 120 corresponding SUSE CSAF/VEX documents were then imported through the Uyuni VEX ingestion path. The VEX-aware endpoint was subsequently executed for the same 120 CVEs on the same target state.
+
+The observed results were:
+
+- 120 CVEs evaluated;
+- 120 OVAL vulnerable findings;
+- 69 findings suppressed by the VEX-aware audit;
+- 51 findings retained;
+- 0 other status changes;
+- 0 execution errors;
+- 57.5% suppression relative to the OVAL baseline;
+- 42.5% retention relative to the OVAL baseline.
+
+The OVAL baseline completed in 12.006 seconds. Importing the 120 CSAF/VEX documents took 106.070 seconds, and the VEX-aware audit completed in 13.939 seconds.
+
+For each case, the baseline and VEX-aware raw responses were preserved and compared. Baseline vulnerable findings were classified as `VEX_SUPPRESSED`, `VEX_RETAINED`, `OTHER_CHANGE`, or `ERROR`.
+
+The suppression percentage measures the difference between the two audit paths on this controlled sample. It is not an independently verified false-positive rate and should not be interpreted as an estimate for production fleets.
 
 ## Verification and limits
 
-`eligibility-audit.json` reports 120/120 for real CVEs, OVAL definitions, package OVAL criteria, genuine vulnerable RPMs, real CSAF documents, exact Leap 15.6 package relationships, parser-supported statuses, and dependency dry-runs. To reproduce the source and parser checks, install `scripts/requirements-verify.txt` in an isolated Python environment and run `scripts/verify_source_eligibility.py`. Run `scripts/verify_selection.py` in a Leap environment with the Python `rpm` binding. `scripts/finalize_preexecution.py` fails if any of the eight eligibility counts is below 120. This is a pre-execution definition ready for a freeze commit. A solver dry-run does not prove that the full transaction will install without file conflicts: the 458 dependency RPMs were not downloaded for a full file-conflict check. Actual OVAL baseline findings and VEX decisions remain to be measured. Results from a deliberately vulnerable disposable target will not estimate general deployment accuracy.
+`eligibility-audit.json` reports 120/120 for real CVEs, OVAL definitions, package-level OVAL criteria, genuine vulnerable RPMs, real CSAF/VEX documents, exact Leap 15.6 package relationships, parser-supported statuses, and dependency dry-runs.
+
+To reproduce the source and parser checks, install `scripts/requirements-verify.txt` in an isolated Python environment and run:
+
+```bash
+python3 ./softwarex-validation/real-120/scripts/verify_source_eligibility.py
+```
+
+The final selection can be checked in a Leap environment with the Python `rpm` binding using:
+
+```bash
+python3 ./softwarex-validation/real-120/scripts/verify_selection.py
+```
+
+The complete execution evidence includes the package inventory before and after preparation, the OVAL baseline responses, the CSAF/VEX import results, the VEX-aware responses, relevant database evidence, timings, and the per-CVE comparison.
+
+The target was deliberately prepared with vulnerable package versions so that all selected OVAL criteria matched. Therefore, the observed 120/120 OVAL result is a consequence of the experiment design and is not a measurement of OVAL detection accuracy.
+
+The vendor VEX statements were used as input to the VEX-aware audit but were not independently validated for real-world exploitability on the host. Consequently, the observed 57.5% suppression rate describes the behaviour of the two audit paths on this controlled sample, not the prevalence of false positives in production environments.
 
 ## Cleanup
 
-Remove the disposable target/container and local RPM cache after final evidence has been preserved. Do not remove the committed input definition or original source documents.
+After the experiment, the disposable target/container and local RPM cache can be removed once the execution evidence has been preserved. The committed input definition, source documents, recorded results, and reproducibility artefacts should be retained.

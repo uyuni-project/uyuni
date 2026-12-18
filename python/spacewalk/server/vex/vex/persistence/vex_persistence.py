@@ -3,17 +3,16 @@ from psycopg2 import sql
 import logging
 
 class VEXDatabaseManager:
-    def __init__(self, dbname="susemanager", user="spacewalk", 
-                 password="OaPqj3cJ7E6fNjIK0iK6WHg/+akS6TCmTRaqfml/", 
+    def __init__(self, dbname="susemanager", user="spacewalk",
+                 password=None,
                  host="localhost"):
-        
+
         """Initialize the database connection parameters"""
 
         self.load_db_config()
 
         logging.info(self.config.get("db_name"))
         logging.info(self.config.get("db_user"))
-        logging.info(self.config.get("db_password"))
 
         self.dbname=self.config.get("db_name")
         self.user=self.config.get("db_user")
@@ -62,7 +61,7 @@ class VEXDatabaseManager:
         Returns:
             int: Existing or new CVE ID, -1 on failure
         """
-            
+
         try:
             with self.conn.cursor() as cursor:
                 logging.info(f"Inserting new CVE: {cve_name}")
@@ -85,7 +84,7 @@ class VEXDatabaseManager:
                 if existing_id:
                     self.conn.commit()
                     return existing_id[0]
-                
+
         except Exception as e:
             self.conn.rollback()  # Rollback on error
             logging.error(f"Failed to insert CVE {cve_name}: {e}")
@@ -96,8 +95,8 @@ class VEXDatabaseManager:
         Returns:
             int: Existing or new platform ID, -1 on failure
         """
-        
-            
+
+
         try:
             with self.conn.cursor() as cursor:
                 # Search existing
@@ -169,11 +168,11 @@ class VEXDatabaseManager:
                     params = [platform_id, cve_id, package_name, status, *fix_version]
                 cursor.execute(
                     f"""
-                    INSERT INTO suseVEXAnnotations 
+                    INSERT INTO suseVEXAnnotations
                         (platform_id, cve_id, package_name, vex_status, fix_version)
                     VALUES (%s, %s, %s, %s, {fix_sql})
                     ON CONFLICT (platform_id, cve_id, package_name)
-                    DO UPDATE SET 
+                    DO UPDATE SET
                         vex_status = EXCLUDED.vex_status,
                         fix_version = COALESCE(EXCLUDED.fix_version, suseVEXAnnotations.fix_version)
                     RETURNING vex_status;
@@ -196,20 +195,20 @@ class VEXDatabaseManager:
         try:
             # Insert platform
             platform_id = self.insert_oval_platform(platform_cpe)
-            
+
             # Insert vulnerable package
             pkg_id = self.insert_vulnerable_package(package_name, fix_version)
-            
+
             # Get CVE ID
             cve_id = self.insert_cve(cve_name)
-            
+
             # Create VEX annotation
             self.insert_vex_annotation(platform_id, cve_id, pkg_id, status, fix_version)
-            
+
             self.conn.commit()
             print("VEX object stored successfully!")
             return True
-            
+
         except Exception as e:
             self.conn.rollback()
             print(f"Error storing VEX object: {e}")
@@ -251,12 +250,12 @@ class VEXDatabaseManager:
     def insert_vex_hash(self, cve_id, hash, hash_status=0, hash_type="SHA256"):
         """
         Insert or update a VEX hash
-        
+
         Args:
             cve_id (str): CVE name (e.g., 'CVE-2023-1234')
             hash (str): Hash value to store
             hash_type ('MD5', 'SHA1', 'SHA256', 'SHA512', 'OTHER'): Hash type (default:'SHA256')
-            
+
         Returns:
             int: 1 if inserted, 0 if already existed, -1 on error
         """
@@ -268,7 +267,7 @@ class VEXDatabaseManager:
             with self.conn.cursor() as cursor:
                 cursor.execute(
                     """
-                    INSERT INTO suseVEXHash 
+                    INSERT INTO suseVEXHash
                     (id, cve, hash_type, hash, created, last_updated, cve_status)
                     VALUES (
                         nextval('suse_cve_hash_id_seq'),

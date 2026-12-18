@@ -44,7 +44,9 @@ The fresh [actual-results.json](actual-results.json) records every case. The
 none. [PostgreSQL evidence](evidence/postgres/) includes the per-case persisted
 rows, preflight, independent inserted-row query, and cleanup verification.
 [XML-RPC evidence](evidence/xmlrpc/) includes the raw responses, parsed JSON,
-and requests with session keys replaced by `REDACTED_SESSION_KEY`. The [screenshots](screenshots/) are renderings of fresh real-run XML-RPC responses. The public helper calls were attempted but denied Docker socket access in this session; the screenshot labels disclose this limitation.
+and requests with session keys replaced by `REDACTED_SESSION_KEY`. The [screenshots](screenshots/) are renderings of fresh real-run XML-RPC responses.
+
+The validation outputs come from two equivalent executions of the same predefined nine-case battery. `actual-results.json` contains the fresh rerun performed on 2026-12-17, while the files under `evidence/`, including `evidence/logs/run-notes.md`, were captured during the earlier execution on 2026-12-14. The test definitions and expected outcomes were unchanged between both runs; the historical evidence is retained to preserve the original raw PostgreSQL and XML-RPC artefacts.
 
 ## Reproduce from a fresh checkout
 

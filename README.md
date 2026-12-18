@@ -3,6 +3,8 @@
 Uyuni
 =====
 
+> **Uyuni-VEX documentation:** See [UYUNI-VEX.md](UYUNI-VEX.md) for the architecture, requirements, usage, validation, and current limitations of the VEX integration.
+
 <a href="https://www.uyuni-project.org/"><img src="https://www.uyuni-project.org/img/uyuni-logo.svg" width="129" height="78" alt="Uyuni logo" /></a>
 
 [Uyuni](https://www.uyuni-project.org/) is an open source systems management solution, forked
