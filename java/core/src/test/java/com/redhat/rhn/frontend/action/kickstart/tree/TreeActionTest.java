@@ -32,7 +32,6 @@ import com.redhat.rhn.domain.kickstart.KickstartableTree;
 import com.redhat.rhn.domain.kickstart.KickstartableTreeTest;
 import com.redhat.rhn.frontend.action.BaseEditAction;
 import com.redhat.rhn.frontend.struts.RequestContext;
-import com.redhat.rhn.frontend.struts.RhnAction;
 import com.redhat.rhn.frontend.struts.RhnHelper;
 import com.redhat.rhn.manager.rhnpackage.PackageManagerTest;
 import com.redhat.rhn.testing.ChannelTestUtils;
@@ -176,7 +175,7 @@ public class TreeActionTest extends RhnPostMockStrutsTestCase {
     }
 
     public void executeNonSubmit(String path) {
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.FALSE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.FALSE.toString());
         execute(path);
     }
 
@@ -203,7 +202,7 @@ public class TreeActionTest extends RhnPostMockStrutsTestCase {
     public String executeSubmit(String path, Channel c) {
         String newLabel = "somelabel" + TestUtils.randomString();
 
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         setRequestPathInfo(path);
         addRequestParameter(TreeCreateAction.BASE_PATH,
                 KickstartableTreeTest.KICKSTART_TREE_PATH.getAbsolutePath());
@@ -231,7 +230,7 @@ public class TreeActionTest extends RhnPostMockStrutsTestCase {
         addRequestParameter(TreeEditAction.CHANNEL_ID,
                 c.getId().toString());
         addRequestParameter(TreeEditAction.LABEL, t.getLabel());
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.FALSE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.FALSE.toString());
         setRequestPathInfo("/kickstart/TreeDelete");
         actionPerform();
         testActionHasNoErrors();
@@ -254,7 +253,7 @@ public class TreeActionTest extends RhnPostMockStrutsTestCase {
         addRequestParameter(TreeEditAction.CHANNEL_ID,
                 c.getId().toString());
         addRequestParameter(TreeEditAction.LABEL, t.getLabel());
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         setRequestPathInfo("/kickstart/TreeDelete");
         actionPerform();
         testActionHasNoErrors();

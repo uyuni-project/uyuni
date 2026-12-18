@@ -30,6 +30,7 @@ import com.redhat.rhn.manager.kickstart.cobbler.CobblerPowerCommand;
 import com.redhat.rhn.manager.kickstart.cobbler.CobblerPowerCommand.Operation;
 import com.redhat.rhn.manager.kickstart.cobbler.CobblerPowerSettingsUpdateCommand;
 import com.redhat.rhn.manager.kickstart.cobbler.CobblerXMLRPCHelper;
+import com.redhat.rhn.manager.kickstart.cobbler.PowerSettingKey;
 import com.redhat.rhn.manager.system.SystemManager;
 
 import org.apache.commons.lang3.StringUtils;
@@ -59,14 +60,6 @@ public class PowerManagementAction extends RhnAction {
     /** The log. */
     private static Logger log = LogManager.getLogger(PowerManagementAction.class);
     public static final String TYPES = "types";
-    public static final String POWER_TYPE = "powerType";
-    public static final String POWER_ADDRESS = "powerAddress";
-    public static final String POWER_USERNAME = "powerUsername";
-    public static final String POWER_PASSWORD = "powerPassword";
-    public static final String POWER_NO_AGENT = "powerNoAgent";
-
-    /** Attribute name. */
-    public static final String POWER_ID = "powerId";
 
     /** Attribute name. */
     public static final String POWER_STATUS_ON = "powerStatusOn";
@@ -175,9 +168,12 @@ public class PowerManagementAction extends RhnAction {
     public static CobblerPowerSettingsUpdateCommand getPowerSettingsUpdateCommand(
             DynaActionForm form, User user, Server server) {
         return new CobblerPowerSettingsUpdateCommand(
-            user, server, form.getString(POWER_TYPE), form.getString(POWER_ADDRESS),
-            form.getString(POWER_USERNAME), form.getString(POWER_PASSWORD),
-            form.getString(POWER_ID));
+            user, server,
+            form.getString(PowerSettingKey.TYPE.getKey()),
+            form.getString(PowerSettingKey.ADDRESS.getKey()),
+            form.getString(PowerSettingKey.USERNAME.getKey()),
+            form.getString(PowerSettingKey.PASSWORD.getKey()),
+            form.getString(PowerSettingKey.ID.getKey()));
     }
 
     /**
@@ -191,11 +187,11 @@ public class PowerManagementAction extends RhnAction {
     public static CobblerPowerSettingsUpdateCommand getPowerSettingsUpdateCommandSSM(
             DynaActionForm form, User user, Server server) {
         return new CobblerPowerSettingsUpdateCommand(
-            user, server, form.getString(POWER_TYPE),
-            StringUtils.trimToNull(form.getString(POWER_ADDRESS)),
-            StringUtils.trimToNull(form.getString(POWER_USERNAME)),
-            StringUtils.trimToNull(form.getString(POWER_PASSWORD)),
-            StringUtils.trimToNull(form.getString(POWER_ID)));
+            user, server, form.getString(PowerSettingKey.TYPE.getKey()),
+            StringUtils.trimToNull(form.getString(PowerSettingKey.ADDRESS.getKey())),
+            StringUtils.trimToNull(form.getString(PowerSettingKey.USERNAME.getKey())),
+            StringUtils.trimToNull(form.getString(PowerSettingKey.PASSWORD.getKey())),
+            StringUtils.trimToNull(form.getString(PowerSettingKey.ID.getKey())));
     }
 
     /**
@@ -218,14 +214,14 @@ public class PowerManagementAction extends RhnAction {
             SystemRecord systemRecord = getSystemRecord(user, server);
 
             if (systemRecord == null) {
-                request.setAttribute(POWER_TYPE, types.get(types.firstKey()));
+                request.setAttribute(PowerSettingKey.TYPE.getKey(), types.get(types.firstKey()));
             }
             else {
-                request.setAttribute(POWER_TYPE, systemRecord.getPowerType());
-                request.setAttribute(POWER_ADDRESS, systemRecord.getPowerAddress());
-                request.setAttribute(POWER_USERNAME, systemRecord.getPowerUsername());
-                request.setAttribute(POWER_PASSWORD, systemRecord.getPowerPassword());
-                request.setAttribute(POWER_ID, systemRecord.getPowerId());
+                request.setAttribute(PowerSettingKey.TYPE.getKey(), systemRecord.getPowerType());
+                request.setAttribute(PowerSettingKey.ADDRESS.getKey(), systemRecord.getPowerAddress());
+                request.setAttribute(PowerSettingKey.USERNAME.getKey(), systemRecord.getPowerUsername());
+                request.setAttribute(PowerSettingKey.PASSWORD.getKey(), systemRecord.getPowerPassword());
+                request.setAttribute(PowerSettingKey.ID.getKey(), systemRecord.getPowerId());
             }
         }
     }

@@ -38,7 +38,7 @@ public class KickstartScriptActionTest extends BaseKickstartEditTestCase {
         // Lets zero out the scripts
         ksdata = clearScripts(ksdata);
         assertEquals(0, ksdata.getScripts().size());
-        addRequestParameter(KickstartScriptCreateAction.SUBMITTED,
+        addRequestParameter(RequestContext.SUBMITTED,
                 Boolean.FALSE.toString());
         setRequestPathInfo("/kickstart/KickstartScriptCreate");
         actionPerform();
@@ -61,7 +61,7 @@ public class KickstartScriptActionTest extends BaseKickstartEditTestCase {
                 language);
         addRequestParameter(KickstartScriptCreateAction.TYPE,
                 KickstartScript.TYPE_POST);
-        addRequestParameter(KickstartScriptCreateAction.SUBMITTED,
+        addRequestParameter(RequestContext.SUBMITTED,
                 Boolean.TRUE.toString());
         addRequestParameter(KickstartScriptCreateAction.TEMPLATE,
                 Boolean.TRUE.toString());
@@ -94,7 +94,7 @@ public class KickstartScriptActionTest extends BaseKickstartEditTestCase {
                 language);
         addRequestParameter(KickstartScriptCreateAction.TYPE,
                 KickstartScript.TYPE_POST);
-        addRequestParameter(KickstartScriptCreateAction.SUBMITTED,
+        addRequestParameter(RequestContext.SUBMITTED,
                 Boolean.TRUE.toString());
         addRequestParameter(KickstartScriptCreateAction.SCRIPTNAME,
                 RandomStringUtils.randomAscii(20));
@@ -114,7 +114,7 @@ public class KickstartScriptActionTest extends BaseKickstartEditTestCase {
     @Test
     public void testEditExecute() {
         assertEquals(5, ksdata.getScripts().size());
-        addRequestParameter(KickstartScriptCreateAction.SUBMITTED,
+        addRequestParameter(RequestContext.SUBMITTED,
                 Boolean.FALSE.toString());
         KickstartScript kss = ksdata.getScripts().iterator().next();
         addRequestParameter(RequestContext.KICKSTART_SCRIPT_ID, kss.getId().toString());
@@ -137,7 +137,7 @@ public class KickstartScriptActionTest extends BaseKickstartEditTestCase {
                 language);
         addRequestParameter(KickstartScriptCreateAction.TYPE,
                 KickstartScript.TYPE_POST);
-        addRequestParameter(KickstartScriptCreateAction.SUBMITTED,
+        addRequestParameter(RequestContext.SUBMITTED,
                 Boolean.TRUE.toString());
         addRequestParameter(KickstartScriptCreateAction.SCRIPTNAME,
                 RandomStringUtils.randomAscii(20));

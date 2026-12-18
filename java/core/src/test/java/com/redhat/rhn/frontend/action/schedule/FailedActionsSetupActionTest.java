@@ -25,7 +25,7 @@ import com.redhat.rhn.domain.action.server.ServerAction;
 import com.redhat.rhn.domain.rhnset.RhnSet;
 import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.domain.server.ServerFactoryTest;
-import com.redhat.rhn.frontend.struts.RhnAction;
+import com.redhat.rhn.frontend.struts.RequestContext;
 import com.redhat.rhn.manager.rhnset.RhnSetDecl;
 import com.redhat.rhn.manager.rhnset.RhnSetManager;
 import com.redhat.rhn.testing.RhnPostMockStrutsTestCase;
@@ -75,7 +75,7 @@ public class FailedActionsSetupActionTest extends RhnPostMockStrutsTestCase {
         set.addElement(act.getId());
         RhnSetManager.store(set);
 
-        request.addParameter(RhnAction.SUBMITTED, "true");
+        request.addParameter(RequestContext.SUBMITTED, "true");
         request.addParameter("dispatch", "Archive Errata");
         actionPerform();
         verifyActionMessage("message.actionArchived");

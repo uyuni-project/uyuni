@@ -54,16 +54,8 @@ public class ConfigFileForm extends ScrubbingDynaActionForm {
     private static final long serialVersionUID = -2162768922109257186L;
     // configFileForm elements
     public static final String REV_PATH         = "cffPath";
-    public static final String REV_SYMLINK_TARGET_PATH = "targetPath";
-    public static final String REV_UID          = "cffUid";
-    public static final String REV_GID          = "cffGid";
-    public static final String REV_PERMS        = "cffPermissions";
-    public static final String REV_SELINUX_CTX  = "cffSELinuxCtx";
-    public static final String REV_MACROSTART   = "cffMacroStart";
-    public static final String REV_MACROEND     = "cffMacroEnd";
     public static final String REV_CONTENTS     = "contents"; //cffContent
     public static final String REV_FILETYPE     = "filetype"; //cffFiletype
-    public static final String REV_BINARY       = "binary";
     public static final String REV_UPLOAD       = "cffUpload";
 
     public static final String REV_EDITABLE      = "editable";
@@ -71,10 +63,6 @@ public class ConfigFileForm extends ScrubbingDynaActionForm {
     public static final String REV_TOOLARGE      = "toolarge";
     public static final String REV_NUMBER        = "revnum";
 
-
-
-    public static final String DEFAULT_CONFIG_DELIM_START = "{|";
-    public static final String DEFAULT_CONFIG_DELIM_END = "|}";
 
     // This cannot be the right way to find this
     // Here to deal with form-size-limits
@@ -87,18 +75,18 @@ public class ConfigFileForm extends ScrubbingDynaActionForm {
      * Set acceptable defaults for our form
      */
     public void setDefaults() {
-        set(ConfigFileForm.REV_PERMS, "644");
-        set(ConfigFileForm.REV_UID, "root");
-        set(ConfigFileForm.REV_GID, "root");
+        set(ConfigFileData.REV_PERMS, "644");
+        set(ConfigFileData.REV_UID, "root");
+        set(ConfigFileData.REV_GID, "root");
         set(ConfigFileForm.REV_FILETYPE, ConfigFileType.FILE);
         setBinary(false);
 
         String macroStart = Config.get().getString("web.config_delim_start",
-                DEFAULT_CONFIG_DELIM_START);
+                ConfigFileData.DEFAULT_CONFIG_DELIM_START);
         String macroEnd = Config.get().getString("web.config_delim_end",
-                DEFAULT_CONFIG_DELIM_END);
-        set(ConfigFileForm.REV_MACROSTART, macroStart);
-        set(ConfigFileForm.REV_MACROEND, macroEnd);
+                ConfigFileData.DEFAULT_CONFIG_DELIM_END);
+        set(ConfigFileData.REV_MACROSTART, macroStart);
+        set(ConfigFileData.REV_MACROEND, macroEnd);
     }
 
 
@@ -136,8 +124,8 @@ public class ConfigFileForm extends ScrubbingDynaActionForm {
         else if (!isBinary()) {
             try {
                 String content = new String(file.getFileData());
-                String startDelim = getString(REV_MACROSTART);
-                String endDelim   = getString(REV_MACROEND);
+                String startDelim = getString(ConfigFileData.REV_MACROSTART);
+                String endDelim   = getString(ConfigFileData.REV_MACROEND);
                 msgs.append(ConfigurationValidation.validateContent(
                                     content, startDelim, endDelim));
             }
@@ -162,7 +150,7 @@ public class ConfigFileForm extends ScrubbingDynaActionForm {
 
         set(ConfigFileForm.REV_PATH, cr.getConfigFile().getConfigFileName().getPath());
         if (cr.isSymlink() && cr.getConfigInfo().getTargetFileName() != null) {
-            set(ConfigFileForm.REV_SYMLINK_TARGET_PATH,
+            set(ConfigFileData.REV_SYMLINK_TARGET_PATH,
                     cr.getConfigInfo().getTargetFileName().getPath());
         }
 
@@ -173,13 +161,13 @@ public class ConfigFileForm extends ScrubbingDynaActionForm {
 
         String modeStr = mode == null ? "" :
             new DecimalFormat("000").format(mode.longValue());
-        set(ConfigFileForm.REV_PERMS, modeStr);
-        set(ConfigFileForm.REV_SELINUX_CTX, cr.getConfigInfo().getSelinuxCtx());
-        set(ConfigFileForm.REV_UID, cr.getConfigInfo().getUsername());
-        set(ConfigFileForm.REV_GID, cr.getConfigInfo().getGroupname());
+        set(ConfigFileData.REV_PERMS, modeStr);
+        set(ConfigFileData.REV_SELINUX_CTX, cr.getConfigInfo().getSelinuxCtx());
+        set(ConfigFileData.REV_UID, cr.getConfigInfo().getUsername());
+        set(ConfigFileData.REV_GID, cr.getConfigInfo().getGroupname());
         set("submitted", Boolean.TRUE);
         if (cr.isFile() || cr.isSls()) {
-            set(ConfigFileForm.REV_BINARY, cr.getConfigContent().isBinary());
+            set(ConfigFileData.REV_BINARY, cr.getConfigContent().isBinary());
             if (!cr.getConfigContent().isBinary()) {
                 set(ConfigFileForm.REV_CONTENTS, cr.getConfigContent().getContentsString());
             }
@@ -217,7 +205,7 @@ public class ConfigFileForm extends ScrubbingDynaActionForm {
      * @return true if content is binary false other wise
      */
     private boolean isBinary() {
-        return Boolean.TRUE.equals(get(REV_BINARY));
+        return Boolean.TRUE.equals(get(ConfigFileData.REV_BINARY));
     }
 
     /**
@@ -236,7 +224,7 @@ public class ConfigFileForm extends ScrubbingDynaActionForm {
      * @param isBinary true if this file is a binary
      */
     private void setBinary(boolean isBinary) {
-        set(REV_BINARY, isBinary);
+        set(ConfigFileData.REV_BINARY, isBinary);
     }
 
     /**
@@ -260,7 +248,7 @@ public class ConfigFileForm extends ScrubbingDynaActionForm {
             data = new DirectoryData();
         }
         else if (ConfigFileType.symlink().equals(extractFileType())) {
-            data = new SymlinkData(getString(REV_SYMLINK_TARGET_PATH));
+            data = new SymlinkData(getString(ConfigFileData.REV_SYMLINK_TARGET_PATH));
         }
         else if (isBinary()) {
             if (isUpload()) {
@@ -287,14 +275,14 @@ public class ConfigFileForm extends ScrubbingDynaActionForm {
             else {
                 data = new TextFileData(getContents());
             }
-            data.setMacroStart(getString(REV_MACROSTART));
-            data.setMacroEnd(getString(REV_MACROEND));
+            data.setMacroStart(getString(ConfigFileData.REV_MACROSTART));
+            data.setMacroEnd(getString(ConfigFileData.REV_MACROEND));
         }
         data.setPath(getString(REV_PATH));
-        data.setGroup(getString(REV_GID));
-        data.setOwner(getString(REV_UID));
-        data.setPermissions(getString(REV_PERMS));
-        data.setSelinuxCtx(getString(REV_SELINUX_CTX));
+        data.setGroup(getString(ConfigFileData.REV_GID));
+        data.setOwner(getString(ConfigFileData.REV_UID));
+        data.setPermissions(getString(ConfigFileData.REV_PERMS));
+        data.setSelinuxCtx(getString(ConfigFileData.REV_SELINUX_CTX));
         data.setRevNumber(getString(REV_NUMBER));
         data.setType(extractFileType());
         return data;
@@ -311,7 +299,7 @@ public class ConfigFileForm extends ScrubbingDynaActionForm {
      */
     public ConfigFileData toRevisedData(ConfigRevision rev) {
         ConfigFileData data = toData();
-        boolean toBeBinary = (Boolean)get(REV_BINARY) == null ?
+        boolean toBeBinary = (Boolean)get(ConfigFileData.REV_BINARY) == null ?
                 rev.isFile() && rev.getConfigContent().isBinary() :
                  isBinary();
         if (!canDisplayContent(rev) || toBeBinary) {
