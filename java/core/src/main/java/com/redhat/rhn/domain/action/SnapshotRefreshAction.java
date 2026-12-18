@@ -34,7 +34,7 @@ import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 
 /**
- * Refreshes Btrfs snapshot information for a transactional minion.
+ * Refreshes Btrfs snapshot information for a Salt minion.
  */
 @Entity
 @DiscriminatorValue("528")

@@ -14,8 +14,11 @@ package com.suse.manager.reactor;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.redhat.rhn.domain.server.MinionServer;
 
 import com.suse.manager.reactor.utils.BtrfsSnapshotUtils;
 import com.suse.manager.reactor.utils.BtrfsSnapshotUtils.ParseResult;
@@ -97,6 +100,41 @@ public class BtrfsSnapshotUtilsTest {
         assertFalse(BtrfsSnapshotUtils.parse(Optional.empty()).isPresent());
         assertFalse(BtrfsSnapshotUtils.parse(Optional.of("")).isPresent());
         assertFalse(BtrfsSnapshotUtils.parse(Optional.of("  ")).isPresent());
+    }
+
+    @Test
+    public void testInventoryWithOnlyCurrentSubvolumeIsIgnored() {
+        assertTrue(BtrfsSnapshotUtils.parse(Optional.of("""
+                {"root":[{"number":0,"active":true}]}
+                """)).isEmpty());
+    }
+
+    @Test
+    public void testEmptyInventoryUpdatesRegularMinion() {
+        MinionServer minion = new MinionServer();
+        minion.updateTransactionalMode(Optional.of(false));
+
+        assertTrue(BtrfsSnapshotUtils.updateSnapshotInfo(minion, Optional.of("{\"root\":[]}")).isPresent());
+        assertTrue(minion.getSnapshotDetails().isEmpty());
+        assertNotNull(minion.getSnapshotUpdated());
+    }
+
+    @Test
+    public void testEmptyInventoryDoesNotOverwriteTransactionalSnapshots() {
+        MinionServer minion = new MinionServer();
+        minion.updateTransactionalMode(Optional.of(true));
+        List<Map<String, Object>> snapshots = List.of(Map.of("number", 3L));
+        minion.setSnapshotDetails(snapshots);
+
+        assertTrue(BtrfsSnapshotUtils.updateSnapshotInfo(minion, Optional.of("{\"root\":[]}")).isEmpty());
+        assertEquals(snapshots, minion.getSnapshotDetails());
+    }
+
+    @Test
+    public void testUnexpectedInventoryIsIgnored() {
+        assertTrue(BtrfsSnapshotUtils.parse(Optional.of("snapper failed")).isEmpty());
+        assertTrue(BtrfsSnapshotUtils.parse(Optional.of("{\"root\":null}")).isEmpty());
+        assertTrue(BtrfsSnapshotUtils.parse(Optional.of("{\"root\":[{},null,{\"number\":-1}]}")).isEmpty());
     }
 
     @Test

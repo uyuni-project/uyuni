@@ -10,8 +10,9 @@ import Snapshots from "./snapshots";
 
 type RendererProps = {
   serverId: string;
+  canManageSnapshots: boolean;
 };
 
-export const renderer = (id: string, { serverId }: RendererProps) => {
-  SpaRenderer.renderNavigationReact(<Snapshots serverId={serverId} />, document.getElementById(id));
+export const renderer = (id: string, props: RendererProps) => {
+  SpaRenderer.renderNavigationReact(<Snapshots {...props} />, document.getElementById(id));
 };
