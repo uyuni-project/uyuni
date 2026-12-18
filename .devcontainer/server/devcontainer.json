@@ -7,6 +7,8 @@
   "workspaceFolder": "/workspaces/uyuni",
 
   "containerEnv": {
+    // false keeps the stable release, without the code of the checkout
+    "UYUNI_SERVER_DEPLOY": "${localEnv:UYUNI_SERVER_DEPLOY}",
     "DB_HOST": "db"
   },
 
