@@ -11,7 +11,7 @@ on:
   push:
     branches: [ master ]
     paths:
-      - '.devcontainer/dev/**'
+      - '.devcontainer/server/**'
   workflow_dispatch:
 
 jobs:
@@ -41,9 +41,9 @@ jobs:
         env:
           BUILDX_BAKE_ENTITLEMENTS_FS: "0"
         with:
-          configFile: .devcontainer/dev/devcontainer.ci.json
+          configFile: .devcontainer/server/devcontainer.ci.json
           
-          subFolder: .devcontainer/dev
+          subFolder: .devcontainer/server
 
           imageName: ghcr.io/${{ github.repository }}/devcontainer
           imageTag: latest,${{ github.sha }}
