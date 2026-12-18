@@ -1605,8 +1605,9 @@ public class ErrataManager extends BaseManager {
      * @param systemIds list of system IDs
      * @param errataIds List of errata IDs to apply (as Integers)
      * @param earliestOccurrence Earliest occurrence of the errata update
-     * @param onlyRelevant If true not all erratas are applied to all systems.
-     *        Systems get only the erratas relevant for them.
+     * @param onlyRelevant If true and any of the given errata applies to none of the given systems,
+     *        an InvalidErrataException is thrown and nothing is scheduled.
+     *        Each system gets only the errata relevant to it.
      * @return list of action ids
      * @throws TaskomaticApiException if there was a Taskomatic error
      * (typically: Taskomatic is down)
@@ -1623,8 +1624,9 @@ public class ErrataManager extends BaseManager {
      * @param systemIds list of system IDs
      * @param errataIds List of errata IDs to apply (as Integers)
      * @param earliestOccurrence Earliest occurrence of the errata update
-     * @param onlyRelevant If true not all erratas are applied to all systems.
-     *        Systems get only the erratas relevant for them.
+     * @param onlyRelevant If true and any of the given errata applies to none of the given systems,
+     *        an InvalidErrataException is thrown and nothing is scheduled.
+     *        Each system gets only the errata relevant to it.
      * @param allowVendorChange true if vendor change allowed
      * @return list of action ids
      * @throws TaskomaticApiException if there was a Taskomatic error
@@ -1692,8 +1694,9 @@ public class ErrataManager extends BaseManager {
      * @param earliest schedule time
      * @param actionChain the action chain to add the action to or null
      * @param serverIds server ids
-     * @param onlyRelevant If true, InvalidErrataException is thrown if an errata
-     * does not apply to a system.
+     * @param onlyRelevant If true and any of the given errata applies to none of the given systems,
+     *        an InvalidErrataException is thrown and nothing is scheduled.
+     *        Each system gets only the errata relevant to it.
      * @param allowVendorChange true if vendor change allowed
      * @return list of action ids
      * @throws TaskomaticApiException if there was a Taskomatic error
@@ -1708,15 +1711,14 @@ public class ErrataManager extends BaseManager {
                 ServerFactory.findUnscheduledErrataByServerIds(user, serverIds);
 
         // if required, check that all specified errata ids are applicable
-        // throw Exception if that's not the case
+        // to at least one of the selected systems; throw Exception if
+        // an erratum applies to none of them
         if (onlyRelevant) {
-            boolean allRelevant = errataIds.isEmpty() ||
-                    (errataIds.stream()
-                    .allMatch(eid -> serverApplicableErrataMap.values().stream()
-                    .allMatch(eids -> eids.contains(eid))) &&
-                    !serverApplicableErrataMap.isEmpty());
+            Set<Long> applicableErrataIds = serverApplicableErrataMap.values().stream()
+                    .flatMap(Collection::stream)
+                    .collect(Collectors.toSet());
 
-            if (!allRelevant) {
+            if (!applicableErrataIds.containsAll(errataIds)) {
                 throw new InvalidErrataException();
             }
         }
