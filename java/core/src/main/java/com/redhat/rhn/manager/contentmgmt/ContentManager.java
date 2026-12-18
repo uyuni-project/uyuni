@@ -35,6 +35,7 @@ import static java.util.stream.Collectors.toList;
 import static java.util.stream.Collectors.toSet;
 import static org.hibernate.resource.transaction.spi.TransactionStatus.COMMITTED;
 
+import com.redhat.rhn.common.conf.ConfigDefaults;
 import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.common.hibernate.LookupException;
 import com.redhat.rhn.common.messaging.MessageQueue;
@@ -857,7 +858,7 @@ public class ContentManager {
         long startPackageDiff = System.nanoTime();
 
         Set<Package> oldTgtPackages = new HashSet<>(channel.getPackages());
-        Pair<Set<Package>, Set<Package>> partPackages = filterEntities(src.getPackages(), packageFilters);
+        Pair<Set<Package>, Set<Package>> partPackages = filterPackages(src, packageFilters, errataFilters);
         Set<Package> includedPackages = partPackages.getLeft();
         Set<Package> excludedPackages = partPackages.getRight();
 
@@ -911,6 +912,11 @@ public class ContentManager {
                 .filter(e -> excludedErrata.stream()
                         .map(Errata::getAdvisory).noneMatch(i -> e.getAdvisory().endsWith(i)))
                 .collect(toSet());
+        // With the restore option, like the build, the preview keeps the packages of the included errata
+        boolean protectIncluded = ConfigDefaults.get().isClmAllowPatchRestoresPackages() && !excludedErrata.isEmpty();
+        Set<Pair<Long, EntryType>> packagesOfIncludedErrata = !protectIncluded ? Set.of() :
+                includedErrata.stream().flatMap(e -> e.getPackages().stream())
+                        .map(p -> Pair.of(p.getId(), EntryType.PACKAGE)).collect(toSet());
         // newErrataInTgt : errata which will be added on next build/promote
         // excludedErrata : errata excluded by filter
         // removedErrataInTgt: removed errata from Target because they were removed in SRC
@@ -929,7 +935,7 @@ public class ContentManager {
                         if (action.equals(DiffAction.FILTER)) {
                             e.getPackages().stream().map(p -> Pair.of(p.getId(), EntryType.PACKAGE))
                                     .forEach(p -> {
-                                        if (diffMap.containsKey(p)) {
+                                        if (diffMap.containsKey(p) && !packagesOfIncludedErrata.contains(p)) {
                                             diffMap.get(p).setAction(DiffAction.FILTER);
                                         }
                                     });
@@ -1286,7 +1292,7 @@ public class ContentManager {
         Set<Package> oldTgtPackages = new HashSet<>(tgt.getPackages());
 
         // align packages
-        alignPackages(src, tgt, packageFilters);
+        alignPackages(src, tgt, packageFilters, errataFilters);
 
         // align errata and the cache (rhnServerNeededCache)
         alignErrata(src, tgt, errataFilters, user);
@@ -1349,12 +1355,55 @@ public class ContentManager {
                 .collect(toList());
     }
 
-    private void alignPackages(Channel srcChannel, Channel tgtChannel, Collection<PackageFilter> filters) {
+    private void alignPackages(Channel srcChannel, Channel tgtChannel, Collection<PackageFilter> filters,
+            Collection<ErrataFilter> errataFilters) {
         tgtChannel.clearPackages();
         LOG.debug("Filtering {} entities through {} filter(s)", srcChannel.getPackages().size(), filters.size());
-        Set<Package> newPackages = filterEntities(srcChannel.getPackages(), filters).getLeft();
+        Set<Package> newPackages = filterPackages(srcChannel, filters, errataFilters).getLeft();
         tgtChannel.addPackages(newPackages);
         ChannelFactory.save(tgtChannel);
+    }
+
+    /**
+     * Filters the packages of the source {@link Channel} through the given package filters.
+     *
+     * When the java.clm_allow_patch_restores_packages option is enabled, the packages of the errata matching an
+     * ALLOW errata filter are kept even if they are denied by a package filter. Packages denied by the filters
+     * generated from the module filters are not restored, as that would break the module selection.
+     *
+     * @param src the source {@link Channel}
+     * @param packageFilters the {@link PackageFilter}s
+     * @param errataFilters the {@link ErrataFilter}s
+     * @return Pair containing (left side) a set of packages kept and (right side) a set of packages filtered out
+     */
+    private Pair<Set<Package>, Set<Package>> filterPackages(Channel src, Collection<PackageFilter> packageFilters,
+            Collection<ErrataFilter> errataFilters) {
+        Pair<Set<Package>, Set<Package>> partPackages = filterEntities(src.getPackages(), packageFilters);
+        if (!ConfigDefaults.get().isClmAllowPatchRestoresPackages()) {
+            return partPackages;
+        }
+
+        Set<Package> denied = partPackages.getRight();
+        if (denied.isEmpty()) {
+            return partPackages;
+        }
+
+        Set<Package> deniedOfAllowedErrata = src.getErratas().stream()
+                .filter(e -> errataFilters.stream().anyMatch(f -> f.getRule() == ContentFilter.Rule.ALLOW && f.test(e)))
+                .flatMap(e -> e.getPackages().stream())
+                .filter(denied::contains)
+                .collect(toSet());
+
+        // The filters generated by the dependency resolution are not persisted and are never overridden
+        List<PackageFilter> generatedFilters = packageFilters.stream().filter(f -> f.getId() == null).collect(toList());
+        Set<Package> restored = filterEntities(deniedOfAllowedErrata, generatedFilters).getLeft();
+        LOG.debug("Restoring {} package(s) of the errata allowed by errata filters", restored.size());
+
+        Set<Package> included = new HashSet<>(partPackages.getLeft());
+        included.addAll(restored);
+        Set<Package> excluded = new HashSet<>(denied);
+        excluded.removeAll(restored);
+        return Pair.of(included, excluded);
     }
 
     /**
