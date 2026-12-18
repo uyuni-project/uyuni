@@ -65,6 +65,7 @@ import java.io.IOException;
 import java.io.RandomAccessFile;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.Calendar;
@@ -191,6 +192,12 @@ public class DownloadFile extends DownloadAction {
 
         if (url.charAt(0) == '/') {
             url = url.substring(1);
+        }
+
+        // Reject parent directory references, also when URL encoded (%2e%2e, %2f)
+        String decodedUrl = URLDecoder.decode(url, StandardCharsets.UTF_8);
+        if (Arrays.asList(decodedUrl.split("[/\\\\]")).contains("..")) {
+            return null;
         }
 
         String[] split = url.split("/");
@@ -520,8 +527,13 @@ public class DownloadFile extends DownloadAction {
             diskPath = findDiskPath(child, path, tree, kickstartMount);
 
             log.debug("DirCheck path: {}", diskPath);
-            File actualFile = new File(diskPath);
-            if (actualFile.exists() && actualFile.isDirectory()) {
+            File actualFile = diskPath == null ? null : new File(diskPath);
+            if (actualFile == null) {
+                log.error("{} not found or outside of allowed location .. 404!", path);
+                response.sendError(HttpServletResponse.SC_NOT_FOUND);
+                return getStream("".getBytes(), CONTENT_TYPE_TEXT_PLAIN);
+            }
+            else if (actualFile.exists() && actualFile.isDirectory()) {
                 log.debug("Directory hit.  just return 200");
                 response.setContentLength(0);
                 response.setStatus(HttpServletResponse.SC_OK);
@@ -599,6 +611,34 @@ public class DownloadFile extends DownloadAction {
         return rpmPackage;
     }
 
+    /**
+     * Resolve a request relative path against a base directory, following symlinks and
+     * refusing anything that ends up outside of it.
+     * @param base the base directory
+     * @param relative the untrusted relative path
+     * @return the real path, or null if it does not exist or is outside of the base directory
+     */
+    static String resolveInside(String base, String relative) {
+        Path basePath = Path.of(base);
+        try {
+            Path real = basePath.resolve(relative.replaceFirst("^/+", "")).toRealPath();
+            if (!real.startsWith(basePath.toRealPath())) {
+                log.warn("Rejecting path resolving outside of {}: {}", basePath, relative);
+                return null;
+            }
+            return real.toString();
+        }
+        catch (IOException e) {
+            log.debug("Unable to resolve {} inside {}: {}", relative, basePath, e.getMessage());
+            return null;
+        }
+    }
+
+    private static String repomdBase() {
+        return ConfigDefaults.get().getRepomdCacheMountPoint() +
+                File.separator + ConfigDefaults.REPOMD_PATH_PREFIX;
+    }
+
     private String findDiskPath(Channel child, String path, KickstartableTree tree, String kickstartMount) {
         String diskPath = null;
 
@@ -614,12 +654,10 @@ public class DownloadFile extends DownloadAction {
                 }
                 else {
                     String[] split = StringUtils.split(path, '/');
-                    if (split[0].equals("repodata")) {
+                    if (split.length > 0 && split[0].equals("repodata")) {
                         split[0] = tree.getChannel().getLabel();
                     }
-                    diskPath = ConfigDefaults.get().getRepomdCacheMountPoint() +
-                            File.separator + ConfigDefaults.REPOMD_PATH_PREFIX +
-                            File.separator + StringUtils.join(split, '/');
+                    diskPath = resolveInside(repomdBase(), StringUtils.join(split, '/'));
                 }
             }
             else if (tree.getKernelOptions().contains("useonlinerepo") && path.endsWith("/media.1/products")) {
@@ -630,11 +668,11 @@ public class DownloadFile extends DownloadAction {
                             File.separator + mediaProducts.getRelativeFilename();
                 }
                 else {
-                    diskPath = kickstartMount + File.separator + tree.getBasePath() + path;
+                    diskPath = resolveInside(kickstartMount + File.separator + tree.getBasePath(), path);
                 }
             }
             else {
-                diskPath = kickstartMount + File.separator + tree.getBasePath() + path;
+                diskPath = resolveInside(kickstartMount + File.separator + tree.getBasePath(), path);
             }
         }
         else if (path.endsWith("/comps.xml")) {
@@ -650,9 +688,7 @@ public class DownloadFile extends DownloadAction {
             if (split.length > 0 && split[0].equals("repodata")) {
                 split[0] = child.getLabel();
             }
-            diskPath = ConfigDefaults.get().getRepomdCacheMountPoint() +
-                    File.separator + ConfigDefaults.REPOMD_PATH_PREFIX +
-                    File.separator + StringUtils.join(split, File.separator);
+            diskPath = resolveInside(repomdBase(), StringUtils.join(split, '/'));
         }
 
         return diskPath;
