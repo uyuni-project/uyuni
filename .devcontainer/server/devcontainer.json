@@ -7,11 +7,13 @@
   "workspaceFolder": "/workspaces/uyuni",
 
   "containerEnv": {
-    "DB_HOST": "db"
+    "DB_HOST": "db",
+    // false keeps the stable release, without the code of the checkout
+    "UYUNI_SERVER_DEPLOY": "${localEnv:UYUNI_SERVER_DEPLOY}"
   },
 
-  // Installs the stable server and prepares the build dependencies, once:
-  // uyuni-server-setup can be run again by hand
+  // Prepares the build dependencies, installs the stable server and deploys
+  // the checkout on it, once: uyuni-server-setup can be run again by hand
   "postCreateCommand": "/usr/local/bin/uyuni-server-setup all ${containerWorkspaceFolder}",
 
   "forwardPorts": [443, "db:5432", 8001, 8002, 8003],
