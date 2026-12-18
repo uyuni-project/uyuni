@@ -54,7 +54,9 @@ ENV NPM_CONFIG_PREFIX="/usr/local/share/npm-global" \
 
 USER root
 
+# Without gpg, VS Code does not forward the GPG agent of the host
 RUN zypper -n install --no-recommends bind-utils dnsmasq iproute2 ipset iptables jq && \
+    if rpm -q gpg2 >/dev/null; then rpm --erase --nodeps gpg2; fi && \
     zypper -n clean -a
 
 # Installed as root, so that dev cannot change them
@@ -98,6 +100,10 @@ RUN mkdir --parents /etc/claude-code /etc/opencode /etc/codex && \
 COPY --chmod=0500 "sandbox/sandbox-start" "/usr/local/sbin/sandbox-start"
 COPY --chmod=0500 "sandbox/init-firewall.sh" "/usr/local/sbin/init-firewall"
 COPY --chmod=0444 "sandbox/allowlist" "/usr/local/share/sandbox/allowlist"
+# The checks of every start. dev cannot change them or the firewall: it has no
+# sudo, and no-new-privileges (devcontainer.json) keeps it from root.
+COPY --chmod=0555 "sandbox/access.sh" "/usr/local/bin/access.sh"
+COPY --chmod=0444 "sandbox/trufflehog-exclude" "/usr/local/share/sandbox/trufflehog-exclude"
 # COPY --chmod also sets the mode of the directory it creates
 RUN chmod 0755 /usr/local/share/sandbox
 

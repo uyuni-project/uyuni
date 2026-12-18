@@ -7,12 +7,20 @@
 # The command of the sandbox container, run as root when it starts: sets up the
 # firewall with the policy of the container configuration, and runs the DNS
 # resolver of the agents.
+#
+# It also keeps removing the SSH agent sockets that VS Code forwards.
+# dev cannot do any of it: it has no sudo, and no-new-privileges blocks the
+# other ways to root.
 
 # Only system directories: dev cannot put a program in front of these
 export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 rm --recursive --force /run/sandbox
 mkdir --mode=0755 /run/sandbox
+
+# The ready marker holds the start time of PID 1, so that access.sh does not
+# take the marker of a previous start for this one
+start_time() { sed 's/.*) //' /proc/1/stat | cut -d' ' -f20; }
 
 dnsmasq_pid=
 run_dnsmasq() {
@@ -23,6 +31,7 @@ run_dnsmasq() {
 
 if /usr/local/sbin/init-firewall; then
     run_dnsmasq
+    start_time > /run/sandbox/ready
 else
     # Stop the container: nothing may run without the firewall
     echo "The firewall could not be set up, see the messages above" >&2
@@ -31,6 +40,9 @@ fi
 
 trap 'exit 0' TERM INT
 while true; do
+    # VS Code forwards the SSH agent of the host into every container, and has
+    # no setting to stop it: with the agent, the agents could log in as you
+    rm --force /tmp/vscode-ssh-auth-*.sock
     if [ -n "$dnsmasq_pid" ] && ! kill -0 "$dnsmasq_pid" 2>/dev/null; then
         echo "dnsmasq stopped, starting it again"
         run_dnsmasq
