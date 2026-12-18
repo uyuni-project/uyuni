@@ -30,7 +30,7 @@ type State = {
   groups: { groupless: any[] };
   activeFormulas: any[];
   acviteSelectedFormulas: any[];
-  showDescription: boolean;
+  showDescription: boolean | string;
   messages: MessageType[];
   errors: MessageType[];
 };
@@ -71,17 +71,28 @@ class FormulaSelection extends Component<Props, State> {
     });
   };
 
+  withUpdatedFormulas = (
+    prevState: Readonly<State>,
+    isSelected: (name: string, formula: any) => boolean
+  ): Pick<State, "formulas" | "groups"> => {
+    const formulas: Record<string, any> = {};
+    for (const [name, formula] of Object.entries(prevState.formulas)) {
+      formulas[name] = { ...formula, selected: isSelected(name, formula) };
+    }
+    const groups = { groupless: [] as any[] } as State["groups"];
+    for (const [groupName, groupFormulas] of Object.entries(prevState.groups)) {
+      groups[groupName] = groupFormulas.map((formula) => formulas[formula.name]);
+    }
+    return { formulas, groups };
+  };
+
   saveRequest = () => {
     const selectedFormulas: unknown[] = [];
     jQuery.each(this.state.formulas, function (name, formula) {
       if (formula.selected) selectedFormulas.push(name);
     });
 
-    /**
-     * TODO: This is a bug and is probably not what was intended
-     * Do not assign to state fields directly, use `setState()` instead
-     */
-    (this.state as any).activeFormulas = selectedFormulas;
+    this.setState({ activeFormulas: selectedFormulas });
     return this.props.saveRequest(this, selectedFormulas).then(() => {
       this.init();
       window.scrollTo(0, 0);
@@ -89,18 +100,14 @@ class FormulaSelection extends Component<Props, State> {
   };
 
   resetChanges = () => {
-    const selectedFormulas = this.state.activeSelectedFormulas;
-    jQuery.each(this.state.formulas, function (name, formula) {
-      formula.selected = selectedFormulas.indexOf(name) >= 0;
+    this.setState((prevState) => {
+      const selectedFormulas = prevState.activeSelectedFormulas ?? [];
+      return this.withUpdatedFormulas(prevState, (name) => selectedFormulas.indexOf(name) >= 0);
     });
-    this.forceUpdate();
   };
 
   removeAllFormulas = () => {
-    jQuery.each(this.state.formulas, function (name, formula) {
-      formula.selected = false;
-    });
-    this.forceUpdate();
+    this.setState((prevState) => this.withUpdatedFormulas(prevState, () => false));
   };
 
   getGroupItemState = (group) => {
@@ -209,42 +216,36 @@ class FormulaSelection extends Component<Props, State> {
 
   onListItemClick = (e) => {
     e.preventDefault();
-    const formula =
-      this.state.formulas[DEPRECATED_unsafeEquals(e.target.href, undefined) ? e.target.parentElement.id : e.target.id];
+    const formulaId =
+      e.currentTarget?.id ||
+      (DEPRECATED_unsafeEquals(e.target.href, undefined) ? e.target.parentElement.id : e.target.id);
+    const formula = this.state.formulas[formulaId];
 
     if (e.target.id.startsWith("info_button_")) {
-      /**
-       * TODO: This is a bug and is probably not what was intended
-       * Do not assign to state fields directly, use `setState()` instead
-       */
-      (this.state as any).showDescription = this.state.showDescription === formula.name ? false : formula.name;
+      this.setState((prevState) => ({
+        showDescription: prevState.showDescription === formula.name ? false : formula.name,
+      }));
     } else {
-      formula.selected = !formula.selected;
+      this.setState((prevState) =>
+        this.withUpdatedFormulas(prevState, (name, item) => (name === formula.name ? !item.selected : item.selected))
+      );
     }
-    this.forceUpdate();
   };
 
   onGroupItemClick = (e) => {
     e.preventDefault();
 
-    let group = e.target;
-    while (!group.id.startsWith("group_")) group = group.parentElement;
-    group = this.state.groups[group.id.slice(6)];
-    const state = this.getGroupItemState(group);
-    switch (state) {
-      case 0:
-      case 2:
-        group.forEach(function (formula) {
-          formula.selected = true;
-        });
-        break;
-      case 1:
-        group.forEach(function (formula) {
-          formula.selected = false;
-        });
-        break;
-    }
-    this.forceUpdate();
+    let groupEl = e.target;
+    while (!groupEl.id.startsWith("group_")) groupEl = groupEl.parentElement;
+    const groupName = groupEl.id.slice(6);
+    this.setState((prevState) => {
+      const group = prevState.groups[groupName];
+      const state = this.getGroupItemState(group);
+      const nextSelected = state !== 1;
+      return this.withUpdatedFormulas(prevState, (_name, item) =>
+        group.some((groupFormula) => groupFormula.name === item.name) ? nextSelected : item.selected
+      );
+    });
   };
 
   componentDidUpdate(prevProps, prevState) {
