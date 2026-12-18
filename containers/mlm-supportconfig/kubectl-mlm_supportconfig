@@ -232,11 +232,13 @@ collect_rancher_on_node() {
     dst="${WORK}/nodes/$(basename "$debug_pod_tarball")"
     if kubectl cp -n "$NS" "${debug_pod}:${debug_pod_tarball}" "$dst" 2>/dev/null; then
         kubectl exec -n "$NS" "$debug_pod" -- rm -f "$debug_pod_tarball" >/dev/null 2>&1 || true
-        pushd $(dirname $dst)
-        tar xf $dst
-        rm -f $dst
-        popd
-        record "$label" "OK ($(basename "${dst%%.tar.gz}"))"
+        if tar -xf "$dst" -C "$(dirname "$dst")"; then
+            rm -f "$dst"
+            record "$label" "OK ($(basename "${dst%%.tar.gz}"))"
+        else
+            warn "failed to extract ${dst}"
+            record "$label" "PARTIAL (extract failed)"
+        fi
     else
         warn "kubectl cp from ${debug_pod} failed"
         record "$label" "PARTIAL (copy failed)"
@@ -391,10 +393,10 @@ collect_namespace_objects() {
         record "namespace-objects:core" "SKIPPED (no read permission)"
     fi
     
-    if kubectl get secrets -n "$NS" > "${WORK}/namespace/secrets.yaml" 2>/dev/null; then
+    if kubectl get secrets -n "$NS" > "${WORK}/namespace/secrets.txt" 2>/dev/null; then
         record "namespace-objects:secrets" "OK"
     else
-        rm -f "${WORK}/namespace/secrets.yaml"
+        rm -f "${WORK}/namespace/secrets.txt"
         record "namespace-secrets:core" "SKIPPED (no read permission)"
     fi
 
@@ -455,26 +457,35 @@ collect_cluster_baseline() {
     fi
 }
 
+collect_top_metric() {
+    local key="$1" out_file="$2" empty_msg="$3"
+    shift 3
+    local err
+
+    if kubectl "$@" > "$out_file" 2>"${WORK}/metrics/stderr"; then
+        rm -f "${WORK}/metrics/stderr"
+        if [[ -s "$out_file" ]]; then
+            record "$key" "OK"
+        else
+            rm -f "$out_file"
+            record "$key" "NONE (${empty_msg})"
+        fi
+    else
+        err=$(tr '\n' ' ' < "${WORK}/metrics/stderr" | sed -e 's/^ *//' -e 's/ *$//')
+        rm -f "$out_file" "${WORK}/metrics/stderr"
+        record "$key" "SKIPPED (${err:-kubectl top failed})"
+    fi
+}
+
 collect_metrics_snapshot() {
     mkdir -p "${WORK}/metrics"
 
     # --containers gives the per-container breakdown, useful for
     # multi-container pods (uyuni-proxy etc.).
-    if kubectl top pod -n "$NS" --containers > "${WORK}/metrics/top-pod.txt" 2>/dev/null \
-            && [[ -s "${WORK}/metrics/top-pod.txt" ]]; then
-        record "metrics:top-pod" "OK"
-    else
-        rm -f "${WORK}/metrics/top-pod.txt"
-        record "metrics:top-pod" "SKIPPED (metrics-server unavailable)"
-    fi
-
-    if kubectl top node > "${WORK}/metrics/top-node.txt" 2>/dev/null \
-            && [[ -s "${WORK}/metrics/top-node.txt" ]]; then
-        record "metrics:top-node" "OK"
-    else
-        rm -f "${WORK}/metrics/top-node.txt"
-        record "metrics:top-node" "SKIPPED (metrics-server unavailable)"
-    fi
+    collect_top_metric "metrics:top-pod" "${WORK}/metrics/top-pod.txt" "no pod metrics" \
+        top pod -n "$NS" --containers
+    collect_top_metric "metrics:top-node" "${WORK}/metrics/top-node.txt" "no node metrics" \
+        top node
 }
 
 # Helm release state for everything installed in the target namespace.
