@@ -34,6 +34,7 @@ import org.quartz.SchedulerException;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 /**
  * TaskoFactory
@@ -552,6 +553,26 @@ public class TaskoFactory extends HibernateFactory {
                 .setParameter("status3", TaskoRun.STATUS_INTERRUPTED)
                 // Execute the query and return the result (or null if no result is found)
                 .uniqueResult();
+    }
+
+    /**
+     * Returns the most recently started run of the schedules with the given job label
+     * @param jobLabel the schedule job label
+     * @return the latest run, if any
+     */
+    public static Optional<TaskoRun> lookupLatestRunByScheduleLabel(String jobLabel) {
+        return getSession()
+                .createQuery("""
+                        FROM com.redhat.rhn.taskomatic.domain.TaskoRun
+                        WHERE scheduleId IN (
+                            SELECT id
+                            FROM com.redhat.rhn.taskomatic.domain.TaskoSchedule
+                            WHERE jobLabel = :job_label
+                        )
+                        ORDER BY startTime DESC, id DESC""", TaskoRun.class)
+                .setParameter("job_label", jobLabel)
+                .setMaxResults(1)
+                .uniqueResultOptional();
     }
 
     /**
