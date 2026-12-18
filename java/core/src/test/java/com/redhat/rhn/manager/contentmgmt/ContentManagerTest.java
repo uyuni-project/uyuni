@@ -2069,17 +2069,18 @@ public class ContentManagerTest extends BaseTestCaseWithUser {
         contentManager.attachFilter("cplabel", allowPatch.getId(), user);
         contentManager.attachFilter("cplabel", denyPatch.getId(), user);
 
-        // The shared package is excluded by the default behavior
-        contentManager.buildProject("cplabel", empty(), false, user);
-        TestUtils.flushAndClearSession();
-
-        Config.get().setBoolean("java.clm_allow_patch_restores_packages", "true");
+        // The shared package is excluded when the option is disabled
+        Config.get().setBoolean("java.clm_allow_patch_restores_packages", "false");
         try {
+            contentManager.buildProject("cplabel", empty(), false, user);
+            TestUtils.flushAndClearSession();
+
+            Config.get().setBoolean("java.clm_allow_patch_restores_packages", "true");
             contentManager.diffProject(TestUtils.reload(ContentProjectFactory.lookupProjectByLabelAndOrg(
                     "cplabel", user.getOrg()).get()));
         }
         finally {
-            Config.get().setBoolean("java.clm_allow_patch_restores_packages", "false");
+            Config.get().remove("java.clm_allow_patch_restores_packages");
         }
 
         DiffAction sharedAction = ContentManager.listEnvironmentDifference(user, "cplabel", "dev").stream()

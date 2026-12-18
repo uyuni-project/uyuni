@@ -921,7 +921,7 @@ public class ConfigDefaults {
      * packages are excluded by package filters
      */
     public boolean isClmAllowPatchRestoresPackages() {
-        return Config.get().getBoolean(CLM_ALLOW_PATCH_RESTORES_PACKAGES, false);
+        return Config.get().getBoolean(CLM_ALLOW_PATCH_RESTORES_PACKAGES, true);
     }
 
     /**

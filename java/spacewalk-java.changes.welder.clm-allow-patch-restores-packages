@@ -1,3 +1,2 @@
-- Add an option to let CLM Allow Patch filters restore the
-  packages of allowed patches excluded by package filters
-  (bsc#1290102)
+- CLM Allow Patch filters now restore the packages of the allowed
+  patches that package filters excluded (bsc#1290102)
