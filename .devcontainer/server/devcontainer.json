@@ -1,0 +1,84 @@
+{
+  // For people, not for AI agents: privileged, with systemd and podman to
+  // run the stable Uyuni server, and the test database next to it
+  "name": "Uyuni Dev Server (no agents)",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "uyuni-dev",
+  "workspaceFolder": "/workspaces/uyuni",
+
+  "containerEnv": {
+    "DB_HOST": "db",
+    // false keeps the stable release, without the code of the checkout
+    "UYUNI_SERVER_DEPLOY": "${localEnv:UYUNI_SERVER_DEPLOY}"
+  },
+
+  // Prepares the build dependencies, installs the stable server and deploys
+  // the checkout on it, once: uyuni-server-setup can be run again by hand
+  "postCreateCommand": "/usr/local/bin/uyuni-server-setup all ${containerWorkspaceFolder}",
+
+  "forwardPorts": [443, "db:5432", 8001, 8002, 8003],
+
+  "portsAttributes": {
+    "443": {
+      "label": "Uyuni web UI",
+      "onAutoForward": "notify",
+      "protocol": "https"
+    },
+    "5432": {
+      "label": "Test database",
+      "onAutoForward": "notify"
+    },
+    "8001": {
+      "label": "Debug Taskomatic",
+      "onAutoForward": "notify"
+    },
+    "8002": {
+      "label": "Debug Search Server",
+      "onAutoForward": "notify"
+    },
+    "8003": {
+      "label": "Debug Tomcat",
+      "onAutoForward": "notify"
+    }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "shengchen.vscode-checkstyle",
+        "samuel-weinhardt.vscode-jsp-lang",
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.black-formatter",
+        "ms-python.pylint",
+        "bscan.perlnavigator",
+        "timonwong.shellcheck",
+        "ms-ossdata.vscode-pgsql",
+        "redhat.vscode-yaml",
+        "redhat.vscode-xml",
+        "korekontrol.saltstack",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "sonarsource.sonarlint-vscode",
+        "ian-h-chamberlain.rpm-specfile",
+        "lslezak.rpm-changes",
+        "coolbear.systemd-unit-file",
+        "mrorz.language-gettext",
+        "DavidAnson.vscode-markdownlint",
+        "CucumberOpen.cucumber-official",
+        "shopify.ruby-lsp",
+        "ms-azuretools.vscode-containers"
+      ],
+      "settings": {
+        // Black and Pylint of the image, as python/linting/lint.sh -l runs them
+        "python.defaultInterpreterPath": "/usr/bin/python3",
+        "black-formatter.importStrategy": "fromEnvironment",
+        "pylint.importStrategy": "fromEnvironment"
+      }
+    }
+  },
+
+  "remoteUser": "node",
+  "overrideCommand": false
+}

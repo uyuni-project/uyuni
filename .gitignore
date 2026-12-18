@@ -122,3 +122,6 @@ schema/reportdb/postgres/views/common/
 
 # Local agent instructions
 AGENTS_CUSTOM.md
+
+# Git worktrees created in the sandbox devcontainer
+/.worktrees/

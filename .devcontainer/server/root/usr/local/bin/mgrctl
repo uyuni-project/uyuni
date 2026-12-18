@@ -1,0 +1,10 @@
+#!/bin/sh
+
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# The server runs in the podman of root: let node use mgrctl, as
+# java/scripts/maven/deploy.sh --mode container and the deploy-to-server
+# skill do.
+exec sudo /usr/bin/mgrctl "$@"

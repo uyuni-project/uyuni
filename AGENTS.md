@@ -19,7 +19,8 @@ This is a large, long-lived Uyuni/Spacewalk monorepo. Treat code, manifests,
 build files, and CI workflows in the target branch as authoritative.
 
 Step-by-step procedures for recurring tasks (frontend checks, Java tests,
-Checkstyle, Python lint, writing changelogs, REUSE licensing) are skills in
+Checkstyle, Python lint, writing changelogs, REUSE licensing, deploying to a
+server) are skills in
 `.agents/skills/<name>/SKILL.md`. If your tool does not load skills
 automatically, read the matching file before doing that task.
 
@@ -89,6 +90,9 @@ changed. Do not assume that conventions are uniform across subsystems.
 
 - Whether to prepare commits is up to the user. Create commits or provide
   commit commands only when the user asks for them.
+- When git cannot write the repository (the sandbox devcontainer mounts it
+  read-only), do not work around it: hand over the commits (files and
+  messages) for the user to run on the host.
 - Keep each commit to one logical change. Put formatting-only changes (for
   example Black reformatting of untouched code) in their own commit before
   the functional change.

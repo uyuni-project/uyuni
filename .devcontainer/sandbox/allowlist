@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Domains the agents reach by default (SANDBOX_ALLOW_INTERNET=false), with
+# their subdomains; SANDBOX_ALLOW_DOMAINS adds more without a rebuild. The
+# Bedrock endpoints of SANDBOX_AWS_REGION are added when the image is built,
+# and the AWS sign-in endpoints of the Bedrock profile when the container is
+# created (prepare-host.sh).
+# Each domain is also a way out for data: add only what the work needs.
+
+# Maven Central and the openSUSE repository metadata of obs-to-maven. The RPMs
+# themselves come from the mirror download.opensuse.org picks: add it to
+# SANDBOX_ALLOW_DOMAINS, or start once with SANDBOX_ALLOW_INTERNET=true
+maven.org
+repo.maven.apache.org
+download.opensuse.org
+downloadcontent.opensuse.org
+
+# npm, PyPI and RubyGems
+registry.npmjs.org
+pypi.org
+files.pythonhosted.org
+rubygems.org
+
+# GitHub: public pull requests, releases and clones, without credentials
+github.com
+githubusercontent.com
+
+# VS Code, which installs the extensions in the container
+marketplace.visualstudio.com
+gallery.vsassets.io
+gallerycdn.vsassets.io
+vscode.blob.core.windows.net
+update.code.visualstudio.com
+vscode.download.prss.microsoft.com
+vscode-cdn.net
+
+# SonarQube for IDE, connected to SonarQube Cloud
+sonarcloud.io
+binaries.sonarsource.com
+
+# Weblate, for the translations skill
+l10n.opensuse.org
+
+# The model catalog of opencode, and the Uyuni website (Storybook)
+models.dev
+uyuni-project.org
