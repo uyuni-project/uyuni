@@ -34,6 +34,6 @@ INSERT INTO suseImageFileType (extension, filetype, comment, enabled) VALUES
         ('.kernel', 'kernel', 'PXE boot kernel', TRUE),
         ('.initrd', 'initrd', 'PXE boot initial ramdisk', TRUE),
         ('.spdx.json', 'sbom', 'SPDX Software Bill of Materials (SBOM)', TRUE)
-ON CONFLICT (extension) WHERE org_id IS NULL DO NOTHING;
+ON CONFLICT (extension) WHERE store_id IS NULL DO NOTHING;
 
 commit;

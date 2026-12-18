@@ -16,7 +16,7 @@
  */
 package com.redhat.rhn.domain.image;
 
-import com.redhat.rhn.domain.org.Org;
+import java.util.Set;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -27,20 +27,25 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 /**
- * File extension of a KIWI build artefact which is allowed to be collected. Entries without organization are
- * the defaults of the instance, an entry of an organization overrides the default for the same extension.
- * The filetype classifies the artefact the extension identifies.
+ * File extension of a KIWI build artefact which is allowed to be collected. Entries without an image store are
+ * the read-only templates used to seed the file types of an OS image store. The filetype classifies the
+ * artefact the extension identifies.
  */
 @Entity
 @Table(name = "suseImageFileType")
 public class ImageFileType {
 
+    /**
+     * The filetypes a file type entry may classify an artefact as.
+     */
+    public static final Set<String> FILETYPES = Set.of("image", "kernel", "initrd", "sbom");
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @ManyToOne
-    @JoinColumn(name = "org_id")
-    private Org org;
+    @JoinColumn(name = "store_id")
+    private ImageStore store;
     private String extension;
     private String filetype = "image";
     private String comment;
@@ -54,17 +59,17 @@ public class ImageFileType {
     }
 
     /**
-     * @return the organization this entry applies to, null for the default of the whole instance
+     * @return the image store this entry applies to, null for a template row
      */
-    public Org getOrg() {
-        return org;
+    public ImageStore getStore() {
+        return store;
     }
 
     /**
-     * @param orgIn the organization this entry applies to, null for the default of the whole instance
+     * @param storeIn the image store this entry applies to, null for a template row
      */
-    public void setOrg(Org orgIn) {
-        org = orgIn;
+    public void setStore(ImageStore storeIn) {
+        store = storeIn;
     }
 
     /**

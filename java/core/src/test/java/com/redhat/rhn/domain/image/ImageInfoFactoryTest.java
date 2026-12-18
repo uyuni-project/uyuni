@@ -551,7 +551,8 @@ public class ImageInfoFactoryTest extends BaseTestCaseWithUser {
             will(returnValue(Optional.of(true)));
         }});
 
-        ImageStore store = ImageStoreFactory.lookupBylabelAndOrg("SUSE Manager OS Image Store", user.getOrg()).get();
+        ImageStore store = ImageStoreFactory.lookupBylabelAndOrg(ImageStoreFactory.DEFAULT_OS_IMAGE_STORE_LABEL,
+                user.getOrg()).get();
 
         ImageInfo image = createImageInfo("test", "1.0.0", store, user);
         String category = "Image" + image.getId();
@@ -592,7 +593,8 @@ public class ImageInfoFactoryTest extends BaseTestCaseWithUser {
             will(returnValue(Optional.of(true)));
         }});
         Org org = user.getOrg();
-        ImageStore store = ImageStoreFactory.lookupBylabelAndOrg("SUSE Manager OS Image Store", org).get();
+        ImageStore store = ImageStoreFactory.lookupBylabelAndOrg(
+                ImageStoreFactory.DEFAULT_OS_IMAGE_STORE_LABEL, org).get();
 
         // Add extra org pillar so at the end we do not check for 0
         org.getPillars().add(new Pillar("testCategory", Collections.singletonMap("key", "value"), org));

@@ -595,12 +595,16 @@ INSERT INTO access.accessGroupNamespace
         'api.image.profile.set_details',
         'api.image.schedule_image_build',
         'api.image.set_pillar',
+        'api.image.store.add_file_type',
         'api.image.store.create',
         'api.image.store.delete',
         'api.image.store.get_details',
+        'api.image.store.list_file_types',
         'api.image.store.list_image_stores',
         'api.image.store.list_image_store_types',
-        'api.image.store.set_details'
+        'api.image.store.remove_file_type',
+        'api.image.store.set_details',
+        'api.image.store.set_file_type_enabled'
     )
     ON CONFLICT DO NOTHING;
 

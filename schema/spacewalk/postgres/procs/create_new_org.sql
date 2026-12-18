@@ -28,6 +28,7 @@ declare
         ug_type                 numeric;
         group_val               numeric;
         new_org_id              numeric;
+        new_os_store_id         numeric;
         org_id_out		numeric;
 begin
 
@@ -253,11 +254,16 @@ begin
         insert into suseImageStore (id, label, uri, store_type_id, org_id)
         values (
             nextval('suse_imgstore_id_seq'),
-            'SUSE Manager OS Image Store',
+            'Default OS Image Store',
             new_org_id || '/',
             (SELECT id FROM suseImageStoreType WHERE label = 'os_image'),
             new_org_id
-        );
+        )
+        RETURNING id INTO new_os_store_id;
+
+        INSERT INTO suseImageFileType (store_id, extension, filetype, comment, enabled)
+        SELECT new_os_store_id, extension, filetype, comment, enabled
+        FROM suseImageFileType WHERE store_id IS NULL;
 
         org_id_out := new_org_id;
 
