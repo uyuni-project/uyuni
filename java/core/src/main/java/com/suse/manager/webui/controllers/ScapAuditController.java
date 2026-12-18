@@ -30,8 +30,6 @@ import static spark.Spark.get;
 import static spark.Spark.halt;
 import static spark.Spark.post;
 
-import com.redhat.rhn.common.db.datasource.ModeFactory;
-import com.redhat.rhn.common.db.datasource.SelectMode;
 import com.redhat.rhn.common.util.FileUtils;
 import com.redhat.rhn.domain.action.Action;
 import com.redhat.rhn.domain.action.ActionBuilder;
@@ -461,12 +459,7 @@ public class ScapAuditController {
      */
     public ModelAndView listScapPoliciesView(Request req, Response res, User user) {
         try {
-            SelectMode m = ModeFactory.getMode("scap_queries", "all_policies_compliance");
-            Map<String, Object> params = new HashMap<>();
-            params.put("user_id", user.getId());
-            params.put("org_id", user.getOrg().getId());
-
-            List<ScapPolicyComplianceSummary> policies = m.execute(params);
+            List<ScapPolicyComplianceSummary> policies = ScapManager.listScapPolicyCompliance(user);
             Map<String, Object> data = new HashMap<>();
             data.put("scapPolicies", GSON.toJson(policies));
 
@@ -783,13 +776,7 @@ public class ScapAuditController {
      */
     public String getPolicyScanHistory(Request req, Response res, User user) {
         Integer policyId = Integer.parseInt(req.params("id"));
-
-        SelectMode m = ModeFactory.getMode("scap_queries", "policy_scan_history");
-        Map<String, Object> params = new HashMap<>();
-        params.put("user_id", user.getId());
-        params.put("policy_id", policyId);
-
-        List<ScapPolicyScanHistory> history = m.execute(params);
+        List<ScapPolicyScanHistory> history = ScapManager.listScapPolicyScanHistory(user, policyId);
         return success(res, ResultJson.success(history), new TypeToken<>() { });
     }
     /**

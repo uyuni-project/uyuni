@@ -22,11 +22,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.domain.action.Action;
 import com.redhat.rhn.domain.action.scap.ScapAction;
+import com.redhat.rhn.domain.audit.ScapContent;
 import com.redhat.rhn.domain.audit.ScapFactory;
+import com.redhat.rhn.domain.audit.ScapPolicy;
 import com.redhat.rhn.domain.audit.XccdfIdent;
 import com.redhat.rhn.domain.audit.XccdfTestResult;
 import com.redhat.rhn.domain.server.MinionServer;
 import com.redhat.rhn.domain.server.MinionServerFactoryTest;
+import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.manager.action.ActionManager;
 import com.redhat.rhn.manager.audit.scap.xml.BenchmarkResume;
 import com.redhat.rhn.manager.audit.scap.xml.TestResultRuleResult;
@@ -34,6 +37,10 @@ import com.redhat.rhn.manager.system.SystemManager;
 import com.redhat.rhn.taskomatic.TaskomaticApi;
 import com.redhat.rhn.testing.JMockBaseTestCaseWithUser;
 import com.redhat.rhn.testing.TestUtils;
+import com.redhat.rhn.testing.UserTestUtils;
+
+import com.suse.manager.webui.utils.gson.ScapPolicyComplianceSummary;
+import com.suse.manager.webui.utils.gson.ScapPolicyScanHistory;
 
 import org.jmock.Expectations;
 import org.jmock.imposters.ByteBuddyClassImposteriser;
@@ -444,6 +451,86 @@ public class ScapManagerTest extends JMockBaseTestCaseWithUser {
         assertTrue(fix1.isPresent());
         //assertTrue(result.);
     }
+
+    @Test
+    public void testListScapPolicyComplianceWhenScanHasFailedRulesExpectSystemNotCompliant() throws Exception {
+        ScapPolicy policy = createTestScapPolicy(user);
+        scanWithPolicy(MinionServerFactoryTest.createTestMinionServer(user), policy);
+
+        List<ScapPolicyComplianceSummary> summaries = ScapManager.listScapPolicyCompliance(user);
+
+        assertEquals(1, summaries.size());
+        ScapPolicyComplianceSummary summary = summaries.get(0);
+        assertEquals(policy.getId(), summary.getId());
+        assertEquals(1L, summary.getTotalSystems());
+        assertEquals(0L, summary.getCompliantSystems());
+        assertEquals(0.0, summary.getCompliancePercentage());
+    }
+
+    @Test
+    public void testListScapPolicyComplianceWhenPolicyInOtherOrgExpectNotListed() {
+        createTestScapPolicy(UserTestUtils.createUser("otherOrgUser", "otherOrg"));
+
+        assertTrue(ScapManager.listScapPolicyCompliance(user).isEmpty());
+    }
+
+    @Test
+    public void testListScapPolicyScanHistoryWhenPolicyScannedExpectScanListed() throws Exception {
+        MinionServer minion = MinionServerFactoryTest.createTestMinionServer(user);
+        ScapPolicy policy = createTestScapPolicy(user);
+        XccdfTestResult result = scanWithPolicy(minion, policy);
+
+        List<ScapPolicyScanHistory> history = ScapManager.listScapPolicyScanHistory(user, policy.getId());
+
+        assertEquals(1, history.size());
+        assertEquals(result.getId(), history.get(0).getXid());
+        assertEquals(minion.getId(), history.get(0).getSid());
+        assertEquals(16L, history.get(0).getFail());
+    }
+
+    @Test
+    public void testListScapPolicyScanHistoryWhenUserCannotSeeSystemExpectEmpty() throws Exception {
+        ScapPolicy policy = createTestScapPolicy(user);
+        scanWithPolicy(MinionServerFactoryTest.createTestMinionServer(user), policy);
+        User otherOrgUser = UserTestUtils.createUser("otherOrgUser", "otherOrg");
+
+        assertTrue(ScapManager.listScapPolicyScanHistory(otherOrgUser, policy.getId()).isEmpty());
+    }
+
+    private ScapPolicy createTestScapPolicy(User owner) {
+        ScapContent content = new ScapContent();
+        content.setName(TestUtils.randomString());
+        content.setDataStreamFileName("sles-15-ds.xml");
+        content.setXccdfFileName("sles-15-xccdf.xml");
+        ScapFactory.saveScapContent(content);
+
+        ScapPolicy policy = new ScapPolicy();
+        policy.setPolicyName(TestUtils.randomString());
+        policy.setScapContent(content);
+        policy.setXccdfProfileId("Default");
+        policy.setOrg(owner.getOrg());
+        ScapFactory.saveScapPolicy(policy);
+        return policy;
+    }
+
+    private XccdfTestResult scanWithPolicy(MinionServer minion, ScapPolicy policy) throws Exception {
+        SystemManager.giveCapability(minion.getId(), SystemManager.CAP_SCAP, 1L);
+        TaskomaticApi taskomaticMock = mock(TaskomaticApi.class);
+        ActionManager.setTaskomaticApi(taskomaticMock);
+        context().checking(new Expectations() { {
+            allowing(taskomaticMock).scheduleActionExecution(with(any(Action.class)));
+        } });
+
+        ScapAction action = ActionManager.scheduleXccdfEval(user, Set.of(minion.getId()),
+                "/usr/share/openscap/scap-yast2sec-xccdf.xml", "--profile Default", null, new Date(),
+                policy.getId(), null, null, false);
+
+        File resumeXsl = new File(TestUtils.findTestData(
+                "/com/redhat/rhn/manager/audit/openscap/minionsles12sp1.test.local/xccdf-resume.xslt.in")
+                .getPath());
+        InputStream resultsIn = TestUtils.findTestData(
+                "/com/redhat/rhn/manager/audit/openscap/minionsles12sp1.test.local/results.xml")
+                .openStream();
+        return ScapManager.xccdfEval(minion, action, 2, "", resultsIn, resumeXsl);
+    }
 }
-
-
