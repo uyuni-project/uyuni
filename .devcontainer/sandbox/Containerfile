@@ -16,7 +16,7 @@ RUN zypper -n addrepo "https://download.opensuse.org/repositories/systemsmanagem
         java-17-openjdk-devel maven obs-to-maven ant ant-junit ant-junit5 apache-ivy servletapi5 \
         nodejs22 npm22 \
         python3 python3-pip python3-PyYAML python3-setuptools python313-black python313-pylint python313-pytest python313-uv \
-        libsolv-tools python3-libmodulemd python313-configobj python313-defusedxml python313-gobject python313-M2Crypto python313-pycurl python313-pyOpenSSL python313-python-dateutil python313-python-debian python313-requests python313-rpm python313-solv python313-urlgrabber \
+        libsolv-tools python3-libmodulemd python313-configobj python313-defusedxml python313-gobject python313-Jinja2 python313-M2Crypto python313-pycurl python313-pyOpenSSL python313-python-dateutil python313-python-debian python313-requests python313-rpm python313-solv python313-urlgrabber \
         postgresql rpmlint ruby ruby-devel ShellCheck && \
     zypper -n install --no-recommends glibc-i18ndata && \
     localedef -i ja_JP -f EUC-JP ja_JP && \
