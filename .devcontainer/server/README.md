@@ -134,3 +134,5 @@ the configuration "Uyuni Dev Server (no agents)".
 - GitHub stops a codespace after 30 minutes without input or output in a
   terminal: run long tests in a terminal, or raise the idle timeout in your
   settings (up to 4 hours).
+- GitHub signs your commits if you enable "GPG verification" for the repository
+  in your [Codespaces settings](https://github.com/settings/codespaces).
