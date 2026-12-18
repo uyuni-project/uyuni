@@ -98,6 +98,11 @@ builds and deploys the backend in the same way.
 `deploy.sh` does not cover the other parts, such as the Python backend, the
 other Salt files, spacecmd and the reports: copy them by hand.
 
+The `deploy-to-server` skill, a file of the repository
+([`.agents/skills/deploy-to-server/SKILL.md`](../../.agents/skills/deploy-to-server/SKILL.md)),
+gives for each part the copy command, what to restart and the check that
+every file arrived. In the sandbox, an agent prepares these commands for you.
+
 The deploy does not migrate the database: the server keeps the schema of the
 stable release. Code that needs a newer schema does not start, and the health
 check of the server then puts the stable release back (see

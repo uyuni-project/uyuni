@@ -5,5 +5,5 @@
 # SPDX-License-Identifier: Apache-2.0
 
 # The server runs in the podman of root: dev uses mgrctl through sudo, as
-# deploy.sh --mode container does.
+# deploy.sh --mode container and the deploy-to-server skill do.
 exec sudo /usr/bin/mgrctl "$@"

@@ -63,6 +63,7 @@ printf "\n"
 printf "${YELLOW}🚀 Deploy the checkout on the server:${RESET}\n"
 printf "   * Java, frontend, Salt: ${PINK}java/scripts/maven/deploy.sh all --mode container -R -r${RESET}\n"
 printf "     (or backend, frontend, salt; -R builds first, -r restarts Tomcat and Taskomatic)\n"
+printf "   * Other parts:        the deploy-to-server skill (.agents/skills/deploy-to-server)\n"
 printf "\n"
 
 printf "${YELLOW}🗄️  Unit Test Database (Postgres):${RESET}\n"
