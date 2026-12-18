@@ -15541,6 +15541,12 @@ centrally-managed configuration channel, {2}; below is a list of systems you may
           <context context-type="sourcefile">/rhn/configuration/file/FileDetails.do</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="filedetails.jsp.unsavedchanges" xml:space="preserve">
+        <source>You have unsaved changes.</source>
+        <context-group name="ctx">
+          <context context-type="sourcefile">/rhn/configuration/file/FileDetails.do</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="filedetails.header.jspf.download_latest" xml:space="preserve">
         <source>Download Latest revision</source>
         <context-group name="ctx">
