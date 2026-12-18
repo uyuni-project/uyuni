@@ -4,84 +4,134 @@ SPDX-FileCopyrightText: 2026 SUSE LLC
 SPDX-License-Identifier: Apache-2.0
 -->
 
-# Integrated Uyuni Dev Container Environment
+# The Uyuni server devcontainer
 
-This repository contains a fully containerized development environment for Uyuni. It utilizes **VS Code DevContainers** and **Docker Compose** to provide a seamless, reproducible workflow that integrates Java development, unit testing, and full system deployment in a single workspace.
+For people, not for AI agents: a privileged devcontainer with systemd as PID 1
+and podman. At its first start it installs the latest stable Uyuni server and
+deploys the code of your checkout on it. The Java test database runs next to
+it. It is built from the `toolchain` stage of
+[`sandbox/Containerfile`](../sandbox/Containerfile), so it has the same build
+tools as the [sandbox](../sandbox/README.md).
 
-## 🌍 Supported Environments
+Use it when you need a running server. To develop, alone or with AI agents,
+use the sandbox: do not run agents here, the container is privileged and has
+none of the protections of the sandbox. To choose, see
+[the overview](../README.md).
 
-This definition is designed to work identically in two contexts:
+## Prerequisites
 
-### 1. ☁️ GitHub Codespaces (Cloud)
-* **Zero Setup:** Runs entirely in the cloud on Azure/GitHub infrastructure.
-* **Access:**
-    * **Browser:** Edit code and access Web UIs (Uyuni, Reports) via auto-generated `app.github.dev` URLs.
-    * **Desktop:** Connect your local VS Code to the cloud instance for a native experience.
+- Linux, with docker and Docker Compose, or podman with `podman-compose` or
+  its Docker compatibility socket. The container runs privileged.
+- VS Code with the Dev Containers extension, or the devcontainer CLI.
+- What a Uyuni server needs: at least 4 CPU cores and 16 GB of RAM for a test
+  installation ([hardware requirements](https://www.uyuni-project.org/uyuni-docs/en/uyuni/installation-and-upgrade/hardware-requirements.html)),
+  and disk for the images and the data of the server, much more if you
+  synchronize repositories.
+- The ports 443, 80, 4505 and 4506 free on your host.
 
-### 2. 💻 Local Dev Container (Localhost)
-* **Offline Capable:** Runs on your local Docker/Podman engine.
+## Start it
 
----
+In VS Code: "Dev Containers: Reopen in Container", then "Uyuni Dev Server (no
+agents)". Or with the CLI, from the checkout:
 
-## 🏗 Architecture
-
-The environment consists of containers orchestrated to work together:
-
-| Service | Container Name | Description | Status |
-| :--- | :--- | :--- | :--- |
-| **Development** | `uyuni-dev` | **Main Container.** Runs openSUSE Tumbleweed with Systemd (PID 1). Contains Java, Ant, Maven, Python, and the Source Code. | **Auto-Starts** |
-| **Unit Test DB** | `db` | A PostgreSQL instance pre-configured for running Unit Tests (`make test` / `ant test`). | **Auto-Starts** |
-
----
-
-## 🛠 Feature Breakdown
-<img width="884" height="416" alt="motd" src="https://github.com/user-attachments/assets/81223279-e989-45d8-b3b0-585ed9044f1c" />
-
-### 1. Systemd & Podman Support
-The `uyuni-dev` container boots **Systemd as PID 1** and includes **Podman**. This allows you to manage containers and run system services natively inside the development environment.
-
-### 2. Java Development & Unit Tests
-Pre-configured with `ant`, `maven`, and `java-17-openjdk`.
-
-**Common Commands:**
-* **Download Dependencies:** `ant -f java/manager-build.xml ivy`
-* **Compile:** `ant -f java/manager-build.xml compile`
-* **Run Unit Tests:** `ant -f java/manager-build.xml test-report`
-
-### 3. Visual Test Reports 📊
-The environment automatically starts a web server to view HTML test results.
-* **Access:** Go to the **PORTS** tab and click the "Open in Browser" (Globe) icon next to **Port 9000**.
-* **Note:** In Codespaces, this opens a secure `...app.github.dev` URL. Locally, it opens `localhost:9000`.
-
-### 4. Ephemeral Uyuni Server
-<img width="1908" height="999" alt="home" src="https://github.com/user-attachments/assets/7abfe813-478c-4bb3-86c7-d4e2d7375679" />
-
-You can spin up a full ephemeral Uyuni Server instance directly from the terminal.
-
-**Setup:**
 ```bash
-sudo mgradm install podman --config /etc/uyuni-tools/uyuni-tools.yaml
+devcontainer up --workspace-folder . --config .devcontainer/server/devcontainer.json
+devcontainer exec --workspace-folder . --config .devcontainer/server/devcontainer.json bash
 ```
 
-**Accessing the UI:**
+## The container
 
-Go to the **PORTS** tab and click the link for **Port 443**.
-* **Credentials:** `admin` / `admin`
+It uses the image the "pre-built devcontainer" workflow publishes,
+`ghcr.io/uyuni-project/uyuni/devcontainer-server`. To use an image built from
+your checkout instead, build it under that name before you start:
 
----
+```bash
+docker compose -f .devcontainer/server/docker-compose.yml -f .devcontainer/server/docker-compose.build.yml build uyuni-dev
+```
 
-## 📡 Networking & Ports
+The workspace is in `/workspaces/uyuni`. You work as `dev`, with `sudo`
+without password.
 
-### Service Ports
+## The server
 
-| Service | Port | Description |
-| :--- | :--- | :--- |
-| **Web UI** | `443`, `80` | Uyuni Web Interface |
-| **Reports** | `9000` | Test Results |
-| **Database** | `5432` | PostgreSQL |
-| **Unit Test Database** | `54320` | PostgreSQL Unit Test |
-| **Taskomatic** | `8001` | Remote Debug |
-| **Search** | `8002` | Remote Debug |
-| **Tomcat** | `8003` | Remote Debug |
+At the first start, `uyuni-server-setup`:
 
----
+- prepares the Maven and npm dependencies of the checkout;
+- installs the server with `mgradm`;
+- deploys the checkout on it ([Deploy your changes](#deploy-your-changes)).
+
+This takes several minutes. The output is in
+`~/.cache/uyuni-server-setup.log`, and the banner of each terminal says
+whether the server runs. To keep the stable release without your code, start
+VS Code with `UYUNI_SERVER_DEPLOY=false`.
+
+- Web UI: <https://localhost>, user `admin`, password `admin`.
+- After a failure, run the step again: `uyuni-server-setup dependencies`, or
+  `uyuni-server-setup server`, which deploys the checkout again.
+- `mgrctl` works without `sudo`: `mgrctl term` opens a shell in the server,
+  `mgrctl exec -- <command>` runs a command there.
+- `/etc/uyuni-tools/uyuni-tools.yaml` holds the settings of `mgradm`, for
+  development only. For another release: remove the server
+  (`sudo mgradm uninstall --force --purge-volumes`), set `tag` in the file
+  (for example `2026.04`), then run `uyuni-server-setup server`. A rebuild
+  goes back to the latest release.
+
+The server runs in podman, inside the container. Its images and data are in a
+volume (`docker volume ls --filter name=uyuni-server-containers`). When you
+rebuild the container, the server is installed again from the images that the
+volume keeps. To start from nothing, close the container and remove the volume.
+
+## Deploy your changes
+
+The server runs the stable release, with the code of your checkout deployed at
+the first start. To try new changes, deploy them again from the checkout:
+
+```bash
+java/scripts/maven/deploy.sh all --mode container -R -r
+```
+
+`all` deploys Java (Tomcat and Taskomatic), the frontend and the Salt states;
+`backend`, `frontend` and `salt` deploy one of them. `-R` builds first, `-r`
+restarts Tomcat and Taskomatic. `mvn -f java deploy -Ddeploy.mode=container`
+builds and deploys the backend in the same way.
+
+`deploy.sh` does not cover the other parts, such as the Python backend, the
+other Salt files, spacecmd and the reports: copy them by hand.
+
+The deploy does not migrate the database: the server keeps the schema of the
+stable release. Code that needs a newer schema does not start, and the health
+check of the server then puts the stable release back (see
+`schema/spacewalk/upgrade/next`).
+
+## Debugging
+
+Tomcat, Taskomatic and the search server accept a debugger on ports 8003, 8001
+and 8002 (`debug: java: true` in `uyuni-tools.yaml`). In VS Code, copy
+`.vscode/launch.json.template` to `.vscode/launch.json`, set `hostName` to
+`localhost`, and start "Debug Tomcat".
+
+## Ports on the host
+
+| Port | Service |
+| --- | --- |
+| 443, 80 | web UI of the server |
+| 4505, 4506 | Salt, for clients on other machines |
+
+They listen on `localhost` only. For clients on other machines, start VS Code
+with `UYUNI_SERVER_BIND=0.0.0.0`: the server then answers the whole network,
+with the password `admin`. The ports must be free on the host. VS Code
+forwards the web UI, the test database and the debug ports to `localhost`: the
+PORTS tab shows on which port.
+
+## Java tests
+
+The test database is the `db` service, `db:5432` in the container. Write the
+test configuration for it:
+
+```bash
+make -C java -f Makefile.docker configlocal
+sed -i 's/^\(report_\)\?db_host = localhost/\1db_host = db/' java/buildconf/test/rhn.conf
+```
+
+Then follow the Maven steps of the `run-java-tests` skill
+(`.agents/skills/run-java-tests/SKILL.md`).
