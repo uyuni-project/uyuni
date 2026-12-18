@@ -135,11 +135,11 @@ class RPM_Header:
         mtag = None
         if rpm.RPMTAG_MODULARITYLABEL in self.hdr.keys():
             mtag = self.hdr[rpm.RPMTAG_MODULARITYLABEL]
-        elif rpm.RPMTAG_DISTTAG in self.hdr.keys() and self.hdr[
+        elif rpm.RPMTAG_DISTTAG in self.hdr.keys() and self[
             rpm.RPMTAG_DISTTAG
-        ].startswith(b"module("):
+        ].startswith("module("):
             # Strip away 'module(...)' wrap
-            mtag = self.hdr[rpm.RPMTAG_DISTTAG][7:-1]
+            mtag = self[rpm.RPMTAG_DISTTAG][7:-1]
         return mtag
 
     def checksum_type(self):
