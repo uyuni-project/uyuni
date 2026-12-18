@@ -2,15 +2,16 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-/home/node/.cache/
-/home/node/.local/
-/home/node/.npm/
-/home/node/.vscode-server/
-/home/node/.oh-my-zsh/
-/home/node/.zcompdump*
-/home/node/.claude/
-/home/node/.codex/auth.json
-/home/node/.codex/
-/home/node/.opencode/node_modules/zod/src/v4/classic/tests/
-/home/node/.config/opencode/node_modules/zod/src/v4/classic/tests/
-/home/node/.bun/install/cache/
+# Paths the secret scan of access.sh skips, as regular expressions: caches, the
+# data of the agents and of VS Code, packages whose sources contain example
+# credentials, and the Bedrock credentials, mounted on purpose (see README.md)
+^/home/node/\.aws/
+^/home/node/\.cache/
+^/home/node/\.claude/
+^/home/node/\.config/opencode/node_modules/
+^/home/node/\.local/
+^/home/node/\.m2/
+^/home/node/\.npm/
+^/home/node/\.opencode/node_modules/
+^/home/node/\.sonarlint/
+^/home/node/\.vscode-server/

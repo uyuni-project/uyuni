@@ -56,8 +56,10 @@ ENV NPM_CONFIG_PREFIX="/usr/local/share/npm-global" \
 
 USER root
 
+# Without gpg, VS Code does not forward the GPG agent of the host
 RUN zypper -n install --no-recommends bind-utils dnsmasq gh iproute2 ipset iptables jq && \
-    zypper -n clean -a
+    zypper -n clean -a && \
+    if rpm -q gpg2 >/dev/null; then rpm --erase --nodeps gpg2; fi
 
 # Installed as root, so that node cannot change them
 RUN npm install --global \
@@ -121,12 +123,17 @@ RUN mkdir --parents /etc/claude-code /etc/opencode && \
     chmod 0444 /etc/claude-code/managed-settings.json /etc/opencode/opencode.json && \
     rm --recursive /tmp/settings
 
-# The firewall, set up by root when the container starts (sandbox-start)
+# The firewall, set up by root when the container starts (sandbox-start). node
+# has no sudo, and no-new-privileges (devcontainer.json) keeps it from root.
+COPY --chmod=0440 "sandbox/sudoers" "/etc/sudoers"
 COPY --chmod=0500 "sandbox/sandbox-start" "/usr/local/sbin/sandbox-start"
 COPY --chmod=0500 "sandbox/init-firewall.sh" "/usr/local/sbin/init-firewall"
+COPY --chmod=0555 "sandbox/access.sh" "/usr/local/bin/access.sh"
 COPY --chmod=0444 "sandbox/allowlist" "/usr/local/share/sandbox/allowlist"
+COPY --chmod=0444 "sandbox/trufflehog-exclude" "/usr/local/share/sandbox/trufflehog-exclude"
 # COPY --chmod gives its mode to the directory it creates too
-RUN chmod 0755 /usr/local/share/sandbox && \
+RUN visudo --check && \
+    chmod 0755 /usr/local/share/sandbox && \
     printf '%s\n' "bedrock-runtime.${SANDBOX_AWS_REGION}.amazonaws.com" "bedrock.${SANDBOX_AWS_REGION}.amazonaws.com" \
       >> /usr/local/share/sandbox/allowlist
 

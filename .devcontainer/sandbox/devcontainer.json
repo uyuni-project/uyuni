@@ -17,14 +17,19 @@
       "SANDBOX_OLLAMA_MODELS": "${localEnv:SANDBOX_OLLAMA_MODELS}"
     }
   },
-  // Creates the Bedrock and inputs directories for the mounts below
+  // Creates the Bedrock and inputs directories, and links them and the
+  // repository for the mounts below
   "initializeCommand": ["bash", "${localWorkspaceFolder}/.devcontainer/sandbox/prepare-host.sh", "${localWorkspaceFolder}"],
-  // Root keeps only what sandbox-start needs: NET_ADMIN and NET_RAW for the firewall
+  // Root keeps only what sandbox-start needs (NET_ADMIN and NET_RAW for the
+  // firewall, FOWNER to remove the SSH agent sockets of VS Code);
+  // no-new-privileges keeps node from ever getting root, sudo included
   "runArgs": [
     "--add-host=host.containers.internal:host-gateway",
     "--cap-drop=ALL",
     "--cap-add=NET_ADMIN",
     "--cap-add=NET_RAW",
+    "--cap-add=FOWNER",
+    "--security-opt=no-new-privileges",
     "--pids-limit=8192"
   ],
   // The command of the image (sandbox-start) sets up the firewall as root
@@ -38,7 +43,21 @@
     "SANDBOX_ALLOW_NETWORKS": "${localEnv:SANDBOX_ALLOW_NETWORKS}",
     // Replaces the one of the image: keep its network options (Containerfile)
     "NODE_OPTIONS": "--max-old-space-size=4096 --dns-result-order=ipv4first --no-network-family-autoselection",
-    "OPENCODE_CONFIG_DIR": "/home/node/.opencode"
+    "OPENCODE_CONFIG_DIR": "/home/node/.opencode",
+    // For the repositories cloned in the container: there are no keys or
+    // credentials, so do not sign, do not use the credential helpers editors
+    // forward, and fetch GitHub over HTTPS
+    "GIT_CONFIG_COUNT": "5",
+    "GIT_CONFIG_KEY_0": "commit.gpgSign",
+    "GIT_CONFIG_VALUE_0": "false",
+    "GIT_CONFIG_KEY_1": "tag.gpgSign",
+    "GIT_CONFIG_VALUE_1": "false",
+    "GIT_CONFIG_KEY_2": "credential.helper",
+    "GIT_CONFIG_VALUE_2": "",
+    "GIT_CONFIG_KEY_3": "url.https://github.com/.insteadOf",
+    "GIT_CONFIG_VALUE_3": "git@github.com:",
+    "GIT_CONFIG_KEY_4": "url.https://github.com/.insteadOf",
+    "GIT_CONFIG_VALUE_4": "ssh://git@github.com/"
   },
   "customizations": {
     "vscode": {
@@ -74,11 +93,17 @@
         "python.defaultInterpreterPath": "/usr/bin/python3",
         "black-formatter.importStrategy": "fromEnvironment",
         "pylint.importStrategy": "fromEnvironment",
+        // No git credentials from the editor in the terminals of the agents
+        "git.terminalAuthentication": false,
+        "github.gitAuthentication": false,
+        "files.watcherExclude": { "**/.worktrees/**": true },
+        "search.exclude": { "**/.worktrees": true },
         "java.import.exclusions": [
           "**/node_modules/**",
           "**/.metadata/**",
           "**/archetype-resources/**",
-          "**/META-INF/maven/**"
+          "**/META-INF/maven/**",
+          "**/.worktrees/**"
         ]
       }
     }
@@ -86,6 +111,9 @@
   // The container command runs as root, everything else as node
   "containerUser": "root",
   "remoteUser": "node",
+  "remoteEnv": {
+    "SSH_AUTH_SOCK": ""
+  },
   "mounts": [
     "source=uyuni-sandbox-bashhistory,target=/commandhistory,type=volume",
     "source=uyuni-sandbox-claude-code-config,target=/home/node/.claude,type=volume",
@@ -98,12 +126,23 @@
     // The files the user gives the agents (README.md)
     "source=${localEnv:HOME}/.cache/uyuni-sandbox/workspaces${localWorkspaceFolder}/inputs,target=/inputs,type=bind,readonly",
     // The AWS sign-in endpoints of the Bedrock profile, for the firewall (prepare-host.sh)
-    "source=${localEnv:HOME}/.cache/uyuni-sandbox/workspaces${localWorkspaceFolder}/aws-domains,target=/var/lib/sandbox/aws-domains,type=bind,readonly"
+    "source=${localEnv:HOME}/.cache/uyuni-sandbox/workspaces${localWorkspaceFolder}/aws-domains,target=/var/lib/sandbox/aws-domains,type=bind,readonly",
+    // Read-only, because git on the host runs what it finds in the repository,
+    // and the next rebuild runs .devcontainer; none of it shows in a diff. The
+    // repository is also the one of a linked worktree (see prepare-host.sh)
+    "source=${localEnv:HOME}/.cache/uyuni-sandbox/workspaces${localWorkspaceFolder}/dotgit,target=${containerWorkspaceFolder}/.git,type=bind,readonly",
+    "source=${localEnv:HOME}/.cache/uyuni-sandbox/workspaces${localWorkspaceFolder}/repository,target=/var/lib/sandbox/git,type=bind,readonly",
+    "source=${localWorkspaceFolder}/.devcontainer,target=${containerWorkspaceFolder}/.devcontainer,type=bind,readonly",
+    // The worktrees too: open each one in a sandbox of its own to work in it
+    "source=${localWorkspaceFolder}/.worktrees,target=${containerWorkspaceFolder}/.worktrees,type=bind,readonly"
   ],
+  // At the host path, so that the paths in the .git files of the worktrees work here too
+  "workspaceMount": "source=${localWorkspaceFolder},target=${localWorkspaceFolder},type=bind,consistency=delegated",
+  "workspaceFolder": "${localWorkspaceFolder}",
   "postStartCommand": [
     "bash",
     "-c",
-    "/usr/local/bin/first-start.sh \"$1\"",
+    "/usr/local/bin/access.sh \"$1\" && /usr/local/bin/first-start.sh \"$1\"",
     "sandbox",
     "${containerWorkspaceFolder}"
   ],

@@ -2,7 +2,12 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-node ALL=(root) NOPASSWD: /usr/local/bin/init-firewall.sh
-Defaults:node env_keep += "AGENT_PLATFORM_ALLOW_INTERNET"
-Defaults:node env_keep += "AGENT_PLATFORM_ALLOW_SSH_AGENT"
-Defaults:node env_keep += "AGENT_PLATFORM_ALLOW_HOST_NETWORK"
+# Replaces the openSUSE /usr/etc/sudoers, which lets every user run any
+# command with the root password (targetpw). Only root and the rules in
+# /etc/sudoers.d remain. /usr/local/bin is in secure_path for the aggregate
+# shim that init-firewall.sh calls.
+Defaults env_reset
+Defaults always_set_home
+Defaults secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+root ALL=(ALL:ALL) ALL
+@includedir /etc/sudoers.d
