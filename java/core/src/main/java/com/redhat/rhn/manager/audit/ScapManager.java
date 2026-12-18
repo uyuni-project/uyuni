@@ -53,6 +53,9 @@ import com.redhat.rhn.manager.audit.scap.xml.TestResultRuleResultIdent;
 import com.redhat.rhn.manager.rhnset.RhnSetDecl;
 import com.redhat.rhn.taskomatic.TaskomaticApiException;
 
+import com.suse.manager.webui.utils.gson.ScapPolicyComplianceSummary;
+import com.suse.manager.webui.utils.gson.ScapPolicyScanHistory;
+
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.mutable.MutableBoolean;
 import org.apache.logging.log4j.LogManager;
@@ -119,6 +122,26 @@ public class ScapManager extends BaseManager {
         params.put("sid", server.getId());
         DataResult<Map<String, ? extends Number>> dr = m.execute(params);
         return dr.get(0).get("count").intValue() > 0;
+    }
+
+    /**
+     * List the compliance summary of all SCAP policies in the user's organization,
+     * counting only the systems the user can access
+     * @param user the user
+     * @return the compliance summary of each policy
+     */
+    public static List<ScapPolicyComplianceSummary> listScapPolicyCompliance(User user) {
+        return ScapFactory.listScapPolicyCompliance(user);
+    }
+
+    /**
+     * List the scan history of a SCAP policy on the systems the user can access
+     * @param user the user
+     * @param policyId the SCAP policy id
+     * @return the scan history of the policy
+     */
+    public static List<ScapPolicyScanHistory> listScapPolicyScanHistory(User user, Integer policyId) {
+        return ScapFactory.listScapPolicyScanHistory(user, policyId);
     }
 
     /**

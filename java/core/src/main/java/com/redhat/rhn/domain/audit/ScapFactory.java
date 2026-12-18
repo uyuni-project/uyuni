@@ -16,11 +16,16 @@
  */
 package com.redhat.rhn.domain.audit;
 
+import com.redhat.rhn.common.db.datasource.ModeFactory;
+import com.redhat.rhn.common.db.datasource.SelectMode;
 import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.common.hibernate.LookupException;
 import com.redhat.rhn.common.localization.LocalizationService;
 import com.redhat.rhn.domain.org.Org;
 import com.redhat.rhn.domain.user.User;
+
+import com.suse.manager.webui.utils.gson.ScapPolicyComplianceSummary;
+import com.suse.manager.webui.utils.gson.ScapPolicyScanHistory;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -229,6 +234,28 @@ public class ScapFactory extends HibernateFactory {
                 .createQuery("FROM ScapPolicy p WHERE p.org = :org", ScapPolicy.class)
                 .setParameter("org", org)
                 .getResultList();
+    }
+
+    /**
+     * List the compliance summary of all SCAP policies in the user's organization,
+     * counting only the systems the user can access
+     * @param user the user
+     * @return the compliance summary of each policy
+     */
+    public static List<ScapPolicyComplianceSummary> listScapPolicyCompliance(User user) {
+        SelectMode m = ModeFactory.getMode("scap_queries", "all_policies_compliance");
+        return m.execute(Map.of("user_id", user.getId(), "org_id", user.getOrg().getId()));
+    }
+
+    /**
+     * List the scan history of a SCAP policy on the systems the user can access
+     * @param user the user
+     * @param policyId the SCAP policy id
+     * @return the scan history of the policy
+     */
+    public static List<ScapPolicyScanHistory> listScapPolicyScanHistory(User user, Integer policyId) {
+        SelectMode m = ModeFactory.getMode("scap_queries", "policy_scan_history");
+        return m.execute(Map.of("user_id", user.getId(), "policy_id", policyId));
     }
 
     /**
