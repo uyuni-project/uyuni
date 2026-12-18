@@ -19,12 +19,23 @@
   },
   // Creates the Bedrock and inputs directories for the mounts below
   "initializeCommand": ["bash", "${localWorkspaceFolder}/.devcontainer/sandbox/prepare-host.sh", "${localWorkspaceFolder}"],
+  // Root keeps only what sandbox-start needs: NET_ADMIN and NET_RAW for the firewall
   "runArgs": [
     "--add-host=host.containers.internal:host-gateway",
+    "--cap-drop=ALL",
+    "--cap-add=NET_ADMIN",
+    "--cap-add=NET_RAW",
     "--pids-limit=8192"
   ],
+  // The command of the image (sandbox-start) sets up the firewall as root
+  "overrideCommand": false,
   "init": true,
+  // The policy of the firewall, applied when the container starts (README.md)
   "containerEnv": {
+    "SANDBOX_ALLOW_INTERNET": "${localEnv:SANDBOX_ALLOW_INTERNET:false}",
+    "SANDBOX_ALLOW_DOMAINS": "${localEnv:SANDBOX_ALLOW_DOMAINS}",
+    "SANDBOX_HOST_PORTS": "${localEnv:SANDBOX_HOST_PORTS:5432}",
+    "SANDBOX_ALLOW_NETWORKS": "${localEnv:SANDBOX_ALLOW_NETWORKS}",
     // Replaces the one of the image: keep its network options (Containerfile)
     "NODE_OPTIONS": "--max-old-space-size=4096 --dns-result-order=ipv4first --no-network-family-autoselection",
     "OPENCODE_CONFIG_DIR": "/home/node/.opencode"
@@ -72,6 +83,8 @@
       }
     }
   },
+  // The container command runs as root, everything else as node
+  "containerUser": "root",
   "remoteUser": "node",
   "mounts": [
     "source=uyuni-sandbox-bashhistory,target=/commandhistory,type=volume",
@@ -83,7 +96,9 @@
     "source=uyuni-sandbox-sonarlint,target=/home/node/.sonarlint,type=volume",
     "source=${localEnv:HOME}/.config/uyuni-sandbox/bedrock/.aws,target=/home/node/.aws,type=bind,readonly",
     // The files the user gives the agents (README.md)
-    "source=${localEnv:HOME}/.cache/uyuni-sandbox/workspaces${localWorkspaceFolder}/inputs,target=/inputs,type=bind,readonly"
+    "source=${localEnv:HOME}/.cache/uyuni-sandbox/workspaces${localWorkspaceFolder}/inputs,target=/inputs,type=bind,readonly",
+    // The AWS sign-in endpoints of the Bedrock profile, for the firewall (prepare-host.sh)
+    "source=${localEnv:HOME}/.cache/uyuni-sandbox/workspaces${localWorkspaceFolder}/aws-domains,target=/var/lib/sandbox/aws-domains,type=bind,readonly"
   ],
   "postStartCommand": [
     "bash",

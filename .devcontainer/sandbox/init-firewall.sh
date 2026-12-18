@@ -4,190 +4,141 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-if [[ "${AGENT_PLATFORM_ALLOW_INTERNET}" == false ]] \
-   && iptables -S OUTPUT 2>/dev/null | grep -q '^-P OUTPUT DROP'; then
-  echo "Firewall already in restricted mode, skipping execution."
-  exit 0
-fi
+# Sets up the firewall and the DNS resolver of the sandbox. sandbox-start runs
+# it as root when the container starts, with the policy of the container
+# configuration (containerEnv in devcontainer.json):
+#   SANDBOX_ALLOW_INTERNET  false: only the allowlisted domains; true: the internet
+#   SANDBOX_ALLOW_DOMAINS   more domains to allow, separated by commas
+#   SANDBOX_HOST_PORTS      ports of the host to allow, separated by commas
+#   SANDBOX_ALLOW_NETWORKS  private networks to allow, as CIDRs separated by commas
+# In both modes the host, the local and private networks (LAN, VPN, cloud
+# metadata), SSH and IPv6 are blocked, and the agents resolve names only
+# through dnsmasq, which in allowlist mode answers only for allowed domains.
 
 set -euo pipefail
-IFS=$'\n\t'
-DOCKER_DNS_RULES=$(iptables-save -t nat | grep "127\.0\.0\.11" || true)
 
-get_host_network() {
-    local host_ip
-    host_ip=$(ip route | grep default | cut -d" " -f3)
-    if [ -z "$host_ip" ]; then
-        echo "ERROR: Getting host IP from default route"
-        exit 1
-    fi
-    echo "$host_ip" | sed "s/\.[0-9]*$/.0\/24/"
+allow_internet=${SANDBOX_ALLOW_INTERNET:-false}
+allow_domains=${SANDBOX_ALLOW_DOMAINS:-}
+host_ports=${SANDBOX_HOST_PORTS-5432}
+allow_networks=${SANDBOX_ALLOW_NETWORKS:-}
+
+error() {
+    echo "ERROR: $*" >&2
+    exit 1
 }
+cidr='[0-9]{1,3}(\.[0-9]{1,3}){3}(/[0-9]{1,2})?'
+label='[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?'
+domain="$label(\.$label)+"
+[[ "$allow_internet" =~ ^(true|false)$ ]] ||
+    error "SANDBOX_ALLOW_INTERNET must be true or false"
+[[ -z "$host_ports" || "$host_ports" =~ ^[0-9]{1,5}(,[0-9]{1,5})*$ ]] ||
+    error "SANDBOX_HOST_PORTS must be port numbers separated by commas"
+[[ -z "$allow_networks" || "$allow_networks" =~ ^$cidr(,$cidr)*$ ]] ||
+    error "SANDBOX_ALLOW_NETWORKS must be IPv4 networks (CIDR) separated by commas"
+[[ -z "$allow_domains" || "$allow_domains" =~ ^$domain(,$domain)*$ ]] ||
+    error "SANDBOX_ALLOW_DOMAINS must be domain names separated by commas"
 
-echo "Flushing existing rules and delete existing ipsets..."
-iptables -F
-iptables -X
-iptables -t nat -F
-iptables -t nat -X
-iptables -t mangle -F
-iptables -t mangle -X
-ipset destroy allowed-domains 2>/dev/null || true
+dns_port=5353
+private_networks="0.0.0.0/8 10.0.0.0/8 100.64.0.0/10 169.254.0.0/16 172.16.0.0/12 192.168.0.0/16 224.0.0.0/4 240.0.0.0/4"
 
-echo "Restoring Docker DNS rules if any..."
-if [ -n "$DOCKER_DNS_RULES" ]; then
-    iptables -t nat -N DOCKER_OUTPUT 2>/dev/null || true
-    iptables -t nat -N DOCKER_POSTROUTING 2>/dev/null || true
-    echo "$DOCKER_DNS_RULES" | xargs -L 1 iptables -t nat
-else
-    echo "No Docker DNS rules to restore"
-fi
+# dnsmasq forwards to the resolvers of /etc/resolv.conf, which Docker or podman
+# manage. In allowlist mode it answers only for the allowed domains and their
+# subdomains, and adds their addresses to the set the firewall opens: the
+# addresses of content delivery networks change, the names do not.
+ipset create sandbox-allowed hash:ip -exist
+ipset flush sandbox-allowed
+{
+    echo "port=$dns_port"
+    echo "listen-address=127.0.0.1"
+    echo "bind-interfaces"
+    echo "resolv-file=/etc/resolv.conf"
+    echo "cache-size=1000"
+    # IPv6 is rejected: no addresses that cannot be reached
+    echo "filter-AAAA"
+    # SSH to GitHub over port 443
+    echo "address=/ssh.github.com/"
+    if [ "$allow_internet" = false ]; then
+        echo "address=/#/"
+        {
+            grep -v -E '^\s*(#|$)' /usr/local/share/sandbox/allowlist
+            tr ',' '\n' <<< "$allow_domains"
+            # The AWS sign-in endpoints of the Bedrock profile (prepare-host.sh)
+            grep -E "^$domain\$" /var/lib/sandbox/aws-domains 2>/dev/null || true
+        } |
+            sed '/^$/d' | sort -u | while read -r name; do
+                echo "server=/$name/#"
+                echo "ipset=/$name/sandbox-allowed"
+            done
+    fi
+} > /run/sandbox/dnsmasq.conf
 
-echo "Allowing inbound traffic..."
-iptables -A INPUT -p udp --sport 53 -j ACCEPT
+# Only the filter table and a chain of our own in the nat table change: Docker
+# and podman keep rules in the nat table, for example for 127.0.0.11
+for table in INPUT OUTPUT FORWARD; do
+    iptables -P "$table" ACCEPT
+    iptables -F "$table"
+done
+iptables -t nat -N SANDBOX_DNS 2>/dev/null || iptables -t nat -F SANDBOX_DNS
+iptables -t nat -C OUTPUT -j SANDBOX_DNS 2>/dev/null || iptables -t nat -I OUTPUT 1 -j SANDBOX_DNS
+
+# Every DNS query that does not come from dnsmasq (root) goes to dnsmasq,
+# whatever resolver it asks
+for protocol in udp tcp; do
+    iptables -t nat -A SANDBOX_DNS -p "$protocol" --dport 53 -m owner ! --uid-owner 0 \
+        -j DNAT --to-destination "127.0.0.1:$dns_port"
+done
+
 iptables -A INPUT -i lo -j ACCEPT
-iptables -A INPUT -p tcp --sport 22 -m state --state ESTABLISHED -j ACCEPT
-iptables -A INPUT -s "$(get_host_network)" -j ACCEPT
-iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
-
-echo "Setting default INPUT/FORWARD policies to DROP..."
+iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
 iptables -P INPUT DROP
 iptables -P FORWARD DROP
 
-if [[ "${AGENT_PLATFORM_ALLOW_INTERNET}" == false ]]; then
-
-    echo "Creating ipset with CIDR support to add domains..."
-    ipset create allowed-domains hash:net
-
-    echo "Fetching GitHub IP ranges..."
-    gh_ranges=$(curl -s https://api.github.com/meta)
-    if [ -z "$gh_ranges" ]; then
-        echo "ERROR: Failed to fetch GitHub IP ranges"
-        exit 1
-    fi
-
-    if ! echo "$gh_ranges" | jq -e '.web and .api and .git' >/dev/null; then
-        echo "ERROR: GitHub API response missing required fields"
-        exit 1
-    fi
-
-    echo "Processing GitHub IPs..."
-    while read -r cidr; do
-        if [[ ! "$cidr" =~ ^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}/[0-9]{1,2}$ ]]; then
-            echo "ERROR: Invalid CIDR range from GitHub meta: $cidr"
-            exit 1
-        fi
-        echo "Adding GitHub range $cidr"
-        ipset add allowed-domains "$cidr"
-    done < <(echo "$gh_ranges" | jq -r '(.web + .api + .git)[]' | aggregate -q)
-
-    echo "Fetching ChatGPT IP addresses..."
-    chatgpt_ips=$(getent ahostsv4 chatgpt.com | awk '{print $1}' | sort -u)
-    if [ -z "$chatgpt_ips" ]; then
-        echo "ERROR: Failed to resolve chatgpt.com"
-        exit 1
-    fi
-
-    echo "Processing ChatGPT IPs..."
-    while read -r ip; do
-        if [[ ! "$ip" =~ ^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$ ]]; then
-            echo "ERROR: Invalid IP from ChatGPT resolution: $ip"
-            exit 1
-        fi
-        echo "Adding ChatGPT IP $ip"
-        ipset add -! allowed-domains "$ip/32"
-    done < <(echo "$chatgpt_ips")
-
-    echo "Resolving and adding other allowed domains..."
-    for domain in \
-        "api.openai.com" \
-        "platform.openai.com" \
-        "auth.openai.com" \
-        "registry.npmjs.org" \
-        "api.anthropic.com" \
-        "sentry.io" \
-        "statsig.com" \
-        "marketplace.visualstudio.com" \
-        "vscode.blob.core.windows.net" \
-        "update.code.visualstudio.com" \
-        "deb.debian.org" \
-        "security.debian.org"; do
-        echo "Resolving $domain..."
-        ips=$(dig +noall +answer A "$domain" | awk '$4 == "A" {print $5}')
-        if [ -z "$ips" ]; then
-            echo "ERROR: Failed to resolve $domain"
-            exit 1
-        fi
-
-        while read -r ip; do
-            if [[ ! "$ip" =~ ^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$ ]]; then
-                echo "ERROR: Invalid IP from DNS for $domain: $ip"
-                exit 1
-            fi
-            echo "Adding $ip for $domain"
-            ipset add allowed-domains "$ip"
-        done < <(echo "$ips")
+reject() { iptables -A OUTPUT "$@" -j REJECT --reject-with icmp-admin-prohibited; }
+iptables -A OUTPUT -o lo -j ACCEPT
+# The redirected DNS queries: after the redirection, the filter table still
+# sees the interface of the original destination
+iptables -A OUTPUT -m addrtype --dst-type LOCAL -j ACCEPT
+iptables -A OUTPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+for protocol in udp tcp; do
+    iptables -A OUTPUT -p "$protocol" --dport 53 -m owner --uid-owner 0 -j ACCEPT
+done
+# Port 22 is blocked in every mode, before the exceptions below
+reject -p tcp --dport 22
+# The host, at host.containers.internal: the test database, and the ports
+# the user adds
+for ip in $(getent ahostsv4 host.containers.internal | awk '{print $1}' | sort -u); do
+    for port in ${host_ports//,/ }; do
+        iptables -A OUTPUT -d "$ip" -p tcp --dport "$port" -j ACCEPT
     done
-
-    echo "Setting default OUTPUT policies to DROP..."
-    iptables -P OUTPUT DROP
-
-    echo "Allowing outbound DNS, localhost, and allowed domains traffic..."
-    iptables -A OUTPUT -p udp --dport 53 -j ACCEPT
-    iptables -A OUTPUT -o lo -j ACCEPT
-    iptables -A OUTPUT -m set --match-set allowed-domains dst -j ACCEPT
-
-    echo "Allowing established outbound connections for already approved traffic..."
-    iptables -A OUTPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
-
-    if [[ "${AGENT_PLATFORM_ALLOW_HOST_NETWORK}" == true ]]; then
-        echo "Allowing host network outbound access..."
-        iptables -I OUTPUT -d "$(get_host_network)" -j ACCEPT
-    else
-        echo "Blocking host network outbound access..."
-        iptables -I OUTPUT -d "$(get_host_network)" -j REJECT --reject-with icmp-admin-prohibited
-    fi
-
-    if [[ "${AGENT_PLATFORM_ALLOW_SSH_AGENT}" == true ]]; then
-        echo "Allowing SSH agent outbound access..."
-        iptables -A OUTPUT -p tcp --dport 22 -j ACCEPT
-    else
-        echo "Blocking SSH agent outbound access..."
-        iptables -I OUTPUT -p tcp --dport 22 -j REJECT --reject-with icmp-admin-prohibited
-    fi
-
-    echo "Rejecting all other outbound traffic for immediate feedback..."
-    iptables -A OUTPUT -j REJECT --reject-with icmp-admin-prohibited
-
-    echo "Disabling WebFetch and WebSearch permissions in Claude settings..."
-    jq '.permissions |= (. // {}) | .permissions.allow |= (. // []) - (["WebFetch","WebSearch"] - (. // []))' /etc/claude-code/managed-settings.json | sponge /etc/claude-code/managed-settings.json
-    jq '.permissions |= (. // {}) | .permissions.deny |= (. // []) + (["WebFetch","WebSearch"] - (. // []))' /etc/claude-code/managed-settings.json | sponge /etc/claude-code/managed-settings.json
-
-    echo "Disabling network and web search permissions in Codex settings..."
-    sed -i 's/^network_access = true/network_access = false/' /etc/codex/managed_config.toml
-    sed -i 's/^web_search = "live"/web_search = "disabled"/' /etc/codex/managed_config.toml
-
-    echo "Disabling web permissions in Opencode settings..."
-    jq '.permission |= (. // {}) | .permission.webfetch = "deny" | .permission.websearch = "deny"' /etc/opencode/managed_config.json | sponge /etc/opencode/managed_config.json
+done
+for network in ${allow_networks//,/ }; do
+    iptables -A OUTPUT -d "$network" -j ACCEPT
+done
+for network in $private_networks; do
+    reject -d "$network"
+done
+if [ "$allow_internet" = true ]; then
+    iptables -A OUTPUT -j ACCEPT
 else
-    echo "Setting default OUTPUT policies to ALLOW..."
-    iptables -P OUTPUT ACCEPT
-
-    if [[ "${AGENT_PLATFORM_ALLOW_HOST_NETWORK}" == false ]]; then
-        iptables -A OUTPUT -d "$(get_host_network)" -j REJECT --reject-with icmp-admin-prohibited
-    fi
-
-    if [[ "${AGENT_PLATFORM_ALLOW_SSH_AGENT}" == false ]]; then
-        iptables -A OUTPUT -p tcp --dport 22 -j REJECT --reject-with icmp-admin-prohibited
-    fi
-
-    echo "Enabling WebFetch and WebSearch permissions in Claude settings..."
-    jq '.permissions |= (. // {}) | .permissions.allow |= (. // []) + (["WebFetch","WebSearch"] - (. // []))' /etc/claude-code/managed-settings.json | sponge /etc/claude-code/managed-settings.json
-    jq '.permissions |= (. // {}) | .permissions.deny |= (. // []) - (["WebFetch","WebSearch"] - (. // []))' /etc/claude-code/managed-settings.json | sponge /etc/claude-code/managed-settings.json
-
-    echo "Enabling network and web search permissions in Codex settings..."
-    sed -i 's/^network_access = false/network_access = true/' /etc/codex/managed_config.toml
-    sed -i 's/^web_search = "disabled"/web_search = "live"/' /etc/codex/managed_config.toml
-
-    echo "Enabling web permissions in Opencode settings..."
-    jq '.permission |= (. // {}) | .permission.webfetch = "allow" | .permission.websearch = "allow"' /etc/opencode/managed_config.json | sponge /etc/opencode/managed_config.json
+    iptables -A OUTPUT -m set --match-set sandbox-allowed dst -j ACCEPT
+    reject
 fi
+
+# IPv6: only loopback
+if grep -q . /proc/net/if_inet6 2>/dev/null; then
+    for table in INPUT OUTPUT FORWARD; do
+        ip6tables -F "$table"
+        ip6tables -P "$table" DROP
+    done
+    ip6tables -A INPUT -i lo -j ACCEPT
+    ip6tables -A OUTPUT -o lo -j ACCEPT
+    ip6tables -A OUTPUT -j REJECT --reject-with icmp6-adm-prohibited
+fi
+
+# The policy applied, for access.sh
+printf '%s\n' \
+    "SANDBOX_ALLOW_INTERNET=$allow_internet" \
+    "SANDBOX_ALLOW_DOMAINS=$allow_domains" \
+    "SANDBOX_HOST_PORTS=$host_ports" \
+    "SANDBOX_ALLOW_NETWORKS=$allow_networks" > /run/sandbox/policy
+echo "Firewall set up: $([ "$allow_internet" = true ] && echo internet || echo allowlist), host ports ${host_ports:-none}"

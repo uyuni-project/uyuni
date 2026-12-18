@@ -56,7 +56,7 @@ ENV NPM_CONFIG_PREFIX="/usr/local/share/npm-global" \
 
 USER root
 
-RUN zypper -n install --no-recommends gh jq && \
+RUN zypper -n install --no-recommends bind-utils dnsmasq gh iproute2 ipset iptables jq && \
     zypper -n clean -a
 
 # Installed as root, so that node cannot change them
@@ -121,8 +121,14 @@ RUN mkdir --parents /etc/claude-code /etc/opencode && \
     chmod 0444 /etc/claude-code/managed-settings.json /etc/opencode/opencode.json && \
     rm --recursive /tmp/settings
 
+# The firewall, set up by root when the container starts (sandbox-start)
+COPY --chmod=0500 "sandbox/sandbox-start" "/usr/local/sbin/sandbox-start"
+COPY --chmod=0500 "sandbox/init-firewall.sh" "/usr/local/sbin/init-firewall"
+COPY --chmod=0444 "sandbox/allowlist" "/usr/local/share/sandbox/allowlist"
 # COPY --chmod gives its mode to the directory it creates too
-RUN chmod 0755 /usr/local/share/sandbox
+RUN chmod 0755 /usr/local/share/sandbox && \
+    printf '%s\n' "bedrock-runtime.${SANDBOX_AWS_REGION}.amazonaws.com" "bedrock.${SANDBOX_AWS_REGION}.amazonaws.com" \
+      >> /usr/local/share/sandbox/allowlist
 
 # First start: the Maven and npm dependencies
 COPY --chmod=0555 "sandbox/initialize.sh" "/usr/local/lib/uyuni/initialize.sh"
@@ -141,3 +147,4 @@ RUN mkdir --parents /home/node/.claude /home/node/.opencode /home/node/.local/sh
 WORKDIR /home/node
 
 USER root
+CMD ["/usr/local/sbin/sandbox-start"]
