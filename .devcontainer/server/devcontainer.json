@@ -1,20 +1,30 @@
 {
-  "name": "Uyuni Dev (Compose)",
+  // For people, not for AI agents: privileged, with systemd and podman to
+  // run the stable Uyuni server, and the test database next to it
+  "name": "Uyuni Dev Server (no agents)",
   "dockerComposeFile": "docker-compose.yml",
   "service": "uyuni-dev",
   "workspaceFolder": "/workspaces/uyuni",
 
   "containerEnv": {
-    "JAVA_HOME": "/usr/lib64/jvm/java-17-openjdk",
-    "ANT_HOME": "/usr/share/ant",
     "DB_HOST": "db"
-    //"CONTAINER_HOST": "unix:///run/podman/podman.sock",
-    //"CONTAINER_CONNECTION_TYPE": "socket"
   },
 
-  "forwardPorts": [8001, 8002, 8003, 443, 80, 5432, 9000, 54320],
+  // Runs once; run uyuni-server-setup by hand to retry
+  "postCreateCommand": "/usr/local/bin/uyuni-server-setup all ${containerWorkspaceFolder}",
+
+  "forwardPorts": [443, "db:5432", 8001, 8002, 8003],
 
   "portsAttributes": {
+    "443": {
+      "label": "Uyuni web UI",
+      "onAutoForward": "notify",
+      "protocol": "https"
+    },
+    "5432": {
+      "label": "Test database",
+      "onAutoForward": "notify"
+    },
     "8001": {
       "label": "Debug Taskomatic",
       "onAutoForward": "notify"
@@ -26,26 +36,25 @@
     "8003": {
       "label": "Debug Tomcat",
       "onAutoForward": "notify"
-    },
-    "5432": {
-      "label": "DB",
-      "onAutoForward": "notify"
-    },
-    "54320": {
-      "label": "Unit Test DB (Postgres)",
-      "onAutoForward": "notify"
-    },
-    "443": {
-      "label": "Ephemeral Instance",
-      "onAutoForward": "notify",
-      "protocol": "https"
-    },
-    "9000": {
-      "label": "Test Reports",
-      "onAutoForward": "notify"
     }
   },
 
-  "remoteUser": "uyuni",
+  // The extensions of the languages and the Python settings of both devcontainers
+  "features": {
+    "../editor": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-containers"
+      ],
+      "settings": {
+        // git commit opens an editor tab: the image has no vi
+        "git.terminalGitEditor": true
+      }
+    }
+  },
+
+  "remoteUser": "dev",
   "overrideCommand": false
 }
