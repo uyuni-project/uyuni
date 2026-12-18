@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# GitHub Codespaces writes its Git settings, among them the signing of the
+# commits, to /usr/local/etc/gitconfig, which this Git does not read
+[include]
+	path = /usr/local/etc/gitconfig
