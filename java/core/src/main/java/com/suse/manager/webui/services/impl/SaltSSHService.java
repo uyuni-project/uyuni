@@ -31,11 +31,11 @@ import com.redhat.rhn.domain.server.ServerPathId;
 import com.redhat.rhn.domain.token.ActivationKeyFactory;
 
 import com.suse.manager.utils.SaltUtils;
-import com.suse.manager.webui.controllers.StatesAPI;
 import com.suse.manager.webui.controllers.utils.ContactMethodUtil;
 import com.suse.manager.webui.services.FutureUtils;
 import com.suse.manager.webui.services.SaltActionChainGeneratorService;
 import com.suse.manager.webui.services.SaltConstants;
+import com.suse.manager.webui.services.SaltStateGeneratorService;
 import com.suse.manager.webui.services.impl.runner.MgrUtilRunner;
 import com.suse.manager.webui.utils.ActionSaltState;
 import com.suse.manager.webui.utils.SaltModuleRun;
@@ -915,7 +915,7 @@ public class SaltSSHService {
         // add packages/package_<minion_machine_id>
         Set<String> pkgRefs = statesPerMinion.entrySet().stream()
                 .map(entry -> SALT_FS_PREFIX + SaltConstants.SALT_PACKAGES_STATES_DIR + "/" +
-                        StatesAPI.getPackagesSlsName(entry.getKey().getMachineId()))
+                        SaltStateGeneratorService.INSTANCE.getPackagesSlsName(entry.getKey().getMachineId()))
                 .collect(Collectors.toSet());
 
 
