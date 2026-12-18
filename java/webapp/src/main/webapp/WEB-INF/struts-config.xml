@@ -1322,28 +1322,8 @@ SPDX-License-Identifier: GPL-2.0-only
                redirect="true" />
       <!-- noaccess forward is used when a user takes roles away from himself and then
            doesn't have access to the UserDetails page anymore -->
-      <forward name="noaccess" path="/account/UserDetails.do" redirect="true"/>
+      <forward name="noaccess" path="/manager/account/user-details" redirect="true"/>
       <forward name="failure" path="/users/UserDetails.do" />
-    </action>
-
-    <action path="/account/UserDetails"
-        name="userDetailsForm"
-        scope="request"
-        input="/WEB-INF/pages/user/edit/yourdetails.jsp"
-        type="com.redhat.rhn.frontend.action.user.UserEditSetupAction">
-      <forward name="default" path="/WEB-INF/pages/user/edit/yourdetails.jsp" />
-    </action>
-
-    <action path="/account/UserDetailsSubmit"
-        name="userDetailsForm"
-        scope="request"
-        input="/WEB-INF/pages/user/edit/yourdetails.jsp"
-        type="com.redhat.rhn.frontend.action.user.SelfEditAction"
-        className="com.redhat.rhn.frontend.struts.RhnActionMapping">
-      <set-property property="postRequired" value="true" />
-      <forward name="success" path="/account/UserDetails.do"
-               redirect="true" />
-      <forward name="failure" path="/account/UserDetails.do" />
     </action>
 
 <!-- ===============================================  User Preferences -->

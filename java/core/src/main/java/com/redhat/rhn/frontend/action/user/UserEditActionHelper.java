@@ -38,7 +38,7 @@ import java.util.List;
 public abstract class UserEditActionHelper extends RhnAction {
 
     /**
-     * This method handles the common tasks between SelfEditAction and AdminUserEditAction.
+     * This method handles the common tasks of AdminUserEditAction.
      * @param loggedInUser logged in user
      * @param targetUser The user to operate on
      * @param form The form we're grabbing the info from
