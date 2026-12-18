@@ -20,6 +20,7 @@ import static com.redhat.rhn.manager.user.UserManager.ensureRoleBasedAccess;
 
 import com.redhat.rhn.domain.access.Namespace;
 import com.redhat.rhn.domain.user.User;
+import com.redhat.rhn.frontend.action.channel.PackageSearchHelper;
 import com.redhat.rhn.frontend.action.common.BadParameterException;
 import com.redhat.rhn.frontend.struts.RequestContext;
 import com.redhat.rhn.frontend.struts.RhnAction;
@@ -123,7 +124,7 @@ public class SearchAction extends RhnAction {
                     HttpServletRequest request, String searchString) {
         Map<String, Object> params = new HashMap<>();
         params.put(BaseSearchAction.VIEW_MODE,
-                        BaseSearchAction.OPT_NAME_AND_SUMMARY);
+                        PackageSearchHelper.OPT_NAME_AND_SUMMARY);
         params.put(BaseSearchAction.SEARCH_STR, searchString);
         params.put(BaseSearchAction.WHERE_CRITERIA, "architecture");
         params.put(BaseSearchAction.CHANNEL_ARCH,

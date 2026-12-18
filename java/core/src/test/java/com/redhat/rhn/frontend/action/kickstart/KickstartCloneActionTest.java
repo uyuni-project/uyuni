@@ -40,7 +40,7 @@ public class KickstartCloneActionTest extends BaseKickstartEditTestCase {
 
     @Test
     public void testExecuteSubmit() {
-        addRequestParameter(BaseKickstartEditAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addRequestParameter(RequestContext.LABEL,
                 "KickstartCloneActionTestLabel" + TestUtils.randomString());
         setRequestPathInfo("/kickstart/KickstartClone");
@@ -54,7 +54,7 @@ public class KickstartCloneActionTest extends BaseKickstartEditTestCase {
             RequestContext.KICKSTART_ID + "=" + cloned.getId();
         assertEquals(expectedForward, getActualForward());
         setRequestPathInfo(getActualForward());
-        addRequestParameter(BaseKickstartEditAction.SUBMITTED,
+        addRequestParameter(RequestContext.SUBMITTED,
                 Boolean.FALSE.toString());
         actionPerform();
 

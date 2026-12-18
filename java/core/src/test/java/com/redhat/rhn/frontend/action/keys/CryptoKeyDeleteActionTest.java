@@ -41,7 +41,7 @@ public class CryptoKeyDeleteActionTest extends RhnPostMockStrutsTestCase {
         testObj.setupKey(cmd);
         setRequestPathInfo("/keys/CryptoKeyDelete");
         addRequestParameter(RequestContext.KEY_ID, cmd.getCryptoKey().getId().toString());
-        addRequestParameter(CryptoKeyDeleteAction.SUBMITTED, Boolean.FALSE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.FALSE.toString());
         actionPerform();
         assertNotNull(request.getAttribute(BaseCryptoKeyEditAction.KEY));
     }
@@ -53,7 +53,7 @@ public class CryptoKeyDeleteActionTest extends RhnPostMockStrutsTestCase {
         testObj.setupKey(cmd);
         setRequestPathInfo("/keys/CryptoKeyDelete");
         addRequestParameter(RequestContext.KEY_ID, cmd.getCryptoKey().getId().toString());
-        addRequestParameter(CryptoKeyDeleteAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addRequestParameter(CryptoKeyDeleteAction.CONTENTS_EDIT,
                             cmd.getCryptoKey().getKeyString());
         actionPerform();
