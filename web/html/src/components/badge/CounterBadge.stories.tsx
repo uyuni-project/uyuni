@@ -25,7 +25,7 @@ const meta = {
     },
   },
   args: {
-    count: "1",
+    count: 1,
     status: "default",
   },
   argTypes: {
@@ -67,8 +67,8 @@ export const Statuses: Story = {
   render: () => (
     <StripedExampleSection>
       <ExampleRow>
-        <CounterBadge count="1" />
-        <CounterBadge count="999+" status="highlight" />
+        <CounterBadge count={1} />
+        <CounterBadge count={999} status="highlight" />
       </ExampleRow>
     </StripedExampleSection>
   ),
@@ -88,10 +88,10 @@ export const CountLengths: Story = {
   render: () => (
     <StripedExampleSection>
       <ExampleRow>
-        <CounterBadge count="1" />
-        <CounterBadge count="42" />
-        <CounterBadge count="99+" />
-        <CounterBadge count="999+" />
+        <CounterBadge count={1} />
+        <CounterBadge count={42} />
+        <CounterBadge count={99} />
+        <CounterBadge count={999} />
       </ExampleRow>
     </StripedExampleSection>
   ),
@@ -111,13 +111,13 @@ export const InContext: Story = {
     <BootstrapPanel title="Panel">
       <ExampleRow>
         <span>
-          Systems <CounterBadge count="12" />
+          Systems <CounterBadge count={12} />
         </span>
         <span>
-          Pending actions <CounterBadge count="3" status="highlight" />
+          Pending actions <CounterBadge count={3} status="highlight" />
         </span>
         <Button className="btn-default" text="Notifications" icon="fa-bell" />
-        <CounterBadge count="999+" status="highlight" />
+        <CounterBadge count={999} status="highlight" />
       </ExampleRow>
     </BootstrapPanel>
   ),
