@@ -11,6 +11,7 @@ on:
   push:
     branches: [ master ]
     paths:
+      - '.devcontainer/sandbox/**'
       - '.devcontainer/server/**'
   workflow_dispatch:
 
@@ -20,6 +21,13 @@ jobs:
     permissions:
       contents: read
       packages: write
+    strategy:
+      matrix:
+        include:
+          - name: sandbox
+            config: devcontainer.json
+          - name: server
+            config: devcontainer.ci.json
 
     steps:
       - name: Checkout repository
@@ -41,11 +49,11 @@ jobs:
         env:
           BUILDX_BAKE_ENTITLEMENTS_FS: "0"
         with:
-          configFile: .devcontainer/server/devcontainer.ci.json
-          
-          subFolder: .devcontainer/server
+          configFile: .devcontainer/${{ matrix.name }}/${{ matrix.config }}
 
-          imageName: ghcr.io/${{ github.repository }}/devcontainer
+          subFolder: .devcontainer/${{ matrix.name }}
+
+          imageName: ghcr.io/${{ github.repository }}/devcontainer-${{ matrix.name }}
           imageTag: latest,${{ github.sha }}
           
           push: always
