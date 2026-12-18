@@ -16,6 +16,7 @@
  */
 package com.redhat.rhn.domain.action.ansible;
 
+import com.redhat.rhn.common.localization.LocalizationService;
 import com.redhat.rhn.common.util.StringUtil;
 import com.redhat.rhn.domain.action.Action;
 import com.redhat.rhn.domain.action.ActionFormatter;
@@ -29,6 +30,7 @@ import com.redhat.rhn.manager.system.SystemManager;
 
 import com.suse.manager.webui.utils.YamlHelper;
 
+import org.apache.commons.text.StringEscapeUtils;
 import org.yaml.snakeyaml.error.YAMLException;
 
 import java.util.Comparator;
@@ -39,6 +41,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.TreeMap;
 
 /**
  * Formatter for PlaybookActions.
@@ -62,71 +65,186 @@ public class PlaybookActionFormatter extends ActionFormatter {
      */
     public String getTargetedSystems(ServerAction serverAction, User user) {
         String inventoryPath = ((PlaybookAction) this.getAction()).getDetails().getInventoryPath();
-        Set<Server> inventoryServers = new HashSet<>();
-        if (inventoryPath == null || inventoryPath.isEmpty()) {
-            inventoryPath = "-";
+        boolean hasInventoryPath = inventoryPath != null && !inventoryPath.isEmpty();
+
+        Optional<Map<String, Object>> playbookResult = parsePlaybookResult(serverAction.getResultMsg());
+        if (playbookResult.isPresent()) {
+            Map<String, Object> result = playbookResult.get();
+            Map<?, ?> stats = getNestedMap(result, "changes", "ret", "stats");
+            if (stats != null && !stats.isEmpty()) {
+                return formatStatsTable(inventoryPath, stats, user);
+            }
+
+            Set<String> hostnames = getHostnamesFromPlays(result);
+            if (!hostnames.isEmpty()) {
+                List<String> hostDisplays = hostnames.stream()
+                        .sorted()
+                        .map(host -> formatHostDisplay(host, user))
+                        .toList();
+                return formatHostList(inventoryPath, hostDisplays);
+            }
         }
 
-        // Try to parse servers from playbook return
-        try {
-            Set<String> hostnames = getHostnamesFromPlaybookReturn(serverAction);
-            Set<Server> servers = new HashSet<>();
-            hostnames.forEach(name -> ServerFactory.findByFqdn(name).ifPresent(servers::add));
-            inventoryServers.addAll(servers);
+        if (!hasInventoryPath) {
+            return "";
         }
-        // If parsing the playbook return was not successful we try to look up the inventory servers from the db
-        catch (YAMLException e) {
-            if (inventoryPath.equals("-")) {
-                return "";
-            }
-            Optional<InventoryPath> inventory = AnsibleFactory.lookupAnsibleInventoryPath(
-                    serverAction.getServer().getId(), inventoryPath);
-            if (inventory.isPresent()) {
-                inventoryServers = inventory.get().getInventoryServers();
-            }
-            else {
-                return "";
-            }
+        Optional<InventoryPath> inventory = AnsibleFactory.lookupAnsibleInventoryPath(
+                serverAction.getServer().getId(), inventoryPath);
+        if (inventory.isEmpty()) {
+            return "";
         }
-        List<String> result = new LinkedList<>();
-        if (!inventoryPath.equals("-")) {
-            result.add("<b>" + inventoryPath + ":</b>");
-        }
-        for (Server s : inventoryServers.stream().sorted(Comparator.comparing(Server::getName)).toList()) {
-            if (SystemManager.isAvailableToUser(user, s.getId())) {
-                result.add(
-                        "<a href=\"/rhn/systems/details/Overview.do?sid=" + s.getId() + "\">" + s.getName() + "</a>"
-                );
-            }
-        }
-        return StringUtil.join("</br>", result);
+
+        List<String> serverLinks = inventory.get().getInventoryServers().stream()
+                .sorted(Comparator.comparing(Server::getName))
+                .filter(s -> SystemManager.isAvailableToUser(user, s.getId()))
+                .map(this::formatServerLink)
+                .toList();
+        return formatHostList(inventoryPath, serverLinks);
     }
 
-    private Set<String> getHostnamesFromPlaybookReturn(ServerAction sa) throws YAMLException {
-        Set<String> hosts = new HashSet<>();
-        String resultMsg = sa.getResultMsg();
+    private Optional<Map<String, Object>> parsePlaybookResult(String resultMsg) {
         if (resultMsg == null || resultMsg.isEmpty()) {
-            throw new YAMLException("resultMsg is empty or null");
+            return Optional.empty();
         }
-        Map<String, Map<String, Object>> yaml = YamlHelper.loadAs(resultMsg, HashMap.class);
-        Optional<Map.Entry<String, Map<String, Object>>> entry = yaml.entrySet().stream().findFirst();
-        if (entry.isPresent() && entry.get().getKey().contains("ansible.playbooks")) {
-            Map<String, Object> result = entry.get().getValue();
-            List<Map<String, List<Map<String, Map<String, Object>>>>> plays = getNestedValue(
-                    result, "changes", "ret", "plays");
-            if (plays != null) {
-                List<Map<String, Map<String, Object>>> tasks = plays.get(0).get("tasks");
-                tasks.forEach(t -> hosts.addAll(t.get("hosts").keySet()));
+        try {
+            Object loaded = YamlHelper.loadAs(resultMsg, HashMap.class);
+            if (!(loaded instanceof Map<?, ?> yaml)) {
+                return Optional.empty();
+            }
+            for (Map.Entry<?, ?> entry : yaml.entrySet()) {
+                if (entry.getKey() instanceof String key && key.contains("ansible.playbooks")
+                        && entry.getValue() instanceof Map<?, ?> value) {
+                    @SuppressWarnings("unchecked")
+                    Map<String, Object> result = (Map<String, Object>) value;
+                    return Optional.of(result);
+                }
+            }
+        }
+        catch (YAMLException ignored) {
+            return Optional.empty();
+        }
+        return Optional.empty();
+    }
+
+    private String formatStatsTable(String inventoryPath, Map<?, ?> stats, User user) {
+        LocalizationService ls = LocalizationService.getInstance();
+        StringBuilder sb = new StringBuilder();
+        if (inventoryPath != null && !inventoryPath.isEmpty()) {
+            sb.append(formatInventoryHeader(inventoryPath)).append("<br/>");
+        }
+        sb.append("<table class=\"table table-condensed table-bordered\">");
+        sb.append("<thead><tr>");
+        sb.append("<th>").append(ls.getMessage("playbook.host")).append("</th>");
+        sb.append("<th>").append(ls.getMessage("playbook.ok")).append("</th>");
+        sb.append("<th>").append(ls.getMessage("playbook.changed")).append("</th>");
+        sb.append("<th>").append(ls.getMessage("playbook.failed")).append("</th>");
+        sb.append("<th>").append(ls.getMessage("playbook.unreachable")).append("</th>");
+        sb.append("</tr></thead>");
+        sb.append("<tbody>");
+
+        Map<String, Object> sortedStats = new TreeMap<>();
+        for (Map.Entry<?, ?> entry : stats.entrySet()) {
+            if (entry.getKey() instanceof String host) {
+                sortedStats.put(host, entry.getValue());
+            }
+        }
+        for (Map.Entry<String, Object> entry : sortedStats.entrySet()) {
+            String host = entry.getKey();
+            Map<?, ?> hostStats = entry.getValue() instanceof Map<?, ?> map ? map : Map.of();
+            sb.append("<tr>");
+            sb.append("<td>").append(formatHostDisplay(host, user)).append("</td>");
+            sb.append("<td>").append(getIntStat(hostStats, "ok")).append("</td>");
+            sb.append("<td>").append(getIntStat(hostStats, "changed")).append("</td>");
+            sb.append("<td>").append(getIntStat(hostStats, "failures")).append("</td>");
+            sb.append("<td>").append(getIntStat(hostStats, "unreachable")).append("</td>");
+            sb.append("</tr>");
+        }
+        sb.append("</tbody></table>");
+        return sb.toString();
+    }
+
+    private String formatHostList(String inventoryPath, List<String> hostDisplays) {
+        List<String> lines = new LinkedList<>();
+        if (inventoryPath != null && !inventoryPath.isEmpty()) {
+            lines.add(formatInventoryHeader(inventoryPath));
+        }
+        lines.addAll(hostDisplays);
+        return StringUtil.join("<br/>", lines);
+    }
+
+    private String formatInventoryHeader(String inventoryPath) {
+        return "<b>" + StringEscapeUtils.escapeHtml4(inventoryPath) + ":</b>";
+    }
+
+    private String formatHostDisplay(String host, User user) {
+        Optional<Server> server = ServerFactory.findByFqdn(host);
+        if (server.isPresent() && SystemManager.isAvailableToUser(user, server.get().getId())) {
+            return formatServerLink(server.get());
+        }
+        return StringEscapeUtils.escapeHtml4(host);
+    }
+
+    private String formatServerLink(Server server) {
+        return "<a href=\"/rhn/systems/details/Overview.do?sid=" + server.getId() + "\">"
+                + StringEscapeUtils.escapeHtml4(server.getName()) + "</a>";
+    }
+
+    private int getIntStat(Map<?, ?> stats, String key) {
+        Object value = stats.get(key);
+        if (value instanceof Number num) {
+            return num.intValue();
+        }
+        return 0;
+    }
+
+    private Set<String> getHostnamesFromPlays(Map<String, Object> result) {
+        Set<String> hosts = new HashSet<>();
+        Object playsObj = getNestedValue(result, "changes", "ret", "plays");
+        if (!(playsObj instanceof List<?> plays)) {
+            return hosts;
+        }
+        for (Object playObj : plays) {
+            if (!(playObj instanceof Map<?, ?> play)) {
+                continue;
+            }
+            Object tasksObj = play.get("tasks");
+            if (!(tasksObj instanceof List<?> tasks)) {
+                continue;
+            }
+            for (Object taskObj : tasks) {
+                if (!(taskObj instanceof Map<?, ?> task)) {
+                    continue;
+                }
+                Object hostsObj = task.get("hosts");
+                if (hostsObj instanceof Map<?, ?> hostsMap) {
+                    for (Object hostKey : hostsMap.keySet()) {
+                        if (hostKey instanceof String hostName) {
+                            hosts.add(hostName);
+                        }
+                    }
+                }
             }
         }
         return hosts;
     }
 
-    private <T> T getNestedValue(Map<String, Object> map, String... keys) {
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> getNestedMap(Map<String, Object> map, String... keys) {
+        Object value = getNestedValue(map, keys);
+        if (value instanceof Map<?, ?> nested) {
+            return (Map<String, Object>) nested;
+        }
+        return null;
+    }
+
+    private Object getNestedValue(Map<String, Object> map, String... keys) {
         Object value = map;
         for (String key : keys) {
-            value = ((Map<String, Object>) value).get(key);
+            if (!(value instanceof Map<?, ?> current)) {
+                return null;
+            }
+            value = current.get(key);
         }
-        return (T) value;
+        return value;
     }
 }

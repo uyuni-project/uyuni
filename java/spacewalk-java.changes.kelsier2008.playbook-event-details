@@ -1,0 +1,2 @@
+- Fix playbook event page missing hosts, stats, and NPE on empty
+  changes (gh#uyuni-project/uyuni#13177)
