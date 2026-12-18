@@ -54,7 +54,7 @@ ENV NPM_CONFIG_PREFIX="/usr/local/share/npm-global" \
 
 USER root
 
-RUN zypper -n install --no-recommends jq && \
+RUN zypper -n install --no-recommends bind-utils dnsmasq iproute2 ipset iptables jq && \
     zypper -n clean -a
 
 # Installed as root, so that dev cannot change them
@@ -94,6 +94,10 @@ RUN mkdir --parents /etc/claude-code /etc/opencode /etc/codex && \
       /etc/codex/config.toml /etc/codex/requirements.toml && \
     rm --recursive /tmp/settings
 
+# The firewall, set up by root when the container starts (sandbox-start)
+COPY --chmod=0500 "sandbox/sandbox-start" "/usr/local/sbin/sandbox-start"
+COPY --chmod=0500 "sandbox/init-firewall.sh" "/usr/local/sbin/init-firewall"
+COPY --chmod=0444 "sandbox/allowlist" "/usr/local/share/sandbox/allowlist"
 # COPY --chmod also sets the mode of the directory it creates
 RUN chmod 0755 /usr/local/share/sandbox
 
@@ -118,3 +122,4 @@ RUN mkdir --parents /home/dev/.claude /home/dev/.codex /home/dev/.config /home/d
 WORKDIR /home/dev
 
 USER root
+CMD ["/usr/local/sbin/sandbox-start"]

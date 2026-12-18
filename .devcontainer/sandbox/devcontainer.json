@@ -13,12 +13,23 @@
   },
   // Prepares the host directories for the mounts below
   "initializeCommand": ["bash", "${localWorkspaceFolder}/.devcontainer/sandbox/prepare-host.sh", "${localWorkspaceFolder}"],
+  // Root keeps only what sandbox-start needs: NET_ADMIN and NET_RAW for the firewall
   "runArgs": [
     "--add-host=host.containers.internal:host-gateway",
+    "--cap-drop=ALL",
+    "--cap-add=NET_ADMIN",
+    "--cap-add=NET_RAW",
     "--pids-limit=8192"
   ],
+  // Keep the command of the image: sandbox-start sets up the firewall as root
+  "overrideCommand": false,
   "init": true,
+  // The policy of the firewall
   "containerEnv": {
+    "SANDBOX_ALLOW_INTERNET": "${localEnv:SANDBOX_ALLOW_INTERNET:false}",
+    "SANDBOX_ALLOW_DOMAINS": "${localEnv:SANDBOX_ALLOW_DOMAINS}",
+    "SANDBOX_HOST_PORTS": "${localEnv:SANDBOX_HOST_PORTS:5432}",
+    "SANDBOX_ALLOW_NETWORKS": "${localEnv:SANDBOX_ALLOW_NETWORKS}",
     // The one of the image, with a larger heap
     "NODE_OPTIONS": "--max-old-space-size=4096 --dns-result-order=ipv4first --no-network-family-autoselection",
     "OPENCODE_CONFIG_DIR": "/home/dev/.opencode",
@@ -46,6 +57,8 @@
       }
     }
   },
+  // The container command runs as root, everything else as dev
+  "containerUser": "root",
   "remoteUser": "dev",
   "mounts": [
     "source=uyuni-sandbox-bashhistory,target=/commandhistory,type=volume",

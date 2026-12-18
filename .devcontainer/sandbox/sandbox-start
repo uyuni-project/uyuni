@@ -1,0 +1,40 @@
+#!/bin/bash
+
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# The command of the sandbox container, run as root when it starts: sets up the
+# firewall with the policy of the container configuration, and runs the DNS
+# resolver of the agents.
+
+# Only system directories: dev cannot put a program in front of these
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+rm --recursive --force /run/sandbox
+mkdir --mode=0755 /run/sandbox
+
+dnsmasq_pid=
+run_dnsmasq() {
+    # --no-daemon: no change of user or group, which needs capabilities
+    dnsmasq --no-daemon --conf-file=/run/sandbox/dnsmasq.conf &
+    dnsmasq_pid=$!
+}
+
+if /usr/local/sbin/init-firewall; then
+    run_dnsmasq
+else
+    # Stop the container: nothing may run without the firewall
+    echo "The firewall could not be set up, see the messages above" >&2
+    exit 1
+fi
+
+trap 'exit 0' TERM INT
+while true; do
+    if [ -n "$dnsmasq_pid" ] && ! kill -0 "$dnsmasq_pid" 2>/dev/null; then
+        echo "dnsmasq stopped, starting it again"
+        run_dnsmasq
+    fi
+    sleep 1 &
+    wait $!
+done
