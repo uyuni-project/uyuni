@@ -19,6 +19,7 @@ package com.suse.manager.utils;
 import static com.redhat.rhn.domain.action.ActionFactoryTest.addServerAction;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.redhat.rhn.domain.action.ActionFactoryTest;
@@ -149,6 +150,34 @@ public class SaltUtilsTest extends BaseTestCaseWithUser {
         saltUtils.updateSystemInfo(systemInfo, minion);
 
         assertEquals(TransactionalMode.TRANSACTIONAL, TestUtils.reload(minion).getTransactionalMode());
+    }
+
+    @Test
+    public void testSystemInfoClearsStaleLivePatchVersion() {
+        MinionServer minion = MinionServerFactoryTest.createTestMinionServer(user);
+        minion.setRunningKernel("6.4.0-150700.53.81-default");
+        minion.setKernelLiveVersion("livepatch_3");
+        SaltUtils saltUtils = new SaltUtils(new TestSystemQuery(), new TestSaltApi());
+
+        saltUtils.updateSystemInfo(JsonParser.parseString("""
+                {
+                  "module_|-kernel_live_version_|-sumautil.get_kernel_live_version_|-run": {
+                    "changes": {"ret": null}, "result": true
+                  }
+                }
+                """), minion);
+        assertNull(minion.getKernelLiveVersion());
+
+        minion.setKernelLiveVersion("livepatch_3");
+        saltUtils.updateSystemInfo(JsonParser.parseString("""
+                {
+                  "module_|-grains_update_|-grains.items_|-run": {
+                    "changes": {"ret": {"kernelrelease": "6.4.0-150700.53.90-default"}}, "result": true
+                  }
+                }
+                """), minion);
+        assertEquals("6.4.0-150700.53.90-default", minion.getRunningKernel());
+        assertNull(minion.getKernelLiveVersion());
     }
 
     /**
