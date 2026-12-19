@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-11 09:38+0100\n"
-"PO-Revision-Date: 2026-12-17 18:14+0000\n"
+"PO-Revision-Date: 2026-12-19 14:14+0000\n"
 "Last-Translator: Ferdinand Galko <galko.ferdinand@gmail.com>\n"
 "Language-Team: Slovak <https://l10n.opensuse.org/projects/uyuni/web/sk/>\n"
 "Language: sk\n"
@@ -52,23 +52,19 @@ msgstr "Malé písmeno"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:134
 msgid "Digit"
-msgstr ""
+msgstr "Číslica"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:141
-#, fuzzy
-#| msgid "Require Special Characters"
 msgid "Special Characters"
-msgstr "Vyžadujú sa špeciálne znaky"
+msgstr "Špeciálne znaky"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:161
 msgid "Maximum {count} occurrences per character"
-msgstr ""
+msgstr "Maximálne {count} výskytov na znak"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:171
-#, fuzzy
-#| msgid "Restrict Consecutive Characters"
 msgid "No consecutive identical characters"
-msgstr "Obmedzenie po sebe idúcich znakov"
+msgstr "Žiadne po sebe idúce zhodné znaky"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:188
 msgid "Confirm the password"
