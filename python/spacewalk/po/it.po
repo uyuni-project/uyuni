@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: Spacewalk\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-14 12:33+0100\n"
-"PO-Revision-Date: 2026-12-19 17:14+0000\n"
+"PO-Revision-Date: 2026-12-19 20:14+0000\n"
 "Last-Translator: Francis-might-be-available <riccifrancesco.2007@gmail.com>\n"
 "Language-Team: Italian <https://l10n.opensuse.org/projects/uyuni/backend/it/>\n"
 "Language: it\n"
@@ -116,7 +116,7 @@ msgstr ""
 #: ../server/rhnChannel.py:2169
 #, python-format
 msgid "Your account does not have access to any channels matching (release='%(release)s', arch='%(arch)s')%(www_activation)s"
-msgstr "%(release)s"
+msgstr "Il suo account non ha accesso ad alcun canale corrispondente (release='%(release)s', arch='%(arch)s')%(www_activation)s"
 
 #: ../server/rhnChannel.py:2188
 #, python-format
@@ -412,7 +412,7 @@ msgstr "Il canale specificato non esiste."
 
 #: ../common/rhnException.py:109
 msgid "Invalid channel version."
-msgstr ""
+msgstr "Versione del canale non valida."
 
 #: ../common/rhnException.py:111
 msgid ""
