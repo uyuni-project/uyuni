@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: Spacewalk\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-14 12:33+0100\n"
-"PO-Revision-Date: 2026-12-19 14:14+0000\n"
+"PO-Revision-Date: 2026-12-19 17:14+0000\n"
 "Last-Translator: Francis-might-be-available <riccifrancesco.2007@gmail.com>\n"
 "Language-Team: Italian <https://l10n.opensuse.org/projects/uyuni/backend/it/>\n"
 "Language: it\n"
@@ -155,6 +155,11 @@ msgid ""
 "\n"
 "  %(entitlement_url)s\n"
 msgstr ""
+"\n"
+"  Questo sistema è stato registrato con successo, ma non ha ancora i diritti necessari\n"
+"  per usufruire del servizio.  Per poterlo abilitare, faccia il login su questa pagina:\n"
+"\n"
+"  %(entitlement_url)s\n"
 
 #: ../server/rhnChannel.py:2476
 #, python-format
@@ -165,6 +170,11 @@ msgid ""
 "\n"
 "  %(entitlement_url)s\n"
 msgstr ""
+"\n"
+"  Questo sistema è stato registrato con successo, ma non hai diritto a nessun servizio\n"
+"  disponibile.  Per poter fare le abilitazioni, faccia il login su questa pagina:\n"
+"\n"
+"  %(entitlement_url)s\n"
 
 #. Invalid server certificate.
 #: ../server/rhnHandler.py:59
@@ -180,11 +190,11 @@ msgstr "Servizio non abilitato per il profilo di sistema: \"%s\""
 #: ../server/rhnPackage.py:119 ../server/rhnPackage.py:181
 #, python-format
 msgid "Invalid RPM package %s requested"
-msgstr ""
+msgstr "Richiesta invalida del pacchetto RPM %s"
 
 #: ../server/rhnPackage.py:125
 msgid "Package not found"
-msgstr ""
+msgstr "Pacchetto non trovato"
 
 #: ../server/rhnServer/server_class.py:102
 #, python-format
@@ -212,7 +222,7 @@ msgstr "Conteggio massimo di %s raggiunto"
 
 #: ../server/rhnServer/server_token.py:844
 msgid "Stacking of re-registration tokens with different base entitlements is not supported"
-msgstr ""
+msgstr "Non è supportato lo stacking dei token nella ri-registrazione con diritti del sistema di base differenti"
 
 #: ../server/rhnServer/server_token.py:917
 #, python-format
@@ -222,101 +232,101 @@ msgstr "Impossibile trovare il token '%s'"
 #. Cannot use activation keys from different orgs
 #: ../server/rhnServer/server_token.py:950
 msgid "Tokens from mismatching orgs"
-msgstr ""
+msgstr "Token da organizzazioni non corrispondenti"
 
 #. Two tokens with different kickstart sessions
 #: ../server/rhnServer/server_token.py:960
 msgid "Kickstart session mismatch"
-msgstr ""
+msgstr "Kickstart da sessioni non corrispondenti"
 
 #: ../server/rhnServer/server_token.py:984
 msgid "Stacking of re-registration tokens is not supported"
-msgstr ""
+msgstr "Lo stacking di ri-registrazione dei token non è supportata"
 
 #: ../server/rhnUser.py:313 ../server/rhnUser.py:316
 msgid "Invalid username/password combination"
-msgstr ""
+msgstr "Invalida combinazione \"nome utente/password\""
 
 #. 0-999: Red Hat client/client-like interaction errors:
 #: ../common/rhnException.py:57
 msgid "This does not appear to be a valid username."
-msgstr ""
+msgstr "Questo nome utente non sembra essere valido."
 
 #: ../common/rhnException.py:58
 msgid "Invalid username and password combination."
-msgstr ""
+msgstr "Invalida combinazione \"nome utente/password\"."
 
 #: ../common/rhnException.py:59
 msgid "This login is already taken, or the password is incorrect."
-msgstr ""
+msgstr "Questo login è già in uso o la password è sbagliata."
 
 #: ../common/rhnException.py:60
 msgid "Permission denied."
-msgstr ""
+msgstr "Permesso vietato."
 
 #: ../common/rhnException.py:61
 msgid "Object not found."
-msgstr ""
+msgstr "Oggetto non trovato."
 
 #: ../common/rhnException.py:62
 msgid "Invalid System Digital ID."
-msgstr ""
+msgstr "ID digitale del sistema non valido."
 
 #: ../common/rhnException.py:63
 msgid "Invalid System Credentials."
-msgstr ""
+msgstr "Credenziali del sistema non valide."
 
 #: ../common/rhnException.py:64
 msgid "Could not retrieve user data from database."
-msgstr ""
+msgstr "Non è possibile recuperare i dati dell'utente dal database."
 
 #: ../common/rhnException.py:65
 msgid "Valid username required."
-msgstr ""
+msgstr "Richiesto nome utente valido."
 
 #: ../common/rhnException.py:66
 msgid "Valid password required."
-msgstr ""
+msgstr "Richiesta password valida."
 
 #: ../common/rhnException.py:67
 msgid "Minimum username length violation."
-msgstr ""
+msgstr "Violata la lunghezza minima del nome utente."
 
 #: ../common/rhnException.py:68
 msgid "Minimum password length violation."
-msgstr ""
+msgstr "Violata la lunghezza minima della password."
 
 #: ../common/rhnException.py:69
 msgid "The username contains invalid characters."
-msgstr ""
+msgstr "Il nome utente contiene dei caratteri invalidi."
 
 #: ../common/rhnException.py:70
 msgid "File not found."
-msgstr ""
+msgstr "File non trovato."
 
 #: ../common/rhnException.py:71
 msgid "Architecture and OS version combination is not supported."
-msgstr ""
+msgstr "Combinazione dell'architettura e versione del SO non supportata."
 
 #: ../common/rhnException.py:72
 msgid "Could not retrieve system data from database."
-msgstr ""
+msgstr "Non è possibile recuperare i dati del sistema dal database."
 
 #: ../common/rhnException.py:73
 msgid "Invalid arguments passed to function."
-msgstr ""
+msgstr "Argomenti non validi passati nella funzione."
 
 #: ../common/rhnException.py:74
 msgid "Unable to retrieve requested entry."
-msgstr ""
+msgstr "Impossibile recuperare la voce richiesta."
 
 #: ../common/rhnException.py:75
 msgid "Could not update database entry."
-msgstr ""
+msgstr "Non è possibile aggiornare la voce del database."
 
 #: ../common/rhnException.py:76
 msgid "Unsupported server architecture."
-msgstr ""
+msgstr "Architettura server non supportata."
 
 #: ../common/rhnException.py:78
 #, python-format
@@ -330,14 +340,22 @@ msgid ""
 "     select \"Subscription Management\" to enable the service for this system.\n"
 "     "
 msgstr ""
+"\n"
+"     La funzione del server anonimo non è più disponibile\n"
+"\n"
+"     Si prega di ri-registrarsi questo sistema eseguendo mgr_register come root.\n"
+"     Visita la pagina https://%(hostname)s/rhn/systems/SystemEntitlements.do\n"
+"     oppure fai il login su https://%(hostname)s, andando sulla scheda \"Panoramica\" (\"Overview\"),\n"
+"     poi seleziona la voce \"Gestione Abbonamento\" (\"Subscription Management\") per poter abilitare il servizio per questo sistema.\n"
+"     "
 
 #: ../common/rhnException.py:87
 msgid "Record not available in the database."
-msgstr ""
+msgstr "Record non disponibile nel database."
 
 #: ../common/rhnException.py:88
 msgid "Invalid value for entry."
-msgstr ""
+msgstr "Valore non valido per la voce."
 
 #: ../common/rhnException.py:90
 #, python-format
@@ -349,42 +367,48 @@ msgid ""
 "     select \"Subscription Management\" to enable the service for this system.\n"
 "     "
 msgstr ""
+"\n"
+"     Questo sistema non ha i diritti necessari per il \"SUSE Multi-Linux Manager.\n"
+"     Si prega di visitare la pagina https://%(hostname)s/rhn/systems/SystemEntitlements.do\n"
+"     oppure di fare il login su https://%(hostname)s, andando sulla scheda \"Panoramica\" (\"Overview\"),\n"
+"     poi seleziona la voce \"Gestione Abbonamento\" (\"Subscription Management\") per poter abilitare il servizio in questione per questo sistema.\n"
+"     "
 
 #: ../common/rhnException.py:97
 msgid "Channel error"
-msgstr ""
+msgstr "Errore del canale"
 
 #: ../common/rhnException.py:98
 msgid "Client session token is invalid."
-msgstr ""
+msgstr "Il Token della sessione del client è invalido."
 
 #: ../common/rhnException.py:99
 msgid "Client session token has expired."
-msgstr ""
+msgstr "Il Token della sessione del client è scaduto."
 
 #: ../common/rhnException.py:100
 msgid "You are not authorized to retrieve the requested object."
-msgstr ""
+msgstr "Non sei autorizzato a recuperare l'oggetto richiesto."
 
 #: ../common/rhnException.py:101
 msgid "Invalid action"
-msgstr ""
+msgstr "Azione non valida"
 
 #: ../common/rhnException.py:103
 msgid "You are not allowed to perform administrative tasks on this system."
-msgstr ""
+msgstr "Non sei autorizzato ad eseguire operazioni amministrative su questo sistema."
 
 #: ../common/rhnException.py:106
 msgid "The system is already subscribed to the specified channel."
-msgstr ""
+msgstr "Questo sistema è già iscritto al canale specificato."
 
 #: ../common/rhnException.py:107
 msgid "The system is not currently subscribed to the specified channel."
-msgstr ""
+msgstr "Questo sistema non è attualmente iscritto al canale specificato."
 
 #: ../common/rhnException.py:108
 msgid "The specified channel does not exist."
-msgstr ""
+msgstr "Il canale specificato non esiste."
 
 #: ../common/rhnException.py:109
 msgid "Invalid channel version."
