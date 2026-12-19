@@ -1,0 +1,2 @@
+- Respect the repository sync timeout when downloading
+  `Release.gpg`

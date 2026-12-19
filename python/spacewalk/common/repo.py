@@ -301,6 +301,7 @@ class DpkgRepo:
                 signature_response = requests.get(
                     signature_uri,
                     proxies=self.proxies,
+                    timeout=self.timeout,
                 )
                 if signature_response.status_code != http.HTTPStatus.OK:
                     logging.error("Can't retrieve Release.gpg from %s", signature_uri)
