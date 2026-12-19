@@ -137,5 +137,3 @@ class Authenticator(object):
         print("Please enter the credentials of SUSE Multi-Linux Manager Administrator.")
         self.user = cli_ask("Login")
         self.password = cli_ask("Password", password=True)
-
-        self.credentials_prompts += 1

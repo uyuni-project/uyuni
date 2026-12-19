@@ -168,17 +168,15 @@ class AuthenticatorTest(unittest.TestCase):
             )
         )
 
-        # pylint: disable-next=protected-access
-        auth._get_credentials_interactive = MagicMock()
-        # pylint: disable-next=protected-access
-        auth._get_credentials_interactive.side_effect = (
-            lambda: _set_username_and_password(auth, interactive_credentials)
-        )
-
-        self.assertEqual(expected_token, auth.token())
-
-        # pylint: disable-next=protected-access
-        self.assertEqual(3, auth._get_credentials_interactive.call_count)
+        with patch(
+            "spacewalk.susemanager.authenticator.cli_ask",
+            side_effect=[value for pair in interactive_credentials for value in pair],
+        ) as mock_ask:
+            self.assertEqual(expected_token, auth.token())
+            self.assertEqual(
+                [call("Login"), call("Password", password=True)] * 3,
+                mock_ask.call_args_list,
+            )
 
         expected_login_calls = []
         for c in [cached_credentials] + interactive_credentials:
@@ -212,17 +210,15 @@ class AuthenticatorTest(unittest.TestCase):
             )
         )
 
-        # pylint: disable-next=protected-access
-        auth._get_credentials_interactive = MagicMock()
-        # pylint: disable-next=protected-access
-        auth._get_credentials_interactive.side_effect = (
-            lambda: _set_username_and_password(auth, interactive_credentials)
-        )
-
-        self.assertEqual(expected_token, auth.token())
-
-        # pylint: disable-next=protected-access
-        self.assertEqual(3, auth._get_credentials_interactive.call_count)
+        with patch(
+            "spacewalk.susemanager.authenticator.cli_ask",
+            side_effect=[value for pair in interactive_credentials for value in pair],
+        ) as mock_ask:
+            self.assertEqual(expected_token, auth.token())
+            self.assertEqual(
+                [call("Login"), call("Password", password=True)] * 3,
+                mock_ask.call_args_list,
+            )
 
         expected_login_calls = []
         for c in interactive_credentials:
@@ -261,26 +257,46 @@ class AuthenticatorTest(unittest.TestCase):
             )
         )
 
-        # pylint: disable-next=protected-access
-        auth._get_credentials_interactive = MagicMock()
-        # pylint: disable-next=protected-access
-        auth._get_credentials_interactive.side_effect = (
-            lambda: _set_username_and_password(auth, interactive_credentials)
-        )
-
-        with self.assertRaises(MaximumNumberOfAuthenticationFailures):
-            auth.token()
-        self.assertEqual(
-            Authenticator.MAX_NUM_OF_CREDENTIAL_FAILURES_ALLOWED,
-            # pylint: disable-next=protected-access
-            auth._get_credentials_interactive.call_count,
-        )
+        with patch(
+            "spacewalk.susemanager.authenticator.cli_ask",
+            side_effect=[value for pair in interactive_credentials for value in pair],
+        ) as mock_ask:
+            with self.assertRaises(MaximumNumberOfAuthenticationFailures):
+                auth.token()
+            self.assertEqual(
+                [call("Login"), call("Password", password=True)] * 3,
+                mock_ask.call_args_list,
+            )
 
         expected_login_calls = []
         for c in [cached_credentials] + interactive_credentials:
             expected_login_calls.append(call.login(c[0], c[1]))
         auth.connection.auth.assert_has_calls(expected_login_calls)
         self.assertEqual(4, auth.connection.auth.login.call_count)
+
+    def test_stop_after_three_failed_attempts_without_cached_credentials(self):
+        auth = Authenticator(
+            connection=self.mock_connection, user=None, password=None, token=None
+        )
+        auth.connection.auth.login.side_effect = xmlrpc_client.Fault(
+            2950, "Either the password or username is incorrect"
+        )
+
+        with patch(
+            "spacewalk.susemanager.authenticator.cli_ask",
+            side_effect=["interactive_username", "wrong_password"] * 3,
+        ) as mock_ask:
+            with self.assertRaises(MaximumNumberOfAuthenticationFailures):
+                auth.token()
+            self.assertEqual(
+                [call("Login"), call("Password", password=True)] * 3,
+                mock_ask.call_args_list,
+            )
+
+        self.assertEqual(
+            [call("interactive_username", "wrong_password")] * 3,
+            auth.connection.auth.login.call_args_list,
+        )
 
 
 # pylint: disable-next=redefined-builtin
