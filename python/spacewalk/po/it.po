@@ -12,8 +12,8 @@ msgstr ""
 "Project-Id-Version: Spacewalk\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-14 12:33+0100\n"
-"PO-Revision-Date: 2026-12-16 19:14+0000\n"
-"Last-Translator: Michele Bussolotto <michele.bussolotto@suse.com>\n"
+"PO-Revision-Date: 2026-12-19 14:14+0000\n"
+"Last-Translator: Francis-might-be-available <riccifrancesco.2007@gmail.com>\n"
 "Language-Team: Italian <https://l10n.opensuse.org/projects/uyuni/backend/it/>\n"
 "Language: it\n"
 "MIME-Version: 1.0\n"
@@ -116,12 +116,12 @@ msgstr ""
 #: ../server/rhnChannel.py:2169
 #, python-format
 msgid "Your account does not have access to any channels matching (release='%(release)s', arch='%(arch)s')%(www_activation)s"
-msgstr ""
+msgstr "%(release)s"
 
 #: ../server/rhnChannel.py:2188
 #, python-format
 msgid "Insufficient subscription permissions for release (%s, %s"
-msgstr ""
+msgstr "Privilegi dell'abbonamento insufficienti per il rilascio (%s, %s"
 
 #. Various messages that can be reused
 #.
@@ -129,7 +129,7 @@ msgstr ""
 #. will be safe to get rid of all this crap
 #: ../server/rhnChannel.py:2460 ../server/rhnChannel.py:2475
 msgid "System Registered but Inactive"
-msgstr ""
+msgstr "Sistema registrato ma inattivo"
 
 #: ../server/rhnChannel.py:2461
 #, python-format
@@ -140,6 +140,11 @@ msgid ""
 "because it could not be subscribed to a base channel.\n"
 "Please contact your organization administrator for assistance.\n"
 msgstr ""
+"\n"
+"Architettura e combinazione SO invalida (%s, %s).\n"
+"Il suo sistema è comunque stato registrato, ma non potrà ricevere ulteriori aggiornamenti\n"
+"perché non può iscriversi al canale di base.\n"
+"Si prega di contattare l'amministratore organizzativo per avere assistenza.\n"
 
 #: ../server/rhnChannel.py:2468
 #, python-format
