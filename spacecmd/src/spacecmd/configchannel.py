@@ -381,60 +381,58 @@ def do_configchannel_backup(self, args):
 
     fh_path = os.path.join(outputpath_base, ".metainfo")
     try:
-        # pylint: disable-next=unspecified-encoding
-        fh = open(fh_path, "w")
+        with open(fh_path, "w", encoding="utf-8") as fh:
+            for details in results:
+                dumpfile = outputpath_base + details.get("path")
+                dumpdir = dumpfile
+                print(_("Output Path:   %s") % dumpfile)
+                # pylint: disable-next=consider-using-f-string
+                fh.write("[%s]\n" % details.get("path"))
+                # pylint: disable-next=consider-using-f-string
+                fh.write("type = %s\n" % details.get("type"))
+                # pylint: disable-next=consider-using-f-string
+                fh.write("revision = %s\n" % details.get("revision"))
+                # pylint: disable-next=consider-using-f-string
+                fh.write("creation = %s\n" % details.get("creation"))
+                # pylint: disable-next=consider-using-f-string
+                fh.write("modified = %s\n" % details.get("modified"))
+
+                if details.get("type") == "symlink":
+                    # pylint: disable-next=consider-using-f-string
+                    fh.write("target_path = %s\n" % details.get("target_path"))
+                else:
+                    # pylint: disable-next=consider-using-f-string
+                    fh.write("owner = %s\n" % details.get("owner"))
+                    # pylint: disable-next=consider-using-f-string
+                    fh.write("group = %s\n" % details.get("group"))
+                    # pylint: disable-next=consider-using-f-string
+                    fh.write(
+                        "permissions_mode = %s\n" % details.get("permissions_mode")
+                    )
+
+                # pylint: disable-next=consider-using-f-string
+                fh.write("selinux_ctx = %s\n" % details.get("selinux_ctx"))
+
+                if details.get("type") in ("file", "sls"):
+                    dumpdir = os.path.dirname(dumpfile)
+
+                if not os.path.isdir(dumpdir):
+                    os.makedirs(dumpdir)
+
+                if details.get("type") in ("file", "sls"):
+                    # pylint: disable-next=consider-using-f-string
+                    fh.write("sha256 = %s\n" % details.get("sha256"))
+                    # pylint: disable-next=consider-using-f-string
+                    fh.write("binary = %s\n" % details.get("binary"))
+                    with open(dumpfile, "w", encoding="utf-8") as of:
+                        of.write(details.get("contents") or "")
+
+                fh.write("\n")
     except IOError as exc:
-        logging.error(_N('Could not create "%s" file: %s'), fh_path, str(exc))
+        logging.error(
+            _N('Could not create "%s" file: %s'), exc.filename or fh_path, str(exc)
+        )
         return 1
-
-    for details in results:
-        dumpfile = outputpath_base + details.get("path")
-        dumpdir = dumpfile
-        print(_("Output Path:   %s") % dumpfile)
-        # pylint: disable-next=consider-using-f-string
-        fh.write("[%s]\n" % details.get("path"))
-        # pylint: disable-next=consider-using-f-string
-        fh.write("type = %s\n" % details.get("type"))
-        # pylint: disable-next=consider-using-f-string
-        fh.write("revision = %s\n" % details.get("revision"))
-        # pylint: disable-next=consider-using-f-string
-        fh.write("creation = %s\n" % details.get("creation"))
-        # pylint: disable-next=consider-using-f-string
-        fh.write("modified = %s\n" % details.get("modified"))
-
-        if details.get("type") == "symlink":
-            # pylint: disable-next=consider-using-f-string
-            fh.write("target_path = %s\n" % details.get("target_path"))
-        else:
-            # pylint: disable-next=consider-using-f-string
-            fh.write("owner = %s\n" % details.get("owner"))
-            # pylint: disable-next=consider-using-f-string
-            fh.write("group = %s\n" % details.get("group"))
-            # pylint: disable-next=consider-using-f-string
-            fh.write("permissions_mode = %s\n" % details.get("permissions_mode"))
-
-        # pylint: disable-next=consider-using-f-string
-        fh.write("selinux_ctx = %s\n" % details.get("selinux_ctx"))
-
-        if details.get("type") in ("file", "sls"):
-            dumpdir = os.path.dirname(dumpfile)
-
-        if not os.path.isdir(dumpdir):
-            os.makedirs(dumpdir)
-
-        if details.get("type") in ("file", "sls"):
-            # pylint: disable-next=consider-using-f-string
-            fh.write("sha256 = %s\n" % details.get("sha256"))
-            # pylint: disable-next=consider-using-f-string
-            fh.write("binary = %s\n" % details.get("binary"))
-            # pylint: disable-next=unspecified-encoding
-            of = open(dumpfile, "w")
-            of.write(details.get("contents") or "")
-            of.close()
-
-        fh.write("\n")
-
-    fh.close()
 
     return 0
 
