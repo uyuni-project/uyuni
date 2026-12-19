@@ -472,6 +472,8 @@ public class MenuTree {
             .addChild(new MenuItem("Archived Actions").withPrimaryUrl("/rhn/schedule/ArchivedActions.do"))
             .addChild(new MenuItem("Action Chains").withPrimaryUrl("/rhn/schedule/ActionChains.do")
                     .withAltUrl("/rhn/schedule/ActionChain.do"))
+            .addChild(new MenuItem("Action Chain Templates")
+                    .withPrimaryUrl("/rhn/manager/schedule/action-chain-templates"))
             .addChild(new MenuItem("Recurring Actions").withPrimaryUrl("/rhn/manager/schedule/recurring-actions"))
             .addChild(new MenuItem("Maintenance Windows").withDir("/rhn/manager/schedule/maintenance")
                     .addChild(new MenuItem("Schedules").withPrimaryUrl("/rhn/manager/schedule/maintenance/schedules"))

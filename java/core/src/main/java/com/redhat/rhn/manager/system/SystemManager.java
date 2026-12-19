@@ -188,6 +188,7 @@ public class SystemManager extends BaseManager {
     public static final String CAP_SCRIPT_RUN = "script.run";
     public static final String CAP_SCAP = "scap.xccdf_eval";
     private static final String COUNT = "count";
+    private static final String SERVER_ID = "server_id";
     // Unix timestamp 0
     private static final String DEFAULT_EARLIEST_EVENT_DATE =
             DateTimeFormatter.ofPattern(TimeConversion.LOCAL_DATE_TIME_PATTERN).withZone(ZoneOffset.UTC)
@@ -256,7 +257,7 @@ public class SystemManager extends BaseManager {
         for (Long serverId : snapshottableServerIds) {
             CallableMode m = ModeFactory.getCallableMode("System_queries", "snapshot_server");
             Map<String, Object> in = new HashMap<>();
-            in.put("server_id", serverId);
+            in.put(SERVER_ID, serverId);
             in.put("reason", reason);
             m.execute(in, new HashMap<>());
         }
@@ -284,7 +285,7 @@ public class SystemManager extends BaseManager {
         SelectMode m = ModeFactory.getMode("Channel_queries",
                 "subscribable_channels", Map.class);
         Map<String, Object> params = new HashMap<>();
-        params.put("server_id", sid);
+        params.put(SERVER_ID, sid);
         params.put("user_id", uid);
         params.put("base_channel_id", cid);
 
@@ -1360,7 +1361,7 @@ public class SystemManager extends BaseManager {
     public static int countActions(Long sid) {
         SelectMode m = ModeFactory.getMode("System_queries", "actions_count");
         Map<String, Object> params = new HashMap<>();
-        params.put("server_id", sid);
+        params.put(SERVER_ID, sid);
         DataResult<Row> dr = makeDataResult(params, params, m);
         return ((Long) dr.get(0).get(COUNT)).intValue();
     }
@@ -1373,7 +1374,7 @@ public class SystemManager extends BaseManager {
     public static int countPackageActions(Long sid) {
         SelectMode m = ModeFactory.getMode("System_queries", "package_actions_count");
         Map<String, Object> params = new HashMap<>();
-        params.put("server_id", sid);
+        params.put(SERVER_ID, sid);
         DataResult<Row> dr = makeDataResult(params, params,  m);
         return ((Long) dr.get(0).get(COUNT)).intValue();
     }
@@ -1682,7 +1683,7 @@ public class SystemManager extends BaseManager {
         SelectMode m = ModeFactory.getMode("General_queries",
                 "activation_keys_for_server");
         Map<String, Object> params = new HashMap<>();
-        params.put("server_id", serverIn.getId());
+        params.put(SERVER_ID, serverIn.getId());
         return makeDataResult(params, Collections.emptyMap(), null, m);
     }
 
@@ -1895,7 +1896,7 @@ public class SystemManager extends BaseManager {
         CallableMode m = ModeFactory.getCallableMode("Channel_queries", "subscribe_server_to_channel");
 
         Map<String, Object> in = new HashMap<>();
-        in.put("server_id", server.getId());
+        in.put(SERVER_ID, server.getId());
         if (user != null) {
             in.put("user_id", user.getId());
         }
@@ -2038,7 +2039,7 @@ public class SystemManager extends BaseManager {
         CallableMode m = ModeFactory.getCallableMode("Channel_queries",
             "unsubscribe_server_from_channel");
         Map<String, Object> params = new HashMap<>();
-        params.put("server_id", sid);
+        params.put(SERVER_ID, sid);
         params.put("channel_id", cid);
         m.execute(params, new HashMap<>());
 
@@ -2397,6 +2398,23 @@ public class SystemManager extends BaseManager {
         Map<String, Object> params = new HashMap<>();
         params.put("uid", userId);
         return m.execute(params, serverIds).size() == serverIds.size();
+    }
+
+    /**
+     * Filter a set of server ids to the servers the user has permissions to see
+     * @param userId the user id of the user being checked
+     * @param serverIds the ids of the Servers being checked
+     * @return the ids of the servers the user can see
+     */
+    public static Set<Long> filterSystemsAvailableToUser(Long userId, Collection<Long> serverIds) {
+        if (serverIds.isEmpty()) {
+            return Set.of();
+        }
+        SelectMode m = ModeFactory.getMode("System_queries", "filter_systems_available_to_user");
+        Map<String, Object> params = new HashMap<>();
+        params.put("uid", userId);
+        DataResult<Map<String, Object>> rows = m.execute(params, new ArrayList<>(serverIds));
+        return rows.stream().map(row -> ((Number) row.get(SERVER_ID)).longValue()).collect(Collectors.toSet());
     }
 
     /**
@@ -2928,7 +2946,7 @@ public class SystemManager extends BaseManager {
     public static boolean hasPackageAvailable(Server server, Long nameId,
             Long archId, Long evrId) {
         Map<String, Object> params = new HashMap<>();
-        params.put("server_id", server.getId());
+        params.put(SERVER_ID, server.getId());
         params.put("eid", evrId);
         params.put("nid", nameId);
 
@@ -3248,7 +3266,7 @@ public class SystemManager extends BaseManager {
         for (Map<String, Object> map : dr) {
             n.setCreator(UserManager.lookupUser(user, (Long)map.get("creator")));
             n.setId((Long)map.get("id"));
-            n.setServer(lookupByIdAndUser((Long)map.get("server_id"), user));
+            n.setServer(lookupByIdAndUser((Long)map.get(SERVER_ID), user));
             n.setSubject((String)map.get("subject"));
             n.setNote((String)map.get("note"));
             n.setModified(Date.valueOf((String)map.get("modified")));

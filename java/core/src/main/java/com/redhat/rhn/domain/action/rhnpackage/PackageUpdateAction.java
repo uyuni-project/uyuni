@@ -36,7 +36,6 @@ import com.suse.manager.webui.services.SaltParameters;
 import com.suse.salt.netapi.calls.LocalCall;
 import com.suse.salt.netapi.calls.modules.State;
 
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -63,12 +62,15 @@ public class PackageUpdateAction extends PackageAction {
 
         List<Long> sids = minionSummaries.stream().map(MinionSummary::getServerId).collect(toList());
 
-        List<String> nevraStrings = getDetails().stream().map(details -> {
-            PackageName name = details.getPackageName();
-            PackageEvr evr = details.getEvr();
-            PackageArch arch = details.getArch();
-            return name.getName() + "-" + evr.toUniversalEvrString() + "." + arch.getLabel();
-        }).collect(toList());
+        // retracted packages are known by their complete NEVRA only
+        List<String> nevraStrings = getDetails().stream()
+                .filter(details -> details.getEvr() != null && details.getArch() != null)
+                .map(details -> {
+                    PackageName name = details.getPackageName();
+                    PackageEvr evr = details.getEvr();
+                    PackageArch arch = details.getArch();
+                    return name.getName() + "-" + evr.toUniversalEvrString() + "." + arch.getLabel();
+                }).collect(toList());
 
         List<Tuple2<Long, Long>> retractedPidSidPairs = ErrataFactory.retractedPackagesByNevra(nevraStrings, sids);
         Map<Long, List<Long>> retractedPidsBySid = retractedPidSidPairs.stream()
@@ -85,10 +87,7 @@ public class PackageUpdateAction extends PackageAction {
                         retractedPidsBySid.get(ms.getServerId()).isEmpty())
                 .collect(toList());
 
-        List<List<String>> pkgs =
-                getDetails().stream().map(d -> Arrays.asList(d.getPackageName().getName(),
-                        d.getArch().toUniversalArchString(), d.getEvr().toUniversalEvrString()))
-                .toList();
+        List<List<String>> pkgs = getDetails().stream().map(PackageActionDetails::toSaltPackage).toList();
         List<String> states = pkgs.isEmpty() ?
                 List.of(SaltParameters.PACKAGES_PKGUPDATE) :
                 List.of(SaltParameters.PACKAGES_PKGINSTALL);
@@ -113,9 +112,10 @@ public class PackageUpdateAction extends PackageAction {
      */
     @Override
     public LocalCall<?> prepareStagingTargets(List<MinionSummary> minionSummaries) {
+        // only a package with a version can be downloaded in advance
         List<List<String>> args = getDetails().stream()
-                .map(d -> Arrays.asList(d.getPackageName().getName(),
-                        d.getArch().toUniversalArchString(), d.getEvr().toUniversalEvrString()))
+                .filter(d -> d.getEvr() != null)
+                .map(PackageActionDetails::toSaltPackage)
                 .toList();
         LOG.info("Executing staging of packages");
         return State.apply(List.of(SaltParameters.PACKAGES_PKGDOWNLOAD),

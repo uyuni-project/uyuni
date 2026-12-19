@@ -21,9 +21,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
+import com.redhat.rhn.common.hibernate.HibernateFactory;
+import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplate;
+import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplateFactory;
 import com.redhat.rhn.domain.action.errata.ErrataAction;
 import com.redhat.rhn.domain.action.rhnpackage.PackageUpdateAction;
 import com.redhat.rhn.domain.action.server.ServerActionFactory;
@@ -611,6 +615,83 @@ public class ActionChainFactoryTest extends BaseTestCaseWithUser {
         schedules = TaskoFactory.listScheduleByLabel(jobLabel);
         assertEquals(0, schedules.size());
 
+    }
+
+    @Test
+    public void testDispatchedChainIsNeverPending() throws Exception {
+        Server server = ServerFactoryTest.createTestServer(user);
+        ActionChain oneShot = createChainWithErrataAction(server);
+        ActionChain dispatched = createChainWithErrataAction(server);
+        dispatched.setDispatched(true);
+        TestUtils.flushSession();
+
+        // without server actions, e.g. after cancelling, only the one-shot chain is pending
+        assertEquals(oneShot, ActionChainFactory.getActionChain(user, oneShot.getLabel()));
+        assertNull(ActionChainFactory.getActionChain(user, dispatched.getLabel()));
+        assertThrows(ObjectNotFoundException.class, () -> ActionChainFactory.getActionChain(user, dispatched.getId()));
+        assertEquals(List.of(oneShot), ActionChainFactory.getActionChains(user));
+        assertEquals(List.of(oneShot), ActionChainFactory.getActionChainsByModificationDate(user));
+    }
+
+    @Test
+    public void testDeleteIfDoneKeepsDispatchedChains() throws Exception {
+        Server server = ServerFactoryTest.createTestServer(user);
+        ActionChain oneShot = createChainWithErrataAction(server);
+        ActionChain dispatched = createChainWithErrataAction(server);
+        dispatched.setDispatched(true);
+        ActionChain notDone = createChainWithErrataAction(server);
+        ActionChainFactory.setTaskomaticApi(new TaskomaticApi() {
+            @Override
+            public void scheduleActionChainExecution(ActionChain actionchain) {
+                // for testing only
+            }
+        });
+        for (ActionChain chain : List.of(oneShot, dispatched, notDone)) {
+            ActionChainFactory.schedule(chain, new Date());
+        }
+        for (ActionChain chain : List.of(oneShot, dispatched)) {
+            chain.getEntries().forEach(e -> e.getAction().getServerActions().forEach(sa -> sa.setStatusCompleted()));
+        }
+
+        for (ActionChain chain : List.of(oneShot, dispatched, notDone)) {
+            ActionChainFactory.deleteIfDone(chain);
+        }
+        TestUtils.flushSession();
+
+        assertTrue(ActionChainFactory.getActionChain(oneShot.getId()).isEmpty());
+        assertTrue(ActionChainFactory.getActionChain(dispatched.getId()).isPresent());
+        assertTrue(ActionChainFactory.getActionChain(notDone.getId()).isPresent());
+    }
+
+    @Test
+    public void testDeletingTheTemplateKeepsTheRun() throws Exception {
+        ActionChainTemplate template = new ActionChainTemplate(user.getOrg(), TestUtils.randomString(), user);
+        ActionChainTemplateFactory.save(template);
+        ActionChain run = createChainWithErrataAction(ServerFactoryTest.createTestServer(user));
+        run.setDispatched(true);
+        run.setTemplate(template);
+        TestUtils.flushSession();
+        HibernateFactory.getSession().clear();
+
+        ActionChainTemplateFactory.delete(
+                ActionChainTemplateFactory.lookupById(user.getOrg(), template.getId()).orElseThrow());
+        TestUtils.flushSession();
+        HibernateFactory.getSession().clear();
+
+        ActionChain loaded = ActionChainFactory.getActionChain(run.getId()).orElseThrow();
+        assertNull(loaded.getTemplate());
+        assertTrue(loaded.isDispatched());
+    }
+
+    private ActionChain createChainWithErrataAction(Server server) {
+        ActionChain chain = ActionChainFactory.createActionChain(TestUtils.randomString(), user);
+        Action action = new ActionBuilder()
+                .ofType(ActionTypeEnum.TYPE_ERRATA)
+                .withOrg(user.getOrg())
+                .build();
+        ActionChainFactory.queueActionChainEntry(action, chain, server, 0);
+        TestUtils.saveAndFlush(action);
+        return chain;
     }
 
     /**

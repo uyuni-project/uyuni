@@ -1,0 +1,4 @@
+- Add a state to install or update packages to their latest
+  version, used by action chain templates
+- Let the package install, remove and download states accept
+  packages without architecture or version
