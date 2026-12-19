@@ -284,7 +284,10 @@ public class UbuntuErrataManager {
         LOG.debug("check deb packages in channels finished - get and parse errata");
         Stream<Entry> ubuntuErrataInfo = parseUbuntuErrata(getUbuntuErrataInfo(), packageNames);
         LOG.debug("get and parse errata finished - process Ubuntu Errata");
-        processUbuntuErrata(packagesByChannelMap, ubuntuErrataInfo);
+        if (processUbuntuErrata(packagesByChannelMap, ubuntuErrataInfo) == 0) {
+            LOG.warn("No Ubuntu errata were saved for the channels {}: the errata database has no entry matching " +
+                    "their packages", channelIds);
+        }
         LOG.debug("process Ubuntu Errata finished - done, totalMemory:{}, freeMemory:{}",
             Runtime.getRuntime().totalMemory(), Runtime.getRuntime().freeMemory());
     }
@@ -293,10 +296,11 @@ public class UbuntuErrataManager {
      * Processes ubuntu errata and tries to associate them to the given channels
      * @param packagesMap Map of deb packages by their corresponding channel
      * @param ubuntuErrataInfo list of ubuntu errata entries
+     * @return the number of errata saved
      */
-    static void processUbuntuErrata(Map<Channel, Set<PackageDto>> packagesMap, Stream<Entry> ubuntuErrataInfo) {
+    static long processUbuntuErrata(Map<Channel, Set<PackageDto>> packagesMap, Stream<Entry> ubuntuErrataInfo) {
         Set<Errata> changedErrata = new HashSet<>();
-        TimeUtils.logTime(LOG, "writing erratas to db", () -> ubuntuErrataInfo.flatMap(entry -> {
+        long savedErrata = TimeUtils.logTime(LOG, "writing erratas to db", () -> ubuntuErrataInfo.flatMap(entry -> {
             Map<Channel, Set<PackageDto>> matchingPackagesByChannel =
                     TimeUtils.logTime(LOG, "matching packages for " + entry.getId(),
                             () -> packagesMap.entrySet().stream()
@@ -401,7 +405,10 @@ public class UbuntuErrataManager {
                 }
                 return Stream.of(errata);
             });
-        }).forEach(ErrataFactory::save));
+        }).mapToLong(errata -> {
+            ErrataFactory.save(errata);
+            return 1;
+        }).sum());
 
         // add changed errata to notification queue
         Map<Long, List<Long>> errataToChannels = changedErrata.stream().collect(
@@ -416,5 +423,6 @@ public class UbuntuErrataManager {
                 ErrataManager.insertErrataCacheTask(channel);
         });
         ErrataManager.bulkErrataNotification(errataToChannels, new Date());
+        return savedErrata;
     }
 }
