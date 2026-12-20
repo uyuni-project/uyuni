@@ -190,6 +190,54 @@ public class RetractedPatchesCacheManagerTest extends BaseTestCaseWithUser {
                 result.stream().map(ErrataCacheDto::getPackageId).collect(Collectors.toSet()));
     }
 
+    /**
+     * A package retracted by a patch in another channel the server is subscribed to must not be cached,
+     * even if the channel the package is inserted for has no retracted patch.
+     */
+    @Test
+    public void testPackageRetractedInOtherSubscribedChannel() throws Exception {
+        Channel childChannel = ChannelTestUtils.createChildChannel(user, subscribedChannel);
+        SystemManager.subscribeServerToChannel(user, server, childChannel);
+
+        subscribedChannel.addPackages(List.of(oldPkg, newerPkg, newestPkg));
+        PackageTestUtils.installPackageOnServer(oldPkg, server);
+
+        // "newest" is retracted only in the child channel
+        Errata retracted = ErrataFactoryTest.createTestErrata(user.getOrg().getId());
+        retracted.setAdvisoryStatus(AdvisoryStatus.RETRACTED);
+        retracted.addPackage(newestPkg);
+        childChannel.addErrata(retracted);
+
+        ErrataCacheManager.insertCacheForChannelPackages(subscribedChannel.getId(), null, List.of(newestPkg.getId()));
+        ErrataCacheManager.insertCacheForChannelPackages(subscribedChannel.getId(), null, List.of(newerPkg.getId()));
+
+        ErrataCacheDto needingUpdates = (ErrataCacheDto) assertSingleAndGet(
+                ErrataCacheManager.packagesNeedingUpdates(server.getId()));
+        assertEquals(newerPkg.getId(), needingUpdates.getPackageId());
+    }
+
+    /**
+     * A patch retracted in a channel the server is not subscribed to must not affect the cache of the server.
+     */
+    @Test
+    public void testPackageRetractedInUnrelatedChannel() throws Exception {
+        Channel unrelatedChannel = ChannelTestUtils.createBaseChannel(user);
+
+        subscribedChannel.addPackages(List.of(oldPkg, newerPkg, newestPkg));
+        PackageTestUtils.installPackageOnServer(oldPkg, server);
+
+        Errata retracted = ErrataFactoryTest.createTestErrata(user.getOrg().getId());
+        retracted.setAdvisoryStatus(AdvisoryStatus.RETRACTED);
+        retracted.addPackage(newestPkg);
+        unrelatedChannel.addErrata(retracted);
+
+        ErrataCacheManager.insertCacheForChannelPackages(subscribedChannel.getId(), null, List.of(newestPkg.getId()));
+
+        ErrataCacheDto needingUpdates = (ErrataCacheDto) assertSingleAndGet(
+                ErrataCacheManager.packagesNeedingUpdates(server.getId()));
+        assertEquals(newestPkg.getId(), needingUpdates.getPackageId());
+    }
+
     private <T> T assertSingleAndGet(Collection<T> items) {
         assertEquals(1, items.size());
         return items.iterator().next();
