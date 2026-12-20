@@ -3,6 +3,8 @@
 
 # Helpers of the Build Validation upgrade features (features/build_validation/upgrade).
 
+require 'shellwords'
+
 # Target of the upgrade, recorded on the controller by the pipeline:
 # UPGRADE_<SERVER|PROXY>_REGISTRY  registry host and path prefix, e.g. registry.suse.de/suse/maintenance/1234/project
 # UPGRADE_<SERVER|PROXY>_TAG       image tag
@@ -134,7 +136,7 @@ def update_uyuni_tools_from_upgrade_repository(host)
   versions = { 'before' => installed_uyuni_tools_version(host) }
   remove_upgrade_tools_repository(host)
   begin
-    node.run("zypper --non-interactive addrepo --no-gpgcheck #{repository} upgrade_tools_repo", runs_in_container: false)
+    node.run("zypper --non-interactive addrepo --no-gpgcheck #{Shellwords.escape(repository)} upgrade_tools_repo", runs_in_container: false)
     versions['repository'] = upgrade_repository_version(host)
     node.run(update_cmd, runs_in_container: false, timeout: 900, verbose: true)
   ensure
@@ -168,7 +170,7 @@ end
 def pull_upgrade_server_image
   registry_host, image_path = upgrade_registry('server')
   image = "#{registry_host}/#{image_path.call('server')}:#{upgrade_setting('UPGRADE_SERVER_TAG')}"
-  get_target('server').run("podman pull #{image}", runs_in_container: false, timeout: 1800, verbose: true)
+  get_target('server').run("podman pull #{Shellwords.escape(image)}", runs_in_container: false, timeout: 1800, verbose: true)
 end
 
 # Command to upgrade the containers of the server or the proxy to the images of the upgrade target. The flags depend on the
@@ -181,15 +183,15 @@ def upgrade_containers_command(host)
   tool = host == 'server' ? 'mgradm' : 'mgrpxy'
   help, _code = get_target(host).run("#{tool} upgrade podman -h", runs_in_container: false)
   registry_host, image_path = upgrade_registry(host)
-  base = "#{tool} upgrade podman --tag #{upgrade_setting("UPGRADE_#{host.upcase}_TAG")}"
+  base = "#{tool} upgrade podman --tag #{Shellwords.escape(upgrade_setting("UPGRADE_#{host.upcase}_TAG"))}"
   unless help.include?('--registry-host')
     registry = [registry_host, image_path.call('')].join('/').chomp('/')
-    return "#{base} --registry #{registry}"
+    return "#{base} --registry #{Shellwords.escape(registry)}"
   end
 
   images = UPGRADE_IMAGE_FLAGS[host]
-  flags = images.select { |flag, _name| help.include?("--#{flag}") }.map { |flag, name| "--#{flag} #{image_path.call(name)}" }
-  "#{base} --registry-host #{registry_host} #{flags.join(' ')}"
+  flags = images.select { |flag, _name| help.include?("--#{flag}") }.map { |flag, name| "--#{flag} #{Shellwords.escape(image_path.call(name))}" }
+  "#{base} --registry-host #{Shellwords.escape(registry_host)} #{flags.join(' ')}"
 end
 
 # Upgrade the containers of the server or the proxy to the images of the upgrade target.
@@ -226,7 +228,7 @@ def check_upgraded_images(host)
   problems =
     running.filter_map do |container|
       reference = "#{registry_host}/#{image_path.call(UPGRADE_COMPONENT_IMAGES[host][container])}:#{tag}"
-      target_id, code = get_target(host).run("podman image inspect --format '{{.Id}}' #{reference}", runs_in_container: false, check_errors: false)
+      target_id, code = get_target(host).run("podman image inspect --format '{{.Id}}' #{Shellwords.escape(reference)}", runs_in_container: false, check_errors: false)
       next "#{container}: target image #{reference} is not available" unless code.zero?
 
       current_id = container_image_id(host, container)
