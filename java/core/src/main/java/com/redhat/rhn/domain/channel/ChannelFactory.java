@@ -84,6 +84,8 @@ import jakarta.persistence.TypedQuery;
 public class ChannelFactory extends HibernateFactory {
 
     private static final String CHANNEL_QUERIES = "Channel_queries";
+    // first key of the PostgreSQL advisory lock used to lock a channel
+    private static final int CHANNEL_LOCK_NAMESPACE = 0x43484e4c; // "CHNL"
     private static final String LABEL = "label";
     private static final String ORG_ID = "org_id";
 
@@ -2005,12 +2007,19 @@ public class ChannelFactory extends HibernateFactory {
     }
 
     /**
-     * Locks the given Channel for update on a database level
+     * Locks the given Channel on a database level until the end of the current transaction.
+     * <p>
+     * This serializes the writers which call this method. It is an advisory lock and not a row lock,
+     * so it does not block inserts referencing the channel (e.g. a system subscribing to it).
      *
      * @param c Channel to lock
      */
     public static void lock(Channel c) {
-        singleton.lockObject(Channel.class, c.getId());
+        SelectMode m = ModeFactory.getMode(CHANNEL_QUERIES, "lock_channel");
+        Map<String, Object> params = new HashMap<>();
+        params.put("lock_namespace", CHANNEL_LOCK_NAMESPACE);
+        params.put("channel_id", c.getId());
+        m.execute(params);
     }
 
     /**
