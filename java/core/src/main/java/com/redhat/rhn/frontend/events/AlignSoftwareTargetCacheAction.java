@@ -20,6 +20,7 @@ import com.redhat.rhn.domain.contentmgmt.ContentProjectFactory;
 import com.redhat.rhn.domain.contentmgmt.EnvironmentTarget.Status;
 import com.redhat.rhn.domain.contentmgmt.SoftwareEnvironmentTarget;
 import com.redhat.rhn.domain.user.UserFactory;
+import com.redhat.rhn.manager.channel.ChannelManager;
 import com.redhat.rhn.manager.contentmgmt.ContentManager;
 import com.redhat.rhn.manager.errata.ErrataManager;
 import com.redhat.rhn.manager.errata.cache.ErrataCacheManager;
@@ -56,15 +57,17 @@ public class AlignSoftwareTargetCacheAction implements MessageAction {
             Channel channel = target.getChannel();
             LOG.debug("Calculating errata cache: {}", msg);
             // a step handles either the removed errata and packages, or one added erratum, or added packages,
-            // in this order
+            // in this order. The notifications of the added errata stay pending until the last step.
             ErrataCacheManager.deleteCacheEntriesForChannelErrata(channel.getId(), msg.getRemovedErrataIds());
             ErrataCacheManager.deleteCacheEntriesForChannelPackages(channel.getId(), msg.getRemovedPackageIds());
             msg.getAddedErrataIds()
-                    .forEach(errataId -> ErrataCacheManager.refreshErrataCache(channel.getId(), errataId));
+                    .forEach(errataId -> ErrataCacheManager.insertCacheForChannelErrata(channel.getId(), errataId));
             ErrataCacheManager.insertCacheForChannelPackages(channel.getId(), null, msg.getAddedPackageIds());
 
             if (msg.isLast()) {
                 new ContentManager().requestRepodataRegen(channel, UserFactory.lookupById(msg.getUserId()));
+                // the channel is in the repodata queue now, so the notifications are held back until it is done
+                ErrataManager.releasePendingErrataNotifications(channel.getId());
                 target.setStatus(Status.GENERATING_REPODATA);
                 // the errata are committed now, so the search server can see them
                 ErrataManager.updateSearchIndex();
@@ -102,8 +105,11 @@ public class AlignSoftwareTargetCacheAction implements MessageAction {
                 target.setStatus(Status.FAILED);
                 ContentProjectFactory.save(target);
                 // the content is already aligned and a new build would not notice the missing cache entries,
-                // so let taskomatic recalculate the cache of the channel
+                // so let taskomatic recalculate the cache of the channel. The notifications are released after the
+                // repodata, which have not been requested yet, are regenerated.
                 ErrataManager.insertErrataCacheTask(target.getChannel());
+                ChannelManager.queueChannelChange(target.getChannel().getLabel(), "java::alignChannel",
+                        "Channel aligned");
                 ErrataManager.releasePendingErrataNotifications(target.getChannel().getId());
             }
         };

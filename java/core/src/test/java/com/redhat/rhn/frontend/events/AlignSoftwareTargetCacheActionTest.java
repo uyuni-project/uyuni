@@ -17,6 +17,7 @@ import static java.util.Collections.emptyList;
 import static java.util.Optional.empty;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -198,6 +199,41 @@ public class AlignSoftwareTargetCacheActionTest extends BaseTestCaseWithUser {
     }
 
     /**
+     * The notifications of the added errata stay pending while the cache is calculated. The last step requests the
+     * repodata and releases them, so they are held back until the repodata are regenerated.
+     */
+    @Test
+    public void testNotificationsReleasedWithRepodataRequestInLastStep() {
+        Errata errata1 = ErrataFactoryTest.createTestErrata(user.getOrg().getId());
+        Errata errata2 = ErrataFactoryTest.createTestErrata(user.getOrg().getId());
+        ErrataManager.addPendingErrataNotification(errata1.getId(), channel.getId());
+        ErrataManager.addPendingErrataNotification(errata2.getId(), channel.getId());
+
+        action.execute(new AlignSoftwareTargetCacheMsg(target.getId(), user.getId(), emptyList(), emptyList(),
+                List.of(errata1.getId(), errata2.getId()), emptyList()));
+
+        // first step
+        assertEquals(1, published.size());
+        assertNull(ErrataManager.listErrataNotifications(errata1).get(0).get("next_action"));
+        assertEquals(0, countRepodataRequests());
+
+        action.execute(published.get(0));
+
+        assertEquals(Status.GENERATING_REPODATA, target.getStatus());
+        assertEquals(1, countRepodataRequests());
+        assertNotNull(ErrataManager.listErrataNotifications(errata1).get(0).get("next_action"));
+        assertNotNull(ErrataManager.listErrataNotifications(errata2).get(0).get("next_action"));
+    }
+
+    private int countRepodataRequests() {
+        Number requests = (Number) HibernateFactory.getSession()
+                .createNativeQuery("SELECT count(*) FROM rhnRepoRegenQueue WHERE channel_label = :label")
+                .setParameter("label", channel.getLabel())
+                .getSingleResult();
+        return requests.intValue();
+    }
+
+    /**
      * A failure marks the target as failed and schedules the recalculation of the cache of the channel
      */
     @Test
@@ -224,7 +260,8 @@ public class AlignSoftwareTargetCacheActionTest extends BaseTestCaseWithUser {
                 .setParameter("cid", channel.getId())
                 .getSingleResult();
         assertEquals(1, tasks.intValue());
-        // the notification is not held back anymore
+        // the repodata are requested before the notification is released
+        assertEquals(1, countRepodataRequests());
         assertEquals(1, ErrataManager.listErrataNotifications(errata).size());
         assertNotNull(ErrataManager.listErrataNotifications(errata).get(0).get("next_action"));
     }

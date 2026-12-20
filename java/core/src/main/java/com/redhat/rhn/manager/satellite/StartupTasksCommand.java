@@ -21,6 +21,7 @@ import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.domain.channel.Channel;
 import com.redhat.rhn.domain.contentmgmt.ContentProjectFactory;
 import com.redhat.rhn.manager.BaseTransactionCommand;
+import com.redhat.rhn.manager.channel.ChannelManager;
 import com.redhat.rhn.manager.errata.ErrataManager;
 
 import org.apache.logging.log4j.LogManager;
@@ -57,6 +58,9 @@ public class StartupTasksCommand extends BaseTransactionCommand {
             }
             staleChannels.forEach(channel -> {
                 ErrataManager.insertErrataCacheTask(channel);
+                // the repodata may not have been requested, so the notifications are released after they are
+                // regenerated
+                ChannelManager.queueChannelChange(channel.getLabel(), "java::alignChannel", "Channel aligned");
                 ErrataManager.releasePendingErrataNotifications(channel.getId());
             });
         }
