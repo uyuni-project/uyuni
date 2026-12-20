@@ -18,6 +18,7 @@
 package com.redhat.rhn.common.messaging;
 
 import com.redhat.rhn.common.conf.Config;
+import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.domain.server.ServerFactory;
 import com.redhat.rhn.domain.server.ServerGroupFactory;
 import com.redhat.rhn.frontend.events.AlignSoftwareTargetAction;
@@ -83,6 +84,9 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Stream;
 
+import jakarta.transaction.Status;
+import jakarta.transaction.Synchronization;
+
 /**
  * A class that passes messages from the sender to an action class
  */
@@ -137,6 +141,31 @@ public class MessageQueue {
         if (LOGGER.isDebugEnabled()) {
             LOGGER.debug("publish(EventMessage) - end");
         }
+    }
+
+    /**
+     * Publish a new message once the current transaction has been committed. If the transaction is rolled back,
+     * the message is dropped. The message of an {@link EventDatabaseMessage} is otherwise processed after a rollback
+     * as well, which is wrong for a message which continues the work of the transaction.
+     * @param msg EventMessage to publish to queue after the commit.
+     */
+    public static void publishAfterCommit(EventMessage msg) {
+        HibernateFactory.getSession().getTransaction().registerSynchronization(new Synchronization() {
+            @Override
+            public void beforeCompletion() {
+                // nothing to do
+            }
+
+            @Override
+            public void afterCompletion(int status) {
+                if (status == Status.STATUS_COMMITTED) {
+                    publish(msg);
+                }
+                else {
+                    LOGGER.warn("Transaction was not committed, dropping message {}", msg);
+                }
+            }
+        });
     }
 
     /**

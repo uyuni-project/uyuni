@@ -80,11 +80,12 @@ public class AlignSoftwareTargetCacheAction implements MessageAction {
     }
 
     /**
-     * Publishes the message for the next step. The message is processed after the current transaction has finished.
+     * Publishes the message for the next step. The message is processed after the current transaction has been
+     * committed, so a step is never skipped if its transaction fails.
      * @param msg the message
      */
     protected void publish(AlignSoftwareTargetCacheMsg msg) {
-        MessageQueue.publish(msg);
+        MessageQueue.publishAfterCommit(msg);
     }
 
     @Override

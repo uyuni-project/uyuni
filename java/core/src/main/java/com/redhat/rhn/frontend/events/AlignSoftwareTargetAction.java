@@ -73,8 +73,9 @@ public class AlignSoftwareTargetAction implements MessageAction {
             if (msg.isDeferCacheCalculation()) {
                 AlignedContent content = contentManager.alignEnvironmentTargetContent(filters, sourceChannel,
                         targetChannel, msg.getUser());
-                // the target stays in status BUILDING until the cache is calculated
-                MessageQueue.publish(new AlignSoftwareTargetCacheMsg(targetId, msg.getUser().getId(),
+                // the target stays in status BUILDING until the cache is calculated. The calculation must not start
+                // if the alignment is rolled back
+                MessageQueue.publishAfterCommit(new AlignSoftwareTargetCacheMsg(targetId, msg.getUser().getId(),
                         content.removedErrataIds(), content.removedPackageIds(),
                         content.errataIds(), content.packageIds()));
             }
