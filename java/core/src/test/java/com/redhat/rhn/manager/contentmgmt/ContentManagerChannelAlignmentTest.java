@@ -1044,9 +1044,9 @@ public class ContentManagerChannelAlignmentTest extends BaseTestCaseWithUser {
     }
 
     private int countNotifications(Long errataId, boolean pending) {
-        Number count = (Number) HibernateFactory.getSession()
+        Long count = HibernateFactory.getSession()
                 .createNativeQuery("SELECT count(*) FROM rhnErrataQueue WHERE errata_id = :eid AND channel_id = :cid " +
-                        "AND next_action IS " + (pending ? "" : "NOT ") + "NULL")
+                        "AND next_action IS " + (pending ? "" : "NOT ") + "NULL", Long.class)
                 .setParameter("eid", errataId)
                 .setParameter("cid", tgtChannel.getId())
                 .getSingleResult();

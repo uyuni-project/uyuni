@@ -257,9 +257,9 @@ public class RetractedPatchesCacheManagerTest extends BaseTestCaseWithUser {
         ErrataCacheManager.insertCacheForChannelPackages(subscribedChannel.getId(), errata.getId(),
                 List.of(newerPkg.getId()));
 
-        Number rows = (Number) HibernateFactory.getSession()
+        Long rows = HibernateFactory.getSession()
                 .createNativeQuery("SELECT count(*) FROM rhnServerNeededCache " +
-                        "WHERE server_id = :sid AND channel_id = :cid")
+                        "WHERE server_id = :sid AND channel_id = :cid", Long.class)
                 .setParameter("sid", server.getId())
                 .setParameter("cid", subscribedChannel.getId())
                 .getSingleResult();

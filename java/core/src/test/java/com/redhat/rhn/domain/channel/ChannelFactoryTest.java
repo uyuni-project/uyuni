@@ -883,8 +883,8 @@ public class ChannelFactoryTest extends BaseTestCase {
     }
 
     private static long countAdvisoryLocks(String query, Channel channel) {
-        return ((Number) HibernateFactory.getSession().createNativeQuery(query)
+        return HibernateFactory.getSession().createNativeQuery(query, Long.class)
                 .setParameter("cid", channel.getId())
-                .getSingleResult()).longValue();
+                .getSingleResult();
     }
 }

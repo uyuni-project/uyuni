@@ -226,8 +226,8 @@ public class AlignSoftwareTargetCacheActionTest extends BaseTestCaseWithUser {
     }
 
     private int countRepodataRequests() {
-        Number requests = (Number) HibernateFactory.getSession()
-                .createNativeQuery("SELECT count(*) FROM rhnRepoRegenQueue WHERE channel_label = :label")
+        Long requests = HibernateFactory.getSession()
+                .createNativeQuery("SELECT count(*) FROM rhnRepoRegenQueue WHERE channel_label = :label", Long.class)
                 .setParameter("label", channel.getLabel())
                 .getSingleResult();
         return requests.intValue();
@@ -254,8 +254,9 @@ public class AlignSoftwareTargetCacheActionTest extends BaseTestCaseWithUser {
         action.getExceptionHandler().accept(e);
 
         assertEquals(Status.FAILED, target.getStatus());
-        Number tasks = (Number) HibernateFactory.getSession()
-                .createNativeQuery("SELECT count(*) FROM rhnTaskQueue WHERE task_name = :name AND task_data = :cid")
+        Long tasks = HibernateFactory.getSession()
+                .createNativeQuery("SELECT count(*) FROM rhnTaskQueue WHERE task_name = :name AND task_data = :cid",
+                        Long.class)
                 .setParameter("name", ErrataCacheWorker.BY_CHANNEL)
                 .setParameter("cid", channel.getId())
                 .getSingleResult();

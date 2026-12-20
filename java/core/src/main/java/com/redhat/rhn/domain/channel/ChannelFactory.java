@@ -2029,11 +2029,10 @@ public class ChannelFactory extends HibernateFactory {
      * @return the list of errata ids
      */
     public static List<Long> listErrataIds(Long channelId) {
-        List<? extends Number> ids = HibernateFactory.getSession()
-                .createNativeQuery("SELECT errata_id FROM rhnChannelErrata WHERE channel_id = :cid")
+        return HibernateFactory.getSession()
+                .createNativeQuery("SELECT errata_id FROM rhnChannelErrata WHERE channel_id = :cid", Long.class)
                 .setParameter("cid", channelId)
                 .getResultList();
-        return ids.stream().map(Number::longValue).collect(Collectors.toList());
     }
 
     /**
