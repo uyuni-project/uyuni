@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 SUSE LLC
+ * SPDX-FileCopyrightText: 2026 Neev Rambhia <neev.rambhia20may2008@gmail.com>
  *
  * SPDX-License-Identifier: GPL-2.0-only
  */
