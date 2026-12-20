@@ -1285,6 +1285,7 @@ public class ContentManager {
         content.errataIds().forEach(errataId -> ErrataCacheManager.refreshErrataCache(tgt.getId(), errataId));
         ErrataCacheManager.insertCacheForChannelPackages(tgt.getId(), null, content.packageIds());
         requestRepodataRegen(tgt, user);
+        ErrataManager.updateSearchIndex();
     }
 
     /**
@@ -1299,9 +1300,9 @@ public class ContentManager {
      * Align packages and errata of the {@link Channel} to the source {@link Channel}, without calculating the cache
      * entries (rhnServerNeededCache) for the errata and packages added to the channel and without requesting the
      * repodata regeneration. The caller has to take care of all of it, see
-     * {@link ErrataCacheManager#refreshErrataCache}, {@link ErrataCacheManager#insertCacheForChannelPackages}
-     * and {@link #requestRepodataRegen}. The cache entries of the errata have to be inserted first.
-     * This allows running the expensive cache calculation outside of the transaction of the alignment.
+     * {@link ErrataCacheManager#refreshErrataCache}, {@link ErrataCacheManager#insertCacheForChannelPackages},
+     * {@link #requestRepodataRegen} and {@link ErrataManager#updateSearchIndex()}. The cache entries of the errata
+     * have to be inserted first.
      *
      * @param filters the filters
      * @param src the source {@link Channel}
@@ -1352,10 +1353,22 @@ public class ContentManager {
 
         // Also check if content of cloned errata needs alignment (advisory status etc.)
         if (user.getOrg().getOrgConfig().isClmSyncPatches()) {
+            Set<Channel> channelsToRefresh = new HashSet<>();
             ChannelManager.listErrataNeedingResync(tgt, user).forEach(e -> {
                 ClonedErrata cloned = (ClonedErrata) ErrataManager.lookupErrata(e.getId(), user);
-                ErrataFactory.syncErrataDetails(cloned);
+                channelsToRefresh.addAll(ErrataFactory.syncErrataDetailsDeferringChannelRefresh(cloned));
             });
+            // The repodata of a target which is being built are requested by its last cache step. An earlier request
+            // could be consumed by taskomatic while the target is still BUILDING and leave it stuck in
+            // GENERATING_REPODATA. So only the newest packages of these channels are refreshed. The target itself
+            // is refreshed below.
+            channelsToRefresh.removeIf(c -> c.getId().equals(tgt.getId()));
+            Map<Boolean, List<Channel>> channelsByBuilding = channelsToRefresh.stream()
+                    .collect(Collectors.partitioningBy(ContentManager::isTargetBuilding));
+            // refresh every channel only once, after all the errata are synced
+            HibernateFactory.getSession().flush();
+            channelsByBuilding.get(true).forEach(c -> ChannelFactory.refreshNewestPackageCache(c, "sync errata"));
+            ErrataFactory.refreshChannels(channelsByBuilding.get(false));
         }
 
         // update the channel newest packages cache
@@ -1365,6 +1378,12 @@ public class ContentManager {
                 .filter(errataId -> !oldTgtErrataIds.contains(errataId))
                 .collect(toList());
         return new AlignedContent(newErrataIds, extractPackageIds(newTgtPackages));
+    }
+
+    private static boolean isTargetBuilding(Channel channel) {
+        return ContentProjectFactory.lookupEnvironmentTargetByChannelLabel(channel.getLabel())
+                .map(t -> t.getStatus() == EnvironmentTarget.Status.BUILDING)
+                .orElse(false);
     }
 
     /**

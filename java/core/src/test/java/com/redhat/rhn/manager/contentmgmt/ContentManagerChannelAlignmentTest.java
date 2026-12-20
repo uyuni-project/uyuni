@@ -41,8 +41,13 @@ import com.redhat.rhn.domain.channel.ChannelFactory;
 import com.redhat.rhn.domain.channel.ChannelFactoryTest;
 import com.redhat.rhn.domain.channel.ChannelTestUtility;
 import com.redhat.rhn.domain.channel.ClonedChannel;
+import com.redhat.rhn.domain.contentmgmt.ContentEnvironment;
 import com.redhat.rhn.domain.contentmgmt.ContentFilter;
+import com.redhat.rhn.domain.contentmgmt.ContentProject;
+import com.redhat.rhn.domain.contentmgmt.ContentProjectFactory;
+import com.redhat.rhn.domain.contentmgmt.EnvironmentTarget;
 import com.redhat.rhn.domain.contentmgmt.FilterCriteria;
+import com.redhat.rhn.domain.contentmgmt.SoftwareEnvironmentTarget;
 import com.redhat.rhn.domain.errata.AdvisoryStatus;
 import com.redhat.rhn.domain.errata.Errata;
 import com.redhat.rhn.domain.errata.ErrataFactoryTest;
@@ -865,6 +870,77 @@ public class ContentManagerChannelAlignmentTest extends BaseTestCaseWithUser {
         contentManager.alignEnvironmentTargetSync(emptyList(), srcChannel, tgtChannel, user);
         assertEquals(1, tgtChannel.getErratas().size()); // assumption
         assertEquals(AdvisoryStatus.RETRACTED, tgtChannel.getErratas().iterator().next().getAdvisoryStatus());
+    }
+
+    /**
+     * Tests that syncing patches does not request the repodata of the target on its own, this is done when the
+     * alignment is complete.
+     */
+    @Test
+    public void testClmSyncDoesNotQueueRepodataOfTarget() {
+        srcChannel.getErratas().iterator().next().setOrg(null);  // turn this into a vendor patch
+        ChannelManager.addCloneInfo(srcChannel.getId(), tgtChannel.getId());
+        tgtChannel = TestUtils.reload(tgtChannel);
+        contentManager.alignEnvironmentTargetSync(emptyList(), srcChannel, tgtChannel, user);
+
+        OrgManager.setClmSyncPatchesConfig(user, user.getOrg().getId(), true);
+        srcChannel.getErratas().iterator().next().setAdvisoryStatus(AdvisoryStatus.RETRACTED);
+        contentManager.alignEnvironmentTargetSync(emptyList(), srcChannel, tgtChannel, user);
+
+        // the patch was synced
+        assertEquals(AdvisoryStatus.RETRACTED, tgtChannel.getErratas().iterator().next().getAdvisoryStatus());
+        Long queued = HibernateFactory.getSession()
+                .createNativeQuery("SELECT count(*) FROM rhnRepoRegenQueue " +
+                        "WHERE channel_label = :label AND client = 'java::syncErrata'", Long.class)
+                .setParameter("label", tgtChannel.getLabel())
+                .getSingleResult();
+        assertEquals(0L, queued);
+    }
+
+    /**
+     * Tests that syncing patches does not request the repodata of other targets which are being built and share the
+     * patch, while the channels which are not being built are still requested.
+     */
+    @Test
+    public void testClmSyncDoesNotQueueRepodataOfOtherBuildingTarget() throws Exception {
+        srcChannel.getErratas().iterator().next().setOrg(null);  // turn this into a vendor patch
+        ChannelManager.addCloneInfo(srcChannel.getId(), tgtChannel.getId());
+        tgtChannel = TestUtils.reload(tgtChannel);
+        contentManager.alignEnvironmentTargetSync(emptyList(), srcChannel, tgtChannel, user);
+
+        // two other channels contain the cloned patch, one of them is the target of a build in progress
+        Errata cloned = tgtChannel.getErratas().iterator().next();
+        Channel buildingChannel = ChannelTestUtils.createBaseChannel(user);
+        Channel otherChannel = ChannelTestUtils.createBaseChannel(user);
+        buildingChannel.addErrata(cloned);
+        otherChannel.addErrata(cloned);
+        HibernateFactory.getSession().flush();
+        HibernateFactory.getSession().refresh(cloned);
+
+        ContentProject project = new ContentProject("clmtest", "CLM test", "CLM test", user.getOrg());
+        ContentProjectFactory.save(project);
+        ContentEnvironment env = new ContentEnvironment("dev", "Development", null, project);
+        ContentProjectFactory.save(env);
+        SoftwareEnvironmentTarget building = new SoftwareEnvironmentTarget(env, buildingChannel);
+        building.setStatus(EnvironmentTarget.Status.BUILDING);
+        env.addTarget(building);
+        ContentProjectFactory.save(building);
+
+        OrgManager.setClmSyncPatchesConfig(user, user.getOrg().getId(), true);
+        srcChannel.getErratas().iterator().next().setAdvisoryStatus(AdvisoryStatus.RETRACTED);
+        contentManager.alignEnvironmentTargetSync(emptyList(), srcChannel, tgtChannel, user);
+
+        assertEquals(0, countSyncRepodataRequests(buildingChannel));
+        assertEquals(1, countSyncRepodataRequests(otherChannel));
+    }
+
+    private static int countSyncRepodataRequests(Channel channel) {
+        Long count = HibernateFactory.getSession()
+                .createNativeQuery("SELECT count(*) FROM rhnRepoRegenQueue " +
+                        "WHERE channel_label = :label AND client = 'java::syncErrata'", Long.class)
+                .setParameter("label", channel.getLabel())
+                .getSingleResult();
+        return count.intValue();
     }
 
     private static Package copyPackage(Package fromPkg, User user, String version) {

@@ -279,7 +279,8 @@ public class ErrataManager extends BaseManager {
      * Synchronously merge given {@link Errata} from source {@link Channel} to target {@link Channel}, without
      * inserting the cache entries and replacing the notifications for them. This is the expensive part of merging,
      * so it can be done later for the errata added to the channel, see
-     * {@link ErrataCacheManager#refreshErrataCache}.
+     * {@link ErrataCacheManager#refreshErrataCache}. The search index is not updated either, see
+     * {@link #updateSearchIndex()}.
      *
      * @param user User performing the operation
      * @param errataToMergeIn set of {@link Errata} to merge
@@ -1622,7 +1623,7 @@ public class ErrataManager extends BaseManager {
      * update the errata search index.
      * @return true if index was updated, false otherwise.
      */
-    private static boolean updateSearchIndex() {
+    public static boolean updateSearchIndex() {
         boolean flag = false;
 
         try {
@@ -2216,8 +2217,9 @@ public class ErrataManager extends BaseManager {
      * @param channelId the channel id
      * @param errataToClone the errata ids to clone
      * @param requestRepodataRegen if channel repodata should be regenerated after the cloning
-     * @param refreshCache if the cache entries and notifications should be inserted for the errata. If not, the
-     * caller has to do it, see {@link ErrataCacheManager#refreshErrataCache}
+     * @param refreshCache if the cache entries and notifications should be inserted for the errata and the search
+     * index updated. If not, the caller has to do it, see {@link ErrataCacheManager#refreshErrataCache} and
+     * {@link #updateSearchIndex()}
      * @param user the user
      */
     private static void cloneErrata(Long channelId, Collection<Long> errataToClone, boolean requestRepodataRegen,
@@ -2269,7 +2271,9 @@ public class ErrataManager extends BaseManager {
         }
 
         // update search index via XMLRPC
-        updateSearchIndex();
+        if (refreshCache) {
+            updateSearchIndex();
+        }
     }
 
     /**

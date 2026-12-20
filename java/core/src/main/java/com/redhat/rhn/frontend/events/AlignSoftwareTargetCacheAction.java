@@ -62,6 +62,8 @@ public class AlignSoftwareTargetCacheAction implements MessageAction {
             if (msg.isLast()) {
                 new ContentManager().requestRepodataRegen(channel, UserFactory.lookupById(msg.getUserId()));
                 target.setStatus(Status.GENERATING_REPODATA);
+                // the errata are committed now, so the search server can see them
+                ErrataManager.updateSearchIndex();
                 LOG.info("Finished aligning target {}", target.getId());
             }
             else {
