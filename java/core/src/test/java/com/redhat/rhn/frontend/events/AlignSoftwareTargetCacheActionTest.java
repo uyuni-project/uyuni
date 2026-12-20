@@ -98,6 +98,7 @@ public class AlignSoftwareTargetCacheActionTest extends BaseTestCaseWithUser {
     @Test
     public void testCalculatesCacheAndFinishesWithLastStep() {
         action.execute(new AlignSoftwareTargetCacheMsg(target.getId(), user.getId(), emptyList(), emptyList(),
+                emptyList(),
                 List.of(newerPkg.getId())));
 
         assertEquals(1, ErrataCacheManager.packagesNeedingUpdates(server.getId()).size());
@@ -116,36 +117,39 @@ public class AlignSoftwareTargetCacheActionTest extends BaseTestCaseWithUser {
         packageIds.set(0, newerPkg.getId());
 
         action.execute(new AlignSoftwareTargetCacheMsg(target.getId(), user.getId(), emptyList(), emptyList(),
+                emptyList(),
                 packageIds));
 
         assertEquals(1, ErrataCacheManager.packagesNeedingUpdates(server.getId()).size());
         assertEquals(Status.BUILDING, target.getStatus());
         assertEquals(1, published.size());
-        assertEquals(100, published.get(0).getPackageIds().size());
+        assertEquals(100, published.get(0).getAddedPackageIds().size());
         assertTrue(published.get(0).isLast());
     }
 
     /**
-     * The steps handle the removed packages, then the errata one by one, and then the
+     * The steps handle the removed errata and packages, then the errata one by one, and then the
      * packages in chunks. Only the last one is the last.
      */
     @Test
     public void testStepsOrder() {
         List<Long> packageIds = LongStream.rangeClosed(1, 1200).boxed().collect(Collectors.toList());
+        List<Long> removedErrataIds = LongStream.rangeClosed(1, 600).boxed().collect(Collectors.toList());
         AlignSoftwareTargetCacheMsg step = new AlignSoftwareTargetCacheMsg(target.getId(), user.getId(),
-                List.of(5L, 6L, 7L), List.of(10L, 20L), packageIds);
+                removedErrataIds, List.of(5L, 6L, 7L), List.of(10L, 20L), packageIds);
 
         List<String> steps = new ArrayList<>();
         while (true) {
-            steps.add(step.getRemovedPackageIds().size() + "r" + step.getErrataIds().size() + "e" +
-                    step.getPackageIds().size() + "p");
+            steps.add(step.getRemovedErrataIds().size() + "re" + step.getRemovedPackageIds().size() + "rp" +
+                    step.getAddedErrataIds().size() + "e" + step.getAddedPackageIds().size() + "p");
             if (step.isLast()) {
                 break;
             }
             step = step.next();
         }
 
-        assertEquals(List.of("3r0e0p", "0r1e0p", "0r1e0p", "0r0e500p", "0r0e500p", "0r0e200p"), steps);
+        assertEquals(List.of("500re3rp0e0p", "100re0rp0e0p", "0re0rp1e0p", "0re0rp1e0p", "0re0rp0e500p",
+                "0re0rp0e500p", "0re0rp0e200p"), steps);
     }
 
     /**
@@ -156,8 +160,8 @@ public class AlignSoftwareTargetCacheActionTest extends BaseTestCaseWithUser {
         ErrataCacheManager.insertCacheForChannelPackages(channel.getId(), null, List.of(newerPkg.getId()));
         assertEquals(1, ErrataCacheManager.packagesNeedingUpdates(server.getId()).size());
 
-        action.execute(new AlignSoftwareTargetCacheMsg(target.getId(), user.getId(), List.of(newerPkg.getId()),
-                emptyList(), emptyList()));
+        action.execute(new AlignSoftwareTargetCacheMsg(target.getId(), user.getId(), emptyList(),
+                List.of(newerPkg.getId()), emptyList(), emptyList()));
 
         assertTrue(ErrataCacheManager.packagesNeedingUpdates(server.getId()).isEmpty());
         assertEquals(Status.GENERATING_REPODATA, target.getStatus());
@@ -168,7 +172,8 @@ public class AlignSoftwareTargetCacheActionTest extends BaseTestCaseWithUser {
      */
     @Test
     public void testNothingToCalculate() {
-        var msg = new AlignSoftwareTargetCacheMsg(target.getId(), user.getId(), emptyList(), emptyList(), emptyList());
+        var msg = new AlignSoftwareTargetCacheMsg(target.getId(), user.getId(), emptyList(), emptyList(), emptyList(),
+                emptyList());
         assertTrue(msg.isLast());
 
         action.execute(msg);
@@ -184,6 +189,7 @@ public class AlignSoftwareTargetCacheActionTest extends BaseTestCaseWithUser {
         target.setStatus(Status.FAILED);
 
         action.execute(new AlignSoftwareTargetCacheMsg(target.getId(), user.getId(), emptyList(), emptyList(),
+                emptyList(),
                 List.of(newerPkg.getId())));
 
         assertTrue(ErrataCacheManager.packagesNeedingUpdates(server.getId()).isEmpty());
@@ -196,9 +202,10 @@ public class AlignSoftwareTargetCacheActionTest extends BaseTestCaseWithUser {
      */
     @Test
     public void testFailureMarksTargetFailedAndSchedulesCacheTask() throws Exception {
-        var msg = new AlignSoftwareTargetCacheMsg(target.getId(), user.getId(), emptyList(), emptyList(), emptyList()) {
+        var msg = new AlignSoftwareTargetCacheMsg(target.getId(), user.getId(), emptyList(), emptyList(), emptyList(),
+                emptyList()) {
             @Override
-            public List<Long> getPackageIds() {
+            public List<Long> getAddedPackageIds() {
                 throw new IllegalStateException("simulated failure");
             }
         };

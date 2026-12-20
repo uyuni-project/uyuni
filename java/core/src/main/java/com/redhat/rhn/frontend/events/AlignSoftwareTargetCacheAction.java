@@ -55,10 +55,13 @@ public class AlignSoftwareTargetCacheAction implements MessageAction {
         try {
             Channel channel = target.getChannel();
             LOG.debug("Calculating errata cache: {}", msg);
-            // the message contains either removed packages, errata or packages, in this order
+            // a step handles either the removed errata and packages, or one added erratum, or added packages,
+            // in this order
+            ErrataCacheManager.deleteCacheEntriesForChannelErrata(channel.getId(), msg.getRemovedErrataIds());
             ErrataCacheManager.deleteCacheEntriesForChannelPackages(channel.getId(), msg.getRemovedPackageIds());
-            msg.getErrataIds().forEach(errataId -> ErrataCacheManager.refreshErrataCache(channel.getId(), errataId));
-            ErrataCacheManager.insertCacheForChannelPackages(channel.getId(), null, msg.getPackageIds());
+            msg.getAddedErrataIds()
+                    .forEach(errataId -> ErrataCacheManager.refreshErrataCache(channel.getId(), errataId));
+            ErrataCacheManager.insertCacheForChannelPackages(channel.getId(), null, msg.getAddedPackageIds());
 
             if (msg.isLast()) {
                 new ContentManager().requestRepodataRegen(channel, UserFactory.lookupById(msg.getUserId()));

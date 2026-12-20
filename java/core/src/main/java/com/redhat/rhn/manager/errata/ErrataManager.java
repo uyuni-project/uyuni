@@ -327,13 +327,32 @@ public class ErrataManager extends BaseManager {
      * @param user the user
      */
     public static void truncateErrata(Set<Errata> srcErrata, Channel tgtChannel, User user) {
+        truncateErrata(srcErrata, tgtChannel, user, true);
+    }
+
+    /**
+     * Like {@link #truncateErrata(Set, Channel, User)}, but leaves the deletion of the cache entries
+     * (rhnServerNeededCache) of the removed errata and packages to the caller, see
+     * {@link ErrataCacheManager#deleteCacheEntriesForChannelErrata} and
+     * {@link ErrataCacheManager#deleteCacheEntriesForChannelPackages}. The cache entries of errata deleted
+     * because they are not in any channel anymore are still deleted.
+     *
+     * @param srcErrata the source errata
+     * @param tgtChannel the target channel
+     * @param user the user
+     */
+    public static void truncateErrataWithoutCache(Set<Errata> srcErrata, Channel tgtChannel, User user) {
+        truncateErrata(srcErrata, tgtChannel, user, false);
+    }
+
+    private static void truncateErrata(Set<Errata> srcErrata, Channel tgtChannel, User user, boolean updateCache) {
         Set<Errata> tgtErrata = new HashSet<>(ErrataFactory.listByChannel(user.getOrg(), tgtChannel));
 
         // let's remove errata that aren't in the source errata nor is their original
         Set<Errata> filteredErrata = tgtErrata.stream().filter(e -> !(srcErrata.contains(e) || asCloned(e)
                 .map(er -> srcErrata.contains(er.getOriginal())).orElse(false)))
                 .collect(Collectors.toUnmodifiableSet());
-        removeErratumAndPackagesFromChannel(filteredErrata, srcErrata, tgtChannel, user);
+        removeErratumAndPackagesFromChannel(filteredErrata, srcErrata, tgtChannel, user, updateCache);
         List<OwnedErrata> emptyChannelErrata = filteredErrata.stream()
             .filter(t -> t.getChannels().isEmpty())
             .map(OwnedErrata::new)
@@ -1304,6 +1323,27 @@ public class ErrataManager extends BaseManager {
      */
     public static void removeErratumAndPackagesFromChannel(Set<Errata> excludedErrata, Set<Errata> includedErrata,
                                                            Channel chan, User user) {
+        removeErratumAndPackagesFromChannel(excludedErrata, includedErrata, chan, user, true);
+    }
+
+    /**
+     * Like {@link #removeErratumAndPackagesFromChannel(Set, Set, Channel, User)}, but leaves the deletion of the
+     * cache entries (rhnServerNeededCache) of the removed errata and packages to the caller, see
+     * {@link ErrataCacheManager#deleteCacheEntriesForChannelErrata} and
+     * {@link ErrataCacheManager#deleteCacheEntriesForChannelPackages}.
+     *
+     * @param excludedErrata the erratas to remove
+     * @param includedErrata the erratas to keep
+     * @param chan the channel to remove the erratum from
+     * @param user the user doing the removing
+     */
+    public static void removeErratumAndPackagesFromChannelWithoutCache(Set<Errata> excludedErrata,
+            Set<Errata> includedErrata, Channel chan, User user) {
+        removeErratumAndPackagesFromChannel(excludedErrata, includedErrata, chan, user, false);
+    }
+
+    private static void removeErratumAndPackagesFromChannel(Set<Errata> excludedErrata, Set<Errata> includedErrata,
+                                                            Channel chan, User user, boolean updateCache) {
         if (!user.isMemberOf(AccessGroupFactory.getChannelAdmin())) {
             throw new PermissionException(AccessGroupFactory.getChannelAdmin());
         }
@@ -1312,8 +1352,10 @@ public class ErrataManager extends BaseManager {
         //Remove the errata from the channel
         chan.removeErratas(excludedErrata);
         List<Long> eList = excludedErrata.stream().map(Errata::getId).collect(toList());
-        //First delete the cache entries
-        ErrataCacheManager.deleteCacheEntriesForChannelErrata(chan.getId(), eList);
+        if (updateCache) {
+            //First delete the cache entries
+            ErrataCacheManager.deleteCacheEntriesForChannelErrata(chan.getId(), eList);
+        }
 
         //Packages to remove should be all of excluded errata except if it is also present in any included errata.
         Set<Package> packagesToRemove = excludedErrata.stream().flatMap(
@@ -1322,7 +1364,9 @@ public class ErrataManager extends BaseManager {
             )
         ).collect(Collectors.toUnmodifiableSet());
         List<Long> pids = packagesToRemove.stream().map(Package::getId).collect(Collectors.toList());
-        ErrataCacheManager.deleteCacheEntriesForChannelPackages(chan.getId(), pids);
+        if (updateCache) {
+            ErrataCacheManager.deleteCacheEntriesForChannelPackages(chan.getId(), pids);
+        }
 
         // remove packages
         Map<String, Long> params = new HashMap<>();

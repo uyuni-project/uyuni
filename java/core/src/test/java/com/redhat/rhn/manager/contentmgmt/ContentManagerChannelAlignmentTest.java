@@ -492,6 +492,44 @@ public class ContentManagerChannelAlignmentTest extends BaseTestCaseWithUser {
     }
 
     /**
+     * Test that aligning only the content of a target returns the removed errata and leaves their cache entries
+     * to the caller.
+     *
+     * @throws Exception if anything goes wrong
+     */
+    @Test
+    public void testAlignContentDoesNotDeleteCacheOfRemovedErrata() throws Exception {
+        Package pack1 = PackageTest.createTestPackage(user.getOrg());
+        Channel srcChan = ChannelFactoryTest.createTestChannel(user, false);
+        Channel tgtChan = ChannelFactoryTest.createTestChannel(user, false);
+        ChannelTestUtility.testAddPackage(srcChan, pack1);
+        Errata errata1 = ErrataFactoryTest.createTestErrata(user.getOrg().getId());
+        errata1.addPackage(pack1);
+        srcChan.addErrata(errata1);
+
+        Server server = ServerFactoryTest.createTestServer(user);
+        setInstalledPackage(server, copyPackage(pack1, of("0.9.9")));
+        SystemManager.subscribeServerToChannel(user, server, tgtChan);
+        contentManager.alignEnvironmentTargetSync(emptyList(), srcChan, tgtChan, user);
+        // the errata were added with SQL, load them into the channel
+        HibernateFactory.getSession().refresh(tgtChan);
+        assertEquals(1, ErrataCacheManager.packagesNeedingUpdates(server.getId()).size());
+
+        FilterCriteria criteria = new FilterCriteria(
+                FilterCriteria.Matcher.EQUALS, "advisory_name", errata1.getAdvisoryName());
+        ContentFilter filter = contentManager.createFilter("test-filter-removed-errata", DENY, ERRATUM, criteria, user);
+        var content = contentManager.alignEnvironmentTargetContent(List.of(filter), srcChan, tgtChan, user);
+
+        assertEquals(1, content.removedErrataIds().size());
+        assertEquals(List.of(pack1.getId()), content.removedPackageIds());
+        assertEquals(1, ErrataCacheManager.packagesNeedingUpdates(server.getId()).size());
+
+        ErrataCacheManager.deleteCacheEntriesForChannelErrata(tgtChan.getId(), content.removedErrataIds());
+        ErrataCacheManager.deleteCacheEntriesForChannelPackages(tgtChan.getId(), content.removedPackageIds());
+        assertTrue(ErrataCacheManager.packagesNeedingUpdates(server.getId()).isEmpty());
+    }
+
+    /**
      * Test that aligning a target channel with erratum A to a source channel
      * that does not have this erratum will remove erratum A from the target.
      *

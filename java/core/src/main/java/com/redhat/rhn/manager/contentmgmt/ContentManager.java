@@ -1281,6 +1281,7 @@ public class ContentManager {
      */
     public void alignEnvironmentTargetSync(Collection<ContentFilter> filters, Channel src, Channel tgt, User user) {
         AlignedContent content = alignEnvironmentTargetContent(filters, src, tgt, user);
+        ErrataCacheManager.deleteCacheEntriesForChannelErrata(tgt.getId(), content.removedErrataIds());
         ErrataCacheManager.deleteCacheEntriesForChannelPackages(tgt.getId(), content.removedPackageIds());
         // the cache entries of the errata must be inserted before the ones of the packages
         content.errataIds().forEach(errataId -> ErrataCacheManager.refreshErrataCache(tgt.getId(), errataId));
@@ -1292,20 +1293,23 @@ public class ContentManager {
     /**
      * The content added to a target {@link Channel} by an alignment, for which the cache has still to be calculated
      *
+     * @param removedErrataIds the ids of the errata removed from the channel
      * @param removedPackageIds the ids of the packages removed from the channel
      * @param errataIds the ids of the errata added to the channel
      * @param packageIds the ids of the packages added to the channel
      */
-    public record AlignedContent(List<Long> removedPackageIds, List<Long> errataIds, List<Long> packageIds) { }
+    public record AlignedContent(List<Long> removedErrataIds, List<Long> removedPackageIds, List<Long> errataIds,
+            List<Long> packageIds) { }
 
     /**
      * Align packages and errata of the {@link Channel} to the source {@link Channel}, without updating the cache
      * entries (rhnServerNeededCache) for the packages removed from and the errata and packages added to the channel
      * and without requesting the repodata regeneration. The caller has to take care of all of it, see
+     * {@link ErrataCacheManager#deleteCacheEntriesForChannelErrata},
      * {@link ErrataCacheManager#deleteCacheEntriesForChannelPackages}, {@link ErrataCacheManager#refreshErrataCache},
      * {@link ErrataCacheManager#insertCacheForChannelPackages}, {@link #requestRepodataRegen} and
-     * {@link ErrataManager#updateSearchIndex()}. The cache entries of the removed packages have to be deleted
-     * first, the ones of the errata have to be inserted before the ones of the packages.
+     * {@link ErrataManager#updateSearchIndex()}. The cache entries of the removed errata and packages have to be
+     * deleted first, the ones of the errata have to be inserted before the ones of the packages.
      *
      * @param filters the filters
      * @param src the source {@link Channel}
@@ -1375,10 +1379,16 @@ public class ContentManager {
         // update the channel newest packages cache
         ChannelFactory.refreshNewestPackageCache(tgt, "java::alignPackages");
 
-        List<Long> newErrataIds = ChannelFactory.listErrataIds(tgt.getId()).stream()
+        List<Long> newTgtErrataIdList = ChannelFactory.listErrataIds(tgt.getId());
+        Set<Long> newTgtErrataIds = new HashSet<>(newTgtErrataIdList);
+        List<Long> newErrataIds = newTgtErrataIdList.stream()
                 .filter(errataId -> !oldTgtErrataIds.contains(errataId))
                 .collect(toList());
-        return new AlignedContent(extractPackageIds(removedPackages), newErrataIds, extractPackageIds(newTgtPackages));
+        List<Long> removedErrataIds = oldTgtErrataIds.stream()
+                .filter(errataId -> !newTgtErrataIds.contains(errataId))
+                .collect(toList());
+        return new AlignedContent(removedErrataIds, extractPackageIds(removedPackages), newErrataIds,
+                extractPackageIds(newTgtPackages));
     }
 
     private static boolean isTargetBuilding(Channel channel) {
@@ -1441,9 +1451,9 @@ public class ContentManager {
         Set<Errata> excludedErrata = partitionedErrata.getRight();
 
         // Truncate extra errata in target channel
-        ErrataManager.truncateErrata(includedErrata, tgt, user);
+        ErrataManager.truncateErrataWithoutCache(includedErrata, tgt, user);
         // Remove packages from excluded errata
-        ErrataManager.removeErratumAndPackagesFromChannel(excludedErrata, includedErrata, tgt, user);
+        ErrataManager.removeErratumAndPackagesFromChannelWithoutCache(excludedErrata, includedErrata, tgt, user);
         // Merge the included errata
         ErrataManager.mergeErrataToChannelWithoutCache(user, includedErrata, tgt, src);
     }
