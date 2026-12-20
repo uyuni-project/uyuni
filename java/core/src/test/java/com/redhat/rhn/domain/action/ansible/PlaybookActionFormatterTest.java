@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 SUSE LLC
+ * Copyright (c) 2026 Neev Rambhia <neev.rambhia20may2008@gmail.com>
  *
  * This software is licensed to you under the GNU General Public License,
  * version 2 (GPLv2). There is NO WARRANTY for this software, express or
@@ -24,9 +24,11 @@ import com.redhat.rhn.domain.action.ActionFactory;
 import com.redhat.rhn.domain.action.ActionTypeEnum;
 import com.redhat.rhn.domain.action.server.ServerAction;
 import com.redhat.rhn.domain.server.Server;
-import com.redhat.rhn.domain.server.test.ServerFactoryTest;
+import com.redhat.rhn.domain.server.ServerFactory;
+import com.redhat.rhn.domain.server.ServerFactoryTest;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.testing.BaseTestCase;
+import com.redhat.rhn.testing.TestUtils;
 import com.redhat.rhn.testing.UserForTest;
 import com.redhat.rhn.testing.UserForTestCaseExtension;
 
@@ -64,6 +66,8 @@ public class PlaybookActionFormatterTest extends BaseTestCase {
         Server controlNode = ServerFactoryTest.createTestServer(user, true);
         Server target = ServerFactoryTest.createTestServer(user, true);
         target.addFqdn("target.example.test");
+        ServerFactory.save(target);
+        TestUtils.flushAndClearSession();
 
         String resultMsg = """
                 ansible_|-run_|-ansible.playbooks:
@@ -104,6 +108,8 @@ public class PlaybookActionFormatterTest extends BaseTestCase {
         Server controlNode = ServerFactoryTest.createTestServer(user, true);
         Server target = ServerFactoryTest.createTestServer(user, true);
         target.addFqdn("target.example.test");
+        ServerFactory.save(target);
+        TestUtils.flushAndClearSession();
 
         String resultMsg = """
                 ansible_|-run_|-ansible.playbooks:
