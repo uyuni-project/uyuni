@@ -332,6 +332,36 @@ public class ContentManagerChannelAlignmentTest extends BaseTestCaseWithUser {
     }
 
     /**
+     * Test that aligning only the content of a target returns the removed packages and leaves their cache entries
+     * to the caller.
+     *
+     * @throws Exception if anything goes wrong
+     */
+    @Test
+    public void testAlignContentDoesNotDeleteCacheOfRemovedPackages() throws Exception {
+        Package pack1 = PackageTest.createTestPackage(user.getOrg());
+        Channel srcChan = ChannelFactoryTest.createTestChannel(user, false);
+        ChannelTestUtility.testAddPackage(srcChan, pack1);
+
+        Server server = ServerFactoryTest.createTestServer(user);
+        SystemManager.subscribeServerToChannel(user, server, tgtChannel);
+        setInstalledPackage(server, copyPackage(pack1, of("0.9.9")));
+        contentManager.alignEnvironmentTargetSync(emptyList(), srcChan, tgtChannel, user);
+        assertEquals(1, ErrataCacheManager.packagesNeedingUpdates(server.getId()).size());
+
+        FilterCriteria criteria = new FilterCriteria(
+                FilterCriteria.Matcher.CONTAINS, "name", pack1.getPackageName().getName());
+        ContentFilter filter = contentManager.createFilter("test-filter-removed", DENY, PACKAGE, criteria, user);
+        var content = contentManager.alignEnvironmentTargetContent(List.of(filter), srcChan, tgtChannel, user);
+
+        assertEquals(List.of(pack1.getId()), content.removedPackageIds());
+        assertEquals(1, ErrataCacheManager.packagesNeedingUpdates(server.getId()).size());
+
+        ErrataCacheManager.deleteCacheEntriesForChannelPackages(tgtChannel.getId(), content.removedPackageIds());
+        assertTrue(ErrataCacheManager.packagesNeedingUpdates(server.getId()).isEmpty());
+    }
+
+    /**
      * Test that aligning only the content of a target returns the added packages and leaves the cache entries of
      * the added packages to the caller.
      *

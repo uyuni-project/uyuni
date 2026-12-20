@@ -419,8 +419,10 @@ public class ErrataCacheManager extends HibernateFactory {
      * @param cid the channel id
      * @param pids the package ids
      */
-    public static void deleteCacheEntriesForChannelPackages(Long cid,
-            List<Long> pids) {
+    public static void deleteCacheEntriesForChannelPackages(Long cid, List<Long> pids) {
+        if (pids.isEmpty()) {
+            return;
+        }
         WriteMode m = ModeFactory.getWriteMode("ErrataCache_queries",
                 "delete_needed_cache_for_channel_packages");
         Map<String, Object> params = new HashMap<>();

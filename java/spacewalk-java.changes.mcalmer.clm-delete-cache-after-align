@@ -1,0 +1,2 @@
+- Delete the errata cache of the packages removed from CLM targets
+  after the alignment transaction to avoid deadlocks (bsc#1290957)

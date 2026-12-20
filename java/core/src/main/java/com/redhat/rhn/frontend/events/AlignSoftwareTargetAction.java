@@ -75,7 +75,7 @@ public class AlignSoftwareTargetAction implements MessageAction {
                         targetChannel, msg.getUser());
                 // the target stays in status BUILDING until the cache is calculated
                 MessageQueue.publish(new AlignSoftwareTargetCacheMsg(targetId, msg.getUser().getId(),
-                        content.errataIds(), content.packageIds()));
+                        content.removedPackageIds(), content.errataIds(), content.packageIds()));
             }
             else {
                 contentManager.alignEnvironmentTargetSync(filters, sourceChannel, targetChannel, msg.getUser());
