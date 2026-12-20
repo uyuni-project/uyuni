@@ -1,0 +1,133 @@
+/*
+ * Copyright (c) 2026 SUSE LLC
+ *
+ * This software is licensed to you under the GNU General Public License,
+ * version 2 (GPLv2). There is NO WARRANTY for this software, express or
+ * implied, including the implied warranties of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. You should have received a copy of GPLv2
+ * along with this software; if not, see
+ * http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt.
+ *
+ * SPDX-License-Identifier: GPL-2.0-only
+ */
+package com.redhat.rhn.frontend.events;
+
+import static java.util.Collections.emptyList;
+import static java.util.Optional.empty;
+import static com.redhat.rhn.domain.role.RoleFactory.ORG_ADMIN;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.redhat.rhn.common.hibernate.HibernateFactory;
+import com.redhat.rhn.domain.channel.Channel;
+import com.redhat.rhn.domain.channel.ChannelFactory;
+import com.redhat.rhn.domain.contentmgmt.ContentEnvironment;
+import com.redhat.rhn.domain.contentmgmt.ContentProject;
+import com.redhat.rhn.domain.contentmgmt.ContentProjectFactory;
+import com.redhat.rhn.domain.contentmgmt.EnvironmentTarget.Status;
+import com.redhat.rhn.domain.contentmgmt.SoftwareEnvironmentTarget;
+import com.redhat.rhn.domain.rhnpackage.Package;
+import com.redhat.rhn.domain.server.Server;
+import com.redhat.rhn.domain.server.ServerFactoryTest;
+import com.redhat.rhn.manager.contentmgmt.ContentManager;
+import com.redhat.rhn.manager.errata.cache.ErrataCacheManager;
+import com.redhat.rhn.manager.system.SystemManager;
+import com.redhat.rhn.taskomatic.task.errata.ErrataCacheWorker;
+import com.redhat.rhn.testing.BaseTestCaseWithUser;
+import com.redhat.rhn.testing.ChannelTestUtils;
+import com.redhat.rhn.testing.PackageTestUtils;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
+/**
+ * Tests for {@link AlignSoftwareTargetCacheAction}
+ */
+public class AlignSoftwareTargetCacheActionTest extends BaseTestCaseWithUser {
+
+    private Server server;
+    private Channel channel;
+    private Package newerPkg;
+    private SoftwareEnvironmentTarget target;
+    private final AlignSoftwareTargetCacheAction action = new AlignSoftwareTargetCacheAction();
+
+    @BeforeEach
+    public void setUp() throws Exception {
+        user.addPermanentRole(ORG_ADMIN);
+
+        // the system has an old package installed, the channel has a newer one
+        List<Package> packages = PackageTestUtils.createSubsequentPackages(user.getOrg());
+        newerPkg = packages.get(1);
+
+        channel = ChannelTestUtils.createBaseChannel(user);
+        channel.setChecksumType(ChannelFactory.findChecksumTypeByLabel("sha256"));
+        channel.addPackages(List.of(packages.get(0), newerPkg));
+
+        server = ServerFactoryTest.createTestServer(user);
+        SystemManager.subscribeServerToChannel(user, server, channel);
+        PackageTestUtils.installPackageOnServer(packages.get(0), server);
+
+        ContentManager contentManager = new ContentManager();
+        ContentProject project = contentManager.createProject("cplabel", "cpname", "description", user);
+        ContentEnvironment env = contentManager.createEnvironment(
+                project.getLabel(), empty(), "fst", "first env", "desc", false, user);
+        target = new SoftwareEnvironmentTarget(env, channel);
+        target.setStatus(Status.BUILDING);
+        ContentProjectFactory.save(target);
+    }
+
+    /**
+     * The cache is calculated for the packages of the message and the target is finished by the last message only
+     */
+    @Test
+    public void testCalculatesCacheAndFinishesWithLastMessage() {
+        action.execute(new AlignSoftwareTargetCacheMsg(target.getId(), user.getId(), List.of(newerPkg.getId()), false));
+
+        assertEquals(1, ErrataCacheManager.packagesNeedingUpdates(server.getId()).size());
+        assertEquals(Status.BUILDING, target.getStatus());
+
+        action.execute(new AlignSoftwareTargetCacheMsg(target.getId(), user.getId(), emptyList(), true));
+
+        assertEquals(Status.GENERATING_REPODATA, target.getStatus());
+    }
+
+    /**
+     * Nothing happens for a target which is not building anymore, e.g. because the alignment failed
+     */
+    @Test
+    public void testSkipsTargetNotBuilding() {
+        target.setStatus(Status.FAILED);
+
+        action.execute(new AlignSoftwareTargetCacheMsg(target.getId(), user.getId(), List.of(newerPkg.getId()), true));
+
+        assertTrue(ErrataCacheManager.packagesNeedingUpdates(server.getId()).isEmpty());
+        assertEquals(Status.FAILED, target.getStatus());
+    }
+
+    /**
+     * A failure marks the target as failed and schedules the recalculation of the cache of the channel
+     */
+    @Test
+    public void testFailureMarksTargetFailedAndSchedulesCacheTask() {
+        var msg = new AlignSoftwareTargetCacheMsg(target.getId(), user.getId(), emptyList(), false) {
+            @Override
+            public List<Long> getPackageIds() {
+                throw new IllegalStateException("simulated failure");
+            }
+        };
+        RuntimeException e = assertThrows(RuntimeException.class, () -> action.execute(msg));
+
+        action.getExceptionHandler().accept(e);
+
+        assertEquals(Status.FAILED, target.getStatus());
+        Number tasks = (Number) HibernateFactory.getSession()
+                .createNativeQuery("SELECT count(*) FROM rhnTaskQueue WHERE task_name = :name AND task_data = :cid")
+                .setParameter("name", ErrataCacheWorker.BY_CHANNEL)
+                .setParameter("cid", channel.getId())
+                .getSingleResult();
+        assertEquals(1, tasks.intValue());
+    }
+}

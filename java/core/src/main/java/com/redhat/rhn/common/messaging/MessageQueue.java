@@ -21,6 +21,8 @@ import com.redhat.rhn.common.conf.Config;
 import com.redhat.rhn.domain.server.ServerFactory;
 import com.redhat.rhn.domain.server.ServerGroupFactory;
 import com.redhat.rhn.frontend.events.AlignSoftwareTargetAction;
+import com.redhat.rhn.frontend.events.AlignSoftwareTargetCacheAction;
+import com.redhat.rhn.frontend.events.AlignSoftwareTargetCacheMsg;
 import com.redhat.rhn.frontend.events.AlignSoftwareTargetMsg;
 import com.redhat.rhn.frontend.events.AnalyzeAlignTablesAction;
 import com.redhat.rhn.frontend.events.AnalyzeAlignTablesMsg;
@@ -338,6 +340,10 @@ public class MessageQueue {
         // Copy SW source contents to an Environment target
         MessageQueue.registerAction(new AlignSoftwareTargetAction(),
                                     AlignSoftwareTargetMsg.class);
+
+        // Calculate the errata cache of an aligned target after the align transaction finishes
+        MessageQueue.registerAction(new AlignSoftwareTargetCacheAction(),
+                                    AlignSoftwareTargetCacheMsg.class);
 
         // Analyze CLM tables after align transaction finishes
         MessageQueue.registerAction(new AnalyzeAlignTablesAction(),

@@ -327,6 +327,34 @@ public class ContentManagerChannelAlignmentTest extends BaseTestCaseWithUser {
     }
 
     /**
+     * Test that aligning only the content of a target returns the added packages and leaves the cache entries of
+     * the added packages to the caller.
+     *
+     * @throws Exception if anything goes wrong
+     */
+    @Test
+    public void testAlignContentDoesNotCalculateCacheOfNewPackages() throws Exception {
+        Package pack1 = PackageTest.createTestPackage(user.getOrg());
+        Channel srcChan = ChannelFactoryTest.createTestChannel(user, false);
+        srcChan.addPackage(pack1);
+
+        Server server = ServerFactoryTest.createTestServer(user);
+        SystemManager.subscribeServerToChannel(user, server, tgtChannel);
+        setInstalledPackage(server, copyPackage(pack1, of("0.9.9")));
+
+        List<Long> newPackageIds = contentManager.alignEnvironmentTargetContent(emptyList(), srcChan, tgtChannel, user);
+
+        assertEquals(List.of(pack1.getId()), newPackageIds);
+        assertTrue(ErrataCacheManager.packagesNeedingUpdates(server.getId()).isEmpty());
+
+        ErrataCacheManager.insertCacheForChannelPackages(tgtChannel.getId(), null, newPackageIds);
+
+        DataResult<ErrataCacheDto> needingUpdates = ErrataCacheManager.packagesNeedingUpdates(server.getId());
+        assertEquals(1, needingUpdates.size());
+        assertEquals(pack1.getId(), needingUpdates.get(0).getPackageId());
+    }
+
+    /**
      * Tests that filtering errata from a channel when aligning channels
      * removes the errata and its package from the rhnServerNeededCache.
      *

@@ -1,0 +1,2 @@
+- Calculate the errata cache of CLM targets after the alignment
+  transaction to avoid long database locks (bsc#1290120)
