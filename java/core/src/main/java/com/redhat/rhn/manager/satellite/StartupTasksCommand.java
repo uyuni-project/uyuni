@@ -55,7 +55,10 @@ public class StartupTasksCommand extends BaseTransactionCommand {
             if (numOfUpgradedTgts > 0) {
                 LOG.warn("Set {} stale Content Environment Targets to FAILED state", numOfUpgradedTgts);
             }
-            staleChannels.forEach(ErrataManager::insertErrataCacheTask);
+            staleChannels.forEach(channel -> {
+                ErrataManager.insertErrataCacheTask(channel);
+                ErrataManager.releasePendingErrataNotifications(channel.getId());
+            });
         }
         catch (Exception e) {
             LOG.error("Error when executing startup tasks", e);

@@ -14,6 +14,7 @@ package com.redhat.rhn.frontend.events;
 
 import com.redhat.rhn.common.messaging.EventMessage;
 import com.redhat.rhn.common.messaging.MessageAction;
+import com.redhat.rhn.common.messaging.MessageQueue;
 import com.redhat.rhn.domain.channel.Channel;
 import com.redhat.rhn.domain.contentmgmt.ContentProjectFactory;
 import com.redhat.rhn.domain.contentmgmt.EnvironmentTarget.Status;
@@ -29,11 +30,11 @@ import org.apache.logging.log4j.Logger;
 import java.util.function.Consumer;
 
 /**
- * Calculate the errata cache of the packages added to a target by {@link AlignSoftwareTargetAction}.
+ * Calculate the errata cache of the errata and packages added to a target by {@link AlignSoftwareTargetAction}.
  * <p>
  * The calculation is expensive and takes locks on many systems, so it is not done inside of the transaction of the
- * alignment, but in separate, short transactions. The target stays in the status BUILDING until the last message was
- * processed.
+ * alignment, but in separate, short transactions, one step per message. The target stays in the status BUILDING until
+ * the last step was processed. See {@link AlignSoftwareTargetCacheMsg}.
  */
 public class AlignSoftwareTargetCacheAction implements MessageAction {
 
@@ -54,6 +55,8 @@ public class AlignSoftwareTargetCacheAction implements MessageAction {
         try {
             Channel channel = target.getChannel();
             LOG.debug("Calculating errata cache: {}", msg);
+            // the message contains either errata or packages, the errata come first
+            msg.getErrataIds().forEach(errataId -> ErrataCacheManager.refreshErrataCache(channel.getId(), errataId));
             ErrataCacheManager.insertCacheForChannelPackages(channel.getId(), null, msg.getPackageIds());
 
             if (msg.isLast()) {
@@ -61,10 +64,21 @@ public class AlignSoftwareTargetCacheAction implements MessageAction {
                 target.setStatus(Status.GENERATING_REPODATA);
                 LOG.info("Finished aligning target {}", target.getId());
             }
+            else {
+                publish(msg.next());
+            }
         }
         catch (Throwable t) {
             throw new AlignSoftwareTargetCacheException(target, t);
         }
+    }
+
+    /**
+     * Publishes the message for the next step. The message is processed after the current transaction has finished.
+     * @param msg the message
+     */
+    protected void publish(AlignSoftwareTargetCacheMsg msg) {
+        MessageQueue.publish(msg);
     }
 
     @Override
@@ -83,6 +97,7 @@ public class AlignSoftwareTargetCacheAction implements MessageAction {
                 // the content is already aligned and a new build would not notice the missing cache entries,
                 // so let taskomatic recalculate the cache of the channel
                 ErrataManager.insertErrataCacheTask(target.getChannel());
+                ErrataManager.releasePendingErrataNotifications(target.getChannel().getId());
             }
         };
     }

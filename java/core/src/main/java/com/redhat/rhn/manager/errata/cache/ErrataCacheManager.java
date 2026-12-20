@@ -278,10 +278,20 @@ public class ErrataCacheManager extends HibernateFactory {
 
             // Using native query to avoid loading the whole Channel.erratas collection
             ChannelFactory.addErrataToChannel(Set.of(errataId), channelId);
-            List<Long> pids = ErrataFactory.listErrataChannelPackages(channelId, errataId);
-            ErrataCacheManager.insertCacheForChannelPackages(channelId, errataId, pids);
-            ErrataManager.replaceChannelNotifications(errataId, channelId, new Date());
+            refreshErrataCache(channelId, errataId);
         }
+    }
+
+    /**
+     * Inserts the cache entries and replaces the channel notifications for an errata which is already part of a
+     * channel
+     * @param channelId the channel the errata was added to
+     * @param errataId ID of the errata to update the cache for. Assumes the errata is published
+     */
+    public static void refreshErrataCache(Long channelId, Long errataId) {
+        List<Long> pids = ErrataFactory.listErrataChannelPackages(channelId, errataId);
+        ErrataCacheManager.insertCacheForChannelPackages(channelId, errataId, pids);
+        ErrataManager.replaceChannelNotifications(errataId, channelId, new Date());
     }
 
 

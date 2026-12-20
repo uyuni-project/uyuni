@@ -24,6 +24,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.domain.common.ChecksumType;
 import com.redhat.rhn.domain.kickstart.KickstartInstallType;
 import com.redhat.rhn.domain.kickstart.KickstartTestUtils;
@@ -863,7 +864,7 @@ public class ChannelFactoryTest extends BaseTestCase {
      */
     @Test
     public void testLockTakesAdvisoryLock() throws Exception {
-        User user = UserTestUtils.findNewUser("testUser", "testOrg" + this.getClass().getSimpleName());
+        User user = UserTestUtils.createUser("testUser", "testOrg" + this.getClass().getSimpleName());
         Channel c = ChannelFactoryTest.createTestChannel(user);
         Channel other = ChannelFactoryTest.createTestChannel(user);
 

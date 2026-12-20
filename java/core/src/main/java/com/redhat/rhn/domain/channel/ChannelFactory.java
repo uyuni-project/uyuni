@@ -2023,6 +2023,20 @@ public class ChannelFactory extends HibernateFactory {
     }
 
     /**
+     * Lists the ids of the errata of a channel, as currently stored in the database
+     *
+     * @param channelId the channel id
+     * @return the list of errata ids
+     */
+    public static List<Long> listErrataIds(Long channelId) {
+        List<? extends Number> ids = HibernateFactory.getSession()
+                .createNativeQuery("SELECT errata_id FROM rhnChannelErrata WHERE channel_id = :cid")
+                .setParameter("cid", channelId)
+                .getResultList();
+        return ids.stream().map(Number::longValue).collect(Collectors.toList());
+    }
+
+    /**
      * Adds errata to channel mapping. Does nothing else
      *
      * @param eids List of eids to add mappings for

@@ -17,8 +17,6 @@
 
 package com.redhat.rhn.frontend.events;
 
-import static java.util.Collections.emptyList;
-
 import com.redhat.rhn.common.messaging.EventMessage;
 import com.redhat.rhn.common.messaging.MessageAction;
 import com.redhat.rhn.common.messaging.MessageQueue;
@@ -31,6 +29,7 @@ import com.redhat.rhn.domain.contentmgmt.EnvironmentTarget.Status;
 import com.redhat.rhn.domain.contentmgmt.SoftwareEnvironmentTarget;
 import com.redhat.rhn.manager.EntityNotExistsException;
 import com.redhat.rhn.manager.contentmgmt.ContentManager;
+import com.redhat.rhn.manager.contentmgmt.ContentManager.AlignedContent;
 import com.redhat.rhn.manager.user.UserManager;
 
 import org.apache.logging.log4j.LogManager;
@@ -38,7 +37,6 @@ import org.apache.logging.log4j.Logger;
 
 import java.time.Duration;
 import java.time.Instant;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -49,7 +47,6 @@ import java.util.function.Consumer;
 public class AlignSoftwareTargetAction implements MessageAction {
 
     private static final Logger LOG = LogManager.getLogger(AlignSoftwareTargetAction.class);
-    private static final int CACHE_CHUNK_SIZE = 500;
 
     @Override
     public void execute(EventMessage msgIn) {
@@ -74,10 +71,11 @@ public class AlignSoftwareTargetAction implements MessageAction {
             LOG.info("Asynchronously aligning: {}", msg);
             Instant start = Instant.now();
             if (msg.isDeferCacheCalculation()) {
-                List<Long> newPackageIds = contentManager.alignEnvironmentTargetContent(filters, sourceChannel,
+                AlignedContent content = contentManager.alignEnvironmentTargetContent(filters, sourceChannel,
                         targetChannel, msg.getUser());
                 // the target stays in status BUILDING until the cache is calculated
-                publishCacheCalculation(targetId, msg.getUser().getId(), newPackageIds);
+                MessageQueue.publish(new AlignSoftwareTargetCacheMsg(targetId, msg.getUser().getId(),
+                        content.errataIds(), content.packageIds()));
             }
             else {
                 contentManager.alignEnvironmentTargetSync(filters, sourceChannel, targetChannel, msg.getUser());
@@ -88,16 +86,6 @@ public class AlignSoftwareTargetAction implements MessageAction {
         catch (Exception e) {
             throw new AlignSoftwareTargetException(target, e);
         }
-    }
-
-    // calculate the cache in chunks, each processed in its own transaction after the current one has finished
-    private static void publishCacheCalculation(Long targetId, Long userId, List<Long> packageIds) {
-        for (int i = 0; i < packageIds.size(); i += CACHE_CHUNK_SIZE) {
-            List<Long> chunk = packageIds.subList(i, Math.min(i + CACHE_CHUNK_SIZE, packageIds.size()));
-            MessageQueue.publish(new AlignSoftwareTargetCacheMsg(targetId, userId, new ArrayList<>(chunk), false));
-        }
-        // the last message finishes the alignment
-        MessageQueue.publish(new AlignSoftwareTargetCacheMsg(targetId, userId, emptyList(), true));
     }
 
     @Override

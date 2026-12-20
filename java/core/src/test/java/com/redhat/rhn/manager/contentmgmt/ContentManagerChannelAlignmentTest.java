@@ -342,7 +342,8 @@ public class ContentManagerChannelAlignmentTest extends BaseTestCaseWithUser {
         SystemManager.subscribeServerToChannel(user, server, tgtChannel);
         setInstalledPackage(server, copyPackage(pack1, of("0.9.9")));
 
-        List<Long> newPackageIds = contentManager.alignEnvironmentTargetContent(emptyList(), srcChan, tgtChannel, user);
+        var content = contentManager.alignEnvironmentTargetContent(emptyList(), srcChan, tgtChannel, user);
+        List<Long> newPackageIds = content.packageIds();
 
         assertEquals(List.of(pack1.getId()), newPackageIds);
         assertTrue(ErrataCacheManager.packagesNeedingUpdates(server.getId()).isEmpty());
@@ -352,6 +353,39 @@ public class ContentManagerChannelAlignmentTest extends BaseTestCaseWithUser {
         DataResult<ErrataCacheDto> needingUpdates = ErrataCacheManager.packagesNeedingUpdates(server.getId());
         assertEquals(1, needingUpdates.size());
         assertEquals(pack1.getId(), needingUpdates.get(0).getPackageId());
+    }
+
+    /**
+     * Test that aligning only the content of a target returns the added errata and leaves the cache entries of
+     * them to the caller.
+     *
+     * @throws Exception if anything goes wrong
+     */
+    @Test
+    public void testAlignContentDoesNotCalculateCacheOfNewErrata() throws Exception {
+        Server server = ServerFactoryTest.createTestServer(user);
+        SystemManager.subscribeServerToChannel(user, server, tgtChannel);
+        setInstalledPackage(server, copyPackage(pkg, of("0.9.9")));
+
+        var content = contentManager.alignEnvironmentTargetContent(emptyList(), srcChannel, tgtChannel, user);
+
+        assertEquals(1, content.errataIds().size());
+        assertTrue(ErrataCacheManager.packagesNeedingUpdates(server.getId()).isEmpty());
+        // the notification is queued, but held back until the cache is calculated
+        assertEquals(1, countNotifications(content.errataIds().get(0), true));
+
+        ErrataCacheManager.refreshErrataCache(tgtChannel.getId(), content.errataIds().get(0));
+        assertEquals(1, countNotifications(content.errataIds().get(0), false));
+        assertEquals(0, countNotifications(content.errataIds().get(0), true));
+
+        DataResult<ErrataCacheDto> needingUpdates = ErrataCacheManager.packagesNeedingUpdates(server.getId());
+        assertEquals(1, needingUpdates.size());
+        assertEquals(pkg.getId(), needingUpdates.get(0).getPackageId());
+        assertEquals(content.errataIds().get(0), needingUpdates.get(0).getErrataId());
+
+        // aligning again adds nothing
+        assertTrue(contentManager.alignEnvironmentTargetContent(emptyList(), srcChannel, tgtChannel, user)
+                .errataIds().isEmpty());
     }
 
     /**
@@ -863,5 +897,15 @@ public class ContentManagerChannelAlignmentTest extends BaseTestCaseWithUser {
     private void setInstalledPackage(Server server, InstalledPackage olderPack) {
         olderPack.setServer(server);
         server.getPackages().add(olderPack);
+    }
+
+    private int countNotifications(Long errataId, boolean pending) {
+        Number count = (Number) HibernateFactory.getSession()
+                .createNativeQuery("SELECT count(*) FROM rhnErrataQueue WHERE errata_id = :eid AND channel_id = :cid " +
+                        "AND next_action IS " + (pending ? "" : "NOT ") + "NULL")
+                .setParameter("eid", errataId)
+                .setParameter("cid", tgtChannel.getId())
+                .getSingleResult();
+        return count.intValue();
     }
 }

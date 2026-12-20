@@ -16,6 +16,7 @@ import static com.redhat.rhn.manager.channel.CloneChannelCommand.CloneBehavior.C
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import com.redhat.rhn.common.db.datasource.DataResult;
+import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.domain.channel.Channel;
 import com.redhat.rhn.domain.channel.ChannelFactory;
 import com.redhat.rhn.domain.errata.AdvisoryStatus;
@@ -236,6 +237,33 @@ public class RetractedPatchesCacheManagerTest extends BaseTestCaseWithUser {
         ErrataCacheDto needingUpdates = (ErrataCacheDto) assertSingleAndGet(
                 ErrataCacheManager.packagesNeedingUpdates(server.getId()));
         assertEquals(newestPkg.getId(), needingUpdates.getPackageId());
+    }
+
+    /**
+     * Inserting the cache entries of an erratum again must not duplicate them, e.g. when the entries of an erratum
+     * which is being un-retracted were already inserted when it is added to the channel.
+     */
+    @Test
+    public void testInsertingErrataCacheTwiceDoesNotDuplicateEntries() throws Exception {
+        subscribedChannel.addPackages(List.of(oldPkg, newerPkg));
+        PackageTestUtils.installPackageOnServer(oldPkg, server);
+
+        Errata errata = ErrataFactoryTest.createTestErrata(user.getOrg().getId());
+        errata.addPackage(newerPkg);
+        subscribedChannel.addErrata(errata);
+
+        ErrataCacheManager.insertCacheForChannelPackages(subscribedChannel.getId(), errata.getId(),
+                List.of(newerPkg.getId()));
+        ErrataCacheManager.insertCacheForChannelPackages(subscribedChannel.getId(), errata.getId(),
+                List.of(newerPkg.getId()));
+
+        Number rows = (Number) HibernateFactory.getSession()
+                .createNativeQuery("SELECT count(*) FROM rhnServerNeededCache " +
+                        "WHERE server_id = :sid AND channel_id = :cid")
+                .setParameter("sid", server.getId())
+                .setParameter("cid", subscribedChannel.getId())
+                .getSingleResult();
+        assertEquals(1, rows.intValue());
     }
 
     private <T> T assertSingleAndGet(Collection<T> items) {

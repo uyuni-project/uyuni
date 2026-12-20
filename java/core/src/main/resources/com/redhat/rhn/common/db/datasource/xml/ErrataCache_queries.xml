@@ -196,7 +196,13 @@ DELETE FROM rhnOrgErrataCacheQueue WHERE org_id = :org_id
                   AND    SP_EVR.evr &lt;  P_EVR.evr
                   AND    SP_EVR.evr = (SELECT MAX(PE.evr) FROM
                                   rhnServerPackage SP2, rhnPackageEvr PE WHERE PE.id = SP2.evr_id
-                                  AND SP2.server_id = SP.server_id AND SP2.name_id = SP.name_id))
+                                  AND SP2.server_id = SP.server_id AND SP2.name_id = SP.name_id)
+                  AND NOT EXISTS (SELECT 1 -- prevent inserting the same row again for this errata
+                                  FROM rhnServerNeededCache EXISTING
+                                  WHERE EXISTING.server_id = S.id
+                                  AND EXISTING.package_id = P.id
+                                  AND EXISTING.channel_id = :channel_id
+                                  AND EXISTING.errata_id = :errata_id))
   </query>
 </write-mode>
 

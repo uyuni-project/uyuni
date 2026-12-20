@@ -10,6 +10,7 @@
  *
  * SPDX-License-Identifier: GPL-2.0-only
  */
+
 package com.redhat.rhn.frontend.events;
 
 import com.redhat.rhn.common.hibernate.HibernateFactory;
@@ -17,32 +18,51 @@ import com.redhat.rhn.common.messaging.EventDatabaseMessage;
 
 import org.hibernate.Transaction;
 
+import java.util.Collections;
 import java.util.List;
 
 /**
- * Message bearing data for {@link AlignSoftwareTargetCacheAction}: the packages of an aligned target for which the
- * errata cache entries need to be calculated after the alignment transaction has finished.
+ * Message bearing data for {@link AlignSoftwareTargetCacheAction}: the errata and packages added to an aligned target
+ * for which the errata cache entries need to be calculated after the alignment transaction has finished.
+ * <p>
+ * The work is done in steps, each in its own transaction: one erratum, or a chunk of packages once all the errata are
+ * done. The message describes the next step, and the action publishes the message for the following step when it is
+ * done. So there is only one message per target at a time, and the order of the steps (the cache of the errata has to
+ * be inserted before the one of the packages) does not depend on the number of message dispatchers. If a step fails,
+ * the chain ends.
  */
 public class AlignSoftwareTargetCacheMsg implements EventDatabaseMessage {
 
+    private static final int PACKAGE_CHUNK_SIZE = 500;
+
     private final Long targetId;
     private final Long userId;
+    private final List<Long> errataIds;
     private final List<Long> packageIds;
-    private final boolean last;
+    private final int errataDone;
+    private final int packagesDone;
     private final Transaction txn;
 
     /**
-     * Standard constructor
+     * Constructor for the first step
      * @param targetIdIn the id of the aligned {@link com.redhat.rhn.domain.contentmgmt.SoftwareEnvironmentTarget}
      * @param userIdIn the id of the user who started the alignment
-     * @param packageIdsIn the ids of the packages added to the target channel which are handled by this message
-     * @param lastIn true if this is the last message for the target, so the alignment can be finished
+     * @param errataIdsIn the ids of the errata added to the target channel
+     * @param packageIdsIn the ids of the packages added to the target channel
      */
-    public AlignSoftwareTargetCacheMsg(Long targetIdIn, Long userIdIn, List<Long> packageIdsIn, boolean lastIn) {
+    public AlignSoftwareTargetCacheMsg(Long targetIdIn, Long userIdIn, List<Long> errataIdsIn,
+            List<Long> packageIdsIn) {
+        this(targetIdIn, userIdIn, List.copyOf(errataIdsIn), List.copyOf(packageIdsIn), 0, 0);
+    }
+
+    private AlignSoftwareTargetCacheMsg(Long targetIdIn, Long userIdIn, List<Long> errataIdsIn,
+            List<Long> packageIdsIn, int errataDoneIn, int packagesDoneIn) {
         this.targetId = targetIdIn;
         this.userId = userIdIn;
+        this.errataIds = errataIdsIn;
         this.packageIds = packageIdsIn;
-        this.last = lastIn;
+        this.errataDone = errataDoneIn;
+        this.packagesDone = packagesDoneIn;
         this.txn = HibernateFactory.getSession().getTransaction();
     }
 
@@ -54,17 +74,40 @@ public class AlignSoftwareTargetCacheMsg implements EventDatabaseMessage {
     }
 
     /**
-     * @return the ids of the packages to calculate the cache entries for
+     * @return the ids of the errata to calculate the cache entries for in this step
      */
-    public List<Long> getPackageIds() {
-        return packageIds;
+    public List<Long> getErrataIds() {
+        if (errataDone < errataIds.size()) {
+            return errataIds.subList(errataDone, errataDone + 1);
+        }
+        return Collections.emptyList();
     }
 
     /**
-     * @return true if this is the last message for the target
+     * @return the ids of the packages to calculate the cache entries for in this step
+     */
+    public List<Long> getPackageIds() {
+        if (errataDone < errataIds.size()) {
+            return Collections.emptyList();
+        }
+        return packageIds.subList(packagesDone, Math.min(packagesDone + PACKAGE_CHUNK_SIZE, packageIds.size()));
+    }
+
+    /**
+     * @return true if this is the last step for the target, so the alignment can be finished with it
      */
     public boolean isLast() {
-        return last;
+        return errataDone + getErrataIds().size() >= errataIds.size() &&
+                packagesDone + getPackageIds().size() >= packageIds.size();
+    }
+
+    /**
+     * Creates the message for the step after this one
+     * @return the message for the next step
+     */
+    public AlignSoftwareTargetCacheMsg next() {
+        return new AlignSoftwareTargetCacheMsg(targetId, userId, errataIds, packageIds,
+                errataDone + getErrataIds().size(), packagesDone + getPackageIds().size());
     }
 
     @Override
@@ -84,7 +127,7 @@ public class AlignSoftwareTargetCacheMsg implements EventDatabaseMessage {
 
     @Override
     public String toString() {
-        return "AlignSoftwareTargetCacheMsg[target=" + targetId + ", packages=" + packageIds.size() +
-                ", last=" + last + "]";
+        return "AlignSoftwareTargetCacheMsg[target=" + targetId + ", errata " + errataDone + "/" + errataIds.size() +
+                ", packages " + packagesDone + "/" + packageIds.size() + "]";
     }
 }

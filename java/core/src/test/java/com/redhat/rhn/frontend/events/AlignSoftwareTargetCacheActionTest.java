@@ -12,10 +12,11 @@
  */
 package com.redhat.rhn.frontend.events;
 
+import static com.redhat.rhn.domain.role.RoleFactory.ORG_ADMIN;
 import static java.util.Collections.emptyList;
 import static java.util.Optional.empty;
-import static com.redhat.rhn.domain.role.RoleFactory.ORG_ADMIN;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -27,10 +28,13 @@ import com.redhat.rhn.domain.contentmgmt.ContentProject;
 import com.redhat.rhn.domain.contentmgmt.ContentProjectFactory;
 import com.redhat.rhn.domain.contentmgmt.EnvironmentTarget.Status;
 import com.redhat.rhn.domain.contentmgmt.SoftwareEnvironmentTarget;
+import com.redhat.rhn.domain.errata.Errata;
+import com.redhat.rhn.domain.errata.ErrataFactoryTest;
 import com.redhat.rhn.domain.rhnpackage.Package;
 import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.domain.server.ServerFactoryTest;
 import com.redhat.rhn.manager.contentmgmt.ContentManager;
+import com.redhat.rhn.manager.errata.ErrataManager;
 import com.redhat.rhn.manager.errata.cache.ErrataCacheManager;
 import com.redhat.rhn.manager.system.SystemManager;
 import com.redhat.rhn.taskomatic.task.errata.ErrataCacheWorker;
@@ -41,7 +45,10 @@ import com.redhat.rhn.testing.PackageTestUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.LongStream;
 
 /**
  * Tests for {@link AlignSoftwareTargetCacheAction}
@@ -52,7 +59,13 @@ public class AlignSoftwareTargetCacheActionTest extends BaseTestCaseWithUser {
     private Channel channel;
     private Package newerPkg;
     private SoftwareEnvironmentTarget target;
-    private final AlignSoftwareTargetCacheAction action = new AlignSoftwareTargetCacheAction();
+    private final List<AlignSoftwareTargetCacheMsg> published = new ArrayList<>();
+    private final AlignSoftwareTargetCacheAction action = new AlignSoftwareTargetCacheAction() {
+        @Override
+        protected void publish(AlignSoftwareTargetCacheMsg msg) {
+            published.add(msg);
+        }
+    };
 
     @BeforeEach
     public void setUp() throws Exception {
@@ -80,16 +93,67 @@ public class AlignSoftwareTargetCacheActionTest extends BaseTestCaseWithUser {
     }
 
     /**
-     * The cache is calculated for the packages of the message and the target is finished by the last message only
+     * The cache is calculated for the packages of the message and the target is finished by the last step
      */
     @Test
-    public void testCalculatesCacheAndFinishesWithLastMessage() {
-        action.execute(new AlignSoftwareTargetCacheMsg(target.getId(), user.getId(), List.of(newerPkg.getId()), false));
+    public void testCalculatesCacheAndFinishesWithLastStep() {
+        action.execute(new AlignSoftwareTargetCacheMsg(target.getId(), user.getId(), emptyList(),
+                List.of(newerPkg.getId())));
+
+        assertEquals(1, ErrataCacheManager.packagesNeedingUpdates(server.getId()).size());
+        assertEquals(Status.GENERATING_REPODATA, target.getStatus());
+        assertTrue(published.isEmpty());
+    }
+
+    /**
+     * A step which is not the last one publishes the message for the next step and leaves the target building
+     */
+    @Test
+    public void testPublishesNextStep() {
+        // fill up with ids of packages which do not exist, so they cannot match the ids of other test packages
+        List<Long> packageIds = LongStream.rangeClosed(Long.MAX_VALUE - 599, Long.MAX_VALUE).boxed()
+                .collect(Collectors.toList());
+        packageIds.set(0, newerPkg.getId());
+
+        action.execute(new AlignSoftwareTargetCacheMsg(target.getId(), user.getId(), emptyList(), packageIds));
 
         assertEquals(1, ErrataCacheManager.packagesNeedingUpdates(server.getId()).size());
         assertEquals(Status.BUILDING, target.getStatus());
+        assertEquals(1, published.size());
+        assertEquals(100, published.get(0).getPackageIds().size());
+        assertTrue(published.get(0).isLast());
+    }
 
-        action.execute(new AlignSoftwareTargetCacheMsg(target.getId(), user.getId(), emptyList(), true));
+    /**
+     * The steps handle the errata one by one, and then the packages in chunks. Only the last one is the last.
+     */
+    @Test
+    public void testStepsOrder() {
+        List<Long> packageIds = LongStream.rangeClosed(1, 1200).boxed().collect(Collectors.toList());
+        AlignSoftwareTargetCacheMsg step = new AlignSoftwareTargetCacheMsg(target.getId(), user.getId(),
+                List.of(10L, 20L), packageIds);
+
+        List<String> steps = new ArrayList<>();
+        while (true) {
+            steps.add(step.getErrataIds().size() + "e" + step.getPackageIds().size() + "p");
+            if (step.isLast()) {
+                break;
+            }
+            step = step.next();
+        }
+
+        assertEquals(List.of("1e0p", "1e0p", "0e500p", "0e500p", "0e200p"), steps);
+    }
+
+    /**
+     * A message without anything to calculate finishes the target
+     */
+    @Test
+    public void testNothingToCalculate() {
+        var msg = new AlignSoftwareTargetCacheMsg(target.getId(), user.getId(), emptyList(), emptyList());
+        assertTrue(msg.isLast());
+
+        action.execute(msg);
 
         assertEquals(Status.GENERATING_REPODATA, target.getStatus());
     }
@@ -101,24 +165,30 @@ public class AlignSoftwareTargetCacheActionTest extends BaseTestCaseWithUser {
     public void testSkipsTargetNotBuilding() {
         target.setStatus(Status.FAILED);
 
-        action.execute(new AlignSoftwareTargetCacheMsg(target.getId(), user.getId(), List.of(newerPkg.getId()), true));
+        action.execute(new AlignSoftwareTargetCacheMsg(target.getId(), user.getId(), emptyList(),
+                List.of(newerPkg.getId())));
 
         assertTrue(ErrataCacheManager.packagesNeedingUpdates(server.getId()).isEmpty());
         assertEquals(Status.FAILED, target.getStatus());
+        assertTrue(published.isEmpty());
     }
 
     /**
      * A failure marks the target as failed and schedules the recalculation of the cache of the channel
      */
     @Test
-    public void testFailureMarksTargetFailedAndSchedulesCacheTask() {
-        var msg = new AlignSoftwareTargetCacheMsg(target.getId(), user.getId(), emptyList(), false) {
+    public void testFailureMarksTargetFailedAndSchedulesCacheTask() throws Exception {
+        var msg = new AlignSoftwareTargetCacheMsg(target.getId(), user.getId(), emptyList(), emptyList()) {
             @Override
             public List<Long> getPackageIds() {
                 throw new IllegalStateException("simulated failure");
             }
         };
+        Errata errata = ErrataFactoryTest.createTestErrata(user.getOrg().getId());
+        ErrataManager.addPendingErrataNotification(errata.getId(), channel.getId());
         RuntimeException e = assertThrows(RuntimeException.class, () -> action.execute(msg));
+        // the chain ends
+        assertTrue(published.isEmpty());
 
         action.getExceptionHandler().accept(e);
 
@@ -129,5 +199,8 @@ public class AlignSoftwareTargetCacheActionTest extends BaseTestCaseWithUser {
                 .setParameter("cid", channel.getId())
                 .getSingleResult();
         assertEquals(1, tasks.intValue());
+        // the notification is not held back anymore
+        assertEquals(1, ErrataManager.listErrataNotifications(errata).size());
+        assertNotNull(ErrataManager.listErrataNotifications(errata).get(0).get("next_action"));
     }
 }
