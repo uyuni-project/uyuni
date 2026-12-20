@@ -633,6 +633,27 @@ public class ContentProjectFactoryTest extends BaseTestCaseWithUser {
     }
 
     @Test
+    public void testListBuildingTargetChannels() throws Exception {
+        Map<EnvironmentTarget.Status, Channel> channelsByStatus = Arrays.stream(EnvironmentTarget.Status.values())
+                .collect(Collectors.toMap(s -> s, s -> {
+                    try {
+                        Channel channel = ChannelTestUtils.createBaseChannel(user);
+                        SoftwareEnvironmentTarget tgt = new SoftwareEnvironmentTarget();
+                        tgt.setChannel(channel);
+                        tgt.setStatus(s);
+                        ContentProjectFactory.save(tgt);
+                        return channel;
+                    }
+                    catch (Exception e) {
+                        throw new IllegalStateException(e);
+                    }
+                }));
+
+        assertEquals(List.of(channelsByStatus.get(EnvironmentTarget.Status.BUILDING)),
+                ContentProjectFactory.listBuildingTargetChannels());
+    }
+
+    @Test
     public void testFailStaleTargets() {
         // let's test all possible statuses
         Map<EnvironmentTarget.Status, EnvironmentTarget> tgtsByStatus = Arrays.stream(EnvironmentTarget.Status.values())
