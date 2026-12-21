@@ -1558,6 +1558,36 @@ def wait_action_complete(actionid, timeout: DEFAULT_TIMEOUT, mgr_server: 'server
   end
 end
 
+# Refresh the zypper repositories of a node until it succeeds, like run_until_ok, but give up early
+# when it keeps failing with exactly the same output (e.g. a repository whose metadata cannot be found):
+# retrying cannot fix that, and waiting for the whole timeout only delays the rest of the run.
+# A failure that may clear by itself (no exit status from SSH, or the zypp lock held by another process)
+# does not count: it keeps the normal retry window.
+#
+# @param node [RemoteNode] The node to refresh
+# @param stuck_after [Integer] Seconds of identical failures after which to give up (default: 180, as the server
+#   may still be generating the metadata after a channel change)
+# @return [Array<String, Integer>] The result and exit code of the successful refresh
+def refresh_zypper_metadata(node, stuck_after: 180)
+  last_output = nil
+  first_seen = nil
+  repeat_until_timeout(report_result: true, message: "zypper refresh on #{node.full_hostname}") do
+    output, code = node.run('zypper --non-interactive refresh -s', check_errors: false)
+    return [output, code] if code.zero?
+
+    if code == -1 || ZYPP_LOCK_FAILURE_MARKERS.any? { |marker| output.to_s.include?(marker) }
+      last_output = nil
+    elsif output.to_s.strip == last_output
+      raise "zypper refresh on #{node.full_hostname} keeps failing with the same output for #{stuck_after}s: #{last_output}" if Process.clock_gettime(Process::CLOCK_MONOTONIC) - first_seen >= stuck_after
+    else
+      last_output = output.to_s.strip
+      first_seen = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    end
+    sleep 2
+    output
+  end
+end
+
 # Run diagnostics collection under a short deadline, so a failure report is not delayed by slow API calls
 #
 # @param fallback [String] The text returned if the block fails or does not finish in time

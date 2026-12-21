@@ -53,7 +53,21 @@ RUN_HARD_LIMIT_BY_RUN_SET = {
   # wall 7200s
   /\Abuild_validation_smoke_tests_/ => 6900,
   # wall 3000s
-  /\Abuild_validation_retail_configure_proxy\z/ => 2800
+  /\Abuild_validation_retail_configure_proxy\z/ => 2800,
+  # CI secondary families: a time budget per family, not a pipeline wall. The nightly job has one 14 h timeout
+  # for everything, so a family stuck on repeated waits (e.g. a minion that cannot refresh its repositories)
+  # used to starve the families after it. Once the budget is spent the remaining scenarios fail fast and the
+  # report is still written. About 1.25x the duration of a healthy 5.1 nightly (build 251), rounded to 5 min.
+  # No budget for secondary_seq_shared_state: it changes shared state (e.g. the admin password) that a later
+  # scenario of the same family restores, and a deadline would skip that restore.
+  /\Asecondary_seq_server\z/ => 2100,
+  /\Asecondary_seq_clients\z/ => 4500,
+  /\Asecondary_seq_onboarding\z/ => 2700,
+  /\Asecondary_seq_salt\z/ => 3000,
+  /\Asecondary_seq_actions\z/ => 7200,
+  /\Asecondary_seq_proxy\z/ => 2700,
+  /\Asecondary_seq_misc\z/ => 2400,
+  /\Asecondary_seq_cobbler\z/ => 900
 }.freeze
 
 namespace :cucumber do
