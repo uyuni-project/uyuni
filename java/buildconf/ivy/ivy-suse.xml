@@ -63,7 +63,7 @@ SPDX-License-Identifier: GPL-2.0-only
         <dependency org="suse" name="log4j-core" rev="2.20.0" />
         <dependency org="suse" name="jsch" rev="2.28.7" />
         <dependency org="suse" name="mchange-commons-java" rev="0.4.0" />
-        <dependency org="suse" name="postgresql" rev="42.7.15" />
+        <dependency org="suse" name="postgresql" rev="42.7.7" />
         <dependency org="suse" name="quartz" rev="2.5.0" />
         <dependency org="suse" name="redstone-xmlrpc" rev="1.1_20071120" />
         <dependency org="suse" name="redstone-xmlrpc-client" rev="1.1_20071120" />
