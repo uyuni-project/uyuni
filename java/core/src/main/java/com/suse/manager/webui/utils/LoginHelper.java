@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019--2020 SUSE LLC
+ * Copyright (c) 2019--2026 SUSE LLC
  * Copyright (c) 2014--2015 Red Hat, Inc.
  *
  * This software is licensed to you under the GNU General Public License,
@@ -24,7 +24,6 @@ import com.redhat.rhn.common.db.datasource.SelectMode;
 import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.common.hibernate.LookupException;
 import com.redhat.rhn.common.localization.LocalizationService;
-import com.redhat.rhn.common.messaging.MessageQueue;
 import com.redhat.rhn.common.util.StringUtil;
 import com.redhat.rhn.domain.common.RhnConfiguration;
 import com.redhat.rhn.domain.common.RhnConfigurationFactory;
@@ -37,8 +36,8 @@ import com.redhat.rhn.domain.role.Role;
 import com.redhat.rhn.domain.server.ServerGroup;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.domain.user.UserFactory;
-import com.redhat.rhn.frontend.events.UpdateErrataCacheEvent;
 import com.redhat.rhn.frontend.servlets.PxtSessionDelegateFactory;
+import com.redhat.rhn.manager.errata.cache.ErrataCacheManager;
 import com.redhat.rhn.manager.satellite.SystemCommandExecutor;
 import com.redhat.rhn.manager.user.CreateUserCommand;
 import com.redhat.rhn.manager.user.UpdateUserCommand;
@@ -50,7 +49,6 @@ import com.suse.manager.utils.DiskCheckSeverity;
 
 import org.apache.commons.lang3.BooleanUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.commons.lang3.time.StopWatch;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -291,7 +289,7 @@ public class LoginHelper {
         PxtSessionDelegateFactory.getInstance().newPxtSessionDelegate().
             updateWebUserId(request, response, user.getId());
 
-        LoginHelper.publishUpdateErrataCacheEvent(user.getOrg());
+        ErrataCacheManager.updateCacheForOrganizationAsync(user.getOrg());
     }
 
     /**
@@ -317,29 +315,6 @@ public class LoginHelper {
             urlBounce = DEFAULT_URL_BOUNCE;
         }
         return urlBounce;
-    }
-
-    /**
-     * Schedule update of the errata cache for a given organization.
-     *
-     * @param orgIn organization
-     */
-    private static void publishUpdateErrataCacheEvent(Org orgIn) {
-        StopWatch sw = new StopWatch();
-        if (log.isDebugEnabled()) {
-            log.debug("Updating errata cache");
-            sw.start();
-        }
-
-        UpdateErrataCacheEvent uece = new
-            UpdateErrataCacheEvent(UpdateErrataCacheEvent.TYPE_ORG);
-        uece.setOrgId(orgIn.getId());
-        MessageQueue.publish(uece);
-
-        if (log.isDebugEnabled()) {
-            sw.stop();
-            log.debug("Finished Updating errata cache. Took [{}]", sw.getTime());
-        }
     }
 
     /**

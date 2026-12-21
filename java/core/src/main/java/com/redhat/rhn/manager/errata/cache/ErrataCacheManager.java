@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 SUSE LLC
  * Copyright (c) 2009--2015 Red Hat, Inc.
  *
  * This software is licensed to you under the GNU General Public License,
@@ -341,7 +342,15 @@ public class ErrataCacheManager extends HibernateFactory {
 
     }
 
-
+    /**
+     * Asynchronously updates the errata caches for the organization.
+     * @param org The org we're updating.
+     */
+    public static void updateCacheForOrganizationAsync(Org org) {
+        UpdateErrataCacheEvent event = new UpdateErrataCacheEvent(UpdateErrataCacheEvent.TYPE_ORG);
+        event.setOrgId(org.getId());
+        MessageQueue.publish(event);
+    }
 
     /**
      * Delete errata cache entries for systems belonging to a certain channel
