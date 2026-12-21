@@ -26,6 +26,7 @@ import com.redhat.rhn.domain.server.ServerFactoryTest;
 import com.redhat.rhn.domain.server.ServerNetAddress4;
 import com.redhat.rhn.frontend.struts.RequestContext;
 import com.redhat.rhn.manager.kickstart.cobbler.CobblerXMLRPCHelper;
+import com.redhat.rhn.manager.kickstart.cobbler.PowerSettingKey;
 import com.redhat.rhn.testing.RhnMockStrutsTestCase;
 
 import org.cobbler.CobblerConnection;
@@ -101,11 +102,11 @@ public class PowerManagementActionTest extends RhnMockStrutsTestCase {
             .getAttribute(PowerManagementAction.TYPES);
         assertTrue(types.containsValue(EXPECTED_TYPE));
 
-        assertEquals(EXPECTED_TYPE, request.getAttribute(PowerManagementAction.POWER_TYPE));
-        assertNull(request.getAttribute(PowerManagementAction.POWER_ADDRESS));
-        assertNull(request.getAttribute(PowerManagementAction.POWER_USERNAME));
-        assertNull(request.getAttribute(PowerManagementAction.POWER_PASSWORD));
-        assertNull(request.getAttribute(PowerManagementAction.POWER_ID));
+        assertEquals(EXPECTED_TYPE, request.getAttribute(PowerSettingKey.TYPE.getKey()));
+        assertNull(request.getAttribute(PowerSettingKey.ADDRESS.getKey()));
+        assertNull(request.getAttribute(PowerSettingKey.USERNAME.getKey()));
+        assertNull(request.getAttribute(PowerSettingKey.PASSWORD.getKey()));
+        assertNull(request.getAttribute(PowerSettingKey.ID.getKey()));
         testActionHasNoErrors();
         testActionHasNoMessages();
     }
@@ -122,25 +123,25 @@ public class PowerManagementActionTest extends RhnMockStrutsTestCase {
         request.setMethod("POST");
         addSubmitted();
         addDispatchCall("kickstart.powermanagement.jsp.save_only");
-        request.addParameter(PowerManagementAction.POWER_TYPE, EXPECTED_TYPE);
-        request.addParameter(PowerManagementAction.POWER_ADDRESS, EXPECTED_ADDRESS);
-        request.addParameter(PowerManagementAction.POWER_USERNAME, EXPECTED_USERNAME);
-        request.addParameter(PowerManagementAction.POWER_PASSWORD, EXPECTED_PASSWORD);
-        request.addParameter(PowerManagementAction.POWER_ID, EXPECTED_ID);
+        request.addParameter(PowerSettingKey.TYPE.getKey(), EXPECTED_TYPE);
+        request.addParameter(PowerSettingKey.ADDRESS.getKey(), EXPECTED_ADDRESS);
+        request.addParameter(PowerSettingKey.USERNAME.getKey(), EXPECTED_USERNAME);
+        request.addParameter(PowerSettingKey.PASSWORD.getKey(), EXPECTED_PASSWORD);
+        request.addParameter(PowerSettingKey.ID.getKey(), EXPECTED_ID);
         actionPerform();
 
         Map<String, String> types = (Map<String, String>) request
             .getAttribute(PowerManagementAction.TYPES);
         assertTrue(types.containsValue(EXPECTED_TYPE));
 
-        assertEquals(EXPECTED_TYPE, request.getAttribute(PowerManagementAction.POWER_TYPE));
+        assertEquals(EXPECTED_TYPE, request.getAttribute(PowerSettingKey.TYPE.getKey()));
         assertEquals(EXPECTED_ADDRESS,
-            request.getAttribute(PowerManagementAction.POWER_ADDRESS));
+            request.getAttribute(PowerSettingKey.ADDRESS.getKey()));
         assertEquals(EXPECTED_USERNAME,
-            request.getAttribute(PowerManagementAction.POWER_USERNAME));
+            request.getAttribute(PowerSettingKey.USERNAME.getKey()));
         assertEquals(EXPECTED_PASSWORD,
-            request.getAttribute(PowerManagementAction.POWER_PASSWORD));
-        assertEquals(EXPECTED_ID, request.getAttribute(PowerManagementAction.POWER_ID));
+            request.getAttribute(PowerSettingKey.PASSWORD.getKey()));
+        assertEquals(EXPECTED_ID, request.getAttribute(PowerSettingKey.ID.getKey()));
         testActionHasNoErrors();
         verifyActionMessage("kickstart.powermanagement.saved");
 
@@ -167,11 +168,11 @@ public class PowerManagementActionTest extends RhnMockStrutsTestCase {
         request.setMethod("POST");
         addSubmitted();
         addDispatchCall("kickstart.powermanagement.jsp.save_only");
-        request.addParameter(PowerManagementAction.POWER_TYPE, EXPECTED_TYPE);
-        request.addParameter(PowerManagementAction.POWER_ADDRESS, EXPECTED_ADDRESS);
-        request.addParameter(PowerManagementAction.POWER_USERNAME, EXPECTED_USERNAME);
-        request.addParameter(PowerManagementAction.POWER_PASSWORD, EXPECTED_PASSWORD);
-        request.addParameter(PowerManagementAction.POWER_ID, EXPECTED_ID);
+        request.addParameter(PowerSettingKey.TYPE.getKey(), EXPECTED_TYPE);
+        request.addParameter(PowerSettingKey.ADDRESS.getKey(), EXPECTED_ADDRESS);
+        request.addParameter(PowerSettingKey.USERNAME.getKey(), EXPECTED_USERNAME);
+        request.addParameter(PowerSettingKey.PASSWORD.getKey(), EXPECTED_PASSWORD);
+        request.addParameter(PowerSettingKey.ID.getKey(), EXPECTED_ID);
         actionPerform();
 
         clearRequestParameters();
@@ -183,14 +184,14 @@ public class PowerManagementActionTest extends RhnMockStrutsTestCase {
             .getAttribute(PowerManagementAction.TYPES);
         assertTrue(types.containsValue(EXPECTED_TYPE));
 
-        assertEquals(EXPECTED_TYPE, request.getAttribute(PowerManagementAction.POWER_TYPE));
+        assertEquals(EXPECTED_TYPE, request.getAttribute(PowerSettingKey.TYPE.getKey()));
         assertEquals(EXPECTED_ADDRESS,
-            request.getAttribute(PowerManagementAction.POWER_ADDRESS));
+            request.getAttribute(PowerSettingKey.ADDRESS.getKey()));
         assertEquals(EXPECTED_USERNAME,
-            request.getAttribute(PowerManagementAction.POWER_USERNAME));
+            request.getAttribute(PowerSettingKey.USERNAME.getKey()));
         assertEquals(EXPECTED_PASSWORD,
-            request.getAttribute(PowerManagementAction.POWER_PASSWORD));
-        assertEquals(EXPECTED_ID, request.getAttribute(PowerManagementAction.POWER_ID));
+            request.getAttribute(PowerSettingKey.PASSWORD.getKey()));
+        assertEquals(EXPECTED_ID, request.getAttribute(PowerSettingKey.ID.getKey()));
         testActionHasNoErrors();
     }
 
@@ -205,27 +206,27 @@ public class PowerManagementActionTest extends RhnMockStrutsTestCase {
         request.setMethod("POST");
         addSubmitted();
         addDispatchCall("kickstart.powermanagement.jsp.save_only");
-        request.addParameter(PowerManagementAction.POWER_TYPE, EXPECTED_TYPE);
-        request.addParameter(PowerManagementAction.POWER_ADDRESS, EXPECTED_ADDRESS);
-        request.addParameter(PowerManagementAction.POWER_USERNAME, EXPECTED_USERNAME);
-        request.addParameter(PowerManagementAction.POWER_PASSWORD, EXPECTED_PASSWORD);
-        request.addParameter(PowerManagementAction.POWER_ID, EXPECTED_ID);
+        request.addParameter(PowerSettingKey.TYPE.getKey(), EXPECTED_TYPE);
+        request.addParameter(PowerSettingKey.ADDRESS.getKey(), EXPECTED_ADDRESS);
+        request.addParameter(PowerSettingKey.USERNAME.getKey(), EXPECTED_USERNAME);
+        request.addParameter(PowerSettingKey.PASSWORD.getKey(), EXPECTED_PASSWORD);
+        request.addParameter(PowerSettingKey.ID.getKey(), EXPECTED_ID);
         actionPerform();
 
-        request.addParameter(PowerManagementAction.POWER_TYPE, EXPECTED_TYPE);
-        request.addParameter(PowerManagementAction.POWER_ADDRESS, EXPECTED_ADDRESS_2);
-        request.addParameter(PowerManagementAction.POWER_USERNAME, EXPECTED_USERNAME_2);
-        request.addParameter(PowerManagementAction.POWER_PASSWORD, EXPECTED_PASSWORD_2);
-        request.addParameter(PowerManagementAction.POWER_ID, EXPECTED_ID_2);
+        request.addParameter(PowerSettingKey.TYPE.getKey(), EXPECTED_TYPE);
+        request.addParameter(PowerSettingKey.ADDRESS.getKey(), EXPECTED_ADDRESS_2);
+        request.addParameter(PowerSettingKey.USERNAME.getKey(), EXPECTED_USERNAME_2);
+        request.addParameter(PowerSettingKey.PASSWORD.getKey(), EXPECTED_PASSWORD_2);
+        request.addParameter(PowerSettingKey.ID.getKey(), EXPECTED_ID_2);
         actionPerform();
 
         assertEquals(EXPECTED_ADDRESS_2,
-            request.getAttribute(PowerManagementAction.POWER_ADDRESS));
+            request.getAttribute(PowerSettingKey.ADDRESS.getKey()));
         assertEquals(EXPECTED_USERNAME_2,
-            request.getAttribute(PowerManagementAction.POWER_USERNAME));
+            request.getAttribute(PowerSettingKey.USERNAME.getKey()));
         assertEquals(EXPECTED_PASSWORD_2,
-            request.getAttribute(PowerManagementAction.POWER_PASSWORD));
-        assertEquals(EXPECTED_ID_2, request.getAttribute(PowerManagementAction.POWER_ID));
+            request.getAttribute(PowerSettingKey.PASSWORD.getKey()));
+        assertEquals(EXPECTED_ID_2, request.getAttribute(PowerSettingKey.ID.getKey()));
 
         CobblerConnection connection = CobblerXMLRPCHelper.getConnection(user);
         SystemRecord systemRecord = SystemRecord.lookupById(connection, server.getCobblerId());
@@ -248,11 +249,11 @@ public class PowerManagementActionTest extends RhnMockStrutsTestCase {
         request.setMethod("POST");
         addSubmitted();
         addDispatchCall("kickstart.powermanagement.jsp.power_on");
-        request.addParameter(PowerManagementAction.POWER_TYPE, EXPECTED_TYPE);
-        request.addParameter(PowerManagementAction.POWER_ADDRESS, EXPECTED_ADDRESS);
-        request.addParameter(PowerManagementAction.POWER_USERNAME, EXPECTED_USERNAME);
-        request.addParameter(PowerManagementAction.POWER_PASSWORD, EXPECTED_PASSWORD);
-        request.addParameter(PowerManagementAction.POWER_ID, EXPECTED_ID);
+        request.addParameter(PowerSettingKey.TYPE.getKey(), EXPECTED_TYPE);
+        request.addParameter(PowerSettingKey.ADDRESS.getKey(), EXPECTED_ADDRESS);
+        request.addParameter(PowerSettingKey.USERNAME.getKey(), EXPECTED_USERNAME);
+        request.addParameter(PowerSettingKey.PASSWORD.getKey(), EXPECTED_PASSWORD);
+        request.addParameter(PowerSettingKey.ID.getKey(), EXPECTED_ID);
         actionPerform();
 
         testActionHasNoErrors();
@@ -271,11 +272,11 @@ public class PowerManagementActionTest extends RhnMockStrutsTestCase {
         request.setMethod("POST");
         addSubmitted();
         addDispatchCall("kickstart.powermanagement.jsp.power_off");
-        request.addParameter(PowerManagementAction.POWER_TYPE, EXPECTED_TYPE);
-        request.addParameter(PowerManagementAction.POWER_ADDRESS, EXPECTED_ADDRESS);
-        request.addParameter(PowerManagementAction.POWER_USERNAME, EXPECTED_USERNAME);
-        request.addParameter(PowerManagementAction.POWER_PASSWORD, EXPECTED_PASSWORD);
-        request.addParameter(PowerManagementAction.POWER_ID, EXPECTED_ID);
+        request.addParameter(PowerSettingKey.TYPE.getKey(), EXPECTED_TYPE);
+        request.addParameter(PowerSettingKey.ADDRESS.getKey(), EXPECTED_ADDRESS);
+        request.addParameter(PowerSettingKey.USERNAME.getKey(), EXPECTED_USERNAME);
+        request.addParameter(PowerSettingKey.PASSWORD.getKey(), EXPECTED_PASSWORD);
+        request.addParameter(PowerSettingKey.ID.getKey(), EXPECTED_ID);
         actionPerform();
 
         testActionHasNoErrors();
@@ -294,11 +295,11 @@ public class PowerManagementActionTest extends RhnMockStrutsTestCase {
         request.setMethod("POST");
         addSubmitted();
         addDispatchCall("kickstart.powermanagement.jsp.reboot");
-        request.addParameter(PowerManagementAction.POWER_TYPE, EXPECTED_TYPE);
-        request.addParameter(PowerManagementAction.POWER_ADDRESS, EXPECTED_ADDRESS);
-        request.addParameter(PowerManagementAction.POWER_USERNAME, EXPECTED_USERNAME);
-        request.addParameter(PowerManagementAction.POWER_PASSWORD, EXPECTED_PASSWORD);
-        request.addParameter(PowerManagementAction.POWER_ID, EXPECTED_ID);
+        request.addParameter(PowerSettingKey.TYPE.getKey(), EXPECTED_TYPE);
+        request.addParameter(PowerSettingKey.ADDRESS.getKey(), EXPECTED_ADDRESS);
+        request.addParameter(PowerSettingKey.USERNAME.getKey(), EXPECTED_USERNAME);
+        request.addParameter(PowerSettingKey.PASSWORD.getKey(), EXPECTED_PASSWORD);
+        request.addParameter(PowerSettingKey.ID.getKey(), EXPECTED_ID);
         actionPerform();
 
         testActionHasNoErrors();
@@ -317,11 +318,11 @@ public class PowerManagementActionTest extends RhnMockStrutsTestCase {
         request.setMethod("POST");
         addSubmitted();
         addDispatchCall("kickstart.powermanagement.jsp.get_status");
-        request.addParameter(PowerManagementAction.POWER_TYPE, EXPECTED_TYPE);
-        request.addParameter(PowerManagementAction.POWER_ADDRESS, EXPECTED_ADDRESS);
-        request.addParameter(PowerManagementAction.POWER_USERNAME, EXPECTED_USERNAME);
-        request.addParameter(PowerManagementAction.POWER_PASSWORD, EXPECTED_PASSWORD);
-        request.addParameter(PowerManagementAction.POWER_ID, EXPECTED_ID);
+        request.addParameter(PowerSettingKey.TYPE.getKey(), EXPECTED_TYPE);
+        request.addParameter(PowerSettingKey.ADDRESS.getKey(), EXPECTED_ADDRESS);
+        request.addParameter(PowerSettingKey.USERNAME.getKey(), EXPECTED_USERNAME);
+        request.addParameter(PowerSettingKey.PASSWORD.getKey(), EXPECTED_PASSWORD);
+        request.addParameter(PowerSettingKey.ID.getKey(), EXPECTED_ID);
         actionPerform();
 
         testActionHasNoErrors();
