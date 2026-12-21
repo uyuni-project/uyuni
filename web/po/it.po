@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-11 09:38+0100\n"
-"PO-Revision-Date: 2026-12-21 20:14+0000\n"
+"PO-Revision-Date: 2026-12-21 23:14+0000\n"
 "Last-Translator: Francis-might-be-available <riccifrancesco.2007@gmail.com>\n"
 "Language-Team: Italian <https://l10n.opensuse.org/projects/uyuni/web/it/>\n"
 "Language: it\n"
@@ -464,9 +464,8 @@ msgstr "Dettagli"
 
 #: ../html/src/components/coco-attestation/CoCoReport.tsx:47
 #: ../html/src/components/coco-attestation/CoCoResult.tsx:41
-#, fuzzy
 msgid "Status:"
-msgstr "Stato"
+msgstr "Stato:"
 
 #: ../html/src/components/coco-attestation/CoCoReport.tsx:73
 msgid "Created on"
@@ -497,14 +496,12 @@ msgid "Overview"
 msgstr "Panoramica"
 
 #: ../html/src/components/coco-attestation/CoCoResult.tsx:25
-#, fuzzy
 msgid "Result Type:"
-msgstr "Sistema"
+msgstr "Tipo di risultato:"
 
 #: ../html/src/components/coco-attestation/CoCoResult.tsx:33
-#, fuzzy
 msgid "Description:"
-msgstr "Sottoscrizioni"
+msgstr "Descrizione:"
 
 #: ../html/src/components/coco-attestation/CoCoResult.tsx:50
 msgid "Attested on:"
@@ -535,51 +532,48 @@ msgstr "Intestazione di esecuzione sicura"
 
 #: ../html/src/components/coco-attestation/CoCoSettingsForm.tsx:233
 msgid "Download the current Secure execution header"
-msgstr ""
+msgstr "Scarica la versione attuale dell'Intestazione di esecuzione sicura"
 
 #: ../html/src/components/coco-attestation/CoCoSettingsForm.tsx:238
 #: ../html/src/components/coco-attestation/CoCoSettingsForm.tsx:267
-#, fuzzy
-#| msgid "No Change"
 msgid "Change"
-msgstr "Nessuna modifica"
+msgstr "Modifica"
 
 #: ../html/src/components/coco-attestation/CoCoSettingsForm.tsx:256
 #: ../html/src/components/coco-attestation/CoCoSettingsForm.tsx:278
 msgid "Host key document"
-msgstr ""
+msgstr "Documento della chiave host"
 
 #: ../html/src/components/coco-attestation/CoCoSettingsForm.tsx:262
 msgid "Download the current Host Key Document certificate"
-msgstr ""
+msgstr "Scarica la versione attuale del documento della chiave host"
 
 #: ../html/src/components/coco-attestation/CoCoSettingsForm.tsx:279
 #: ../html/src/components/hub/RegisterPeripheralForm.tsx:202
 msgid "Certificate File"
-msgstr ""
+msgstr "File del certificato"
 
 #: ../html/src/components/coco-attestation/CoCoSettingsForm.tsx:280
 #: ../html/src/components/hub/RegisterPeripheralForm.tsx:203
 msgid "Certificate file, in PEM format"
-msgstr ""
+msgstr "File del certificato, in formato PEM"
 
 #: ../html/src/components/coco-attestation/CoCoSettingsForm.tsx:281
 msgid "PEM certificate"
-msgstr ""
+msgstr "Certificato PEM"
 
 #: ../html/src/components/coco-attestation/CoCoSettingsForm.tsx:282
 #: ../html/src/components/hub/RegisterPeripheralForm.tsx:205
 msgid "The text representing the certificate, in PEM format"
-msgstr ""
+msgstr "Il testo che rappresenta il certificato, in formato PEM"
 
 #: ../html/src/components/coco-attestation/CoCoSettingsForm.tsx:290
-#, fuzzy
 msgid "Executions"
-msgstr "Espandi tutte le sezioni"
+msgstr "Esecuzioni"
 
 #: ../html/src/components/coco-attestation/CoCoSettingsForm.tsx:294
 msgid "Perform attestation during the boot process"
-msgstr ""
+msgstr "Eseguire l'attestazione durante il processo di avvio"
 
 #: ../html/src/components/coco-attestation/CoCoSettingsForm.tsx:307
 msgid "Perform attestation on a schedule"
