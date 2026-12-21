@@ -6,9 +6,9 @@
 
 import { screen } from "@testing-library/react";
 
-import { render } from "utils/test-utils";
+import { render, server } from "utils/test-utils";
 
-import { CheckListItem } from "./products";
+import { CheckListItem, ProductsPageWrapper } from "./products";
 import { isProductRequestCancellation, searchCriteriaInExtension } from "./products.utils";
 
 const extension = {
@@ -121,6 +121,22 @@ describe("product request error handling", () => {
     const connectionError = { status: 0 } as JQueryXHR;
 
     expect(isProductRequestCancellation(connectionError)).toBe(false);
+  });
+});
+
+describe("ProductsPageWrapper", () => {
+  const originalHandleSst = globalThis.handleSst;
+  beforeAll(() => Object.assign(globalThis, { handleSst: jest.fn() }));
+  afterAll(() => Object.assign(globalThis, { handleSst: originalHandleSst }));
+
+  test("links to the client registration overview for community channel setup", async () => {
+    server.mockGetJson("/rhn/manager/api/admin/products/metadata", { issMaster: true });
+    server.mockGetJson("/rhn/manager/api/admin/products", { baseProducts: [] });
+
+    render(<ProductsPageWrapper />);
+
+    const guide = await screen.findByRole("link", { name: "client registration guide" });
+    expect(guide.getAttribute("href")).toBe("/docs/en/client-configuration/registration-overview.html");
   });
 });
 
