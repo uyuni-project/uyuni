@@ -529,13 +529,7 @@ export class ImageViewList extends Component<ImageViewListProps, ImageViewListSt
 
   renderStatusIcon(row) {
     let icon;
-    // A failed inspect leaves the image unusable just like a failed build, so it takes
-    // precedence over the build status here.
-    if (row.inspectStatusId === 3) {
-      icon = (
-        <i className="fa fa-times-circle-o fa-1-5x text-danger" data-bs-toggle="tooltip" title={t("Inspect failed")} />
-      );
-    } else if (row.external) {
+    if (row.external) {
       icon = (
         <i className="fa fa-minus-circle fa-1-5x text-muted" data-bs-toggle="tooltip" title={t("Built externally")} />
       );
@@ -546,9 +540,7 @@ export class ImageViewList extends Component<ImageViewListProps, ImageViewListSt
     } else if (row.statusId === 2) {
       icon = <i className="fa fa-check-circle fa-1-5x text-success" data-bs-toggle="tooltip" title={t("Built")} />;
     } else if (row.statusId === 3) {
-      icon = (
-        <i className="fa fa-times-circle-o fa-1-5x text-danger" data-bs-toggle="tooltip" title={t("Build failed")} />
-      );
+      icon = <i className="fa fa-times-circle-o fa-1-5x text-danger" data-bs-toggle="tooltip" title={t("Failed")} />;
     } else {
       icon = <i className="fa fa-question-circle fa-1-5x" data-bs-toggle="tooltip" title={t("Unknown")} />;
     }
