@@ -424,6 +424,28 @@ public class ErrataCacheManager extends HibernateFactory {
     }
 
     /**
+     * Remove the cache entries for particular packages for all the systems subscribed to a channel, whichever
+     * channel the entries belong to. This is needed when the packages must not be offered to the systems at all,
+     * like for retracted packages. When the packages are only removed from a channel use
+     * {@link #deleteCacheEntriesForChannelPackages}.
+     * @param cid the channel that the systems are subscribed to
+     * @param pids the package ids
+     */
+    public static void deleteCacheEntriesForSystemsOfChannelPackages(Long cid, List<Long> pids) {
+        if (pids.isEmpty()) {
+            return;
+        }
+        WriteMode m = ModeFactory.getWriteMode("ErrataCache_queries",
+                "delete_needed_cache_for_systems_of_channel_packages");
+        Map<String, Object> params = new HashMap<>();
+        params.put("channel_id", cid);
+        int count = m.executeUpdate(params, pids);
+        if (log.isDebugEnabled()) {
+            log.debug("delete_needed_cache_for_systems_of_channel_packages : package_cache deleted: {}", count);
+        }
+    }
+
+    /**
      * Remove cache entries for particular packages usefull if you are removing
      * packages from a channel
      * @param cid the channel id

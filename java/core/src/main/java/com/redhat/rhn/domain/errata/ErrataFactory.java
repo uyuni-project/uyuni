@@ -1173,7 +1173,8 @@ public class ErrataFactory extends HibernateFactory {
         List<Long> erratumPids = ErrataFactory.listErrataChannelPackages(channelId, errataId);
         if (retract) {
             ErrataCacheManager.deleteCacheEntriesForChannelErrata(channelId, List.of(errataId));
-            ErrataCacheManager.deleteCacheEntriesForChannelPackages(channelId, erratumPids);
+            // a retracted package must not be offered by any channel the systems are subscribed to
+            ErrataCacheManager.deleteCacheEntriesForSystemsOfChannelPackages(channelId, erratumPids);
         }
         else {
             ErrataCacheManager.insertCacheForChannelPackages(channelId, errataId, erratumPids);

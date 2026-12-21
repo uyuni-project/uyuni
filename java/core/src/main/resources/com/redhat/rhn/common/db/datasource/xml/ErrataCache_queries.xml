@@ -210,6 +210,20 @@ DELETE FROM rhnOrgErrataCacheQueue WHERE org_id = :org_id
 <write-mode name="delete_needed_cache_for_channel_packages">
   <query params="channel_id">
 DELETE FROM rhnServerNeededCache SNC
+                where SNC.channel_id = :channel_id
+                  and (SNC.server_id, SNC.package_id) in
+                        (select SNC.server_id, SNC.package_Id
+                                from rhnServerChannel SC
+                      WHERE SC.channel_id = :channel_id
+                        AND SC.server_id = SNC.server_id
+                        AND SNC.package_id in (%s))
+  </query>
+</write-mode>
+
+<!-- deletes the entries of all the channels of the systems subscribed to the given channel -->
+<write-mode name="delete_needed_cache_for_systems_of_channel_packages">
+  <query params="channel_id">
+DELETE FROM rhnServerNeededCache SNC
                 where (SNC.server_id, SNC.package_id) in
                         (select SNC.server_id, SNC.package_Id
                                 from rhnServerChannel SC
@@ -222,7 +236,8 @@ DELETE FROM rhnServerNeededCache SNC
 <write-mode name="delete_needed_cache_for_channel_errata">
   <query params="channel_id">
 DELETE FROM rhnServerNeededCache SNC
-                where (SNC.server_id, SNC.errata_id) in
+                where SNC.channel_id = :channel_id
+                  and (SNC.server_id, SNC.errata_id) in
                         ( select SNC.server_id, SNC.errata_id
                         from rhnServerChannel SC
       WHERE SC.channel_id = :channel_id
