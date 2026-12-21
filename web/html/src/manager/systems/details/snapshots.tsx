@@ -6,8 +6,9 @@
 
 import { useEffect, useState } from "react";
 
-import { AsyncButton } from "components/buttons";
+import { AsyncButton, Button } from "components/buttons";
 import { HumanDateTime } from "components/datetime";
+import { Dialog } from "components/dialog/Dialog";
 import { Messages, MessageType, Utils as MessagesUtils } from "components/messages/messages";
 import { Column } from "components/table/Column";
 import { Table } from "components/table/Table";
@@ -31,6 +32,7 @@ type Snapshot = {
 
 type Props = {
   serverId: string;
+  canManageSnapshots: boolean;
 };
 
 type SnapshotInfo = {
@@ -45,11 +47,15 @@ type HttpApiResponse<T> = {
   data?: T;
 };
 
-const Snapshots = ({ serverId }: Props) => {
+const Snapshots = ({ serverId, canManageSnapshots }: Props) => {
   const [messages, setMessages] = useState<MessageType[]>([]);
   const [snapshotInfo, setSnapshotInfo] = useState<SnapshotInfo>({
     snapshots: [],
   });
+  const [dialog, setDialog] = useState<"create" | number | null>(null);
+  const [description, setDescription] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [dialogErrors, setDialogErrors] = useState<MessageType[]>([]);
 
   useEffect(() => {
     Network.get<HttpApiResponse<SnapshotInfo> | SnapshotInfo>("/rhn/manager/api/system/getSnapshotInfo?sid=" + serverId)
@@ -86,20 +92,52 @@ const Snapshots = ({ serverId }: Props) => {
         if (actionId === undefined) {
           throw response;
         }
-        const redirectUrl = "/rhn/systems/details/history/Event.do?sid=" + serverId + "&aid=" + actionId;
-        setMessages(
-          MessagesUtils.info(
-            <span>
-              {t("The action has been ")}
-              <a href={redirectUrl}>{t("scheduled.")}</a>
-            </span>
-          )
-        );
+        showScheduledAction(actionId);
       })
       .catch((error) => {
         setMessages(getErrorMessages(error));
         throw error;
       });
+  };
+
+  const showScheduledAction = (actionId: number) => {
+    const href = `/rhn/systems/details/history/Event.do?sid=${serverId}&aid=${actionId}`;
+    setMessages(
+      MessagesUtils.info(
+        <span>
+          {t("The action has been scheduled.")} <a href={href}>{t("View action details")}</a>
+        </span>
+      )
+    );
+  };
+
+  const openDialog = (value: "create" | number) => {
+    setDescription("");
+    setDialogErrors([]);
+    setDialog(value);
+  };
+
+  const submitSnapshotAction = async () => {
+    if (dialog === null) {
+      return;
+    }
+    const operation = dialog === "create" ? "create" : "delete";
+    const payload = dialog === "create" ? { description } : { number: dialog };
+    setSaving(true);
+    setDialogErrors([]);
+    try {
+      const { actionId } = await Network.post<{ actionId: number }>(
+        `/rhn/manager/systems/details/snapshots/${operation}/${serverId}`,
+        payload
+      );
+      showScheduledAction(actionId);
+      setDialog(null);
+    } catch (error) {
+      setDialogErrors(Network.responseErrorMessage(error as JQueryXHR));
+      throw error;
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -108,6 +146,15 @@ const Snapshots = ({ serverId }: Props) => {
       <div className="panel panel-default">
         <div className="panel-heading">
           <div className="pull-right">
+            {canManageSnapshots && (
+              <Button
+                id="create-snapshot"
+                className="btn-default"
+                icon="fa-plus"
+                text={t("Create Snapshot")}
+                handler={() => openDialog("create")}
+              />
+            )}
             <AsyncButton
               id="refresh-snapshots"
               icon="fa-refresh"
@@ -168,9 +215,62 @@ const Snapshots = ({ serverId }: Props) => {
             <Column columnKey="cleanup" header={t("Cleanup")} cell={(row: Snapshot) => row.cleanup || ""} />
             <Column columnKey="description" header={t("Description")} cell={(row: Snapshot) => row.description} />
             <Column columnKey="userdata" header={t("Userdata")} cell={(row: Snapshot) => row.userdata || ""} />
+            {canManageSnapshots && (
+              <Column
+                columnKey="actions"
+                header={t("Actions")}
+                cell={(row: Snapshot) =>
+                  row.number > 0 && !row.active && !row.default ? (
+                    <Button
+                      className="btn-default btn-sm"
+                      icon="fa-trash"
+                      title={t("Delete snapshot {number}", { number: row.number })}
+                      handler={() => openDialog(row.number)}
+                    />
+                  ) : null
+                }
+              />
+            )}
           </Table>
         </div>
       </div>
+      <Dialog
+        id="snapshot-action"
+        isOpen={dialog !== null}
+        onClose={() => setDialog(null)}
+        closableModal={!saving}
+        title={dialog === "create" ? t("Create Btrfs Snapshot") : t("Delete Btrfs Snapshot")}
+        content={
+          <>
+            {dialogErrors.length > 0 && <Messages items={dialogErrors} />}
+            {dialog === "create" ? (
+              <div className="form-group">
+                <label htmlFor="snapshot-description">{t("Description")}</label>
+                <input
+                  id="snapshot-description"
+                  className="form-control"
+                  value={description}
+                  maxLength={255}
+                  disabled={saving}
+                  onChange={(event) => setDescription(event.target.value)}
+                />
+              </div>
+            ) : (
+              <p>{t("Delete snapshot {number}? This action cannot be undone.", { number: dialog })}</p>
+            )}
+          </>
+        }
+        footer={
+          <>
+            <AsyncButton
+              text={dialog === "create" ? t("Create") : t("Delete")}
+              defaultType={dialog === "create" ? "btn-primary" : "btn-danger"}
+              action={submitSnapshotAction}
+            />
+            <Button className="btn-default" text={t("Cancel")} disabled={saving} handler={() => setDialog(null)} />
+          </>
+        }
+      />
     </>
   );
 };
