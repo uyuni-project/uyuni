@@ -19,7 +19,16 @@ part: say so, and propose the row to add to this skill.
 | --- | --- | --- |
 | server devcontainer, on the server it installed | `--mode container` | `server() { mgrctl exec -i -- "$@"; }` |
 | your host, on a remote server with `mgrctl` and SSH as root, such as `server.tf.local` of sumaform | `--mode remote-container --host <fqdn>` | `server() { ssh root@<fqdn> mgrctl exec -i -- "$@"; }` |
+| your host, on a server in Kubernetes, with `helm` and `kubectl` set up for its cluster | `--mode kubectl --namespace $NS` | `server() { kubectl exec -i -n "$NS" "$POD" -c uyuni -- "$@"; }` |
 | sandbox devcontainer | no server is reachable | build, then hand over the rest |
+
+In Kubernetes, find the namespace of the `uyuni` helm release, and ask the
+user for it when there is none, then the server pod:
+
+```bash
+NS=$(helm list -A -f '^uyuni$' --no-headers | awk '{print $2}')
+POD=$(kubectl get pod -n "$NS" -l 'app.kubernetes.io/part-of=uyuni,app.kubernetes.io/component=server' -o name)
+```
 
 In the sandbox, build what changed (`mvn -f java package`,
 `npm --prefix web run build -- --check-spec=false`) and hand over the deploy
