@@ -1,0 +1,2 @@
+- CVE-2026-157093: Restrict the `virtualhostmanager.getDetail` API
+  to Virtual Host Managers of the user's organization (bsc#1295990)

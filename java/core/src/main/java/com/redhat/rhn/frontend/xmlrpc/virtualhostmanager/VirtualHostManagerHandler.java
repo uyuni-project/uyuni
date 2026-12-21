@@ -146,7 +146,12 @@ public class VirtualHostManagerHandler extends BaseHandler {
     @ReadOnly
     public VirtualHostManager getDetail(User loggedInUser, String label) {
         ensureOrgAdmin(loggedInUser);
-        return VirtualHostManagerFactory.getInstance().lookupByLabel(label);
+        VirtualHostManager manager =
+                VirtualHostManagerFactory.getInstance().lookupByLabelAndOrg(label, loggedInUser.getOrg());
+        if (manager == null) {
+            throw new InvalidParameterException("Virtual Host Manager with label '" + label + "' doesn't exist.");
+        }
+        return manager;
     }
 
     /**
