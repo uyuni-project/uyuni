@@ -1,1 +1,2 @@
-- Reduce AppStream work when refreshing the per-system patch cache (gh#uyuni-project/uyuni#12793)
+- Reduce AppStream work when refreshing the per-system patch cache
+  (gh#uyuni-project/uyuni#12793)
