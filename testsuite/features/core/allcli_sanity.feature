@@ -33,7 +33,7 @@ Feature: Sanity checks
     And podman container "uyuni-server" should be running on "server"
     And podman container "uyuni-server" should be healthy on "server"
     And podman container "uyuni-saline-0" should be running on "server"
-    And podman container "uyuni-tftpd" should be running on "server"
+    And podman container "uyuni-tftp" should be running on "server"
     And podman container "uyuni-server-attestation-0" should be running on "server"
     And podman container "uyuni-hub-xmlrpc-0" should be running on "server"
 
@@ -47,7 +47,7 @@ Feature: Sanity checks
     And port "4506" should be listening in the "uyuni-server" container on "server"
     And port "80" should be listening in the "uyuni-server" container on "server"
     And port "443" should be listening in the "uyuni-server" container on "server"
-    And port "69" should be listening in the "uyuni-tftpd" container on "server"
+    And port "69" should be listening in the "uyuni-tftp" container on "server"
     And port "8216" should be listening in the "uyuni-saline-0" container on "server"
     And port "2830" should be listening in the "uyuni-hub-xmlrpc-0" container on "server"
 
