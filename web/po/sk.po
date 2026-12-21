@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-11 09:38+0100\n"
-"PO-Revision-Date: 2026-12-19 14:14+0000\n"
+"PO-Revision-Date: 2026-12-21 20:14+0000\n"
 "Last-Translator: Ferdinand Galko <galko.ferdinand@gmail.com>\n"
 "Language-Team: Slovak <https://l10n.opensuse.org/projects/uyuni/web/sk/>\n"
 "Language: sk\n"
@@ -72,27 +72,25 @@ msgstr "Potvrďte heslo"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:191
 msgid "Passwords do not match"
-msgstr ""
+msgstr "Heslá sa nezhodujú"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:194
-#, fuzzy
-#| msgid "Password"
 msgid "Password match"
-msgstr "Heslo"
+msgstr "Heslo sa zhoduje"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:197
 msgid "Passwords match, but the password does not meet the requirements"
-msgstr ""
+msgstr "Heslá sa zhodujú, ale heslo nespĺňa požiadavky"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:204
 #: ../html/javascript/spacewalk-pwstrength-handler.js:205
 msgid "Password requirements could not be loaded."
-msgstr ""
+msgstr "Požiadavky na heslo sa nepodarilo načítať."
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:212
 #: ../html/javascript/spacewalk-pwstrength-handler.js:213
 msgid "Loading password requirements."
-msgstr ""
+msgstr "Načítavanie požiadaviek na heslo."
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:222
 msgid "Leave blank to keep your current password."
