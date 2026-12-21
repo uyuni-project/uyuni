@@ -1522,6 +1522,25 @@ def report_uyuni_server_health(node)
   end
 end
 
+# Log why the Salt master did not serve the git pillar, to understand the nightly failures (bad packet length).
+# Best effort: a failing command only logs its own error, it never hides the original failure.
+def report_git_pillar_diagnostics
+  ssh_opts = '-o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR'
+  {
+    'Salt master log' => 'grep -i git_pillar /var/log/salt/master | tail -n 5 | cut -c1-300',
+    'listening on port 22' => 'ss -ltnp | grep -E ":22\\s"',
+    'sshd state' => 'systemctl is-active sshd',
+    'first bytes returned by git-upload-pack over ssh' =>
+      "timeout 20 ssh #{ssh_opts} -i /var/lib/salt/.ssh/mgr_ssh_id root@localhost " \
+      "'git-upload-pack /tmp/test_salt_git_pillar.git' < /dev/null 2>&1 | head -c 600 | cat -v"
+  }.each do |title, cmd|
+    out, code = get_target('server').run(cmd, check_errors: false)
+    log "git pillar diagnostics, #{title} (code #{code}): #{out.strip}"
+  rescue StandardError, ScriptError => e
+    log "git pillar diagnostics, #{title} failed: #{e.class}: #{e.message}"
+  end
+end
+
 # Get a Salt pillar value from the master via Salt runner
 #
 # @param key [String] The key of the pillar to retrieve.
