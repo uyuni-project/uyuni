@@ -49,7 +49,11 @@ export default (env, opts) => {
     new CopyWebpackPlugin({
       patterns: [
         // Legacy scripts
-        { from: path.resolve(web, "./html/javascript"), to: path.resolve(dist, "./javascript") },
+        {
+          from: path.resolve(web, "./html/javascript"),
+          to: path.resolve(dist, "./javascript"),
+          info: { minimized: true },
+        },
         // Translations
         { from: path.resolve(web, "./po"), to: path.resolve(dist, "./po") },
         // Unimported branding assets
