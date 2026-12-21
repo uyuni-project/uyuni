@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: Spacewalk\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-14 12:33+0100\n"
-"PO-Revision-Date: 2026-12-19 20:14+0000\n"
+"PO-Revision-Date: 2026-12-21 23:14+0000\n"
 "Last-Translator: Francis-might-be-available <riccifrancesco.2007@gmail.com>\n"
 "Language-Team: Italian <https://l10n.opensuse.org/projects/uyuni/backend/it/>\n"
 "Language: it\n"
@@ -69,10 +69,9 @@ msgstr ""
 "                   Per favore, rivolgiti al tuo amministratore dell'Org per ulteriori informazioni."
 
 #: ../server/handlers/xmlrpc/proxy.py:71
-#, fuzzy, python-format
-#| msgid "SUSE Manager Proxy service not enabled for server profile: \"%s\""
+#, python-format
 msgid "SUSE Multi-Linux Manager Proxy service not enabled for server profile: \"%s\""
-msgstr "Servizio SUSE Manager Proxy non abilitato per il profilo del server: \"%s\""
+msgstr "Servizio SUSE Multi-Linux Manager Proxy non abilitato per il profilo del server: \"%s\""
 
 #: ../server/handlers/xmlrpc/proxy.py:94
 msgid "Invalid session key"
@@ -425,6 +424,14 @@ msgid ""
 "     to be changed.\n"
 "     "
 msgstr ""
+"\n"
+"     Limite d'iscritti al gruppo utenti superato.\n"
+"\n"
+"     Le impostazioni attuali del tuo account non ti consentono di aggiungere un altro\n"
+"     account utente. Si prega di contattare l'amministratore dell'organizzazione del suo\n"
+"     account per verificare se è necessario modificare il numero massimo di utenti autorizzati ad\n"
+"     iscriversi al gruppo.\n"
+"     "
 
 #: ../common/rhnException.py:121
 msgid ""
@@ -437,6 +444,14 @@ msgid ""
 "     subscribed to your account.\n"
 "     "
 msgstr ""
+"\n"
+"     Limite d'iscritti al gruppo di sistema superato.\n"
+"\n"
+"     Le impostazioni attuali del tuo account non ti consentono di aggiungere un altro\n"
+"     account di sistema. Si prega di contattare l'amministratore dell'organizzazione del suo\n"
+"     account per richiedere di modificare il numero massimo di utenti autorizzati ad\n"
+"     iscriversi dal proprio account.\n"
+"     "
 
 #: ../common/rhnException.py:131
 msgid ""
@@ -446,10 +461,15 @@ msgid ""
 "     The architecture of the package is not supported by\n"
 "     "
 msgstr ""
+"\n"
+"     Architettura non valida.\n"
+"\n"
+"     L'architettura del pacchetto non è supportata\n"
+"     "
 
 #: ../common/rhnException.py:138
 msgid "Invalid RPM header"
-msgstr ""
+msgstr "Intestazione RPM non valida"
 
 #: ../common/rhnException.py:140
 msgid ""
@@ -458,15 +478,19 @@ msgid ""
 "    please delete it first via the web UI or API and then register it using the traditional tools.\n"
 "    "
 msgstr ""
+"\n"
+"    Questo sistema è già registrato come Salt Minion. Se desideri registrarlo come client tradizionale,\n"
+"    si prega di eliminarlo prima tramite l'interfaccia web o l'API e poi di registrarlo utilizzando gli strumenti tradizionali.\n"
+"    "
 
 #. For the uploading tools
 #: ../common/rhnException.py:146
 msgid "Invalid information uploaded to the server"
-msgstr ""
+msgstr "Informazioni non valide caricate sul server"
 
 #: ../common/rhnException.py:147
 msgid "Error uploading network interfaces configuration."
-msgstr ""
+msgstr "Errore di caricamento della configurazione delle interfacce di rete."
 
 #: ../common/rhnException.py:149
 msgid ""
@@ -476,9 +500,13 @@ msgid ""
 "     does not already exists on the server\n"
 "     "
 msgstr ""
+"\n"
+"     Caricamento del pacchetto non riuscito a causa di una violazione del vincolo di unicità.\n"
+"     Assicurati che il pacchetto non contenga dipendenze duplicate o\n"
+"     che non esista già sul server\n"
+"     "
 
 #: ../common/rhnException.py:156
-#, fuzzy
 msgid ""
 "\n"
 "     The --force mgrpush option is disabled on this server.\n"
@@ -486,8 +514,9 @@ msgid ""
 "     "
 msgstr ""
 "\n"
-"                   %s account è stato disattivato su questo server.\n"
-"                   Per favore, rivolgiti al tuo amministratore dell'Org per ulteriori informazioni."
+"     L'opzione --force mgrpush è disabilitata su questo server.\n"
+"     Per ulteriore assistenza, contattare l'amministratore di SUSE Multi-Linux Manager.\n"
+"     "
 
 #: ../common/rhnException.py:163
 msgid ""
@@ -496,18 +525,22 @@ msgid ""
 "     Please retry with a valid key.\n"
 "     "
 msgstr ""
+"\n"
+"     Il token di attivazione specificato non è stato trovato sul server.\n"
+"     Si prega di riprovare con una chiave valida.\n"
+"     "
 
 #: ../common/rhnException.py:168
 msgid "Too many systems registered using this registration token"
-msgstr ""
+msgstr "Troppi sistemi registrati utilizzano questo token di registrazione"
 
 #: ../common/rhnException.py:169
 msgid "Token contains invalid, obsoleted or insufficient settings"
-msgstr ""
+msgstr "Il token contiene impostazioni non valide, obsolete o insufficienti"
 
 #: ../common/rhnException.py:170
 msgid "Conflicting activation tokens"
-msgstr ""
+msgstr "Token di attivazione in conflitto"
 
 #: ../common/rhnException.py:173
 msgid ""
@@ -515,6 +548,9 @@ msgid ""
 "     No matching base channel found for your system.\n"
 "     "
 msgstr ""
+"\n"
+"     Nessun canale di base è stato trovato compatibile con il tuo sistema.\n"
+"     "
 
 #: ../common/rhnException.py:178
 msgid ""
@@ -524,19 +560,24 @@ msgid ""
 "     administrators for further details.\n"
 "     "
 msgstr ""
+"\n"
+"     Non disponi dei permessi d'abbonamento necessari per iscriversi al canale indicato.\n"
+"     Per ulteriori dettagli, rivolgiti agli amministratori del canale o dell'organizzazione\n"
+"     di appartenenza.\n"
+"     "
 
 #: ../common/rhnException.py:184
 msgid "You can not unsubscribe from base channel."
-msgstr ""
+msgstr "Non è possibile annullare l'iscrizione dal canale base."
 
 #: ../common/rhnException.py:185
 msgid "SUSE Multi-Linux Manager or Proxy channel can not be subscribed."
-msgstr ""
+msgstr "Non è possibile abbonarsi a SUSE Multi-Linux Manager o al canale Proxy."
 
 #. 80-90: server group errors
 #: ../common/rhnException.py:187
 msgid "There was an error while trying to join the system to its groups"
-msgstr ""
+msgstr "Si è verificato un errore durante il tentativo di associare il sistema ai relativi gruppi"
 
 #. 90-100: entitlement errors
 #: ../common/rhnException.py:189
