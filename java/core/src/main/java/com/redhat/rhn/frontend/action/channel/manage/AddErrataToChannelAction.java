@@ -104,6 +104,8 @@ public class AddErrataToChannelAction extends RhnListAction {
                 user);
 
 
+        ChannelFactory.alignModulesWithOriginal(currentChan);
+
         //update the errata info
         ChannelManager.refreshWithNewestPackages(currentChan, "web.errata_push");
         List<Long> chanList = new ArrayList<>();
