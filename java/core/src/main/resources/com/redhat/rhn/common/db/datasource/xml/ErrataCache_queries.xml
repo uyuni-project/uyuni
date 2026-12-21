@@ -134,6 +134,10 @@ DELETE FROM rhnOrgErrataCacheQueue WHERE org_id = :org_id
                          SC.channel_id = :channel_id
                   AND    SC.server_id = S.id
                   AND    p.id in (%s)
+                  AND    EXISTS (SELECT 1 -- skip packages removed from the channel in the meantime
+                                 FROM rhnChannelPackage CP
+                                 WHERE CP.channel_id = :channel_id
+                                 AND CP.package_id = P.id)
                   AND    NOT EXISTS (SELECT 1 FROM retracted_packages WHERE sid = S.id AND pid = P.id)
                   AND (
                     NOT EXISTS (SELECT 1 FROM suseAppStream WHERE channel_id = :channel_id)

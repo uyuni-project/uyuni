@@ -489,6 +489,8 @@ public class ErrataCacheManagerTest extends BaseTestCase {
         ip.setEvr(installed.getPackageEvr());
         ip.setName(installed.getPackageName());
         TestUtils.save(ip);
+        channelA.addPackage(newer);
+        channelB.addPackage(newer);
         HibernateFactory.getSession().flush();
 
         List<Long> pids = List.of(newer.getId());
@@ -500,6 +502,48 @@ public class ErrataCacheManagerTest extends BaseTestCase {
         ErrataCacheManager.deleteCacheEntriesForChannelPackages(channelA.getId(), pids);
 
         assertEquals(List.of(channelB.getId()), listCacheChannelIds(server));
+    }
+
+    /**
+     * Tests that no cache entries are inserted for packages which are not in the channel anymore, like when they were
+     * removed from the channel after the cache calculation was scheduled.
+     */
+    @Test
+    public void testInsertCacheSkipsPackagesRemovedFromChannel() throws Exception {
+        User user = UserTestUtils.createUser(this);
+        Server server = ServerFactoryTest.createTestServer(user);
+        Channel channel = ChannelFactoryTest.createTestChannel(user);
+        SystemManager.subscribeServerToChannel(user, server, channel);
+
+        Package installed = PackageTest.createTestPackage(user.getOrg());
+        Package newer = PackageTest.createTestPackage(user.getOrg());
+        Package removed = PackageTest.createTestPackage(user.getOrg());
+        for (Package pkg : List.of(newer, removed)) {
+            pkg.setPackageName(installed.getPackageName());
+            pkg.setPackageArch(installed.getPackageArch());
+        }
+        newer.setPackageEvr(PackageEvrFactory.lookupOrCreatePackageEvr(installed.getPackageEvr().getEpoch(),
+                installed.getPackageEvr().getVersion(), "2", server.getPackageType()));
+        removed.setPackageEvr(PackageEvrFactory.lookupOrCreatePackageEvr(installed.getPackageEvr().getEpoch(),
+                installed.getPackageEvr().getVersion(), "3", server.getPackageType()));
+        InstalledPackage ip = new InstalledPackage();
+        ip.setServer(server);
+        ip.setArch(installed.getPackageArch());
+        ip.setEvr(installed.getPackageEvr());
+        ip.setName(installed.getPackageName());
+        TestUtils.save(ip);
+        // both packages were added to the channel, but one was removed again before its cache was calculated
+        channel.addPackage(newer);
+        HibernateFactory.getSession().flush();
+
+        ErrataCacheManager.insertCacheForChannelPackages(channel.getId(), null,
+                List.of(newer.getId(), removed.getId()));
+
+        List<Long> cachedPackageIds = HibernateFactory.getSession()
+                .createNativeQuery("SELECT package_id FROM rhnServerNeededCache WHERE server_id = :sid", Long.class)
+                .setParameter("sid", server.getId())
+                .getResultList();
+        assertEquals(List.of(newer.getId()), cachedPackageIds);
     }
 
     private static List<Long> listCacheChannelIds(Server server) {
