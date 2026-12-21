@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-11 09:38+0100\n"
-"PO-Revision-Date: 2026-12-21 11:14+0000\n"
+"PO-Revision-Date: 2026-12-21 20:14+0000\n"
 "Last-Translator: Francis-might-be-available <riccifrancesco.2007@gmail.com>\n"
 "Language-Team: Italian <https://l10n.opensuse.org/projects/uyuni/web/it/>\n"
 "Language: it\n"
@@ -292,7 +292,7 @@ msgstr ""
 #: ../html/src/components/audit/schedule-scap-scan-form.tsx:261
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:218
 msgid "Tailoring File"
-msgstr ""
+msgstr "File di comportamento (tailoring file)"
 
 #: ../html/src/components/audit/schedule-scap-scan-form.tsx:265
 msgid "Select Tailoring file..."
@@ -300,7 +300,7 @@ msgstr ""
 
 #: ../html/src/components/audit/schedule-scap-scan-form.tsx:284
 msgid "Profile from Tailoring File"
-msgstr ""
+msgstr "Profilo dal file di comportamento (tailoring file)"
 
 #: ../html/src/components/audit/schedule-scap-scan-form.tsx:289
 msgid "Select profile..."
@@ -309,66 +309,66 @@ msgstr ""
 #: ../html/src/components/audit/schedule-scap-scan-form.tsx:300
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:254
 msgid "Advanced Arguments"
-msgstr ""
+msgstr "Argomenti avanzati"
 
 #: ../html/src/components/audit/schedule-scap-scan-form.tsx:304
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:258
 msgid "e.g: --rule <rule_id> --remediate"
-msgstr ""
+msgstr "es: --rule <rule_id> --remediate"
 
 #: ../html/src/components/audit/schedule-scap-scan-form.tsx:305
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:259
 msgid "Additional command-line arguments for oscap"
-msgstr ""
+msgstr "Argomenti della riga di comando aggiuntivi per oscap"
 
 #: ../html/src/components/audit/schedule-scap-scan-form.tsx:310
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:264
 msgid "OVAL Files"
-msgstr ""
+msgstr "File OVAL"
 
 #: ../html/src/components/audit/schedule-scap-scan-form.tsx:314
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:268
 msgid "e.g: /usr/share/xml/scap/suse-sles15-cve.xml"
-msgstr ""
+msgstr "es: /usr/share/xml/scap/suse-sles15-cve.xml"
 
 #: ../html/src/components/audit/schedule-scap-scan-form.tsx:315
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:269
 msgid "Comma-separated list of OVAL files"
-msgstr ""
+msgstr "Elenco di file OVAL separati da virgole"
 
 #: ../html/src/components/audit/schedule-scap-scan-form.tsx:318
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:272
 msgid "Note: Paths to local OVAL definitions on target system (comma separated)"
-msgstr ""
+msgstr "Nota: percorsi delle definizioni OVAL locali sul sistema di destinazione (separati da virgola)"
 
 #: ../html/src/components/audit/schedule-scap-scan-form.tsx:324
 msgid "Fetch Remote Content"
-msgstr ""
+msgstr "Recupera contenuti remoti"
 
 #: ../html/src/components/audit/schedule-scap-scan-form.tsx:340
 msgid "This requires internet and a lot of memory, make sure this minion has enough memory available!"
-msgstr ""
+msgstr "Tale richiede una connessione a Internet e molta memoria, assicurati che questo minion abbia abbastanza memoria a disposizione!"
 
 #: ../html/src/components/audit/schedule-scap-scan-form.tsx:367
 #: ../html/src/manager/state/highstate.tsx:150
 msgid "Create Recurring"
-msgstr ""
+msgstr "Crea azioni ricorrenti"
 
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:38
 msgid "Attestations"
-msgstr ""
+msgstr "Attestati"
 
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:47
 msgid "No attestation report available. Schedule an execution to create one."
-msgstr ""
+msgstr "Nessun rapporto di attestazione disponibile. Pianifica un'esecuzione per crearne uno."
 
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:54
 msgid "Attestation"
-msgstr ""
+msgstr "Attestato"
 
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:59
 msgid "Attestation #{identifier} run on {date} at {time}"
-msgstr ""
+msgstr "Attestato #{identifier} emesso il {date} alle {time}"
 
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:72
 #: ../html/src/components/coco-attestation/CoCoReport.tsx:55
@@ -391,13 +391,13 @@ msgstr "Sistema"
 #: ../html/src/components/coco-attestation/CoCoReport.tsx:65
 #: ../html/src/components/coco-attestation/CoCoSettingsForm.tsx:201
 msgid "Environment Type"
-msgstr ""
+msgstr "Tipo di ambiente"
 
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:89
 #: ../html/src/components/hub/TokenTable.tsx:96
 #: ../html/src/manager/notifications/notifications-list.tsx:157
 msgid "Created"
-msgstr ""
+msgstr "Creato"
 
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:96
 #, fuzzy
@@ -419,11 +419,11 @@ msgstr "Crea"
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:790
 #: ../html/src/manager/systems/virtual-list.tsx:99
 msgid "Status"
-msgstr "Condizione"
+msgstr "Stato"
 
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:110
 msgid "Attestation time"
-msgstr ""
+msgstr "Data dell'attestazione"
 
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:117
 #: ../html/src/components/hub/TokenTable.tsx:111
@@ -444,7 +444,7 @@ msgstr ""
 #: ../html/src/manager/salt/keys/key-management.tsx:219
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:77
 msgid "Actions"
-msgstr ""
+msgstr "Azioni"
 
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:122
 #: ../html/src/components/coco-attestation/CoCoResult.tsx:60
@@ -460,7 +460,7 @@ msgstr ""
 #: ../html/src/manager/systems/product-migration/ssm-product-migration.tsx:175
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-list.tsx:83
 msgid "Details"
-msgstr "dettagli"
+msgstr "Dettagli"
 
 #: ../html/src/components/coco-attestation/CoCoReport.tsx:47
 #: ../html/src/components/coco-attestation/CoCoResult.tsx:41
@@ -470,31 +470,31 @@ msgstr "Stato"
 
 #: ../html/src/components/coco-attestation/CoCoReport.tsx:73
 msgid "Created on"
-msgstr ""
+msgstr "Creato il"
 
 #: ../html/src/components/coco-attestation/CoCoReport.tsx:81
 msgid "Last modified on"
-msgstr ""
+msgstr "Ultima modifica il"
 
 #: ../html/src/components/coco-attestation/CoCoReport.tsx:90
 #: ../html/src/manager/notifications/notifications-list.tsx:160
 #: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:120
 msgid "Action"
-msgstr ""
+msgstr "Azione"
 
 #: ../html/src/components/coco-attestation/CoCoReport.tsx:95
 msgid "{actionName} scheduled by {actionScheduledBy}"
-msgstr ""
+msgstr "{actionName} programmata il {actionScheduledBy}"
 
 #: ../html/src/components/coco-attestation/CoCoReport.tsx:106
 msgid "Attested on"
-msgstr ""
+msgstr "Attestato il"
 
 #: ../html/src/components/coco-attestation/CoCoReport.tsx:124
 #: ../html/src/manager/images/image-view.tsx:846
 #: ../html/src/manager/maintenance/details/schedule-details.tsx:59
 msgid "Overview"
-msgstr ""
+msgstr "Panoramica"
 
 #: ../html/src/components/coco-attestation/CoCoResult.tsx:25
 #, fuzzy
@@ -508,30 +508,30 @@ msgstr "Sottoscrizioni"
 
 #: ../html/src/components/coco-attestation/CoCoResult.tsx:50
 msgid "Attested on:"
-msgstr ""
+msgstr "Attestato il:"
 
 #: ../html/src/components/coco-attestation/CoCoResult.tsx:72
 msgid "Process Output"
-msgstr ""
+msgstr "Risultato del processo"
 
 #: ../html/src/components/coco-attestation/CoCoSettingsForm.tsx:158
 #: ../html/src/components/large-text-input.tsx:123
 msgid "Unable to retrieve the uploaded file"
-msgstr ""
+msgstr "Impossibile recuperare il file caricato"
 
 #: ../html/src/components/coco-attestation/CoCoSettingsForm.tsx:181
 #: ../html/src/manager/minion/coco/coco-settings.tsx:97
 msgid "Settings"
-msgstr ""
+msgstr "Impostazioni"
 
 #: ../html/src/components/coco-attestation/CoCoSettingsForm.tsx:193
 msgid "Enable attestation"
-msgstr ""
+msgstr "Abilita l'attestazione"
 
 #: ../html/src/components/coco-attestation/CoCoSettingsForm.tsx:227
 #: ../html/src/components/coco-attestation/CoCoSettingsForm.tsx:247
 msgid "Secure execution header"
-msgstr ""
+msgstr "Intestazione di esecuzione sicura"
 
 #: ../html/src/components/coco-attestation/CoCoSettingsForm.tsx:233
 msgid "Download the current Secure execution header"
@@ -1426,7 +1426,7 @@ msgstr "Stato"
 #: ../html/src/manager/systems/details/mgr-server-info.tsx:89
 #: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-details.tsx:83
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #: ../html/src/components/hub/SyncOrgsToPeripheralChannels.tsx:240
 #: ../html/src/components/hub/SyncOrgsToPeripheralChannels.tsx:276
