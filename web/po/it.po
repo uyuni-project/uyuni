@@ -9,15 +9,15 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-11 09:38+0100\n"
-"PO-Revision-Date: 2026-07-02 17:12+0000\n"
-"Last-Translator: Emanuele Marcello <emanuele.marcello@studenti.unipg.it>\n"
+"PO-Revision-Date: 2026-12-21 11:14+0000\n"
+"Last-Translator: Francis-might-be-available <riccifrancesco.2007@gmail.com>\n"
 "Language-Team: Italian <https://l10n.opensuse.org/projects/uyuni/web/it/>\n"
 "Language: it\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.7\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: ../html/javascript/spacewalk-essentials.js:431
 msgid "remaining"
@@ -30,41 +30,41 @@ msgstr "Il browser Internet Explorer non è supportato. Utilizza Firefox, Chrome
 #. Whitespace
 #: ../html/javascript/spacewalk-pwstrength-handler.js:114
 msgid "No spaces, tabs, or newlines"
-msgstr ""
+msgstr "Nessuno spazio, tab o nuova riga"
 
 #. Minimum length
 #: ../html/javascript/spacewalk-pwstrength-handler.js:117
 msgid "Minimum length"
-msgstr ""
+msgstr "Lunghezza minima"
 
 #. Maximum length
 #: ../html/javascript/spacewalk-pwstrength-handler.js:120
 msgid "Maximum length"
-msgstr ""
+msgstr "Massima lunghezza"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:124
 msgid "Uppercase character"
-msgstr ""
+msgstr "Carattere maiuscolo"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:129
 msgid "Lowercase character"
-msgstr ""
+msgstr "Carattere minuscolo"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:134
 msgid "Digit"
-msgstr ""
+msgstr "Cifra"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:141
 msgid "Special Characters"
-msgstr ""
+msgstr "Carattere speciale"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:161
 msgid "Maximum {count} occurrences per character"
-msgstr ""
+msgstr "Massimo {count} occorrenze per carattere"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:171
 msgid "No consecutive identical characters"
-msgstr ""
+msgstr "No caratteri consecutivamente identici"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:188
 #, fuzzy
@@ -73,7 +73,7 @@ msgstr "Password"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:191
 msgid "Passwords do not match"
-msgstr ""
+msgstr "Le password non corrispondono"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:194
 #, fuzzy
@@ -83,25 +83,25 @@ msgstr "Password"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:197
 msgid "Passwords match, but the password does not meet the requirements"
-msgstr ""
+msgstr "Le password corrispondono, ma la password non soddisfa i requisiti"
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:204
 #: ../html/javascript/spacewalk-pwstrength-handler.js:205
 msgid "Password requirements could not be loaded."
-msgstr ""
+msgstr "Impossibile caricare i requisiti relativi alla password."
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:212
 #: ../html/javascript/spacewalk-pwstrength-handler.js:213
 msgid "Loading password requirements."
-msgstr ""
+msgstr "Caricamento requisiti password."
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:222
 msgid "Leave blank to keep your current password."
-msgstr ""
+msgstr "Lasciare vuoto per mantenere la password corrente."
 
 #: ../html/javascript/spacewalk-pwstrength-handler.js:244
 msgid "Password meets all requirements"
-msgstr ""
+msgstr "La password soddisfa tutti i requisiti"
 
 #: ../html/src/components/CoCoScansList.tsx:86
 #: ../html/src/components/package/PackageListActionScheduler.tsx:93
