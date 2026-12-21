@@ -62,7 +62,6 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import spark.Request;
 import spark.Response;
@@ -119,17 +118,19 @@ public class FilterApiController {
 
 
         // Use only active filters to avoid treating previously detached filters as still attached
-        Set<Long> activeFilterIdsSet = dbContentProject.getActiveFilters()
+        List<Long> activeFilterIds = dbContentProject.getActiveFilters()
                 .stream()
                 .map(ContentFilter::getId)
-                .collect(Collectors.toSet());
+                .toList();
 
+        // Sets are used only for membership checks; iteration keeps the original ordering
+        Set<Long> activeFilterIdsSet = new HashSet<>(activeFilterIds);
         Set<Long> filtersIdToUpdateSet = new HashSet<>(filtersIdToUpdate);
 
-        List<Long> filterIdsToDetach = activeFilterIdsSet
+        List<Long> filterIdsToDetach = activeFilterIds
                 .stream()
                 .filter(filterId -> !filtersIdToUpdateSet.contains(filterId))
-                .collect(Collectors.toList());
+                .toList();
         filterIdsToDetach.forEach(filterId -> CONTENT_MGR.detachFilter(
                 projectLabel,
                 filterId,
@@ -140,7 +141,7 @@ public class FilterApiController {
                 .stream()
                 .distinct()
                 .filter(filterId -> !activeFilterIdsSet.contains(filterId))
-                .collect(Collectors.toList());
+                .toList();
         filterIdsToAttach
                 .forEach(filterId ->
                         CONTENT_MGR.attachFilter(
