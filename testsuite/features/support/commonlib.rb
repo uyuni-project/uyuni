@@ -1503,6 +1503,25 @@ def pillar_get(key, minion)
   get_target('server').run("#{cmd} #{system_name} pillar.get #{key}")
 end
 
+# Log what the health check and the disk usage say about the uyuni server containers, to understand why the
+# server did not stop. Best effort: a failing command only logs its own error, it never hides the original timeout.
+#
+# @param node [RemoteNode] The server node, the commands run on its host.
+def report_uyuni_server_health(node)
+  {
+    'health state' => "podman inspect -f '{{json .State.Health}}' uyuni-server",
+    'health check run' => 'podman healthcheck run uyuni-server 2>&1; echo "return code: $?"',
+    'disk usage of the host' => 'df -h / 2>&1',
+    'disk usage of the paths monitored in uyuni-server' => 'podman exec uyuni-server df -h /var/spacewalk /var/cache /srv 2>&1',
+    'disk usage of the database in uyuni-db' => 'podman exec uyuni-db df -h /var/lib/pgsql/data 2>&1'
+  }.each do |title, cmd|
+    out, err, code = node.run(cmd, runs_in_container: false, separated_results: true, check_errors: false, timeout: 30)
+    log "uyuni server diagnostics, #{title} (code #{code}): #{out.strip} #{err.strip}".strip
+  rescue StandardError, ScriptError => e
+    log "uyuni server diagnostics, #{title} failed: #{e.class}: #{e.message}"
+  end
+end
+
 # Get a Salt pillar value from the master via Salt runner
 #
 # @param key [String] The key of the pillar to retrieve.

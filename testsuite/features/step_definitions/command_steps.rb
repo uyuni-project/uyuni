@@ -2242,6 +2242,9 @@ Then(/^I check the uyuni server (has started|is running|has stopped)$/) do |stat
     sleep 6
     "return code: #{code};  stdout: #{res_out};  stderr: #{res_err}"
   end
+rescue Timeout::Error
+  report_uyuni_server_health(node) if status == 'has stopped'
+  raise
 end
 
 When(/^I trigger the healthcheck of "([^"]*)" container on "([^"]*)"( and expect it to fail)?$/) do |container, host, negative|
