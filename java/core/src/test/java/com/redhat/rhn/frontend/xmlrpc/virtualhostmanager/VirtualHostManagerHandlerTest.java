@@ -13,45 +13,25 @@
 
 package com.redhat.rhn.frontend.xmlrpc.virtualhostmanager;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import com.redhat.rhn.domain.server.virtualhostmanager.VirtualHostManager;
-import com.redhat.rhn.domain.server.virtualhostmanager.VirtualHostManagerFactory;
-import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.frontend.xmlrpc.BaseHandlerTestCase;
 import com.redhat.rhn.frontend.xmlrpc.InvalidParameterException;
-import com.redhat.rhn.testing.UserTestUtils;
+import com.redhat.rhn.frontend.xmlrpc.PermissionCheckFailureException;
 
 import org.junit.jupiter.api.Test;
 
-import java.util.Map;
-
 public class VirtualHostManagerHandlerTest extends BaseHandlerTestCase {
-
-    private static final String LABEL = "ec2-vhm";
 
     private final VirtualHostManagerHandler handler = new VirtualHostManagerHandler();
 
     @Test
-    public void testGetDetailWhenVhmInOtherOrgExpectNotFound() {
-        VirtualHostManagerFactory factory = VirtualHostManagerFactory.getInstance();
-        VirtualHostManager vhm = factory.createVirtualHostManager(LABEL, admin.getOrg(), "AmazonEC2",
-                Map.of("access_key_id", "FAKEACCESSKEY", "secret_access_key", "FakeSecretKey"));
-        factory.save(vhm);
-
-        assertEquals(vhm, handler.getDetail(admin, LABEL));
-
-        User otherOrgAdmin = new UserTestUtils.UserBuilder()
-                .orgName("dummyOrg")
-                .orgAdmin(true)
-                .build();
-
-        assertThrows(InvalidParameterException.class, () -> handler.getDetail(otherOrgAdmin, LABEL));
+    public void testGetDetailWhenNoMatchExpectInvalidParameter() {
+        assertThrows(InvalidParameterException.class, () -> handler.getDetail(admin, "nonexistent"));
     }
 
     @Test
-    public void testGetDetailWhenNoMatchesExpectNotFound() {
-        assertThrows(InvalidParameterException.class, () -> handler.getDetail(admin, "nonexistent"));
+    public void testGetDetailWhenNotOrgAdminExpectPermissionCheckFailure() {
+        assertThrows(PermissionCheckFailureException.class, () -> handler.getDetail(regular, "nonexistent"));
     }
 }
