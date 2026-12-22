@@ -28,7 +28,7 @@ import requests
 import logging
 from functools import cmp_to_key
 from uyuni.common import fileutils
-from spacewalk.common.suseLib import get_proxy
+from spacewalk.common.suseLib import get_proxy, URL
 from spacewalk.common.rhnConfig import cfg_component
 from spacewalk.satellite_tools.download import get_proxies
 from spacewalk.satellite_tools.repo_plugins import ContentPackage, CACHE_DIR
@@ -342,12 +342,13 @@ class DebRepo:
                 decompressed = fileutils.decompress_open(filename)
                 break
 
-        if decompressed:
-            for pkg in decompressed.read().split("\n\n"):
-                packages_raw.append(pkg)
-            decompressed.close()
-        else:
-            print("ERROR: Download of package list failed.")
+        if not decompressed:
+            raise repo.GeneralRepoException(
+                f"Download of package list failed from {URL(self.url).getURL(stripPw=True)}"
+            )
+        for pkg in decompressed.read().split("\n\n"):
+            packages_raw.append(pkg)
+        decompressed.close()
 
         # Parse and format package metadata
         for chunk in packages_raw:
