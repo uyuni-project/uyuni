@@ -730,11 +730,11 @@ Then(/^the server log should not contain "([^"]*)" errors$/) do |component|
 end
 
 When(/^I restart the spacewalk service$/) do
-  get_target('server').run('spacewalk-service restart')
+  get_target('server').run('mgradm restart', runs_in_container: false)
 end
 
 When(/^I shutdown the spacewalk service$/) do
-  get_target('server').run('spacewalk-service stop')
+  get_target('server').run('mgradm stop', runs_in_container: false)
 end
 
 When(/^I execute spacewalk-debug on the server$/) do
