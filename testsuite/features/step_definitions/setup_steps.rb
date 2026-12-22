@@ -346,6 +346,33 @@ When(/^I click on the "([^"]*)" toggler$/) do |target_status|
   end
 end
 
+When(/^I (enable|disable) the "([^"]*)" toggle$/) do |action, label|
+  toggle = find(:xpath, "//span[contains(@class, 'pointer')][.//span[normalize-space()='#{label}']]")
+  toggle.click if toggle.has_css?('.fa-toggle-on') != (action == 'enable')
+  raise ScriptError, "Toggle '#{label}' was not #{action}d" unless toggle.has_css?(action == 'enable' ? '.fa-toggle-on' : '.fa-toggle-off')
+end
+
+def coco_attestation_ids
+  all(:xpath, "//button[contains(., 'Attestation #')]").map { |button| button.text[/Attestation #(\d+)/, 1].to_i }
+end
+
+When(/^I remember the newest attestation$/) do
+  @newest_attestation = coco_attestation_ids.max || 0
+end
+
+Then(/^a new attestation should end with the status "([^"]*)"$/) do |status|
+  row_text = nil
+  repeat_until_timeout(message: "No new attestation finished after ##{@newest_attestation}", timeout: 300) do
+    newest = coco_attestation_ids.max
+    if newest && newest > @newest_attestation
+      row_text = find(:xpath, "//tr[.//button[contains(., 'Attestation ##{newest} ')]]").text
+      break unless row_text.include?('Pending')
+    end
+    refresh_page
+  end
+  raise ScriptError, "The new attestation is not '#{status}': #{row_text}" unless row_text.include?(status)
+end
+
 Then(/^I should see the child channel "([^"]*)" "([^"]*)"$/) do |target_channel, target_status|
   step %(I should see a "#{target_channel}" text)
 
