@@ -272,7 +272,7 @@ public class AccessGroupController {
     private static Set<Namespace> getNamespacesFromPermissions(List<NamespaceJson> permissions) {
         Map<Boolean, List<NamespaceJson>> permissionsMap = permissions.stream().collect(
                 Collectors.partitioningBy(permission ->
-                        !permission.getAccessMode().equals("RW") || permission.getAccessMode().equals("WR"))
+                        !(permission.getAccessMode().equals("RW") || permission.getAccessMode().equals("WR")))
         );
         Set<Namespace> namespaces = new HashSet<>(NamespaceFactory.listByIds(permissionsMap.get(true)
                 .stream().map(NamespaceJson::getId).collect(Collectors.toList())));
