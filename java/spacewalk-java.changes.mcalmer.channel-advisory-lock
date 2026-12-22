@@ -1,0 +1,2 @@
+- Do not block channel subscriptions while patches are cloned
+  into a channel (bsc#1290120)

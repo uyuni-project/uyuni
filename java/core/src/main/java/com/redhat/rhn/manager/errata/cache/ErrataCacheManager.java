@@ -278,10 +278,30 @@ public class ErrataCacheManager extends HibernateFactory {
 
             // Using native query to avoid loading the whole Channel.erratas collection
             ChannelFactory.addErrataToChannel(Set.of(errataId), channelId);
-            List<Long> pids = ErrataFactory.listErrataChannelPackages(channelId, errataId);
-            ErrataCacheManager.insertCacheForChannelPackages(channelId, errataId, pids);
-            ErrataManager.replaceChannelNotifications(errataId, channelId, new Date());
+            refreshErrataCache(channelId, errataId);
         }
+    }
+
+    /**
+     * Inserts the cache entries and replaces the channel notifications for an errata which is already part of a
+     * channel
+     * @param channelId the channel the errata was added to
+     * @param errataId ID of the errata to update the cache for. Assumes the errata is published
+     */
+    public static void refreshErrataCache(Long channelId, Long errataId) {
+        insertCacheForChannelErrata(channelId, errataId);
+        ErrataManager.replaceChannelNotifications(errataId, channelId, new Date());
+    }
+
+    /**
+     * Inserts the cache entries for an errata which is already part of a channel, without touching the
+     * notifications of the errata
+     * @param channelId the channel the errata was added to
+     * @param errataId ID of the errata to insert the cache for. Assumes the errata is published
+     */
+    public static void insertCacheForChannelErrata(Long channelId, Long errataId) {
+        List<Long> pids = ErrataFactory.listErrataChannelPackages(channelId, errataId);
+        ErrataCacheManager.insertCacheForChannelPackages(channelId, errataId, pids);
     }
 
 
@@ -404,13 +424,37 @@ public class ErrataCacheManager extends HibernateFactory {
     }
 
     /**
+     * Remove the cache entries for particular packages for all the systems subscribed to a channel, whichever
+     * channel the entries belong to. This is needed when the packages must not be offered to the systems at all,
+     * like for retracted packages. When the packages are only removed from a channel use
+     * {@link #deleteCacheEntriesForChannelPackages}.
+     * @param cid the channel that the systems are subscribed to
+     * @param pids the package ids
+     */
+    public static void deleteCacheEntriesForSystemsOfChannelPackages(Long cid, List<Long> pids) {
+        if (pids.isEmpty()) {
+            return;
+        }
+        WriteMode m = ModeFactory.getWriteMode("ErrataCache_queries",
+                "delete_needed_cache_for_systems_of_channel_packages");
+        Map<String, Object> params = new HashMap<>();
+        params.put("channel_id", cid);
+        int count = m.executeUpdate(params, pids);
+        if (log.isDebugEnabled()) {
+            log.debug("delete_needed_cache_for_systems_of_channel_packages : package_cache deleted: {}", count);
+        }
+    }
+
+    /**
      * Remove cache entries for particular packages usefull if you are removing
      * packages from a channel
      * @param cid the channel id
      * @param pids the package ids
      */
-    public static void deleteCacheEntriesForChannelPackages(Long cid,
-            List<Long> pids) {
+    public static void deleteCacheEntriesForChannelPackages(Long cid, List<Long> pids) {
+        if (pids.isEmpty()) {
+            return;
+        }
         WriteMode m = ModeFactory.getWriteMode("ErrataCache_queries",
                 "delete_needed_cache_for_channel_packages");
         Map<String, Object> params = new HashMap<>();

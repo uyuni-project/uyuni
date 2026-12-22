@@ -1,0 +1,2 @@
+- Update the patch search index after the CLM alignment is
+  committed and refresh synced channels only once (bsc#1290120)
