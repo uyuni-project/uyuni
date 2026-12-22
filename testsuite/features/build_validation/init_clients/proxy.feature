@@ -55,9 +55,11 @@ Feature: Setup containerized proxy
   Scenario: Wait until the proxy host appears
     When I wait until onboarding is completed for "proxy"
 
+@skip_if_upgrade_run
   Scenario: Upgrade mgrpxy tool
     When I upgrade "mgrpxy" on "proxy" using the API
 
+@skip_if_upgrade_run
 @transactional_server
   Scenario: Reboot after mgrpxy upgrade
     When I reboot the "proxy" minion through the web UI

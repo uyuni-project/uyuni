@@ -1163,6 +1163,11 @@ Before('@skip_if_github_validation') do
   skip_this_scenario if $is_gh_validation
 end
 
+# skip tests that would consume the patch under test in an upgrade run: the uyuni-tools upgrade is done by the upgrade features
+Before('@skip_if_upgrade_run') do
+  skip_this_scenario if %w[UPGRADE_SERVER_TOOLS_REPO UPGRADE_PROXY_TOOLS_REPO].any? { |name| !ENV.fetch(name, '').strip.empty? }
+end
+
 # do test only in the reference environment job
 Before('@reference') do
   skip_this_scenario unless $is_reference

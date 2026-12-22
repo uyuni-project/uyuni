@@ -1017,6 +1017,11 @@ When(/^I run "([^"]*)" on "([^"]*)" outside the container$/) do |cmd, host|
   node.run(cmd, runs_in_container: false)
 end
 
+When(/^I run "([^"]*)" on "([^"]*)" outside the container with logging$/) do |cmd, host|
+  output, _code = get_target(host).run(cmd, runs_in_container: false)
+  log "OUT: #{output}"
+end
+
 When(/^I run "([^"]*)" on "([^"]*)" with logging$/) do |cmd, host|
   node = get_target(host)
   output, _code = node.run(cmd)
@@ -1885,6 +1890,15 @@ When(/^I reboot the "([^"]*)" host through SSH, waiting until it comes back$/) d
   node.run('reboot', check_errors: false, verbose: true, runs_in_container: false)
   node.wait_until_offline
   node.wait_until_online
+  if host == 'server'
+    # the containerized server needs more time after SSH is back: wait for the web server, same check as above
+    repeat_until_timeout(timeout: 300, message: 'Spacewalk didn\'t come up') do
+      out, _code = node.run('spacewalk-service status', check_errors: false, timeout: 10)
+      break if out.to_s.include? 'Processing requests...'
+
+      sleep 1
+    end
+  end
 end
 
 When(/^I reboot the "([^"]*)" minion through the web UI(?: on (server|server2|server3|hub|peripheral1|peripheral2))?$/) do |host, server|
@@ -2215,6 +2229,39 @@ Then(/^podman container "([^"]*)" should be (running|healthy) on "([^"]*)"$/) do
   else
     raise "Unsupported container state '#{state}'"
   end
+end
+
+When(/^I log the help output of "([^"]*)" on "([^"]*)"$/) do |cmd, host|
+  output, _code = get_target(host).run(cmd, runs_in_container: false, check_errors: false)
+  log "OUT: #{output}"
+end
+
+When(/^I update the uyuni-tools package of the "(server|proxy)" from the upgrade tools repository$/) do |host|
+  update_uyuni_tools_from_upgrade_repository(host)
+end
+
+Then(/^the uyuni-tools package of the "(server|proxy)" should be upgraded$/) do |host|
+  check_uyuni_tools_upgraded(host)
+end
+
+When(/^I remove the upgrade tools repository on "(server|proxy)"$/) do |host|
+  remove_upgrade_tools_repository(host)
+end
+
+When(/^I pull the upgrade image of the server$/) do
+  pull_upgrade_server_image
+end
+
+When(/^I upgrade the containers of the "(server|proxy)" to the upgrade registry$/) do |host|
+  upgrade_containers(host)
+end
+
+When(/^I record the image IDs of the containers of the "(server|proxy)" as the baseline$/) do |host|
+  record_upgrade_baseline(host)
+end
+
+Then(/^all the containers of the "(server|proxy)" should run the upgraded images$/) do |host|
+  check_upgraded_images(host)
 end
 
 When(/^I (start|restart|stop) the uyuni server$/) do |operation|
