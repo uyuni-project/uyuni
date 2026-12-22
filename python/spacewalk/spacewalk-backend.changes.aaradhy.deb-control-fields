@@ -1,0 +1,3 @@
+- reposync: import Debian packages whose control fields use a tab, no space
+  or a lowercase field name instead of "Name: value"
+  (gh#uyuni-project/uyuni#13146)
