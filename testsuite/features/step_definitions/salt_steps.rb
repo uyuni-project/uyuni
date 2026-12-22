@@ -334,7 +334,8 @@ end
 
 Then(/^the language on "([^"]*)" should be "([^"]*)"$/) do |minion, language|
   node = get_target(minion)
-  output, _code = node.run('grep \'RC_LANG=\' /etc/sysconfig/language')
+  # /etc/sysconfig/language does not exist on all distributions (e.g. Tumbleweed): fall back to /etc/locale.conf
+  output, _code = node.run('grep \'RC_LANG=\' /etc/sysconfig/language', check_errors: false)
   unless output.strip == "RC_LANG=\"#{language}\""
     output, _code = node.run('grep \'LANG=\' /etc/locale.conf')
     raise ScriptError, "The language #{language} is different to the output: #{output.strip}" unless output.strip == "LANG=#{language}"
@@ -368,6 +369,9 @@ Then(/^the pillar data for "([^"]*)" should be "([^"]*)" on "([^"]*)"$/) do |key
     raise ScriptError, "Output value wasn't found: #{output}" unless output.split("\n").length > 1
     raise ScriptError, "Output value is different than #{value}: #{output}" unless output.split("\n")[1].strip == value
   end
+rescue ScriptError
+  report_git_pillar_diagnostics if key == 'git_pillar_foobar' && !value.empty?
+  raise
 end
 
 Then(/^the pillar data for "([^"]*)" should contain "([^"]*)" on "([^"]*)"$/) do |key, value, minion|
