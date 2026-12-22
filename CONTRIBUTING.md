@@ -26,6 +26,8 @@ The guidelines noted here describe the expectations that should be met when subm
 
 Please follow these steps when creating a new Pull Request:
   - Fill out the Pull Request template.
+  - If you use AI tools, follow the [AI Contribution Policy](AI_POLICY.md).
+  - Contributors without write access can have at most 3 open Pull Requests at a time. Draft Pull Requests do not count towards this limit.
   - Provide a description for someone not familiar with your code changes to be still able to understand your changes in the context of the project.
   - Enable the reviewer with the provided information in the description to understand the PR without opening any external resources like bug reports.
   - Ensure that before hitting the "Create" button on GitHub you have read and understood the `CONTRIBUTING.md` and linked GitHub Wiki pages.
