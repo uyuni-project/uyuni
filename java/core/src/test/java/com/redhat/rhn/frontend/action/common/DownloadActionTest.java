@@ -19,6 +19,7 @@ package com.redhat.rhn.frontend.action.common;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.redhat.rhn.common.security.SessionSwap;
 import com.redhat.rhn.domain.kickstart.KickstartData;
@@ -34,9 +35,12 @@ import com.redhat.rhn.testing.TestUtils;
 import org.apache.commons.io.FileUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Map;
 
 /**
@@ -197,6 +201,96 @@ public class DownloadActionTest extends RhnMockStrutsTestCase {
         actionPerform();
         assertNull(getActualForward());
         assertEquals("text/plain", getResponse().getContentType());
+    }
+
+    @Test
+    public void testParseDistUrlRejectsParentReferences() {
+        assertNotNull(DownloadFile.parseDistUrl("/ks/dist/label/images/boot.iso"));
+        assertNotNull(DownloadFile.parseDistUrl("/ks/dist/label/images/a..b/boot.iso"));
+        assertNull(DownloadFile.parseDistUrl("/ks/dist/label/../../etc/passwd"));
+        assertNull(DownloadFile.parseDistUrl("/ks/dist/label/%2e%2e/%2e%2e/etc/passwd"));
+        assertNull(DownloadFile.parseDistUrl("/ks/dist/label/..%2f..%2fetc/passwd"));
+        assertNull(DownloadFile.parseDistUrl("/ks/dist/label/..%5c..%5cetc"));
+        assertNull(DownloadFile.parseDistUrl("/ks/dist/child/../label/file"));
+    }
+
+    @Test
+    public void testPathTraversalOutsideTreeIsRejected() {
+        String url = "/ks/dist/" + tree.getLabel() + "/../../etc/passwd";
+        addRequestParameter("url", url);
+        request.setQueryString("url=" + url);
+        actionPerform();
+        assertEquals(404, getResponse().getStatus());
+    }
+
+    @Test
+    public void testPathTraversalInOnlineRepoRepodataIsRejected() {
+        tree.setKernelOptions("useonlinerepo");
+        String url = "/ks/dist/" + tree.getLabel() + "/repodata/../../../../../../etc/passwd";
+        addRequestParameter("url", url);
+        request.setQueryString("url=" + url);
+        actionPerform();
+        assertEquals(404, getResponse().getStatus());
+    }
+
+    @Test
+    public void testResolveInsideRegularAndInternalSymlink(@TempDir Path base) throws IOException {
+        Files.createDirectories(base.resolve("images/pxeboot"));
+        Path file = Files.writeString(base.resolve("images/pxeboot/vmlinuz"), "x");
+        Files.createSymbolicLink(base.resolve("link"), Path.of("images/pxeboot/vmlinuz"));
+
+        assertEquals(file.toRealPath().toString(),
+                DownloadFile.resolveInside(base.toString(), "/images/pxeboot/vmlinuz"));
+        assertEquals(file.toRealPath().toString(), DownloadFile.resolveInside(base.toString(), "/link"));
+        assertEquals(base.resolve("images").toRealPath().toString(),
+                DownloadFile.resolveInside(base.toString(), "images"));
+    }
+
+    @Test
+    public void testResolveInsideRejectsEscapes(@TempDir Path root) throws IOException {
+        Path base = Files.createDirectories(root.resolve("base"));
+        Path outside = Files.writeString(root.resolve("secret"), "s");
+        Files.createSymbolicLink(base.resolve("abs"), outside);
+        Files.createSymbolicLink(base.resolve("rel"), Path.of("../secret"));
+        Files.createSymbolicLink(base.resolve("dir"), root);
+        // sibling sharing the base name as prefix must not be treated as inside
+        Files.createDirectories(root.resolve("base-evil"));
+        Files.writeString(root.resolve("base-evil/f"), "e");
+
+        assertNull(DownloadFile.resolveInside(base.toString(), "/../secret"));
+        assertNull(DownloadFile.resolveInside(base.toString(), "/../base-evil/f"));
+        assertNull(DownloadFile.resolveInside(base.toString(), "/abs"));
+        assertNull(DownloadFile.resolveInside(base.toString(), "/rel"));
+        assertNull(DownloadFile.resolveInside(base.toString(), "/dir/secret"));
+        assertTrue(Files.exists(outside));
+    }
+
+    @Test
+    public void testResolveInsideMissingFile(@TempDir Path base) {
+        assertNull(DownloadFile.resolveInside(base.toString(), "/does/not/exist"));
+    }
+
+    @Test
+    public void testSymlinkEscapeInTreeIsRejected() throws IOException {
+        // Reaches resolveInside: no ".." in the URL, the escape is only via the symlink
+        // tree base path is /tmp, so the target must live outside of it
+        Path outside = Path.of("/etc/passwd");
+        File base = new File(tree.getBasePath());
+        Path link = null;
+        try {
+            Files.createDirectories(base.toPath());
+            link = Files.createSymbolicLink(base.toPath().resolve("escape.txt"), outside);
+            String url = "/ks/dist/" + tree.getLabel() + "/escape.txt";
+            addRequestParameter("url", url);
+            request.setQueryString("url=" + url);
+            actionPerform();
+            assertEquals(404, getResponse().getStatus());
+        }
+        finally {
+            if (link != null) {
+                Files.deleteIfExists(link);
+            }
+        }
     }
 
 }
