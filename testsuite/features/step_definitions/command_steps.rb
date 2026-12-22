@@ -1890,6 +1890,15 @@ When(/^I reboot the "([^"]*)" host through SSH, waiting until it comes back$/) d
   node.run('reboot', check_errors: false, verbose: true, runs_in_container: false)
   node.wait_until_offline
   node.wait_until_online
+  if host == 'server'
+    # the containerized server needs more time after SSH is back: wait for the web server, same check as above
+    repeat_until_timeout(timeout: 300, message: 'Spacewalk didn\'t come up') do
+      out, _code = node.run('spacewalk-service status', check_errors: false, timeout: 10)
+      break if out.to_s.include? 'Processing requests...'
+
+      sleep 1
+    end
+  end
 end
 
 When(/^I reboot the "([^"]*)" minion through the web UI(?: on (server|server2|server3|hub|peripheral1|peripheral2))?$/) do |host, server|
