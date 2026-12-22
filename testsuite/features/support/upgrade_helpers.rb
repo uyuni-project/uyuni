@@ -138,7 +138,18 @@ def update_uyuni_tools_from_upgrade_repository(host)
   begin
     node.run("zypper --non-interactive addrepo --no-gpgcheck #{Shellwords.escape(repository)} upgrade_tools_repo", runs_in_container: false)
     versions['repository'] = upgrade_repository_version(host)
-    node.run(update_cmd, runs_in_container: false, timeout: 900, verbose: true)
+    # transactional-update refuses to start while another instance holds its lock (seen on the proxy after a reboot)
+    attempts = 0
+    begin
+      node.run(update_cmd, runs_in_container: false, timeout: 900, verbose: true)
+    rescue ScriptError => e
+      attempts += 1
+      raise unless e.message.include?("Couldn't get lock") && attempts < 10
+
+      log "#{host}: transactional-update lock is held, retry #{attempts} of 9 in 30 s"
+      sleep 30
+      retry
+    end
   ensure
     remove_upgrade_tools_repository(host)
   end
