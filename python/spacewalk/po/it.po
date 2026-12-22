@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: Spacewalk\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-14 12:33+0100\n"
-"PO-Revision-Date: 2026-12-21 23:14+0000\n"
+"PO-Revision-Date: 2026-12-22 10:14+0000\n"
 "Last-Translator: Francis-might-be-available <riccifrancesco.2007@gmail.com>\n"
 "Language-Team: Italian <https://l10n.opensuse.org/projects/uyuni/backend/it/>\n"
 "Language: it\n"
@@ -582,66 +582,66 @@ msgstr "Si è verificato un errore durante il tentativo di associare il sistema 
 #. 90-100: entitlement errors
 #: ../common/rhnException.py:189
 msgid "Unable to entitle system"
-msgstr ""
+msgstr "Impossibile assegnare i diritti al sistema"
 
 #. 100-109: e-mail and uuid related faults
 #: ../common/rhnException.py:191
 msgid "Maximum e-mail length violation."
-msgstr ""
+msgstr "Violata la lunghezza massima dell'e-mail."
 
 #: ../common/rhnException.py:192
 msgid "This system has been previously registered."
-msgstr ""
+msgstr "Questo sistema è già stato precedentemente registrato."
 
 #: ../common/rhnException.py:193
 msgid "Invalid username"
-msgstr ""
+msgstr "Nome utente non valido"
 
 #. 140-159 applet errors
 #: ../common/rhnException.py:195
 msgid "Unable to look up server"
-msgstr ""
+msgstr "Impossibile individuare il server"
 
 #. 160-179: OSAD errors
 #: ../common/rhnException.py:197
 msgid "Required argument is missing"
-msgstr ""
+msgstr "Argomento obbligatorio mancante"
 
 #. 600-699: RHEL5+ EN errors
 #: ../common/rhnException.py:199
 msgid "No entitlement information tied to hardware"
-msgstr ""
+msgstr "Nessuna informazione relativa ai diritti associata all'hardware"
 
 #: ../common/rhnException.py:200
 msgid "Installation number is not entitling"
-msgstr ""
+msgstr "Il numero di installazione non dà diritto a nulla"
 
 #. 700-799: Additional user input verification errors.
 #: ../common/rhnException.py:202
 msgid "Maximum username length violation"
-msgstr ""
+msgstr "Violata la lunghezza massima del nome utente"
 
 #: ../common/rhnException.py:203
 msgid "Maximum password length violation"
-msgstr ""
+msgstr "Violata la lunghezza massima della password"
 
 #: ../common/rhnException.py:204
 msgid "This user has read only API access. Action denied."
-msgstr ""
+msgstr "Azione negata: Questo utente dispone di un accesso all'API in sola lettura."
 
 #: ../common/rhnException.py:205
 msgid "System Name cannot be less than 1 character"
-msgstr ""
+msgstr "Il nome del sistema non può contenere meno di 1 carattere"
 
 #. 1000-1999: Proxy specific errors:
 #. issued by a Proxy to the client
 #: ../common/rhnException.py:208
 msgid "SUSE Multi-Linux Manager Proxy error."
-msgstr ""
+msgstr "Errore del proxy SUSE Multi-Linux Manager."
 
 #: ../common/rhnException.py:209
 msgid "SUSE Multi-Linux Manager Proxy unable to login."
-msgstr ""
+msgstr "Impossibile effettuare l'accesso al proxy SUSE Multi-Linux Manager."
 
 #: ../common/rhnException.py:212
 msgid ""
@@ -653,11 +653,11 @@ msgstr ""
 
 #: ../common/rhnException.py:217
 msgid "SUSE Multi-Linux Manager Proxy session token is invalid."
-msgstr ""
+msgstr "Token della sessione proxy di SUSE Multi-Linux Manager non valido."
 
 #: ../common/rhnException.py:218
 msgid "SUSE Multi-Linux Manager Proxy session token has expired."
-msgstr ""
+msgstr "Token della sessione proxy di SUSE Multi-Linux Manager scaduto."
 
 #: ../common/rhnException.py:222
 msgid ""
@@ -684,15 +684,15 @@ msgstr ""
 #. 3000-3999: XML dumper errors:
 #: ../common/rhnException.py:238
 msgid "Invalid datatype passed"
-msgstr ""
+msgstr "tipo di dati passato non valido"
 
 #: ../common/rhnException.py:239
 msgid "Unable to retrieve channel"
-msgstr ""
+msgstr "Impossibile recuperare il canale"
 
 #: ../common/rhnException.py:240
 msgid "Unable to retrieve package"
-msgstr ""
+msgstr "Impossibile recuperare il pacchetto"
 
 #: ../common/rhnException.py:241
 msgid "Unable to retrieve erratum"
@@ -700,7 +700,7 @@ msgstr ""
 
 #: ../common/rhnException.py:242
 msgid "File is missing"
-msgstr ""
+msgstr "Il file non è presente"
 
 #: ../common/rhnException.py:243
 msgid "Function retrieval error"
