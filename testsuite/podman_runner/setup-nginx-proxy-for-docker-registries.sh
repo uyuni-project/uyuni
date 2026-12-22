@@ -50,7 +50,7 @@ server {
         proxy_connect_timeout 300;
 }
 server {
-        listen 443 ssl;
+        listen 127.0.0.1:443 ssl;
         server_name authregistry.lab;
         ssl_certificate_key /tmp/testing/server-nginx.key;
         ssl_certificate /tmp/testing/server-nginx.crt;
@@ -85,7 +85,7 @@ server {
         proxy_connect_timeout 300;
 }
 server {
-        listen 443 ssl;
+        listen 127.0.0.1:443 ssl;
         server_name noauthregistry.lab;
         ssl_certificate_key /tmp/testing/server-nginx.key;
         ssl_certificate /tmp/testing/server-nginx.crt;
