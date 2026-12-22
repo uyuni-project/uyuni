@@ -1,4 +1,21 @@
 -------------------------------------------------------------------
+Fri Dec 18 15:29:36 CET 2026 - marina.latini@suse.com
+
+- version 5.3.7-0
+  * CVE-2026-127179: Fix unauthenticated arbitrary file read via
+    path traversal in kickstart tree downloads (bsc#1290956)
+
+-------------------------------------------------------------------
+Thu Dec 17 19:29:25 CET 2026 - marina.latini@suse.com
+
+- version 5.3.6-0
+  * Update postgresql-jdbc to 42.7.15
+  * Update jsch to 2.28.7 and commons-codec to 1.23.0, the
+    versions now published in the Uyuni package repository
+  * Fix websocket connections failing with HTTP 404 after the Tomcat
+    update (bsc#1296258)
+
+-------------------------------------------------------------------
 Wed Nov 25 10:09:34 CET 2026 - antonio.garofalo@suse.com
 
 - version 5.3.5-0

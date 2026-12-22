@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Thu Dec 17 19:18:32 CET 2026 - marina.latini@suse.com
+
+- version 5.3.4-0
+  * Update postgresql-jdbc to 42.7.15
+
+-------------------------------------------------------------------
 Tue Nov 24 14:27:19 CET 2026 - antonio.garofalo@suse.com
 
 - version 5.3.3-0
