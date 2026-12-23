@@ -936,3 +936,22 @@ class YumSrcTest(unittest.TestCase):
         self.assertEqual(listed_packages[1].name, "n2")
         self.assertEqual(listed_packages[1].version, "2.1")
         self.assertEqual(listed_packages[1].release, "3.4")
+
+    def test_load_proxy_settings_zypper_conf_sections(self):
+        import io
+
+        cs = self._make_dummy_cs()
+        cs.name = "repo-label"
+
+        for section, cfg_text, expected_proxy in [
+            ("repo-label", "[repo-label]\nproxy = repo.proxy:3128\n", "http://repo.proxy:3128"),
+            ("my-channel", "[my-channel]\nproxy = chan.proxy:3128\n", "http://chan.proxy:3128"),
+            ("main", "[main]\nproxy = main.proxy:3128\n", "http://main.proxy:3128"),
+        ]:
+            cs.proxy_url = None
+            cs.proxy_hostname = None
+            with patch.object(yum_src.DB_CFG, "HTTP_PROXY", ""), patch(
+                "os.path.isfile", return_value=True
+            ), patch("builtins.open", return_value=io.StringIO(cfg_text), create=True):
+                cs._load_proxy_settings("https://example.com", channel_label="my-channel")
+            self.assertEqual(cs.proxy_url, expected_proxy, f"failed for section {section}")
