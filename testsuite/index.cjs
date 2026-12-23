@@ -8,7 +8,6 @@
  * before generating the report, since the library always sorts alphabetically.
  */
 
-const report = require('multiple-cucumber-html-reporter');
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
@@ -108,26 +107,37 @@ const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cucumber-report-'));
 const mergedJsonPath = path.join(tmpDir, 'ordered_report.json');
 fs.writeFileSync(mergedJsonPath, JSON.stringify(allFeatures));
 
-try {
-  report.generate({
-    jsonDir: tmpDir,        // only our merged file lives here — no duplicates
-    jsonFile: mergedJsonPath,
-    reportPath: 'cucumber_report',
-    reportName: 'Uyuni/Head Testsuite',
-    displayDuration: true,
-    durationInMS: false,
-    displayReportTime: true,
-    hideMetadata: true,
-    ignoreBadJsonFile: true,
-    customData: {
-      title: 'Run info',
-      data: [
-        { label: 'Product',  value: 'Uyuni/Head' },
-        { label: 'Platform', value: 'x86_64' },
-      ]
-    }
-  });
-} finally {
-  // Always clean up the temp directory
-  fs.rmSync(tmpDir, { recursive: true, force: true });
-}
+// The reporter is ESM-only since 4.0 and generate() is async, so load it with import().
+(async () => {
+  try {
+    const report = await import('multiple-cucumber-html-reporter');
+    await report.generate({
+      jsonDir: tmpDir,        // only our merged file lives here — no duplicates
+      jsonFile: mergedJsonPath,
+      reportPath: 'cucumber_report',
+      reportName: 'Uyuni/Head Testsuite',
+      displayDuration: true,
+      durationInMS: false,
+      displayReportTime: true,
+      hideMetadata: true,
+      ignoreBadJsonFile: true,
+      // 3.x is CommonJS (has a default export) and wants { title, data }; 4.x is ESM-only
+      // and wants flat fields.
+      customData: 'default' in report
+        ? {
+          title: 'Run info',
+          data: [
+            { label: 'Product',  value: 'Uyuni/Head' },
+            { label: 'Platform', value: 'x86_64' },
+          ]
+        }
+        : { Product: 'Uyuni/Head', Platform: 'x86_64' }
+    });
+  } finally {
+    // Always clean up the temp directory
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+})().catch(e => {
+  console.error(e);
+  process.exit(1);
+});
