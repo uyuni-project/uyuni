@@ -136,19 +136,44 @@ while true ; do
     shift
 done
 
-# Starting, stopping or restarting the services from a shell inside the
-# container bypasses the container tooling, which then does not know about the
-# change. Warn about it, but stay quiet for the calls made by mgradm, the
-# generated systemd unit and the Helm chart: they run this script without a
-# terminal.
-case "$1" in
-    start|stop|restart|reload)
-        if [ -t 1 ]; then
-            echo "WARNING: do not manage the server services from inside the container." >&2
-            echo "Use mgradm on the host instead, for example \"mgradm restart\"." >&2
-        fi
-        ;;
-esac
+# True inside a containerized server, where mgradm on the host owns the
+# lifecycle of the services. Podman and docker leave their marker behind,
+# Kubernetes sets the service host variable, and rhn-sat-restart-silent already
+# relies on the first two.
+in_container() {
+    [ -f /run/.containerenv ] || [ -f /.dockerenv ] || [ -n "$KUBERNETES_SERVICE_HOST" ]
+}
+
+# Changing the service state from a shell inside the container bypasses mgradm,
+# which then does not know about it. Warn about it, but stay quiet for the calls
+# made by mgradm and the Helm chart: they never run start, restart or reload
+# here, and they run stop without a terminal.
+warn_manual_use() {
+    in_container || return 0
+
+    case "$1" in
+        start)
+            HOST_CMD="mgradm start"
+            ;;
+        stop)
+            # mgradm's systemd unit and the Helm preStop hook stop the services
+            # without a terminal, a person stopping them by hand has one.
+            [ -t 0 ] || [ -t 1 ] || [ -t 2 ] || return 0
+            HOST_CMD="mgradm stop"
+            ;;
+        restart|reload)
+            HOST_CMD="mgradm restart"
+            ;;
+        *)
+            return 0
+            ;;
+    esac
+
+    echo "WARNING: do not manage the server services from inside the container." >&2
+    echo "Use $HOST_CMD on the host instead." >&2
+}
+
+warn_manual_use "$1"
 
 case "$1" in
     start)
