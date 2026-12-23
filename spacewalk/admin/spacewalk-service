@@ -104,6 +104,36 @@ status() {
     return $?
 }
 
+is_in_container() {
+    [ -f /run/.containerenv ] || [ -f /.dockerenv ] || [ -n "${container:-}" ] || [ -n "${KUBERNETES_SERVICE_HOST:-}" ]
+}
+
+warn_container_manual_service() {
+    if ! is_in_container || [ -f /var/run/uyuni-init-pending ]; then
+        return 0
+    fi
+
+    case "$1" in
+        start)
+            HOST_CMD="mgradm start"
+            ;;
+        stop)
+            # Automated shutdown hooks (mgradm ExecStop, Helm preStop) run without a TTY.
+            [ -t 0 ] || [ -t 1 ] || [ -t 2 ] || return 0
+            HOST_CMD="mgradm stop"
+            ;;
+        restart|reload)
+            HOST_CMD="mgradm restart"
+            ;;
+        *)
+            return 0
+            ;;
+    esac
+
+    echo "WARNING: do not manage the server services from inside the container." >&2
+    echo "Use mgradm on the host instead, for example \"$HOST_CMD\"." >&2
+}
+
 OPTS=$(getopt --longoptions=exclude:,level:,no-wait-for-tomcat -n ${0##*/} -- e:l:T "$@")
 
 if [ $? != 0 ] ; then echo "Terminating..." >&2 ; exit 1 ; fi
@@ -135,6 +165,8 @@ while true ; do
     esac
     shift
 done
+
+warn_container_manual_service "$1"
 
 case "$1" in
     start)
