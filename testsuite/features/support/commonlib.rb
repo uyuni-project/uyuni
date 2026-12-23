@@ -1511,6 +1511,9 @@ def report_uyuni_server_health(node)
   {
     'health state' => "podman inspect -f '{{json .State.Health}}' uyuni-server",
     'health check run' => 'podman healthcheck run uyuni-server 2>&1; echo "return code: $?"',
+    'state of spacewalk.target in uyuni-server' => 'podman exec uyuni-server systemctl status spacewalk.target --no-pager 2>&1',
+    'failed dependencies of spacewalk.target in uyuni-server' =>
+      'podman exec uyuni-server systemctl list-dependencies spacewalk.target --failed --no-pager 2>&1',
     'disk usage of the host' => 'df -h / 2>&1',
     'disk usage of the paths monitored in uyuni-server' => 'podman exec uyuni-server df -h /var/spacewalk /var/cache /srv 2>&1',
     'disk usage of the database in uyuni-db' => 'podman exec uyuni-db df -h /var/lib/pgsql/data 2>&1'
