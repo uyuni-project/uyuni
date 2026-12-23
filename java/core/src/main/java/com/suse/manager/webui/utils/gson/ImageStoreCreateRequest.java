@@ -17,7 +17,9 @@
 package com.suse.manager.webui.utils.gson;
 
 /**
- * JSON request wrapper for registry image stores.
+ * JSON request wrapper for registry and OS image stores. For {@code os_image} stores only the
+ * {@code label} is used, the {@code uri} and the credentials are ignored because they are derived
+ * from the store label and the organization.
  */
 public class ImageStoreCreateRequest {
 

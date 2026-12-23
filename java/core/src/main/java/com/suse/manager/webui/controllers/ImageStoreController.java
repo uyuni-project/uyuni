@@ -27,13 +27,16 @@ import static spark.Spark.post;
 import com.redhat.rhn.domain.access.AccessGroupFactory;
 import com.redhat.rhn.domain.credentials.CredentialsFactory;
 import com.redhat.rhn.domain.credentials.RegistryCredentials;
+import com.redhat.rhn.domain.image.ImageFileTypeFactory;
 import com.redhat.rhn.domain.image.ImageStore;
 import com.redhat.rhn.domain.image.ImageStoreFactory;
 import com.redhat.rhn.domain.image.ImageStoreType;
+import com.redhat.rhn.domain.image.OSImageStoreContentRemover;
 import com.redhat.rhn.domain.image.OSImageStoreUtils;
 import com.redhat.rhn.domain.user.User;
 
 import com.suse.manager.webui.errors.NotFoundException;
+import com.suse.manager.webui.services.iface.SaltApi;
 import com.suse.manager.webui.utils.gson.ImageStoreCreateRequest;
 import com.suse.manager.webui.utils.gson.ResultJson;
 import com.suse.utils.Json;
@@ -68,14 +71,23 @@ public class ImageStoreController {
     private static final Gson GSON = Json.GSON;
     private static Logger log = LogManager.getLogger(ImageStoreController.class);
 
-    private ImageStoreController() { }
+    private final SaltApi saltApi;
+
+    /**
+     * Constructor
+     *
+     * @param saltApiIn the Salt API used to remove the content of deleted OS image stores
+     */
+    public ImageStoreController(SaltApi saltApiIn) {
+        this.saltApi = saltApiIn;
+    }
 
     /**
      * Invoked from Router. Initialize routes for Systems Views.
      *
      * @param jade the Jade engine to use to render the pages
      */
-    public static void initRoutes(JadeTemplateEngine jade) {
+    public void initRoutes(JadeTemplateEngine jade) {
         get("/manager/cm/imagestores",
                 withUserPreferences(withCsrfToken(withUser(ImageStoreController::listView))), jade);
         get("/manager/cm/imagestores/create",
@@ -83,18 +95,23 @@ public class ImageStoreController {
         get("/manager/cm/imagestores/edit/:id",
                 withCsrfToken(withUser(ImageStoreController::updateView)), jade);
 
-        get("/manager/api/cm/imagestores", withUser(ImageStoreController::list));
+        get("/manager/api/cm/imagestores", withUser(this::list));
         get("/manager/api/cm/imagestores/type/:type",
-                withUser(ImageStoreController::listAllWithType));
-        get("/manager/api/cm/imagestores/:id", withUser(ImageStoreController::getSingle));
+                withUser(this::listAllWithType));
+        get("/manager/api/cm/imagestores/:id", withUser(this::getSingle));
         get("/manager/api/cm/imagestores/find/:label",
-                withUser(ImageStoreController::getSingleByLabel));
+                withUser(this::getSingleByLabel));
         post("/manager/api/cm/imagestores/create",
-                withUser(ImageStoreController::create));
+                withUser(this::create));
         post("/manager/api/cm/imagestores/update/:id",
-                withUser(ImageStoreController::update));
+                withUser(this::update));
         post("/manager/api/cm/imagestores/delete",
-                withUser(ImageStoreController::delete));
+                withUser(this::delete));
+
+        get("/manager/api/cm/imagestores/:id/filetypes", withUser(this::getFileTypes));
+        post("/manager/api/cm/imagestores/:id/filetypes/add", withUser(this::addFileType));
+        post("/manager/api/cm/imagestores/:id/filetypes/update", withUser(this::updateFileType));
+        post("/manager/api/cm/imagestores/:id/filetypes/delete", withUser(this::deleteFileType));
     }
 
     /**
@@ -120,8 +137,9 @@ public class ImageStoreController {
      * @return the model and view
      */
     public static ModelAndView createView(Request req, Response res, User user) {
-        return new ModelAndView(new HashMap<String, Object>(),
-                "templates/content_management/edit-store.jade");
+        Map<String, Object> data = new HashMap<>();
+        data.put("is_admin", user.isMemberOf(AccessGroupFactory.getImageAdmin()));
+        return new ModelAndView(data, "templates/content_management/edit-store.jade");
     }
 
     /**
@@ -146,14 +164,10 @@ public class ImageStoreController {
         if (!store.isPresent()) {
             res.redirect("/rhn/manager/cm/imagestores/create");
         }
-        else if (store.get().getStoreType().equals(ImageStoreFactory.TYPE_OS_IMAGE)) {
-            log.warn("Updating OS Image store is not allowed.");
-            throw Spark.halt(HttpStatus.SC_BAD_REQUEST);
-        }
-
 
         Map<String, Object> data = new HashMap<>();
         data.put("store_id", storeId);
+        data.put("is_admin", user.isMemberOf(AccessGroupFactory.getImageAdmin()));
         return new ModelAndView(data, "templates/content_management/edit-store.jade");
     }
 
@@ -165,7 +179,7 @@ public class ImageStoreController {
      * @param user the authorized user
      * @return the result JSON object
      */
-    public static Object delete(Request req, Response res, User user) {
+    public Object delete(Request req, Response res, User user) {
         List<Long> ids;
         try {
             ids = Arrays.asList(GSON.fromJson(req.body(), Long[].class));
@@ -179,7 +193,30 @@ public class ImageStoreController {
             return result(res, ResultJson.error("not_found"), new TypeToken<>() { });
         }
 
-        stores.forEach(ImageStoreFactory::delete);
+        if (stores.stream().anyMatch(ImageStoreFactory::isDefaultOSImageStore)) {
+            return result(res, ResultJson.error("default_store"), new TypeToken<>() { });
+        }
+
+        // Validate all OS image stores before deleting any of them, so a busy store does not leave
+        // the already processed stores deleted.
+        for (ImageStore store : stores) {
+            if (ImageStoreFactory.TYPE_OS_IMAGE.equals(store.getStoreType())) {
+                try {
+                    OSImageStoreContentRemover.assertRemovable(store);
+                }
+                catch (IllegalStateException e) {
+                    return result(res, HttpStatus.SC_CONFLICT, ResultJson.error(e.getMessage()),
+                            new TypeToken<>() { });
+                }
+            }
+        }
+
+        try {
+            stores.forEach(store -> ImageStoreFactory.delete(store, saltApi));
+        }
+        catch (IllegalStateException e) {
+            return result(res, HttpStatus.SC_CONFLICT, ResultJson.error(e.getMessage()), new TypeToken<>() { });
+        }
         return result(res, ResultJson.success(stores.size()), new TypeToken<>() { });
     }
 
@@ -191,7 +228,7 @@ public class ImageStoreController {
      * @param user the authorized user
      * @return the result JSON object
      */
-    public static Object getSingle(Request req, Response res, User user) {
+    public Object getSingle(Request req, Response res, User user) {
         Long storeId;
         try {
             storeId = Long.parseLong(req.params("id"));
@@ -209,6 +246,7 @@ public class ImageStoreController {
             json.addProperty("label", s.getLabel());
             json.addProperty("uri", s.getUri());
             json.addProperty("storeType", s.getStoreType().getLabel());
+            json.addProperty("isDefault", ImageStoreFactory.isDefaultOSImageStore(s));
 
             if (s.getCreds() != null && s.getCreds().isTypeOf(RegistryCredentials.class)) {
                 RegistryCredentials dc = s.getCreds();
@@ -232,7 +270,7 @@ public class ImageStoreController {
      * @param user the authorized user
      * @return the result JSON object
      */
-    public static Object getSingleByLabel(Request req, Response res, User user) {
+    public Object getSingleByLabel(Request req, Response res, User user) {
         String storeLabel = req.params("label");
 
         Optional<ImageStore> store = ImageStoreFactory.lookupBylabelAndOrg(storeLabel,
@@ -249,6 +287,7 @@ public class ImageStoreController {
             json.addProperty("label", s.getLabel());
             json.addProperty("uri", uriPrefix + s.getUri());
             json.addProperty("storeType", s.getStoreType().getLabel());
+            json.addProperty("isDefault", ImageStoreFactory.isDefaultOSImageStore(s));
 
             if (s.getCreds() != null && s.getCreds().isTypeOf(RegistryCredentials.class)) {
                 RegistryCredentials dc = s.getCreds();
@@ -272,16 +311,11 @@ public class ImageStoreController {
      * @param user the authorized user
      * @return the result JSON object
      */
-    public static Object listAllWithType(Request req, Response res, User user) {
+    public Object listAllWithType(Request req, Response res, User user) {
         String type = req.params("type");
         List<ImageStore> imageStores = ImageStoreFactory.listByTypeLabelAndOrg(type, user.getOrg());
 
-        String uriPrefix = "";
-        if (ImageStoreFactory.TYPE_OS_IMAGE.getLabel().equals(type)) {
-            uriPrefix = OSImageStoreUtils.getOSImageStoreURI();
-        }
-
-        return json(res, getJsonList(imageStores, uriPrefix), new TypeToken<>() { });
+        return json(res, getJsonList(imageStores), new TypeToken<>() { });
     }
 
     /**
@@ -292,12 +326,8 @@ public class ImageStoreController {
      * @param user the authorized user
      * @return the result JSON object
      */
-    public static Object list(Request req, Response res, User user) {
-        // Only list 'registry' stores
-        List<ImageStore> imageStores = ImageStoreFactory.listImageStores(user.getOrg())
-                .stream()
-                .filter(s -> s.getStoreType().equals(ImageStoreFactory.TYPE_REGISTRY))
-                .collect(Collectors.toList());
+    public Object list(Request req, Response res, User user) {
+        List<ImageStore> imageStores = ImageStoreFactory.listImageStores(user.getOrg());
 
         return json(res, getJsonList(imageStores), new TypeToken<>() { });
     }
@@ -310,7 +340,7 @@ public class ImageStoreController {
      * @param user the authorized user
      * @return the result JSON object
      */
-    public static Object update(Request req, Response res, User user) {
+    public Object update(Request req, Response res, User user) {
         ImageStoreCreateRequest updateRequest;
         try {
             updateRequest = GSON.fromJson(req.body(), ImageStoreCreateRequest.class);
@@ -351,7 +381,7 @@ public class ImageStoreController {
      * @param user the authorized user
      * @return the result JSON object
      */
-    public static Object create(Request req, Response res, User user) {
+    public Object create(Request req, Response res, User user) {
         ImageStoreCreateRequest createRequest;
         try {
             createRequest = GSON.fromJson(req.body(), ImageStoreCreateRequest.class);
@@ -359,11 +389,6 @@ public class ImageStoreController {
         catch (JsonParseException e) {
             throw Spark.halt(HttpStatus.SC_BAD_REQUEST);
         }
-
-        ImageStore imageStore = new ImageStore();
-        imageStore.setLabel(createRequest.getLabel());
-        imageStore.setUri(createRequest.getUri());
-        setStoreCredentials(imageStore, createRequest);
 
         Optional<ImageStoreType> storeType = ImageStoreFactory.lookupStoreTypeByLabel(createRequest.getStoreType());
 
@@ -373,16 +398,202 @@ public class ImageStoreController {
         }
 
         if (storeType.get().equals(ImageStoreFactory.TYPE_OS_IMAGE)) {
-            log.warn("Creating OS Image store is not allowed.");
-            throw Spark.halt(HttpStatus.SC_BAD_REQUEST);
+            try {
+                ImageStoreFactory.createOSImageStore(createRequest.getLabel(), user.getOrg());
+                return result(res, ResultJson.success(), new TypeToken<>() { });
+            }
+            catch (IllegalArgumentException e) {
+                log.warn("Cannot create OS Image store: {}", e.getMessage());
+                return result(res, HttpStatus.SC_BAD_REQUEST, ResultJson.error(e.getMessage()),
+                        new TypeToken<>() { });
+            }
         }
 
+        ImageStore imageStore = new ImageStore();
+        imageStore.setLabel(createRequest.getLabel());
+        imageStore.setUri(createRequest.getUri());
+        setStoreCredentials(imageStore, createRequest);
         imageStore.setStoreType(storeType.get());
         imageStore.setOrg(user.getOrg());
 
-        ImageStoreFactory.save(imageStore);
+        try {
+            ImageStoreFactory.save(imageStore);
+        }
+        catch (IllegalArgumentException e) {
+            log.warn("Cannot create image store: {}", e.getMessage());
+            return result(res, HttpStatus.SC_BAD_REQUEST, ResultJson.error(e.getMessage()),
+                    new TypeToken<>() { });
+        }
 
         return result(res, ResultJson.success(), new TypeToken<>() { });
+    }
+
+    /**
+     * Processes a GET request to list the file types of an OS image store.
+     *
+     * @param req the request object
+     * @param res the response object
+     * @param user the authorized user
+     * @return the JSON list of file types
+     */
+    public Object getFileTypes(Request req, Response res, User user) {
+        Optional<ImageStore> store = lookupStore(req, user);
+        if (store.isEmpty()) {
+            return result(res, ResultJson.error("not_found"), new TypeToken<>() { });
+        }
+        if (!isOSImageStore(store.get())) {
+            return result(res, HttpStatus.SC_BAD_REQUEST, ResultJson.error("not_os_image_store"),
+                    new TypeToken<>() { });
+        }
+
+        List<JsonObject> fileTypes = ImageFileTypeFactory.listFileTypes(store.get()).stream()
+                .map(type -> {
+                    JsonObject json = new JsonObject();
+                    json.addProperty("extension", type.getExtension());
+                    json.addProperty("filetype", type.getFiletype());
+                    json.addProperty("comment", type.getComment());
+                    json.addProperty("enabled", type.isEnabled());
+                    return json;
+                })
+                .collect(Collectors.toList());
+        return json(res, fileTypes, new TypeToken<>() { });
+    }
+
+    /**
+     * Processes a POST request to add a file type to an OS image store.
+     *
+     * @param req the request object
+     * @param res the response object
+     * @param user the authorized user
+     * @return the result JSON object
+     */
+    public Object addFileType(Request req, Response res, User user) {
+        Optional<ImageStore> store = lookupStore(req, user);
+        if (store.isEmpty()) {
+            return result(res, ResultJson.error("not_found"), new TypeToken<>() { });
+        }
+        if (!isOSImageStore(store.get())) {
+            return result(res, HttpStatus.SC_BAD_REQUEST, ResultJson.error("not_os_image_store"),
+                    new TypeToken<>() { });
+        }
+
+        AddFileTypeRequest body;
+        try {
+            body = GSON.fromJson(req.body(), AddFileTypeRequest.class);
+        }
+        catch (JsonParseException e) {
+            throw Spark.halt(HttpStatus.SC_BAD_REQUEST);
+        }
+        if (body == null) {
+            throw Spark.halt(HttpStatus.SC_BAD_REQUEST);
+        }
+
+        try {
+            ImageFileTypeFactory.addFileType(store.get(), body.extension, body.filetype, body.comment,
+                    body.enabled == null || body.enabled);
+        }
+        catch (IllegalArgumentException e) {
+            log.warn("Cannot add file type: {}", e.getMessage());
+            return result(res, HttpStatus.SC_BAD_REQUEST, ResultJson.error(e.getMessage()), new TypeToken<>() { });
+        }
+        return result(res, ResultJson.success(), new TypeToken<>() { });
+    }
+
+    /**
+     * Processes a POST request to enable or disable a file type of an OS image store.
+     *
+     * @param req the request object
+     * @param res the response object
+     * @param user the authorized user
+     * @return the result JSON object
+     */
+    public Object updateFileType(Request req, Response res, User user) {
+        Optional<ImageStore> store = lookupStore(req, user);
+        if (store.isEmpty()) {
+            return result(res, ResultJson.error("not_found"), new TypeToken<>() { });
+        }
+        if (!isOSImageStore(store.get())) {
+            return result(res, HttpStatus.SC_BAD_REQUEST, ResultJson.error("not_os_image_store"),
+                    new TypeToken<>() { });
+        }
+
+        UpdateFileTypeRequest body;
+        try {
+            body = GSON.fromJson(req.body(), UpdateFileTypeRequest.class);
+        }
+        catch (JsonParseException e) {
+            throw Spark.halt(HttpStatus.SC_BAD_REQUEST);
+        }
+        if (body == null) {
+            throw Spark.halt(HttpStatus.SC_BAD_REQUEST);
+        }
+        if (body.enabled == null) {
+            return result(res, HttpStatus.SC_BAD_REQUEST, ResultJson.error("Missing enabled field"),
+                    new TypeToken<>() { });
+        }
+
+        try {
+            ImageFileTypeFactory.setEnabled(store.get(), body.extension, body.enabled);
+        }
+        catch (IllegalArgumentException e) {
+            log.warn("Cannot update file type: {}", e.getMessage());
+            return result(res, HttpStatus.SC_BAD_REQUEST, ResultJson.error(e.getMessage()), new TypeToken<>() { });
+        }
+        return result(res, ResultJson.success(), new TypeToken<>() { });
+    }
+
+    /**
+     * Processes a POST request to remove a file type from an OS image store.
+     *
+     * @param req the request object
+     * @param res the response object
+     * @param user the authorized user
+     * @return the result JSON object
+     */
+    public Object deleteFileType(Request req, Response res, User user) {
+        Optional<ImageStore> store = lookupStore(req, user);
+        if (store.isEmpty()) {
+            return result(res, ResultJson.error("not_found"), new TypeToken<>() { });
+        }
+        if (!isOSImageStore(store.get())) {
+            return result(res, HttpStatus.SC_BAD_REQUEST, ResultJson.error("not_os_image_store"),
+                    new TypeToken<>() { });
+        }
+
+        DeleteFileTypeRequest body;
+        try {
+            body = GSON.fromJson(req.body(), DeleteFileTypeRequest.class);
+        }
+        catch (JsonParseException e) {
+            throw Spark.halt(HttpStatus.SC_BAD_REQUEST);
+        }
+        if (body == null) {
+            throw Spark.halt(HttpStatus.SC_BAD_REQUEST);
+        }
+
+        try {
+            ImageFileTypeFactory.removeFileType(store.get(), body.extension);
+        }
+        catch (IllegalArgumentException e) {
+            log.warn("Cannot remove file type: {}", e.getMessage());
+            return result(res, HttpStatus.SC_BAD_REQUEST, ResultJson.error(e.getMessage()), new TypeToken<>() { });
+        }
+        return result(res, ResultJson.success(), new TypeToken<>() { });
+    }
+
+    private Optional<ImageStore> lookupStore(Request req, User user) {
+        long storeId;
+        try {
+            storeId = Long.parseLong(req.params("id"));
+        }
+        catch (NumberFormatException e) {
+            throw new NotFoundException();
+        }
+        return ImageStoreFactory.lookupByIdAndOrg(storeId, user.getOrg());
+    }
+
+    private static boolean isOSImageStore(ImageStore store) {
+        return ImageStoreFactory.TYPE_OS_IMAGE.equals(store.getStoreType());
     }
 
     /**
@@ -392,22 +603,16 @@ public class ImageStoreController {
      * @return the list of JSON objects
      */
     private static List<JsonObject> getJsonList(List<ImageStore> imageStoreList) {
-        return getJsonList(imageStoreList, "");
-    }
-
-    /**
-     * Creates a list of JSON objects for a list of {@link ImageStore} instances
-     *
-     * @param imageStoreList the image store list
-     * @return the list of JSON objects
-     */
-    private static List<JsonObject> getJsonList(List<ImageStore> imageStoreList, String uriPrefix) {
         return imageStoreList.stream().map(imageStore -> {
+            String uriPrefix = ImageStoreFactory.TYPE_OS_IMAGE.equals(imageStore.getStoreType()) ?
+                    OSImageStoreUtils.getOSImageStoreURI() : "";
             JsonObject json = new JsonObject();
             json.addProperty("id", imageStore.getId());
             json.addProperty("label", imageStore.getLabel());
             json.addProperty("uri", uriPrefix + imageStore.getUri());
             json.addProperty("type", imageStore.getStoreType().getLabel());
+            json.addProperty("storeType", imageStore.getStoreType().getLabel());
+            json.addProperty("isDefault", ImageStoreFactory.isDefaultOSImageStore(imageStore));
             return json;
         }).collect(Collectors.toList());
     }
@@ -431,5 +636,21 @@ public class ImageStoreController {
             CredentialsFactory.removeCredentials(store.getCreds());
             store.setCreds(null);
         }
+    }
+
+    private static class AddFileTypeRequest {
+        private String extension;
+        private String filetype;
+        private String comment;
+        private Boolean enabled;
+    }
+
+    private static class UpdateFileTypeRequest {
+        private String extension;
+        private Boolean enabled;
+    }
+
+    private static class DeleteFileTypeRequest {
+        private String extension;
     }
 }

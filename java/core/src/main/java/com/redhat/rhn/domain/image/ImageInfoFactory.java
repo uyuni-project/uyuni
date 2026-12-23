@@ -450,6 +450,18 @@ public class ImageInfoFactory extends HibernateFactory {
     }
 
     /**
+     * List all image infos of a given image store, sorted from the oldest to the newest
+     * @param store the image store
+     * @return Returns a list of ImageInfos
+     */
+    public static List<ImageInfo> listImageInfosByStore(ImageStore store) {
+        return getSession()
+                .createQuery("FROM ImageInfo i WHERE i.store = :store ORDER BY i.modified ASC", ImageInfo.class)
+                .setParameter("store", store)
+                .getResultList();
+    }
+
+    /**
      * Lookup an image info by name, version and image store.
      *
      * @param name             the name
@@ -690,31 +702,32 @@ public class ImageInfoFactory extends HibernateFactory {
     }
 
     /**
-     * Lookup an ImageFile by file name
-     * @param org the the organization
+     * Lookup an ImageFile by file name inside an image store
+     * @param store the image store
      * @param file the file name
      * @return the image file
      */
-    public static Optional<ImageFile> lookupImageFile(Org org, String file) {
+    public static Optional<ImageFile> lookupImageFile(ImageStore store, String file) {
         return getSession()
-                .createQuery("FROM ImageFile f WHERE f.file = :file AND f.imageInfo.org = :org", ImageFile.class)
+                .createQuery("FROM ImageFile f WHERE f.file = :file AND f.imageInfo.store = :store",
+                        ImageFile.class)
                 .setParameter("file", file)
-                .setParameter("org", org)
+                .setParameter("store", store)
                 .uniqueResultOptional();
     }
 
     /**
-     * Lookup an DeltaImageInfo by file name
-     * @param org the the organization
+     * Lookup an DeltaImageInfo by file name inside an image store
+     * @param store the image store of the source image
      * @param file the file name
      * @return the delta image info
      */
-    public static Optional<DeltaImageInfo> lookupDeltaImageFile(Org org, String file) {
+    public static Optional<DeltaImageInfo> lookupDeltaImageFile(ImageStore store, String file) {
         return getSession()
-                .createQuery("FROM DeltaImageInfo d WHERE d.file = :file AND d.sourceImageInfo.org = :org",
+                .createQuery("FROM DeltaImageInfo d WHERE d.file = :file AND d.sourceImageInfo.store = :store",
                         DeltaImageInfo.class)
                 .setParameter("file", file)
-                .setParameter("org", org)
+                .setParameter("store", store)
                 .uniqueResultOptional();
     }
 

@@ -179,7 +179,7 @@ public class Router implements SparkApplication {
         // Confidential Computing
         confidentialComputingController.initRoutes(jade);
 
-        initContentManagementRoutes(jade, kubernetesManager);
+        initContentManagementRoutes(jade, kubernetesManager, saltApi);
 
         // Virtual Host Managers
         VirtualHostManagerController.initRoutes(jade);
@@ -329,9 +329,10 @@ public class Router implements SparkApplication {
     }
 
 
-    private static void initContentManagementRoutes(JadeTemplateEngine jade, KubernetesManager kubernetesManager) {
+    private static void initContentManagementRoutes(JadeTemplateEngine jade, KubernetesManager kubernetesManager,
+            SaltApi saltApi) {
         ImageBuildController imageBuildController = new ImageBuildController(kubernetesManager);
-        ImageStoreController.initRoutes(jade);
+        new ImageStoreController(saltApi).initRoutes(jade);
         ImageProfileController.initRoutes(jade);
         ImageBuildController.initRoutes(jade, imageBuildController);
     }
