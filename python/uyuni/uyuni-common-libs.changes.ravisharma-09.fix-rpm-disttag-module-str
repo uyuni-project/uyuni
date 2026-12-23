@@ -1,0 +1,3 @@
+- Fix syncing modular repositories that set the module in
+  DISTTAG, such as Oracle Linux 8 AppStream
+  (gh#uyuni-project/uyuni#12388)
