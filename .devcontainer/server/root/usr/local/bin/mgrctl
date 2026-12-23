@@ -1,0 +1,9 @@
+#!/bin/sh
+
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# The server runs in the podman of root: dev uses mgrctl through sudo, as
+# deploy.sh --mode container does.
+exec sudo /usr/bin/mgrctl "$@"

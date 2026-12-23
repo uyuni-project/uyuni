@@ -1,0 +1,62 @@
+{
+  // For people, not for AI agents: privileged, with systemd and podman to
+  // run the stable Uyuni server, and the test database next to it
+  "name": "Uyuni Dev Server (no agents)",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "uyuni-dev",
+  "workspaceFolder": "/workspaces/uyuni",
+
+  "containerEnv": {
+    // false keeps the stable release, without the code of the checkout
+    "UYUNI_SERVER_DEPLOY": "${localEnv:UYUNI_SERVER_DEPLOY}",
+    "DB_HOST": "db"
+  },
+
+  // Runs once; run uyuni-server-setup by hand to retry
+  "postCreateCommand": "/usr/local/bin/uyuni-server-setup all ${containerWorkspaceFolder}",
+
+  "forwardPorts": [443, "db:5432", 8001, 8002, 8003],
+
+  "portsAttributes": {
+    "443": {
+      "label": "Uyuni web UI",
+      "onAutoForward": "notify",
+      "protocol": "https"
+    },
+    "5432": {
+      "label": "Test database",
+      "onAutoForward": "notify"
+    },
+    "8001": {
+      "label": "Debug Taskomatic",
+      "onAutoForward": "notify"
+    },
+    "8002": {
+      "label": "Debug Search Server",
+      "onAutoForward": "notify"
+    },
+    "8003": {
+      "label": "Debug Tomcat",
+      "onAutoForward": "notify"
+    }
+  },
+
+  // The extensions of the languages and the Python settings of both devcontainers
+  "features": {
+    "../editor": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-containers"
+      ],
+      "settings": {
+        // git commit opens an editor tab: the image has no vi
+        "git.terminalGitEditor": true
+      }
+    }
+  },
+
+  "remoteUser": "dev",
+  "overrideCommand": false
+}

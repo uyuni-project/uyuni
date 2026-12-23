@@ -1,0 +1,119 @@
+{
+  "name": "Uyuni Sandbox",
+  "build": {
+    "dockerfile": "Containerfile",
+    "context": "..",
+    "target": "sandbox",
+    // Image of the "pre-built devcontainer" workflow, used as build cache (docker
+    // only)
+    "cacheFrom": "ghcr.io/uyuni-project/uyuni/devcontainer-sandbox",
+    "args": {
+      "SANDBOX_CLAUDE_CODE_VERSION": "${localEnv:SANDBOX_CLAUDE_CODE_VERSION:latest}",
+      "SANDBOX_OPENCODE_VERSION": "${localEnv:SANDBOX_OPENCODE_VERSION:latest}",
+      "SANDBOX_CODEX_VERSION": "${localEnv:SANDBOX_CODEX_VERSION:latest}",
+      "SANDBOX_TRUFFLEHOG_VERSION": "${localEnv:SANDBOX_TRUFFLEHOG_VERSION:latest}"
+    }
+  },
+  // Prepares the host directories for the mounts below
+  "initializeCommand": ["bash", "${localWorkspaceFolder}/.devcontainer/sandbox/prepare-host.sh", "${localWorkspaceFolder}"],
+  // Root keeps only what sandbox-start needs: NET_ADMIN and NET_RAW for the firewall
+  "runArgs": [
+    "--add-host=host.containers.internal:host-gateway",
+    "--cap-drop=ALL",
+    "--cap-add=NET_ADMIN",
+    "--cap-add=NET_RAW",
+    // And FOWNER, to remove the SSH agent sockets of VS Code
+    "--cap-add=FOWNER",
+    // Keeps dev from getting root, sudo included
+    "--security-opt=no-new-privileges",
+    "--pids-limit=8192"
+  ],
+  // Keep the command of the image: sandbox-start sets up the firewall as root
+  "overrideCommand": false,
+  "init": true,
+  // The policy of the firewall
+  "containerEnv": {
+    "SANDBOX_ALLOW_INTERNET": "${localEnv:SANDBOX_ALLOW_INTERNET:false}",
+    "SANDBOX_ALLOW_DOMAINS": "${localEnv:SANDBOX_ALLOW_DOMAINS}",
+    "SANDBOX_HOST_PORTS": "${localEnv:SANDBOX_HOST_PORTS:5432}",
+    "SANDBOX_ALLOW_NETWORKS": "${localEnv:SANDBOX_ALLOW_NETWORKS}",
+    // The one of the image, with a larger heap
+    "NODE_OPTIONS": "--max-old-space-size=4096 --dns-result-order=ipv4first --no-network-family-autoselection",
+    // No keys in the container: do not sign, do not use the credential helpers
+    // of the editor, and fetch GitHub over HTTPS
+    "GIT_CONFIG_COUNT": "5",
+    "GIT_CONFIG_KEY_0": "commit.gpgSign",
+    "GIT_CONFIG_VALUE_0": "false",
+    "GIT_CONFIG_KEY_1": "tag.gpgSign",
+    "GIT_CONFIG_VALUE_1": "false",
+    "GIT_CONFIG_KEY_2": "credential.helper",
+    "GIT_CONFIG_VALUE_2": "",
+    "GIT_CONFIG_KEY_3": "url.https://github.com/.insteadOf",
+    "GIT_CONFIG_VALUE_3": "git@github.com:",
+    "GIT_CONFIG_KEY_4": "url.https://github.com/.insteadOf",
+    "GIT_CONFIG_VALUE_4": "ssh://git@github.com/",
+    "OPENCODE_CONFIG_DIR": "/home/dev/.opencode",
+    // Keeps .claude.json in the volume of Claude Code
+    "CLAUDE_CONFIG_DIR": "/home/dev/.claude"
+  },
+  // The extensions of the languages and the Python settings of both devcontainers
+  "features": {
+    "../editor": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code",
+        "sst-dev.opencode",
+        "openai.chatgpt"
+      ],
+      "settings": {
+        // No git credentials from the editor in the terminals of the agents
+        "git.terminalAuthentication": false,
+        "github.gitAuthentication": false,
+        "java.import.exclusions": [
+          "**/node_modules/**",
+          "**/.metadata/**",
+          "**/archetype-resources/**",
+          "**/META-INF/maven/**"
+        ]
+      }
+    }
+  },
+  // The container command runs as root, everything else as dev
+  "containerUser": "root",
+  "remoteUser": "dev",
+  "remoteEnv": {
+    "SSH_AUTH_SOCK": ""
+  },
+  "mounts": [
+    "source=uyuni-sandbox-bashhistory,target=/commandhistory,type=volume",
+    "source=uyuni-sandbox-claude-code-config,target=/home/dev/.claude,type=volume",
+    "source=uyuni-sandbox-codex-config,target=/home/dev/.codex,type=volume",
+    "source=uyuni-sandbox-opencode-config,target=/home/dev/.opencode,type=volume",
+    // The sessions and the sign-ins of opencode
+    "source=uyuni-sandbox-opencode-data,target=/home/dev/.local/share/opencode,type=volume",
+    "source=uyuni-sandbox-m2,target=/home/dev/.m2,type=volume",
+    "source=uyuni-sandbox-sonarlint,target=/home/dev/.sonarlint,type=volume",
+    // Credentials for the AI provider, if it needs a file (README.md)
+    "source=${localEnv:HOME}/.config/uyuni-sandbox/credentials,target=/home/dev/.credentials,type=bind,readonly",
+    // Read-only: git on the host runs what it finds in the repository, and a
+    // rebuild runs .devcontainer, and neither shows in a diff (prepare-host.sh)
+    "source=${localEnv:HOME}/.cache/uyuni-sandbox/workspaces${localWorkspaceFolder}/dotgit,target=${containerWorkspaceFolder}/.git,type=bind,readonly",
+    "source=${localEnv:HOME}/.cache/uyuni-sandbox/workspaces${localWorkspaceFolder}/repository,target=/var/lib/sandbox/git,type=bind,readonly",
+    "source=${localWorkspaceFolder}/.devcontainer,target=${containerWorkspaceFolder}/.devcontainer,type=bind,readonly",
+    // Files for the agents
+    "source=${localEnv:HOME}/.cache/uyuni-sandbox/workspaces${localWorkspaceFolder}/inputs,target=/inputs,type=bind,readonly"
+  ],
+  // Mounted at the host path, so that the .git files of worktrees work here
+  "workspaceMount": "source=${localWorkspaceFolder},target=${localWorkspaceFolder},type=bind,consistency=delegated",
+  "workspaceFolder": "${localWorkspaceFolder}",
+  "postStartCommand": [
+    "bash",
+    "-c",
+    "/usr/local/bin/access.sh \"$1\" && /usr/local/bin/first-start.sh \"$1\"",
+    "sandbox",
+    "${containerWorkspaceFolder}"
+  ],
+  "waitFor": "postStartCommand"
+}
