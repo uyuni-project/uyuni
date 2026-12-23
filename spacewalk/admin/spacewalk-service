@@ -136,6 +136,20 @@ while true ; do
     shift
 done
 
+# Starting, stopping or restarting the services from a shell inside the
+# container bypasses the container tooling, which then does not know about the
+# change. Warn about it, but stay quiet for the calls made by mgradm, the
+# generated systemd unit and the Helm chart: they run this script without a
+# terminal.
+case "$1" in
+    start|stop|restart|reload)
+        if [ -t 1 ]; then
+            echo "WARNING: do not manage the server services from inside the container." >&2
+            echo "Use mgradm on the host instead, for example \"mgradm restart\"." >&2
+        fi
+        ;;
+esac
+
 case "$1" in
     start)
 	start
