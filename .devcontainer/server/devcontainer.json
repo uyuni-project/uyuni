@@ -7,9 +7,18 @@
   "workspaceFolder": "/workspaces/uyuni",
 
   "containerEnv": {
+    // false skips the server, the default in GitHub Codespaces
+    "UYUNI_SERVER_INSTALL": "${localEnv:UYUNI_SERVER_INSTALL}",
     // false keeps the stable release, without the code of the checkout
     "UYUNI_SERVER_DEPLOY": "${localEnv:UYUNI_SERVER_DEPLOY}",
     "DB_HOST": "db"
+  },
+
+  // Enough for the tests; the server needs 8 cores and 32 GB
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb",
+    "storage": "32gb"
   },
 
   // Runs once; run uyuni-server-setup by hand to retry

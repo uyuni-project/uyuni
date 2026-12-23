@@ -28,6 +28,8 @@ none of the protections of the sandbox. To choose, see
   and disk for the images and the data of the server, much more if you
   synchronize repositories.
 - The ports 443, 80, 4505 and 4506 free on your host.
+- Or GitHub Codespaces: a machine with 4 cores for the tests, with 8 cores and
+  32 GB of RAM for the server.
 
 ## Start it
 
@@ -38,6 +40,9 @@ agents)". Or with the CLI, from the checkout:
 devcontainer up --workspace-folder . --config .devcontainer/server/devcontainer.json
 devcontainer exec --workspace-folder . --config .devcontainer/server/devcontainer.json bash
 ```
+
+In GitHub Codespaces, create the codespace as
+[GitHub Codespaces](#github-codespaces) says: it starts without the server.
 
 ## The container
 
@@ -56,6 +61,7 @@ without password.
 
 At the first start, `uyuni-server-setup`:
 
+- writes the configuration of the Java tests;
 - prepares the Maven and npm dependencies of the checkout;
 - installs the server with `mgradm`;
 - deploys the checkout on it ([Deploy your changes](#deploy-your-changes)).
@@ -65,9 +71,13 @@ This takes several minutes. The output is in
 whether the server runs. To keep the stable release without your code, start
 VS Code with `UYUNI_SERVER_DEPLOY=false`.
 
+To start without the server, use `UYUNI_SERVER_INSTALL=false`, the default in
+GitHub Codespaces.
+
 - Web UI: <https://localhost>, user `admin`, password `admin`.
 - After a failure, run the step again: `uyuni-server-setup dependencies`, or
   `uyuni-server-setup server`, which deploys the checkout again.
+- `uyuni-server-setup server` also installs a server that was skipped.
 - `mgrctl` works without `sudo`: `mgrctl term` opens a shell in the server,
   `mgrctl exec -- <command>` runs a command there.
 - `/etc/uyuni-tools/uyuni-tools.yaml` holds the settings of `mgradm`, for
@@ -98,6 +108,11 @@ builds and deploys the backend in the same way.
 `deploy.sh` does not cover the other parts, such as the Python backend, the
 other Salt files, spacecmd and the reports: copy them by hand.
 
+The `deploy-to-server` skill, a file of the repository
+([`.agents/skills/deploy-to-server/SKILL.md`](../../.agents/skills/deploy-to-server/SKILL.md)),
+gives for each part the copy command, what to restart and the check that
+every file arrived. In the sandbox, an agent prepares these commands for you.
+
 The deploy does not migrate the database: the server keeps the schema of the
 stable release. Code that needs a newer schema does not start, and the health
 check of the server then puts the stable release back (see
@@ -125,13 +140,31 @@ PORTS tab shows on which port.
 
 ## Java tests
 
-The test database is the `db` service, `db:5432` in the container. Write the
-test configuration for it:
-
-```bash
-make -C java -f Makefile.docker configlocal
-sed -i 's/^\(report_\)\?db_host = localhost/\1db_host = db/' java/buildconf/test/rhn.conf
-```
-
-Then follow the Maven steps of the `run-java-tests` skill
+The test database is the `db` service, `db:5432` in the container. The first
+start writes the test configuration for it, `java/buildconf/test/rhn.conf`;
+`uyuni-server-setup dependencies` writes it again when it names another
+database. Then follow the Maven steps of the `run-java-tests` skill
 (`.agents/skills/run-java-tests/SKILL.md`).
+
+## GitHub Codespaces
+
+Not tested there yet. Create the codespace from
+<https://codespaces.new/uyuni-project/uyuni?devcontainer_path=.devcontainer/server/devcontainer.json>,
+or from the Codespaces tab of the repository page: "New with options", then
+the configuration "Uyuni Dev Server (no agents)".
+
+- The server is not installed: the codespace has the toolchain and the test
+  database, for the Java tests. To install the server, run
+  `uyuni-server-setup server` on a machine with 8 cores and 32 GB of RAM; the
+  banner of the terminal gives the addresses of the web UI and of the debug
+  ports.
+- Codespaces does not forward the test database (`db:5432`): use it from the
+  container.
+- Codespaces bills your GitHub account, unless the organization pays for it:
+  the free quota of a personal account is 120 core hours a month, which is 30
+  hours on 4 cores and 15 on 8. Stop the codespace when you are done.
+- GitHub stops a codespace after 30 minutes without input or output in a
+  terminal: run long tests in a terminal, or raise the idle timeout in your
+  settings (up to 4 hours).
+- GitHub signs your commits if you enable "GPG verification" for the repository
+  in your [Codespaces settings](https://github.com/settings/codespaces).
