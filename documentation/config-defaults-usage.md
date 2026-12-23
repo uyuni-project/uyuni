@@ -105,6 +105,7 @@ reference is listed. Line numbers refer to the state of the
 | rhn_java.conf | `java.sc_enh` | [`java/core/src/main/java/com/redhat/rhn/common/conf/ConfigDefaults.java:547`](java/core/src/main/java/com/redhat/rhn/common/conf/ConfigDefaults.java#L547) |
 | rhn_java.conf | `java.taskomatic_channel_repodata_workers` | [`java/core/src/main/java/com/redhat/rhn/common/conf/ConfigDefaults.java:1046`](java/core/src/main/java/com/redhat/rhn/common/conf/ConfigDefaults.java#L1046) |
 | rhn_java.conf | `java.taskomatic_clmdiff_workers` | [`java/core/src/main/java/com/redhat/rhn/common/conf/ConfigDefaults.java:1050`](java/core/src/main/java/com/redhat/rhn/common/conf/ConfigDefaults.java#L1050) |
+| rhn_java.conf | `java.clm_allow_patch_restores_packages` | [`java/core/src/main/java/com/redhat/rhn/common/conf/ConfigDefaults.java:924`](java/core/src/main/java/com/redhat/rhn/common/conf/ConfigDefaults.java#L924) |
 | rhn_java.conf | `java.cobbler_bootstrap.kernel` | [`java/core/src/main/java/com/redhat/rhn/common/conf/ConfigDefaults.java:884`](java/core/src/main/java/com/redhat/rhn/common/conf/ConfigDefaults.java#L884) |
 | rhn_java.conf | `java.cobbler_bootstrap.initrd` | [`java/core/src/main/java/com/redhat/rhn/common/conf/ConfigDefaults.java:892`](java/core/src/main/java/com/redhat/rhn/common/conf/ConfigDefaults.java#L892) |
 | rhn_java.conf | `java.cobbler_bootstrap.breed` | [`java/core/src/main/java/com/redhat/rhn/common/conf/ConfigDefaults.java:908`](java/core/src/main/java/com/redhat/rhn/common/conf/ConfigDefaults.java#L908) |
