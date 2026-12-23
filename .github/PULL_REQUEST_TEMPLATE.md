@@ -6,7 +6,21 @@ SPDX-License-Identifier: Apache-2.0
 
 ## What does this PR change?
 
-**add description**
+**add description in your own words: what changes and why it is needed**
+
+## AI Assistance
+
+Read the [AI Contribution Policy](https://github.com/uyuni-project/uyuni/blob/master/AI_POLICY.md) and check one option. Disclosing AI use does not count against your PR; it helps reviewers know where to look.
+
+- [ ] No AI tools were used
+- [ ] AI was used for minor help only (autocomplete, wording, translation, research, review)
+- [ ] AI generated code, tests, or documentation in this PR
+
+Details (tool and which parts, if AI generated code, tests, or documentation): **add details**
+
+I understand every change in this PR and can explain it during review:
+
+- [ ] **DONE**
 
 ## End-User Impact & Release Notes
 
@@ -22,6 +36,8 @@ Check if you already have a running container clicking on [![Running CodeSpace](
 [![Create CodeSpace](https://img.shields.io/badge/Create-CodeSpace-blue.svg)](https://codespaces.new/uyuni-project/uyuni)  [![About billing for Github Codespaces](https://badgen.net/badge/CodeSpace/Price)](https://docs.github.com/en/billing/managing-billing-for-github-codespaces/about-billing-for-github-codespaces) [![CodeSpace Billing Summary](https://badgen.net/badge/CodeSpace/Billing%20Summary)](https://github.com/settings/billing/summary) [![CodeSpace Limit](https://badgen.net/badge/CodeSpace/Spending%20Limit)](https://github.com/settings/billing/spending_limit)
 
 ## GUI diff
+
+If this PR changes the web interface, replace "No difference." with before and after screenshots from a real, running Uyuni instance (no mocked previews or generated images).
 
 No difference.
 
@@ -49,7 +65,15 @@ After:
 
 - [ ] **DONE**
 
+## Manual verification
+
+**add the exact steps you ran by hand and what you observed, or explain why manual testing does not apply**
+
+- [ ] **DONE**
+
 ## Links
+
+New features, refactors, and non-trivial bug fixes must link to an agreed-upon GitHub issue, an accepted Uyuni RFC, or an internal tracker entry (`bsc#`, `jsc#`). See the [AI Contribution Policy](https://github.com/uyuni-project/uyuni/blob/master/AI_POLICY.md) for exceptions.
 
 Issue(s): #
 Port(s): # **add downstream PR(s), if any**
