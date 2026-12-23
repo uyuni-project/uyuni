@@ -1935,6 +1935,18 @@
           <context context-type="sourcefile">/rhn/schedule/ActionDetails.do</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="snapshots.btrfs.create_action" xml:space="preserve">
+        <source>Create Btrfs snapshot</source>
+        <context-group name="ctx">
+          <context context-type="sourcefile">/rhn/schedule/ActionDetails.do</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="snapshots.btrfs.delete_action" xml:space="preserve">
+        <source>Delete Btrfs snapshot #{0}</source>
+        <context-group name="ctx">
+          <context context-type="sourcefile">/rhn/schedule/ActionDetails.do</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="packages.update" xml:space="preserve">
         <source>Package Install</source>
         <context-group name="ctx">
