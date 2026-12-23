@@ -44,6 +44,8 @@ import java.nio.file.attribute.FileTime;
 import java.time.Instant;
 import java.util.Map;
 
+import jakarta.servlet.http.HttpServletResponse;
+
 /**
  * TinyUrlActionTest
  */
@@ -103,6 +105,64 @@ public class DownloadActionTest extends RhnMockStrutsTestCase {
         actionPerform();
 
         assertEquals("Tue, 05 Mar 2024 07:08:09 GMT", getResponse().getHeader("last-modified"));
+    }
+
+    @Test
+    public void testKsRangeDownloadClosedRange() throws Exception {
+        performKsRangeDownload("bytes=4-7");
+
+        assertPartialContent("bytes 4-7/10", 4);
+    }
+
+    @Test
+    public void testKsRangeDownloadOpenEndedRange() throws Exception {
+        performKsRangeDownload("bytes=4-");
+
+        assertPartialContent("bytes 4-9/10", 6);
+    }
+
+    @Test
+    public void testKsRangeDownloadEndPastFileEnd() throws Exception {
+        performKsRangeDownload("bytes=4-99");
+
+        assertPartialContent("bytes 4-9/10", 6);
+    }
+
+    @Test
+    public void testKsRangeDownloadSuffixRange() throws Exception {
+        performKsRangeDownload("bytes=-3");
+
+        assertPartialContent("bytes 7-9/10", 3);
+    }
+
+    @Test
+    public void testKsRangeDownloadSuffixLongerThanFile() throws Exception {
+        performKsRangeDownload("bytes=-50");
+
+        assertPartialContent("bytes 0-9/10", 10);
+    }
+
+    @Test
+    public void testKsRangeDownloadStartPastFileEnd() throws Exception {
+        performKsRangeDownload("bytes=10-");
+
+        assertEquals(HttpServletResponse.SC_REQUESTED_RANGE_NOT_SATISFIABLE, getResponse().getStatus());
+        assertEquals("bytes */10", getResponse().getHeader("Content-Range"));
+    }
+
+    private void performKsRangeDownload(String range) throws IOException {
+        createImageFile("range.img");
+        addRequestParameter("url", "/ks/dist/" + tree.getLabel() + "/images/range.img");
+        request.setQueryString("url=/ks/dist/" + tree.getLabel() + "/images/range.img");
+        request.setHeader("Range", range);
+
+        actionPerform();
+    }
+
+    private void assertPartialContent(String expectedContentRange, long expectedLength) {
+        assertEquals(HttpServletResponse.SC_PARTIAL_CONTENT, getResponse().getStatus());
+        assertEquals(expectedContentRange, getResponse().getHeader("Content-Range"));
+        assertEquals(String.valueOf(expectedLength), getResponse().getHeader("Content-Length"));
     }
 
     private static void createImageFile(String name) throws IOException {

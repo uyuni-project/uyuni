@@ -745,27 +745,38 @@ public class DownloadFile extends DownloadAction {
             rangeMatcher.group(1);
         }
 
-        long start, end;
-        if (StringUtils.isEmpty(rangeMatcher.group(1))) {
-            start = 0;
+        String firstByte = rangeMatcher.group(1);
+        String lastByte = rangeMatcher.group(2);
+        if (StringUtils.isEmpty(firstByte) && StringUtils.isEmpty(lastByte)) {
+            return getStreamForPath(diskPath, CONTENT_TYPE_OCTET_STREAM);
         }
-        else {
-            start = Long.parseLong(rangeMatcher.group(1));
-        }
+
         File actualFile = new File(diskPath);
         long totalSize = actualFile.length();
-        if (StringUtils.isEmpty(rangeMatcher.group(2))) {
-            end = totalSize;
+        long lastFilePosition = totalSize - 1;
+        long start, end;
+        if (StringUtils.isEmpty(firstByte)) {
+            // "bytes=-N" requests the last N bytes of the file
+            start = Math.max(0, totalSize - Long.parseLong(lastByte));
+            end = lastFilePosition;
         }
         else {
-            end = Long.parseLong(rangeMatcher.group(2));
+            start = Long.parseLong(firstByte);
+            end = StringUtils.isEmpty(lastByte) ?
+                    lastFilePosition : Math.min(Long.parseLong(lastByte), lastFilePosition);
         }
         log.debug("manualServeByteRange Start    : {}", start);
         log.debug("manualServeByteRange End      : {}", end);
-        long size = end - start + 1;
-
         log.debug("manualServeByteRange totalsize: {}", totalSize);
 
+        if (start >= totalSize) {
+            response.setStatus(HttpServletResponse.SC_REQUESTED_RANGE_NOT_SATISFIABLE);
+            response.addHeader("Content-Range", "bytes */" + totalSize);
+            setContentInfo(response, 0, CONTENT_TYPE_TEXT_PLAIN);
+            return getStream(new byte[0], CONTENT_TYPE_TEXT_PLAIN);
+        }
+
+        long size = end - start + 1;
         if (size <= 0) {
             return getStreamForPath(diskPath, CONTENT_TYPE_OCTET_STREAM);
         }
