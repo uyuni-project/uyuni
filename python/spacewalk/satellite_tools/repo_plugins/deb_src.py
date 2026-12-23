@@ -357,14 +357,22 @@ class DebRepo:
             lines = chunk.split("\n")
             checksums = {}
             for line in lines:
-                pair = tuple(p.strip() for p in line.split(" ", 1))
-                if pair[0] == "Package:":
-                    package.name = pair[1]
-                elif pair[0] == "Architecture:":
-                    package.arch = pair[1] + "-deb"
-                elif pair[0] == "Version:":
+                # A control field is "Name: value", the name is case-insensitive
+                # and the value may be separated by any horizontal whitespace
+                # (Debian Policy 5.1). Split on the first colon instead of on a
+                # single space so every valid spelling is parsed.
+                name, _, value = line.partition(":")
+                name = name.strip().lower()
+                value = value.strip()
+                if not value:
+                    continue
+                if name == "package":
+                    package.name = value
+                elif name == "architecture":
+                    package.arch = value + "-deb"
+                elif name == "version":
                     package["epoch"] = ""
-                    version = pair[1]
+                    version = value
                     if version.find(":") != -1:
                         package["epoch"], version = version.split(":")
                     if version.find("-") != -1:
@@ -374,14 +382,14 @@ class DebRepo:
                     else:
                         package["version"] = version
                         package["release"] = "X"
-                elif pair[0] == "Filename:":
-                    package.relativepath = pair[1]
-                elif pair[0] == "SHA256:":
-                    checksums["sha256"] = pair[1]
-                elif pair[0] == "SHA1:":
-                    checksums["sha1"] = pair[1]
-                elif pair[0] == "MD5sum:":
-                    checksums["md5"] = pair[1]
+                elif name == "filename":
+                    package.relativepath = value
+                elif name == "sha256":
+                    checksums["sha256"] = value
+                elif name == "sha1":
+                    checksums["sha1"] = value
+                elif name == "md5sum":
+                    checksums["md5"] = value
 
             # Pick best available checksum
             if "sha256" in checksums:
