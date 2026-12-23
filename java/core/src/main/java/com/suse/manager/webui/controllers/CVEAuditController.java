@@ -17,24 +17,38 @@
 
 package com.suse.manager.webui.controllers;
 
+import static com.suse.manager.webui.utils.SparkApplicationHelper.asJson;
+import static com.suse.manager.webui.utils.SparkApplicationHelper.json;
 import static com.suse.manager.webui.utils.SparkApplicationHelper.result;
 import static com.suse.manager.webui.utils.SparkApplicationHelper.withCsrfToken;
+import static com.suse.manager.webui.utils.SparkApplicationHelper.withDocsLocale;
 import static com.suse.manager.webui.utils.SparkApplicationHelper.withUser;
+import static com.suse.manager.webui.utils.SparkApplicationHelper.withUserAndServer;
 import static com.suse.manager.webui.utils.SparkApplicationHelper.withUserPreferences;
 import static spark.Spark.get;
 import static spark.Spark.post;
 
+import com.redhat.rhn.common.db.datasource.DataResult;
 import com.redhat.rhn.common.localization.LocalizationService;
+import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.domain.user.User;
+import com.redhat.rhn.frontend.listview.PageControl;
 import com.redhat.rhn.manager.audit.CVEAuditImage;
 import com.redhat.rhn.manager.audit.CVEAuditManagerOVAL;
 import com.redhat.rhn.manager.audit.CVEAuditServer;
 import com.redhat.rhn.manager.audit.CVEAuditSystem;
 import com.redhat.rhn.manager.audit.PatchStatus;
+import com.redhat.rhn.manager.audit.SystemCVEAuditManager;
+import com.redhat.rhn.manager.audit.SystemCVEResult;
 import com.redhat.rhn.manager.audit.UnknownCVEIdentifierException;
 import com.redhat.rhn.manager.rhnset.RhnSetDecl;
 
+import com.suse.manager.utils.EnumNameParser;
+import com.suse.manager.webui.utils.PageControlHelper;
+import com.suse.manager.webui.utils.gson.PagedDataResultJson;
 import com.suse.manager.webui.utils.gson.ResultJson;
+import com.suse.manager.webui.utils.gson.SystemCVEJson;
+import com.suse.oval.OvalSeverity;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -43,6 +57,7 @@ import com.google.gson.reflect.TypeToken;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.HashMap;
@@ -80,6 +95,92 @@ public class CVEAuditController {
 
         post("/manager/api/audit/cve", withUser(CVEAuditController::cveAudit));
         get("/manager/api/audit/cve.csv", withUser(CVEAuditController::cveAuditCSV));
+
+        get("/manager/systems/details/audit/cve",
+                withCsrfToken(withDocsLocale(withUserAndServer(CVEAuditController::systemCveView))), jade);
+        get("/manager/api/systems/:sid/details/audit/cve",
+                asJson(withUserAndServer(CVEAuditController::systemCves)));
+        get("/manager/api/systems/:sid/details/audit/cve.csv",
+                withUserAndServer(CVEAuditController::systemCvesCSV));
+    }
+
+    /**
+     * Returns the system CVE list page
+     *
+     * @param request the request object
+     * @param response the response object
+     * @param user the authorized user
+     * @param server the server
+     * @return the model and view
+     */
+    public static ModelAndView systemCveView(Request request, Response response, User user, Server server) {
+        Map<String, Object> data = new HashMap<>();
+        data.put("ovalState", SystemCVEAuditManager.getOvalState(server).name());
+        return new ModelAndView(data, "templates/minion/system-cve.jade");
+    }
+
+    /**
+     * Returns a page of the CVEs affecting the system, as paged JSON.
+     * Query param 'statuses' is a comma separated list of {@link PatchStatus} names.
+     * Query param 'severities' is a comma separated list of {@link OvalSeverity} names, any severity if omitted.
+     *
+     * @param request the request object
+     * @param response the response object
+     * @param user the authorized user
+     * @param server the server
+     * @return the JSON page
+     */
+    public static String systemCves(Request request, Response response, User user, Server server) {
+        PageControlHelper pageHelper = new PageControlHelper(request, "cveName");
+        DataResult<SystemCVEResult> cves = listSystemCves(request, server, pageHelper.getPageControl());
+        List<SystemCVEJson> items = cves.stream().map(SystemCVEJson::new).collect(Collectors.toList());
+
+        return json(response, new PagedDataResultJson<>(items, cves.getTotalSize(), Collections.emptySet()),
+                new TypeToken<>() { });
+    }
+
+    /**
+     * Returns all the CVEs affecting the system, matching the filters of {@link #systemCves}, as CSV.
+     * The paging parameters are ignored.
+     *
+     * @param request the request object
+     * @param response the response object
+     * @param user the authorized user
+     * @param server the server
+     * @return the CSV report
+     */
+    public static String systemCvesCSV(Request request, Response response, User user, Server server) {
+        PageControl pc = new PageControlHelper(request, "cveName").getPageControl();
+        pc.setStart(1);
+        pc.setPageSize(0);
+
+        List<Map<String, String>> rows = listSystemCves(request, server, pc).stream()
+                .map(cve -> {
+                    Map<String, String> row = new HashMap<>();
+                    row.put("cveName", cve.getCveName());
+                    row.put("severity", cve.getSeverity().name());
+                    row.put("status", cve.getStatus().name());
+                    row.put("patches", cve.getErrata().stream()
+                            .map(e -> e.advisory() + " (" + e.channelLabel() + (e.assigned() ? "" : ", not assigned") +
+                                    ")")
+                            .collect(Collectors.joining("; ")));
+                    return row;
+                })
+                .collect(Collectors.toList());
+        return CSVDownloadController.writeCsv(response, rows,
+                List.of("cveName", "severity", "status", "patches"), "system-cves.csv");
+    }
+
+    private static DataResult<SystemCVEResult> listSystemCves(Request request, Server server, PageControl pc) {
+        Set<PatchStatus> statuses = parseCommaSeparated(request.queryParams("statuses"), PatchStatus.class);
+        Set<OvalSeverity> severities = parseCommaSeparated(request.queryParams("severities"), OvalSeverity.class);
+        return SystemCVEAuditManager.listCves(server, statuses, severities, pc);
+    }
+
+    private static <E extends Enum<E>> Set<E> parseCommaSeparated(String value, Class<E> type) {
+        List<String> names = value == null ? null : Arrays.stream(value.split(",")).map(String::trim).toList();
+        return EnumNameParser.parse(names, type,
+                e -> log.debug("Ignoring unknown {} value: {}", type.getSimpleName(), e.getMessage()));
     }
 
     /**
