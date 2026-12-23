@@ -1417,9 +1417,7 @@ public class SaltServerActionService {
             ac.getEntries().stream()
                     .flatMap(ace -> ace.getAction().getServerActions().stream())
                     .forEach(HibernateFactory::reload);
-            if (ac.isDone()) {
-                ActionChainFactory.delete(ac);
-            }
+            ActionChainFactory.deleteIfDone(ac);
         });
     }
 

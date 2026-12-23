@@ -1065,6 +1065,19 @@ public class TransactionalActionManagerTest {
     }
 
     @Test
+    public void testPackageLatestStateRunsInTransactionWithoutTransactionalUpdateOption() {
+        List<String> states = List.of(SaltParameters.PACKAGES_PKGLATEST);
+        MinionSummary transactionalMinion = transactionalMinion(2L, "transactional");
+
+        Map<LocalCall<?>, List<MinionSummary>> calls = ActionManager.prepareSaltCalls(applyStatesCalls(
+                states, false, Optional.empty(), false, List.of(transactionalMinion)));
+
+        assertEquals("transactional_update.apply", callForMinion(calls, transactionalMinion).getPayload().get("fun"));
+        assertEquals(states, statesForMinion(calls, transactionalMinion));
+        assertFalse(TransactionalActionManager.hasPostTransactionalState(applyStatesAction(states, false)));
+    }
+
+    @Test
     public void testApplyStatesActionDefersHardwareProfileUpdateToLivePhase() {
         List<String> states = List.of(
                 ApplyStatesEventMessage.HARDWARE_PROFILE_UPDATE, SaltParameters.PACKAGES_PKGINSTALL);

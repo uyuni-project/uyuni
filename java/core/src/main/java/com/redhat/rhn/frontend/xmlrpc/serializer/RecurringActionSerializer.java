@@ -20,6 +20,7 @@ package com.redhat.rhn.frontend.xmlrpc.serializer;
 import com.redhat.rhn.domain.recurringactions.RecurringAction;
 import com.redhat.rhn.domain.recurringactions.state.RecurringStateConfig;
 import com.redhat.rhn.domain.recurringactions.type.RecurringActionType;
+import com.redhat.rhn.domain.recurringactions.type.RecurringChainTemplate;
 import com.redhat.rhn.domain.recurringactions.type.RecurringContentLifecycleType;
 import com.redhat.rhn.domain.recurringactions.type.RecurringHighstate;
 import com.redhat.rhn.domain.recurringactions.type.RecurringPlaybook;
@@ -56,6 +57,8 @@ import java.util.stream.Collectors;
  *   #prop("int", "environment_id")
  *   #prop("string", "environment_label")
  *   #prop("string", "environment_name")
+ *   #prop("int", "template_id")
+ *   #prop("string", "template_label")
  *   #prop("boolean", "active")
  * #struct_end()
  */
@@ -96,6 +99,10 @@ public class RecurringActionSerializer extends ApiResponseSerializer<RecurringAc
             builder.add("inventory_path", ((RecurringPlaybook) src.getRecurringActionType()).getInventoryPath());
             builder.add("playbook_path", ((RecurringPlaybook) src.getRecurringActionType()).getPlaybookPath());
             builder.add("test", ((RecurringPlaybook) src.getRecurringActionType()).isTestMode());
+        }
+        else if (src.getRecurringActionType() instanceof RecurringChainTemplate chainTemplateType) {
+            builder.add("template_id", chainTemplateType.getTemplate().getId());
+            builder.add("template_label", chainTemplateType.getTemplate().getLabel());
         }
         else if (src.getRecurringActionType() instanceof RecurringContentLifecycleType clmType) {
             if (clmType.getProject() != null) {

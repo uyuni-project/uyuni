@@ -226,6 +226,21 @@ INSERT INTO access.accessGroupNamespace
     )
     ON CONFLICT DO NOTHING;
 
+-- Namespace: actionchaintemplate
+-- Permit to all
+INSERT INTO access.accessGroupNamespace
+    SELECT ag.id, ns.id
+    FROM access.accessGroup ag, access.namespace ns
+    WHERE ns.namespace IN (
+        'api.actionchaintemplate.create',
+        'api.actionchaintemplate.delete',
+        'api.actionchaintemplate.get_details',
+        'api.actionchaintemplate.list_templates',
+        'api.actionchaintemplate.run',
+        'api.actionchaintemplate.update'
+    )
+    ON CONFLICT DO NOTHING;
+
 -- Namespace: activationkey
 -- Permit to all
 INSERT INTO access.accessGroupNamespace
@@ -860,6 +875,7 @@ INSERT INTO access.accessGroupNamespace
 -- Namespace: recurring.custom
 -- Namespace: recurring.highstate
 -- Namespace: recurring.playbook
+-- Namespace: recurring.actionchaintemplate
 -- Permit to all
 INSERT INTO access.accessGroupNamespace
     SELECT ag.id, ns.id
@@ -879,7 +895,9 @@ INSERT INTO access.accessGroupNamespace
         'api.recurring.clm.update_build',
         'api.recurring.clm.create_promote',
         'api.recurring.clm.update_promote',
-        'api.recurring.clm.list_by_project'
+        'api.recurring.clm.list_by_project',
+        'api.recurring.actionchaintemplate.create',
+        'api.recurring.actionchaintemplate.update'
     )
     ON CONFLICT DO NOTHING;
 

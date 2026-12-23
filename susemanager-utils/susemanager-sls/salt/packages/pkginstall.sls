@@ -11,12 +11,17 @@ pkg_installed:
 {%- endif %}
     -   pkgs:
 {%- for pkg, arch, version in pillar.get('param_pkgs', []) %}
-    {%- if grains['os_family'] == 'Debian' %}
-        - {{ pkg }}:{{ arch }}: {{ version }}
-    {%- elif grains.get('__suse_reserved_pkg_all_versions_support', False) %}
-        - {{ pkg }}.{{ arch }}: {{ version }}
+    {%- if grains['os_family'] == 'Debian' and arch %}
+        {%- set name = pkg ~ ':' ~ arch %}
+    {%- elif arch and (not version or grains.get('__suse_reserved_pkg_all_versions_support', False)) %}
+        {%- set name = pkg ~ '.' ~ arch %}
     {%- else %}
-        - {{ pkg }}: {{ version }}
+        {%- set name = pkg %}
+    {%- endif %}
+    {%- if version %}
+        - {{ name }}: {{ version }}
+    {%- else %}
+        - {{ name }}
     {%- endif %}
 
 {%- endfor %}

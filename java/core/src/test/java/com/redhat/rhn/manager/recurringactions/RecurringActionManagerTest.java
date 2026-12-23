@@ -18,17 +18,21 @@ package com.redhat.rhn.manager.recurringactions;
 
 import static com.redhat.rhn.domain.recurringactions.RecurringAction.TargetType.GROUP;
 import static com.redhat.rhn.domain.recurringactions.RecurringAction.TargetType.MINION;
+import static com.redhat.rhn.domain.recurringactions.RecurringAction.TargetType.NO_ENTITY;
 import static com.redhat.rhn.domain.recurringactions.RecurringAction.TargetType.ORG;
+import static com.redhat.rhn.domain.recurringactions.type.RecurringActionType.ActionType.CHAIN_TEMPLATE;
 import static com.redhat.rhn.domain.recurringactions.type.RecurringActionType.ActionType.CUSTOMSTATE;
 import static com.redhat.rhn.domain.recurringactions.type.RecurringActionType.ActionType.HIGHSTATE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 import com.redhat.rhn.common.security.PermissionException;
 import com.redhat.rhn.common.validator.ValidatorException;
 import com.redhat.rhn.domain.access.AccessGroupFactory;
+import com.redhat.rhn.domain.action.chaintemplate.ActionChainTemplate;
 import com.redhat.rhn.domain.recurringactions.GroupRecurringAction;
 import com.redhat.rhn.domain.recurringactions.MinionRecurringAction;
 import com.redhat.rhn.domain.recurringactions.OrgRecurringAction;
@@ -36,6 +40,7 @@ import com.redhat.rhn.domain.recurringactions.RecurringAction;
 import com.redhat.rhn.domain.recurringactions.RecurringActionFactory;
 import com.redhat.rhn.domain.recurringactions.state.RecurringStateConfig;
 import com.redhat.rhn.domain.recurringactions.type.RecurringActionType;
+import com.redhat.rhn.domain.recurringactions.type.RecurringChainTemplate;
 import com.redhat.rhn.domain.recurringactions.type.RecurringState;
 import com.redhat.rhn.domain.role.RoleFactory;
 import com.redhat.rhn.domain.server.ManagedServerGroup;
@@ -43,6 +48,8 @@ import com.redhat.rhn.domain.server.MinionServerFactoryTest;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.manager.EntityExistsException;
 import com.redhat.rhn.manager.EntityNotExistsException;
+import com.redhat.rhn.manager.action.chaintemplate.ActionChainTemplateManager;
+import com.redhat.rhn.manager.action.chaintemplate.RebootPayload;
 import com.redhat.rhn.manager.system.ServerGroupManager;
 import com.redhat.rhn.taskomatic.TaskomaticApi;
 import com.redhat.rhn.testing.BaseTestCaseWithUser;
@@ -215,6 +222,65 @@ public class RecurringActionManagerTest extends BaseTestCaseWithUser {
         catch (EntityNotExistsException e) {
             // no-op
         }
+    }
+
+    @Test
+    public void testCreateChainTemplateRecurringActions() throws Exception {
+        CONTEXT.checking(new Expectations() { {
+            allowing(taskomaticMock).scheduleRecurringAction(with(any(RecurringAction.class)), with(any(User.class)));
+        } });
+        ActionChainTemplate template = createTemplate(user);
+        var minion = MinionServerFactoryTest.createTestMinionServer(user);
+        var group = ServerGroupTestUtils.createManaged(user);
+
+        var minionAction = createChainTemplateAction(MINION, minion.getId(), template, "minion-template");
+        var groupAction = createChainTemplateAction(GROUP, group.getId(), template, "group-template");
+        var orgAction = createChainTemplateAction(ORG, user.getOrg().getId(), template, "org-template");
+
+        for (RecurringAction action : List.of(minionAction, groupAction, orgAction)) {
+            RecurringActionManager.saveAndSchedule(action, user);
+            assertEquals(CHAIN_TEMPLATE, action.getActionType());
+        }
+        assertEquals(3, RecurringActionFactory.listActionsForChainTemplate(template).size());
+    }
+
+    @Test
+    public void testChainTemplateIsRequired() {
+        var action = RecurringActionManager.createRecurringAction(ORG, CHAIN_TEMPLATE, user.getOrg().getId(), user);
+        action.setCronExpr(CRON_EXPR);
+        action.setName("no-template");
+
+        assertThrows(ValidatorException.class, () -> RecurringActionManager.saveAndSchedule(action, user));
+    }
+
+    @Test
+    public void testChainTemplateOfAnotherOrgIsRefused() {
+        anotherUser.addPermanentRole(RoleFactory.ORG_ADMIN);
+        ActionChainTemplate foreignTemplate = createTemplate(anotherUser);
+
+        var action = createChainTemplateAction(ORG, user.getOrg().getId(), foreignTemplate, "foreign-template");
+
+        assertThrows(ValidatorException.class, () -> RecurringActionManager.saveAndSchedule(action, user));
+    }
+
+    @Test
+    public void testChainTemplateNeedsAnEntity() {
+        assertThrows(UnsupportedOperationException.class,
+                () -> RecurringActionManager.createRecurringAction(NO_ENTITY, CHAIN_TEMPLATE, 1L, user));
+    }
+
+    private static ActionChainTemplate createTemplate(User owner) {
+        return new ActionChainTemplateManager().create(owner, "template of " + owner.getLogin(),
+                List.of(new RebootPayload()));
+    }
+
+    private RecurringAction createChainTemplateAction(RecurringAction.TargetType targetType, long entityId,
+                                                      ActionChainTemplate template, String name) {
+        var action = RecurringActionManager.createRecurringAction(targetType, CHAIN_TEMPLATE, entityId, user);
+        ((RecurringChainTemplate) action.getRecurringActionType()).setTemplate(template);
+        action.setCronExpr(CRON_EXPR);
+        action.setName(name);
+        return action;
     }
 
     @Test

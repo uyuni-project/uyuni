@@ -1316,13 +1316,12 @@ SELECT  COUNT(pn.id) AS COUNT
 <mode name="packages_associated_with_action">
   <query params="aid">
 select * from (
-SELECT  DISTINCT PN.id || '|' || PE.id AS ID, PN.name || '-' || evr_t_as_vre_simple(PE.evr) AS NVRE
-  FROM  rhnPackageName PN,
-        rhnPackageEVR PE,
-        rhnActionPackage AP
+SELECT  DISTINCT PN.id || '|' || COALESCE(CAST(PE.id AS VARCHAR), '') AS ID,
+        PN.name || CASE WHEN PE.id IS NULL THEN '' ELSE '-' || evr_t_as_vre_simple(PE.evr) END AS NVRE
+  FROM  rhnActionPackage AP
+        JOIN rhnPackageName PN ON PN.id = AP.name_id
+        LEFT JOIN rhnPackageEVR PE ON PE.id = AP.evr_id
  WHERE  AP.action_id = :aid
-   AND  PN.id = AP.name_id
-   AND  PE.id = AP.evr_id
 ) X
 ORDER BY  UPPER(X.NVRE)
   </query>
