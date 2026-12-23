@@ -159,7 +159,8 @@ with one worktree per branch.
 
 ### Network
 
-By default the agents reach only the domains of `allowlist` and their
+By default the agents reach only the domains of `allowlist.d/uyuni` and of the
+[Feature](../features/agent-sandbox/README.md), and their
 subdomains: the registries, GitHub, the VS Code marketplace and SonarQube
 Cloud. The AI provider is not among them: add its domains with
 `SANDBOX_ALLOW_DOMAINS` ([AI providers](#ai-providers)). Other names do not
@@ -207,7 +208,7 @@ once with `SANDBOX_ALLOW_INTERNET=true`. The packages stay in the
 
 | Symptom | What to do |
 | --- | --- |
-| `FAIL: Secrets in /home/dev` | the command in the line shows the files; remove the secret, or add a false positive to `trufflehog-exclude` on the host and rebuild |
+| `FAIL: Secrets in /home/dev` | the command in the line shows the files; remove the secret, or add a false positive to `features/agent-sandbox/trufflehog-exclude` on the host and rebuild |
 | `FAIL: ...` from `access.sh`, with the container running | the sandbox is not safe, and `first-start.sh` did not run: stop the container, fix what the line says and rebuild; do not use the agents in it |
 | The container stops at the start | `docker logs <container>` says "The firewall could not be set up" and why, often a wrong `SANDBOX_*` value; the container stops so that nothing runs without the firewall |
 | `Could not resolve host` | the domain is not in the allowlist: add it to `SANDBOX_ALLOW_DOMAINS` and rebuild the container ([Network](#network)) |
@@ -435,12 +436,9 @@ Set these in the environment of the host before the container is created
 | File | Purpose |
 | --- | --- |
 | `Containerfile` | stages `toolchain`, `sandbox` (this devcontainer) and `server` (`../server`) |
-| `prepare-host.sh` | runs on the host before the start: the credentials and inputs directories, the read-only git mounts, the check that no worktree is inside the checkout |
-| `sandbox-start` | the command of the container, run as root: the firewall, dnsmasq, and the removal of the SSH agent sockets of VS Code |
-| `init-firewall.sh` | the firewall and the dnsmasq configuration |
-| `access.sh` | the checks at start |
-| `allowlist` | the domains the agents reach by default |
-| `settings/` | the managed settings of Claude Code, opencode and Codex, and `secret-paths`, the files the agents must not read |
-| `trufflehog-exclude` | the paths the secret scan skips |
-| `SANDBOX.md` | the rules of the sandbox, in the instructions of the agents |
+| `devcontainer.json` | the Feature `../features/agent-sandbox` with its options, and what is Uyuni-specific: the toolchain, the Java tests database port, the Maven cache |
+| `allowlist.d/uyuni` | the domains the Uyuni work needs, on top of those of the Feature |
+| `instructions.d/uyuni.md` | the Uyuni rules, added to the instructions of the agents |
 | `first-start.sh`, `initialize.sh` | prepare the Maven and npm dependencies once per container |
+
+The firewall, the preparation of the host (`prepare-host.sh`), the access checks (`access.sh`), the agents, their managed settings and the generic rules (`SANDBOX.md`) are in the Feature: see its [README](../features/agent-sandbox/README.md).
