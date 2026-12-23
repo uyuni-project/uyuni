@@ -28,8 +28,10 @@ SPDX-License-Identifier: GPL-2.0-only
     </p>
   </div>
 
+<%@ include file="/WEB-INF/pages/common/fragments/configuration/files/unsaved_changes_banner.jspf"%>
+
   <div class="createfragment">
-    <html:form styleClass="form-horizontal" action="/systems/details/configuration/addfiles/CreateFile.do?sid=${system.id}">
+    <html:form styleClass="form-horizontal js-config-unsaved-form" action="/systems/details/configuration/addfiles/CreateFile.do?sid=${system.id}">
       <rhn:csrf />
       <rhn:submitted />
       <%@ include file="/WEB-INF/pages/common/fragments/configuration/channel/create.jspf" %>
