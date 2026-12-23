@@ -1,2 +1,2 @@
-- Warn when `spacewalk-service` is started, stopped or restarted
+- Warn when `spacewalk-service` is started, stopped, restarted or reloaded
   from inside the container, and point to `mgradm` instead
