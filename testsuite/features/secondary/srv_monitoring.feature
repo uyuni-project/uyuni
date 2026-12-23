@@ -37,6 +37,7 @@ Feature: Disable and re-enable monitoring of the server
 
   Scenario: Restart spacewalk services to apply the initial monitoring configuration
     When I restart the spacewalk service
+    And I wait until the server on server is ready
 
   Scenario: Disable monitoring from the UI
     When I follow the left menu "Admin > Manager Configuration > Monitoring"
@@ -53,6 +54,7 @@ Feature: Disable and re-enable monitoring of the server
 
   Scenario: Restart spacewalk services to apply config changes after disabling monitoring
     When I restart the spacewalk service
+    And I wait until the server on server is ready
 
   Scenario: Check that monitoring is disabled
     Given I am authorized for the "Admin" section
@@ -89,6 +91,7 @@ Feature: Disable and re-enable monitoring of the server
 
   Scenario: Restart spacewalk services to apply config changes after enabling monitoring
     When I restart the spacewalk service
+    And I wait until the server on server is ready
 
   Scenario: Check that monitoring is enabled
     Given I am authorized for the "Admin" section
