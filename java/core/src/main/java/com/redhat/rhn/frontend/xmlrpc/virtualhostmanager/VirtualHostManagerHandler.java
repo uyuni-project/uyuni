@@ -17,16 +17,20 @@
 
 package com.redhat.rhn.frontend.xmlrpc.virtualhostmanager;
 
+import com.redhat.rhn.common.security.PermissionException;
 import com.redhat.rhn.domain.server.virtualhostmanager.VirtualHostManager;
 import com.redhat.rhn.domain.server.virtualhostmanager.VirtualHostManagerFactory;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.frontend.xmlrpc.BaseHandler;
 import com.redhat.rhn.frontend.xmlrpc.InvalidParameterException;
 import com.redhat.rhn.frontend.xmlrpc.NoSuchGathererModuleException;
+import com.redhat.rhn.frontend.xmlrpc.PermissionCheckFailureException;
+import com.redhat.rhn.manager.EntityNotExistsException;
 
 import com.suse.manager.api.ReadOnly;
 import com.suse.manager.gatherer.GathererRunner;
 import com.suse.manager.model.gatherer.GathererModule;
+import com.suse.manager.virtualhostmanager.VirtualHostManagerManager;
 
 import org.apache.commons.lang3.StringUtils;
 
@@ -39,6 +43,8 @@ import java.util.Map;
  * @apidoc.doc Provides the namespace for the Virtual Host Manager methods.
  */
 public class VirtualHostManagerHandler extends BaseHandler {
+
+    private final VirtualHostManagerManager virtualHostManagerManager = new VirtualHostManagerManager();
 
     /**
      * Lists Virtual Host Managers visible to a user
@@ -145,8 +151,15 @@ public class VirtualHostManagerHandler extends BaseHandler {
      */
     @ReadOnly
     public VirtualHostManager getDetail(User loggedInUser, String label) {
-        ensureOrgAdmin(loggedInUser);
-        return VirtualHostManagerFactory.getInstance().lookupByLabel(label);
+        try {
+            return virtualHostManagerManager.lookupByLabel(loggedInUser, label);
+        }
+        catch (PermissionException e) {
+            throw new PermissionCheckFailureException(e.getMessage());
+        }
+        catch (EntityNotExistsException e) {
+            throw new InvalidParameterException("Virtual Host Manager with label '" + label + "' doesn't exist.");
+        }
     }
 
     /**
