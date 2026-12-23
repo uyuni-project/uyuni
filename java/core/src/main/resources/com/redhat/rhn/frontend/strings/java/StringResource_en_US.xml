@@ -7866,6 +7866,18 @@ Follow this url to see the full list of inactive systems:
       <trans-unit id="outdatedPackages" xml:space="preserve">
         <source>Outdated Packages</source>
       </trans-unit>
+      <trans-unit id="exportcolumn.cveName" xml:space="preserve">
+        <source>CVE</source>
+      </trans-unit>
+      <trans-unit id="exportcolumn.severity" xml:space="preserve">
+        <source>Severity</source>
+      </trans-unit>
+      <trans-unit id="exportcolumn.status" xml:space="preserve">
+        <source>Status</source>
+      </trans-unit>
+      <trans-unit id="exportcolumn.patches" xml:space="preserve">
+        <source>Patches</source>
+      </trans-unit>
       <trans-unit id="lastCheckin" xml:space="preserve">
         <source>Last Checkin</source>
       </trans-unit>
