@@ -1237,7 +1237,6 @@ class TestSCConfigChannel:
         """
         logger = MagicMock()
         mprint = MagicMock()
-        shell.check_api_version = MagicMock(return_value=False)
         shell.configfile_getinfo = MagicMock(
             return_value={"selinux_ctx": None, "revision": "3", "contents": None}
         )
@@ -1282,7 +1281,7 @@ class TestSCConfigChannel:
                         "cfg_channel",
                         "/tmp/cfgch",
                         False,
-                        {"contents": None},
+                        {"selinux_ctx": None, "revision": "3", "contents": None},
                     ),
                     {},
                 )
@@ -1299,7 +1298,6 @@ class TestSCConfigChannel:
         """
         logger = MagicMock()
         mprint = MagicMock()
-        shell.check_api_version = MagicMock(return_value=False)
         shell.configfile_getinfo = MagicMock(
             return_value={"selinux_ctx": None, "revision": "3", "contents": None}
         )
