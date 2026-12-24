@@ -85,6 +85,7 @@ class SpacewalkShell(Cmd):
         "user",
         "utils",
         "scap",
+        "contentlifecycle",
     ]
 
     # a SyntaxError is thrown if we don't wrap this in an 'exec'
