@@ -33,12 +33,14 @@ import com.redhat.rhn.domain.channel.ChannelFactoryTest;
 import com.redhat.rhn.domain.server.MinionServer;
 import com.redhat.rhn.domain.server.MinionServerFactory;
 import com.redhat.rhn.domain.server.MinionServerFactoryTest;
+import com.redhat.rhn.domain.server.MinionSummary;
 import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.testing.JMockBaseTestCaseWithUser;
 import com.redhat.rhn.testing.TestUtils;
 
 import com.suse.cloud.TestCloudPaygManagerBuilder;
 import com.suse.manager.webui.services.SaltServerActionService;
+import com.suse.manager.webui.services.TestSaltApi;
 
 import org.jmock.Expectations;
 import org.jmock.imposters.ByteBuddyClassImposteriser;
@@ -50,7 +52,9 @@ import org.quartz.JobExecutionContext;
 
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
@@ -125,6 +129,44 @@ public class SubscribeChannelsActionTest extends JMockBaseTestCaseWithUser {
 
         assertNull(server2.getBaseChannel());
         assertTrue(server2.getChannels().isEmpty());
+    }
+
+    @Test
+    public void testReportDroppedChildChannels() throws Exception {
+        Channel oldBase = ChannelFactoryTest.createBaseChannel(user);
+        Channel custom = ChannelFactoryTest.createTestChannel(user.getOrg());
+        custom.setParentChannel(oldBase);
+        custom = TestUtils.saveAndFlush(custom);
+        Channel newBase = ChannelFactoryTest.createBaseChannel(user);
+
+        MinionServer server = MinionServerFactoryTest.createTestMinionServer(user);
+        server.addChannel(oldBase);
+        server.addChannel(custom);
+
+        SubscribeChannelsAction action = (SubscribeChannelsAction) ActionFactoryTest
+                .createAction(user, ActionTypeEnum.TYPE_SUBSCRIBE_CHANNELS);
+        ServerAction serverAction = createChildServerAction(action, server, ServerAction::setStatusQueued);
+        SubscribeChannelsActionDetails details = new SubscribeChannelsActionDetails();
+        details.setBaseChannel(newBase);
+        action.setDetails(details);
+        details.setParentAction(action);
+        TestUtils.persist(details);
+        TestUtils.flushSession();
+
+        action.setSaltApi(new TestSaltApi());
+        action.getSaltCalls(List.of(new MinionSummary(server)));
+
+        String message = "Child channels without an equivalent under the new base channel were unsubscribed: " +
+                custom.getLabel();
+        serverAction.setStatusCompleted();
+        action.handleUpdateServerAction(serverAction, null, null);
+        // Salt can return the same job twice
+        action.handleUpdateServerAction(serverAction, null, null);
+        assertEquals("Successfully applied state: channels\n" + message, serverAction.getResultMsg());
+
+        TestUtils.flushAndClearSession();
+        MinionServer reloaded = MinionServerFactory.lookupById(server.getId()).orElseThrow();
+        assertEquals(Set.of(newBase), reloaded.getChannels());
     }
 
     private ServerAction createChildServerAction(Action action, Server server, Consumer<ServerAction> statusSetter) {
