@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: Spacewalk\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-14 12:33+0100\n"
-"PO-Revision-Date: 2026-12-24 16:14+0000\n"
+"PO-Revision-Date: 2026-12-24 19:14+0000\n"
 "Last-Translator: Pasi Rikama <bhasic@gmail.com>\n"
 "Language-Team: Finnish <https://l10n.opensuse.org/projects/uyuni/backend/fi/>\n"
 "Language: fi\n"
@@ -65,7 +65,7 @@ msgid ""
 msgstr ""
 "\n"
 "                   %s-tili on poistettu käytöstä tällä palvelimella.\n"
-"                   Apua saadaksesi ota yhteyttä Org-ylläpitäjääsi."
+"                   Ota yhteyttä Org-ylläpitäjääsi saadaksesi apua."
 
 #: ../server/handlers/xmlrpc/proxy.py:71
 #, python-format
@@ -109,7 +109,7 @@ msgid ""
 msgstr ""
 "\n"
 "               %s-tili on poistettu käytöstä tällä palvelimella.\n"
-"               Apua saadaksesi ota yhteyttä Org-ylläpitäjääsi."
+"               Ota yhteyttä Org-ylläpitäjääsi saadaksesi apua."
 
 #: ../server/rhnChannel.py:2169
 #, python-format
@@ -141,7 +141,7 @@ msgstr ""
 "\n"
 "Virheellinen arkkitehtuurin ja käyttöjärjestelmäjulkaisun yhdistelmä (%s, %s).\n"
 "Järjestelmä on rekisteröity mutta ei saa päivityksiä, koska peruskanavaa\n"
-"ei voitu tilata. Saadaksesi apua ota yhteyttä verkkoalueen ylläpitoon.\n"
+"ei voitu tilata. Ota yhteyttä organisaatiosi ylläpitäjään saadaksesi apua.\n"
 
 #: ../server/rhnChannel.py:2468
 #, python-format
@@ -474,15 +474,19 @@ msgid ""
 "    please delete it first via the web UI or API and then register it using the traditional tools.\n"
 "    "
 msgstr ""
+"\n"
+"    Tämä järjestelmä on jo rekisteröity Salt Minioniksi. Jos haluat rekisteröidä sen perinteiseksi asiakaslaitteeksi,\n"
+"    poista se ensin verkkokäyttöliittymän tai API:n kautta ja rekisteröi se sitten perinteisillä työkaluilla.\n"
+"    "
 
 #. For the uploading tools
 #: ../common/rhnException.py:146
 msgid "Invalid information uploaded to the server"
-msgstr ""
+msgstr "Palvelimelle ladattiin virheellisiä tietoja"
 
 #: ../common/rhnException.py:147
 msgid "Error uploading network interfaces configuration."
-msgstr ""
+msgstr "Virhe verkkoliitäntöjen määritysten lataamisessa."
 
 #: ../common/rhnException.py:149
 msgid ""
@@ -492,13 +496,13 @@ msgid ""
 "     does not already exists on the server\n"
 "     "
 msgstr ""
+"\n"
+"     Paketin lataaminen epäonnistui yksilöllisyysrajoitteen rikkomisen vuoksi. \n"
+"     Varmista, ettei paketissa ole päällekkäisiä riippuvuuksia tai\n"
+"     ettei paketti ole jo olemassa palvelimella.\n"
+"     "
 
 #: ../common/rhnException.py:156
-#, fuzzy
-#| msgid ""
-#| "\n"
-#| "               %s Account has been deactivated on this server.\n"
-#| "               Please contact your Org administrator for more help."
 msgid ""
 "\n"
 "     The --force mgrpush option is disabled on this server.\n"
@@ -506,8 +510,9 @@ msgid ""
 "     "
 msgstr ""
 "\n"
-"               Tili %s on passivoitu tässä palvelimessa.\n"
-"               Tarvitessasi lisätietoa ota yhteyttä verkkoalueen ylläpitoon."
+"     --force mgrpush -vaihtoehto on poistettu käytöstä tällä palvelimella.\n"
+"     Ota yhteyttä SUSE Multi-Linux Manager -ylläpitäjääsi saadaksesi apua.\n"
+"     "
 
 #: ../common/rhnException.py:163
 msgid ""
@@ -516,18 +521,22 @@ msgid ""
 "     Please retry with a valid key.\n"
 "     "
 msgstr ""
+"\n"
+"     Määritettyä aktivointitunnistetta ei löytynyt palvelimelta. \n"
+"     Yritä uudelleen kelvollisella avaimella.\n"
+"     "
 
 #: ../common/rhnException.py:168
 msgid "Too many systems registered using this registration token"
-msgstr ""
+msgstr "Tällä rekisteröintitunnisteella on rekisteröity liian monta järjestelmää"
 
 #: ../common/rhnException.py:169
 msgid "Token contains invalid, obsoleted or insufficient settings"
-msgstr ""
+msgstr "Tunniste sisältää virheellisiä, vanhentuneita tai riittämättömiä asetuksia"
 
 #: ../common/rhnException.py:170
 msgid "Conflicting activation tokens"
-msgstr ""
+msgstr "Ristiriitaisia aktivointitunnisteita"
 
 #: ../common/rhnException.py:173
 msgid ""
@@ -535,6 +544,9 @@ msgid ""
 "     No matching base channel found for your system.\n"
 "     "
 msgstr ""
+"\n"
+"     Järjestelmällesi ei löytynyt vastaavaa pohjakanavaa.\n"
+"     "
 
 #: ../common/rhnException.py:178
 msgid ""
@@ -544,83 +556,88 @@ msgid ""
 "     administrators for further details.\n"
 "     "
 msgstr ""
+"\n"
+"     Sinulla ei ole tilausoikeutta kyseiseen kanavaan.\n"
+"     Pyydä lisätietoja organisaatiosi kanavan tai organisaation\n"
+"     ylläpitäjiltä.\n"
+"     "
 
 #: ../common/rhnException.py:184
 msgid "You can not unsubscribe from base channel."
-msgstr ""
+msgstr "Pohjakanavan tilausta ei voi peruuttaa."
 
 #: ../common/rhnException.py:185
 msgid "SUSE Multi-Linux Manager or Proxy channel can not be subscribed."
-msgstr ""
+msgstr "SUSE Multi-Linux Manager- tai Proxy-kanavaa ei voi tilata."
 
 #. 80-90: server group errors
 #: ../common/rhnException.py:187
 msgid "There was an error while trying to join the system to its groups"
-msgstr ""
+msgstr "Järjestelmän liittämisessä sen ryhmiin tapahtui virhe"
 
 #. 90-100: entitlement errors
 #: ../common/rhnException.py:189
 msgid "Unable to entitle system"
-msgstr ""
+msgstr "Järjestelmälle ei voida myöntää käyttöoikeutta"
 
 #. 100-109: e-mail and uuid related faults
 #: ../common/rhnException.py:191
 msgid "Maximum e-mail length violation."
-msgstr ""
+msgstr "Sähköpostin enimmäispituuden ylitys."
 
 #: ../common/rhnException.py:192
 msgid "This system has been previously registered."
-msgstr ""
+msgstr "Tämä järjestelmä on rekisteröity aiemmin."
 
 #: ../common/rhnException.py:193
 msgid "Invalid username"
-msgstr ""
+msgstr "Virheellinen käyttäjätunnus"
 
 #. 140-159 applet errors
 #: ../common/rhnException.py:195
 msgid "Unable to look up server"
-msgstr ""
+msgstr "Palvelinta ei voida etsiä"
 
 #. 160-179: OSAD errors
 #: ../common/rhnException.py:197
 msgid "Required argument is missing"
-msgstr ""
+msgstr "Vaadittu argumentti puuttuu"
 
 #. 600-699: RHEL5+ EN errors
 #: ../common/rhnException.py:199
 msgid "No entitlement information tied to hardware"
-msgstr ""
+msgstr "Laitteistoon sidottuja käyttöoikeustietoja ei ole"
 
 #: ../common/rhnException.py:200
 msgid "Installation number is not entitling"
-msgstr ""
+msgstr "Asennusnumero ei oikeuta"
 
 #. 700-799: Additional user input verification errors.
 #: ../common/rhnException.py:202
 msgid "Maximum username length violation"
-msgstr ""
+msgstr "Käyttäjänimen enimmäispituuden ylitys"
 
 #: ../common/rhnException.py:203
 msgid "Maximum password length violation"
-msgstr ""
+msgstr "Salasanan enimmäispituuden ylitys"
 
 #: ../common/rhnException.py:204
 msgid "This user has read only API access. Action denied."
-msgstr ""
+msgstr "Tällä käyttäjällä on vain luku -oikeus APIin. Toiminto evätty."
 
 #: ../common/rhnException.py:205
 msgid "System Name cannot be less than 1 character"
-msgstr ""
+msgstr "Järjestelmän nimi ei voi olla lyhyempi kuin 1 merkki"
 
 #. 1000-1999: Proxy specific errors:
 #. issued by a Proxy to the client
 #: ../common/rhnException.py:208
 msgid "SUSE Multi-Linux Manager Proxy error."
-msgstr ""
+msgstr "SUSE Multi-Linux Manager Proxy -virhe."
 
 #: ../common/rhnException.py:209
 msgid "SUSE Multi-Linux Manager Proxy unable to login."
-msgstr ""
+msgstr "SUSE Multi-Linux Manager Proxy ei voi kirjautua sisään."
 
 #: ../common/rhnException.py:212
 msgid ""
