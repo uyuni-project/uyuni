@@ -99,7 +99,7 @@ type Props = Record<never, never>;
 
 type State = {
   keys: any[];
-  isOrgAdmin: boolean;
+  editable: boolean;
   loading: boolean;
 };
 
@@ -110,7 +110,7 @@ class KeyManagement extends Component<Props, State> {
     super(props);
     this.state = {
       keys: [],
-      isOrgAdmin: false,
+      editable: false,
       loading: true,
     };
   }
@@ -136,7 +136,7 @@ class KeyManagement extends Component<Props, State> {
 
       this.setState({
         keys: data["minions"],
-        isOrgAdmin: data["isOrgAdmin"],
+        editable: data["editable"],
         loading: false,
       });
     });
@@ -217,7 +217,7 @@ class KeyManagement extends Component<Props, State> {
               columnClass="text-right"
               headerClass="text-right"
               header={t("Actions")}
-              cell={(row) => actionsFor(row.id, row.state, this.reloadKeys, this.state.isOrgAdmin)}
+              cell={(row) => actionsFor(row.id, row.state, this.reloadKeys, this.state.editable)}
             />
           </Table>
         </TopPanel>

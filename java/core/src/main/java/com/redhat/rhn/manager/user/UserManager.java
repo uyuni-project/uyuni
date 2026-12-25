@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 SUSE LLC
  * Copyright (c) 2009--2014 Red Hat, Inc.
  *
  * This software is licensed to you under the GNU General Public License,
@@ -190,7 +191,7 @@ public class UserManager extends BaseManager {
      * @param mode the access mode (view/modify)
      * @return {@code true} if the user is permitted access to the specified namespace
      */
-    private static boolean verifyRoleBasedAccess(User user, String namespace, Namespace.AccessMode mode) {
+    public static boolean verifyRoleBasedAccess(User user, String namespace, Namespace.AccessMode mode) {
         if (user == null) {
             return false;
         }

@@ -27,6 +27,7 @@ import static spark.Spark.post;
 import com.redhat.rhn.common.db.datasource.DataResult;
 import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.common.localization.LocalizationService;
+import com.redhat.rhn.domain.access.Namespace;
 import com.redhat.rhn.domain.action.Action;
 import com.redhat.rhn.domain.action.ActionChain;
 import com.redhat.rhn.domain.action.ActionTypeEnum;
@@ -35,7 +36,6 @@ import com.redhat.rhn.domain.action.dup.DistUpgradeAction;
 import com.redhat.rhn.domain.action.rhnpackage.PackageAction;
 import com.redhat.rhn.domain.action.supportdata.UploadGeoType;
 import com.redhat.rhn.domain.product.SUSEProductSet;
-import com.redhat.rhn.domain.role.RoleFactory;
 import com.redhat.rhn.domain.server.MinionServer;
 import com.redhat.rhn.domain.server.MinionServerFactory;
 import com.redhat.rhn.domain.server.Server;
@@ -45,7 +45,6 @@ import com.redhat.rhn.frontend.action.SetLabels;
 import com.redhat.rhn.frontend.dto.PackageListItem;
 import com.redhat.rhn.frontend.listview.PageControl;
 import com.redhat.rhn.frontend.struts.SessionSetHelper;
-import com.redhat.rhn.frontend.xmlrpc.PermissionCheckFailureException;
 import com.redhat.rhn.manager.action.ActionChainManager;
 import com.redhat.rhn.manager.action.ActionManager;
 import com.redhat.rhn.manager.distupgrade.DistUpgradeManager;
@@ -53,6 +52,7 @@ import com.redhat.rhn.manager.distupgrade.DistUpgradePaygException;
 import com.redhat.rhn.manager.distupgrade.NoInstalledProductException;
 import com.redhat.rhn.manager.rhnpackage.PackageManager;
 import com.redhat.rhn.manager.system.SystemManager;
+import com.redhat.rhn.manager.user.UserManager;
 import com.redhat.rhn.taskomatic.TaskomaticApi;
 import com.redhat.rhn.taskomatic.TaskomaticApiException;
 
@@ -200,9 +200,9 @@ public class MinionsAPI {
 
     private void initKeysRoutes() {
         get("/manager/api/systems/keys", withUser(this::listKeys));
-        post("/manager/api/systems/keys/:target/accept", withOrgAdmin(this::accept));
-        post("/manager/api/systems/keys/:target/reject", withOrgAdmin(this::reject));
-        post("/manager/api/systems/keys/:target/delete", withOrgAdmin(this::delete));
+        post("/manager/api/systems/keys/:target/accept", withUser(this::accept));
+        post("/manager/api/systems/keys/:target/reject", withUser(this::reject));
+        post("/manager/api/systems/keys/:target/delete", withUser(this::delete));
     }
 
     private void initProxyRoutes() {
@@ -257,30 +257,29 @@ public class MinionsAPI {
     public String listKeys(Request request, Response response, User user) {
         Key.Fingerprints fingerprints = saltApi.getFingerprints();
 
-        boolean isOrgAdmin = user.hasRole(RoleFactory.ORG_ADMIN);
+        boolean editable = UserManager.verifyRoleBasedAccess(user, "salt.keys", Namespace.AccessMode.W);
 
         Set<String> minionIds = Stream.of(
                 fingerprints.getMinions(),
                 fingerprints.getDeniedMinions(),
                 fingerprints.getRejectedMinions(),
                 fingerprints.getUnacceptedMinions()
-        ).flatMap(s -> s.keySet()
-         .stream())
-         .collect(Collectors.toSet());
+            )
+            .flatMap(s -> s.keySet().stream())
+            .collect(Collectors.toSet());
 
-        Map<String, Long> serverIdMapping = MinionServerFactory
-                .lookupByMinionIds(minionIds)
-                .stream().collect(Collectors.toMap(
-                        MinionServer::getMinionId, MinionServer::getId));
+        Map<String, Long> serverIdMapping = MinionServerFactory.lookupByMinionIds(minionIds)
+            .stream()
+            .collect(Collectors.toMap(MinionServer::getMinionId, MinionServer::getId));
 
         Map<String, Long> visibleToUser = MinionServerFactory.lookupVisibleToUser(user)
-                .collect(Collectors.toMap(MinionServer::getMinionId, MinionServer::getId));
+            .collect(Collectors.toMap(MinionServer::getMinionId, MinionServer::getId));
 
         Predicate<String> isVisible = (minionId) ->
             visibleToUser.containsKey(minionId) || !serverIdMapping.containsKey(minionId);
 
         var minions = SaltMinionJson.fromFingerprints(fingerprints, visibleToUser, isVisible);
-        return json(response, new ListKeysJson(isOrgAdmin, minions), new TypeToken<>() { });
+        return json(response, new ListKeysJson(editable, minions), new TypeToken<>() { });
     }
 
     /**
@@ -312,11 +311,6 @@ public class MinionsAPI {
      */
     public String delete(Request request, Response response, User user) {
         String target = request.params("target");
-
-        // Is org admin checked somewhere else ?
-        if (!user.hasRole(RoleFactory.ORG_ADMIN)) {
-            throw new PermissionCheckFailureException(RoleFactory.ORG_ADMIN);
-        }
         return json(response, saltKeyUtils.deleteSaltKey(user, target));
     }
 
