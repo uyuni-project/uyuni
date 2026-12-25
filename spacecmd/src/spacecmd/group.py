@@ -392,6 +392,9 @@ def do_group_restore(self, args):
 
     # pylint: disable-next=consider-using-dict-items
     for groupname in files:
+        if groupname not in groups and "ALL" not in groups:
+            continue
+
         backup = json_read_from_file(files[groupname])
         if backup is None:
             # assume old backup, not in json format. Read complete file as string
