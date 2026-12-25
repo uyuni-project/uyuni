@@ -1740,6 +1740,7 @@ public class CVEAuditManagerTest extends BaseTestCase {
         serverChannels.add(baseChannelClone);
         serverChannels.add(channelClone);
         Server server = createTestServer(user, serverChannels);
+        server.setRunningKernel("3.12.62-60.64.8-default");
         createTestInstalledPackage(kernelDefault, server);
         createTestInstalledPackage(livepatchDefault, server);
 

@@ -33,6 +33,7 @@ import com.redhat.rhn.domain.product.CachingSUSEProductFactory;
 import com.redhat.rhn.domain.product.SUSEProduct;
 import com.redhat.rhn.domain.product.SUSEProductFactory;
 import com.redhat.rhn.domain.rhnpackage.PackageEvr;
+import com.redhat.rhn.domain.server.MinionServer;
 import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.domain.server.ServerFactory;
 import com.redhat.rhn.domain.user.User;
@@ -44,6 +45,7 @@ import com.redhat.rhn.manager.distupgrade.DistUpgradeManager;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -88,6 +90,10 @@ public class CVEAuditManager {
     public static final int SUCCESSOR_PRODUCT_RANK_BOUNDARY = 50_000;
     /** Magic number signalling a patch present in a product predecessor channel */
     private static final int PREDECESSOR_PRODUCT_RANK_BOUNDARY = 100_000;
+    static final String LIVE_PATCH_PACKAGE_PREFIX = "kernel-livepatch-";
+    private static final Pattern ACTIVE_LIVE_PATCH = Pattern.compile("livepatch_(\\d+)");
+    private static final Pattern LIVE_PATCH_KERNEL_FLAVOR = Pattern.compile(
+            "^(?:kgraft-patch|kernel-livepatch)-.*-([^-]*)$");
 
     /**
      * Not to be instantiated.
@@ -860,7 +866,9 @@ public class CVEAuditManager {
 
         Stream<CVEPatchStatus> results = listSystemsByPatchStatus(user, cveIdentifier);
 
-        return listSystemsByPatchStatus(results, patchStatuses)
+        Map<Long, Server> servers = user.getServers().stream()
+                .collect(Collectors.toMap(Server::getId, Function.identity()));
+        return listSystemsByPatchStatus(results, patchStatuses, servers)
                 .stream()
                 .map(system -> new CVEAuditServer(
                         system.getId(),
@@ -890,7 +898,7 @@ public class CVEAuditManager {
 
         Stream<CVEPatchStatus> results = listImagesByPatchStatus(user, cveIdentifier);
 
-        return listSystemsByPatchStatus(results, patchStatuses)
+        return listSystemsByPatchStatus(results, patchStatuses, Collections.emptyMap())
                 .stream()
                 .map(system -> new CVEAuditImage(
                         system.getId(),
@@ -920,10 +928,11 @@ public class CVEAuditManager {
      *
      * @param results raw patchstatus query
      * @param patchStatuses the patch statuses
+     * @param servers server profiles, empty when auditing images
      * @return list of system records with patch status
      */
     private static List<CVEAuditSystemBuilder> listSystemsByPatchStatus(Stream<CVEPatchStatus> results,
-            Set<PatchStatus> patchStatuses) {
+            Set<PatchStatus> patchStatuses, Map<Long, Server> servers) {
 
         List<CVEAuditSystemBuilder> ret = new LinkedList<>();
 
@@ -933,7 +942,8 @@ public class CVEAuditManager {
 
         // Loop for each system, calculating the patch status individually
         for (Map.Entry<Long, List<CVEPatchStatus>> systemResultMap : resultsBySystem.entrySet()) {
-            CVEAuditSystemBuilder system = doAuditSystem(systemResultMap.getKey(), systemResultMap.getValue());
+            Long systemId = systemResultMap.getKey();
+            CVEAuditSystemBuilder system = doAuditSystem(systemId, systemResultMap.getValue(), servers.get(systemId));
 
             // Check if the patch status is contained in the filter
             if (patchStatuses.contains(system.getPatchStatus())) {
@@ -955,6 +965,15 @@ public class CVEAuditManager {
      * given CVE identifier as well as sets of relevant channels and erratas.
      */
     public static CVEAuditSystemBuilder doAuditSystem(Long systemId, List<CVEPatchStatus> systemResults) {
+        return doAuditSystem(systemId, systemResults, null);
+    }
+
+    static CVEAuditSystemBuilder doAuditSystem(Server server, List<CVEPatchStatus> systemResults) {
+        return doAuditSystem(server.getId(), systemResults, server);
+    }
+
+    private static CVEAuditSystemBuilder doAuditSystem(Long systemId, List<CVEPatchStatus> systemResults,
+            Server server) {
         CVEAuditSystemBuilder system = new CVEAuditSystemBuilder(systemId);
         system.setSystemName(systemResults.get(0).getSystemName());
 
@@ -967,14 +986,25 @@ public class CVEAuditManager {
                         .filter(r -> r.getChannelRank().orElse(0L) < PREDECESSOR_PRODUCT_RANK_BOUNDARY)
                         .collect(Collectors.groupingBy(r -> r.getPackageName().get()));
 
-        // When live patching is available, the original kernel packages ('-default' or '-xen') must be ignored.
-        // Keep a list of package names to be ignored.
+        Optional<String> runningLivePatchName = Optional.ofNullable(server)
+                .flatMap(CVEAuditManager::livePatchPackageName);
+        List<CVEPatchStatus> runningLivePatchRows = runningLivePatchName
+                .map(resultsByPackage::get).orElseGet(Collections::emptyList);
+        Optional<CVEPatchStatus> runningLivePatchCandidate = getPatchCandidateResult(runningLivePatchRows);
+        boolean runningLivePatchActive = runningLivePatchCandidate.isEmpty() && server != null &&
+                hasActiveKernelLivePatch(server, runningLivePatchRows);
+
+        // Only substitute a kernel with a live patch that can be installed or is already active.
         Set<String> livePatchedPackages = resultsByPackage.keySet().stream()
-                .map(p -> Pattern.compile("^(?:kgraft-patch|kernel-livepatch)-.*-([^-]*)$").matcher(p))
+                .filter(name -> server == null || !name.startsWith(LIVE_PATCH_PACKAGE_PREFIX) ||
+                        (runningLivePatchName.filter(name::equals).isPresent() &&
+                                (runningLivePatchCandidate.isPresent() || runningLivePatchActive)))
+                .map(LIVE_PATCH_KERNEL_FLAVOR::matcher)
                 .filter(Matcher::matches).map(m -> "kernel-" + m.group(1)).collect(Collectors.toSet());
 
         AtomicBoolean patchInSuccessorProduct = new AtomicBoolean(false);
-        AtomicBoolean patchesInstalled = new AtomicBoolean(false);
+        Set<String> installedPatches = new HashSet<>();
+        Set<String> unconfirmedKernelPatches = new HashSet<>();
         Set<ErrataIdAdvisoryPair> successorErratas = new HashSet<>();
 
         // Loop through affected packages one by one
@@ -986,7 +1016,17 @@ public class CVEAuditManager {
 
             // Get the result row with the top ranked channel containing the package,
             // or empty if the package is already patched
-            Optional<CVEPatchStatus> patchCandidateResult = getPatchCandidateResult(packageResults.getValue());
+            boolean checkLivePatch = server != null && packageResults.getKey().startsWith(LIVE_PATCH_PACKAGE_PREFIX);
+            if (checkLivePatch && (runningLivePatchName.filter(packageResults.getKey()::equals).isEmpty() ||
+                    (runningLivePatchCandidate.isEmpty() && !runningLivePatchActive))) {
+                Matcher flavor = LIVE_PATCH_KERNEL_FLAVOR.matcher(packageResults.getKey());
+                if (flavor.matches()) {
+                    unconfirmedKernelPatches.add("kernel-" + flavor.group(1));
+                }
+                continue;
+            }
+            Optional<CVEPatchStatus> patchCandidateResult = checkLivePatch ? runningLivePatchCandidate :
+                    getPatchCandidateResult(packageResults.getValue());
 
             patchCandidateResult.ifPresentOrElse(result -> {
                 // The package is not patched. Keep a list of the missing patch and the top candidate channel
@@ -1005,7 +1045,7 @@ public class CVEAuditManager {
                     successorErratas.add(errata);
                 }
             }, () -> {
-                patchesInstalled.set(true);
+                installedPatches.add(packageResults.getKey());
             });
         }
 
@@ -1022,7 +1062,8 @@ public class CVEAuditManager {
 
             // If there are no erratas found that are not part of a successor product and there are already
             // patches installed we assume that the system is already patched
-            if (erratasNotInSuccessor.isEmpty() && patchesInstalled.get()) {
+            if (erratasNotInSuccessor.isEmpty() && !installedPatches.isEmpty() &&
+                    installedPatches.containsAll(unconfirmedKernelPatches)) {
                 system.setChannels(Collections.emptySet());
                 system.setErratas(Collections.emptySet());
             }
@@ -1036,11 +1077,40 @@ public class CVEAuditManager {
             }
         }
 
-        system.setPatchStatus(getPatchStatus(system.getErratas().isEmpty(),
+        PatchStatus status = getPatchStatus(system.getErratas().isEmpty(),
                 allChannelsForOneErrataAssigned, !resultsByPackage.isEmpty(),
-                patchInSuccessorProduct.get()));
+                patchInSuccessorProduct.get());
+        if (status == PatchStatus.PATCHED && !installedPatches.containsAll(unconfirmedKernelPatches)) {
+            status = PatchStatus.AFFECTED_PATCH_UNAVAILABLE;
+        }
+        system.setPatchStatus(status);
 
         return system;
+    }
+
+    static Optional<String> livePatchPackageName(Server server) {
+        return Optional.ofNullable(server.getRunningKernel())
+                .filter(kernel -> kernel.matches("[^-]+-[^-]+-.+"))
+                .map(kernel -> LIVE_PATCH_PACKAGE_PREFIX + kernel.replace('.', '_'));
+    }
+
+    static boolean hasActiveKernelLivePatch(Server server, List<CVEPatchStatus> results) {
+        if (results.isEmpty()) {
+            return false;
+        }
+        Matcher activePatch = ACTIVE_LIVE_PATCH.matcher(
+                server.asMinionServer().map(MinionServer::getKernelLiveVersion).orElse(""));
+        if (!activePatch.matches()) {
+            return false;
+        }
+        BigInteger activeVersion = new BigInteger(activePatch.group(1));
+        return results.stream().filter(CVEPatchStatus::isPackageInstalled)
+                .map(CVEPatchStatus::getPackageEvr).flatMap(Optional::stream)
+                .map(PackageEvr::getVersion).filter(version -> version.matches("\\d+"))
+                .map(BigInteger::new)
+                .max(Comparator.naturalOrder())
+                .filter(version -> activeVersion.compareTo(version) >= 0)
+                .isPresent();
     }
 
     /**
