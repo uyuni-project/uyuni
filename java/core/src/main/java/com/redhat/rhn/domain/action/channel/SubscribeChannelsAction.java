@@ -16,6 +16,7 @@ package com.redhat.rhn.domain.action.channel;
 import com.redhat.rhn.GlobalInstanceHolder;
 import com.redhat.rhn.domain.action.Action;
 import com.redhat.rhn.domain.action.server.ServerAction;
+import com.redhat.rhn.domain.channel.Channel;
 import com.redhat.rhn.domain.server.MinionServer;
 import com.redhat.rhn.domain.server.MinionServerFactory;
 import com.redhat.rhn.domain.server.MinionSummary;
@@ -34,6 +35,7 @@ import com.google.gson.JsonElement;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -50,6 +52,9 @@ import jakarta.persistence.Transient;
 @Entity
 @DiscriminatorValue("506")
 public class SubscribeChannelsAction extends Action {
+
+    private static final String DROPPED_CHILDREN_MSG =
+            "Child channels without an equivalent under the new base channel were unsubscribed: ";
 
     @Transient
     private SaltApi saltApi = null;
@@ -94,11 +99,11 @@ public class SubscribeChannelsAction extends Action {
         minions.forEach(minion ->
                 // change channels in DB and execult the ChannelsChangedEventMessageAction
                 // which regenerate pillar and refresh Tokens but does not execute a "state.apply channels"
-                sysMgr.updateServerChannels(
+                reportDroppedChildren(minion, sysMgr.updateServerChannels(
                         details.getParentAction().getSchedulerUser(),
                         minion,
                         Optional.ofNullable(details.getBaseChannel()),
-                        details.getChannels())
+                        details.getChannels()))
         );
         ret.put(State.apply(List.of(ApplyStatesEventMessage.CHANNELS), Optional.empty()),
                 minionSummaries);
@@ -106,17 +111,34 @@ public class SubscribeChannelsAction extends Action {
         return ret;
     }
 
+    private void reportDroppedChildren(MinionServer minion, List<Channel> droppedChildren) {
+        if (droppedChildren.isEmpty()) {
+            return;
+        }
+        String message = DROPPED_CHILDREN_MSG +
+                droppedChildren.stream().map(Channel::getLabel).sorted().collect(Collectors.joining(", "));
+
+        // handleUpdateServerAction() keeps this in the final result
+        getServerActions().stream()
+                .filter(sa -> minion.getId().equals(sa.getServerId()))
+                .forEach(sa -> sa.setResultMsg(message));
+    }
+
     /**
      * {@inheritDoc}
      */
     @Override
     public void handleUpdateServerAction(ServerAction serverAction, JsonElement jsonResult, UpdateAuxArgs auxArgs) {
+        String previousResult = Objects.toString(serverAction.getResultMsg(), "");
+        int droppedChildrenIdx = previousResult.indexOf(DROPPED_CHILDREN_MSG);
+        String droppedChildren = droppedChildrenIdx < 0 ? "" : "\n" + previousResult.substring(droppedChildrenIdx);
         if (serverAction.isStatusCompleted()) {
-            serverAction.setResultMsg("Successfully applied state: " + ApplyStatesEventMessage.CHANNELS);
+            serverAction.setResultMsg("Successfully applied state: " + ApplyStatesEventMessage.CHANNELS +
+                    droppedChildren);
         }
         else {
             serverAction.setResultMsg("Failed to apply state: " + ApplyStatesEventMessage.CHANNELS + ".\n" +
-                    SaltUtils.getJsonResultWithPrettyPrint(jsonResult));
+                    SaltUtils.getJsonResultWithPrettyPrint(jsonResult) + droppedChildren);
         }
     }
 }
