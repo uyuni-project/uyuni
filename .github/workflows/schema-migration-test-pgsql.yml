@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+name: Run schema migration and scratch-vs-upgrade tests
+
+on:
+  pull_request:
+    paths:
+      - 'schema/spacewalk/**/*'
+      - 'susemanager-utils/testing/automation/schema-migration-test-pgsql.sh'
+      - 'susemanager-utils/testing/docker/scripts/schema_scratch_vs_upgrade_test_pgsql.py'
+      - '.github/workflows/schema-migration-test-pgsql.yml'
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  schema_migration_test_pgsql:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 #v5.0.0
+
+      - uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 #v1.346.0
+        with:
+          ruby-version: '4.0'
+      - id: files
+        uses: Ana06/get-changed-files@25f79e676e7ea1868813e21465014798211fad8c #v2.3.0
+        with:
+          filter: '*.sql'
+      - name: Run json generator
+        run: |
+          ruby .github/scripts/gitarro_json_gen.rb ${{ steps.files.outputs.added_modified }}
+
+      - name: Run schema migration tests
+        run: |
+          susemanager-utils/testing/automation/schema-migration-test-pgsql.sh
