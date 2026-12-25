@@ -1079,6 +1079,148 @@ class TestSCGroup:
 
         assert_expect(logger.info.call_args_list, "Updating data for group: group-a")
 
+    @patch("spacecmd.group.os.listdir", MagicMock(return_value=["group-a", "group-b"]))
+    @patch("spacecmd.group.os.path.isdir", MagicMock(return_value=True))
+    @patch("spacecmd.group.os.path.isfile", MagicMock(return_value=True))
+    @patch("spacecmd.group.os.path.exists", MagicMock(return_value=True))
+    # pylint: disable-next=redefined-outer-name
+    def test_group_restore_named_group_only(self, shell):
+        """
+        Test do_group_restore restores only the groups given by name.
+
+        :param shell:
+        :return:
+        """
+
+        def _abspath(path):
+            """
+            Fake os.path.abspath that expands to /tmp/test
+
+            :param path:
+            :return:
+            """
+            return os.path.join("/tmp/test", path.strip("/"))
+
+        shell.help_group_restore = MagicMock()
+        shell.do_group_list = MagicMock(return_value=["group-a", "group-b"])
+        shell.client.systemgroup.getDetails = MagicMock(
+            side_effect=[
+                {"description": "Description of Group A", "id": 1},
+                {"description": "Description of Group B", "id": 1},
+            ]
+        )
+        shell.client.formula.getFormulasByGroupId = MagicMock(side_effect=[[], []])
+        shell.client.systemgroup.update = MagicMock()
+        shell.client.systemgroup.create = MagicMock()
+        logger = MagicMock()
+        mprint = MagicMock()
+        json = MagicMock(
+            return_value={"description": "Group A description", "formulas": {}}
+        )
+
+        # pylint: disable-next=unused-variable
+        with patch("spacecmd.group.print", mprint) as prn, patch(
+            "spacecmd.group.logging",
+            logger,
+            # pylint: disable-next=unused-variable,unused-variable
+        ) as lgr, patch("spacecmd.group.json_read_from_file", json) as opr, patch(
+            "spacecmd.group.os.path.abspath",
+            _abspath,
+            # pylint: disable-next=unused-variable
+        ) as abp:
+            spacecmd.group.do_group_restore(shell, "/opt/backup group-a")
+
+        assert not shell.client.systemgroup.create.called
+        assert not shell.help_group_restore.called
+        assert not mprint.called
+        assert not logger.error.called
+        shell.client.systemgroup.update.assert_called_once_with(
+            ANY, "group-a", "Group A description"
+        )
+        assert logger.info.called
+        assert shell.do_group_list.called
+        assert shell.client.systemgroup.getDetails.called
+        assert logger.debug.called
+
+        json.assert_called_once()
+
+        assert_expect(logger.info.call_args_list, "Updating data for group: group-a")
+
+    @patch("spacecmd.group.os.listdir", MagicMock(return_value=["group-a", "group-b"]))
+    @patch("spacecmd.group.os.path.isdir", MagicMock(return_value=True))
+    @patch("spacecmd.group.os.path.isfile", MagicMock(return_value=True))
+    @patch("spacecmd.group.os.path.exists", MagicMock(return_value=True))
+    # pylint: disable-next=redefined-outer-name
+    def test_group_restore_all_groups(self, shell):
+        """
+        Test do_group_restore with ALL restores every group in the backup.
+
+        :param shell:
+        :return:
+        """
+
+        def _abspath(path):
+            """
+            Fake os.path.abspath that expands to /tmp/test
+
+            :param path:
+            :return:
+            """
+            return os.path.join("/tmp/test", path.strip("/"))
+
+        shell.help_group_restore = MagicMock()
+        shell.do_group_list = MagicMock(return_value=["group-a", "group-b"])
+        shell.client.systemgroup.getDetails = MagicMock(
+            side_effect=[
+                {"description": "Description of Group A", "id": 1},
+                {"description": "Description of Group B", "id": 1},
+            ]
+        )
+        shell.client.formula.getFormulasByGroupId = MagicMock(side_effect=[[], []])
+        shell.client.systemgroup.update = MagicMock()
+        shell.client.systemgroup.create = MagicMock()
+        logger = MagicMock()
+        mprint = MagicMock()
+        json = MagicMock(
+            side_effect=[
+                {"description": "Group A description", "formulas": {}},
+                {"description": "Group B description", "formulas": {}},
+            ]
+        )
+
+        # pylint: disable-next=unused-variable
+        with patch("spacecmd.group.print", mprint) as prn, patch(
+            "spacecmd.group.logging",
+            logger,
+            # pylint: disable-next=unused-variable,unused-variable
+        ) as lgr, patch("spacecmd.group.json_read_from_file", json) as opr, patch(
+            "spacecmd.group.os.path.abspath",
+            _abspath,
+            # pylint: disable-next=unused-variable
+        ) as abp:
+            spacecmd.group.do_group_restore(shell, "/opt/backup ALL")
+
+        assert not shell.client.systemgroup.create.called
+        assert not shell.help_group_restore.called
+        assert not mprint.called
+        assert not logger.error.called
+        assert shell.client.systemgroup.update.call_args_list == [
+            call(ANY, "group-a", "Group A description"),
+            call(ANY, "group-b", "Group B description"),
+        ]
+        assert logger.info.called
+        assert shell.do_group_list.called
+        assert shell.client.systemgroup.getDetails.called
+        assert logger.debug.called
+
+        assert json.call_count == 2
+
+        assert_expect(
+            logger.info.call_args_list,
+            "Updating data for group: group-a",
+            "Updating data for group: group-b",
+        )
+
     @patch("spacecmd.group.os.listdir", MagicMock(return_value=["group-a"]))
     @patch("spacecmd.group.os.path.isdir", MagicMock(return_value=True))
     @patch("spacecmd.group.os.path.isfile", MagicMock(return_value=True))
