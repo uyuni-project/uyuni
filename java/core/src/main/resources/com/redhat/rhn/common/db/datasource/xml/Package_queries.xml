@@ -1195,7 +1195,20 @@ SELECT  COUNT(pn.id) AS COUNT
         n.name ||'-'|| evr_t_as_vre_simple(latest.evr) || '.' || latest_pa.label AS nvrea,
         n.name ||'-'|| evr_t_as_vre_simple(spe.evr) || '.' || spa.label AS installed_package,
         n.id || '|' || lookup_evr((latest.evr).epoch, (latest.evr).version, (latest.evr).release, (latest.evr).type)|| '|' || latest.package_arch_id AS id_combo,
-        appStream.name || ':' || appStream.stream AS appstream
+        appStream.name || ':' || appStream.stream AS appstream,
+          (
+            SELECT string_agg(DISTINCT c.name, ', ' ORDER BY c.name)
+              FROM rhnPackage p
+              JOIN rhnChannelPackage cp ON cp.package_id = p.id
+              JOIN rhnServerChannel sc ON sc.channel_id = cp.channel_id
+              JOIN rhnChannel c ON c.id = cp.channel_id
+              JOIN rhnServer s ON s.id = sc.server_id
+            WHERE sc.server_id = sp.server_id
+              AND p.name_id = latest.package_name_id
+              AND p.evr_id = latest.package_evr_id
+              AND p.package_arch_id = latest.package_arch_id
+              AND (p.org_id = s.org_id OR p.org_id IS NULL)
+          ) AS upgrade_channel_names
   FROM
        rhnServerPackage sp
   join rhnPackageName n

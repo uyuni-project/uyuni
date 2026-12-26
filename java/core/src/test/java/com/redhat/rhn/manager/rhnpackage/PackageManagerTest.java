@@ -67,6 +67,7 @@ import com.redhat.rhn.frontend.dto.UpgradablePackageListItem;
 import com.redhat.rhn.frontend.listview.PageControl;
 import com.redhat.rhn.frontend.xmlrpc.PermissionCheckFailureException;
 import com.redhat.rhn.manager.channel.ChannelManager;
+import com.redhat.rhn.manager.errata.cache.ErrataCacheManager;
 import com.redhat.rhn.manager.errata.cache.ErrataCacheManagerTest;
 import com.redhat.rhn.manager.system.SystemManager;
 import com.redhat.rhn.taskomatic.task.repomd.SaxSerializerFactory;
@@ -224,6 +225,60 @@ public class PackageManagerTest extends BaseTestCaseWithUser {
             assertEquals(3, item.getIdCombo().split("\\|").length);
         }
         assertTrue(containsSamePackage);
+    }
+
+    @Test
+    public void testUpgradableChannelsWithoutAdvisory() throws Exception {
+        Server server = ServerTestUtils.createTestSystem(user);
+
+        Package installed = PackageTest.createTestPackage(user.getOrg());
+        installed.setPackageEvr(
+                PackageEvrFactory.lookupOrCreatePackageEvr(
+                        "1", "1.0.0", "1", server.getPackageType()));
+        installed = TestUtils.saveAndFlush(installed);
+        associateSystemToPackage(server, installed);
+
+        Package upgrade = PackageTest.createTestPackage(
+                user.getOrg(), installed.getPackageArch());
+        upgrade.setPackageName(installed.getPackageName());
+        upgrade.setPackageEvr(
+                PackageEvrFactory.lookupOrCreatePackageEvr(
+                        "1", "1.0.0", "2", server.getPackageType()));
+        upgrade = TestUtils.saveAndFlush(upgrade);
+
+        Channel base = server.getBaseChannel();
+        Channel first = ChannelTestUtils.createChildChannel(user, base);
+        Channel second = ChannelTestUtils.createChildChannel(user, base);
+        Channel unsubscribed = ChannelTestUtils.createChildChannel(user, base);
+
+        String suffix = TestUtils.randomString();
+        first.setName("Upgrade channel A " + suffix);
+        second.setName("Upgrade channel B " + suffix);
+
+        ChannelTestUtility.testAddPackage(base, installed);
+        ChannelTestUtility.testAddPackage(first, upgrade);
+        ChannelTestUtility.testAddPackage(second, upgrade);
+        ChannelTestUtility.testAddPackage(unsubscribed, upgrade);
+
+        server.addChannel(first);
+        server.addChannel(second);
+        TestUtils.saveAndFlush(server);
+
+        assertEquals(1, ErrataCacheManager.insertNeededErrataCache(
+                server.getId(), null, upgrade.getId()));
+
+        DataResult<UpgradablePackageListItem> result =
+                PackageManager.upgradable(server.getId(), null);
+
+        String packageName = upgrade.getPackageName().getName();
+
+        List<UpgradablePackageListItem> matching = result.stream()
+                .filter(item -> packageName.equals(item.getName()))
+                .toList();
+
+        assertEquals(1, matching.size());
+        assertEquals(first.getName() + ", " + second.getName(),
+                matching.get(0).getUpgradeChannelNames());
     }
 
     @Test
