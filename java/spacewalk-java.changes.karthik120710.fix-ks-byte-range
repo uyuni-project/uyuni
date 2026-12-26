@@ -1,0 +1,2 @@
+- Fix kickstart file downloads returning wrong data for open-ended,
+  suffix and out-of-bounds byte ranges
