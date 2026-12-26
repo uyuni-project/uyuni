@@ -111,35 +111,35 @@ public class DownloadActionTest extends RhnMockStrutsTestCase {
     public void testKsRangeDownloadClosedRange() throws Exception {
         performKsRangeDownload("bytes=4-7");
 
-        assertPartialContent("bytes 4-7/10", 4);
+        assertPartialContent("bytes 4-7/10", "4567");
     }
 
     @Test
     public void testKsRangeDownloadOpenEndedRange() throws Exception {
         performKsRangeDownload("bytes=4-");
 
-        assertPartialContent("bytes 4-9/10", 6);
+        assertPartialContent("bytes 4-9/10", "456789");
     }
 
     @Test
     public void testKsRangeDownloadEndPastFileEnd() throws Exception {
         performKsRangeDownload("bytes=4-99");
 
-        assertPartialContent("bytes 4-9/10", 6);
+        assertPartialContent("bytes 4-9/10", "456789");
     }
 
     @Test
     public void testKsRangeDownloadSuffixRange() throws Exception {
         performKsRangeDownload("bytes=-3");
 
-        assertPartialContent("bytes 7-9/10", 3);
+        assertPartialContent("bytes 7-9/10", "789");
     }
 
     @Test
     public void testKsRangeDownloadSuffixLongerThanFile() throws Exception {
         performKsRangeDownload("bytes=-50");
 
-        assertPartialContent("bytes 0-9/10", 10);
+        assertPartialContent("bytes 0-9/10", "0123456789");
     }
 
     @Test
@@ -159,10 +159,11 @@ public class DownloadActionTest extends RhnMockStrutsTestCase {
         actionPerform();
     }
 
-    private void assertPartialContent(String expectedContentRange, long expectedLength) {
+    private void assertPartialContent(String expectedContentRange, String expectedBody) throws IOException {
         assertEquals(HttpServletResponse.SC_PARTIAL_CONTENT, getResponse().getStatus());
         assertEquals(expectedContentRange, getResponse().getHeader("Content-Range"));
-        assertEquals(String.valueOf(expectedLength), getResponse().getHeader("Content-Length"));
+        assertEquals(String.valueOf(expectedBody.length()), getResponse().getHeader("Content-Length"));
+        assertEquals(expectedBody, response.getOutputStream().toString());
     }
 
     private static void createImageFile(String name) throws IOException {
