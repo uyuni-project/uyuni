@@ -341,7 +341,7 @@ class UyuniRoster:
                     tunnel=prow.tunnel,
                     ssh_push_port=int(prow.ssh_push_port or SSH_PUSH_PORT),
                 )
-            proxies = []
+                proxies = []
             if row is None:
                 break
             if row.proxy_hostname:
