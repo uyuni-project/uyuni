@@ -944,8 +944,16 @@ class YumSrcTest(unittest.TestCase):
         cs.name = "repo-label"
 
         for section, cfg_text, expected_proxy in [
-            ("repo-label", "[repo-label]\nproxy = repo.proxy:3128\n", "http://repo.proxy:3128"),
-            ("my-channel", "[my-channel]\nproxy = chan.proxy:3128\n", "http://chan.proxy:3128"),
+            (
+                "repo-label",
+                "[repo-label]\nproxy = repo.proxy:3128\n",
+                "http://repo.proxy:3128",
+            ),
+            (
+                "my-channel",
+                "[my-channel]\nproxy = chan.proxy:3128\n",
+                "http://chan.proxy:3128",
+            ),
             ("main", "[main]\nproxy = main.proxy:3128\n", "http://main.proxy:3128"),
         ]:
             cs.proxy_url = None
@@ -953,5 +961,9 @@ class YumSrcTest(unittest.TestCase):
             with patch.object(yum_src.DB_CFG, "HTTP_PROXY", ""), patch(
                 "os.path.isfile", return_value=True
             ), patch("builtins.open", return_value=io.StringIO(cfg_text), create=True):
-                cs._load_proxy_settings("https://example.com", channel_label="my-channel")
-            self.assertEqual(cs.proxy_url, expected_proxy, f"failed for section {section}")
+                cs._load_proxy_settings(
+                    "https://example.com", channel_label="my-channel"
+                )
+            self.assertEqual(
+                cs.proxy_url, expected_proxy, f"failed for section {section}"
+            )
