@@ -105,6 +105,17 @@ public class FormulaTransactionalPlanTest {
     }
 
     @Test
+    public void testPrometheusExportersRunsTransactionalThenLiveWithConfigurationAndServiceLiveStates() {
+        FormulaTransactionalPlan plan = plan(List.of("prometheus-exporters"), List.of("prometheus-exporters"));
+
+        assertEquals(List.of("prometheus-exporters"), plan.transactionalFormulas());
+        assertEquals(List.of("prometheus-exporters"), plan.postTransactionalFormulas());
+        assertEquals(List.of("node_exporter_config", "web_config", "node_exporter_service", "exporter_exporter",
+                "apache_exporter", "postgres_exporter"), plan.liveStateIds());
+        assertEquals(List.of(), plan.unsupportedFormulas());
+    }
+
+    @Test
     public void testTransactionalFormulasRunOnlyTransactionally() {
         FormulaTransactionalPlan plan = plan(List.of("bind", "dhcpd", "branch-network"), List.of());
 
