@@ -144,10 +144,7 @@ public class ErrataMailer extends RhnJavaJob {
         for (Iterator<Row> i = orgServersIn.iterator(); i.hasNext();) {
             Row row = i.next();
             Long userId = (Long) row.get("user_id");
-            if (!map.containsKey(userId)) {
-                map.put(userId, new ArrayList<>());
-            }
-            map.get(userId).add(row);
+            map.computeIfAbsent(userId, k -> new ArrayList<>()).add(row);
             i.remove();
         }
         return map;
