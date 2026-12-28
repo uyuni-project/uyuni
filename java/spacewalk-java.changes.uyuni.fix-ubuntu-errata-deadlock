@@ -1,0 +1,2 @@
+- Lock channels in a fixed order during Ubuntu errata sync to avoid
+  deadlocks on rhnChannelErrata inserts (bsc#1294372)
