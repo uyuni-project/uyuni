@@ -79,6 +79,12 @@ const FiltersProject = (props: FiltersProps) => {
 
   const messages = getRenderedMessages(props.messages || []);
 
+  // Detached filters are still listed for the project but must not be submitted as selected,
+  // otherwise saving the dialog without changes would re-attach them.
+  const activeFiltersIds = props.selectedFilters
+    .filter((filter) => !statesEnum.isDeletion(filter.state))
+    .map((filter) => filter.id);
+
   return (
     <CreatorPanel
       id="filters"
@@ -90,7 +96,7 @@ const FiltersProject = (props: FiltersProps) => {
       customIconClass="fa-small"
       disableEditing={!hasEditingPermissions}
       onCancel={() => cancelAction()}
-      onOpen={({ setItem }) => setItem(props.selectedFilters.map((filter) => filter.id))}
+      onOpen={({ setItem }) => setItem(activeFiltersIds)}
       onSave={({ closeDialog, item, setErrors }) => {
         const requestParam = {
           projectLabel: props.projectId,
@@ -113,9 +119,7 @@ const FiltersProject = (props: FiltersProps) => {
           <FiltersProjectSelection
             isUpdatingFilter={isLoading}
             projectId={props.projectId}
-            initialSelectedFiltersIds={props.selectedFilters
-              .filter((filter) => !statesEnum.isDeletion(filter.state))
-              .map((filter) => filter.id)}
+            initialSelectedFiltersIds={activeFiltersIds}
             onChange={setItem}
           />
         );

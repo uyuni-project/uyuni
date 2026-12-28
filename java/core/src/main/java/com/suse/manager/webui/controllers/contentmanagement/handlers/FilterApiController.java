@@ -56,10 +56,12 @@ import org.apache.logging.log4j.Logger;
 
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
+import java.util.Set;
 
 import spark.Request;
 import spark.Response;
@@ -115,10 +117,19 @@ public class FilterApiController {
                                 new NoSuchElementException("No content project found with label: " + projectLabel));
 
 
-        List<Long> filterIdsToDetach = dbContentProject.getProjectFilters()
+        // Use only active filters to avoid treating previously detached filters as still attached
+        List<Long> activeFilterIds = dbContentProject.getActiveFilters()
                 .stream()
-                .map(pf -> pf.getFilter().getId())
-                .filter(filterId -> !filtersIdToUpdate.contains(filterId))
+                .map(ContentFilter::getId)
+                .toList();
+
+        // Sets are used only for membership checks; iteration keeps the original ordering
+        Set<Long> activeFilterIdsSet = new HashSet<>(activeFilterIds);
+        Set<Long> filtersIdToUpdateSet = new HashSet<>(filtersIdToUpdate);
+
+        List<Long> filterIdsToDetach = activeFilterIds
+                .stream()
+                .filter(filterId -> !filtersIdToUpdateSet.contains(filterId))
                 .toList();
         filterIdsToDetach.forEach(filterId -> CONTENT_MGR.detachFilter(
                 projectLabel,
@@ -128,11 +139,8 @@ public class FilterApiController {
 
         List<Long> filterIdsToAttach = filtersIdToUpdate
                 .stream()
-                .filter(filterId ->
-                        dbContentProject.getProjectFilters()
-                                .stream()
-                                .noneMatch(pf -> pf.getFilter().getId().equals(filterId))
-                )
+                .distinct()
+                .filter(filterId -> !activeFilterIdsSet.contains(filterId))
                 .toList();
         filterIdsToAttach
                 .forEach(filterId ->
