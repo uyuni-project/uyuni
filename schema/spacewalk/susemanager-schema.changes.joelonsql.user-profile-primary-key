@@ -1,0 +1,2 @@
+- Prevent duplicate personal information records for a user.
+  Resolve existing duplicate profiles before upgrading.
