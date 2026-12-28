@@ -19,6 +19,9 @@ package com.redhat.rhn.domain.access;
 
 import com.redhat.rhn.domain.org.Org;
 
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
+
 import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Objects;
@@ -53,6 +56,7 @@ public class AccessGroup implements Serializable {
             joinColumns = @JoinColumn(name = "group_id"),
             inverseJoinColumns = @JoinColumn(name = "namespace_id")
     )
+    @Fetch(FetchMode.SUBSELECT)
     private Set<Namespace> namespaces;
 
     /**

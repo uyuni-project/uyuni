@@ -26,6 +26,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.common.localization.LocalizationService;
+import com.redhat.rhn.domain.access.AccessGroup;
+import com.redhat.rhn.domain.access.Namespace;
 import com.redhat.rhn.domain.org.Org;
 import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.domain.server.ServerConstants;
@@ -37,6 +39,9 @@ import com.redhat.rhn.testing.SaltTestCaseExtension;
 import com.redhat.rhn.testing.TestUtils;
 import com.redhat.rhn.testing.UserTestUtils;
 
+import org.hibernate.CacheMode;
+import org.hibernate.Hibernate;
+import org.hibernate.Session;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -45,7 +50,12 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 import java.util.TimeZone;
+import java.util.function.UnaryOperator;
+import java.util.stream.Collectors;
 
 /**
  * JUnit test case for the User class.
@@ -116,6 +126,54 @@ public class UserFactoryTest extends BaseTestCase {
     public void testCreateAddress() {
         Address addr = UserFactory.createAddress();
         assertNotNull(addr);
+    }
+
+    @Test
+    public void testLookupByIdFetchesAccessGroupsSeparately() {
+        User user = new UserTestUtils.UserBuilder().orgAdmin(true).build();
+        Session session = HibernateFactory.getSession();
+        Namespace directGrant = new Namespace("test.user.direct", Namespace.AccessMode.R, "Direct grant");
+        session.persist(directGrant);
+        user.getNamespaces().add(directGrant);
+        session.flush();
+
+        var expectedGroups = groupNamespaces(user);
+        var expectedPermissions = user.getNamespaces().stream().map(Namespace::getId).collect(Collectors.toSet());
+        expectedGroups.values().forEach(expectedPermissions::addAll);
+
+        List<String> sql = new ArrayList<>();
+        UnaryOperator<String> inspect = statement -> {
+            // A collection subselect can repeat previous joins inside its WHERE clause.
+            sql.add(statement.toLowerCase(Locale.ROOT).split(" where ", 2)[0]);
+            return statement;
+        };
+        // Read the uncommitted fixture through a fresh persistence context.
+        session.doWork(connection -> {
+            try (Session reader = session.getSessionFactory().withOptions()
+                    .connection(connection).statementInspector(inspect).openSession()) {
+                reader.setCacheMode(CacheMode.IGNORE);
+                User loaded = reader.find(UserImpl.class, user.getId());
+
+                assertTrue(Hibernate.isInitialized(loaded.getAccessGroups()));
+                loaded.getAccessGroups().forEach(group -> assertTrue(Hibernate.isInitialized(group.getNamespaces())));
+                assertEquals(expectedGroups, groupNamespaces(loaded));
+                assertEquals(expectedPermissions, UserManager.getPermittedNamespaces(loaded)
+                        .map(Namespace::getId).collect(Collectors.toSet()));
+            }
+        });
+
+        assertFalse(sql.stream().anyMatch(statement -> statement.contains("web_user_personal_info") &&
+                statement.contains(" join access.useraccessgroup ")), "Access groups must not repeat the user profile");
+        List<String> namespaceQueries = sql.stream()
+                .filter(statement -> statement.contains("access.accessgroupnamespace")).toList();
+        assertEquals(1, namespaceQueries.size(), "Fetch namespaces for all access groups together");
+        assertTrue(namespaceQueries.get(0).contains(" from access.accessgroupnamespace "),
+                "Fetch namespace memberships separately from access groups");
+    }
+
+    private static Map<Long, Set<Long>> groupNamespaces(User user) {
+        return user.getAccessGroups().stream().collect(Collectors.toMap(AccessGroup::getId,
+                group -> group.getNamespaces().stream().map(Namespace::getId).collect(Collectors.toSet())));
     }
 
     @Test
