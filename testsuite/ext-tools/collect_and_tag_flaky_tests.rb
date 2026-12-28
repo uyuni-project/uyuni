@@ -227,7 +227,7 @@ def main
   columns.each do |column, tag|
     begin
       gh_cards = fetch_github_issues(organization, project_number, column, headers, ci_label)
-    rescue SystemCallError, SocketError, Timeout::Error, OpenSSL::SSL::SSLError => e
+    rescue SystemCallError, SocketError, EOFError, Timeout::Error, OpenSSL::SSL::SSLError, JSON::ParserError => e
       # Tagging is best effort: a GitHub outage must not fail the whole test job
       warn "WARNING: Could not fetch the '#{column}' column from GitHub (#{e.class}: #{e.message}), skipping tagging."
       next
