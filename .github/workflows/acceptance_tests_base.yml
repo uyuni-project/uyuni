@@ -73,7 +73,7 @@ jobs:
               - 'testsuite/**'
               - '!testsuite/features/build_validation/**'
   tests:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     needs: filters
     # GitHub-hosted runners hard-kill jobs at 6h; keep this below that so the
     # timeout actually fires (and runs post steps) instead of being pre-empted.
