@@ -1,0 +1,57 @@
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+name: Triage of issues
+
+# A new issue gets TRIAGE_NEEDED. GitHub lets only the people with triage access
+# change a label, so only they remove it. When it is removed, the pull requests
+# that link the issue run their check "Linked issue" again.
+
+on:
+  issues:
+    types: [opened, unlabeled]
+
+permissions: {}
+
+jobs:
+  label-new:
+    if: ${{ github.event.action == 'opened' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+
+      - name: Add the label TRIAGE_NEEDED
+        run: python3 .github/scripts/issue_triage.py label-new "$REPOSITORY" "$ISSUE"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+
+  label-removed:
+    if: ${{ github.event.action == 'unlabeled' && github.event.label.name == 'TRIAGE_NEEDED' }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+
+      - name: Run again the check of the pull requests that link the issue
+        run: python3 .github/scripts/issue_triage.py label-removed "$REPOSITORY" "$ISSUE"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
