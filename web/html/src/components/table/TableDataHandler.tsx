@@ -133,6 +133,7 @@ type State = {
   currentPage: number;
   itemsPerPage: number;
   totalItems: number;
+  selectAllIds?: Set<unknown>;
   criteria?: string;
   field?: string;
   sortColumnKey: string | null;
@@ -231,7 +232,12 @@ export class TableDataHandler extends Component<Props, State> {
       return;
     }
 
-    this.setState({ data: items, totalItems: total }, () => {
+    const updatePage = ({ totalItems, selectAllIds }: State) => ({
+      data: items,
+      totalItems: total,
+      selectAllIds: total === totalItems ? selectAllIds : undefined,
+    });
+    this.setState(updatePage, () => {
       if (!this.isComponentMounted) {
         return;
       }
@@ -263,7 +269,7 @@ export class TableDataHandler extends Component<Props, State> {
 
   componentDidUpdate(prevProps: Props) {
     if (!_isEqual(this.props.data, prevProps.data)) {
-      this.setState({ provider: this.getProvider() }, () => this.getData());
+      this.setState({ provider: this.getProvider(), selectAllIds: undefined }, () => this.getData());
     }
     if (this.props.loading !== prevProps.loading) {
       this.setState({ loading: Boolean(this.props.loading) });
@@ -294,11 +300,11 @@ export class TableDataHandler extends Component<Props, State> {
 
   onSearch = (criteria: string = ""): void => {
     this.props.onSearch?.(criteria);
-    this.setState({ currentPage: 1, criteria: criteria }, () => this.getData());
+    this.setState({ currentPage: 1, criteria, selectAllIds: undefined }, () => this.getData());
   };
 
   onSearchField = (field?: string): void => {
-    this.setState({ currentPage: 1, field: field }, () => {
+    this.setState({ currentPage: 1, field, selectAllIds: undefined }, () => {
       if (!DEPRECATED_unsafeEquals(this.state.criteria, null) && this.state.criteria !== "") {
         this.getData();
       }
@@ -386,11 +392,33 @@ export class TableDataHandler extends Component<Props, State> {
     const isTableHeaderEmpty = !this.props.titleButtons && !searchField && !this.props.additionalFilters;
     const stickyHeader = this.props.stickyHeader;
 
+    let selectableCount = itemCount;
+    let matchingSelectedCount: number | undefined;
     if (this.props.selectable) {
       const isSelectable =
         typeof this.props.selectable === "boolean" ? () => this.props.selectable : this.props.selectable;
-      const selectableItems = currItems.filter((item) => isSelectable(item));
-      const currIds = selectableItems.map((item) => this.props.identifier(item));
+      const selectableIds = (items: unknown[]) => items.filter(isSelectable).map((item) => this.props.identifier(item));
+      const currIds = selectableIds(currItems);
+      const selectedIds = new Set(selectedItems);
+      const pageSelected = currIds.length > 0 && currIds.every((id) => selectedIds.has(id));
+
+      // A server page alone cannot tell us which selections match the other pages.
+      const { provider, criteria, selectAllIds } = this.state;
+      let matchingIds: Set<unknown> | undefined;
+      if (currItems.length === itemCount) {
+        matchingIds = new Set(currIds);
+      } else if (provider instanceof SimpleDataProvider && selectedItems.length > 0) {
+        matchingIds = new Set(selectableIds(provider.getFilteredData(criteria)));
+      } else if (selectAllIds && currIds.every((id) => selectAllIds.has(id))) {
+        matchingIds = selectAllIds;
+      }
+      if (matchingIds) {
+        selectableCount = matchingIds.size;
+        matchingSelectedCount = selectedItems.filter((id) => matchingIds.has(id)).length;
+      } else if (!criteria && pageSelected) {
+        matchingSelectedCount = selectedIds.size;
+      }
+
       const handleSelectAll = (sel) => {
         let arr = selectedItems;
         if (sel) {
@@ -401,10 +429,9 @@ export class TableDataHandler extends Component<Props, State> {
         this.setSelection(arr);
       };
 
-      const allSelected = currIds.length > 0 && currIds.every((id) => selectedItems.includes(id));
       const checkbox = (
         <Header key="check" width="30px">
-          <input type="checkbox" checked={allSelected} onChange={(e) => handleSelectAll(e.target.checked)} />
+          <input type="checkbox" checked={pageSelected} onChange={(e) => handleSelectAll(e.target.checked)} />
         </Header>
       );
       if (headers) {
@@ -453,7 +480,8 @@ export class TableDataHandler extends Component<Props, State> {
           return;
         }
 
-        this.state.provider.getIds(
+        const { provider, criteria, field } = this.state;
+        provider.getIds(
           (promise) =>
             promise
               .then((data) => {
@@ -461,6 +489,15 @@ export class TableDataHandler extends Component<Props, State> {
                   return;
                 }
 
+                if (
+                  provider instanceof AsyncDataProvider &&
+                  provider === this.state.provider &&
+                  criteria === this.state.criteria &&
+                  field === this.state.field &&
+                  currItems.length < itemCount
+                ) {
+                  this.setState({ selectAllIds: new Set(data) });
+                }
                 const selected = selectedItems;
                 this.setSelection(selected.concat(data.filter((id) => !selected.includes(id))));
               })
@@ -469,7 +506,7 @@ export class TableDataHandler extends Component<Props, State> {
                   this.setState({ loading: false });
                 }
               }),
-          this.state.criteria
+          criteria
         );
       });
     };
@@ -504,7 +541,8 @@ export class TableDataHandler extends Component<Props, State> {
                 </div>
               </div>
               <SelectedRowDetails
-                itemCount={itemCount}
+                itemCount={selectableCount}
+                matchingSelectedCount={matchingSelectedCount}
                 onClear={handleSearchPanelClear}
                 onSelectAll={handleSearchPanelSelectAll}
                 selectable={isSelectable}

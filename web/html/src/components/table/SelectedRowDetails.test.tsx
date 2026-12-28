@@ -35,7 +35,7 @@ describe("SelectedRowDetails", () => {
   });
 
   test("shows all selected message when all items are selected", () => {
-    render(<SelectedRowDetails {...defaultProps} selectable selectedCount={10} />);
+    render(<SelectedRowDetails {...defaultProps} selectable selectedCount={10} matchingSelectedCount={10} />);
 
     expect(screen.getByText(/across all pages selected/i)).toBeTruthy();
 

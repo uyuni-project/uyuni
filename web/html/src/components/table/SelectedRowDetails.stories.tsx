@@ -15,6 +15,7 @@ type SelectedRowDetailsProps = React.ComponentProps<typeof SelectedRowDetails>;
 
 const StatefulSelectedRowDetails = (props: SelectedRowDetailsProps) => {
   const [selectedCount, setSelectedCount] = useState(props.selectedCount ?? 0);
+  const outsideCount = props.selectedCount - (props.matchingSelectedCount ?? props.selectedCount);
 
   useEffect(() => setSelectedCount(props.selectedCount ?? 0), [props.selectedCount]);
 
@@ -22,12 +23,13 @@ const StatefulSelectedRowDetails = (props: SelectedRowDetailsProps) => {
     <SelectedRowDetails
       {...props}
       selectedCount={selectedCount}
+      matchingSelectedCount={Math.max(0, selectedCount - outsideCount)}
       onClear={() => {
         setSelectedCount(0);
         props.onClear();
       }}
       onSelectAll={() => {
-        setSelectedCount(props.itemCount);
+        setSelectedCount(props.itemCount + outsideCount);
         props.onSelectAll();
       }}
     />
@@ -82,6 +84,14 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+export const SelectionOutsideFilter: Story = {
+  args: {
+    itemCount: 1,
+    selectedCount: 1,
+    matchingSelectedCount: 0,
+  },
+};
 
 export const AllSelected: Story = {
   args: {

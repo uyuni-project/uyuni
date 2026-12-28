@@ -11,7 +11,7 @@
 
 import type { ReactElement } from "react";
 
-import { render, RenderOptions, screen, server, type, waitForElementToBeRemoved } from "utils/test-utils";
+import { click, render, RenderOptions, screen, server, type, waitForElementToBeRemoved } from "utils/test-utils";
 
 import { Column } from "./Column";
 import { SearchField } from "./SearchField";
@@ -137,6 +137,55 @@ describe("Table component", () => {
     // Check if loading indicator disappears and data is displayed
     expect(screen.queryByText(baseProps.loadingText)).toBe(null);
     expect(screen.queryByText(data[0].value)).not.toBe(null);
+  });
+
+  test("counts matching selections across local pages and keeps Clear All for empty results", async () => {
+    await renderAndLoad(
+      <Table
+        {...baseProps}
+        data={[{ value: "A1" }, { value: "A2" }, { value: "B" }]}
+        initialItemsPerPage={1}
+        initialSearch="A"
+        searchField={<SearchField filter={(row, criteria) => row.value.startsWith(criteria)} />}
+        selectable
+        selectedItems={["A1", "B"]}
+      >
+        <Column columnKey="value" header="Value" cell={(item) => item.value} />
+      </Table>
+    );
+
+    expect(screen.getByText(/1 selected in these results, 1 selected outside the current filter/)).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Select all 2 items/ })).toBeTruthy();
+
+    await type(screen.getByTestId("default-table-search"), "C");
+    expect(screen.getByText(/0 selected in these results, 2 selected outside the current filter/)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /Select all/ })).toBeNull();
+    expect(screen.getByRole("button", { name: "Clear All" })).toBeTruthy();
+  });
+
+  test("does not infer selection on unseen server pages from the total selected count", async () => {
+    server.mockGetJson("/getData", { items: [{ value: "A1" }], total: 2 });
+    const onSelect = jest.fn();
+    await renderAndLoad(
+      <Table
+        {...baseProps}
+        data="/getData"
+        initialItemsPerPage={1}
+        initialSearch="A"
+        searchField={<SearchField />}
+        selectable
+        selectedItems={["A1", "B"]}
+        onSelect={onSelect}
+      >
+        <Column columnKey="value" header="Value" cell={(item) => item.value} />
+      </Table>
+    );
+
+    expect(screen.queryByText(/across all pages selected/i)).toBeNull();
+    server.mockGetJson("/getData", ["A1", "A2"]);
+    await click(screen.getByRole("button", { name: /Select all 2 items/ }));
+    await screen.findByText(/1 selected in these results, 1 selected outside the current filter/);
+    expect(onSelect).toHaveBeenCalledWith(["A1", "B", "A2"]);
   });
 
   test("is filtered by a basic SearchField", async () => {

@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-2.0-only
  */
 
-import { click, render, screen, waitFor, within } from "utils/test-utils";
+import { click, render, screen, type, waitFor, within } from "utils/test-utils";
 
 import { PackageListActionScheduler } from "./PackageListActionScheduler";
 import { installPackageMocks } from "./story-fixtures";
@@ -36,6 +36,32 @@ beforeEach(() => {
 afterEach(() => restore());
 
 const checkboxFor = (name: string) => within(screen.getByRole("row", { name })).getByRole("checkbox");
+
+test("distinguishes selected packages outside the current filter", async () => {
+  render(<PackageListActionScheduler {...props} />);
+  await screen.findByText("ptf-18134-2-1");
+  const search = screen.getByPlaceholderText("Filter by package name");
+
+  await type(search, "18102");
+  await screen.findByText(/across all pages selected/i);
+  expect((checkboxFor("ptf-18102-1-1") as HTMLInputElement).checked).toBe(true);
+
+  await type(search, "18134");
+  await screen.findByText("ptf-18134-2-1");
+  expect((checkboxFor("ptf-18134-2-1") as HTMLInputElement).checked).toBe(false);
+  expect(screen.queryByText(/across all pages selected/i)).toBeNull();
+  expect(screen.getByText(/0 selected in these results, 1 selected outside the current filter/i)).toBeTruthy();
+
+  await click(screen.getByRole("button", { name: /Select all 1 item across all pages/ }));
+  await screen.findByText("ptf-18134-2-1");
+  expect((checkboxFor("ptf-18134-2-1") as HTMLInputElement).checked).toBe(true);
+  expect(screen.getByText(/1 selected in these results, 1 selected outside the current filter/i)).toBeTruthy();
+  expect(screen.queryByRole("button", { name: /Select all/i })).toBeNull();
+
+  await click(screen.getByRole("button", { name: "Install PTFs" }));
+  await screen.findByText("ptf-18102-1-1.x86_64");
+  expect(screen.getByText("ptf-18134-2-1.x86_64")).toBeTruthy();
+});
 
 test("preserves selection after confirmation and clears it after scheduling", async () => {
   render(<PackageListActionScheduler {...props} />);
