@@ -23,6 +23,8 @@ import { Utils } from "utils/functions";
 import { DEPRECATED_unsafeEquals } from "utils/legacy";
 import Network from "utils/network";
 
+import { selectImageStore } from "./image-profile-store-selection";
+
 // See java/core/src/main/resources/com/suse/manager/webui/templates/content_management/edit-profile.jade
 declare global {
   interface Window {
@@ -264,9 +266,10 @@ class CreateImageProfile extends Component<Props, State> {
   getImageStores(type) {
     return Network.get("/rhn/manager/api/cm/imagestores/type/" + type).then((data) => {
       this.setState((prevState) => {
-        // Preselect store after retrieval
-        const model = Object.assign({}, prevState.model, { imageStore: data[0] && data[0].label });
-        const storeUri = data[0] && data[0].uri;
+        // This preselection only matters for new profiles. Existing profiles keep their store.
+        const selected = selectImageStore(data, prevState.model.imageStore);
+        const model = Object.assign({}, prevState.model, { imageStore: selected && selected.label });
+        const storeUri = selected && selected.uri;
 
         return {
           imageStores: data,
@@ -288,7 +291,6 @@ class CreateImageProfile extends Component<Props, State> {
         label={t("Target Image Store")}
         required
         onChange={this.handleImageStoreChange}
-        disabled={type === "kiwi"}
         labelClass="col-md-3"
         divClass="col-md-6"
         hint={this.state.storeUri}

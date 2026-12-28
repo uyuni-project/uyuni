@@ -265,7 +265,7 @@ public class ImageInfoHandler extends BaseHandler {
      * @param arch The architecture
      * @return the image id
      *
-     * @apidoc.doc Import an image and schedule an inspect afterwards
+     * @apidoc.doc Import an image into the default OS image store and schedule an inspect afterwards
      * @apidoc.param #session_key()
      * @apidoc.param #param_desc("string", "name", "image name as specified in the store")
      * @apidoc.param #param_desc("string", "version", "version to import")
@@ -273,11 +273,39 @@ public class ImageInfoHandler extends BaseHandler {
      * @apidoc.returntype #param("int", "the ID of the image")
      */
     public Long importOSImage(User loggedInUser, String name, String version, String arch) {
+        ImageStore defaultStore = ImageStoreFactory.lookupDefaultOSImageStore(loggedInUser.getOrg())
+                .orElseThrow(NoSuchImageStoreException::new);
+        return importOSImage(loggedInUser, name, version, arch, defaultStore.getLabel());
+    }
+
+    /**
+     * Import an OS image into an OS image store
+     * @param loggedInUser The current user
+     * @param name The name
+     * @param version The version
+     * @param arch The architecture
+     * @param storeLabel The OS image store label
+     * @return the image id
+     *
+     * @apidoc.doc Import an image into an OS image store and schedule an inspect afterwards
+     * @apidoc.param #session_key()
+     * @apidoc.param #param_desc("string", "name", "image name as specified in the store")
+     * @apidoc.param #param_desc("string", "version", "version to import")
+     * @apidoc.param #param_desc("string", "arch", "image architecture")
+     * @apidoc.param #param_desc("string", "storeLabel", "label of the target OS image store")
+     * @apidoc.returntype #param("int", "the ID of the image")
+     */
+    public Long importOSImage(User loggedInUser, String name, String version, String arch,
+            String storeLabel) {
         if (StringUtils.isEmpty(name)) {
             throw new InvalidParameterException("Image name cannot be empty.");
         }
-        ImageStore store = ImageStoreFactory.lookupBylabelAndOrg("SUSE Manager OS Image Store", loggedInUser.getOrg())
+        ImageStore store = ImageStoreFactory
+                        .lookupBylabelAndOrg(storeLabel, loggedInUser.getOrg())
                         .orElseThrow(NoSuchImageStoreException::new);
+        if (!ImageStoreFactory.TYPE_OS_IMAGE.equals(store.getStoreType())) {
+            throw new InvalidParameterException("Store is not an OS image store: " + storeLabel);
+        }
 
         // Create an image info entry
         ImageInfo info = new ImageInfo();
@@ -318,15 +346,14 @@ public class ImageInfoHandler extends BaseHandler {
      * @apidoc.returntype #return_int_success()
      */
     public int deleteImageFile(User loggedInUser, Integer imageId, String file) {
-        Optional<ImageFile> opt = ImageInfoFactory.lookupImageFile(loggedInUser.getOrg(), file);
+        ImageInfo image = ImageInfoFactory.lookupByIdAndOrg(imageId, loggedInUser.getOrg())
+                .orElseThrow(NoSuchImageException::new);
+
+        Optional<ImageFile> opt = image.getImageFiles().stream()
+                .filter(imageFile -> imageFile.getFile().equals(file))
+                .findFirst();
 
         if (!opt.isPresent()) {
-            throw new EntityNotExistsFaultException(file);
-        }
-
-        if (opt.get().getImageInfo().getId() != imageId.longValue()) {
-            // the found file belongs to different image
-            // there is no file attached to this image
             throw new EntityNotExistsFaultException(file);
         }
 
@@ -358,12 +385,17 @@ public class ImageInfoHandler extends BaseHandler {
         if (!opt.isPresent()) {
             throw new NoSuchImageException();
         }
+        ImageInfo image = opt.get();
+        ImageStore store = image.getStore();
+        if (store == null || !ImageStoreFactory.TYPE_OS_IMAGE.equals(store.getStoreType())) {
+            throw new InvalidParameterException("The image is not stored in an OS image store.");
+        }
 
-        if (ImageInfoFactory.lookupImageFile(loggedInUser.getOrg(), file).isPresent()) {
+        if (ImageInfoFactory.lookupImageFile(store, file).isPresent()) {
             throw new EntityExistsFaultException(file);
         }
 
-        if (ImageInfoFactory.lookupDeltaImageFile(loggedInUser.getOrg(), file).isPresent()) {
+        if (ImageInfoFactory.lookupDeltaImageFile(store, file).isPresent()) {
             throw new EntityExistsFaultException(file);
         }
 
@@ -371,8 +403,8 @@ public class ImageInfoHandler extends BaseHandler {
         imageFile.setFile(file);
         imageFile.setType(type);
         imageFile.setExternal(external);
-        imageFile.setImageInfo(opt.get());
-        opt.get().getImageFiles().add(imageFile);
+        imageFile.setImageInfo(image);
+        image.getImageFiles().add(imageFile);
         return 1L;
     }
 

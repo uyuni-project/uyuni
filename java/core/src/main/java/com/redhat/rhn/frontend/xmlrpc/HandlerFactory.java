@@ -210,7 +210,7 @@ public class HandlerFactory {
         factory.addHandler("errata", new ErrataHandler());
         factory.addHandler("formula", new FormulaHandler(formulaManager, saltApi));
         factory.addHandler("image.delta", new DeltaImageInfoHandler());
-        factory.addHandler("image.store", new ImageStoreHandler());
+        factory.addHandler("image.store", new ImageStoreHandler(saltApi));
         factory.addHandler("image.profile", new ImageProfileHandler());
         factory.addHandler("image", new ImageInfoHandler(saltApi));
         factory.addHandler("kickstart", new KickstartHandler());

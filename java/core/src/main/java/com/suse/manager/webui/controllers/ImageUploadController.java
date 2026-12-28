@@ -18,12 +18,15 @@
 package com.suse.manager.webui.controllers;
 
 import static com.suse.manager.webui.services.SaltConstants.SALT_FILE_GENERATION_TEMP_PATH;
+import static com.suse.manager.webui.utils.SparkApplicationHelper.badRequest;
 import static com.suse.manager.webui.utils.SparkApplicationHelper.internalServerError;
 import static com.suse.manager.webui.utils.SparkApplicationHelper.result;
 import static com.suse.manager.webui.utils.SparkApplicationHelper.withUser;
 
 import com.redhat.rhn.GlobalInstanceHolder;
 import com.redhat.rhn.domain.image.ImageInfoFactory;
+import com.redhat.rhn.domain.image.ImageStore;
+import com.redhat.rhn.domain.image.ImageStoreFactory;
 import com.redhat.rhn.domain.image.OSImageStoreUtils;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.manager.EntityExistsException;
@@ -99,20 +102,36 @@ public class ImageUploadController {
                     new JakartaServletFileUpload<>(fileItemFactory).parseRequest(request.raw());
 
             try {
-                items.stream().forEach(item -> {
+                String storeLabel = items.stream()
+                        .filter(FileItem::isFormField)
+                        .filter(item -> "store".equals(item.getFieldName()))
+                        .findFirst()
+                        .map(item -> {
+                            try {
+                                return item.getString();
+                            }
+                            catch (IOException e) {
+                                throw new RuntimeException("Cannot read the store field", e);
+                            }
+                        })
+                        .orElse(null);
+
+                ImageStore store = resolveOSImageStore(storeLabel, user);
+
+                items.stream().filter(item -> !item.isFormField()).forEach(item -> {
                     String submittedName = item.getName();
                     String safeName = FilenameUtils.getName(submittedName);
                     if (safeName == null || safeName.trim().isBlank() || !safeName.equals(submittedName)) {
                         throw new IllegalArgumentException("Invalid filename");
                     }
-                    Path baseDir = Paths.get(OSImageStoreUtils.getOSImageStorePathForOrg(user.getOrg()))
+                    Path baseDir = Paths.get(OSImageStoreUtils.getOSImageStorePathForStore(store))
                             .toAbsolutePath().normalize();
                     Path destination = baseDir.resolve(safeName).normalize();
                     if (!destination.startsWith(baseDir)) {
                         throw new IllegalArgumentException("Invalid image destination");
                     }
-                    if (ImageInfoFactory.lookupDeltaImageFile(user.getOrg(), safeName).isPresent() ||
-                        ImageInfoFactory.lookupImageFile(user.getOrg(), safeName).isPresent()) {
+                    if (ImageInfoFactory.lookupDeltaImageFile(store, safeName).isPresent() ||
+                        ImageInfoFactory.lookupImageFile(store, safeName).isPresent()) {
                         throw new EntityExistsException("Image file already exists");
                     }
                     DiskFileItem diskFileItem = (DiskFileItem) item;
@@ -158,8 +177,29 @@ public class ImageUploadController {
         }
         catch (Exception e) {
             LOG.error("Image upload error", e);
-            return internalServerError(response, e.getMessage());
+            if (e instanceof IllegalArgumentException || e instanceof EntityExistsException) {
+                return badRequest(response, e.getMessage());
+            }
+            return internalServerError(response, "Image upload failed");
         }
         return result(response, ResultJson.success(), new TypeToken<>() { });
+    }
+
+    private static ImageStore resolveOSImageStore(String storeLabel, User user) {
+        ImageStore store;
+        if (storeLabel == null || storeLabel.isBlank()) {
+            store = ImageStoreFactory.lookupDefaultOSImageStore(user.getOrg())
+                    .orElseThrow(() -> new IllegalArgumentException(
+                            "No default OS Image store found for the organization"));
+        }
+        else {
+            store = ImageStoreFactory.lookupBylabelAndOrg(storeLabel, user.getOrg())
+                    .orElseThrow(() -> new IllegalArgumentException("Image store not found: " + storeLabel));
+        }
+
+        if (!ImageStoreFactory.TYPE_OS_IMAGE.equals(store.getStoreType())) {
+            throw new IllegalArgumentException("Image store is not an OS Image store: " + store.getLabel());
+        }
+        return store;
     }
 }

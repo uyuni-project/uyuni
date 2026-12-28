@@ -48,16 +48,24 @@ public class OSImageStoreUtils {
     }
 
     /**
+     * Returns the OS Image Store Path of a store
+     *
+     * @param store the OS image store
+     * @return the full local path
+     */
+    public static String getOSImageStorePathForStore(ImageStore store) {
+        assertOSImageStore(store);
+        return osImageStorePath + store.getUri();
+    }
+
+    /**
      * Returns a OS Image Store Path for an Image
      *
      * @param image the OS image
      * @return the full local path
      */
     public static String getOSImageStorePathForImage(ImageInfo image) {
-        if (!image.getStore().getStoreType().equals(ImageStoreFactory.TYPE_OS_IMAGE)) {
-            throw new IllegalArgumentException("Image store is not OS Image Store");
-        }
-        return getOSImageStorePathForOrg(image.getOrg());
+        return getOSImageStorePathForStore(resolveStore(image));
     }
 
     /**
@@ -90,6 +98,17 @@ public class OSImageStoreUtils {
     }
 
     /**
+     * Returns the OS Image Store URI of a store
+     *
+     * @param store the OS image store
+     * @return the full URI
+     */
+    public static String getOSImageStoreURIForStore(ImageStore store) {
+        assertOSImageStore(store);
+        return getOSImageStoreURI() + store.getUri();
+    }
+
+    /**
      * Returns an OS Image File local path
      *
      * @param file the image file
@@ -99,7 +118,7 @@ public class OSImageStoreUtils {
         if (file.isExternal()) {
             throw new IllegalArgumentException("External file has no local path");
         }
-        return getOSImageStorePathForOrg(file.getImageInfo().getOrg()) + file.getFile();
+        return getOSImageStorePathForImage(file.getImageInfo()) + file.getFile();
     }
 
     /**
@@ -112,7 +131,7 @@ public class OSImageStoreUtils {
         if (file.isExternal()) {
             return file.getFile();
         }
-        return getOSImageStoreURIForOrg(file.getImageInfo().getOrg()) + file.getFile();
+        return getOSImageStoreURIForStore(resolveStore(file.getImageInfo())) + file.getFile();
     }
 
     /**
@@ -125,4 +144,18 @@ public class OSImageStoreUtils {
         return getOSImageStorePathForImage(delta.getSourceImageInfo()) + delta.getFile();
     }
 
+    private static void assertOSImageStore(ImageStore store) {
+        if (store == null || !ImageStoreFactory.TYPE_OS_IMAGE.equals(store.getStoreType())) {
+            throw new IllegalArgumentException("Image store is not OS Image Store");
+        }
+    }
+
+    private static ImageStore resolveStore(ImageInfo image) {
+        if (image.getStore() != null) {
+            return image.getStore();
+        }
+        return ImageStoreFactory.lookupDefaultOSImageStore(image.getOrg())
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "No image store is set for the image and its organization has no default OS Image store"));
+    }
 }

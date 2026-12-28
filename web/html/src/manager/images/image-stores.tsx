@@ -30,6 +30,8 @@ declare global {
 
 const messageMap = {
   not_found: t("Image store cannot be found."),
+  default_store: t("The default OS Image store cannot be deleted."),
+  not_os_image_store: t("The selected image store is not an OS image store."),
   delete_success: t("Image store has been deleted."),
   delete_success_p: t("Image stores have been deleted."),
 };
@@ -97,34 +99,49 @@ class ImageStores extends Component<Props, State> {
   };
 
   deleteStores = (idList) => {
-    return Network.post("/rhn/manager/api/cm/imagestores/delete", idList).then((data) => {
-      if (data.success) {
-        this.setState((prevState) => ({
-          messages: (
-            <Messages
-              items={[
-                {
-                  severity: "success",
-                  text: messageMap[idList.length > 1 ? "delete_success_p" : "delete_success"],
-                },
-              ]}
-            />
-          ),
-          imagestores: prevState.imagestores.filter((store) => !idList.includes(store.id)),
-          selectedItems: prevState.selectedItems.filter((item) => !idList.includes(item)),
-        }));
-      } else {
-        this.setState({
-          messages: (
-            <Messages
-              items={data.messages.map((msg) => {
-                return { severity: "error", text: messageMap[msg] };
-              })}
-            />
-          ),
-        });
-      }
+    return Network.post("/rhn/manager/api/cm/imagestores/delete", idList)
+      .then((data) => {
+        if (data.success) {
+          this.setState((prevState) => ({
+            messages: (
+              <Messages
+                items={[
+                  {
+                    severity: "success",
+                    text: messageMap[idList.length > 1 ? "delete_success_p" : "delete_success"],
+                  },
+                ]}
+              />
+            ),
+            imagestores: prevState.imagestores.filter((store) => !idList.includes(store.id)),
+            selectedItems: prevState.selectedItems.filter((item) => !idList.includes(item)),
+          }));
+        } else {
+          this.setMessages(data.messages);
+        }
+      })
+      .catch(this.handleError);
+  };
+
+  setMessages = (messages) => {
+    this.setState({
+      messages: (
+        <Messages
+          items={messages.map((msg) => {
+            return { severity: "error", text: messageMap[msg] ?? msg };
+          })}
+        />
+      ),
     });
+  };
+
+  handleError = (error) => {
+    const response = error?.responseJSON ?? error;
+    if (response?.messages?.length) {
+      this.setMessages(response.messages);
+    } else {
+      this.setState({ messages: <Messages items={Network.responseErrorMessage(error)} /> });
+    }
   };
 
   isFiltered(criteria) {
@@ -132,6 +149,9 @@ class ImageStores extends Component<Props, State> {
   }
 
   render() {
+    const selectedStores = this.state.imagestores.filter((store) => this.state.selectedItems.includes(store.id));
+    const selectedIncludesOSImageStore = selectedStores.some((store) => store.storeType === "os_image");
+
     const panelButtons = (
       <div className="pull-right btn-group">
         {window.isAdmin && this.state.selectedItems.length > 0 && (
@@ -172,7 +192,7 @@ class ImageStores extends Component<Props, State> {
             identifier={(imagestore) => imagestore.id}
             initialSortColumnKey="id"
             searchField={<SearchField filter={this.searchData} />}
-            selectable
+            selectable={(row) => !row.isDefault}
             selectedItems={this.state.selectedItems}
             onSelect={this.handleSelectItems}
           >
@@ -206,14 +226,16 @@ class ImageStores extends Component<Props, State> {
                         icon="fa-edit"
                         href={"/rhn/manager/cm/imagestores/edit/" + row.id}
                       />
-                      <ModalButton
-                        className="btn-default btn-sm"
-                        title={t("Delete")}
-                        icon="fa-trash"
-                        target="delete-modal"
-                        item={row}
-                        onClick={this.selectStore}
-                      />
+                      {!row.isDefault && (
+                        <ModalButton
+                          className="btn-default btn-sm"
+                          title={t("Delete")}
+                          icon="fa-trash"
+                          target="delete-modal"
+                          item={row}
+                          onClick={this.selectStore}
+                        />
+                      )}
                     </div>
                   );
                 }}
@@ -228,6 +250,14 @@ class ImageStores extends Component<Props, State> {
             <span>
               {t("Are you sure you want to delete store")}{" "}
               <strong>{this.state.selected ? this.state.selected.label : ""}</strong>?
+              {this.state.selected?.storeType === "os_image" && (
+                <>
+                  <br />
+                  {t("Deleting an OS image store also removes its images and the profiles that target it.")}
+                  <br />
+                  {t("The store directory is not removed.")}
+                </>
+              )}
             </span>
           }
           item={this.state.selected}
@@ -244,6 +274,14 @@ class ImageStores extends Component<Props, State> {
                 : t("Are you sure you want to delete selected stores? ({count} stores selected)", {
                     count: this.state.selectedItems.length,
                   })}
+              {selectedIncludesOSImageStore && (
+                <>
+                  <br />
+                  {t("Deleting an OS image store also removes its images and the profiles that target it.")}
+                  <br />
+                  {t("The store directory is not removed.")}
+                </>
+              )}
             </span>
           }
           onConfirm={() => this.deleteStores(this.state.selectedItems)}

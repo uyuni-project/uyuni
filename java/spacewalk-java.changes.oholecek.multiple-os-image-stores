@@ -1,0 +1,4 @@
+- Support multiple OS image stores per organization with
+  per-store recognized file types
+- Add API and Web UI to manage those stores and their file
+  types

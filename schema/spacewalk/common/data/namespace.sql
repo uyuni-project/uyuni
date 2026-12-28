@@ -1646,7 +1646,19 @@ INSERT INTO access.namespace (namespace, access_mode, description)
     VALUES ('api.image.profile.set_details', 'W', 'Set details of an image profile')
     ON CONFLICT (namespace, access_mode) DO NOTHING;
 INSERT INTO access.namespace (namespace, access_mode, description)
+    VALUES ('api.image.store.add_file_type', 'W', 'Add a file type to an OS image store')
+    ON CONFLICT (namespace, access_mode) DO NOTHING;
+INSERT INTO access.namespace (namespace, access_mode, description)
     VALUES ('api.image.store.create', 'W', 'Create a new image store')
+    ON CONFLICT (namespace, access_mode) DO NOTHING;
+INSERT INTO access.namespace (namespace, access_mode, description)
+    VALUES ('api.image.store.list_file_types', 'R', 'List file types of an OS image store')
+    ON CONFLICT (namespace, access_mode) DO NOTHING;
+INSERT INTO access.namespace (namespace, access_mode, description)
+    VALUES ('api.image.store.remove_file_type', 'W', 'Remove a file type from an OS image store')
+    ON CONFLICT (namespace, access_mode) DO NOTHING;
+INSERT INTO access.namespace (namespace, access_mode, description)
+    VALUES ('api.image.store.set_file_type_enabled', 'W', 'Enable or disable a file type of an OS image store')
     ON CONFLICT (namespace, access_mode) DO NOTHING;
 INSERT INTO access.namespace (namespace, access_mode, description)
     VALUES ('api.image.store.delete', 'W', 'Delete an image store')

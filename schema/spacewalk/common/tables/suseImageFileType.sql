@@ -14,19 +14,21 @@
 CREATE TABLE suseImageFileType
 (
     id        INT GENERATED ALWAYS AS IDENTITY,
-    org_id    NUMERIC
-                CONSTRAINT suse_img_type_files_oid_fk
-                  REFERENCES web_customer (id)
+    store_id  NUMERIC NULL
+                CONSTRAINT suse_img_type_files_sid_fk
+                  REFERENCES suseImageStore (id)
                   ON DELETE CASCADE,
     extension VARCHAR(64) NOT NULL,
     filetype  VARCHAR(16) DEFAULT 'image' NOT NULL,
     comment   TEXT,
     enabled   BOOLEAN DEFAULT TRUE NOT NULL,
     CONSTRAINT suse_img_type_files_pk PRIMARY KEY (id),
-    CONSTRAINT suse_img_type_files_oid_ext_uq UNIQUE (org_id, extension)
+    CONSTRAINT suse_img_type_files_sid_ext_uq UNIQUE (store_id, extension)
 );
 
--- NULL org_id are the defaults of the instance, UNIQUE does not treat NULLs as equal
-CREATE UNIQUE INDEX suse_img_type_files_default_ext_uq
+-- NULL store_id rows are the template defaults of the instance, UNIQUE does not treat NULLs as equal
+CREATE UNIQUE INDEX suse_img_type_files_tmpl_ext_uq
     ON suseImageFileType (extension)
-    WHERE org_id IS NULL;
+    WHERE store_id IS NULL;
+
+COMMENT ON TABLE suseImageFileType IS 'Recognized file types per OS image store. A NULL store_id marks the read-only template row used to seed an org''s default store.';

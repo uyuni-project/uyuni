@@ -1265,6 +1265,26 @@ INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     ON CONFLICT DO NOTHING;
 INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'cm.store.details' AND ns.access_mode = 'R'
+    AND ep.endpoint = '/manager/api/cm/imagestores/:id/filetypes' AND ep.http_method = 'GET'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'cm.store.details' AND ns.access_mode = 'W'
+    AND ep.endpoint = '/manager/api/cm/imagestores/:id/filetypes/add' AND ep.http_method = 'POST'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'cm.store.details' AND ns.access_mode = 'W'
+    AND ep.endpoint = '/manager/api/cm/imagestores/:id/filetypes/update' AND ep.http_method = 'POST'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'cm.store.details' AND ns.access_mode = 'W'
+    AND ep.endpoint = '/manager/api/cm/imagestores/:id/filetypes/delete' AND ep.http_method = 'POST'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
     WHERE ns.namespace = 'cm.build' AND ns.access_mode = 'W'
     AND ep.endpoint = '/manager/api/cm/imageprofiles' AND ep.http_method = 'GET'
     ON CONFLICT DO NOTHING;
@@ -7300,6 +7320,26 @@ INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
     WHERE ns.namespace = 'api.image.store.set_details' AND ns.access_mode = 'W'
     AND ep.endpoint = '/manager/api/image/store/setDetails' AND ep.http_method = 'POST'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'api.image.store.add_file_type' AND ns.access_mode = 'W'
+    AND ep.endpoint = '/manager/api/image/store/addFileType' AND ep.http_method = 'POST'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'api.image.store.list_file_types' AND ns.access_mode = 'R'
+    AND ep.endpoint = '/manager/api/image/store/listFileTypes' AND ep.http_method = 'GET'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'api.image.store.remove_file_type' AND ns.access_mode = 'W'
+    AND ep.endpoint = '/manager/api/image/store/removeFileType' AND ep.http_method = 'POST'
+    ON CONFLICT DO NOTHING;
+INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
+    SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep
+    WHERE ns.namespace = 'api.image.store.set_file_type_enabled' AND ns.access_mode = 'W'
+    AND ep.endpoint = '/manager/api/image/store/setFileTypeEnabled' AND ep.http_method = 'POST'
     ON CONFLICT DO NOTHING;
 INSERT INTO access.endpointNamespace (namespace_id, endpoint_id)
     SELECT ns.id, ep.id FROM access.namespace ns, access.endpoint ep

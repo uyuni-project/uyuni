@@ -24,6 +24,7 @@ import static com.redhat.rhn.testing.ImageTestUtils.createImageProfile;
 import static com.redhat.rhn.testing.ImageTestUtils.createImageStore;
 import static com.redhat.rhn.testing.ImageTestUtils.createKiwiImageProfile;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
@@ -41,6 +42,7 @@ import com.redhat.rhn.domain.image.ImageInfoFactory;
 import com.redhat.rhn.domain.image.ImageOverview;
 import com.redhat.rhn.domain.image.ImageProfile;
 import com.redhat.rhn.domain.image.ImageStore;
+import com.redhat.rhn.domain.image.ImageStoreFactory;
 import com.redhat.rhn.domain.org.CustomDataKey;
 import com.redhat.rhn.domain.org.CustomDataKeyTest;
 import com.redhat.rhn.domain.rhnpackage.Package;
@@ -55,6 +57,7 @@ import com.redhat.rhn.frontend.dto.ScheduledAction;
 import com.redhat.rhn.frontend.xmlrpc.BaseHandlerTestCase;
 import com.redhat.rhn.frontend.xmlrpc.EntityExistsFaultException;
 import com.redhat.rhn.frontend.xmlrpc.EntityNotExistsFaultException;
+import com.redhat.rhn.frontend.xmlrpc.InvalidParameterException;
 import com.redhat.rhn.manager.action.ActionManager;
 import com.redhat.rhn.manager.entitlement.EntitlementManager;
 import com.redhat.rhn.manager.errata.cache.ErrataCacheManager;
@@ -81,6 +84,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.HashSet;
 import java.util.List;
@@ -342,6 +346,78 @@ public class ImageInfoHandlerTest extends BaseHandlerTestCase {
         }
 
 
+    }
+
+
+    @Test
+    public final void testImportOSImageToCustomStore() {
+        ImageStore store = ImageStoreFactory.createOSImageStore("custom", admin.getOrg());
+        TestUtils.flushSession();
+
+        Integer id = handler.importOSImage(admin, "customimg", "1.0.0", "x86_64-redhat-linux", "custom")
+                .intValue();
+
+        ImageInfo info = ImageInfoFactory.lookupById(id.longValue()).orElseThrow();
+        assertEquals(store, info.getStore());
+    }
+
+    @Test
+    public final void testImageFilesAreScopedToStore() {
+        ImageStoreFactory.createOSImageStore("store1", admin.getOrg());
+        ImageStoreFactory.createOSImageStore("store2", admin.getOrg());
+        TestUtils.flushSession();
+
+        Integer id1 = handler.importOSImage(admin, "img1", "1.0.0", "x86_64-redhat-linux", "store1")
+                .intValue();
+        Integer id2 = handler.importOSImage(admin, "img2", "1.0.0", "x86_64-redhat-linux", "store2")
+                .intValue();
+
+        context.checking(new Expectations() {{
+            allowing(saltServiceMock).removeFile(with(any(Path.class)));
+            will(returnValue(Optional.of(true)));
+        }});
+
+        handler.addImageFile(admin, id1, "same.tgz", "bundle", false);
+        // the same file name is free in another store
+        handler.addImageFile(admin, id2, "same.tgz", "bundle", false);
+        // but not twice in the same store
+        assertThrows(EntityExistsFaultException.class,
+                () -> handler.addImageFile(admin, id2, "same.tgz", "bundle", false));
+
+        handler.deleteImageFile(admin, id2, "same.tgz");
+
+        ImageInfo image1 = ImageInfoFactory.lookupById(id1.longValue()).orElseThrow();
+        ImageInfo image2 = ImageInfoFactory.lookupById(id2.longValue()).orElseThrow();
+        assertTrue(image1.getImageFiles().stream().anyMatch(f -> "same.tgz".equals(f.getFile())));
+        assertTrue(image2.getImageFiles().isEmpty());
+    }
+
+    @Test
+    public final void testAddImageFileRejectsImageWithoutOSStore() {
+        ImageInfo image = createImageInfo("noStoreImg", "1.0.0", admin);
+        image.setStore(null);
+        TestUtils.flushSession();
+
+        assertThrows(InvalidParameterException.class,
+                () -> handler.addImageFile(admin, image.getId().intValue(), "x.tgz", "bundle", false));
+    }
+
+    @Test
+    public final void testImportOSImageRejectsRegistryStore() {
+        ImageStore store = createImageStore("registry.reg", admin);
+
+        assertThrows(InvalidParameterException.class, () -> handler.importOSImage(admin, "customimg",
+                "1.0.0", "x86_64-redhat-linux", store.getLabel()));
+    }
+
+    @Test
+    public final void testImportOSImageUsesDefaultStore() {
+        Integer id = handler.importOSImage(admin, "defaultimg", "1.0.0", "x86_64-redhat-linux")
+                .intValue();
+
+        ImageStore defaultStore = ImageStoreFactory.lookupDefaultOSImageStore(admin.getOrg()).orElseThrow();
+        ImageInfo info = ImageInfoFactory.lookupById(id.longValue()).orElseThrow();
+        assertEquals(defaultStore, info.getStore());
     }
 
 

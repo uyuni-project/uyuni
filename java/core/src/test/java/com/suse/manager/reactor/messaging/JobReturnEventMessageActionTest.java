@@ -53,10 +53,12 @@ import com.redhat.rhn.domain.channel.ChannelFactoryTest;
 import com.redhat.rhn.domain.common.ChecksumFactory;
 import com.redhat.rhn.domain.formula.FormulaFactory;
 import com.redhat.rhn.domain.image.ImageFile;
+import com.redhat.rhn.domain.image.ImageFileTypeFactory;
 import com.redhat.rhn.domain.image.ImageInfo;
 import com.redhat.rhn.domain.image.ImageInfoFactory;
 import com.redhat.rhn.domain.image.ImageProfile;
 import com.redhat.rhn.domain.image.ImageStore;
+import com.redhat.rhn.domain.image.ImageStoreFactory;
 import com.redhat.rhn.domain.image.OSImageStoreUtils;
 import com.redhat.rhn.domain.kickstart.KickstartTestUtils;
 import com.redhat.rhn.domain.product.ReleaseStage;
@@ -1981,6 +1983,57 @@ public class JobReturnEventMessageActionTest extends JMockBaseTestCaseWithUser {
                 assertEquals(DigestUtils.sha256Hex(Path.of(file.getFile()).getFileName().toString()),
                         file.getChecksum().getChecksum());
             });
+        });
+        ImageInfoFactory.delete(image, saltServiceMock);
+        TestUtils.flushSession();
+    }
+
+    @Test
+    public void testKiwiImageBuildToCustomStore() throws Exception {
+        KickstartTestUtils.setupTestConfiguration(user);
+        ImageInfoFactory.setTaskomaticApi(getTaskomaticApi());
+        MinionServer server = MinionServerFactoryTest.createTestMinionServer(user);
+        server.setMinionId("minion.local");
+        server.setServerArch(ServerFactory.lookupServerArchByLabel("x86_64-redhat-linux"));
+        ServerFactory.save(server);
+
+        ImageStore customStore = ImageStoreFactory.createOSImageStore("custom", user.getOrg());
+        ImageFileTypeFactory.setEnabled(customStore, ".kernel", false);
+        TestUtils.flushSession();
+
+        context().checking(new Expectations() {{
+            allowing(saltServiceMock).generateSSHKey(with(equal(SaltSSHService.SSH_KEY_PATH)),
+                    with(equal(SaltSSHService.SUMA_SSH_PUB_KEY)));
+            allowing(saltServiceMock).collectKiwiImage(with(equal(server)), with(any(String.class)),
+                    with(equal(OSImageStoreUtils.getOSImageStorePathForStore(customStore) +
+                            "POS_Image_JeOS7-7.0.0-1/")));
+            will(writeCollectedFile());
+            allowing(saltServiceMock).removeFile(with(any(Path.class)));
+            will(deleteCollectedFile());
+            allowing(saltServiceMock).copyFile(with(any(Path.class)), with(any(Path.class)));
+            will(returnValue(Optional.empty()));
+        }});
+        systemEntitlementManager.addEntitlementToServer(server, EntitlementManager.OSIMAGE_BUILD_HOST);
+
+        ActivationKey key = ImageTestUtils.createActivationKey(user);
+        ImageProfile profile = ImageTestUtils.createKiwiImageProfile("my-kiwi-image", key, user);
+        profile.setTargetStore(customStore);
+        profile = TestUtils.saveAndFlush(profile);
+
+        ImageInfo image = doTestKiwiImageBuild(server, profile, "image.build.kiwi.json", (info) -> {
+            assertEquals("POS_Image_JeOS7", info.getName());
+            assertEquals("7.0.0", info.getVersion());
+            assertEquals(1, info.getRevisionNumber());
+            assertNull(info.getChecksum());
+            assertEquals(customStore, info.getStore());
+
+            String pathPrefix = "POS_Image_JeOS7-7.0.0-1/";
+            String basename = "POS_Image_JeOS7.x86_64-7.0.0";
+            // .kernel is disabled for the custom store, so only the image and its initrd are collected
+            assertEquals(Set.of(
+                    pathPrefix + basename,
+                    pathPrefix + basename + ".initrd"),
+                    info.getImageFiles().stream().map(ImageFile::getFile).collect(Collectors.toSet()));
         });
         ImageInfoFactory.delete(image, saltServiceMock);
         TestUtils.flushSession();
