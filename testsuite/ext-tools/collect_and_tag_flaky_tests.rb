@@ -223,15 +223,18 @@ def main
   }
 
   columns.each do |column, tag|
-    gh_cards = fetch_github_issues(organization, project_number, column, headers, ci_label)
+    begin
+      gh_cards = fetch_github_issues(organization, project_number, column, headers, ci_label)
+    rescue SystemCallError, SocketError, Timeout::Error, OpenSSL::SSL::SSLError => e
+      # Tagging is best effort: a GitHub outage must not fail the whole test job
+      warn "WARNING: Could not fetch the '#{column}' column from GitHub (#{e.class}: #{e.message}), skipping tagging."
+      next
+    end
     puts ">> Found #{gh_cards.length} issues in the '#{column}' column of the GitHub project board."
     unless gh_cards.empty?
       features_tagged, scenarios_tagged = tag_cucumber_feature_files(directory_path, gh_cards, tag, regex_on_gh_card_title)
       puts ">> Tagged #{features_tagged} feature and #{scenarios_tagged} scenarios with the '#{tag}' tag."
     end
-  rescue SystemCallError, SocketError, Timeout::Error, OpenSSL::SSL::SSLError => e
-    # Tagging is best effort: a GitHub outage must not fail the whole test job
-    warn "WARNING: Could not fetch the '#{column}' column from GitHub (#{e.class}: #{e.message}), skipping tagging."
   end
 end
 
