@@ -64,8 +64,8 @@ def fetch_github_issues(organization, project_number, column, headers, ci_label)
 
     if response.code == '200'
       parsed_response = JSON.parse(response.body)
-      if parsed_response['data']
-        items = parsed_response['data']['organization']['projectV2']['items']
+      items = parsed_response.dig('data', 'organization', 'projectV2', 'items')
+      if items
         nodes = items['nodes']
         nodes.each do |item|
           status_field = item['fieldValueByName']
@@ -92,7 +92,9 @@ def fetch_github_issues(organization, project_number, column, headers, ci_label)
 
         after = page_info['endCursor']
       else
-        puts 'No data found in the GraphQL response.'
+        # A 200 without data (rate limit, missing scope) would repeat forever with the same cursor
+        warn "WARNING: No data found in the GraphQL response: #{parsed_response['errors']}"
+        break
       end
     else
       puts "HTTP Request failed with status code: #{response.code}"
@@ -225,7 +227,7 @@ def main
   columns.each do |column, tag|
     begin
       gh_cards = fetch_github_issues(organization, project_number, column, headers, ci_label)
-    rescue SystemCallError, SocketError, Timeout::Error, OpenSSL::SSL::SSLError => e
+    rescue SystemCallError, SocketError, EOFError, Timeout::Error, OpenSSL::SSL::SSLError, JSON::ParserError => e
       # Tagging is best effort: a GitHub outage must not fail the whole test job
       warn "WARNING: Could not fetch the '#{column}' column from GitHub (#{e.class}: #{e.message}), skipping tagging."
       next
