@@ -1905,7 +1905,7 @@ def complete_softwarechannel_adderrata(self, text, line, beg, end):
 
     if len(parts) <= 3:
         return tab_completer(self.do_softwarechannel_list("", True), text)
-    elif len(parts) > 3:
+    else:
         return self.tab_complete_errata(text)
 
     return None
