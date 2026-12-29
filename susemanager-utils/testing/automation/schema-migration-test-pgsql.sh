@@ -33,11 +33,15 @@ echo "Loading ${VPRODUCT}"
 . ${HERE}/${VPRODUCT}
 GITROOT=`readlink -f ${HERE}/../../../`
 
-# File created by Gitarro with info about a PR, it only exists when we are testing a PR
-GITARRO_JSON="${GITROOT}/../.gitarro_pr.json"
-
-# Make it available for the container
-cp ${GITARRO_JSON} ${GITROOT}
+# File created by Gitarro (in parent dir) or GitHub Actions (in repo root)
+if [ -f "${GITROOT}/.gitarro_pr.json" ]; then
+  GITARRO_JSON="${GITROOT}/.gitarro_pr.json"
+else
+  GITARRO_JSON="${GITROOT}/../.gitarro_pr.json"
+  if [ -f "${GITARRO_JSON}" ]; then
+    cp "${GITARRO_JSON}" "${GITROOT}"
+  fi
+fi
 GITARRO_JSON_CONTAINER="/manager/.gitarro_pr.json"
 
 # we need a special (old) baseimage to migrate to current schema
@@ -55,6 +59,7 @@ fi
 INITIAL_CMD="/manager/susemanager-utils/testing/automation/initial-objects.sh"
 MIGRATION_TEST="/manager/susemanager-utils/testing/docker/scripts/schema_migration_test_pgsql.sh \"${SCHEMA_PACKAGES}\""
 IDEMPOTENCY_TEST="/manager/susemanager-utils/testing/docker/scripts/schema_idempotency_test_pgsql.py ${IDEMPOTENCY_PARAMS}"
+SCRATCH_VS_UPGRADE_TEST="/manager/susemanager-utils/testing/docker/scripts/schema_scratch_vs_upgrade_test_pgsql.py"
 CHOWN_CMD="/manager/susemanager-utils/testing/automation/chown-objects.sh $(id -u) $(id -g)"
 
-$EXECUTOR run --privileged --rm=true -v "$GITROOT:/manager" $REGISTRY/$PGSQL_CONTAINER /bin/bash -c "${INITIAL_CMD}; ${MIGRATION_TEST} && ${IDEMPOTENCY_TEST}; RET=\${?}; ${CHOWN_CMD} && exit \${RET}"
+$EXECUTOR run --privileged --rm=true -v "$GITROOT:/manager" $REGISTRY/$PGSQL_CONTAINER /bin/bash -c "${INITIAL_CMD}; ${MIGRATION_TEST} && ${IDEMPOTENCY_TEST} && ${SCRATCH_VS_UPGRADE_TEST}; RET=\${?}; ${CHOWN_CMD} && exit \${RET}"
