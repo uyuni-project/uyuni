@@ -33,58 +33,25 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # Same paths as the filters job in acceptance_tests_base.yml: the recommended tests
-      # are only needed when that workflow will run the acceptance tests.
-      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
-        id: filter
-        with:
-          predicate-quantifier: 'some'
-          filters: |
-            java:
-              - 'java/**'
-            web:
-              - 'web/html/src/**'
-            testsuite:
-              - 'testsuite/**'
-      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
-        id: bv_filter
-        with:
-          predicate-quantifier: 'every'
-          filters: |
-            not_build_validation:
-              - 'testsuite/**'
-              - '!testsuite/features/build_validation/**'
-
-      - name: Check if acceptance tests are required
-        id: required
-        env:
-          REQUIRED: ${{ steps.filter.outputs.java == 'true' || steps.filter.outputs.web == 'true' || ( steps.filter.outputs.testsuite == 'true' && steps.bv_filter.outputs.not_build_validation == 'true' ) }}
-        run: echo "acceptance_tests=${REQUIRED}" >> $GITHUB_OUTPUT
-
       - name: Run Redis container
-        if: steps.required.outputs.acceptance_tests == 'true'
         run: ./testsuite/podman_runner/run_redis.sh
 
       - name: Get changed files
-        if: steps.required.outputs.acceptance_tests == 'true'
         id: changed_files
         uses: Ana06/get-changed-files@25f79e676e7ea1868813e21465014798211fad8c # v2.3.0
         with:
           filter: '*.java'
 
       - name: Use Node.js 22
-        if: steps.required.outputs.acceptance_tests == 'true'
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
 
       - name: Install NPM Redis dependency
-        if: steps.required.outputs.acceptance_tests == 'true'
         run: npm i ioredis
 
       - id: tests_covering_pr
         name: Tests covering the Pull Request
-        if: steps.required.outputs.acceptance_tests == 'true'
         env:
           CHANGED_FILES: ${{ steps.changed_files.outputs.all }}
         run: |
