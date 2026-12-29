@@ -22,7 +22,15 @@ SPDX-License-Identifier: GPL-2.0-only
                  emptykey="yourrhn.jsp.systemgroups.none">
 
                 <rl:column headerkey="grouplist.jsp.status">
-                <a class="js-spa" href="/rhn/groups/ListErrata.do?sgid=${current.id}">
+                <c:choose>
+                        <c:when test="${current.mostSevereErrata == 'Outdated Packages'}">
+                        <c:set var="statusUrl" value="/rhn/groups/ListRemoveSystems.do?sgid=${current.id}" />
+                        </c:when>
+                        <c:otherwise>
+                        <c:set var="statusUrl" value="/rhn/groups/ListErrata.do?sgid=${current.id}" />
+                        </c:otherwise>
+                </c:choose>
+                <a class="js-spa" href="${statusUrl}">
                                 <c:choose>
                                         <c:when test="${current.mostSevereErrata == 'Security Advisory'}">
                                         <rhn:icon type="system-crit" title="grouplist.jsp.security" />
