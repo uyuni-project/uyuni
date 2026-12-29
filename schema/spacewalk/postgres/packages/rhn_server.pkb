@@ -673,8 +673,55 @@ update pg_settings set setting = 'rhn_server,' || setting where name = 'search_p
       create temp table if not exists tmp_hidden_packages on commit drop as
         select pid from suseServerAppStreamHiddenPackagesView where sid = server_id_in
         with no data;
-      insert into tmp_hidden_packages
-        select pid from suseServerAppStreamHiddenPackagesView where sid = server_id_in;
+      insert into tmp_hidden_packages (pid)
+        WITH subscribed_channels AS MATERIALIZED (
+            SELECT channel_id
+            FROM rhnServerChannel
+            WHERE server_id = server_id_in
+        ), server_streams AS MATERIALIZED (
+            SELECT name, stream, arch, context
+            FROM suseServerAppStream
+            WHERE server_id = server_id_in
+        ), api_package_names AS MATERIALIZED (
+            -- Historical versions can expose the same RPM name many times.
+            SELECT DISTINCT pn.id AS name_id
+            FROM server_streams s
+            JOIN suseAppStream m
+              ON m.name = s.name AND m.stream = s.stream AND m.arch = s.arch
+            JOIN suseAppStreamApi api ON api.module_id = m.id
+            JOIN rhnPackageName pn ON pn.name = api.rpm
+        ), enabled_packages AS MATERIALIZED (
+            SELECT DISTINCT package_id
+            FROM suseServerAppStreamPackageView
+            WHERE server_id = server_id_in
+        ), hidden_packages AS MATERIALIZED (
+            SELECT mp.package_id AS pid
+            FROM subscribed_channels ch
+            JOIN suseAppStream m ON m.channel_id = ch.channel_id
+            JOIN suseAppStreamPackage mp ON mp.module_id = m.id
+            WHERE NOT EXISTS (
+                SELECT 1
+                FROM server_streams s
+                WHERE s.name = m.name AND s.stream = m.stream
+                  AND s.arch = m.arch AND s.context = m.context
+            )
+            UNION
+            SELECT pkg.id AS pid
+            FROM api_package_names n
+            JOIN rhnPackage pkg ON pkg.name_id = n.name_id
+            WHERE EXISTS (
+                SELECT 1
+                FROM rhnChannelPackage cp
+                JOIN subscribed_channels ch ON ch.channel_id = cp.channel_id
+                WHERE cp.package_id = pkg.id
+            )
+            AND NOT EXISTS (
+                SELECT 1
+                FROM enabled_packages ep
+                WHERE ep.package_id = pkg.id
+            )
+        )
+        select pid from hidden_packages;
       analyze tmp_hidden_packages;
       create index on tmp_hidden_packages(pid);
 
