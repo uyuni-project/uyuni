@@ -131,10 +131,8 @@ public class ListControl {
             if (value != null) {
                 char val = value.charAt(0);
                 val = Character.toUpperCase(val);
-                if (!alphaSet.containsKey(val)) {
-                    // add the character to the set
-                    alphaSet.put(val, i + 1);
-                }
+                // add the character to the set
+                alphaSet.putIfAbsent(val, i + 1);
             }
             i++;
         }

@@ -107,10 +107,7 @@ public class SystemCompareDto {
                 Item i = new Item();
                 i.value = s;
                 itemized.add(i);
-                if (!similarity.containsKey(s)) {
-                    similarity.put(s, 0);
-                }
-                similarity.put(s, similarity.get(s) + 1);
+                similarity.merge(s, 1, Integer::sum);
             }
             compared.add(itemized);
         }
@@ -137,10 +134,7 @@ public class SystemCompareDto {
             Item i = new Item();
             i.value = s;
             compared.add(i);
-            if (!similarity.containsKey(s)) {
-                similarity.put(s, 0);
-            }
-            similarity.put(s, similarity.get(s) + 1);
+            similarity.merge(s, 1, Integer::sum);
         }
 
         for (Item item : compared) {
