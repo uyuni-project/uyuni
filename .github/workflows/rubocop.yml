@@ -36,3 +36,8 @@ jobs:
         bundle install
         bundle exec rubocop --version
         bundle exec rubocop features Rakefile ext-tools
+
+    - name: Run the ext-tools unit tests
+      run: |
+        cd testsuite
+        bundle exec ruby ext-tools/test_collect_and_tag_flaky_tests.rb

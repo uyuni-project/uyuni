@@ -71,7 +71,7 @@ def fetch_github_issues(organization, project_number, column, headers, ci_label)
           status_field = item['fieldValueByName']
           next if status_field.nil? || status_field['name'] != column
 
-          if status_field && status_field['item'] && status_field['item']['content']
+          if status_field['item'] && status_field['item']['content']
             issue_title = status_field['item']['content']['title']
             issue_url = status_field['item']['content']['url']
             next if issue_title.to_s.empty? || issue_url.to_s.empty?
@@ -136,9 +136,9 @@ def tag_cucumber_feature_files(directory_path, gh_cards, tag, regex_on_gh_card_t
             next
           end
 
-          feature_line_match = line.include?(match_feature)
+          feature_line_match = line.strip == match_feature
           feature_match = feature_line_match && !previous_line.include?("@#{tag}")
-          scenario_match = line.include?(match_scenario) && !previous_line.include?("@#{tag}")
+          scenario_match = line.strip == match_scenario && !previous_line.include?("@#{tag}")
 
           if feature_match
             puts "\n\e[34mMatched feature\e[0m  => #{match_feature} in #{cucumber_file_path}"
@@ -150,19 +150,13 @@ def tag_cucumber_feature_files(directory_path, gh_cards, tag, regex_on_gh_card_t
             temp_file.puts("@#{tag}")
             scenarios_tagged += 1
             feature_matched = false
-          else
-            # Do nothing
           end
           temp_file.puts(line)
           if feature_line_match
             related_card_line = "  * Related GitHub Card: #{url}\n"
             next_line = lines[index + 1]
-            if next_line&.match?(/^\s*\* Related GitHub Card:/)
-              skip_next_line = true
-              temp_file.puts(related_card_line) if next_line != related_card_line
-            else
-              temp_file.puts(related_card_line)
-            end
+            skip_next_line = true if next_line&.match?(/^\s*\* Related GitHub Card:/)
+            temp_file.puts(related_card_line)
           end
           previous_line = line
         end
@@ -240,4 +234,4 @@ def main
   end
 end
 
-main
+main if $PROGRAM_NAME == __FILE__
