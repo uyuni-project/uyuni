@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: Spacewalk\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-14 12:33+0100\n"
-"PO-Revision-Date: 2026-12-24 19:14+0000\n"
+"PO-Revision-Date: 2026-12-29 23:14+0000\n"
 "Last-Translator: Pasi Rikama <bhasic@gmail.com>\n"
 "Language-Team: Finnish <https://l10n.opensuse.org/projects/uyuni/backend/fi/>\n"
 "Language: fi\n"
@@ -649,11 +649,11 @@ msgstr ""
 
 #: ../common/rhnException.py:217
 msgid "SUSE Multi-Linux Manager Proxy session token is invalid."
-msgstr ""
+msgstr "SUSE Multi-Linux Manager Proxy:n istuntotunniste on virheellinen."
 
 #: ../common/rhnException.py:218
 msgid "SUSE Multi-Linux Manager Proxy session token has expired."
-msgstr ""
+msgstr "SUSE Multi-Linux Manager Proxy:n istuntotunniste on vanhentunut."
 
 #: ../common/rhnException.py:222
 msgid ""
@@ -696,7 +696,7 @@ msgstr "Virheenkorjaustiedotetta ei voitu hakea"
 
 #: ../common/rhnException.py:242
 msgid "File is missing"
-msgstr ""
+msgstr "Tiedosto puuttuu"
 
 #: ../common/rhnException.py:243
 msgid "Function retrieval error"
