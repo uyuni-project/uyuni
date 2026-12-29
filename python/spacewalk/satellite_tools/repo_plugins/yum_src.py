@@ -690,7 +690,7 @@ class ContentSource:
             self.proxy_url, self.proxy_user, self.proxy_pass = get_proxy(url)
             self.proxy_hostname = self.proxy_url
         elif os.path.isfile(REPOSYNC_ZYPPER_CONF):
-            zypper_cfg = configparser.ConfigParser()
+            zypper_cfg = configparser.ConfigParser(interpolation=None)
             # pylint: disable-next=unspecified-encoding
             zypper_cfg.read_file(open(REPOSYNC_ZYPPER_CONF))
             section_name = None
