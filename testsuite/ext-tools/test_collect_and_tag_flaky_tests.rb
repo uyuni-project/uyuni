@@ -1,0 +1,48 @@
+# Copyright (c) 2026 SUSE LLC.
+# SPDX-License-Identifier: MIT
+
+# Unit tests for collect_and_tag_flaky_tests.rb
+#
+# Usage: ruby ext-tools/test_collect_and_tag_flaky_tests.rb
+
+require 'minitest/autorun'
+require 'tmpdir'
+require_relative 'collect_and_tag_flaky_tests'
+
+# Tests how the Cucumber feature files get tagged for the cards of the GitHub board
+class TagCucumberFeatureFilesTest < Minitest::Test
+  # Runs the tagging on a temporary feature file with the given content and returns the new content
+  def tag(content, cards)
+    Dir.mktmpdir do |dir|
+      path = File.join(dir, 'my.feature')
+      File.write(path, content)
+      Dir.chdir(dir) { capture_io { tag_cucumber_feature_files(dir, cards, 'flaky', /Feature:(.*)Scenario:(.*)/) } }
+      File.read(path)
+    end
+  end
+
+  # Builds a board card for a scenario of "My feature"
+  def card(scenario)
+    { title: "Feature: My feature | Scenario: #{scenario}", url: 'https://example.com/issues/1' }
+  end
+
+  # The feature and the scenario get the tag, and the feature gets the link to the card
+  def test_tags_feature_and_scenario_and_adds_card_link
+    content = <<~GHERKIN
+      Feature: My feature
+
+        Scenario: My scenario
+          Given a step
+    GHERKIN
+    expected = <<~GHERKIN
+      @flaky
+      Feature: My feature
+        * Related GitHub Card: https://example.com/issues/1
+
+      @flaky
+        Scenario: My scenario
+          Given a step
+    GHERKIN
+    assert_equal expected, tag(content, [card('My scenario')])
+  end
+end

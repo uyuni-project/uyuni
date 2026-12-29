@@ -240,4 +240,4 @@ def main
   end
 end
 
-main
+main if $PROGRAM_NAME == __FILE__
