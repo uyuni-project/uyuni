@@ -126,9 +126,9 @@ def tag_cucumber_feature_files(directory_path, gh_cards, tag, regex_on_gh_card_t
 
       temp_file_path = 'temp_file'
       previous_line = ''
-      lines = File.readlines(cucumber_file_path)
+      lines = File.readlines(cucumber_file_path, encoding: 'UTF-8')
       skip_next_line = false
-      File.open(temp_file_path, 'w') do |temp_file|
+      File.open(temp_file_path, 'w', encoding: 'UTF-8') do |temp_file|
         lines.each_with_index do |line, index|
           if skip_next_line
             skip_next_line = false
