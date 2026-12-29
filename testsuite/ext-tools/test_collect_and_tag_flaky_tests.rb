@@ -45,4 +45,20 @@ class TagCucumberFeatureFilesTest < Minitest::Test
     GHERKIN
     assert_equal expected, tag(content, [card('My scenario')])
   end
+
+  # A card must tag only the scenario with exactly its name, not one that merely starts with it
+  def test_does_not_tag_a_scenario_with_a_longer_name
+    content = <<~GHERKIN
+      Feature: My feature
+
+        Scenario: My scenario with extras
+          Given a step
+
+        Scenario: My scenario
+          Given a step
+    GHERKIN
+    result = tag(content, [card('My scenario')])
+    assert_includes result, "@flaky\n  Scenario: My scenario\n"
+    refute_includes result, "@flaky\n  Scenario: My scenario with extras"
+  end
 end

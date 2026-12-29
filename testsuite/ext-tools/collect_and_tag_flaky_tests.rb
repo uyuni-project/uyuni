@@ -136,9 +136,9 @@ def tag_cucumber_feature_files(directory_path, gh_cards, tag, regex_on_gh_card_t
             next
           end
 
-          feature_line_match = line.include?(match_feature)
+          feature_line_match = line.strip == match_feature
           feature_match = feature_line_match && !previous_line.include?("@#{tag}")
-          scenario_match = line.include?(match_scenario) && !previous_line.include?("@#{tag}")
+          scenario_match = line.strip == match_scenario && !previous_line.include?("@#{tag}")
 
           if feature_match
             puts "\n\e[34mMatched feature\e[0m  => #{match_feature} in #{cucumber_file_path}"
