@@ -61,4 +61,30 @@ class TagCucumberFeatureFilesTest < Minitest::Test
     assert_includes result, "@flaky\n  Scenario: My scenario\n"
     refute_includes result, "@flaky\n  Scenario: My scenario with extras"
   end
+
+  # Tagging a feature that already has the same card link keeps the link
+  def test_keeps_an_identical_card_link
+    content = <<~GHERKIN
+      Feature: My feature
+        * Related GitHub Card: https://example.com/issues/1
+
+        Scenario: My scenario
+          Given a step
+    GHERKIN
+    assert_includes tag(content, [card('My scenario')]), "  * Related GitHub Card: https://example.com/issues/1\n"
+  end
+
+  # Tagging a feature whose card link points to another card replaces the link
+  def test_replaces_an_outdated_card_link
+    content = <<~GHERKIN
+      Feature: My feature
+        * Related GitHub Card: https://example.com/issues/0
+
+        Scenario: My scenario
+          Given a step
+    GHERKIN
+    result = tag(content, [card('My scenario')])
+    assert_includes result, 'https://example.com/issues/1'
+    refute_includes result, 'https://example.com/issues/0'
+  end
 end
