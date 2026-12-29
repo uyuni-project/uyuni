@@ -71,7 +71,7 @@ def fetch_github_issues(organization, project_number, column, headers, ci_label)
           status_field = item['fieldValueByName']
           next if status_field.nil? || status_field['name'] != column
 
-          if status_field && status_field['item'] && status_field['item']['content']
+          if status_field['item'] && status_field['item']['content']
             issue_title = status_field['item']['content']['title']
             issue_url = status_field['item']['content']['url']
             next if issue_title.to_s.empty? || issue_url.to_s.empty?
@@ -150,8 +150,6 @@ def tag_cucumber_feature_files(directory_path, gh_cards, tag, regex_on_gh_card_t
             temp_file.puts("@#{tag}")
             scenarios_tagged += 1
             feature_matched = false
-          else
-            # Do nothing
           end
           temp_file.puts(line)
           if feature_line_match
