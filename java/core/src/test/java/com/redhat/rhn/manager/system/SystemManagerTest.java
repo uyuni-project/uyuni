@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2009--2017 Red Hat, Inc.
+ * Copyright (c) 2026 SUSE LLC
  *
  * This software is licensed to you under the GNU General Public License,
  * version 2 (GPLv2). There is NO WARRANTY for this software, express or
@@ -110,6 +111,7 @@ import com.redhat.rhn.frontend.dto.SystemOverview;
 import com.redhat.rhn.frontend.dto.VirtualSystemOverview;
 import com.redhat.rhn.frontend.listview.PageControl;
 import com.redhat.rhn.frontend.xmlrpc.ChannelSubscriptionException;
+import com.redhat.rhn.frontend.xmlrpc.InvalidChannelException;
 import com.redhat.rhn.manager.action.ActionManager;
 import com.redhat.rhn.manager.content.MgrSyncUtils;
 import com.redhat.rhn.manager.entitlement.EntitlementManager;
@@ -124,6 +126,7 @@ import com.redhat.rhn.manager.system.entitling.SystemEntitler;
 import com.redhat.rhn.manager.system.entitling.SystemUnentitler;
 import com.redhat.rhn.manager.user.UserManager;
 import com.redhat.rhn.taskomatic.TaskomaticApi;
+import com.redhat.rhn.taskomatic.task.errata.ErrataCacheWorker;
 import com.redhat.rhn.taskomatic.task.systems.SystemsOverviewUpdateWorker;
 import com.redhat.rhn.testing.ChannelTestUtils;
 import com.redhat.rhn.testing.JMockBaseTestCaseWithUser;
@@ -144,6 +147,7 @@ import com.suse.manager.webui.services.impl.SaltService;
 import com.suse.manager.webui.services.impl.runner.MgrUtilRunner;
 import com.suse.manager.xmlrpc.dto.SystemEventDetailsDto;
 import com.suse.salt.netapi.datatypes.target.MinionList;
+import com.suse.utils.Lists;
 
 import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.collections.ListUtils;
@@ -158,6 +162,7 @@ import org.jmock.imposters.ByteBuddyClassImposteriser;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.yaml.snakeyaml.Yaml;
 
@@ -1283,97 +1288,404 @@ public class SystemManagerTest extends JMockBaseTestCaseWithUser {
         assertEquals(0, actual);
     }
 
-    @Test
-    public void testUpdateServerChannels() throws Exception {
-        Server server = ServerFactoryTest.createTestServer(user, true);
+    @Nested
+    class UpdateServerChannels {
 
-        Channel base1 = ChannelFactoryTest.createBaseChannel(user);
-        Channel ch11 = ChannelFactoryTest.createTestChannel(user.getOrg());
+        @Test
+        void testUpdateServerChannels() throws Exception {
+            Server server = ServerFactoryTest.createTestServer(user, true);
 
-        ch11.setParentChannel(base1);
+            Channel base1 = ChannelFactoryTest.createBaseChannel(user);
+            List<Channel> children1 = createChildChannels(base1, 1);
+            subscribe(server, base1, children1);
 
-        server.addChannel(base1);
-        server.addChannel(ch11);
+            Channel base2 = ChannelFactoryTest.createBaseChannel(user);
+            List<Channel> children2 = createChildChannels(base2, 2);
+            TestUtils.flushSession();
 
-        Channel base2 = ChannelFactoryTest.createBaseChannel(user);
-        Channel ch21 = ChannelFactoryTest.createTestChannel(user.getOrg());
-        Channel ch22 = ChannelFactoryTest.createTestChannel(user.getOrg());
-        ch21.setParentChannel(base2);
-        ch22.setParentChannel(base2);
+            systemManager.updateServerChannels(user, server, of(base2), children2);
 
-        TestUtils.flushSession();
+            assertEquals(base2.getId(), server.getBaseChannel().getId());
+            assertEquals(idsOf(children2), idsOf(List.copyOf(server.getChildChannels())));
+        }
 
-        systemManager.updateServerChannels(user, server, of(base2), Arrays.asList(ch21, ch22));
+        @Test
+        void testUpdateServerChannelsNoChildren() throws Exception {
+            Server server = ServerFactoryTest.createTestServer(user, true);
 
-        assertEquals(base2.getId(), server.getBaseChannel().getId());
-        assertEquals(2, server.getChildChannels().size());
-        assertTrue(server.getChildChannels().stream().anyMatch(cc -> cc.getId().equals(ch21.getId())));
-        assertTrue(server.getChildChannels().stream().anyMatch(cc -> cc.getId().equals(ch22.getId())));
-    }
+            ProductName pnbase = MgrSyncUtils.findOrCreateProductName("Product Name Base");
+            ProductName pnch1 = MgrSyncUtils.findOrCreateProductName("Product Name Child 1");
+            ProductName pnch2 = MgrSyncUtils.findOrCreateProductName("Product Name Child 2");
 
-    @Test
-    public void testUpdateServerChannelsNoChildren() throws Exception {
-        Server server = ServerFactoryTest.createTestServer(user, true);
+            Channel base1 = ChannelFactoryTest.createBaseChannel(user);
+            base1.setProductName(pnbase);
+            Channel ch11 = ChannelFactoryTest.createTestChannel(user.getOrg());
+            ch11.setProductName(pnch1);
 
-        ProductName pnbase = MgrSyncUtils.findOrCreateProductName("Product Name Base");
-        ProductName pnch1 = MgrSyncUtils.findOrCreateProductName("Product Name Child 1");
-        ProductName pnch2 = MgrSyncUtils.findOrCreateProductName("Product Name Child 2");
+            ch11.setParentChannel(base1);
 
-        Channel base1 = ChannelFactoryTest.createBaseChannel(user);
-        base1.setProductName(pnbase);
-        Channel ch11 = ChannelFactoryTest.createTestChannel(user.getOrg());
-        ch11.setProductName(pnch1);
+            server.addChannel(base1);
+            server.addChannel(ch11);
 
-        ch11.setParentChannel(base1);
+            Channel base2 = ChannelFactoryTest.createBaseChannel(user);
+            base2.setProductName(pnbase);
+            Channel ch21 = ChannelFactoryTest.createTestChannel(user.getOrg());
+            ch21.setProductName(pnch1);
+            Channel ch22 = ChannelFactoryTest.createTestChannel(user.getOrg());
+            ch22.setProductName(pnch2);
+            ch21.setParentChannel(base2);
+            ch22.setParentChannel(base2);
 
-        server.addChannel(base1);
-        server.addChannel(ch11);
+            TestUtils.flushSession();
 
-        Channel base2 = ChannelFactoryTest.createBaseChannel(user);
-        base2.setProductName(pnbase);
-        Channel ch21 = ChannelFactoryTest.createTestChannel(user.getOrg());
-        ch21.setProductName(pnch1);
-        Channel ch22 = ChannelFactoryTest.createTestChannel(user.getOrg());
-        ch22.setProductName(pnch2);
-        ch21.setParentChannel(base2);
-        ch22.setParentChannel(base2);
+            systemManager.updateServerChannels(user, server, of(base2), Collections.emptyList());
 
-        TestUtils.flushSession();
+            assertEquals(base2.getId(), server.getBaseChannel().getId());
+            assertEquals(1, server.getChildChannels().size());
+            assertEquals(ch21, server.getChildChannels().iterator().next());
+        }
 
-        systemManager.updateServerChannels(user, server, of(base2), Collections.emptyList());
+        @Test
+        void testUpdateServerChannelsNoBase() throws Exception {
+            Server server = ServerFactoryTest.createTestServer(user, true);
 
-        assertEquals(base2.getId(), server.getBaseChannel().getId());
-        assertEquals(1, server.getChildChannels().size());
-        assertEquals(ch21, server.getChildChannels().iterator().next());
-    }
+            Channel base1 = ChannelFactoryTest.createBaseChannel(user);
+            subscribe(server, base1, createChildChannels(base1, 1));
 
-    @Test
-    public void testUpdateServerChannelsNoBase() throws Exception {
-        Server server = ServerFactoryTest.createTestServer(user, true);
+            Channel base2 = ChannelFactoryTest.createBaseChannel(user);
+            List<Channel> children2 = createChildChannels(base2, 2);
 
-        Channel base1 = ChannelFactoryTest.createBaseChannel(user);
-        Channel ch11 = ChannelFactoryTest.createTestChannel(user.getOrg());
+            TestUtils.flushSession();
 
-        ch11.setParentChannel(base1);
+            Assertions.assertThrows(ChannelSubscriptionException.class,
+                    () -> systemManager.updateServerChannels(user, server, empty(), children2));
 
-        server.addChannel(base1);
-        server.addChannel(ch11);
+            systemManager.updateServerChannels(user, server, empty(), Collections.emptyList());
 
-        Channel base2 = ChannelFactoryTest.createBaseChannel(user);
-        Channel ch21 = ChannelFactoryTest.createTestChannel(user.getOrg());
-        Channel ch22 = ChannelFactoryTest.createTestChannel(user.getOrg());
-        ch21.setParentChannel(base2);
-        ch22.setParentChannel(base2);
+            assertNull(server.getBaseChannel());
+            assertEquals(0, server.getChildChannels().size());
+        }
 
-        TestUtils.flushSession();
+        @Test
+        void testUpdateServerChannelsPreservesClonedChildrenOnBaseSwitch() throws Exception {
+            Server server = ServerFactoryTest.createTestServer(user, true);
 
-        Assertions.assertThrows(ChannelSubscriptionException.class,
-                () -> systemManager.updateServerChannels(user, server, empty(), Arrays.asList(ch21, ch22)));
+            Channel original = ChannelFactoryTest.createBaseChannel(user);
+            List<Channel> originalChildren = createChildChannels(original, 3);
 
-        systemManager.updateServerChannels(user, server, empty(), Collections.emptyList());
+            // Two environments cloned from the same original channels, like a content lifecycle management project does
+            List<Channel> envA = cloneChannelTree(original, originalChildren, "env-a-");
+            List<Channel> envB = cloneChannelTree(original, originalChildren, "env-b-");
+            subscribe(server, envA);
+            TestUtils.flushSession();
 
-        assertNull(server.getBaseChannel());
-        assertEquals(0, server.getChildChannels().size());
+            systemManager.updateServerChannels(user, server, of(envB.get(0)), Collections.emptyList());
+
+            assertEquals(idsOf(envB), ServerTestUtils.subscribedChannelIds(server));
+            assertEquals(envB.get(0).getId(), server.getBaseChannel().getId());
+            assertEquals(3, server.getChildChannels().size());
+        }
+
+        @Test
+        void testUpdateServerChannelsSubscribesOnlyRequestedChildrenOnBaseSwitch() throws Exception {
+            Server server = ServerFactoryTest.createTestServer(user, true);
+
+            Channel base1 = ChannelFactoryTest.createBaseChannel(user);
+            List<Channel> children1 = createChildChannels(base1, 2);
+            subscribe(server, base1, children1);
+
+            Channel base2 = ChannelFactoryTest.createBaseChannel(user);
+            List<Channel> children2 = createChildChannels(base2, 3);
+            TestUtils.flushSession();
+
+            long unsubscribedBefore = countHistory(server, "unsubscribed from channel%");
+            long subscribedBefore = countHistory(server, "subscribed to channel%");
+
+            systemManager.updateServerChannels(user, server, of(base2), List.of(children2.get(0), children2.get(2)));
+
+            assertEquals(Set.of(base2.getId(), children2.get(0).getId(), children2.get(2).getId()),
+                    ServerTestUtils.subscribedChannelIds(server));
+            assertEquals(2, server.getChildChannels().size());
+
+            // The old base and its 2 children are left, the new base and the 2 requested children are joined
+            assertEquals(3, countHistory(server, "unsubscribed from channel%") - unsubscribedBefore);
+            assertEquals(3, countHistory(server, "subscribed to channel%") - subscribedBefore);
+        }
+
+        @Test
+        void testUpdateServerChannelsSameBaseOnlyChangesTheChildrenDifference() throws Exception {
+            Server server = ServerFactoryTest.createTestServer(user, true);
+
+            Channel base = ChannelFactoryTest.createBaseChannel(user);
+            List<Channel> children = createChildChannels(base, 3);
+            subscribe(server, base, children.subList(0, 2));
+            TestUtils.flushSession();
+
+            Channel kept = children.get(1);
+            Channel added = children.get(2);
+
+            long unsubscribedBefore = countHistory(server, "unsubscribed from channel%");
+            long subscribedBefore = countHistory(server, "subscribed to channel%");
+            long keptEventsBefore = countHistoryForChannel(server, kept);
+
+            systemManager.updateServerChannels(user, server, of(base), List.of(kept, added));
+
+            TestUtils.flushSession();
+
+            assertEquals(Set.of(base.getId(), kept.getId(), added.getId()),
+                ServerTestUtils.subscribedChannelIds(server));
+            assertEquals(base.getId(), server.getBaseChannel().getId());
+            assertEquals(2, server.getChildChannels().size());
+
+            assertEquals(1, countHistory(server, "unsubscribed from channel%") - unsubscribedBefore);
+            assertEquals(1, countHistory(server, "subscribed to channel%") - subscribedBefore);
+            assertEquals(keptEventsBefore, countHistoryForChannel(server, kept));
+        }
+
+        @Test
+        void testUpdateServerChannelsWithoutChangesLeavesTheServerUntouched() throws Exception {
+            Server server = ServerFactoryTest.createTestServer(user, true);
+
+            Channel base = ChannelFactoryTest.createBaseChannel(user);
+            List<Channel> children = createChildChannels(base, 2);
+            subscribe(server, base, children);
+            TestUtils.flushSession();
+
+            Set<Long> before = ServerTestUtils.subscribedChannelIds(server);
+            long historyBefore = countHistory(server, "%channel%");
+
+            systemManager.updateServerChannels(user, server, of(base), children);
+
+            assertEquals(before, ServerTestUtils.subscribedChannelIds(server));
+            assertEquals(historyBefore, countHistory(server, "%channel%"));
+        }
+
+        @Test
+        void testUpdateServerChannelsUnsubscribesFromEverything() throws Exception {
+            Server server = ServerFactoryTest.createTestServer(user, true);
+
+            Channel base = ChannelFactoryTest.createBaseChannel(user);
+            List<Channel> children = createChildChannels(base, 3);
+            subscribe(server, base, children);
+            TestUtils.flushSession();
+
+            systemManager.updateServerChannels(user, server, empty(), Collections.emptyList());
+
+            assertEquals(Collections.emptySet(), ServerTestUtils.subscribedChannelIds(server));
+            assertNull(server.getBaseChannel());
+            assertTrue(server.getChildChannels().isEmpty());
+        }
+
+        @Test
+        void testUpdateServerChannelsRejectsChildrenOfAnotherBase() throws Exception {
+            Server server = ServerFactoryTest.createTestServer(user, true);
+
+            Channel base1 = ChannelFactoryTest.createBaseChannel(user);
+            List<Channel> children1 = createChildChannels(base1, 1);
+            subscribe(server, base1, children1);
+
+            Channel base2 = ChannelFactoryTest.createBaseChannel(user);
+            TestUtils.flushSession();
+
+            assertThrows(ChannelSubscriptionException.class,
+                    () -> systemManager.updateServerChannels(user, server, of(base2), children1));
+        }
+
+        @Test
+        void testUpdateServerChannelsOnMinionRefreshesErrataCacheAndPillar() throws Exception {
+            MinionServer minion = MinionServerFactoryTest.createTestMinionServer(user);
+
+            Channel base1 = ChannelFactoryTest.createBaseChannel(user);
+            List<Channel> children1 = createChildChannels(base1, 2);
+            subscribe(minion, base1, children1);
+
+            Channel base2 = ChannelFactoryTest.createBaseChannel(user);
+            List<Channel> children2 = createChildChannels(base2, 2);
+            TestUtils.flushSession();
+
+            SaltService strictSaltService = mock(SaltService.class, "strictSaltService");
+            context().checking(new Expectations() {{
+                oneOf(strictSaltService).refreshPillar(with(any(MinionList.class)));
+            }});
+            SystemManager manager = new SystemManager(ServerFactory.SINGLETON, ServerGroupFactory.SINGLETON,
+                    strictSaltService);
+
+            manager.updateServerChannels(user, minion, of(base2), children2);
+
+            assertEquals(idsOf(base2, children2), ServerTestUtils.subscribedChannelIds(minion));
+            assertTrue(countErrataCacheTasks(minion) > 0);
+        }
+
+        @Test
+        void testUpdateServerChannelsOnServerWithoutChannels() throws Exception {
+            Server server = ServerFactoryTest.createTestServer(user, true);
+
+            Channel base = ChannelFactoryTest.createBaseChannel(user);
+            List<Channel> children = createChildChannels(base, 3);
+            TestUtils.flushSession();
+
+            systemManager.updateServerChannels(user, server, of(base), children);
+
+            assertEquals(idsOf(base, children), ServerTestUtils.subscribedChannelIds(server));
+            assertEquals(base.getId(), server.getBaseChannel().getId());
+            assertEquals(3, server.getChildChannels().size());
+        }
+
+        @Test
+        void testUpdateServerChannelsWithSameBaseAndNoChildrenKeepsTheCurrentChildren() throws Exception {
+            Server server = ServerFactoryTest.createTestServer(user, true);
+
+            Channel base = ChannelFactoryTest.createBaseChannel(user);
+            List<Channel> children = createChildChannels(base, 2);
+            subscribe(server, base, children);
+            TestUtils.flushSession();
+
+            systemManager.updateServerChannels(user, server, of(base), Collections.emptyList());
+
+            assertEquals(idsOf(base, children), ServerTestUtils.subscribedChannelIds(server));
+        }
+
+        @Test
+        void testUpdateServerChannelsWithoutBaseChangesTheChildrenOfTheCurrentBase() throws Exception {
+            Server server = ServerFactoryTest.createTestServer(user, true);
+
+            Channel base = ChannelFactoryTest.createBaseChannel(user);
+            List<Channel> children = createChildChannels(base, 3);
+            subscribe(server, base, children.subList(0, 1));
+            TestUtils.flushSession();
+
+            systemManager.updateServerChannels(user, server, empty(), children.subList(1, 3));
+
+            assertEquals(idsOf(base, children.subList(1, 3)), ServerTestUtils.subscribedChannelIds(server));
+            assertEquals(base.getId(), server.getBaseChannel().getId());
+        }
+
+        @Test
+        void testUpdateServerChannelsIsIdempotent() throws Exception {
+            Server server = ServerFactoryTest.createTestServer(user, true);
+
+            Channel base1 = ChannelFactoryTest.createBaseChannel(user);
+            subscribe(server, base1, createChildChannels(base1, 2));
+
+            Channel base2 = ChannelFactoryTest.createBaseChannel(user);
+            List<Channel> children2 = createChildChannels(base2, 2);
+            TestUtils.flushSession();
+
+            systemManager.updateServerChannels(user, server, of(base2), children2);
+
+            Set<Long> afterFirstRun = ServerTestUtils.subscribedChannelIds(server);
+            long historyAfterFirstRun = countHistory(server, "%channel%");
+
+            systemManager.updateServerChannels(user, server, of(base2), children2);
+
+            assertEquals(idsOf(base2, children2), afterFirstRun);
+            assertEquals(afterFirstRun, ServerTestUtils.subscribedChannelIds(server));
+            assertEquals(historyAfterFirstRun, countHistory(server, "%channel%"));
+        }
+
+        @Test
+        void testUpdateServerChannelsRejectsABaseChannelWithIncompatibleArchitecture() throws Exception {
+            Server server = ServerFactoryTest.createTestServer(user, true);
+
+            Channel base1 = ChannelFactoryTest.createBaseChannel(user);
+            List<Channel> children1 = createChildChannels(base1, 1);
+            subscribe(server, base1, children1);
+
+            Channel s390Base = ChannelFactoryTest.createBaseChannel(user, "channel-s390");
+            TestUtils.flushSession();
+
+            assertThrows(InvalidChannelException.class,
+                    () -> systemManager.updateServerChannels(user, server, of(s390Base), Collections.emptyList()));
+
+            assertEquals(idsOf(base1, children1), ServerTestUtils.subscribedChannelIds(server));
+        }
+
+        @Test
+        void testUpdateServerChannelsRejectsABaseChannelOfAnotherOrganization() throws Exception {
+            Server server = ServerFactoryTest.createTestServer(user, true);
+
+            Channel base1 = ChannelFactoryTest.createBaseChannel(user);
+            List<Channel> children1 = createChildChannels(base1, 1);
+            subscribe(server, base1, children1);
+
+            User otherUser = UserTestUtils.createUser("otherChannelUser", "otherChannelOrg", this);
+            Channel foreignBase = ChannelFactoryTest.createBaseChannel(otherUser);
+            TestUtils.flushSession();
+
+            assertThrows(LookupException.class,
+                    () -> systemManager.updateServerChannels(user, server, of(foreignBase), Collections.emptyList()));
+
+            assertEquals(idsOf(base1, children1), ServerTestUtils.subscribedChannelIds(server));
+        }
+
+        @Test
+        void testUpdateServerChannelsWithAFullContentLifecycleEnvironment() throws Exception {
+            Server server = ServerFactoryTest.createTestServer(user, true);
+
+            // A realistic SLES system subscribes to around 30 child channels
+            Channel original = ChannelFactoryTest.createBaseChannel(user);
+            List<Channel> originalChildren = createChildChannels(original, 30);
+            List<Channel> envA = cloneChannelTree(original, originalChildren, "env-a-");
+            List<Channel> envB = cloneChannelTree(original, originalChildren, "env-b-");
+            subscribe(server, envA);
+            TestUtils.flushSession();
+
+            systemManager.updateServerChannels(user, server, of(envB.get(0)), envB.subList(1, envB.size()));
+
+            assertEquals(idsOf(envB), ServerTestUtils.subscribedChannelIds(server));
+            assertEquals(30, server.getChildChannels().size());
+        }
+
+        private List<Channel> createChildChannels(Channel base, int count) throws Exception {
+            return ChannelTestUtils.createChildChannels(user, base, count);
+        }
+
+        private List<Channel> cloneChannelTree(Channel originalBase, List<Channel> originalChildren, String prefix) {
+            return ChannelTestUtils.cloneChannelTree(user, originalBase, originalChildren, prefix);
+        }
+
+        private static void subscribe(Server server, List<Channel> baseAndChildren) {
+            baseAndChildren.forEach(server::addChannel);
+        }
+
+        private static void subscribe(Server server, Channel base, List<Channel> children) {
+            subscribe(server, Lists.union(List.of(base), children));
+        }
+
+        private static Set<Long> idsOf(List<Channel> channels) {
+            return channels.stream().map(Channel::getId).collect(Collectors.toSet());
+        }
+
+        private static Set<Long> idsOf(Channel base, List<Channel> children) {
+            return idsOf(Lists.union(List.of(base), children));
+        }
+
+        private static long countHistory(Server server, String summaryPattern) {
+            return HibernateFactory.getSession()
+                    .createNativeQuery("SELECT count(*) FROM rhnServerHistory WHERE server_id = :sid " +
+                            "AND summary LIKE :pattern", Long.class)
+                    .setParameter("sid", server.getId())
+                    .setParameter("pattern", summaryPattern)
+                    .getSingleResult();
+        }
+
+        private static long countHistoryForChannel(Server server, Channel channel) {
+            return HibernateFactory.getSession()
+                    .createNativeQuery("SELECT count(*) FROM rhnServerHistory WHERE server_id = :sid " +
+                            "AND details = :label", Long.class)
+                    .setParameter("sid", server.getId())
+                    .setParameter("label", channel.getLabel())
+                    .getSingleResult();
+        }
+
+        private static long countErrataCacheTasks(Server server) {
+            return HibernateFactory.getSession()
+                    .createNativeQuery("SELECT count(*) FROM rhnTaskQueue WHERE task_name = :name " +
+                            "AND task_data = :sid", Long.class)
+                    .setParameter("name", ErrataCacheWorker.FOR_SERVER)
+                    .setParameter("sid", server.getId())
+                    .getSingleResult();
+        }
     }
 
     /**

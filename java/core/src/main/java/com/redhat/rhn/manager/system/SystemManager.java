@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019--2025 SUSE LLC
+ * Copyright (c) 2019--2026 SUSE LLC
  * Copyright (c) 2009--2018 Red Hat, Inc.
  *
  * This software is licensed to you under the GNU General Public License,
@@ -124,8 +124,6 @@ import com.redhat.rhn.taskomatic.task.systems.SystemsOverviewUpdateWorker;
 
 import com.suse.manager.model.hub.ManagerInfoJson;
 import com.suse.manager.model.maintenance.MaintenanceSchedule;
-import com.suse.manager.reactor.messaging.ChannelsChangedEventMessage;
-import com.suse.manager.reactor.messaging.ChannelsChangedEventMessageAction;
 import com.suse.manager.ssl.SSLCertData;
 import com.suse.manager.ssl.SSLCertGenerationException;
 import com.suse.manager.ssl.SSLCertManager;
@@ -3834,10 +3832,9 @@ public class SystemManager extends BaseManager {
     }
 
     /**
-     * Update the base and child channels of a server. Calls
-     * the {@link UpdateBaseChannelCommand} and {@link UpdateChildChannelsCommand}.
-     * This method regenerate the Tokens and Pillar Data synchronous, but does not
-     * trigger a 'state.apply' for channels.
+     * Update the base and child channels of a server. Delegates to {@link SystemChannelsManager#updateChannels}.
+     * This method regenerate the Tokens and Pillar Data synchronously, but does not trigger a 'state.apply'
+     * for channels.
      * <br/>
      * To unsubscribe from all channels, set baseChannel to empty and provide an empty list of child channels
      * To switch the base channel and let it find compatible child channels to the currently subscribed child channels,
@@ -3852,40 +3849,9 @@ public class SystemManager extends BaseManager {
      * @param childChannels the full list of child channels to set. Any channel no provided will be unsubscribed.
      * and will be used when regenerating the Pillar data for Salt minions.
      */
-    public void updateServerChannels(User user,
-                                            Server server,
-                                            Optional<Channel> baseChannel,
-                                            Collection<Channel> childChannels) {
-
-        long baseChannelId = baseChannel.map(Channel::getId).orElse(-1L);
-        List<Long> childChannelIds = childChannels.stream().map(Channel::getId).collect(Collectors.toList());
-
-        if (baseChannel.isPresent() || childChannels.isEmpty()) {
-            UpdateBaseChannelCommand baseChannelCommand = new UpdateBaseChannelCommand(
-                    user,
-                    server,
-                    baseChannelId);
-
-            baseChannelCommand.skipChannelChangedEvent(true);
-            baseChannelCommand.store();
-        }
-
-        if (!childChannels.isEmpty()) {
-            UpdateChildChannelsCommand childChannelsCommand = new UpdateChildChannelsCommand(
-                    user,
-                    server,
-                    childChannelIds);
-
-            childChannelsCommand.skipChannelChangedEvent(true);
-            childChannelsCommand.store();
-        }
-
-        // Calling this asynchronous block execution util main thread close the Hibernate Session
-        // as we require the result, we must call this synchronous
-        ChannelsChangedEventMessageAction channelsChangeAction =
-                new ChannelsChangedEventMessageAction(saltApi);
-        channelsChangeAction.execute(new ChannelsChangedEventMessage(server.getId(), user.getId()));
-
+    public void updateServerChannels(User user, Server server, Optional<Channel> baseChannel,
+                                     Collection<Channel> childChannels) {
+        new SystemChannelsManager(saltApi).updateChannels(user, server, baseChannel.orElse(null), childChannels);
     }
 
     /**

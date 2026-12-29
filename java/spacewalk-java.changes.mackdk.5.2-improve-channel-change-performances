@@ -1,0 +1,3 @@
+- Speed up the channel change of minions in bulk operations by
+  applying only the channel differences and refreshing the system
+  once (bsc#1286246)

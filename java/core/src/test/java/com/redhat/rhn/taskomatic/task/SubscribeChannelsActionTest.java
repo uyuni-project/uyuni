@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018 SUSE LLC
+ * Copyright (c) 2018--2026 SUSE LLC
  *
  * This software is licensed to you under the GNU General Public License,
  * version 2 (GPLv2). There is NO WARRANTY for this software, express or
@@ -9,10 +9,6 @@
  * http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt.
  *
  * SPDX-License-Identifier: GPL-2.0-only
- *
- * Red Hat trademarks are not licensed under GPLv2. No permission is
- * granted to use or replicate Red Hat trademarks that are incorporated
- * in this software or its documentation.
  */
 
 package com.redhat.rhn.taskomatic.task;
@@ -33,24 +29,36 @@ import com.redhat.rhn.domain.channel.ChannelFactoryTest;
 import com.redhat.rhn.domain.server.MinionServer;
 import com.redhat.rhn.domain.server.MinionServerFactory;
 import com.redhat.rhn.domain.server.MinionServerFactoryTest;
+import com.redhat.rhn.domain.server.MinionSummary;
 import com.redhat.rhn.domain.server.Server;
+import com.redhat.rhn.testing.ChannelTestUtils;
 import com.redhat.rhn.testing.JMockBaseTestCaseWithUser;
+import com.redhat.rhn.testing.ServerTestUtils;
 import com.redhat.rhn.testing.TestUtils;
 
 import com.suse.cloud.TestCloudPaygManagerBuilder;
 import com.suse.manager.webui.services.SaltServerActionService;
+import com.suse.manager.webui.services.impl.SaltService;
+import com.suse.salt.netapi.calls.LocalCall;
+import com.suse.salt.netapi.datatypes.target.MinionList;
 
 import org.jmock.Expectations;
 import org.jmock.imposters.ByteBuddyClassImposteriser;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.quartz.JobDataMap;
 import org.quartz.JobDetail;
 import org.quartz.JobExecutionContext;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
@@ -133,6 +141,94 @@ public class SubscribeChannelsActionTest extends JMockBaseTestCaseWithUser {
         serverAction.setRemainingTries(1L);
         action.setServerActions(Collections.singleton(serverAction));
         return serverAction;
+    }
+
+    @Nested
+    class GetSaltCalls {
+
+        private SaltService saltService;
+
+        @BeforeEach
+        void setUpSaltService() {
+            saltService = mock(SaltService.class);
+        }
+
+        @Test
+        void testChangesTheChannelsOfEveryMinion() throws Exception {
+            Channel oldBase = ChannelFactoryTest.createBaseChannel(user);
+            List<Channel> oldChildren = ChannelTestUtils.createChildChannels(user, oldBase, 2);
+
+            Channel newBase = ChannelFactoryTest.createBaseChannel(user);
+            List<Channel> newChildren = ChannelTestUtils.createChildChannels(user, newBase, 3);
+
+            List<MinionServer> minions = new ArrayList<>();
+            for (int i = 0; i < 3; i++) {
+                MinionServer minion = MinionServerFactoryTest.createTestMinionServer(user);
+                minion.addChannel(oldBase);
+                oldChildren.forEach(minion::addChannel);
+                minions.add(minion);
+            }
+
+            SubscribeChannelsAction action = createAction(newBase, newChildren);
+            TestUtils.flushSession();
+
+            context().checking(new Expectations() {{
+                exactly(minions.size()).of(saltService).refreshPillar(with(any(MinionList.class)));
+            }});
+
+            List<MinionSummary> summaries = minions.stream().map(MinionSummary::new).collect(Collectors.toList());
+            Map<LocalCall<?>, List<MinionSummary>> calls = action.getSaltCalls(summaries);
+            TestUtils.flushSession();
+
+            Set<Long> expected = new HashSet<>();
+            expected.add(newBase.getId());
+            newChildren.forEach(c -> expected.add(c.getId()));
+
+            for (MinionServer minion : minions) {
+                assertEquals(expected, ServerTestUtils.subscribedChannelIds(minion),
+                        "Unexpected channels for " + minion.getMinionId());
+            }
+
+            assertEquals(1, calls.size(), "A single state.apply call is expected for all the minions");
+            assertEquals(summaries, calls.values().iterator().next());
+        }
+
+        @Test
+        void testCanUnsubscribeFromAllTheChannels() throws Exception {
+            Channel base = ChannelFactoryTest.createBaseChannel(user);
+            List<Channel> children = ChannelTestUtils.createChildChannels(user, base, 2);
+
+            MinionServer minion = MinionServerFactoryTest.createTestMinionServer(user);
+            minion.addChannel(base);
+            children.forEach(minion::addChannel);
+
+            SubscribeChannelsAction action = createAction(null, List.of());
+            TestUtils.flushSession();
+
+            context().checking(new Expectations() {{
+                oneOf(saltService).refreshPillar(with(any(MinionList.class)));
+            }});
+
+            action.getSaltCalls(List.of(new MinionSummary(minion)));
+            TestUtils.flushSession();
+
+            assertTrue(ServerTestUtils.subscribedChannelIds(minion).isEmpty());
+            assertNull(minion.getBaseChannel());
+        }
+
+        private SubscribeChannelsAction createAction(Channel base, List<Channel> children) throws Exception {
+            SubscribeChannelsAction action = (SubscribeChannelsAction) ActionFactoryTest
+                    .createAction(user, ActionTypeEnum.TYPE_SUBSCRIBE_CHANNELS);
+            action.setSaltApi(saltService);
+
+            SubscribeChannelsActionDetails details = new SubscribeChannelsActionDetails();
+            details.setBaseChannel(base);
+            details.setChannels(new HashSet<>(children));
+            details.setParentAction(action);
+            action.setDetails(details);
+            TestUtils.persist(details);
+            return action;
+        }
     }
 
 }

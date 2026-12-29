@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 SUSE LLC
  * Copyright (c) 2009--2010 Red Hat, Inc.
  *
  * This software is licensed to you under the GNU General Public License,
@@ -16,14 +17,11 @@
  */
 package com.redhat.rhn.manager.system;
 
-import com.redhat.rhn.common.messaging.MessageQueue;
 import com.redhat.rhn.common.validator.ValidatorError;
-import com.redhat.rhn.frontend.events.UpdateErrataCacheEvent;
 import com.redhat.rhn.manager.BasePersistOperation;
+import com.redhat.rhn.manager.errata.cache.ErrataCacheManager;
 
-import org.apache.commons.lang3.time.StopWatch;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import com.suse.manager.reactor.messaging.ChannelsChangedEventMessage;
 
 
 /**
@@ -35,40 +33,12 @@ public class BaseUpdateChannelCommand extends BasePersistOperation {
     private boolean scheduleApplyChannelsState;
 
     /**
-     * Logger for this class
-     */
-    private static Logger log = LogManager.getLogger(BaseUpdateChannelCommand.class);
-
-    /**
      * {@inheritDoc}
      */
     @Override
     public ValidatorError store() {
-        publishUpdateErrataCacheEvent();
+        ErrataCacheManager.updateCacheForOrganizationAsync(user.getOrg());
         return null;
-    }
-
-    /**
-     * Private helper method to create a new UpdateErrataCacheEvent and publish it to the
-     * MessageQueue.
-     * @param orgIn The org we're updating.
-     */
-    private void publishUpdateErrataCacheEvent() {
-        StopWatch sw = new StopWatch();
-        if (log.isDebugEnabled()) {
-            log.debug("Updating errata cache");
-            sw.start();
-        }
-
-        UpdateErrataCacheEvent uece =
-            new UpdateErrataCacheEvent(UpdateErrataCacheEvent.TYPE_ORG);
-        uece.setOrgId(user.getOrg().getId());
-        MessageQueue.publish(uece);
-
-        if (log.isDebugEnabled()) {
-            sw.stop();
-            log.debug("Finished Updating errata cache. Took [{}]", sw.getTime());
-        }
     }
 
     /**

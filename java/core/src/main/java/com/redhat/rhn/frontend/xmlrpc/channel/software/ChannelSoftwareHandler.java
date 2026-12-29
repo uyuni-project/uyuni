@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 SUSE LLC
  * Copyright (c) 2009--2017 Red Hat, Inc.
  *
  * This software is licensed to you under the GNU General Public License,
@@ -23,7 +24,6 @@ import com.redhat.rhn.FaultException;
 import com.redhat.rhn.common.client.InvalidCertificateException;
 import com.redhat.rhn.common.db.datasource.DataResult;
 import com.redhat.rhn.common.hibernate.LookupException;
-import com.redhat.rhn.common.messaging.MessageQueue;
 import com.redhat.rhn.common.security.PermissionException;
 import com.redhat.rhn.domain.access.AccessGroupFactory;
 import com.redhat.rhn.domain.channel.Channel;
@@ -52,7 +52,6 @@ import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.frontend.dto.ErrataOverview;
 import com.redhat.rhn.frontend.dto.PackageDto;
 import com.redhat.rhn.frontend.dto.PackageOverview;
-import com.redhat.rhn.frontend.events.UpdateErrataCacheEvent;
 import com.redhat.rhn.frontend.xmlrpc.BaseHandler;
 import com.redhat.rhn.frontend.xmlrpc.InvalidChannelException;
 import com.redhat.rhn.frontend.xmlrpc.InvalidChannelLabelException;
@@ -91,7 +90,6 @@ import com.suse.manager.webui.services.pillar.MinionPillarManager;
 
 import org.apache.commons.lang3.BooleanUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.commons.lang3.time.StopWatch;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -104,7 +102,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import jakarta.persistence.NoResultException;
@@ -1369,30 +1366,6 @@ public class ChannelSoftwareHandler extends BaseHandler {
         //if we made it this far, the operation was a success!
         return 1;
     }
-
-    /**
-     * Private helper method to create a new UpdateErrataCacheEvent and publish it to the
-     * MessageQueue.
-     * @param orgIn The org we're updating.
-     */
-    private void publishUpdateErrataCacheEvent(Org orgIn) {
-        StopWatch sw = new StopWatch();
-        if (log.isDebugEnabled()) {
-            log.debug("Updating errata cache");
-            sw.start();
-        }
-
-        UpdateErrataCacheEvent uece =
-            new UpdateErrataCacheEvent(UpdateErrataCacheEvent.TYPE_ORG);
-        uece.setOrgId(orgIn.getId());
-        MessageQueue.publish(uece);
-
-        if (log.isDebugEnabled()) {
-            sw.stop();
-            log.debug("Finished Updating errata cache. Took [{}]", sw.getTime(TimeUnit.MILLISECONDS));
-        }
-    }
-
 
     /**
      * List the errata applicable to a channel after given startDate

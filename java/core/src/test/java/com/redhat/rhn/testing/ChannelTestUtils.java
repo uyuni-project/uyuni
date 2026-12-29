@@ -1,4 +1,5 @@
 /*
+ * Copyright (c) 2026 SUSE LLC
  * Copyright (c) 2009--2010 Red Hat, Inc.
  *
  * This software is licensed to you under the GNU General Public License,
@@ -24,6 +25,9 @@ import com.redhat.rhn.domain.channel.DistChannelMap;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.manager.channel.ChannelManager;
 import com.redhat.rhn.manager.rhnpackage.PackageManagerTest;
+
+import java.util.ArrayList;
+import java.util.List;
 
 
 /**
@@ -76,6 +80,44 @@ public class ChannelTestUtils {
         Channel channel = ChannelFactoryTest.createTestChannel(user);
         channel.setParentChannel(baseChannel);
         return ChannelFactory.save(channel);
+    }
+
+    /**
+     * Create the given number of child channels of the passed in base channel
+     * @param user who's org owns the channels
+     * @param baseChannel to use as parent
+     * @param count how many child channels to create
+     * @return the list of the child channels created
+     * @throws Exception while creating
+     */
+    public static List<Channel> createChildChannels(User user, Channel baseChannel, int count) throws Exception {
+        List<Channel> children = new ArrayList<>();
+        for (int i = 0; i < count; i++) {
+            children.add(createChildChannel(user, baseChannel));
+        }
+        return children;
+    }
+
+    /**
+     * Clone a base channel and its children, the way a content lifecycle management environment does.
+     * @param user who's org owns the clones
+     * @param originalBase the base channel to clone
+     * @param originalChildren the children of the base channel to clone
+     * @param prefix a prefix that makes the labels and names of the clones unique
+     * @return the clones: the cloned base channel first, followed by the cloned children in the same order
+     */
+    public static List<Channel> cloneChannelTree(User user, Channel originalBase, List<Channel> originalChildren,
+                                                 String prefix) {
+        Channel baseClone = ChannelFactoryTest.createTestClonedChannel(originalBase, user, prefix, "",
+                prefix + "clone of ", "", null);
+
+        List<Channel> clones = new ArrayList<>();
+        clones.add(baseClone);
+        for (Channel child : originalChildren) {
+            clones.add(ChannelFactoryTest.createTestClonedChannel(child, user, prefix, "", prefix + "clone of ", "",
+                    baseClone));
+        }
+        return clones;
     }
 
     /**

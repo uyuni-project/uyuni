@@ -62,6 +62,7 @@ import org.hibernate.Session;
 import org.jmock.Expectations;
 import org.jmock.junit5.JUnit5Mockery;
 
+import java.util.HashSet;
 import java.util.Set;
 
 
@@ -312,6 +313,22 @@ public class ServerTestUtils {
         ssmSet = RhnSetManager.findByLabel(user.getId(),
             RhnSetDecl.SYSTEMS.getLabel(), SetCleanup.NOOP);
         assert ssmSet != null;
+    }
+
+    /**
+     * Reads the ids of the channels a server is subscribed to straight from the database, bypassing whatever the
+     * Hibernate session believes. Useful to verify changes done by the stored procedures.
+     *
+     * @param server the server
+     * @return the set of the ids of the subscribed channels
+     */
+    public static Set<Long> subscribedChannelIds(Server server) {
+        TestUtils.flushSession();
+        return new HashSet<>(HibernateFactory.getSession()
+                .createNativeQuery("SELECT CAST(channel_id AS bigint) FROM rhnServerChannel WHERE server_id = :sid",
+                        Long.class)
+                .setParameter("sid", server.getId())
+                .getResultList());
     }
 
     /**
