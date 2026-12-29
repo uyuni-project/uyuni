@@ -47,7 +47,7 @@ jobs:
 
     - name: Read PR author
       id: pr_author
-      uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd #v8.0.0
+      uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 #v9.0.0
       with:
         github-token: ${{ github.token }}
         script: |
@@ -74,7 +74,7 @@ jobs:
 
     - name: Check if author is an org member
       id: association
-      uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd #v8.0.0
+      uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 #v9.0.0
       with:
         github-token: ${{ steps.generate-token.outputs.token }}
         script: |
@@ -131,7 +131,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Label external PRs
-      uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd #v8.0.0
+      uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 #v9.0.0
       with:
         script: |
           await github.rest.issues.addLabels({
@@ -174,7 +174,7 @@ jobs:
 
       - name: Add needs-translation label
         if: steps.translation.outputs.needs_translation == 'true'
-        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd #v8.0.0
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 #v9.0.0
         with:
           script: |
             await github.rest.issues.addLabels({
@@ -186,7 +186,7 @@ jobs:
 
       - name: Remove needs-translation label
         if: steps.translation.outputs.needs_translation != 'true'
-        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd #v8.0.0
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 #v9.0.0
         with:
           script: |
             try {
