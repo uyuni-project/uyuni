@@ -1,0 +1,1 @@
+- Fix spacecmd group_restore to only restore the requested groups
