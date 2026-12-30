@@ -417,9 +417,6 @@ fi
 %dir %{rhnroot}/server
 %dir %{rhnroot}/server/handlers/app
 %{rhnroot}/server/handlers/app/*
-# config files
-%attr(644,root,%{apache_group}) %{rhnconfigdefaults}/rhn_server_app.conf
-%config(noreplace) %{_sysconfdir}/logrotate.d/spacewalk-backend-app
 
 %files package-push-server
 %{!?_licensedir:%global license %doc}
@@ -429,8 +426,6 @@ fi
 %dir %{rhnroot}/upload_server/handlers
 %{rhnroot}/upload_server/handlers/__init__.py*
 %{rhnroot}/upload_server/handlers/package_push
-%attr(644,root,%{apache_group}) %{rhnconfigdefaults}/rhn_server_upload_package-push.conf
-%config(noreplace) %{_sysconfdir}/logrotate.d/spacewalk-backend-package-push-server
 
 %files tools
 %{!?_licensedir:%global license %doc}

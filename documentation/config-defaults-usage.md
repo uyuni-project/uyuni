@@ -21,11 +21,12 @@ reference is listed. Line numbers refer to the state of the
   then the namespaced key; a lookup without one (`foo`) also falls back to
   `web.foo` and `server.foo`. When the code uses a `ConfigDefaults`
   constant, the reference points to where that constant is read.
-- **Python** (`spacewalk.common.rhnConfig`): `initCFG("server.app")` merges
-  `rhn.conf`, `rhn_server.conf` and `rhn_server_app.conf`, so keys are read
-  as plain attributes (`CFG.LOG_FILE`). Keys like `log_file` and `debug` that
-  appear in several files are read by the same line, which picks up whichever
-  component is active.
+- **Python** (`spacewalk.common.rhnConfig`): `initCFG("<component>")` merges
+  `rhn.conf`, the default files of the parent components and the component's
+  own `rhn_<component>.conf`, so keys are read as plain attributes
+  (`CFG.LOG_FILE`). Keys like `log_file` and `debug` that appear in several
+  files are read by the same line, which picks up whichever component is
+  active.
 - **Shell**: the `*_daemon.conf` files are sourced by the launcher scripts,
   and `spacewalk-startup-helper` greps the schema version keys directly.
 
@@ -250,7 +251,6 @@ reference is listed. Line numbers refer to the state of the
 | rhn_search_daemon.conf | `SEARCH_INIT_MEMORY` <sup>3</sup> | [`search-server/spacewalk-search/src/config/rhn-search:17`](search-server/spacewalk-search/src/config/rhn-search#L17) |
 | rhn_search_daemon.conf | `SEARCH_MAX_MEMORY` <sup>3</sup> | [`search-server/spacewalk-search/src/config/rhn-search:17`](search-server/spacewalk-search/src/config/rhn-search#L17) |
 | rhn_search_daemon.conf | `JAVA_OPTS` <sup>3</sup> | [`search-server/spacewalk-search/src/config/rhn-search:19`](search-server/spacewalk-search/src/config/rhn-search#L19) |
-| rhn_server_app.conf | `log_file` | [`python/spacewalk/server/apacheHandler.py:75`](python/spacewalk/server/apacheHandler.py#L75) |
 | rhn_server.conf | `log_file` | [`python/spacewalk/server/apacheHandler.py:75`](python/spacewalk/server/apacheHandler.py#L75) |
 | rhn_server.conf | `min_schema_version` | [`spacewalk/admin/spacewalk-startup-helper:36`](spacewalk/admin/spacewalk-startup-helper#L36) |
 | rhn_server.conf | `secret_key` | [`python/spacewalk/server/apacheAuth.py:94`](python/spacewalk/server/apacheAuth.py#L94) |
@@ -258,7 +258,6 @@ reference is listed. Line numbers refer to the state of the
 | rhn_server_susemanager.conf | `update_host_domain` | [`java/core/src/main/java/com/redhat/rhn/common/conf/ConfigDefaults.java:1323`](java/core/src/main/java/com/redhat/rhn/common/conf/ConfigDefaults.java#L1323) |
 | rhn_server_susemanager.conf | `fromdir` | [`java/core/src/main/java/com/redhat/rhn/manager/content/ContentSyncManager.java:893`](java/core/src/main/java/com/redhat/rhn/manager/content/ContentSyncManager.java#L893) |
 | rhn_server_susemanager.conf | `bootstrap_repo_datamodule` | [`susemanager/src/mgr-create-bootstrap-repo:431`](susemanager/src/mgr-create-bootstrap-repo#L431) |
-| rhn_server_upload_package-push.conf | `log_file` | [`python/spacewalk/server/apacheUploadServer.py:47`](python/spacewalk/server/apacheUploadServer.py#L47) |
 | rhn_taskomatic_daemon.conf | `TASKO_LIBRARY_PATH` <sup>3</sup> | [`java/scripts/taskomatic:17`](java/scripts/taskomatic#L17) |
 | rhn_taskomatic_daemon.conf | `TASKO_RHN_CLASSPATH` <sup>3</sup> | [`java/scripts/taskomatic:14`](java/scripts/taskomatic#L14) |
 | rhn_taskomatic_daemon.conf | `TASKO_RHN_JARS` <sup>3</sup> | [`java/scripts/taskomatic:14`](java/scripts/taskomatic#L14) |
@@ -298,8 +297,6 @@ reference is listed. Line numbers refer to the state of the
 | rhn_web.conf | `web.docs_locale` | [`java/core/src/main/java/com/redhat/rhn/common/conf/ConfigDefaults.java:1289`](java/core/src/main/java/com/redhat/rhn/common/conf/ConfigDefaults.java#L1289) |
 | rhn_web.conf | `web.themes` | [`java/core/src/main/java/com/redhat/rhn/common/conf/ConfigDefaults.java:1298`](java/core/src/main/java/com/redhat/rhn/common/conf/ConfigDefaults.java#L1298) |
 | rhn_web.conf | `web.theme_default` | [`java/core/src/main/java/com/redhat/rhn/common/conf/ConfigDefaults.java:1307`](java/core/src/main/java/com/redhat/rhn/common/conf/ConfigDefaults.java#L1307) |
-
-`rhn_server_upload.conf` defines no keys.
 
 <sup>1</sup> Passed as a whole namespace to Hibernate, Quartz or the OneLogin
 SAML library via `Config.getNamespaceProperties()`; the library itself reads
