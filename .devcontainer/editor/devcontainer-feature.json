@@ -1,0 +1,29 @@
+{
+  "id": "editor",
+  "version": "1.0.0",
+  "name": "Uyuni editor",
+  "description": "The VS Code extensions and settings of the Uyuni devcontainers",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "shengchen.vscode-checkstyle",
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.black-formatter",
+        "ms-python.pylint",
+        "timonwong.shellcheck",
+        "redhat.vscode-yaml",
+        "redhat.vscode-xml",
+        "dbaeumer.vscode-eslint",
+        "sonarsource.sonarlint-vscode"
+      ],
+      "settings": {
+        // Black and Pylint of the image, as python/linting/lint.sh -l runs them
+        "python.defaultInterpreterPath": "/usr/bin/python3",
+        "black-formatter.importStrategy": "fromEnvironment",
+        "pylint.importStrategy": "fromEnvironment"
+      }
+    }
+  }
+}

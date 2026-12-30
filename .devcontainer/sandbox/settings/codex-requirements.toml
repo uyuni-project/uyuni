@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Web search runs at the provider, where the firewall cannot limit it. Empty:
+# only "disabled" is allowed
+allowed_web_search_modes = []

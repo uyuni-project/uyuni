@@ -1,0 +1,161 @@
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Built with .devcontainer/ as context, so that the stages can use files of the other folders.
+FROM registry.opensuse.org/opensuse/leap:16.0 AS toolchain
+
+# The python313 modules are what the Python unit tests import, and one test
+# needs the ja_JP locale. Only uyuni-stable has python313-urlgrabber.
+RUN zypper -n addrepo "https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Utils/openSUSE_Leap_16.0/" uyuni-utils && \
+    zypper -n addrepo --priority 150 "https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Stable/openSUSE_Leap_16.0/" uyuni-stable && \
+    zypper -n --gpg-auto-import-keys refresh && \
+    zypper -n install --no-recommends \
+        curl gawk gh git glibc-locale-base less make procps ripgrep tar which \
+        cpio gettext-tools intltool perl-XML-Parser \
+        java-17-openjdk-devel maven obs-to-maven ant ant-junit ant-junit5 apache-ivy servletapi5 \
+        nodejs22 npm22 \
+        python3 python3-pip python3-PyYAML python3-setuptools python313-black python313-pylint python313-pytest \
+        libsolv-tools python3-libmodulemd python313-configobj python313-defusedxml python313-gobject python313-Jinja2 python313-M2Crypto python313-pycurl python313-pyOpenSSL python313-python-dateutil python313-python-debian python313-requests python313-rpm python313-solv python313-urlgrabber \
+        postgresql rpmlint ruby ruby-devel ShellCheck glibc-i18ndata && \
+    localedef -i ja_JP -f EUC-JP ja_JP && \
+    zypper -n remove glibc-i18ndata && \
+    zypper -n clean -a
+
+# reuse is not packaged for Leap 16; CI uses reuse 5 (fsfe/reuse-action v5)
+RUN python3 -m venv /opt/reuse && \
+    /opt/reuse/bin/pip install --no-cache-dir "reuse>=5,<6" && \
+    ln -s /opt/reuse/bin/reuse /usr/local/bin/reuse
+
+RUN groupadd --gid 1000 dev && \
+    useradd --uid 1000 --gid dev --create-home --shell /bin/bash dev
+
+# npm fails with ETIMEDOUT on Docker IPv6 networks without an IPv6 uplink:
+# connect to the first IPv4 address instead
+ENV NODE_OPTIONS="--dns-result-order=ipv4first --no-network-family-autoselection"
+
+ENV JAVA_HOME="/usr/lib64/jvm/java-17-openjdk" \
+    ANT_HOME="/usr/share/ant" \
+    LANG="en_US.UTF-8" \
+    LC_ALL="en_US.UTF-8"
+
+# The server devcontainer, for people (see .devcontainer/server): systemd as
+# PID 1, podman, and mgradm, which installs the stable server at the first start
+FROM toolchain AS server
+
+RUN zypper -n addrepo "https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Stable:/ContainerUtils/openSUSE_Leap_16.0/" uyuni-tools && \
+    zypper -n --gpg-auto-import-keys refresh && \
+    zypper -n install --no-recommends bash-completion hostname iproute2 iputils libxml2-tools mgradm mgrctl openssh-clients podman rsync shadow sudo systemd unzip wget && \
+    zypper -n clean -a
+
+COPY --chown=root:root "server/root" "/"
+COPY --chmod=0555 "sandbox/initialize.sh" "/usr/local/lib/uyuni/initialize.sh"
+
+RUN cd /usr/lib/systemd/system/sysinit.target.wants && \
+    find . -mindepth 1 -not -name "systemd-tmpfiles-setup.service" -delete && \
+    rm -f /usr/lib/systemd/system/multi-user.target.wants/* \
+      /etc/systemd/system/*.wants/* \
+      /usr/lib/systemd/system/local-fs.target.wants/* \
+      /usr/lib/systemd/system/sockets.target.wants/*udev* \
+      /usr/lib/systemd/system/sockets.target.wants/*initctl* \
+      /usr/lib/systemd/system/basic.target.wants/* \
+      /usr/lib/systemd/system/anaconda.target.wants/* && \
+    echo "dev ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/dev && \
+    chmod 0440 /etc/sudoers.d/dev && \
+    chmod +x /etc/update-motd.d/* && \
+    echo "if [ -x /etc/update-motd.d/00-header ]; then /etc/update-motd.d/00-header; fi" >> /etc/bash.bashrc.local && \
+    install --directory --owner=dev --group=dev /home/dev/.m2
+
+VOLUME [ "/sys/fs/cgroup" ]
+CMD ["/usr/lib/systemd/systemd"]
+
+# The sandbox for AI agents
+FROM toolchain AS sandbox
+
+ARG TARGETARCH
+ARG SANDBOX_CLAUDE_CODE_VERSION=latest
+ARG SANDBOX_OPENCODE_VERSION=latest
+ARG SANDBOX_CODEX_VERSION=latest
+ARG SANDBOX_TRUFFLEHOG_VERSION=latest
+
+ENV NPM_CONFIG_PREFIX="/usr/local/share/npm-global" \
+    PATH="/usr/local/share/npm-global/bin:/home/dev/.local/bin:${PATH}" \
+    HISTFILE="/commandhistory/.bash_history"
+
+USER root
+
+# Without gpg, VS Code does not forward the GPG agent of the host
+RUN zypper -n install --no-recommends bind-utils dnsmasq iproute2 ipset iptables jq && \
+    if rpm -q gpg2 >/dev/null; then rpm --erase --nodeps gpg2; fi && \
+    zypper -n clean -a
+
+# Installed as root, so that dev cannot change them
+RUN npm install --global \
+        "@anthropic-ai/claude-code@${SANDBOX_CLAUDE_CODE_VERSION}" \
+        "@opencode/cli@${SANDBOX_OPENCODE_VERSION}" \
+        "@openai/codex@${SANDBOX_CODEX_VERSION}" && \
+    npm cache clean --force && \
+    version=${SANDBOX_TRUFFLEHOG_VERSION} && \
+    if [ "$version" = latest ]; then \
+      version=$(curl -fsSL https://api.github.com/repos/trufflesecurity/trufflehog/releases/latest | jq -r '.tag_name' | sed 's/^v//'); \
+    fi && \
+    curl -fsSL "https://github.com/trufflesecurity/trufflehog/releases/download/v${version}/trufflehog_${version}_linux_${TARGETARCH}.tar.gz" | \
+      tar xz --no-same-owner -C /usr/local/bin trufflehog
+
+# The agents have no provider and no model: the developer picks them in the
+# container (README.md). root owns the settings, which only restrict the agents:
+# /etc/claude-code, /etc/opencode and /etc/codex.
+COPY "sandbox/settings" "/tmp/settings"
+COPY --chmod=0444 "sandbox/SANDBOX.md" "/usr/local/share/sandbox/SANDBOX.md"
+RUN mkdir --parents /etc/claude-code /etc/opencode /etc/codex && \
+    jq --rawfile secrets /tmp/settings/secret-paths \
+      '($secrets | split("\n") | map(select(. != "" and (startswith("#") | not)))) as $paths | \
+       .permissions.deny += [$paths[] as $path | ("Read", "Edit") | "\(.)(\($path))"]' \
+      /tmp/settings/claude-code.json > /etc/claude-code/managed-settings.json && \
+    jq --rawfile secrets /tmp/settings/secret-paths \
+      '($secrets | split("\n") | map(select(. != "" and (startswith("#") | not)))) as $paths | \
+       .permissions += [("read", "edit", "glob", "grep", "list") as $action | $paths[] | \
+         {action: $action, resource: ., effect: "deny"}]' \
+      /tmp/settings/opencode.json > /etc/opencode/opencode.json && \
+    ln --symbolic /usr/local/share/sandbox/SANDBOX.md /etc/claude-code/CLAUDE.md && \
+    { cat /tmp/settings/codex.toml; \
+      printf 'developer_instructions = %s\n' "$(jq --raw-input --slurp . /usr/local/share/sandbox/SANDBOX.md)"; \
+    } > /etc/codex/config.toml && \
+    cp /tmp/settings/codex-requirements.toml /etc/codex/requirements.toml && \
+    chmod 0444 /etc/claude-code/managed-settings.json /etc/opencode/opencode.json \
+      /etc/codex/config.toml /etc/codex/requirements.toml && \
+    rm --recursive /tmp/settings
+
+# The firewall, set up by root when the container starts (sandbox-start)
+COPY --chmod=0500 "sandbox/sandbox-start" "/usr/local/sbin/sandbox-start"
+COPY --chmod=0500 "sandbox/init-firewall.sh" "/usr/local/sbin/init-firewall"
+COPY --chmod=0444 "sandbox/allowlist" "/usr/local/share/sandbox/allowlist"
+# The checks of every start. dev cannot change them or the firewall: it has no
+# sudo, and no-new-privileges (devcontainer.json) keeps it from root.
+COPY --chmod=0555 "sandbox/access.sh" "/usr/local/bin/access.sh"
+COPY --chmod=0444 "sandbox/trufflehog-exclude" "/usr/local/share/sandbox/trufflehog-exclude"
+# COPY --chmod also sets the mode of the directory it creates
+RUN chmod 0755 /usr/local/share/sandbox
+
+# First start: the Maven and npm dependencies
+COPY --chmod=0555 "sandbox/initialize.sh" "/usr/local/lib/uyuni/initialize.sh"
+COPY --chmod=0555 "sandbox/first-start.sh" "/usr/local/bin/first-start.sh"
+
+# /etc/profile resets PATH in login shells, and VS Code reads its environment
+# from one
+RUN mkdir --parents /commandhistory && \
+    touch /commandhistory/.bash_history && \
+    chown --recursive dev:dev /commandhistory && \
+    echo 'export PATH="/usr/local/share/npm-global/bin:${PATH}"' > /etc/profile.d/npm-global.sh
+
+# Created by dev, so that the volumes mounted here belong to dev. The AWS and
+# Google SDKs read ~/.aws and ~/.config/gcloud, which are in the credentials
+# directory of the host.
+USER dev
+RUN mkdir --parents /home/dev/.claude /home/dev/.codex /home/dev/.config /home/dev/.opencode /home/dev/.local/share/opencode /home/dev/.m2 /home/dev/.sonarlint && \
+    ln --symbolic .credentials/.aws /home/dev/.aws && \
+    ln --symbolic ../.credentials/gcloud /home/dev/.config/gcloud
+WORKDIR /home/dev
+
+USER root
+CMD ["/usr/local/sbin/sandbox-start"]

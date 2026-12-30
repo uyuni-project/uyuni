@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 SUSE LLC
+#
+# SPDX-License-Identifier: Apache-2.0
+
+# Paths the secret scan of access.sh skips, as regular expressions: caches, the
+# data of the agents and of VS Code, packages with example credentials in their
+# sources, and the credentials, which are mounted on purpose
+^/home/dev/\.aws/
+^/home/dev/\.cache/
+^/home/dev/\.claude/
+^/home/dev/\.codex/
+^/home/dev/\.config/gcloud/
+^/home/dev/\.credentials/
+^/home/dev/\.config/opencode/node_modules/
+^/home/dev/\.local/
+^/home/dev/\.m2/
+^/home/dev/\.npm/
+^/home/dev/\.opencode/node_modules/
+^/home/dev/\.sonarlint/
+^/home/dev/\.vscode-server/
