@@ -112,7 +112,7 @@ class RPCClient:
                 return getattr(self.conn, method)(*((self.token,) + args))
             # pylint: disable-next=broad-exception-caught
             except Exception as exc:
-                if exc.faultCode != AUTHENTICATION_ERROR:
+                if getattr(exc, "faultCode", None) != AUTHENTICATION_ERROR:
                     log.error("Unable to call RPC function: %s", str(exc))
                     raise exc
                 # pylint: disable-next=pointless-string-statement

@@ -357,6 +357,18 @@ class TestManageUser:
             assert e.value.faultCode == 2951
             assert e.value.args[0] == "generic error"
 
+    def test_user_absent_transport_error(self):
+        exc = ConnectionRefusedError("connection refused")
+
+        with patch.dict(
+            uyuni_config.__salt__,
+            {"uyuni.user_get_details": MagicMock(side_effect=exc)},
+        ):
+            with pytest.raises(ConnectionRefusedError):
+                uyuni_config.user_absent(
+                    "username", "org_admin_user", "org_admin_password"
+                )
+
     def test_user_absent_exists_test(self):
         current_user = {
             "uui": "username",
