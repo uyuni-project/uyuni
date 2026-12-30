@@ -1,0 +1,2 @@
+- Fix the upgrade of databases not owned by the database user
+  (gh#uyuni-project/uyuni#13043)
