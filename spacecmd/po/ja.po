@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 21:39+0100\n"
+"POT-Creation-Date: 2026-12-30 16:57+0100\n"
 "PO-Revision-Date: 2026-11-18 05:14+0000\n"
 "Last-Translator: Carina Hagl <vistatec_pm@sunflare.co.jp>\n"
 "Language-Team: Japanese <https://l10n.opensuse.org/projects/uyuni/spacecmd/ja/>\n"
@@ -301,20 +301,20 @@ msgid "Contact Method:         %s"
 msgstr "連絡方法:         %s"
 
 #: ../src/spacecmd/activationkey.py:1037 ../src/spacecmd/kickstart.py:470
-#: ../src/spacecmd/system.py:3105
+#: ../src/spacecmd/system.py:3101
 msgid "Software Channels"
 msgstr "ソフトウェアチャンネル"
 
 #: ../src/spacecmd/activationkey.py:1046 ../src/spacecmd/configchannel.py:864
-#: ../src/spacecmd/configchannel.py:982 ../src/spacecmd/system.py:3115
+#: ../src/spacecmd/configchannel.py:982 ../src/spacecmd/system.py:3111
 msgid "Configuration Channels"
 msgstr "設定チャンネル"
 
-#: ../src/spacecmd/activationkey.py:1052 ../src/spacecmd/system.py:3120
+#: ../src/spacecmd/activationkey.py:1052 ../src/spacecmd/system.py:3116
 msgid "Entitlements"
 msgstr "エンタイトルメント"
 
-#: ../src/spacecmd/activationkey.py:1057 ../src/spacecmd/system.py:3126
+#: ../src/spacecmd/activationkey.py:1057 ../src/spacecmd/system.py:3122
 msgid "System Groups"
 msgstr "システムグループ"
 
@@ -426,7 +426,6 @@ msgid "File %s exists, confirm overwrite file? (y/n)"
 msgstr "ファイル %s は既に存在しています。上書きしてよろしいですか？ (y/n)"
 
 #: ../src/spacecmd/activationkey.py:1440
-#, python-brace-format
 msgid "Failed to save exported keys to file: {}"
 msgstr "エクスポートしたキーをファイルに書き込む処理が失敗しました: {}"
 
@@ -495,7 +494,7 @@ msgstr ""
 "                   (\"foo\" を \"bar\" に置き換える) "
 
 #: ../src/spacecmd/activationkey.py:1599 ../src/spacecmd/kickstart.py:507
-#: ../src/spacecmd/system.py:3100
+#: ../src/spacecmd/system.py:3096
 msgid "Activation Keys"
 msgstr "アクティベーションキー"
 
@@ -602,7 +601,7 @@ msgstr "使用方法: activationkey_setdescription キー 説明"
 msgid "activationkey_setcontactmethod: Set the contact method to use for systems registered with this key."
 msgstr "activationkey_setcontactmethod: このキーで登録されたシステムに対して適用する連絡方法を設定。"
 
-#: ../src/spacecmd/activationkey.py:1971 ../src/spacecmd/system.py:4565
+#: ../src/spacecmd/activationkey.py:1971 ../src/spacecmd/system.py:4561
 msgid "Available contact methods: "
 msgstr "利用可能な連絡方法: "
 
@@ -614,7 +613,7 @@ msgstr "使用方法: activationkey_setcontactmethod キー 連絡方法"
 msgid "api: call server API with arguments directly"
 msgstr "api: 指定したパラメータで直接サーバ API を呼び出す"
 
-#: ../src/spacecmd/api.py:50
+#: ../src/spacecmd/api.py:48
 #, python-format
 msgid ""
 "usage: api [options] API_STRING)\n"
@@ -645,19 +644,19 @@ msgstr ""
 "  api -A \"rhel-i386-server-5,2011-04-01,2011-05-01\" -F \"%(name)s\" \\\n"
 "      channel.software.listAllPackages\n"
 
-#: ../src/spacecmd/api.py:89
+#: ../src/spacecmd/api.py:91
+#, python-format
+msgid "No such API: %s"
+msgstr "そのようなAPIはありません: %s"
+
+#: ../src/spacecmd/api.py:118
 #, python-format
 msgid "Could not open to write: %s"
 msgstr "書き込むために開くことができませんでした: %s"
 
-#: ../src/spacecmd/api.py:90
+#: ../src/spacecmd/api.py:119
 msgid "Fallback output to stdout"
 msgstr "標準出力に出力します"
-
-#: ../src/spacecmd/api.py:99
-#, python-format
-msgid "No such API: %s"
-msgstr "そのようなAPIはありません: %s"
 
 #: ../src/spacecmd/configchannel.py:54
 msgid "configchannel_list: List all configuration channels"
@@ -681,8 +680,8 @@ msgstr "使用方法: configchannel_listsystems チャンネル"
 
 #: ../src/spacecmd/configchannel.py:86 ../src/spacecmd/configchannel.py:123
 #: ../src/spacecmd/group.py:603 ../src/spacecmd/group.py:662
-#: ../src/spacecmd/group.py:700 ../src/spacecmd/system.py:3388
-#: ../src/spacecmd/system.py:3494
+#: ../src/spacecmd/group.py:700 ../src/spacecmd/system.py:3384
+#: ../src/spacecmd/system.py:3490
 msgid "This version of the API doesn't support this method"
 msgstr "このバージョンの API ではこのメソッドに対応していません"
 
@@ -934,7 +933,7 @@ msgstr "ラベル:"
 #: ../src/spacecmd/configchannel.py:517 ../src/spacecmd/cryptokey.py:118
 #: ../src/spacecmd/custominfo.py:63 ../src/spacecmd/custominfo.py:217
 #: ../src/spacecmd/group.py:195 ../src/spacecmd/softwarechannel.py:877
-#: ../src/spacecmd/system.py:3869
+#: ../src/spacecmd/system.py:3865
 msgid "Description:"
 msgstr "説明:"
 
@@ -1265,7 +1264,6 @@ msgid "Exporting cc %s to %s"
 msgstr "cc %s を %s にエクスポートしています"
 
 #: ../src/spacecmd/configchannel.py:1352
-#, python-brace-format
 msgid "File '{}' exists, confirm overwrite file? (y/n)"
 msgstr "ファイル '{}' は既に存在しています。ファイルを上書きしますか？ (y/n)"
 
@@ -1587,7 +1585,6 @@ msgid "usage: custominfo_details KEY ..."
 msgstr "使用方法: custominfo_details 鍵 ..."
 
 #: ../src/spacecmd/custominfo.py:167
-#, python-brace-format
 msgid "No keys matched argument '{}'."
 msgstr "パラメータ '{}' に該当する鍵はありません。"
 
@@ -1682,7 +1679,7 @@ msgstr "インストールタイプが正しくありません"
 msgid "A path is required"
 msgstr "パスを指定する必要があります"
 
-#: ../src/spacecmd/distribution.py:139 ../src/spacecmd/system.py:2758
+#: ../src/spacecmd/distribution.py:139 ../src/spacecmd/system.py:2754
 msgid "A base channel is required"
 msgstr "ベースチャンネルを指定する必要があります"
 
@@ -1809,8 +1806,8 @@ msgstr ""
 #: ../src/spacecmd/errata.py:128 ../src/spacecmd/system.py:446
 #: ../src/spacecmd/system.py:763 ../src/spacecmd/system.py:928
 #: ../src/spacecmd/system.py:1071 ../src/spacecmd/system.py:1881
-#: ../src/spacecmd/system.py:4031 ../src/spacecmd/system.py:4394
-#: ../src/spacecmd/system.py:4461 ../src/spacecmd/system.py:4648
+#: ../src/spacecmd/system.py:4027 ../src/spacecmd/system.py:4390
+#: ../src/spacecmd/system.py:4457 ../src/spacecmd/system.py:4644
 msgid "Start Time [now]:"
 msgstr "開始時間 [now]:"
 
@@ -1826,8 +1823,8 @@ msgstr "エラータ             システム"
 #: ../src/spacecmd/errata.py:190 ../src/spacecmd/system.py:260
 #: ../src/spacecmd/system.py:496 ../src/spacecmd/system.py:865
 #: ../src/spacecmd/system.py:995 ../src/spacecmd/system.py:1154
-#: ../src/spacecmd/system.py:1900 ../src/spacecmd/system.py:4044
-#: ../src/spacecmd/system.py:4667
+#: ../src/spacecmd/system.py:1900 ../src/spacecmd/system.py:4040
+#: ../src/spacecmd/system.py:4663
 #, python-format
 msgid "Start Time: %s"
 msgstr "開始時間: %s"
@@ -2081,7 +2078,7 @@ msgstr "使用方法: group_removesystems グループ <システム>"
 #: ../src/spacecmd/group.py:157 ../src/spacecmd/system.py:137
 #: ../src/spacecmd/system.py:262 ../src/spacecmd/system.py:504
 #: ../src/spacecmd/system.py:1579 ../src/spacecmd/system.py:1902
-#: ../src/spacecmd/system.py:4669
+#: ../src/spacecmd/system.py:4665
 msgid "Systems"
 msgstr "システム"
 
@@ -2091,8 +2088,8 @@ msgstr "これらのシステムを削除します [y/N]:"
 
 #: ../src/spacecmd/group.py:169 ../src/spacecmd/schedule.py:414
 #: ../src/spacecmd/ssm.py:92 ../src/spacecmd/ssm.py:144
-#: ../src/spacecmd/ssm.py:198 ../src/spacecmd/system.py:4718
-#: ../src/spacecmd/system.py:4831
+#: ../src/spacecmd/ssm.py:198 ../src/spacecmd/system.py:4714
+#: ../src/spacecmd/system.py:4827
 msgid "No systems found"
 msgstr "システムが見つかりませんでした"
 
@@ -3663,7 +3660,6 @@ msgstr "%s という名前の組織は見つかりませんでした"
 #: ../src/spacecmd/org.py:229 ../src/spacecmd/org.py:264
 #: ../src/spacecmd/org.py:300 ../src/spacecmd/org.py:338
 #: ../src/spacecmd/org.py:460 ../src/spacecmd/org.py:497
-#, python-brace-format
 msgid "Organisation '{}' was not found"
 msgstr "組織 '{}' が見つかりませんでした"
 
@@ -3693,7 +3689,6 @@ msgid "No trust organisation found for the name %s"
 msgstr "名前 %s に対する信頼する組織が見つかりませんでした"
 
 #: ../src/spacecmd/org.py:304 ../src/spacecmd/org.py:342
-#, python-brace-format
 msgid "Organisation '{}' to trust for, was not found"
 msgstr "信頼先の組織 '{}' が見つかりませんでした"
 
@@ -3727,7 +3722,6 @@ msgid "No trusted organisation found for the name %s"
 msgstr "%s に対する信頼する組織が見つかりませんでした"
 
 #: ../src/spacecmd/org.py:388
-#, python-brace-format
 msgid "Trusted organisation '{}' was not found"
 msgstr "信頼する組織 '{}' が見つかりませんでした"
 
@@ -4054,6 +4048,27 @@ msgid "proxy_container_config: create a proxy system and return its configuratio
 msgstr "proxy_container_config: プロキシシステムを作成し、その設定ファイルを返します"
 
 #: ../src/spacecmd/proxy.py:46
+#, fuzzy, python-format
+#| msgid ""
+#| "usage: proxy_container_config [options] PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL ROOT_CA CRT KEY\n"
+#| "\n"
+#| "parameters:\n"
+#| "  PROXY_FQDN  the unique, DNS-resolvable FQDN of this proxy.\n"
+#| "  SERVER_FQDN the fully qualified domain name of the server to connect to proxy to.\n"
+#| "  MAX_CACHE   the maximum cache size in MB. 60% of the storage is a good value.\n"
+#| "  EMAIL       the email of the proxy administrator\n"
+#| "  CA          path to the root CA used to sign the proxy certificate in PEM format\n"
+#| "  CRT         path to the proxy certificate in PEM format\n"
+#| "  KEY         path to the proxy certificate private key in PEM format\n"
+#| "\n"
+#| "options:\n"
+#| "  -o, --output Path where to create the generated configuration. Default: 'config.tar.gz'\n"
+#| "  -p, --ssh-port SSH port the proxy listens one. Default: 8022\n"
+#| "  -i, --intermediate-ca  Path to an intermediate CA used to sign the proxy\n"
+#| "            certicate in PEM format. May be provided multiple times.\n"
+#| "\n"
+#| "examples:\n"
+#| "  proxy_container_config -o config.zip proxy.lab server.lab 1024 proxy@acme.org root_ca.crt proxy.crt proxy.key\n"
 msgid ""
 "usage: proxy_container_config [options] PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL ROOT_CA CRT KEY\n"
 "\n"
@@ -4100,6 +4115,22 @@ msgid "proxy_container_config_nossl: create a proxy system and return its config
 msgstr "proxy_container_config_nossl: プロキシシステムを作成し、SSL証明書なしの設定ファイルを返します"
 
 #: ../src/spacecmd/proxy.py:119
+#, fuzzy, python-format
+#| msgid ""
+#| "usage: proxy_container_config_nossl [options] PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL\n"
+#| "\n"
+#| "parameters:\n"
+#| "  PROXY_FQDN  the unique, DNS-resolvable FQDN of this proxy.\n"
+#| "  SERVER_FQDN the fully qualified domain name of the server to connect to proxy to.\n"
+#| "  MAX_CACHE   the maximum cache size in MB. 60% of the storage is a good value.\n"
+#| "  EMAIL       the email of the proxy administrator\n"
+#| "\n"
+#| "options:\n"
+#| "  -o, --output Path where to create the generated configuration. Default: 'config.tar.gz'\n"
+#| "  -p, --ssh-port SSH port the proxy listens one. Default: 8022\n"
+#| "\n"
+#| "examples:\n"
+#| "  proxy_container_config_nossl -o config.zip proxy.lab server.lab 51200 proxy@acme.org\n"
 msgid ""
 "usage: proxy_container_config_nossl [options] PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL\n"
 "\n"
@@ -4136,6 +4167,34 @@ msgid "proxy_container_config_generate_cert: create a proxy system and return it
 msgstr "proxy_container_config_generate_cert: プロキシシステムを作成し、その設定ファイルを返します"
 
 #: ../src/spacecmd/proxy.py:174
+#, fuzzy, python-format
+#| msgid ""
+#| "usage: proxy_container_config_generate_cert PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL\n"
+#| "\n"
+#| "parameters:\n"
+#| "  PROXY_FQDN  the unique, DNS-resolvable FQDN of this proxy.\n"
+#| "  SERVER_FQDN the fully qualified domain name of the server to connect to proxy to.\n"
+#| "  MAX_CACHE   the maximum cache size in MB. 60% of the storage is a good value.\n"
+#| "  EMAIL       the email of the proxy administrator\n"
+#| "\n"
+#| "options:\n"
+#| "  -o, --output Path where to create the generated configuration. Default: 'config.tar.gz'\n"
+#| "  -p, --ssh-port SSH port the proxy listens one. Default: 8022\n"
+#| "  --ca-cert path to the certificate of the CA to use to generate a new proxy certificate.\n"
+#| "           Using /root/ssl-build/RHN-ORG-TRUSTED-SSL-CERT by default.\n"
+#| "  --ca-key path to the private key of the CA to use to generate a new proxy certificate.\n"
+#| "           Using /root/ssl-build/RHN-ORG-PRIVATE-SSL-KEY by default.\n"
+#| "  --ca-pass path to a file containing the password of the CA private key, will be prompted if not passed.\n"
+#| "  --ssl-cname alternate name of the proxy to set in the certificate. Can be provided multiple times\n"
+#| "  --ssl-country country code to set in the certificate. If omitted, default values from mgr-ssl-tool will be used.\n"
+#| "  --ssl-state state name to set in the certificate. If omitted, default values from mgr-ssl-tool will be used.\n"
+#| "  --ssl-city the city name to set in the certificate. If omitted, default values from mgr-ssl-tool will be used.\n"
+#| "  --ssl-org the organization name to set in the certificate. If omitted, default values from mgr-ssl-tool will be used.\n"
+#| "  --ssl-org-unit the organization unit name to set in the certificate. If omitted, default values from mgr-ssl-tool will be used.\n"
+#| "  --ssl-email the email to set in the certificate. If omitted, default values from mgr-ssl-tool will be used.\n"
+#| "\n"
+#| "examples:\n"
+#| "  proxy_container_config proxy.lab server.lab 1024 proxy@acme.org --ca-pass password-file\n"
 msgid ""
 "usage: proxy_container_config_generate_cert PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL\n"
 "\n"
@@ -4238,7 +4297,6 @@ msgid "Repository SSL Client Key:         %s"
 msgstr "リポジトリーの SSL クライアント鍵:         %s"
 
 #: ../src/spacecmd/repo.py:116
-#, python-brace-format
 msgid "No repositories found for '{}' query"
 msgstr "'{}' の問い合わせに対してリポジトリーが見つかりませんでした"
 
@@ -4459,7 +4517,6 @@ msgid "%s  # Systems"
 msgstr "%s  # システム"
 
 #: ../src/spacecmd/report.py:197
-#, python-brace-format
 msgid "No errata found for '{}'"
 msgstr "'{}' に対するエラータは見つかりませんでした"
 
@@ -4481,20 +4538,20 @@ msgstr "使用方法: report_ipaddresses [<システム>]"
 #: ../src/spacecmd/system.py:1704 ../src/spacecmd/system.py:1769
 #: ../src/spacecmd/system.py:1817 ../src/spacecmd/system.py:1896
 #: ../src/spacecmd/system.py:2044 ../src/spacecmd/system.py:2088
-#: ../src/spacecmd/system.py:2226 ../src/spacecmd/system.py:2297
-#: ../src/spacecmd/system.py:2384 ../src/spacecmd/system.py:2438
-#: ../src/spacecmd/system.py:2499 ../src/spacecmd/system.py:2560
-#: ../src/spacecmd/system.py:2621 ../src/spacecmd/system.py:2685
-#: ../src/spacecmd/system.py:2768 ../src/spacecmd/system.py:2852
-#: ../src/spacecmd/system.py:2907 ../src/spacecmd/system.py:3016
-#: ../src/spacecmd/system.py:3168 ../src/spacecmd/system.py:3239
-#: ../src/spacecmd/system.py:3339 ../src/spacecmd/system.py:3409
-#: ../src/spacecmd/system.py:3514 ../src/spacecmd/system.py:3624
-#: ../src/spacecmd/system.py:3689 ../src/spacecmd/system.py:3745
-#: ../src/spacecmd/system.py:3931 ../src/spacecmd/system.py:4250
-#: ../src/spacecmd/system.py:4409 ../src/spacecmd/system.py:4476
-#: ../src/spacecmd/system.py:4530 ../src/spacecmd/system.py:4600
-#: ../src/spacecmd/system.py:4663 ../src/spacecmd/system.py:5037
+#: ../src/spacecmd/system.py:2226 ../src/spacecmd/system.py:2293
+#: ../src/spacecmd/system.py:2380 ../src/spacecmd/system.py:2434
+#: ../src/spacecmd/system.py:2495 ../src/spacecmd/system.py:2556
+#: ../src/spacecmd/system.py:2617 ../src/spacecmd/system.py:2681
+#: ../src/spacecmd/system.py:2764 ../src/spacecmd/system.py:2848
+#: ../src/spacecmd/system.py:2903 ../src/spacecmd/system.py:3012
+#: ../src/spacecmd/system.py:3164 ../src/spacecmd/system.py:3235
+#: ../src/spacecmd/system.py:3335 ../src/spacecmd/system.py:3405
+#: ../src/spacecmd/system.py:3510 ../src/spacecmd/system.py:3620
+#: ../src/spacecmd/system.py:3685 ../src/spacecmd/system.py:3741
+#: ../src/spacecmd/system.py:3927 ../src/spacecmd/system.py:4246
+#: ../src/spacecmd/system.py:4405 ../src/spacecmd/system.py:4472
+#: ../src/spacecmd/system.py:4526 ../src/spacecmd/system.py:4596
+#: ../src/spacecmd/system.py:4659 ../src/spacecmd/system.py:5033
 msgid "No systems selected"
 msgstr "システムが選択されていません"
 
@@ -4539,11 +4596,11 @@ msgstr "使用方法: scap_listxccdfscans <システム>"
 #: ../src/spacecmd/scap.py:86 ../src/spacecmd/system.py:642
 #: ../src/spacecmd/system.py:1314 ../src/spacecmd/system.py:1368
 #: ../src/spacecmd/system.py:1475 ../src/spacecmd/system.py:2237
-#: ../src/spacecmd/system.py:2571 ../src/spacecmd/system.py:2632
-#: ../src/spacecmd/system.py:2865 ../src/spacecmd/system.py:2920
-#: ../src/spacecmd/system.py:3181 ../src/spacecmd/system.py:3354
-#: ../src/spacecmd/system.py:3447 ../src/spacecmd/system.py:3539
-#: ../src/spacecmd/system.py:3637
+#: ../src/spacecmd/system.py:2567 ../src/spacecmd/system.py:2628
+#: ../src/spacecmd/system.py:2861 ../src/spacecmd/system.py:2916
+#: ../src/spacecmd/system.py:3177 ../src/spacecmd/system.py:3350
+#: ../src/spacecmd/system.py:3443 ../src/spacecmd/system.py:3535
+#: ../src/spacecmd/system.py:3633
 #, python-format
 msgid "System: %s"
 msgstr "システム: %s"
@@ -4747,7 +4804,7 @@ msgid "Date:      %s"
 msgstr "日時:      %s"
 
 #: ../src/spacecmd/schedule.py:309 ../src/spacecmd/schedule.py:408
-#: ../src/spacecmd/system.py:3361
+#: ../src/spacecmd/system.py:3357
 #, python-format
 msgid "Completed: %s"
 msgstr "完了済み: %s"
@@ -4884,7 +4941,6 @@ msgid "If no date is provided it will delete all archived actions"
 msgstr "日付が指定されていない場合、アーカイブ済みのすべてのアクションが削除されます"
 
 #: ../src/spacecmd/schedule.py:537
-#, python-brace-format
 msgid "Do you want to delete ({}) archived actions? [y/N]"
 msgstr "アーカイブ済みのアクション ({}) を削除しますか? [y / N]"
 
@@ -4905,7 +4961,6 @@ msgid "If no date is provided it will archive all completed actions"
 msgstr "日付が指定されていない場合は、完了したすべてのアクションがアーカイブされます"
 
 #: ../src/spacecmd/schedule.py:619
-#, python-brace-format
 msgid "Do you want to archive ({}) completed actions? [y/N]"
 msgstr "完了したアクション ({}) をアーカイブしますか? [y / N]"
 
@@ -5351,7 +5406,7 @@ msgstr "                            アーキテクチャを表示"
 msgid "usage: softwarechannel_listarches"
 msgstr "使用方法: softwarechannel_listarches"
 
-#: ../src/spacecmd/softwarechannel.py:736 ../src/spacecmd/system.py:4221
+#: ../src/spacecmd/softwarechannel.py:736 ../src/spacecmd/system.py:4217
 msgid "options:"
 msgstr "オプション:"
 
@@ -6185,12 +6240,10 @@ msgid "merging errata from softwarechannel "
 msgstr "下記のソフトウェアチャンネルからのエラータを併合します: "
 
 #: ../src/spacecmd/softwarechannel.py:2900
-#, python-brace-format
 msgid "{} contains no errata which is not already present in {}"
 msgstr "{} には {} に含まれていないエラータがありません"
 
 #: ../src/spacecmd/softwarechannel.py:2908
-#, python-brace-format
 msgid "errata to add to channel {}: "
 msgstr "チャンネル {} に追加されるエラータ: "
 
@@ -6204,7 +6257,6 @@ msgid " errata to  "
 msgstr " 個のエラータを下記に追加:  "
 
 #: ../src/spacecmd/softwarechannel.py:2924
-#, python-brace-format
 msgid "Perform these changes to channel {} [y/N]:"
 msgstr "チャンネル {} に対する変更を適用します [y/N]:"
 
@@ -6452,7 +6504,7 @@ msgstr "相手側にのみあるもの"
 msgid "Newer there"
 msgstr "相手側のほうが新しいもの"
 
-#: ../src/spacecmd/system.py:83 ../src/spacecmd/system.py:4141
+#: ../src/spacecmd/system.py:83 ../src/spacecmd/system.py:4137
 msgid "Package"
 msgstr "パッケージ"
 
@@ -6464,7 +6516,7 @@ msgstr "このシステム"
 msgid "Other System"
 msgstr "相手側のシステム"
 
-#: ../src/spacecmd/system.py:86 ../src/spacecmd/system.py:4144
+#: ../src/spacecmd/system.py:86 ../src/spacecmd/system.py:4140
 msgid "Difference"
 msgstr "違い"
 
@@ -6624,7 +6676,7 @@ msgstr "スクリプトの内容"
 
 #: ../src/spacecmd/system.py:566 ../src/spacecmd/system.py:880
 #: ../src/spacecmd/system.py:1015 ../src/spacecmd/system.py:1171
-#: ../src/spacecmd/system.py:1181 ../src/spacecmd/system.py:4871
+#: ../src/spacecmd/system.py:1181 ../src/spacecmd/system.py:4867
 #, python-format
 msgid "Failed to schedule %s"
 msgstr "%s をスケジュールする処理が失敗しました"
@@ -7174,31 +7226,31 @@ msgstr "system_addcustomvalue: システムに対してカスタム値を設定"
 msgid "usage: system_addcustomvalue KEY VALUE <SYSTEMS>"
 msgstr "使用方法: system_addcustomvalue キー 値 <システム>"
 
-#: ../src/spacecmd/system.py:2314
+#: ../src/spacecmd/system.py:2310
 msgid "system_updatecustomvalue: Update a custom value for a system"
 msgstr "system_updatecustomvalue: システムに対するカスタム値を更新"
 
-#: ../src/spacecmd/system.py:2315
+#: ../src/spacecmd/system.py:2311
 msgid "usage: system_updatecustomvalue KEY VALUE <SYSTEMS>"
 msgstr "使用方法: system_updatecustomvalue キー 値 <システム>"
 
-#: ../src/spacecmd/system.py:2350
+#: ../src/spacecmd/system.py:2346
 msgid "system_removecustomvalues: Remove a custom value for a system"
 msgstr "system_removecustomvalues: システムに対して設定したカスタム値を削除"
 
-#: ../src/spacecmd/system.py:2351
+#: ../src/spacecmd/system.py:2347
 msgid "usage: system_removecustomvalues <SYSTEMS> <KEY ...>"
 msgstr "使用方法: system_removecustomvalues <システム> <キー ...>"
 
-#: ../src/spacecmd/system.py:2389
+#: ../src/spacecmd/system.py:2385
 msgid "Delete these values [y/N]:"
 msgstr "これらの値を削除します [y/N]:"
 
-#: ../src/spacecmd/system.py:2406
+#: ../src/spacecmd/system.py:2402
 msgid "system_addnote: Set a note for a system"
 msgstr "system_addnote: システムに対してメモを設定する"
 
-#: ../src/spacecmd/system.py:2407
+#: ../src/spacecmd/system.py:2403
 msgid ""
 "usage: system_addnote <SYSTEM> [options]\n"
 "\n"
@@ -7212,83 +7264,83 @@ msgstr ""
 "  -s (タイトル)\n"
 "  -b (本文)"
 
-#: ../src/spacecmd/system.py:2442
+#: ../src/spacecmd/system.py:2438
 msgid "Subject of the Note:"
 msgstr "メモのタイトル:"
 
-#: ../src/spacecmd/system.py:2444
+#: ../src/spacecmd/system.py:2440
 msgid "Note Body (ctrl-D to finish):"
 msgstr "メモの本文 (ctrl-D で終了):"
 
-#: ../src/spacecmd/system.py:2448
+#: ../src/spacecmd/system.py:2444
 msgid "A subject is required"
 msgstr "タイトルを指定する必要があります"
 
-#: ../src/spacecmd/system.py:2452
+#: ../src/spacecmd/system.py:2448
 msgid "A body is required"
 msgstr "本文を指定する必要があります"
 
-#: ../src/spacecmd/system.py:2471
+#: ../src/spacecmd/system.py:2467
 msgid "system_deletenotes: Delete notes from a system"
 msgstr "system_deletenotes: システムに対するメモを削除"
 
-#: ../src/spacecmd/system.py:2472
+#: ../src/spacecmd/system.py:2468
 msgid "usage: system_deletenotes <SYSTEM> <ID|*>"
 msgstr "使用方法: system_deletenotes <システム> <ID|*>"
 
-#: ../src/spacecmd/system.py:2505
+#: ../src/spacecmd/system.py:2501
 msgid "No notes to delete"
 msgstr "削除すべきメモはありません"
 
-#: ../src/spacecmd/system.py:2520
+#: ../src/spacecmd/system.py:2516
 #, python-format
 msgid "%s is not a valid note ID"
 msgstr "%s は正しいメモ ID ではありません"
 
-#: ../src/spacecmd/system.py:2533
+#: ../src/spacecmd/system.py:2529
 msgid "system_listnotes: List the available notes for a system"
 msgstr "system_listnotes: システムに対して設定されているメモを表示"
 
-#: ../src/spacecmd/system.py:2534
+#: ../src/spacecmd/system.py:2530
 msgid "usage: system_listnotes <SYSTEM>"
 msgstr "使用方法: system_listnotes <システム>"
 
-#: ../src/spacecmd/system.py:2595
+#: ../src/spacecmd/system.py:2591
 msgid "system_listfqdns: List the associated FQDNs for a system"
 msgstr "system_listfqdns: システムに対して設定されている FQDN を表示"
 
-#: ../src/spacecmd/system.py:2596
+#: ../src/spacecmd/system.py:2592
 msgid "usage: system_listfqdns <SYSTEM>"
 msgstr "使用方法: system_listfqdns <システム>"
 
-#: ../src/spacecmd/system.py:2651
+#: ../src/spacecmd/system.py:2647
 msgid "system_setbasechannel: Set a system's base software channel"
 msgstr "system_setbasechannel: システムのベースソフトウェアチャンネルを設定"
 
-#: ../src/spacecmd/system.py:2652
+#: ../src/spacecmd/system.py:2648
 msgid "usage: system_setbasechannel <SYSTEMS> CHANNEL"
 msgstr "使用方法: system_setbasechannel <システム> チャンネル"
 
-#: ../src/spacecmd/system.py:2701 ../src/spacecmd/system.py:2795
+#: ../src/spacecmd/system.py:2697 ../src/spacecmd/system.py:2791
 #, python-format
 msgid "System:           %s"
 msgstr "システム:           %s"
 
-#: ../src/spacecmd/system.py:2702 ../src/spacecmd/system.py:2796
+#: ../src/spacecmd/system.py:2698 ../src/spacecmd/system.py:2792
 #, python-format
 msgid "Old Base Channel: %s"
 msgstr "従来のベースチャンネル: %s"
 
-#: ../src/spacecmd/system.py:2703 ../src/spacecmd/system.py:2800
+#: ../src/spacecmd/system.py:2699 ../src/spacecmd/system.py:2796
 #, python-format
 msgid "New Base Channel: %s"
 msgstr "新しいベースチャンネル: %s"
 
-#: ../src/spacecmd/system.py:2724
+#: ../src/spacecmd/system.py:2720
 msgid "system_schedulechangechannels: Schedule changing a system's software channels"
 msgstr "system_schedulechangechannels: システムのソフトウェアチャンネルの変更をスケジュール"
 
-#: ../src/spacecmd/system.py:2727
+#: ../src/spacecmd/system.py:2723
 msgid ""
 "usage: system_setbasechannel <SYSTEMS> [options]\n"
 "\n"
@@ -7304,134 +7356,134 @@ msgstr ""
 "  -c (子チャンネル) 子チャンネルのラベル (複数回指定可能)\n"
 "  -s (開始時刻) 既定値は現在"
 
-#: ../src/spacecmd/system.py:2798
+#: ../src/spacecmd/system.py:2794
 #, python-format
 msgid "Old Child Channels: %s"
 msgstr "従来の子チャンネル: %s"
 
-#: ../src/spacecmd/system.py:2801
+#: ../src/spacecmd/system.py:2797
 #, python-format
 msgid "New Child channels %s"
 msgstr "新しい子チャンネル: %s"
 
-#: ../src/spacecmd/system.py:2814 ../src/spacecmd/system.py:4682
+#: ../src/spacecmd/system.py:2810 ../src/spacecmd/system.py:4678
 #, python-format
 msgid "Scheduled action id: %s"
 msgstr "下記の ID でスケジュールしました: %s"
 
-#: ../src/spacecmd/system.py:2823
+#: ../src/spacecmd/system.py:2819
 msgid "system_listbasechannel: List the base channel for a system"
 msgstr "system_listbasechannel: システムに対するベースチャンネルを表示"
 
-#: ../src/spacecmd/system.py:2824
+#: ../src/spacecmd/system.py:2820
 msgid "usage: system_listbasechannel <SYSTEMS>"
 msgstr "使用方法: system_listbasechannel <システム>"
 
-#: ../src/spacecmd/system.py:2878
+#: ../src/spacecmd/system.py:2874
 msgid "system_listchildchannels: List the child channels for a system"
 msgstr "system_listchildchannels: システムに対する子チャンネルの表示"
 
-#: ../src/spacecmd/system.py:2879
+#: ../src/spacecmd/system.py:2875
 msgid "usage: system_listchildchannels <SYSTEMS>"
 msgstr "使用方法: system_listchildchannels <システム>"
 
-#: ../src/spacecmd/system.py:2935
+#: ../src/spacecmd/system.py:2931
 msgid "system_addchildchannels: Add child channels to a system"
 msgstr "system_addchildchannels: システムに子チャンネルを追加"
 
-#: ../src/spacecmd/system.py:2936
+#: ../src/spacecmd/system.py:2932
 msgid "usage: system_addchildchannels <SYSTEMS> <CHANNEL ...>"
 msgstr "使用方法: system_addchildchannels <システム> <チャンネル ...>"
 
-#: ../src/spacecmd/system.py:2961
+#: ../src/spacecmd/system.py:2957
 msgid "system_removechildchannels: Remove child channels from a system"
 msgstr "system_removechildchannels: システムから子チャンネルを削除"
 
-#: ../src/spacecmd/system.py:2962
+#: ../src/spacecmd/system.py:2958
 msgid "usage: system_removechildchannels <SYSTEMS> <CHANNEL ...>"
 msgstr "使用方法: system_removechildchannels <システム> <チャンネル ...>"
 
-#: ../src/spacecmd/system.py:2987
+#: ../src/spacecmd/system.py:2983
 msgid "system_details: Show the details of a system profile"
 msgstr "system_details: システムプロファイルの詳細を表示"
 
-#: ../src/spacecmd/system.py:2988
+#: ../src/spacecmd/system.py:2984
 msgid "usage: system_details <SYSTEMS>"
 msgstr "使用方法: system_details <システム>"
 
-#: ../src/spacecmd/system.py:3041
+#: ../src/spacecmd/system.py:3037
 #, python-format
 msgid "Name:          %s"
 msgstr "名前:          %s"
 
-#: ../src/spacecmd/system.py:3042
+#: ../src/spacecmd/system.py:3038
 #, python-format
 msgid "System ID:     %i"
 msgstr "システム ID:     %i"
 
-#: ../src/spacecmd/system.py:3045
+#: ../src/spacecmd/system.py:3041
 #, python-format
 msgid "UUID:          %s"
 msgstr "UUID:          %s"
 
-#: ../src/spacecmd/system.py:3047
+#: ../src/spacecmd/system.py:3043
 #, python-format
 msgid "Locked:        %s"
 msgstr "ロック済み:        %s"
 
-#: ../src/spacecmd/system.py:3048
+#: ../src/spacecmd/system.py:3044
 #, python-format
 msgid "Registered:    %s"
 msgstr "登録済み:    %s"
 
-#: ../src/spacecmd/system.py:3049
+#: ../src/spacecmd/system.py:3045
 #, python-format
 msgid "Last Checkin:  %s"
 msgstr "最終チェックイン:  %s"
 
-#: ../src/spacecmd/system.py:3050
+#: ../src/spacecmd/system.py:3046
 #, python-format
 msgid "OSA Status:    %s"
 msgstr "OSA ステータス:    %s"
 
-#: ../src/spacecmd/system.py:3051
+#: ../src/spacecmd/system.py:3047
 #, python-format
 msgid "Last Boot:     %s"
 msgstr "最終起動:     %s"
 
-#: ../src/spacecmd/system.py:3053
+#: ../src/spacecmd/system.py:3049
 #, python-format
 msgid "Contact Method:%s"
 msgstr "連絡方法:%s"
 
-#: ../src/spacecmd/system.py:3094
+#: ../src/spacecmd/system.py:3090
 #, python-format
 msgid "Hostname:      %s"
 msgstr "ホスト名:      %s"
 
-#: ../src/spacecmd/system.py:3095
+#: ../src/spacecmd/system.py:3091
 #, python-format
 msgid "IP Address:    %s"
 msgstr "IP アドレス:    %s"
 
-#: ../src/spacecmd/system.py:3096
+#: ../src/spacecmd/system.py:3092
 #, python-format
 msgid "Kernel:        %s"
 msgstr "カーネル:        %s"
 
-#: ../src/spacecmd/system.py:3139
+#: ../src/spacecmd/system.py:3135
 msgid "system_listerrata: List available errata for a system"
 msgstr "system_listerrata: システムに対して利用可能なエラータを表示"
 
-#: ../src/spacecmd/system.py:3140
+#: ../src/spacecmd/system.py:3136
 msgid "usage: system_listerrata <SYSTEMS>"
 msgstr "使用方法: system_listerrata <システム>"
 
-#: ../src/spacecmd/system.py:3195
+#: ../src/spacecmd/system.py:3191
 msgid "system_applyerrata: Apply errata to a system"
 msgstr "system_applyerrata: システムにエラータを適用"
 
-#: ../src/spacecmd/system.py:3196
+#: ../src/spacecmd/system.py:3192
 msgid ""
 "usage: system_applyerrata [options] <SYSTEMS>\n"
 "[ERRATA|search:XXX ...]\n"
@@ -7445,38 +7497,38 @@ msgstr ""
 "オプション:\n"
 "  -s (開始時刻)"
 
-#: ../src/spacecmd/system.py:3257
+#: ../src/spacecmd/system.py:3253
 #, python-format
 msgid "Could not find system IDs for: %s"
 msgstr "%s に対するシステムIDが見つかりませんでした"
 
-#: ../src/spacecmd/system.py:3299 ../src/spacecmd/system.py:3327
+#: ../src/spacecmd/system.py:3295 ../src/spacecmd/system.py:3323
 msgid "This method is deprecated and will be removed in a future API version. Please use system_listeventhistory instead.\n"
 msgstr "このメソッドは廃止予定であり、 今後のAPIバージョンで削除される予定です。代わりにsystem_listeventhistoryをお使いください。\n"
 
-#: ../src/spacecmd/system.py:3304
+#: ../src/spacecmd/system.py:3300
 msgid "system_listevents: List the event history for a system"
 msgstr "system_listevents: システムに対するイベント履歴を表示"
 
-#: ../src/spacecmd/system.py:3305
+#: ../src/spacecmd/system.py:3301
 msgid "usage: system_listevents <SYSTEMS>"
 msgstr "使用方法: system_listevents <システム>"
 
-#: ../src/spacecmd/system.py:3360
+#: ../src/spacecmd/system.py:3356
 #, python-format
 msgid "Summary:   %s"
 msgstr "概要:   %s"
 
-#: ../src/spacecmd/system.py:3362
+#: ../src/spacecmd/system.py:3358
 #, python-format
 msgid "Details:   %s"
 msgstr "詳細:   %s"
 
-#: ../src/spacecmd/system.py:3371
+#: ../src/spacecmd/system.py:3367
 msgid "system_listeventhistory: List the event history for a system"
 msgstr "system_listeventhistory: システムに対するイベント履歴を表示"
 
-#: ../src/spacecmd/system.py:3372
+#: ../src/spacecmd/system.py:3368
 msgid ""
 "usage: system_listeventhistory <SYSTEMS> [options]\n"
 "\n"
@@ -7492,179 +7544,179 @@ msgstr ""
 "  -o OFFSETは、最初のイベントをスキップします。-lも指定されていない場合は無視されます。[デフォルト: 0]\n"
 "  -l LIMITは、結果を指定されたイベント数に制限します。[デフォルト: 制限なし]"
 
-#: ../src/spacecmd/system.py:3425
+#: ../src/spacecmd/system.py:3421
 msgid "Invalid offset"
 msgstr "無効なオフセットです"
 
-#: ../src/spacecmd/system.py:3432
+#: ../src/spacecmd/system.py:3428
 msgid "Invalid limit"
 msgstr "制限が無効です"
 
-#: ../src/spacecmd/system.py:3464
+#: ../src/spacecmd/system.py:3460
 #, python-format
 msgid "Id:           %s"
 msgstr "Id:           %s"
 
-#: ../src/spacecmd/system.py:3465
+#: ../src/spacecmd/system.py:3461
 #, python-format
 msgid "History type: %s"
 msgstr "履歴タイプ: %s"
 
-#: ../src/spacecmd/system.py:3466
+#: ../src/spacecmd/system.py:3462
 #, python-format
 msgid "Status:       %s"
 msgstr "ステータス:       %s"
 
-#: ../src/spacecmd/system.py:3467
+#: ../src/spacecmd/system.py:3463
 #, python-format
 msgid "Summary:      %s"
 msgstr "概要:      %s"
 
-#: ../src/spacecmd/system.py:3468
+#: ../src/spacecmd/system.py:3464
 #, python-format
 msgid "Completed:    %s"
 msgstr "完了済み:    %s"
 
-#: ../src/spacecmd/system.py:3477
+#: ../src/spacecmd/system.py:3473
 msgid "system_eventdetails: Retrieve the details of an event for a system"
 msgstr "system_eventdetails: システムのイベントの詳細を取得"
 
-#: ../src/spacecmd/system.py:3478
+#: ../src/spacecmd/system.py:3474
 msgid "usage: system_eventdetails <SYSTEM> <EVENT>"
 msgstr "使用方法: system_eventdetails <システム> <イベント>"
 
-#: ../src/spacecmd/system.py:3518
+#: ../src/spacecmd/system.py:3514
 msgid "No event specified"
 msgstr "イベントを指定していません"
 
-#: ../src/spacecmd/system.py:3524
+#: ../src/spacecmd/system.py:3520
 msgid "Invalid event id"
 msgstr "イベントIDが無効です"
 
 #. pylint: disable-next=consider-using-f-string
-#: ../src/spacecmd/system.py:3551
+#: ../src/spacecmd/system.py:3547
 #, python-format
 msgid "No event %s found in the history of system %s"
 msgstr "システム%sの履歴にイベント%sが見つかりません"
 
-#: ../src/spacecmd/system.py:3557
+#: ../src/spacecmd/system.py:3553
 #, python-format
 msgid "Id:              %s"
 msgstr "ID:              %s"
 
-#: ../src/spacecmd/system.py:3559
+#: ../src/spacecmd/system.py:3555
 #, python-format
 msgid "History type:    %s"
 msgstr "履歴タイプ:    %s"
 
-#: ../src/spacecmd/system.py:3560
+#: ../src/spacecmd/system.py:3556
 #, python-format
 msgid "Status:          %s"
 msgstr "ステータス:          %s"
 
-#: ../src/spacecmd/system.py:3561
+#: ../src/spacecmd/system.py:3557
 #, python-format
 msgid "Summary:         %s"
 msgstr "概要:         %s"
 
-#: ../src/spacecmd/system.py:3563
+#: ../src/spacecmd/system.py:3559
 #, python-format
 msgid "Created:         %s"
 msgstr "作成日時:         %s"
 
-#: ../src/spacecmd/system.py:3564
+#: ../src/spacecmd/system.py:3560
 #, python-format
 msgid "Picked up:       %s"
 msgstr "ピックアップ済み:       %s"
 
-#: ../src/spacecmd/system.py:3565
+#: ../src/spacecmd/system.py:3561
 #, python-format
 msgid "Completed:       %s"
 msgstr "完了済み:       %s"
 
-#: ../src/spacecmd/system.py:3569
+#: ../src/spacecmd/system.py:3565
 #, python-format
 msgid "Earliest action: %s"
 msgstr "最も早いアクション: %s"
 
-#: ../src/spacecmd/system.py:3570
+#: ../src/spacecmd/system.py:3566
 #, python-format
 msgid "Result message:  %s"
 msgstr "結果メッセージ:  %s"
 
-#: ../src/spacecmd/system.py:3571
+#: ../src/spacecmd/system.py:3567
 #, python-format
 msgid "Result code:     %s"
 msgstr "結果コード:     %s"
 
-#: ../src/spacecmd/system.py:3576
+#: ../src/spacecmd/system.py:3572
 msgid "Additional info:"
 msgstr "追加情報:"
 
-#: ../src/spacecmd/system.py:3585
+#: ../src/spacecmd/system.py:3581
 #, python-format
 msgid "    Result:          %s"
 msgstr "    結果:          %s"
 
-#: ../src/spacecmd/system.py:3586
+#: ../src/spacecmd/system.py:3582
 #, python-format
 msgid "    Detail:          %s"
 msgstr "    詳細:          %s"
 
-#: ../src/spacecmd/system.py:3595
+#: ../src/spacecmd/system.py:3591
 msgid "system_listentitlements: List the entitlements for a system"
 msgstr "system_listentitlements: システムに対するエンタイトルメントを表示"
 
-#: ../src/spacecmd/system.py:3596
+#: ../src/spacecmd/system.py:3592
 msgid "usage: system_listentitlements <SYSTEMS>"
 msgstr "使用方法: system_listentitlements <システム>"
 
-#: ../src/spacecmd/system.py:3650
+#: ../src/spacecmd/system.py:3646
 msgid "system_addentitlements: Add entitlements to a system"
 msgstr "system_addentitlements: システムにエンタイトルメントを追加"
 
-#: ../src/spacecmd/system.py:3651
+#: ../src/spacecmd/system.py:3647
 msgid "usage: system_addentitlements <SYSTEMS> ENTITLEMENT"
 msgstr "使用方法: system_addentitlements <システム> エンタイトルメント"
 
-#: ../src/spacecmd/system.py:3706
+#: ../src/spacecmd/system.py:3702
 msgid "system_removeentitlement: Remove an entitlement from a system"
 msgstr "system_removeentitlement: システムからエンタイトルメントを削除"
 
-#: ../src/spacecmd/system.py:3707
+#: ../src/spacecmd/system.py:3703
 msgid "usage: system_removeentitlement <SYSTEMS> ENTITLEMENT"
 msgstr "使用方法: system_removeentitlement <システム> エンタイトルメント"
 
-#: ../src/spacecmd/system.py:3762
+#: ../src/spacecmd/system.py:3758
 msgid "system_listpackageprofiles: List all package profiles"
 msgstr "system_listpackageprofiles: 全てのパッケージプロファイルを表示"
 
-#: ../src/spacecmd/system.py:3763
+#: ../src/spacecmd/system.py:3759
 msgid "usage: system_listpackageprofiles"
 msgstr "使用方法: system_listpackageprofiles"
 
-#: ../src/spacecmd/system.py:3783
+#: ../src/spacecmd/system.py:3779
 msgid "system_deletepackageprofile: Delete a package profile"
 msgstr "system_deletepackageprofile: パッケージプロファイルを削除"
 
-#: ../src/spacecmd/system.py:3784
+#: ../src/spacecmd/system.py:3780
 msgid "usage: system_deletepackageprofile PROFILE"
 msgstr "使用方法: system_deletepackageprofile プロファイル"
 
-#: ../src/spacecmd/system.py:3812
+#: ../src/spacecmd/system.py:3808
 msgid "Delete this profile [y/N]:"
 msgstr "このプロファイルを削除します [y/N]:"
 
-#: ../src/spacecmd/system.py:3823
+#: ../src/spacecmd/system.py:3819
 #, python-format
 msgid "%s is not a valid profile"
 msgstr "%s は正しいプロファイルではありません"
 
-#: ../src/spacecmd/system.py:3835
+#: ../src/spacecmd/system.py:3831
 msgid "system_createpackageprofile: Create a package profile"
 msgstr "system_createpackageprofile: パッケージプロファイルを作成"
 
-#: ../src/spacecmd/system.py:3836
+#: ../src/spacecmd/system.py:3832
 msgid ""
 "usage: system_createpackageprofile SYSTEM [options]\n"
 "\n"
@@ -7678,44 +7730,44 @@ msgstr ""
 "  -n (名前)\n"
 "  -d (説明)"
 
-#: ../src/spacecmd/system.py:3868
+#: ../src/spacecmd/system.py:3864
 msgid "Profile Label:"
 msgstr "プロファイルラベル:"
 
-#: ../src/spacecmd/system.py:3872
+#: ../src/spacecmd/system.py:3868
 msgid "A profile name is required"
 msgstr "プロファイル名を指定する必要があります"
 
-#: ../src/spacecmd/system.py:3876
+#: ../src/spacecmd/system.py:3872
 msgid "A profile description is required"
 msgstr "プロファイルの説明を指定する必要があります"
 
-#: ../src/spacecmd/system.py:3883
+#: ../src/spacecmd/system.py:3879
 #, python-format
 msgid "Created package profile '%s'"
 msgstr "パッケージプロファイル '%s' を作成しました"
 
-#: ../src/spacecmd/system.py:3892
+#: ../src/spacecmd/system.py:3888
 msgid "system_comparepackageprofile: Compare a system against a package profile"
 msgstr "system_comparepackageprofile: パッケージプロファイルとシステムを比較"
 
-#: ../src/spacecmd/system.py:3893
+#: ../src/spacecmd/system.py:3889
 msgid "usage: system_comparepackageprofile <SYSTEMS> PROFILE"
 msgstr "使用方法: system_comparepackageprofile <システム> プロファイル"
 
-#: ../src/spacecmd/system.py:3962
+#: ../src/spacecmd/system.py:3958
 msgid "system_comparepackages: Compare the packages between two systems"
 msgstr "system_comparepackages: 2 つのシステム間のパッケージを比較"
 
-#: ../src/spacecmd/system.py:3963
+#: ../src/spacecmd/system.py:3959
 msgid "usage: system_comparepackages SOME_SYSTEM ANOTHER_SYSTEM"
 msgstr "使用方法: system_comparepackages 一方のシステム 他方のシステム"
 
-#: ../src/spacecmd/system.py:3996
+#: ../src/spacecmd/system.py:3992
 msgid "system_syncpackages: Sync packages between two systems"
 msgstr "system_syncpackages: 2 つのシステム間のパッケージを同期"
 
-#: ../src/spacecmd/system.py:3997
+#: ../src/spacecmd/system.py:3993
 msgid ""
 "usage: system_syncpackages SOURCE TARGET [options]\n"
 "\n"
@@ -7727,85 +7779,85 @@ msgstr ""
 "オプション:\n"
 "    -s (開始時刻)"
 
-#: ../src/spacecmd/system.py:4046
+#: ../src/spacecmd/system.py:4042
 msgid "Sync packages [y/N]:"
 msgstr "パッケージを同期します [y/N]:"
 
-#: ../src/spacecmd/system.py:4089
+#: ../src/spacecmd/system.py:4085
 #, python-format
 msgid "Failed to filter package list, package %s"
 msgstr "パッケージ一覧のフィルタに失敗しました。パッケージ %s"
 
-#: ../src/spacecmd/system.py:4090
+#: ../src/spacecmd/system.py:4086
 msgid "found with no arch or arch_label"
 msgstr "が見つかりました (アーキテクチャなし, アーキテクチャラベルなし)"
 
-#: ../src/spacecmd/system.py:4142
+#: ../src/spacecmd/system.py:4138
 msgid "System Version"
 msgstr "システムバージョン"
 
-#: ../src/spacecmd/system.py:4143
+#: ../src/spacecmd/system.py:4139
 msgid "Channel Version"
 msgstr "チャンネルバージョン"
 
-#: ../src/spacecmd/system.py:4173
+#: ../src/spacecmd/system.py:4169
 msgid "Channel_newer_than_system"
 msgstr "システムより新しいチャンネル"
 
-#: ../src/spacecmd/system.py:4194
+#: ../src/spacecmd/system.py:4190
 msgid "System_newer_than_channel"
 msgstr "チャンネルより新しいシステム"
 
-#: ../src/spacecmd/system.py:4210
+#: ../src/spacecmd/system.py:4206
 msgid "Missing_in_channel"
 msgstr "チャンネル内に存在しないもの"
 
-#: ../src/spacecmd/system.py:4216
+#: ../src/spacecmd/system.py:4212
 msgid "system_comparewithchannel: Compare the installed packages on a"
 msgstr "system_comparewithchannel: システムにインストールされたパッケージに対して、"
 
-#: ../src/spacecmd/system.py:4217
+#: ../src/spacecmd/system.py:4213
 msgid "                           system with those in the channels it is"
 msgstr "                           登録されているチャンネル (もしくはその他のチャンネル)"
 
-#: ../src/spacecmd/system.py:4218
+#: ../src/spacecmd/system.py:4214
 msgid "                           registerd to, or optionally some other"
 msgstr "                           との比較を行なう"
 
-#: ../src/spacecmd/system.py:4219
+#: ../src/spacecmd/system.py:4215
 msgid "                           channel"
 msgstr "                           "
 
-#: ../src/spacecmd/system.py:4220
+#: ../src/spacecmd/system.py:4216
 msgid "usage: system_comparewithchannel <SYSTEMS> [options]"
 msgstr "使用方法: system_comparewithchannel <システム> [オプション]"
 
-#: ../src/spacecmd/system.py:4222
+#: ../src/spacecmd/system.py:4218
 msgid "         -c/--channel : Specific channel to compare against,"
 msgstr "         -c/--channel : 比較先のチャンネルを指定"
 
-#: ../src/spacecmd/system.py:4223
+#: ../src/spacecmd/system.py:4219
 msgid "                        default is those subscribed to, including"
 msgstr "                        (既定は子チャンネルを含む提供元のチャンネル)"
 
-#: ../src/spacecmd/system.py:4224
+#: ../src/spacecmd/system.py:4220
 msgid "                        child channels"
 msgstr "                        "
 
-#: ../src/spacecmd/system.py:4280
+#: ../src/spacecmd/system.py:4276
 msgid "Specified channel does not exist"
 msgstr "指定したチャンネルは存在しません"
 
-#: ../src/spacecmd/system.py:4294
+#: ../src/spacecmd/system.py:4290
 #, python-format
 msgid "system %s is not subscribed to any channel!"
 msgstr "システム %s は何もチャンネルをサブスクライブしていません！"
 
-#: ../src/spacecmd/system.py:4298
+#: ../src/spacecmd/system.py:4294
 msgid "Please subscribe to a channel, or specify achannel to compare with"
 msgstr "いずれかのチャンネルをサブスクライブするか、もしくは比較するチャンネルを指定してください"
 
-#: ../src/spacecmd/system.py:4336
+#: ../src/spacecmd/system.py:4332
 #, python-format
 msgid ""
 "\n"
@@ -7814,11 +7866,11 @@ msgstr ""
 "\n"
 "システム: %s"
 
-#: ../src/spacecmd/system.py:4364
+#: ../src/spacecmd/system.py:4360
 msgid "system_schedulehardwarerefresh: Schedule a hardware refresh for a system"
 msgstr "system_schedulehardwarerefresh: システムに対してハードウェア更新をスケジュールする"
 
-#: ../src/spacecmd/system.py:4365
+#: ../src/spacecmd/system.py:4361
 msgid ""
 "usage: system_schedulehardwarerefresh <SYSTEMS> [options]\n"
 "\n"
@@ -7830,11 +7882,11 @@ msgstr ""
 "オプション:\n"
 "  -s (開始時刻)"
 
-#: ../src/spacecmd/system.py:4430
+#: ../src/spacecmd/system.py:4426
 msgid "system_schedulepackagerefresh: Schedule a software package refresh for a system"
 msgstr "system_schedulepackagerefresh: システムに対してソフトウェアパッケージの更新をスケジュールする"
 
-#: ../src/spacecmd/system.py:4433
+#: ../src/spacecmd/system.py:4429
 msgid ""
 "usage: system_schedulepackagerefresh <SYSTEMS> [options])\n"
 "\n"
@@ -7846,31 +7898,31 @@ msgstr ""
 "オプション:\n"
 "  -s (開始時刻)"
 
-#: ../src/spacecmd/system.py:4497
+#: ../src/spacecmd/system.py:4493
 msgid "system_show_packageversion: Shows version of installed package on given system(s)"
 msgstr "system_show_packageversion: 指定したシステムにインストールされているパッケージのバージョンを表示"
 
-#: ../src/spacecmd/system.py:4500
+#: ../src/spacecmd/system.py:4496
 msgid "usage: system_show_packageversion <SYSTEM> <PACKAGE>"
 msgstr "使用方法: system_show_packageversion <システム> <パッケージ>"
 
-#: ../src/spacecmd/system.py:4533
+#: ../src/spacecmd/system.py:4529
 msgid "Package\tVersion\tRelease\tEpoch\tArch\tSystem"
 msgstr "パッケージ\tバージョン\tリリース\tエポック\tアーキテクチャ\tシステム"
 
-#: ../src/spacecmd/system.py:4564
+#: ../src/spacecmd/system.py:4560
 msgid "system_setcontactmethod: Set the contact method for given system(s)."
 msgstr "system_setcontactmethod: 指定したシステムに対する連絡方法を設定。"
 
-#: ../src/spacecmd/system.py:4566
+#: ../src/spacecmd/system.py:4562
 msgid "usage: system_setcontactmethod <SYSTEMS> <CONTACT_METHOD>"
 msgstr "使用方法: system_setcontactmethod <システム> <連絡方法>"
 
-#: ../src/spacecmd/system.py:4619
+#: ../src/spacecmd/system.py:4615
 msgid "system_scheduleapplyconfigchannels: Schedule applying the assigned config channels to the System (Minion only)"
 msgstr "system_scheduleapplyconfigchannels: システムに対して割り当てた設定チャンネルの適用をスケジュールする (minion のみ)"
 
-#: ../src/spacecmd/system.py:4623
+#: ../src/spacecmd/system.py:4619
 msgid ""
 "usage: scheduleapplyconfigchannels <SYSTEMS> [options]\n"
 "\n"
@@ -7882,55 +7934,55 @@ msgstr ""
 "    オプション:\n"
 "        -s (開始時刻)"
 
-#: ../src/spacecmd/system.py:4673
+#: ../src/spacecmd/system.py:4669
 msgid "Schedule applying config channels to these systems [y/N]:"
 msgstr "これらのシステムに対して設定チャンネルの適用をスケジュールします [y/N]:"
 
-#: ../src/spacecmd/system.py:4693
+#: ../src/spacecmd/system.py:4689
 msgid "system_listmigrationtargets: List possible migration targets for given systems."
 msgstr "system_listmigrationtargets: 指定したシステムに対して利用可能な移行ターゲットを表示。"
 
-#: ../src/spacecmd/system.py:4696
+#: ../src/spacecmd/system.py:4692
 msgid "usage: system_listmigrationtargets <SYSTEMS>"
 msgstr "使用方法: system_listmigrationtargets <システム>"
 
-#: ../src/spacecmd/system.py:4724
+#: ../src/spacecmd/system.py:4720
 msgid "WARN: Cannot find system "
 msgstr "警告: システムが見つかりません "
 
-#: ../src/spacecmd/system.py:4727
+#: ../src/spacecmd/system.py:4723
 msgid "System "
 msgstr "システム "
 
-#: ../src/spacecmd/system.py:4731
+#: ../src/spacecmd/system.py:4727
 msgid "  No migration targets"
 msgstr "  移行ターゲットがありません"
 
-#: ../src/spacecmd/system.py:4734
+#: ../src/spacecmd/system.py:4730
 msgid "  Target #"
 msgstr "  ターゲット #"
 
-#: ../src/spacecmd/system.py:4735
+#: ../src/spacecmd/system.py:4731
 msgid "    IDs: "
 msgstr "    ID: "
 
-#: ../src/spacecmd/system.py:4736
+#: ../src/spacecmd/system.py:4732
 msgid "    Friendly names: "
 msgstr "    フレンドリ名: "
 
-#: ../src/spacecmd/system.py:4745 ../src/spacecmd/system.py:4773
+#: ../src/spacecmd/system.py:4741 ../src/spacecmd/system.py:4769
 msgid "This method is deprecated and will be removed in a future API version. Please use system_scheduleproductmigration instead."
 msgstr "このメソッドは廃止予定であり、 API バージョン %s で削除される予定です。代わりに system_scheduleproductmigration をお使いください。"
 
-#: ../src/spacecmd/system.py:4750 ../src/spacecmd/system.py:4778
+#: ../src/spacecmd/system.py:4746 ../src/spacecmd/system.py:4774
 msgid "This method is deprecated and will be removed in a future API version"
 msgstr "このメソッドは廃止予定であり、将来の API バージョンで削除される予定です"
 
-#: ../src/spacecmd/system.py:4753
+#: ../src/spacecmd/system.py:4749
 msgid "system_schedulespmigration: Schedule a Service Pack migration for systems."
 msgstr "system_schedulespmigration: システムに対してサービスパック移行をスケジュールする。"
 
-#: ../src/spacecmd/system.py:4757
+#: ../src/spacecmd/system.py:4753
 msgid ""
 "usage: system_schedulespmigration <SYSTEM> <BASE_CHANNEL_LABEL> <MIGRATION_TARGET> [options] \n"
 "    For MIGRATION_TARGET parameter see system_listmigrationtargets. \n"
@@ -7948,11 +8000,11 @@ msgstr ""
 "        -d 予行演習モード (実際には処理を行なわない) \n"
 "        -c (子チャンネル) (カンマ区切りで子チャンネルのラベルを指定する。空白は使用しないこと)"
 
-#: ../src/spacecmd/system.py:4788
+#: ../src/spacecmd/system.py:4784
 msgid "system_scheduleproductmigration: Schedule a Product migration for systems."
 msgstr "system_scheduleproductmigration: システムに対して製品移行をスケジュールする。"
 
-#: ../src/spacecmd/system.py:4792
+#: ../src/spacecmd/system.py:4788
 msgid ""
 "usage: system_scheduleproductmigration <SYSTEM> <BASE_CHANNEL_LABEL> <MIGRATION_TARGET> [options] \n"
 "    For MIGRATION_TARGET parameter see system_listmigrationtargets. \n"
@@ -7974,31 +8026,31 @@ msgstr ""
 "        -r (後継のない製品を削除する) \n"
 "        -c (子チャンネル) (カンマ区切りで子チャンネルのラベルを指定する。空白は使用しないこと)"
 
-#: ../src/spacecmd/system.py:4851
+#: ../src/spacecmd/system.py:4847
 msgid "Cannot find system "
 msgstr "システム "
 
-#: ../src/spacecmd/system.py:4851
+#: ../src/spacecmd/system.py:4847
 msgid ". Skipping it."
 msgstr "が見つかりません。読み飛ばしています。"
 
-#: ../src/spacecmd/system.py:4855
+#: ../src/spacecmd/system.py:4851
 msgid "Scheduling Product migration for system "
 msgstr "システムに対して製品移行をスケジュールしています "
 
-#: ../src/spacecmd/system.py:4856
+#: ../src/spacecmd/system.py:4852
 msgid "Migration target "
 msgstr "移行ターゲット "
 
-#: ../src/spacecmd/system.py:4869
+#: ../src/spacecmd/system.py:4865
 msgid "Scheduled action ID: "
 msgstr "スケジュールアクション ID: "
 
-#: ../src/spacecmd/system.py:4880
+#: ../src/spacecmd/system.py:4876
 msgid "system_bootstrap: Bootstrap a system for management via either Salt or Salt SSH."
 msgstr "system_bootstrap: SaltまたはSalt SSHを介した管理のためにシステムをブートストラップ。"
 
-#: ../src/spacecmd/system.py:4883
+#: ../src/spacecmd/system.py:4879
 msgid ""
 "usage: bootstrap [options]\n"
 "\n"
@@ -8030,85 +8082,82 @@ msgstr ""
 "        --saltssh\n"
 "        "
 
-#: ../src/spacecmd/system.py:4917
+#: ../src/spacecmd/system.py:4913
 msgid "Hostname:"
 msgstr "ホスト名:"
 
-#: ../src/spacecmd/system.py:4918
+#: ../src/spacecmd/system.py:4914
 msgid "Port [22]:"
 msgstr "ポート[22]:"
 
-#: ../src/spacecmd/system.py:4921
+#: ../src/spacecmd/system.py:4917
 msgid "SSH User [root]:"
 msgstr "SSHユーザ[root]:"
 
-#: ../src/spacecmd/system.py:4924
+#: ../src/spacecmd/system.py:4920
 msgid "SSH Password:"
 msgstr "SSHパスワード:"
 
-#: ../src/spacecmd/system.py:4926
+#: ../src/spacecmd/system.py:4922
 msgid "SSH Private Key File:"
 msgstr "SSH機密鍵ファイル:"
 
-#: ../src/spacecmd/system.py:4927
+#: ../src/spacecmd/system.py:4923
 msgid "SSH Private Key Password:"
 msgstr "SSH機密鍵パスワード:"
 
-#: ../src/spacecmd/system.py:4930
+#: ../src/spacecmd/system.py:4926
 msgid "Activation Key:"
 msgstr "アクティベーションキー:"
 
-#: ../src/spacecmd/system.py:4933
+#: ../src/spacecmd/system.py:4929
 msgid "Reactivation Key:"
 msgstr "再アクティベーションキー:"
 
-#: ../src/spacecmd/system.py:4934
+#: ../src/spacecmd/system.py:4930
 msgid "Proxy System ID:"
 msgstr "プロキシシステムID:"
 
-#: ../src/spacecmd/system.py:4936
+#: ../src/spacecmd/system.py:4932
 msgid "Manage with Salt SSH"
 msgstr "Salt SSHで管理"
 
-#: ../src/spacecmd/system.py:4942
+#: ../src/spacecmd/system.py:4938
 msgid "Provided port must be numeric"
 msgstr "指定されたポートは数字である必要があります"
 
-#: ../src/spacecmd/system.py:4947
+#: ../src/spacecmd/system.py:4943
 msgid "Hostname must be provided"
 msgstr "ホスト名を指定する必要があります"
 
-#: ../src/spacecmd/system.py:4950
+#: ../src/spacecmd/system.py:4946
 msgid "Either a SSH Password or a private key must be provided"
 msgstr "SSHパスワードまたは機密鍵のいずれかを指定する必要があります"
 
-#: ../src/spacecmd/system.py:4959
+#: ../src/spacecmd/system.py:4955
 msgid "Server is not supporting reactivation keys at bootstrap time"
 msgstr "サーバは、ブートストラップ時に再アクティベーションキーをサポートしていません"
 
 #. pylint: disable-next=consider-using-f-string
-#: ../src/spacecmd/system.py:4968
-#, python-brace-format
+#: ../src/spacecmd/system.py:4964
 msgid "Bootstrapping '{}'. This may take a while."
 msgstr "「{}」をブートストラップしています。 これにはしばらく時間がかかる場合があります。"
 
-#: ../src/spacecmd/system.py:4997
+#: ../src/spacecmd/system.py:4993
 msgid "Initial phase successfully finished. Check event history for actions still running"
 msgstr "初期段階は正常に終了しました。まだ実行中のアクションのイベント履歴を確認します"
 
-#: ../src/spacecmd/system.py:5009
+#: ../src/spacecmd/system.py:5005
 msgid "system_needrebootafterupdate: Shows whether a reboot would be needed if available patches were applied"
 msgstr "system_needrebootafterupdate: 利用可能なパッチを適用した場合に再起動が必要かどうかを示します"
 
 #. pylint: disable-next=consider-using-f-string
-#: ../src/spacecmd/system.py:5058
-#, python-brace-format
+#: ../src/spacecmd/system.py:5054
 msgid "System '{}' needs to be rebooted after update"
 msgstr "システム '{}' は更新後に再起動が必要です"
 
 #. pylint: disable-next=consider-using-f-string
-#: ../src/spacecmd/system.py:5067
-#, python-brace-format
+#: ../src/spacecmd/system.py:5063
 msgid "No reboot needed for system '{}' after applying available updates"
 msgstr "利用可能な更新を適用後、システム '{}' の再起動は不要です"
 
@@ -8460,7 +8509,6 @@ msgid "Skipping usage of common strings: number of substrings differ"
 msgstr "共通する文字列を使用しているため読み飛ばしています: 複数の箇所に違いがあります"
 
 #: ../src/spacecmd/utils.py:992
-#, python-brace-format
 msgid "Parameter {} not a string type, but {}."
 msgstr "パラメータ {} は文字列型ではなく {} です。"
 
