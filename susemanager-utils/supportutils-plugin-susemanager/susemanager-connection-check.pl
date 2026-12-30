@@ -100,7 +100,8 @@ sub get_apache_max_request_workers {
         '-f', '/etc/apache2/httpd.conf',
         '-c', 'Include /etc/apache2/sysconfig.d/include.conf',
         '-c', "LoadModule info_module $mod_path",
-        '-D', 'DUMP_CONFIG');
+        '-D', 'DUMP_CONFIG',
+        '-t');
 
     my $max_clients = 0;
     my $out;

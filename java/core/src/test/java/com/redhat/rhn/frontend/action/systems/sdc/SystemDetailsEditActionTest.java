@@ -27,7 +27,7 @@ import com.redhat.rhn.domain.entitlement.VirtualizationEntitlement;
 import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.domain.server.ServerConstants;
 import com.redhat.rhn.domain.server.ServerFactory;
-import com.redhat.rhn.frontend.struts.RhnAction;
+import com.redhat.rhn.frontend.struts.RequestContext;
 import com.redhat.rhn.frontend.struts.RhnHelper;
 import com.redhat.rhn.manager.entitlement.EntitlementManager;
 import com.redhat.rhn.manager.system.entitling.SystemEntitlementManager;
@@ -91,7 +91,7 @@ public class SystemDetailsEditActionTest extends RhnPostMockStrutsTestCase {
         request.addParameter(SystemDetailsEditAction.BUILDING, "Imperial Palace");
         request.addParameter(SystemDetailsEditAction.ROOM, "Imperial Throne Room");
         request.addParameter(SystemDetailsEditAction.RACK, "Imperial PC Rack");
-        request.addParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        request.addParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         actionPerform();
         s = TestUtils.reload(s);
         verifyActionMessage("sdc.details.edit.propertieschanged");
@@ -111,7 +111,7 @@ public class SystemDetailsEditActionTest extends RhnPostMockStrutsTestCase {
     public void testInvalidFormSubmission() {
         String originalName = s.getName();
         request.addParameter(SystemDetailsEditAction.NAME, "ha");
-        request.addParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        request.addParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         actionPerform();
         testForwardName("error");
         /* Verifying nothing changed */
@@ -236,7 +236,7 @@ public class SystemDetailsEditActionTest extends RhnPostMockStrutsTestCase {
         request.addParameter(SystemDetailsEditAction.AUTO_UPDATE,
                              Boolean.TRUE.toString());
         request.addParameter(SystemDetailsEditAction.NAME, s.getName());
-        request.addParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        request.addParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         s = TestUtils.saveAndFlush(s);
         actionPerform();
         testForwardPath("/systems/details/Overview.do?sid=" + s.getId());
@@ -274,7 +274,7 @@ public class SystemDetailsEditActionTest extends RhnPostMockStrutsTestCase {
         request .addParameter(SystemDetailsEditAction.AUTO_UPDATE,
                               Boolean.FALSE.toString());
         request.addParameter(SystemDetailsEditAction.NAME, s.getName());
-        request.addParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        request.addParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         s = TestUtils.saveAndFlush(s);
         actionPerform();
         testForwardPath("/systems/details/Overview.do?sid=" + s.getId());

@@ -199,6 +199,27 @@ public class ErrataFactory extends HibernateFactory {
     }
 
     /**
+     * Removes the errata from all its channels, including the channels of its files.
+     * The in-memory Errata.channels is not updated; reload the errata if it is read afterwards.
+     * @param errata the errata to remove from its channels
+     */
+    public static void removeFromAllChannels(Errata errata) {
+        // Make sure pending changes are written first, native Hibernate queries don't flush them (unlike ModeFactory)
+        getSession().flush();
+
+        // Using native query to avoid loading the whole errata collection of every channel
+        getSession().createNativeMutationQuery("DELETE FROM rhnChannelErrata WHERE errata_id = :eid")
+                .setParameter("eid", errata.getId())
+                .executeUpdate();
+
+        for (ErrataFile errataFile : errata.getFiles()) {
+            if (errataFile.getChannels() != null) {
+                errataFile.getChannels().clear();
+            }
+        }
+    }
+
+    /**
      * Takes an errata and adds it to a channel, creating all of the correct ErrataFile* entries.
      * This method does push packages to the appropriate channel. (Appropriate as defined as the
      * channel previously having a package with the same name).
@@ -228,9 +249,10 @@ public class ErrataFactory extends HibernateFactory {
      */
     public static List<Errata> addToChannel(List<Errata> errataList, Channel chan,
                                             User user, boolean inheritPackages, boolean performPostActions) {
-        List<com.redhat.rhn.domain.errata.Errata> toReturn = new ArrayList<>();
+        List<Errata> toReturn = new ArrayList<>();
         for (Errata errata : errataList) {
-            chan.addErrata(errata);
+            // Using native query to avoid loading the whole Channel.erratas collection
+            ChannelFactory.addErrataToChannel(Set.of(errata.getId()), chan.getId());
             ErrataManager.replaceChannelNotifications(errata.getId(), chan.getId(), new Date());
 
             Set<Package> packagesToPush = new HashSet<>();
@@ -279,9 +301,9 @@ public class ErrataFactory extends HibernateFactory {
      * @param user the user doing the adding
      * @param packages the packages to add
      */
-    public static void addToChannel(Errata errata, Channel chan, User user,
-                                      Set<Package> packages) {
-        chan.addErrata(errata);
+    public static void addToChannel(Errata errata, Channel chan, User user, Set<Package> packages) {
+        // Using native query to avoid loading the whole Channel.erratas collection
+        ChannelFactory.addErrataToChannel(Set.of(errata.getId()), chan.getId());
         addErrataPackagesToChannel(errata, chan, user, packages);
         ChannelManager.refreshWithNewestPackages(chan, "java::addErrataPackagesToChannel");
     }

@@ -148,8 +148,8 @@ public class SessionManagerTest extends BaseTestCase {
         String[] keyParts = pxtSessionKey.split("x");
         String sessionId = keyParts[0];
 
-        sessionId = sessionId.replaceAll("2", "3");
-        sessionId = sessionId.replaceAll("5", "7");
+        sessionId = sessionId.replace("2", "3");
+        sessionId = sessionId.replace("5", "7");
 
         pxtSessionKey = sessionId + "x" + keyParts[1];
 

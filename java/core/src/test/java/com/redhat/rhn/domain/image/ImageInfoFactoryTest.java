@@ -296,6 +296,18 @@ public class ImageInfoFactoryTest extends BaseTestCaseWithUser {
     }
 
     @Test
+    public final void testLookupByNameAndRevision() {
+        ImageInfo image = createImageInfo("myimage", "1.0.0", user);
+        image.setRevisionNumber(1);
+        ImageInfoFactory.save(image);
+
+        assertEquals(image, ImageInfoFactory.lookupByName("myimage", "1.0.0", 1L, user.getOrg()).get());
+        assertFalse(ImageInfoFactory.lookupByName("myimage", "1.0.0", 2L, user.getOrg()).isPresent());
+        // must not wrap around to revision 1
+        assertFalse(ImageInfoFactory.lookupByName("myimage", "1.0.0", 4294967297L, user.getOrg()).isPresent());
+    }
+
+    @Test
     public final void testScheduleBuild() throws Exception {
         ImageInfoFactory.setTaskomaticApi(getTaskomaticApi());
         MinionServer buildHost = MinionServerFactoryTest.createTestMinionServer(user);

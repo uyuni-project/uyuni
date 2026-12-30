@@ -70,7 +70,8 @@ public class RhnConfigurationFactoryTest extends BaseTestCase {
                 RhnConfiguration.KEYS.PSW_CHECK_SPECIAL_CHARACTERS,
                 RhnConfiguration.KEYS.HTTP_PROXY,
                 RhnConfiguration.KEYS.HTTP_PROXY_USERNAME,
-                RhnConfiguration.KEYS.HTTP_PROXY_PASSWORD);
+                RhnConfiguration.KEYS.HTTP_PROXY_PASSWORD,
+                RhnConfiguration.KEYS.SCC_URL);
         Set<RhnConfiguration.KEYS> hidden = Arrays.stream(RhnConfiguration.KEYS.values())
                 .filter(RhnConfiguration.KEYS::isHidden)
                 .collect(Collectors.toCollection(() -> EnumSet.noneOf(RhnConfiguration.KEYS.class)));
@@ -83,27 +84,28 @@ public class RhnConfigurationFactoryTest extends BaseTestCase {
         factory.resetToDefault(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN);
 
         assertTrue(factory.getConfiguration(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN).usesDefaultValue());
-        assertEquals(factory.getDefaultInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN),
-                factory.getInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN));
+        assertEquals(RhnConfigurationFactory.getDefaultInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN),
+                RhnConfigurationFactory.getInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN));
     }
 
     @Test
     public void testSetAndReset() {
-        int defaultValue = factory.getDefaultInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN);
+        int defaultValue = RhnConfigurationFactory.getDefaultInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN);
 
         factory.setValue(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN, defaultValue + 1);
-        assertEquals(defaultValue + 1, factory.getInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN));
-        assertEquals(defaultValue, factory.getDefaultInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN));
+        assertEquals(defaultValue + 1, RhnConfigurationFactory.getInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN));
+        assertEquals(defaultValue, RhnConfigurationFactory.getDefaultInteger(
+                RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN));
 
         factory.resetToDefault(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN);
         assertTrue(factory.getConfiguration(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN).usesDefaultValue());
-        assertEquals(defaultValue, factory.getInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN));
+        assertEquals(defaultValue, RhnConfigurationFactory.getInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN));
     }
 
     @Test
     public void testSetDefaultValueStoresNull() {
         factory.setValue(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN,
-                factory.getDefaultString(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN));
+                RhnConfigurationFactory.getDefaultString(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN));
 
         assertTrue(factory.getConfiguration(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN).usesDefaultValue());
     }
@@ -111,13 +113,13 @@ public class RhnConfigurationFactoryTest extends BaseTestCase {
     @Test
     public void testBoolean() {
         factory.setValue(RhnConfiguration.KEYS.EXTAUTH_USE_ORGUNIT, true);
-        assertTrue(factory.getBoolean(RhnConfiguration.KEYS.EXTAUTH_USE_ORGUNIT));
+        assertTrue(RhnConfigurationFactory.getBoolean(RhnConfiguration.KEYS.EXTAUTH_USE_ORGUNIT));
 
         factory.setValue(RhnConfiguration.KEYS.EXTAUTH_USE_ORGUNIT, "1");
-        assertTrue(factory.getBoolean(RhnConfiguration.KEYS.EXTAUTH_USE_ORGUNIT));
+        assertTrue(RhnConfigurationFactory.getBoolean(RhnConfiguration.KEYS.EXTAUTH_USE_ORGUNIT));
 
         factory.resetToDefault(RhnConfiguration.KEYS.EXTAUTH_USE_ORGUNIT);
-        assertFalse(factory.getBoolean(RhnConfiguration.KEYS.EXTAUTH_USE_ORGUNIT));
+        assertFalse(RhnConfigurationFactory.getBoolean(RhnConfiguration.KEYS.EXTAUTH_USE_ORGUNIT));
     }
 
     @Test
@@ -127,35 +129,35 @@ public class RhnConfigurationFactoryTest extends BaseTestCase {
         assertTrue(factory.getConfiguration(RhnConfiguration.KEYS.REPOSYNC_NEVRA_FILTER).usesDefaultValue());
 
         factory.setValue(RhnConfiguration.KEYS.REPOSYNC_NEVRA_FILTER, true);
-        assertTrue(factory.getBoolean(RhnConfiguration.KEYS.REPOSYNC_NEVRA_FILTER));
+        assertTrue(RhnConfigurationFactory.getBoolean(RhnConfiguration.KEYS.REPOSYNC_NEVRA_FILTER));
     }
 
     @Test
     public void testSetEmptyValueStoresNull() {
         factory.setValue(RhnConfiguration.KEYS.HTTP_PROXY, "proxy.example.com:3128");
-        assertEquals("proxy.example.com:3128", factory.getString(RhnConfiguration.KEYS.HTTP_PROXY));
+        assertEquals("proxy.example.com:3128", RhnConfigurationFactory.getString(RhnConfiguration.KEYS.HTTP_PROXY));
 
         factory.setValue(RhnConfiguration.KEYS.HTTP_PROXY, "");
         assertTrue(factory.getConfiguration(RhnConfiguration.KEYS.HTTP_PROXY).usesDefaultValue());
-        assertNull(factory.getString(RhnConfiguration.KEYS.HTTP_PROXY));
+        assertNull(RhnConfigurationFactory.getString(RhnConfiguration.KEYS.HTTP_PROXY));
     }
 
     @Test
     public void testSetBlankValueUsesDefault() {
         factory.setValue(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN, " ");
         assertTrue(factory.getConfiguration(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN).usesDefaultValue());
-        assertEquals(4, factory.getInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN));
+        assertEquals(4, RhnConfigurationFactory.getInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN));
 
         factory.getConfiguration(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN).setValue("");
-        assertEquals(4, factory.getInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN));
+        assertEquals(4, RhnConfigurationFactory.getInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN));
     }
 
     @Test
     public void testEmptyValue() {
         factory.resetToDefault(RhnConfiguration.KEYS.EXTAUTH_DEFAULT_ORGID);
-        assertNull(factory.getLong(RhnConfiguration.KEYS.EXTAUTH_DEFAULT_ORGID));
+        assertNull(RhnConfigurationFactory.getLong(RhnConfiguration.KEYS.EXTAUTH_DEFAULT_ORGID));
 
         factory.setValue(RhnConfiguration.KEYS.EXTAUTH_DEFAULT_ORGID, 1L);
-        assertEquals(1L, factory.getLong(RhnConfiguration.KEYS.EXTAUTH_DEFAULT_ORGID));
+        assertEquals(1L, RhnConfigurationFactory.getLong(RhnConfiguration.KEYS.EXTAUTH_DEFAULT_ORGID));
     }
 }

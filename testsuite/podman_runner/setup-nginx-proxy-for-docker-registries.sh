@@ -50,7 +50,7 @@ server {
         proxy_connect_timeout 300;
 }
 server {
-        listen 443 ssl;
+        listen 127.0.0.1:443 ssl;
         server_name authregistry.lab;
         ssl_certificate_key /tmp/testing/server-nginx.key;
         ssl_certificate /tmp/testing/server-nginx.crt;
@@ -85,7 +85,7 @@ server {
         proxy_connect_timeout 300;
 }
 server {
-        listen 443 ssl;
+        listen 127.0.0.1:443 ssl;
         server_name noauthregistry.lab;
         ssl_certificate_key /tmp/testing/server-nginx.key;
         ssl_certificate /tmp/testing/server-nginx.crt;
@@ -112,5 +112,11 @@ EOF
 if [[ "$(uname)" == "Darwin" ]]; then
   brew services restart nginx
 else
-  sudo systemctl restart nginx || systemctl status nginx.service && journalctl -xeu nginx.service
+  for i in 1 2 3; do
+    sudo systemctl restart nginx && break
+    echo "nginx restart failed (attempt $i); holders of ports 80/443:"
+    sudo ss -ltnp '( sport = :443 or sport = :80 )'
+    sleep 5
+  done
+  sudo systemctl is-active --quiet nginx || { sudo journalctl -xeu nginx.service --no-pager | tail -30; exit 1; }
 fi

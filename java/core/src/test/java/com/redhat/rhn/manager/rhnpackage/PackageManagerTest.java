@@ -21,6 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
@@ -28,6 +29,7 @@ import com.redhat.rhn.common.db.datasource.DataResult;
 import com.redhat.rhn.common.db.datasource.ModeFactory;
 import com.redhat.rhn.common.db.datasource.WriteMode;
 import com.redhat.rhn.common.hibernate.HibernateFactory;
+import com.redhat.rhn.domain.access.AccessGroupFactory;
 import com.redhat.rhn.domain.channel.Channel;
 import com.redhat.rhn.domain.channel.ChannelFactory;
 import com.redhat.rhn.domain.channel.ChannelFactoryTest;
@@ -36,6 +38,7 @@ import com.redhat.rhn.domain.errata.Errata;
 import com.redhat.rhn.domain.errata.ErrataFactory;
 import com.redhat.rhn.domain.errata.ErrataFactoryTest;
 import com.redhat.rhn.domain.org.Org;
+import com.redhat.rhn.domain.org.OrgFactory;
 import com.redhat.rhn.domain.rhnpackage.Package;
 import com.redhat.rhn.domain.rhnpackage.PackageArch;
 import com.redhat.rhn.domain.rhnpackage.PackageCapability;
@@ -48,8 +51,11 @@ import com.redhat.rhn.domain.rhnpackage.PackageExtraTagsKeys;
 import com.redhat.rhn.domain.rhnpackage.PackageFactory;
 import com.redhat.rhn.domain.rhnpackage.PackageName;
 import com.redhat.rhn.domain.rhnpackage.PackageNameTest;
+import com.redhat.rhn.domain.rhnpackage.PackageSource;
 import com.redhat.rhn.domain.rhnpackage.PackageTest;
 import com.redhat.rhn.domain.role.RoleFactory;
+import com.redhat.rhn.domain.rpm.SourceRpm;
+import com.redhat.rhn.domain.rpm.SourceRpmTest;
 import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.domain.server.ServerFactoryTest;
 import com.redhat.rhn.frontend.dto.PackageComparison;
@@ -59,6 +65,7 @@ import com.redhat.rhn.frontend.dto.PackageOverview;
 import com.redhat.rhn.frontend.dto.SsmUpgradablePackageListItem;
 import com.redhat.rhn.frontend.dto.UpgradablePackageListItem;
 import com.redhat.rhn.frontend.listview.PageControl;
+import com.redhat.rhn.frontend.xmlrpc.PermissionCheckFailureException;
 import com.redhat.rhn.manager.channel.ChannelManager;
 import com.redhat.rhn.manager.errata.cache.ErrataCacheManagerTest;
 import com.redhat.rhn.manager.system.SystemManager;
@@ -72,7 +79,11 @@ import com.redhat.rhn.testing.TestUtils;
 
 import org.hibernate.Session;
 import org.hibernate.query.Query;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.io.ByteArrayOutputStream;
 import java.io.OutputStream;
@@ -81,6 +92,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import javax.xml.transform.TransformerException;
 import javax.xml.transform.sax.TransformerHandler;
@@ -570,34 +582,96 @@ public class PackageManagerTest extends BaseTestCaseWithUser {
         assertEquals(2, result.size());
     }
 
+    private Set<Package> preparePackagesToDelete(int numPackagesToDelete, Org org) {
+        Set<Package> doomedPackages = new HashSet<>(numPackagesToDelete);
+        for (int i = 0; i < numPackagesToDelete; i++) {
+            Package pack = PackageTest.createTestPackage(org);
+            doomedPackages.add(pack);
+        }
+        return doomedPackages;
+    }
+
+    private int getNumOrphanPackages(Org org) {
+        return PackageFactory.lookupOrphanPackages(org).size();
+    }
+
     @Test
     public void testDeletePackages() {
         // Configuration
         final int numPackagesToDelete = 50;
 
         // Setup
+        Set<Package> doomedPackages = preparePackagesToDelete(numPackagesToDelete, user.getOrg());
+        Set<Long> doomedPackageIds = doomedPackages.stream().map(Package::getId).collect(Collectors.toSet());
+        int numPackagesBeforeDelete = getNumOrphanPackages(user.getOrg());
+
         user.addPermanentRole(RoleFactory.ORG_ADMIN);
-
-        Set<Long> doomedPackageIds = new HashSet<>(numPackagesToDelete);
-        for (int ii = 0; ii < numPackagesToDelete; ii++) {
-            Package pack = PackageTest.createTestPackage(user.getOrg());
-            doomedPackageIds.add(pack.getId());
-        }
-
-        int numPackagesBeforeDelete =
-            PackageFactory.lookupOrphanPackages(user.getOrg()).size();
-        assertTrue(numPackagesBeforeDelete >= numPackagesToDelete);
-
 
         // Test
         PackageManager.deletePackages(doomedPackageIds, user);
 
         // Verify
-        int numPackagesAfterDelete =
-        PackageFactory.lookupOrphanPackages(user.getOrg()).size();
-                assertEquals(numPackagesBeforeDelete - numPackagesToDelete,
-                             numPackagesAfterDelete);
+        int numPackagesAfterDelete = getNumOrphanPackages(user.getOrg());
+        assertEquals(numPackagesBeforeDelete - numPackagesToDelete, numPackagesAfterDelete);
+    }
 
+    @ParameterizedTest
+    @ValueSource(booleans = {true, false})
+    @DisplayName("Successful packages removal with schedulePackageRemoval with different user roles")
+    void testSuccessfulSchedulePackageRemoval(boolean isOrgAdminOrChannelAdminRole) {
+        final int numPackagesToDelete = 50;
+        Set<Package> doomedPackages = preparePackagesToDelete(numPackagesToDelete, user.getOrg());
+        int numPackagesBeforeDelete = getNumOrphanPackages(user.getOrg());
+
+        if (isOrgAdminOrChannelAdminRole) {
+            user.addPermanentRole(RoleFactory.ORG_ADMIN);
+        }
+        else {
+            user.addToGroup(AccessGroupFactory.getChannelAdmin());
+        }
+
+        for (Package pkg : doomedPackages) {
+            PackageManager.schedulePackageRemoval(user, pkg);
+        }
+
+        int numPackagesAfterDelete = getNumOrphanPackages(user.getOrg());
+        assertEquals(numPackagesBeforeDelete - numPackagesToDelete, numPackagesAfterDelete);
+    }
+
+    enum OrgType {
+        NULL_ORG, USER_ORG_NOT_ADMIN, ANOTHER_ORG
+    }
+
+    @ParameterizedTest
+    @EnumSource(OrgType.class)
+    @DisplayName("Failed packages removal with schedulePackageRemoval by missing permissions")
+    void testFailedSchedulePackageRemoval(OrgType orgType) {
+        Org testOrg = switch (orgType) {
+            // vendor package
+            case NULL_ORG -> null;
+            // package of another org
+            case ANOTHER_ORG -> {
+                Org org = OrgFactory.createOrg();
+                org.setName("org created in PackageManagerTest: " + TestUtils.randomString());
+                org = OrgFactory.save(org);
+                yield org;
+            }
+            // user org but no channel admin
+            case USER_ORG_NOT_ADMIN -> user.getOrg();
+        };
+
+        final int numPackagesToDelete = 50;
+        Set<Package> doomedPackages = preparePackagesToDelete(numPackagesToDelete, testOrg);
+        int numPackagesBeforeDelete = getNumOrphanPackages(testOrg);
+
+        //no role set
+        for (Package pkg : doomedPackages) {
+            assertThrows(PermissionCheckFailureException.class,
+                    () -> PackageManager.schedulePackageRemoval(user, pkg));
+        }
+
+        int numPackagesAfterDelete = getNumOrphanPackages(testOrg);
+        assertEquals(numPackagesBeforeDelete, numPackagesAfterDelete);
     }
 
 
@@ -652,6 +726,69 @@ public class PackageManagerTest extends BaseTestCaseWithUser {
         assertEquals(prim, test);
     }
 
+    /**
+     * Removing a package must not delete other packages that share an extra tag key
+     * (gh#uyuni-project/uyuni#13027).
+     */
+    @Test
+    public void testRemovePackageKeepsPackagesSharingExtraTagKey() throws Exception {
+        user.addPermanentRole(RoleFactory.ORG_ADMIN);
+        String extraTagKeyString = "Priority-" + TestUtils.randomString();
+        PackageExtraTagsKeys key = createExtraTagKey(extraTagKeyString);
+        Package removed = PackageTest.createTestPackage(user.getOrg());
+        Package kept = PackageTest.createTestPackage(user.getOrg());
+        PackageExtraTag removedExtraTag = createExtraTag(key, "optional", removed);
+        PackageExtraTag keptExtraTag = createExtraTag(key, "optional", kept);
+        removed.getExtraTags().add(removedExtraTag);
+        kept.getExtraTags().add(keptExtraTag);
+        PackageFactory.save(removed);
+        PackageFactory.save(kept);
+        TestUtils.flushAndClearSession();
+
+        //extra tag key is present, and 2 extra tags
+        checkOneExtraTagsKeyExist(extraTagKeyString);
+        checkExtraTagsExist(2, extraTagKeyString, "optional");
+
+        //remove the first package
+        PackageManager.schedulePackageRemoval(user, PackageFactory.lookupByIdAndUser(removed.getId(), user));
+        TestUtils.flushAndClearSession();
+
+        assertNull(HibernateFactory.getSession().find(Package.class, removed.getId()));
+        Package reloaded = HibernateFactory.getSession().find(Package.class, kept.getId());
+        assertNotNull(reloaded);
+
+        //extra tag key is present, and 1 extra tag only
+        checkOneExtraTagsKeyExist(extraTagKeyString);
+        checkExtraTagsExist(1, extraTagKeyString, "optional");
+
+        //remove the second package
+        PackageManager.schedulePackageRemoval(user, PackageFactory.lookupByIdAndUser(reloaded.getId(), user));
+        TestUtils.flushAndClearSession();
+
+        assertNull(HibernateFactory.getSession().find(Package.class, reloaded.getId()));
+
+        //extra tag key is still present, but extra tags are all gone
+        checkOneExtraTagsKeyExist(extraTagKeyString);
+        checkExtraTagsExist(0, "", "");
+    }
+
+    private static void checkOneExtraTagsKeyExist(String extraTagKeyString) {
+        List<PackageExtraTagsKeys> allExtraTagsKeys = HibernateFactory.getSession()
+                .createQuery("FROM PackageExtraTagsKeys", PackageExtraTagsKeys.class).list();
+        assertEquals(1, allExtraTagsKeys.size());
+        assertEquals(extraTagKeyString, allExtraTagsKeys.get(0).getName());
+    }
+
+    private static void checkExtraTagsExist(int num, String extraTagKeyString, String extraTagValueString) {
+        List<PackageExtraTag> allExtraTags = HibernateFactory.getSession()
+                .createQuery("FROM PackageExtraTag", PackageExtraTag.class).list();
+        assertEquals(num, allExtraTags.size());
+        for (int i = 0; i < num; i++) {
+            assertEquals(extraTagKeyString, allExtraTags.get(i).getKey().getName());
+            assertEquals(extraTagValueString, allExtraTags.get(i).getValue());
+        }
+    }
+
     public static PackageExtraTag createExtraTag(PackageExtraTagsKeys key, String value, Package pkg) {
         PackageExtraTag tag = new PackageExtraTag();
         tag.setKey(key);
@@ -670,5 +807,25 @@ public class PackageManagerTest extends BaseTestCaseWithUser {
         tag1.setName(name);
         TestUtils.persist(tag1);
         return tag1;
+    }
+
+    @Test
+    public void testListCustomSourcePackagesFilteredByName() {
+        SourceRpm alpha = SourceRpmTest.createTestSourceRpm();
+        SourceRpm omega = SourceRpmTest.createTestSourceRpm();
+        PackageSource alphaSource = PackageTest.createTestPackageSource(alpha, user.getOrg());
+        TestUtils.persist(alphaSource);
+        TestUtils.persist(PackageTest.createTestPackageSource(omega, user.getOrg()));
+
+        PageControl pc = new PageControl();
+        pc.setStart(1);
+        pc.setFilter(true);
+        pc.setFilterColumn("nvrea");
+        pc.setFilterData(alpha.getName());
+        pc.setSortColumn("nvrea"); // like the web UI, which always sends a sort column
+
+        DataResult<PackageOverview> result = PackageManager.listCustomPackages(user.getOrg().getId(), true, pc);
+
+        assertEquals(List.of(alphaSource.getId()), result.stream().map(PackageOverview::getId).toList());
     }
 }

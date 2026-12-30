@@ -45,6 +45,14 @@ Then(/^the current path is "([^"]*)"$/) do |arg1|
   raise ScriptError, "Path #{current_path} different than #{arg1}" unless current_path == arg1
 end
 
+Then(/^I should be redirected to the Image List page$/) do
+  on_image_list = page.has_current_path?('/rhn/manager/cm/images', wait: DEFAULT_TIMEOUT)
+  raise ScriptError, "Expected the Image List, but the current path is #{current_path}" unless on_image_list
+
+  rendered = page.has_css?('#reload', wait: DEFAULT_TIMEOUT)
+  raise ScriptError, 'The Image List page was reached but did not render' unless rendered
+end
+
 When(/^I wait until I see "([^"]*)" text$/) do |text|
   raise ScriptError, "Text '#{text}' not found" unless check_text?(text, timeout: DEFAULT_TIMEOUT)
 end
@@ -504,12 +512,12 @@ Given(/^I am on the Systems overview page of this "([^"]*)"(?: on (server|server
   node = get_target(host)
   system_id = get_system_id(node, mgr_server: mgr_server)
   overview_page = "/rhn/systems/details/Overview.do?sid=#{system_id}"
-  visit_with_retry(overview_page)
+  visit(overview_page)
   # An automated refresh from the software might return another page (race condition)
   # In that case, visit again the page
   unless current_url.end_with? overview_page
     log "Requested #{overview_page}, got #{current_url}"
-    visit_with_retry(overview_page)
+    visit(overview_page)
   end
 end
 
@@ -876,11 +884,28 @@ Then(/^I should see a "([^"]*)" button in "([^"]*)" form$/) do |arg1, arg2|
 end
 
 Then(/^I should only see success signs in the product list$/) do
+  # The product list is paginated and only the current page is in the DOM,
+  # so installed products may sit on any page: walk all of them.
   begin
-    raise ScriptError, 'No product synchronized' if page.has_no_xpath?('//*[contains(@class, \'fa-check-circle\')]')
-    raise ScriptError, 'At least one product is not fully synchronized' if page.has_xpath?('//*[contains(@class, \'fa-spinner\')]')
-    raise ScriptError, 'Warning detected' if page.has_xpath?('//*[contains(@class, \'fa-exclamation-triangle\')]')
-    raise ScriptError, 'Error detected' if page.has_xpath?('//*[contains(@class, \'fa-exclamation-circle\')]')
+    raise ScriptError, 'Product list not rendered' unless page.has_css?('.product-list')
+
+    synced = false
+    loop do
+      raise ScriptError, 'At least one product is not fully synchronized' if page.has_css?('.product-list .fa-spinner', wait: 0)
+      raise ScriptError, 'Warning detected' if page.has_css?('.product-list .fa-exclamation-triangle', wait: 0)
+      raise ScriptError, 'Error detected' if page.has_css?('.product-list .fa-exclamation-circle', wait: 0)
+
+      synced ||= page.has_css?('.product-list .fa-check-circle', wait: 0)
+
+      next_button = page.first('button[aria-label="Go to next page"]:not([disabled])', minimum: 0, wait: 0)
+      break if next_button.nil?
+
+      range = find('.page-selector').text
+      next_button.click
+      raise ScriptError, 'Product list did not move to the next page' unless page.has_no_css?('.page-selector', exact_text: range)
+    end
+
+    raise ScriptError, 'No product synchronized' unless synced
   rescue ScriptError
     get_target('server').run('echo -e "admin\nadmin\n" | mgr-sync list channels', verbose: true, check_errors: false, buffer_size: 1_000_000)
     get_target('server').run('pgrep -af spacewalk-repo-sync', verbose: true, check_errors: false, buffer_size: 1_000_000)

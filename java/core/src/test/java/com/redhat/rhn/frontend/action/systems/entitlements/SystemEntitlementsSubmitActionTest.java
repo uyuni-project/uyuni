@@ -29,7 +29,7 @@ import com.redhat.rhn.domain.server.ServerFactoryTest;
 import com.redhat.rhn.domain.server.ServerGroupTest;
 import com.redhat.rhn.domain.server.ServerGroupType;
 import com.redhat.rhn.domain.user.UserFactory;
-import com.redhat.rhn.frontend.struts.RhnAction;
+import com.redhat.rhn.frontend.struts.RequestContext;
 import com.redhat.rhn.manager.entitlement.EntitlementManager;
 import com.redhat.rhn.manager.system.SystemManager;
 import com.redhat.rhn.manager.system.entitling.SystemEntitlementManager;
@@ -78,7 +78,7 @@ public class SystemEntitlementsSubmitActionTest extends RhnPostMockStrutsTestCas
     private void dispatch(String key, Server server) {
         addRequestParameter("items_on_page", (String)null);
         addSelectedItem(server.getId());
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addDispatchCall(key);
         actionPerform();
     }

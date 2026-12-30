@@ -27,7 +27,7 @@ import com.redhat.rhn.domain.server.MinionServerFactory;
 import com.redhat.rhn.domain.server.MinionSummary;
 import com.redhat.rhn.domain.server.MinionTransactionalActionHistory;
 import com.redhat.rhn.domain.server.MinionTransactionalActionHistory.ProgressStatus;
-import com.redhat.rhn.domain.server.MinionTransactionalActionHistoryId;
+import com.redhat.rhn.domain.server.MinionTransactionalActionHistoryFactory;
 import com.redhat.rhn.manager.action.ActionManager;
 import com.redhat.rhn.taskomatic.TaskomaticApiException;
 
@@ -99,6 +99,9 @@ public class TransactionalActionManager {
             "uptodate",
             "util.mgr_switch_to_venv_minion");
 
+    private static final MinionTransactionalActionHistoryFactory HISTORY_FACTORY =
+            new MinionTransactionalActionHistoryFactory();
+
     private TransactionalActionManager() {
     }
 
@@ -117,30 +120,10 @@ public class TransactionalActionManager {
 
         if (bootTime.isPresent()) {
             Date bootDate = bootTime.map(time -> new Date(time * 1000L)).orElseThrow();
-            return HibernateFactory.getSession().createQuery("""
-                    FROM MinionTransactionalActionHistory history
-                     WHERE history.minionServerId = :minionServerId
-                       AND history.rebootRequired = true
-                       AND history.rebootStatus = :pendingStatus
-                       AND history.afterRebootStatus = :pendingStatus
-                       AND history.prerequisiteAt < :bootTime
-                    """, MinionTransactionalActionHistory.class)
-                    .setParameter("minionServerId", minionServerId)
-                    .setParameter("pendingStatus", MinionTransactionalActionHistory.ProgressStatus.PENDING)
-                    .setParameter("bootTime", bootDate)
-                    .getResultList();
+            return HISTORY_FACTORY.listPendingRebootBefore(minionServerId, bootDate);
         }
 
-        return HibernateFactory.getSession().createQuery("""
-                FROM MinionTransactionalActionHistory history
-                 WHERE history.minionServerId = :minionServerId
-                   AND history.rebootRequired = true
-                   AND history.rebootStatus = :pendingStatus
-                   AND history.afterRebootStatus = :pendingStatus
-                """, MinionTransactionalActionHistory.class)
-                .setParameter("minionServerId", minionServerId)
-                .setParameter("pendingStatus", MinionTransactionalActionHistory.ProgressStatus.PENDING)
-                .getResultList();
+        return HISTORY_FACTORY.listPendingReboot(minionServerId);
     }
 
     /**
@@ -156,9 +139,7 @@ public class TransactionalActionManager {
             return Optional.empty();
         }
 
-        return Optional.ofNullable(HibernateFactory.getSession().find(
-                MinionTransactionalActionHistory.class,
-                new MinionTransactionalActionHistoryId(minionServerId, actionId)));
+        return HISTORY_FACTORY.lookupById(minionServerId, actionId);
     }
 
     /**
@@ -853,14 +834,8 @@ public class TransactionalActionManager {
             return Optional.empty();
         }
 
-        return HibernateFactory.getSession().createQuery("""
-                FROM MinionTransactionalActionHistory history
-                 WHERE history.minionServerId = :minionServerId
-                   AND history.snapshotRefreshActionId = :snapshotRefreshActionId
-                """, MinionTransactionalActionHistory.class)
-                .setParameter("minionServerId", minionServerId)
-                .setParameter("snapshotRefreshActionId", snapshotRefreshActionId)
-                .uniqueResultOptional();
+        return HISTORY_FACTORY.lookupBySnapshotRefreshAction(
+                minionServerId, snapshotRefreshActionId);
     }
 
     /**
@@ -924,14 +899,12 @@ public class TransactionalActionManager {
             throw new IllegalArgumentException("minionServerId and actionId are required");
         }
 
-        MinionTransactionalActionHistory history = HibernateFactory.getSession().find(
-                MinionTransactionalActionHistory.class,
-                new MinionTransactionalActionHistoryId(minionServerId, actionId));
-        if (history == null) {
-            history = MinionTransactionalActionHistory.create(minionServerId, actionId);
-            HibernateFactory.getSession().persist(history);
-        }
-        return history;
+        return HISTORY_FACTORY.lookupById(minionServerId, actionId).orElseGet(() -> {
+            MinionTransactionalActionHistory history = MinionTransactionalActionHistory.create(minionServerId,
+                    actionId);
+            HISTORY_FACTORY.save(history);
+            return history;
+        });
     }
 
     private static Map<Long, MinionTransactionalActionHistory> lookupOrCreateActionHistories(
@@ -948,7 +921,7 @@ public class TransactionalActionManager {
                 actionId);
         minionServerIds.forEach(minionServerId -> histories.computeIfAbsent(minionServerId, id -> {
             MinionTransactionalActionHistory history = MinionTransactionalActionHistory.create(id, actionId);
-            HibernateFactory.getSession().persist(history);
+            HISTORY_FACTORY.save(history);
             return history;
         }));
         return histories;
@@ -960,14 +933,7 @@ public class TransactionalActionManager {
             return Map.of();
         }
 
-        return HibernateFactory.getSession().createQuery("""
-                FROM MinionTransactionalActionHistory history
-                 WHERE history.actionId = :actionId
-                   AND history.minionServerId in (:minionServerIds)
-                """, MinionTransactionalActionHistory.class)
-                .setParameter("actionId", actionId)
-                .setParameterList("minionServerIds", minionServerIds)
-                .getResultStream()
+        return HISTORY_FACTORY.listByActionAndMinions(actionId, minionServerIds).stream()
                 .collect(LinkedHashMap::new, (histories, history) ->
                         histories.put(history.getMinionServerId(), history), Map::putAll);
     }

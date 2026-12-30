@@ -31,6 +31,8 @@ import com.redhat.rhn.domain.channel.PublicChannelFamily;
 import com.redhat.rhn.domain.cloudpayg.PaygProductFactory;
 import com.redhat.rhn.domain.cloudpayg.PaygSshDataFactory;
 import com.redhat.rhn.domain.common.ManagerInfoFactory;
+import com.redhat.rhn.domain.common.RhnConfiguration;
+import com.redhat.rhn.domain.common.RhnConfigurationFactory;
 import com.redhat.rhn.domain.credentials.CloudRMTCredentials;
 import com.redhat.rhn.domain.credentials.CredentialsFactory;
 import com.redhat.rhn.domain.credentials.RemoteCredentials;
@@ -155,9 +157,6 @@ public class ContentSyncManager {
     // File to parse this system's UUID from
     private static final File UUID_FILE = new File("/etc/zypp/credentials.d/SCCcredentials");
     private static String uuid;
-
-    // Mirror URL read from rhn.conf
-    public static final String MIRROR_CFG_KEY = "server.susemanager.mirror";
 
     // SCC JSON files location in rhn.conf
     public static final String RESOURCE_PATH = "server.susemanager.fromdir";
@@ -1454,7 +1453,7 @@ public class ContentSyncManager {
 
         // check if a mirror url is specified
         if (StringUtils.isBlank(mirrorUrl)) {
-            mirrorUrl = Config.get().getString(MIRROR_CFG_KEY);
+            mirrorUrl = RhnConfigurationFactory.getString(RhnConfiguration.KEYS.SCC_MIRROR_URL);
             if (StringUtils.isBlank(mirrorUrl)) {
                 return defaultUrl;
             }
@@ -2925,4 +2924,69 @@ public class ContentSyncManager {
                 timeoutSeconds);
 
     }
+
+    /**
+     * Trigger a synchronization of Products
+     *
+     * @return a boolean flag of the success/failed result
+     */
+    public boolean doSynchronizeProducts() {
+        try {
+            updateSUSEProducts(getProducts());
+            return true;
+        }
+        catch (Exception e) {
+            LOG.fatal(e.getMessage(), e);
+            return false;
+        }
+    }
+
+    /**
+     * Trigger a synchronization of Channel Families
+     *
+     * @return a boolean flag of the success/failed result
+     */
+    public boolean doSynchronizeChannelFamilies() {
+        try {
+            updateChannelFamilies(readChannelFamilies());
+            return true;
+        }
+        catch (Exception e) {
+            LOG.fatal(e.getMessage(), e);
+            return false;
+        }
+    }
+
+    /**
+     * Trigger a synchronization of Repositories
+     *
+     * @return a boolean flag of the success/failed result
+     */
+    public boolean doSynchronizeRepositories() {
+        try {
+            updateRepositories(null);
+            return true;
+        }
+        catch (Exception e) {
+            LOG.fatal(e.getMessage(), e);
+            return false;
+        }
+    }
+
+    /**
+     * Trigger a synchronization of Subscriptions
+     *
+     * @return a boolean flag of the success/failed result
+     */
+    public boolean doSynchronizeSubscriptions() {
+        try {
+            updateSubscriptions();
+            return true;
+        }
+        catch (Exception e) {
+            LOG.fatal(e.getMessage(), e);
+            return false;
+        }
+    }
+
 }

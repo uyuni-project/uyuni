@@ -1,0 +1,2 @@
+- Start apache only in test mode for config queries
+  (bsc#1294698)

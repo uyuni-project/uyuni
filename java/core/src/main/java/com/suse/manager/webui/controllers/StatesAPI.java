@@ -58,23 +58,16 @@ import com.redhat.rhn.manager.system.ServerGroupManager;
 import com.redhat.rhn.manager.system.SystemManager;
 import com.redhat.rhn.taskomatic.TaskomaticApi;
 
-import com.suse.manager.reactor.messaging.ApplyStatesEventMessage;
 import com.suse.manager.reactor.utils.LocalDateTimeISOAdapter;
 import com.suse.manager.reactor.utils.OptionalTypeAdapterFactory;
 import com.suse.manager.utils.MinionServerUtils;
 import com.suse.manager.webui.errors.NotFoundException;
 import com.suse.manager.webui.services.ConfigChannelSaltManager;
-import com.suse.manager.webui.services.SaltConstants;
 import com.suse.manager.webui.services.SaltStateGeneratorService;
 import com.suse.manager.webui.services.StateRevisionService;
 import com.suse.manager.webui.services.StateSourceService;
 import com.suse.manager.webui.services.iface.SaltApi;
 import com.suse.manager.webui.utils.MinionActionUtils;
-import com.suse.manager.webui.utils.SaltInclude;
-import com.suse.manager.webui.utils.SaltPkgInstalled;
-import com.suse.manager.webui.utils.SaltPkgLatest;
-import com.suse.manager.webui.utils.SaltPkgRemoved;
-import com.suse.manager.webui.utils.SaltStateGenerator;
 import com.suse.manager.webui.utils.SparkApplicationHelper;
 import com.suse.manager.webui.utils.YamlHelper;
 import com.suse.manager.webui.utils.gson.ConfigChannelJson;
@@ -97,10 +90,6 @@ import org.apache.http.HttpStatus;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.Collections;
@@ -132,14 +121,6 @@ public class StatesAPI {
     private static final Gson GSON = new GsonBuilder()
             .registerTypeAdapterFactory(new OptionalTypeAdapterFactory())
             .create();
-
-    /** ID of the state that installs the SUSE Manager repo file in SUSE systems. */
-    public static final String ZYPPER_SUMA_CHANNEL_REPO_FILE
-            = "/etc/zypp/repos.d/susemanager:channels.repo";
-
-    /** ID of the state that installs the SUSE Manager repo file in Red Hat systems. */
-    public static final String YUM_SUMA_CHANNEL_REPO_FILE
-            = "/etc/yum.repos.d/susemanager:channels.repo";
 
     /**
      * @param saltApiIn instance to use.
@@ -412,7 +393,7 @@ public class StatesAPI {
         );
         try {
             StateFactory.save(state);
-            generateServerPackageState(server);
+            SaltStateGeneratorService.INSTANCE.generateServerPackageState(server);
             return GSON.toJson(convertToJSON(state.getPackageStates()));
         }
         catch (Exception e) {
@@ -650,90 +631,6 @@ public class StatesAPI {
                     Optional.of(state.getVersionConstraintId())
             )
         ).collect(Collectors.toSet());
-    }
-
-    /**
-     * Generate the package states into an SLS file for a given server.
-     *
-     * @param server the server
-     */
-    public static void generateServerPackageState(MinionServer server) {
-        LOG.debug("Generating package state SLS file for: {}", server.getId());
-        Set<PackageState> packageStates = StateFactory
-                .latestPackageStates(server)
-                .orElseGet(HashSet::new);
-
-        SaltPkgInstalled pkgInstalled = new SaltPkgInstalled();
-        SaltPkgRemoved pkgRemoved = new SaltPkgRemoved();
-        SaltPkgLatest pkgLatest = new SaltPkgLatest();
-
-        MinionServerFactory.lookupById(server.getId()).ifPresent(minion -> {
-            if (minion.isOsFamilySuse()) {
-                pkgInstalled.addRequire("file", ZYPPER_SUMA_CHANNEL_REPO_FILE);
-                pkgRemoved.addRequire("file", ZYPPER_SUMA_CHANNEL_REPO_FILE);
-                pkgLatest.addRequire("file", ZYPPER_SUMA_CHANNEL_REPO_FILE);
-            }
-            else if (minion.getOsFamily().equals("RedHat")) {
-                pkgInstalled.addRequire("file", YUM_SUMA_CHANNEL_REPO_FILE);
-                pkgRemoved.addRequire("file", YUM_SUMA_CHANNEL_REPO_FILE);
-                pkgLatest.addRequire("file", YUM_SUMA_CHANNEL_REPO_FILE);
-            }
-        });
-
-        for (PackageState state : packageStates) {
-            if (state.getPackageState() == PackageStates.INSTALLED) {
-                if (state.getVersionConstraint() == VersionConstraints.LATEST) {
-                    pkgLatest.addPackage(state.getName().getName());
-                }
-                else {
-                    pkgInstalled.addPackage(state.getName().getName());
-                }
-            }
-            else if (state.getPackageState() == PackageStates.REMOVED) {
-                pkgRemoved.addPackage(state.getName().getName());
-            }
-        }
-
-        try {
-            Path baseDir = Paths.get(
-                    SaltConstants.SUMA_STATE_FILES_ROOT_PATH, SaltConstants.SALT_PACKAGES_STATES_DIR);
-            Files.createDirectories(baseDir);
-            Path filePath = baseDir.resolve(getPackagesSlsName(server.getMachineId()));
-            SaltStateGenerator saltStateGenerator =
-                    new SaltStateGenerator(filePath.toFile());
-            saltStateGenerator.generate(new SaltInclude(ApplyStatesEventMessage.CHANNELS),
-                    pkgInstalled, pkgRemoved, pkgLatest);
-        }
-        catch (IOException e) {
-            LOG.error(e.getMessage(), e);
-        }
-    }
-
-    /**
-     * Remove package state file for the given minion
-     *
-     * @param machineId the salt machineId
-     */
-    public static void removePackageState(String machineId) {
-        Path baseDir = Paths.get(
-                SaltConstants.SUMA_STATE_FILES_ROOT_PATH, SaltConstants.SALT_PACKAGES_STATES_DIR);
-        Path filePath = baseDir.resolve(getPackagesSlsName(machineId));
-
-        try {
-            Files.deleteIfExists(filePath);
-        }
-        catch (IOException e) {
-            LOG.error(e.getMessage(), e);
-        }
-    }
-
-    /**
-     * Get the name of the package sls file.
-     * @param machineId the salt machineId
-     * @return the name of the package sls file
-     */
-    public static String getPackagesSlsName(String machineId) {
-        return SaltConstants.SALT_SERVER_PACKAGES_STATE_FILE_PREFIX + machineId + ".sls";
     }
 
     /**

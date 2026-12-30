@@ -23,7 +23,7 @@ Feature: Grafana hub reporting dashboard provisioning verification
   I want to verify that Grafana auto-provisions all three hub reporting dashboards in the Reporting folder
 
   Scenario: Log in as admin for dashboard verification
-    Given I am authorized for the "Admin" section
+    Given I am authorized for the "Admin" section on hub
 
   Scenario: Verify the hub fleet overview and security dashboard is provisioned
     Then the Grafana Reporting folder should contain the "Fleet Overview" dashboard on "monitoring_server"

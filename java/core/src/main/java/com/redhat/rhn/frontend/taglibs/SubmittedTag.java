@@ -17,7 +17,7 @@
 package com.redhat.rhn.frontend.taglibs;
 
 import com.redhat.rhn.frontend.html.HtmlTag;
-import com.redhat.rhn.frontend.struts.RhnAction;
+import com.redhat.rhn.frontend.struts.RequestContext;
 
 import java.io.IOException;
 
@@ -46,7 +46,7 @@ public class SubmittedTag extends TagSupport {
     public int doEndTag() throws JspException {
         HtmlTag input = new HtmlTag("input");
         input.setAttribute("type", HIDDEN);
-        input.setAttribute("name", RhnAction.SUBMITTED);
+        input.setAttribute("name", RequestContext.SUBMITTED);
         input.setAttribute("value", TRUE);
         JspWriter writer = pageContext.getOut();
         try {

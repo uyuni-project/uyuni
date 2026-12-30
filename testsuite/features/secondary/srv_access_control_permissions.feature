@@ -37,8 +37,11 @@ Feature: Role-based access control: permissions and users of an access group
     And I enter "qe_rbac_perm_group" in the placeholder "Filter by name or description"
     And I click on "Edit Access Group" in row "qe_rbac_perm_group"
     And I open the "Namespaces & Permissions" tab of the access group
-    And I enter "remote_commands" in the placeholder "Filter by name"
+    Then I should see the namespace row "config" in the permission tree
+    When I enter "remote_commands" in the placeholder "Filter by name"
     Then I should see a "remote_commands" text
+    # Searching expands every row, so the filter only works if an unrelated row is gone
+    And I should not see the namespace row "config" in the permission tree
 
   Scenario: Filter the permission tree by API and Web namespaces
     Given I am authorized for the "Admin" section

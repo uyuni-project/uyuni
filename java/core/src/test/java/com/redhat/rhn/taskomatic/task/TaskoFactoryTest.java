@@ -17,15 +17,23 @@
 
 package com.redhat.rhn.taskomatic.task;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import com.redhat.rhn.taskomatic.NoSuchBunchTaskException;
 import com.redhat.rhn.taskomatic.TaskoFactory;
 import com.redhat.rhn.taskomatic.domain.TaskoBunch;
+import com.redhat.rhn.taskomatic.domain.TaskoRun;
+import com.redhat.rhn.taskomatic.domain.TaskoSchedule;
+import com.redhat.rhn.taskomatic.domain.TaskoTemplate;
 import com.redhat.rhn.testing.BaseTestCaseWithUser;
 import com.redhat.rhn.testing.TestUtils;
 
 import org.junit.jupiter.api.Test;
 
 import java.util.Date;
+import java.util.Map;
+import java.util.Optional;
 
 public class TaskoFactoryTest extends BaseTestCaseWithUser {
 
@@ -163,4 +171,37 @@ public class TaskoFactoryTest extends BaseTestCaseWithUser {
         TaskoFactory.listUnfinishedRuns();
     }
 
+    @Test
+    public void testLookupLatestRunByScheduleLabelWhenSeveralRunsExpectMostRecentlyStarted() {
+        TaskoSchedule schedule = createSchedule("label-" + TestUtils.randomString(10));
+        TaskoSchedule otherSchedule = createSchedule("label-" + TestUtils.randomString(10));
+        createRun(schedule, new Date(1000L), TaskoRun.STATUS_FINISHED);
+        TaskoRun latest = createRun(schedule, new Date(3000L), TaskoRun.STATUS_FAILED);
+        createRun(otherSchedule, new Date(5000L), TaskoRun.STATUS_FINISHED);
+
+        Optional<TaskoRun> result = TaskoFactory.lookupLatestRunByScheduleLabel(schedule.getJobLabel());
+
+        assertEquals(Optional.of(latest), result);
+    }
+
+    @Test
+    public void testLookupLatestRunByScheduleLabelWhenNoRunsExpectEmpty() {
+        TaskoSchedule schedule = createSchedule("label-" + TestUtils.randomString(10));
+
+        assertTrue(TaskoFactory.lookupLatestRunByScheduleLabel(schedule.getJobLabel()).isEmpty());
+    }
+
+    private TaskoSchedule createSchedule(String jobLabel) {
+        TaskoBunch bunch = TaskoFactory.lookupBunchByName("recurring-action-executor-bunch");
+        TaskoSchedule schedule = new TaskoSchedule(null, bunch, jobLabel, Map.of(), new Date(), null, null);
+        return TaskoFactory.save(schedule);
+    }
+
+    private TaskoRun createRun(TaskoSchedule schedule, Date startTime, String status) {
+        TaskoTemplate template = schedule.getBunch().getTemplates().get(0);
+        TaskoRun run = new TaskoRun(null, template, schedule.getId());
+        run.setStartTime(startTime);
+        run.setStatus(status);
+        return TaskoFactory.save(run);
+    }
 }

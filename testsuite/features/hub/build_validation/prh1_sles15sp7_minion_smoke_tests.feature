@@ -21,7 +21,7 @@ Feature: Smoke tests for sles15sp7_minion on peripheral1
   - Enable Prometheus and Prometheus Exporter
 
   Scenario: Log in as admin on peripheral1 for SLES 15 SP7 smoke tests
-    Given I am authorized for the "Admin" section on "peripheral1"
+    Given I am authorized for the "Admin" section on peripheral1
 
   Scenario: Check that Software package refresh works on a sles15sp7_minion
     Given I am on the Systems overview page of this "sles15sp7_minion" on peripheral1

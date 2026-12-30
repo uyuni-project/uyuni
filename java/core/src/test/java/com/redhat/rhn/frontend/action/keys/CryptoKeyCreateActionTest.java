@@ -41,7 +41,7 @@ public class CryptoKeyCreateActionTest extends RhnPostMockStrutsTestCase {
     @Test
     public void testExecute() {
         setRequestPathInfo("/keys/CryptoKeyCreate");
-        addRequestParameter(CryptoKeyCreateAction.SUBMITTED, Boolean.FALSE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.FALSE.toString());
         actionPerform();
         assertNotNull(request.getAttribute(CryptoKeyCreateAction.KEY));
         assertNotNull(request.getAttribute(CryptoKeyCreateAction.TYPES));
@@ -50,7 +50,7 @@ public class CryptoKeyCreateActionTest extends RhnPostMockStrutsTestCase {
     @Test
     public void testCreateSubmit() {
         setRequestPathInfo("/keys/CryptoKeyCreate");
-        addRequestParameter(CryptoKeyCreateAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addRequestParameter(CryptoKeyCreateAction.DESCRIPTION, "somedesc");
         addRequestParameter(CryptoKeyCreateAction.TYPE, KickstartFactory.KEY_TYPE_GPG.getLabel());
         addUploadedFile(CryptoKeyCreateAction.CONTENTS, "somekey", "");
@@ -63,7 +63,7 @@ public class CryptoKeyCreateActionTest extends RhnPostMockStrutsTestCase {
     @Test
     public void testEdit() {
         setRequestPathInfo("/keys/CryptoKeyEdit");
-        addRequestParameter(CryptoKeyCreateAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addRequestParameter(CryptoKeyCreateAction.DESCRIPTION, "somedesc");
         addRequestParameter(CryptoKeyCreateAction.TYPE, KickstartFactory.KEY_TYPE_GPG.getLabel());
         CryptoKey key = CryptoTest.createTestKey(user.getOrg());

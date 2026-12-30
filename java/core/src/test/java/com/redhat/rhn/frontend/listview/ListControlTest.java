@@ -24,12 +24,15 @@ import com.redhat.rhn.common.db.datasource.DataResult;
 import com.redhat.rhn.common.db.datasource.ModeFactory;
 import com.redhat.rhn.common.db.datasource.SelectMode;
 import com.redhat.rhn.domain.user.User;
+import com.redhat.rhn.frontend.dto.UserOverview;
 import com.redhat.rhn.testing.BaseTestCase;
 import com.redhat.rhn.testing.UserTestUtils;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -86,5 +89,24 @@ public class ListControlTest extends BaseTestCase {
 
         assertNotNull(cs1);
 
+    }
+
+    /**
+     * Test that createIndex keeps the position of the first row for each character
+     */
+    @Test
+    public void testCreateIndexKeepsFirstPosition() {
+        ListControl lc = new ListControl();
+        lc.setFilterColumn("login");
+
+        List<UserOverview> rows = new ArrayList<>();
+        for (String login : new String[] {"adent", null, "fprefect", "ffffffff", "zbeeblebrox"}) {
+            UserOverview row = new UserOverview();
+            row.setLogin(login);
+            rows.add(row);
+        }
+
+        // Rows without a value are not indexed, but still count for the position
+        assertEquals(Map.of('A', 1, 'F', 3, 'Z', 5), lc.createIndex(new DataResult<>(rows)));
     }
 }

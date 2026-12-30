@@ -24,6 +24,7 @@ import com.redhat.rhn.common.db.datasource.WriteMode;
 import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.common.messaging.MessageQueue;
 import com.redhat.rhn.domain.channel.Channel;
+import com.redhat.rhn.domain.channel.ChannelFactory;
 import com.redhat.rhn.domain.errata.AdvisoryStatus;
 import com.redhat.rhn.domain.errata.Errata;
 import com.redhat.rhn.domain.errata.ErrataFactory;
@@ -271,16 +272,15 @@ public class ErrataCacheManager extends HibernateFactory {
      * @param errata the errata to update the cache for. Assumes the errata is published
      */
     public static void addErrataRefreshing(Set<Channel> channelsToUpdate, Errata errata) {
+        Long errataId = errata.getId();
         for (Channel channel : channelsToUpdate) {
-            channel.addErrata(errata);
-            // Need to flush to persist the channel.addErrata(errata) change to the db.
-            // Without it, the underlying xml based query that listErrataChannelPackages
-            // will execute might not get the changes, and potentially result in missing or empty
-            // cache insertions and notifications.
-            HibernateFactory.getSession().flush();
-            List<Long> pids = ErrataFactory.listErrataChannelPackages(channel.getId(), errata.getId());
-            ErrataCacheManager.insertCacheForChannelPackages(channel.getId(), errata.getId(), pids);
-            ErrataManager.replaceChannelNotifications(errata.getId(), channel.getId(), new Date());
+            Long channelId = channel.getId();
+
+            // Using native query to avoid loading the whole Channel.erratas collection
+            ChannelFactory.addErrataToChannel(Set.of(errataId), channelId);
+            List<Long> pids = ErrataFactory.listErrataChannelPackages(channelId, errataId);
+            ErrataCacheManager.insertCacheForChannelPackages(channelId, errataId, pids);
+            ErrataManager.replaceChannelNotifications(errataId, channelId, new Date());
         }
     }
 

@@ -20,7 +20,7 @@ Feature: Smoke tests for ubuntu2404_minion on peripheral1
   - Enable Prometheus and Prometheus Exporter
 
   Scenario: Log in as admin on peripheral1 for Ubuntu 24.04 smoke tests
-    Given I am authorized for the "Admin" section on "peripheral1"
+    Given I am authorized for the "Admin" section on peripheral1
 
   Scenario: Check that Software package refresh works on a ubuntu2404_minion
     Given I am on the Systems overview page of this "ubuntu2404_minion" on peripheral1

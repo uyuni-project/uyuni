@@ -27,6 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -35,6 +36,7 @@ import com.redhat.rhn.common.db.datasource.ModeFactory;
 import com.redhat.rhn.common.db.datasource.WriteMode;
 import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.common.hibernate.LookupException;
+import com.redhat.rhn.domain.access.AccessGroupFactory;
 import com.redhat.rhn.domain.action.Action;
 import com.redhat.rhn.domain.action.ActionChain;
 import com.redhat.rhn.domain.action.ActionChainEntry;
@@ -42,6 +44,7 @@ import com.redhat.rhn.domain.action.ActionChainFactory;
 import com.redhat.rhn.domain.action.ActionFactory;
 import com.redhat.rhn.domain.action.errata.ErrataAction;
 import com.redhat.rhn.domain.channel.Channel;
+import com.redhat.rhn.domain.channel.ChannelFactory;
 import com.redhat.rhn.domain.channel.ChannelFactoryTest;
 import com.redhat.rhn.domain.errata.AdvisoryStatus;
 import com.redhat.rhn.domain.errata.Bug;
@@ -64,6 +67,7 @@ import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.frontend.dto.ErrataOverview;
 import com.redhat.rhn.frontend.dto.SystemOverview;
 import com.redhat.rhn.frontend.listview.PageControl;
+import com.redhat.rhn.frontend.xmlrpc.InvalidErrataException;
 import com.redhat.rhn.frontend.xmlrpc.system.SystemHandlerTest;
 import com.redhat.rhn.manager.errata.cache.ErrataCacheManager;
 import com.redhat.rhn.manager.errata.cache.ErrataCacheManagerTest;
@@ -996,6 +1000,148 @@ public class ErrataManagerTest extends JMockBaseTestCaseWithUser {
     }
 
     /**
+     * Tests applyErrata() with onlyRelevant=true and errata that are each
+     * applicable to only one of two minions, scheduled into an action
+     * chain. Every requested erratum is relevant to at least one selected
+     * system, so no exception must be thrown and each server gets only its
+     * relevant errata. Scheduling into a chain keeps taskomatic out of the
+     * picture: the validation gate under test runs before scheduling.
+     *
+     * @throws Exception if something goes wrong
+     */
+    @SuppressWarnings("unchecked")
+    @Test
+    public void testApplyErrataOnlyRelevantMixedRelevance() throws Exception {
+        Errata errata1 = ErrataFactoryTest.createTestErrata(user.getOrg().getId());
+        errata1 = TestUtils.saveAndFlush(errata1);
+        Errata errata2 = ErrataFactoryTest.createTestErrata(user.getOrg().getId());
+        errata2 = TestUtils.saveAndFlush(errata2);
+
+        Channel channel = ChannelFactoryTest.createTestChannel(user);
+
+        Server server1 = MinionServerFactoryTest.createTestMinionServer(user);
+        server1.addChannel(channel);
+        Server server2 = MinionServerFactoryTest.createTestMinionServer(user);
+        server2.addChannel(channel);
+
+        // errata1 is relevant to server1 only, errata2 to server2 only
+        Package package1 = createTestPackage(user, channel, "noarch");
+        Package package2 = createTestPackage(user, channel, "noarch");
+        createTestInstalledPackage(package1, server1);
+        createTestInstalledPackage(package2, server2);
+        createLaterTestPackage(user, errata1, channel, package1);
+        createLaterTestPackage(user, errata2, channel, package2);
+
+        ErrataCacheManager.insertNeededErrataCache(
+                server1.getId(), errata1.getId(), package1.getId());
+        ErrataCacheManager.insertNeededErrataCache(
+                server2.getId(), errata2.getId(), package2.getId());
+        TestUtils.flushSession();
+
+        List<Long> errataIds = new ArrayList<>();
+        errataIds.add(errata1.getId());
+        errataIds.add(errata2.getId());
+
+        List<Long> serverIds = new ArrayList<>();
+        serverIds.add(server1.getId());
+        serverIds.add(server2.getId());
+
+        String label = TestUtils.randomString();
+        ActionChain actionChain = ActionChainFactory.createActionChain(label, user);
+
+        TaskomaticApi taskomaticMock = mock(TaskomaticApi.class);
+        ErrataManager.setTaskomaticApi(taskomaticMock);
+
+        context().checking(new Expectations() { {
+            allowing(taskomaticMock).scheduleActionExecution(with(any(Action.class)));
+        } });
+
+        // must not throw: every requested erratum is relevant to
+        // at least one of the selected systems
+        ErrataManager.applyErrata(user, errataIds, new Date(), actionChain, serverIds,
+                true, false);
+
+        List<Action> actionsServer1 = ActionFactory.listActionsForServer(user, server1);
+        assertEquals(0, actionsServer1.size(), "no actions have been scheduled for server 1");
+        assertTrue(actionChain.getEntries().stream().anyMatch(e -> e.getServer().equals(server1)),
+                "server 1 has been added to the chain");
+        Set<Long> server1ScheduledErrata = actionChain.getEntries().stream()
+            .filter(e -> e.getServer().equals(server1))
+            .map(ActionChainEntry::getAction)
+            .map(this::errataActionFromAction)
+            .flatMap(a -> a.getErrata().stream())
+            .map(Errata::getId)
+            .collect(Collectors.toSet());
+        assertEquals(Set.of(errata1.getId()), server1ScheduledErrata,
+                "Server 1 scheduled only its relevant errata");
+
+        List<Action> actionsServer2 = ActionFactory.listActionsForServer(user, server2);
+        assertEquals(0, actionsServer2.size(), "no actions have been scheduled for server 2");
+        assertTrue(actionChain.getEntries().stream().anyMatch(e -> e.getServer().equals(server2)),
+                "server 2 has been added to the chain");
+        Set<Long> server2ScheduledErrata = actionChain.getEntries().stream()
+            .filter(e -> e.getServer().equals(server2))
+            .map(ActionChainEntry::getAction)
+            .map(this::errataActionFromAction)
+            .flatMap(a -> a.getErrata().stream())
+            .map(Errata::getId)
+            .collect(Collectors.toSet());
+        assertEquals(Set.of(errata2.getId()), server2ScheduledErrata,
+                "Server 2 scheduled only its relevant errata");
+
+        assertEquals(2, actionChain.getEntries().size(), "action chain actually has 2 entries");
+    }
+
+    /**
+     * Tests applyErrata() with onlyRelevant=true and an erratum that is
+     * applicable to none of the selected systems. InvalidErrataException
+     * must be thrown.
+     *
+     * @throws Exception if something goes wrong
+     */
+    @Test
+    public void testApplyErrataOnlyRelevantInapplicable() throws Exception {
+        Errata errata1 = ErrataFactoryTest.createTestErrata(user.getOrg().getId());
+        errata1 = TestUtils.saveAndFlush(errata1);
+
+        List<Long> errataIds = new ArrayList<>();
+        errataIds.add(errata1.getId());
+
+        List<Long> serverIds = new ArrayList<>();
+        Server server1 = MinionServerFactoryTest.createTestMinionServer(user);
+        serverIds.add(server1.getId());
+
+        TaskomaticApi taskomaticMock = mock(TaskomaticApi.class);
+        ErrataManager.setTaskomaticApi(taskomaticMock);
+
+        assertThrows(InvalidErrataException.class, () ->
+                ErrataManager.applyErrata(user, errataIds, new Date(), null, serverIds,
+                        true, false));
+    }
+
+    /**
+     * Tests applyErrata() with onlyRelevant=true and an empty errata list.
+     * No exception must be thrown and no actions are produced.
+     *
+     * @throws Exception if something goes wrong
+     */
+    @Test
+    public void testApplyErrataOnlyRelevantEmptyErrata() throws Exception {
+        List<Long> serverIds = new ArrayList<>();
+        Server server1 = MinionServerFactoryTest.createTestMinionServer(user);
+        serverIds.add(server1.getId());
+
+        TaskomaticApi taskomaticMock = mock(TaskomaticApi.class);
+        ErrataManager.setTaskomaticApi(taskomaticMock);
+
+        List<Long> result =
+                ErrataManager.applyErrata(user, new ArrayList<>(), new Date(), null, serverIds,
+                        true, false);
+
+        assertEquals(0, result.size(), "No Actions have been produced");
+    }
+
+    /**
      * Tests applyErrata() with 2 identical yum systems and 2 errata applicable to both.
      * This should result in 4 Actions being created
      *
@@ -1616,6 +1762,9 @@ public class ErrataManagerTest extends JMockBaseTestCaseWithUser {
         ErrataManager.truncateErrata(src.getErratas(), tgt, user);
 
         assertEquals(src.getErratas(), tgt.getErratas());
+        // errata2 is left without channels, so it is deleted
+        TestUtils.flushAndClearSession();
+        assertNull(ErrataFactory.lookupById(errata2.getId()));
     }
 
     /**
@@ -1723,5 +1872,34 @@ public class ErrataManagerTest extends JMockBaseTestCaseWithUser {
                 .filter(overview -> overview.getId().equals(errata.getId()))
                 .findFirst()
                 .orElseThrow();
+    }
+
+    @Test
+    public void testAddChannelsToErrataReturnsErrataWithNewChannel() {
+        Channel channel = ChannelFactoryTest.createTestChannel(user);
+        Errata errata = ErrataFactoryTest.createTestErrata(user.getOrg().getId());
+        assertFalse(errata.getChannels().contains(channel));
+
+        Errata result = ErrataManager.addChannelsToErrata(errata, List.of(channel.getId()), user);
+
+        assertTrue(result.getChannels().contains(channel));
+    }
+
+    @Test
+    public void testRemoveErratumFromChannelKeepsItInRelatedChannels() throws Exception {
+        user.addToGroup(AccessGroupFactory.getChannelAdmin());
+        Channel base = ChannelTestUtils.createBaseChannel(user);
+        Channel child = ChannelTestUtils.createChildChannel(user, base);
+        Errata errata = ErrataFactoryTest.createTestErrata(user.getOrg().getId());
+        ChannelFactory.addErrataToChannel(Set.of(errata.getId()), base.getId());
+        ChannelFactory.addErrataToChannel(Set.of(errata.getId()), child.getId());
+
+        ErrataManager.removeErratumFromChannel(errata, child, user);
+
+        List<Long> errataChannelIds = HibernateFactory.getSession()
+                .createNativeQuery("SELECT channel_id FROM rhnChannelErrata WHERE errata_id = :eid", Long.class)
+                .setParameter("eid", errata.getId())
+                .getResultList();
+        assertEquals(List.of(base.getId()), errataChannelIds);
     }
 }

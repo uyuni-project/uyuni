@@ -232,7 +232,6 @@ class RepoSyncTest(unittest.TestCase):
         # pylint: disable-next=invalid-name
         CFG = Mock()
         CFG.MOUNT_POINT = "/tmp"
-        CFG.AUTO_GENERATE_BOOTSTRAP_REPO = 1
 
         rs.urls = [
             {
@@ -276,7 +275,6 @@ class RepoSyncTest(unittest.TestCase):
         # pylint: disable-next=invalid-name
         CFG = Mock()
         CFG.MOUNT_POINT = "/tmp"
-        CFG.AUTO_GENERATE_BOOTSTRAP_REPO = 1
 
         rs.urls = [
             {
@@ -303,11 +301,50 @@ class RepoSyncTest(unittest.TestCase):
             (("Label",), {}),
         )
 
+    def _sync_regenerating_bootstrap_repo(self, auto_generate):
+        rs = _init_reposync(self.reposync)
+        # pylint: disable-next=invalid-name
+        CFG = Mock()
+        CFG.MOUNT_POINT = "/tmp"
+        rs.urls = [
+            {
+                "source_url": ["http://none.host/bogus-url"],
+                "id": 42,
+                "metadata_signed": "N",
+                "repo_label": None,
+                "repo_type": "yum",
+            }
+        ]
+        _mock_rhnsql(self.reposync, [None, []])
+        rs = _mock_sync(self.reposync, rs)
+        rs.regenerate_bootstrap_repo = True
+        db_cfg = Mock(get_bool=Mock(return_value=auto_generate))
+        with patch("spacewalk.common.rhnConfig.CFG", CFG), patch(
+            "spacewalk.satellite_tools.reposync.DB_CFG", db_cfg
+        ):
+            rs.sync()
+        db_cfg.get_bool.assert_called_once_with("AUTO_GENERATE_BOOTSTRAP_REPO")
+        return self.reposync.subprocess.call
+
+    @patch("spacewalk.common.rhnConfig.initCFG", Mock())
+    def test_sync_regenerates_bootstrap_repo(self):
+        subprocess_call = self._sync_regenerating_bootstrap_repo(True)
+        subprocess_call.assert_any_call(
+            ["/usr/sbin/mgr-create-bootstrap-repo", "--auto"]
+        )
+
+    @patch("spacewalk.common.rhnConfig.initCFG", Mock())
+    def test_sync_does_not_regenerate_bootstrap_repo_when_disabled(self):
+        subprocess_call = self._sync_regenerating_bootstrap_repo(False)
+        self.assertNotIn(
+            call(["/usr/sbin/mgr-create-bootstrap-repo", "--auto"]),
+            subprocess_call.call_args_list,
+        )
+
     def _mock_cfg(self) -> Mock:
         # pylint: disable-next=invalid-name
         CFG = Mock()
         CFG.MOUNT_POINT = "/tmp"
-        CFG.AUTO_GENERATE_BOOTSTRAP_REPO = 1
         return CFG
 
     def _mock_repo_plugin(self, pkg_list) -> Mock:
@@ -392,6 +429,57 @@ class RepoSyncTest(unittest.TestCase):
         self.assertFalse(apply_async_mock.called)
 
     @patch("spacewalk.common.rhnConfig.initCFG", Mock())
+    @patch("spacewalk.satellite_tools.reposync.log")
+    def test_import_packages_raises_when_listing_packages_fails(self, log):
+        """
+        When the repository plugin fails to list packages
+        Then RepoSync.import_packages should raise instead of continuing
+        with an empty package list
+        """
+        rs = _init_reposync(self.reposync)
+        for exception in (
+            # handled by the "except repo.GeneralRepoException" branch
+            self.reposync.repo.GeneralRepoException("index unavailable"),
+            # handled by the generic "except Exception" branch
+            Exception("unexpected"),
+        ):
+            with self.subTest(exception=type(exception).__name__):
+                log.reset_mock()
+                plugin = self._mock_repo_plugin([])
+                plugin.list_packages.side_effect = exception
+
+                with self.assertRaises(type(exception)) as ctx:
+                    rs.import_packages(plugin, None, "unused-url-string", None)
+                self.assertIs(ctx.exception, exception)
+
+                logged_msgs = [c[0][1] for c in log.call_args_list]
+                self.assertFalse(any("Packages in repo" in msg for msg in logged_msgs))
+
+    @patch("spacewalk.common.rhnConfig.initCFG", Mock())
+    @patch("spacewalk.satellite_tools.reposync.send_error_mail", Mock())
+    def test_sync_strict_keeps_packages_when_import_packages_fails(self):
+        """
+        When importing packages fails in strict mode
+        Then RepoSync.sync should not unlink the channel packages
+        """
+        rs = self._create_mocked_reposync()
+        rs.strict = True
+        rs.import_packages = Mock(
+            side_effect=self.reposync.repo.GeneralRepoException("index unavailable")
+        )
+        rs.disassociate_package = Mock()
+        channel_packages = [{"id": 1, "checksum_type": "sha256", "checksum": "abc"}]
+
+        with patch("spacewalk.common.rhnConfig.CFG", self._mock_cfg()), patch.object(
+            self.reposync.rhnSQL, "fetchall_dict", Mock(return_value=channel_packages)
+        ):
+            # pylint: disable-next=unused-variable
+            etime, ret = rs.sync()
+
+        self.assertEqual(-1, ret)
+        self.assertFalse(rs.disassociate_package.called)
+
+    @patch("spacewalk.common.rhnConfig.initCFG", Mock())
     @patch("spacewalk.satellite_tools.reposync.log2")
     @patch("spacewalk.satellite_tools.reposync.cfg_component")
     @patch("spacewalk.satellite_tools.reposync.SQLBackend", Mock())
@@ -458,7 +546,6 @@ class RepoSyncTest(unittest.TestCase):
         # pylint: disable-next=invalid-name
         CFG = Mock()
         CFG.MOUNT_POINT = "/tmp"
-        CFG.AUTO_GENERATE_BOOTSTRAP_REPO = 1
 
         exception = self.reposync.ChannelTimeoutException("anony-error")
         rs.load_plugin = Mock(return_value=Mock(side_effect=exception))
@@ -476,7 +563,6 @@ class RepoSyncTest(unittest.TestCase):
         # pylint: disable-next=invalid-name
         CFG = Mock()
         CFG.MOUNT_POINT = "/tmp"
-        CFG.AUTO_GENERATE_BOOTSTRAP_REPO = 1
 
         rs.load_plugin = Mock(return_value=Mock(side_effect=TypeError))
         with patch("spacewalk.common.rhnConfig.CFG", CFG):
@@ -1098,7 +1184,6 @@ class SyncTest(unittest.TestCase):
         # pylint: disable-next=invalid-name
         CFG = Mock()
         CFG.MOUNT_POINT = "/tmp"
-        CFG.AUTO_GENERATE_BOOTSTRAP_REPO = 1
 
         with patch("spacewalk.common.rhnConfig.CFG", CFG):
             repo_sync.sync()
@@ -1308,7 +1393,6 @@ class RunScriptTest(unittest.TestCase):
     def test_config_parameter_channel_as_list(self):
         self.repo_sync.CFG = Mock()
         self.repo_sync.CFG.DEBUG = 3
-        self.repo_sync.CFG.AUTO_GENERATE_BOOTSTRAP_REPO = 1
         self.repo_sync.main()
         self.assertEqual(self.repo_sync.reposync.RepoSync.call_count, 2)
 
@@ -1326,7 +1410,6 @@ def test_channel_exceptions():
     # pylint: disable-next=invalid-name
     CFG = Mock()
     CFG.MOUNT_POINT = "/tmp"
-    CFG.AUTO_GENERATE_BOOTSTRAP_REPO = 1
 
     _mock_rhnsql(
         repoSync,

@@ -27,7 +27,9 @@ import com.suse.manager.api.SerializedApiResponse;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Serializer for VirtualHostManager class.
@@ -42,6 +44,31 @@ import java.util.Map;
  *  #struct_end()
  */
 public class VirtualHostManagerSerializer extends ApiResponseSerializer<VirtualHostManager> {
+
+    private static final String SECRET_CONFIG_MASK = "********";
+    private static final Set<String> SECRET_CONFIG_PARAMETERS = Set.of(
+            "secret_access_key",   // AmazonEC2
+            "secret_key",          // Azure
+            "password",            // Fallback if a module stores password in config
+            "passphrase",          // SSH / key-based modules
+            "token",               // STS / Kubernetes / bearer token modules
+            "private_key",         // Inline PEM/JSON key modules
+            "client_key",          // Legacy Kubernetes module (< 1.0.17)
+            "kubeconfig",          // Kubernetes internal server file path / embedded certs
+            // Common credential parameter names, kept as a precaution
+            "client_secret",       // OAuth2 client credentials
+            "api_key",             // API key authentication
+            "api_secret",          // API key/secret pairs
+            "api_token",           // API token authentication
+            "auth_token",          // Generic authentication token
+            "access_token",        // OAuth2 access token
+            "refresh_token",       // OAuth2 refresh token
+            "bearer_token",        // HTTP bearer authentication
+            "signing_key",         // Request signing key
+            "sas_token",           // Azure Shared Access Signature
+            "keystore_password",   // Java keystore
+            "truststore_password"  // Java truststore
+    );
 
     @Override
     public Class<VirtualHostManager> getSupportedClass() {
@@ -75,11 +102,18 @@ public class VirtualHostManagerSerializer extends ApiResponseSerializer<VirtualH
 
         // fill configs map
         if (manager.getConfigs() != null) {
-            manager.getConfigs().stream().forEach(
-                config -> result.put(config.getParameter(), config.getValue())
+            manager.getConfigs().forEach(
+                config -> result.put(
+                        config.getParameter(),
+                        isSecretConfig(config.getParameter()) ? SECRET_CONFIG_MASK : config.getValue()
+                )
             );
         }
 
         return result;
+    }
+
+    private static boolean isSecretConfig(String parameter) {
+        return SECRET_CONFIG_PARAMETERS.contains(parameter.toLowerCase(Locale.ROOT));
     }
 }

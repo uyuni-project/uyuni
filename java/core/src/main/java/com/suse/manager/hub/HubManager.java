@@ -39,6 +39,7 @@ import com.redhat.rhn.domain.server.ServerFQDN;
 import com.redhat.rhn.domain.server.ServerFactory;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.frontend.listview.PageControl;
+import com.redhat.rhn.manager.content.ContentSyncManager;
 import com.redhat.rhn.manager.entitlement.EntitlementManager;
 import com.redhat.rhn.manager.setup.MirrorCredentialsManager;
 import com.redhat.rhn.manager.system.SystemManager;
@@ -64,7 +65,6 @@ import com.suse.manager.model.hub.OrgInfoJson;
 import com.suse.manager.model.hub.ServerInfoJson;
 import com.suse.manager.model.hub.TokenType;
 import com.suse.manager.model.hub.UpdatableServerData;
-import com.suse.manager.webui.controllers.ProductsController;
 import com.suse.manager.webui.controllers.admin.beans.ChannelOrg;
 import com.suse.manager.webui.controllers.admin.beans.ChannelOrgGroup;
 import com.suse.manager.webui.controllers.admin.beans.ChannelSyncDetail;
@@ -90,6 +90,7 @@ import java.security.cert.CertificateException;
 import java.text.MessageFormat;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -242,6 +243,33 @@ public class HubManager {
         ensureSatAdmin(user);
 
         return lookupServerByIdAndRole(id, role);
+    }
+
+    /**
+     * Check if this server is configured as peripheral server and reads data from a Hub
+     * @param user the user
+     * @return true if this is an ISS peripheral, false otherwise
+     */
+    public boolean isISSPeripheral(User user) {
+        ensureSatAdmin(user);
+
+        return hubFactory.isISSPeripheral();
+    }
+
+    /**
+     * Schedules mgr-sync refresh on this peripheral server
+     * @param user the user
+     * @param earliest earliest time the task will be executed
+     * @param withReposync if true reposync will be run after mgr-sync refresh
+     * @throws TaskomaticApiException when it's not possible to schedule the refresh
+     * @throws IllegalStateException when this server is not an ISS peripheral
+     */
+    public void scheduleUpdateTask(User user, Date earliest, boolean withReposync) throws TaskomaticApiException {
+        if (!isISSPeripheral(user)) {
+            throw new IllegalStateException("only available on peripheral servers");
+        }
+
+        taskomaticApi.scheduleProductRefresh(earliest, withReposync);
     }
 
     /**
@@ -1676,7 +1704,7 @@ public class HubManager {
      */
     public boolean synchronizeChannelFamilies(IssAccessToken accessToken) {
         ensureValidToken(accessToken);
-        return ProductsController.doSynchronizeChannelFamilies();
+        return new ContentSyncManager().doSynchronizeChannelFamilies();
     }
 
     /**
@@ -1687,7 +1715,7 @@ public class HubManager {
      */
     public boolean synchronizeProducts(IssAccessToken accessToken) {
         ensureValidToken(accessToken);
-        return ProductsController.doSynchronizeProducts();
+        return new ContentSyncManager().doSynchronizeProducts();
     }
 
     /**
@@ -1698,7 +1726,7 @@ public class HubManager {
      */
     public boolean synchronizeRepositories(IssAccessToken accessToken) {
         ensureValidToken(accessToken);
-        return ProductsController.doSynchronizeRepositories();
+        return new ContentSyncManager().doSynchronizeRepositories();
     }
 
     /**
@@ -1709,7 +1737,7 @@ public class HubManager {
      */
     public boolean synchronizeSubscriptions(IssAccessToken accessToken) {
         ensureValidToken(accessToken);
-        return ProductsController.doSynchronizeSubscriptions();
+        return new ContentSyncManager().doSynchronizeSubscriptions();
     }
 
     /**

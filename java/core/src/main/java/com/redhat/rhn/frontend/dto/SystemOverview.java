@@ -973,15 +973,14 @@ public class SystemOverview extends BaseTupleDto implements Serializable {
      * @return true if the system is running an autoinstallation.
      */
     public boolean isKickstarting() {
-        return kickstarting;
+        return Boolean.TRUE.equals(kickstarting);
     }
 
     /**
      * @return Returns <code>true</code> if the last checkin dates too much.
      */
     public boolean checkinOverdue() {
-        RhnConfigurationFactory factory = RhnConfigurationFactory.getSingleton();
-        Long threshold = factory.getLong(RhnConfiguration.KEYS.SYSTEM_CHECKIN_THRESHOLD);
+        Long threshold = RhnConfigurationFactory.getLong(RhnConfiguration.KEYS.SYSTEM_CHECKIN_THRESHOLD);
 
         return getLastCheckinDaysAgo() != null &&
                 getLastCheckinDaysAgo().compareTo(threshold) > 0;

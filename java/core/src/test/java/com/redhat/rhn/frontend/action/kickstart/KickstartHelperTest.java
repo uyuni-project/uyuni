@@ -36,6 +36,7 @@ import com.redhat.rhn.domain.role.RoleFactory;
 import com.redhat.rhn.domain.user.UserFactory;
 import com.redhat.rhn.frontend.servlets.RhnHttpServletRequest;
 import com.redhat.rhn.frontend.struts.RequestContext;
+import com.redhat.rhn.manager.kickstart.KickstartScheduleCommand;
 import com.redhat.rhn.manager.rhnpackage.PackageManagerTest;
 import com.redhat.rhn.testing.ChannelTestUtils;
 import com.redhat.rhn.testing.KickstartBaseTest;
@@ -179,7 +180,7 @@ public class KickstartHelperTest extends KickstartBaseTest {
                 ",1006678487::1152567362.02:21600.0:t15lgsaTRKpX6AxkUFQ11A==:f" +
                 "js-0-12.rhndev.redhat.com";
 
-        mockRequest.setHeader(KickstartHelper.XRHNPROXYAUTH, proxyheader);
+        mockRequest.setHeader(KickstartScheduleCommand.XRHNPROXYAUTH, proxyheader);
         helper = new KickstartHelper(request);
         assertEquals("fjs-0-08.rhndev.redhat.com", helper.getKickstartHost());
 

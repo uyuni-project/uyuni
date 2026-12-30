@@ -25,7 +25,7 @@ jobs:
 
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-    - uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 #v1.346.0
+    - uses: ruby/setup-ruby@c04864c8440636611d91260c6d4f607989d5d39e #v1.351.0
       with:
         ruby-version: '4.0'
 
@@ -36,3 +36,8 @@ jobs:
         bundle install
         bundle exec rubocop --version
         bundle exec rubocop features Rakefile ext-tools
+
+    - name: Run the ext-tools unit tests
+      run: |
+        cd testsuite
+        bundle exec ruby ext-tools/test_collect_and_tag_flaky_tests.rb

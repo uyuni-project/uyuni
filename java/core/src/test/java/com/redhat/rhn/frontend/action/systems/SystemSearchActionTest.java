@@ -26,7 +26,6 @@ import com.redhat.rhn.domain.server.ServerConstants;
 import com.redhat.rhn.domain.server.ServerFactoryTest;
 import com.redhat.rhn.frontend.action.BaseSearchAction;
 import com.redhat.rhn.frontend.struts.RequestContext;
-import com.redhat.rhn.frontend.struts.RhnAction;
 import com.redhat.rhn.frontend.struts.RhnHelper;
 import com.redhat.rhn.testing.RhnMockStrutsTestCase;
 
@@ -67,7 +66,7 @@ public class SystemSearchActionTest extends RhnMockStrutsTestCase {
         */
         s = ServerFactoryTest.createTestServer(user, true,
                 ServerConstants.getServerGroupTypeEnterpriseEntitled());
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addRequestParameter(BaseSearchAction.SEARCH_STR, "redhat");
         addRequestParameter(BaseSearchAction.WHERE_TO_SEARCH, "all");
         addRequestParameter(BaseSearchAction.VIEW_MODE,
@@ -94,7 +93,7 @@ public class SystemSearchActionTest extends RhnMockStrutsTestCase {
          *
          * Will be marking this test to be skipped till a suitable test is implemented
          */
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addRequestParameter(BaseSearchAction.SEARCH_STR, s.getName());
         addRequestParameter(BaseSearchAction.WHERE_TO_SEARCH, "all");
         addRequestParameter(BaseSearchAction.VIEW_MODE,
@@ -112,7 +111,7 @@ public class SystemSearchActionTest extends RhnMockStrutsTestCase {
      */
     @Test
     public void testQueryWithBadParameter() {
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addRequestParameter(BaseSearchAction.SEARCH_STR, s.getName());
         addRequestParameter(BaseSearchAction.WHERE_TO_SEARCH, "all");
         addRequestParameter(BaseSearchAction.VIEW_MODE,
@@ -130,7 +129,7 @@ public class SystemSearchActionTest extends RhnMockStrutsTestCase {
 
     @Test
     public void testAlphaSubmitForNumericField() {
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addRequestParameter(BaseSearchAction.SEARCH_STR, "abc");
         addRequestParameter(BaseSearchAction.WHERE_TO_SEARCH, "all");
         addRequestParameter(BaseSearchAction.VIEW_MODE,
@@ -142,7 +141,7 @@ public class SystemSearchActionTest extends RhnMockStrutsTestCase {
 
     @Test
     public void testSmallAlphaSubmitForNumericField() {
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addRequestParameter(BaseSearchAction.SEARCH_STR, "a");
         addRequestParameter(BaseSearchAction.WHERE_TO_SEARCH, "all");
         addRequestParameter(BaseSearchAction.VIEW_MODE,

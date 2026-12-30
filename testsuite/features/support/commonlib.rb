@@ -20,7 +20,7 @@ require_relative 'api_test'
 # that was already logged into reuses the same browser session (cookies, login
 # state) for free.
 def switch_to_server(host)
-  effective_host = host.nil? || host == 'server' ? 'server' : host
+  effective_host = host.nil? || host == 'hub' ? 'server' : host
   Capybara.session_name = effective_host == 'server' ? :default : effective_host
   Capybara.app_host = "https://#{get_target(effective_host).full_hostname}"
   $current_ui_host = effective_host
@@ -726,6 +726,17 @@ end
 # @return [String] The result from the SQL query.
 def reportdb_server_query(query)
   "echo \"#{query}\" | spacewalk-sql --reportdb --select-mode -"
+end
+
+# Sets the value of a server setting which is stored in the rhnConfiguration table.
+# The settings moved there from rhn.conf are read from the database, so the file is not used.
+#
+# @param node [RemoteNode] The server to change the setting on.
+# @param key [String] The key of the setting, for example 'SYNC_SOURCE_PACKAGES'.
+# @param value [String, nil] The new value. nil removes the value, so the default value is used.
+def set_db_config_value(node, key, value)
+  sql_value = value.nil? ? 'NULL' : "'#{value}'"
+  node.run("echo \"UPDATE rhnConfiguration SET value = #{sql_value} WHERE key = '#{key}';\" | spacewalk-sql -")
 end
 
 # Returns the CPE of a system and the number of OVAL vulnerability rows whose platform CPE matches it.
@@ -1492,6 +1503,28 @@ def pillar_get(key, minion)
   get_target('server').run("#{cmd} #{system_name} pillar.get #{key}")
 end
 
+# Log what the health check and the disk usage say about the uyuni server containers, to understand why the
+# server did not stop. Best effort: a failing command only logs its own error, it never hides the original timeout.
+#
+# @param node [RemoteNode] The server node, the commands run on its host.
+def report_uyuni_server_health(node)
+  {
+    'health state' => "podman inspect -f '{{json .State.Health}}' uyuni-server",
+    'health check run' => 'podman healthcheck run uyuni-server 2>&1; echo "return code: $?"',
+    'state of spacewalk.target in uyuni-server' => 'podman exec uyuni-server systemctl status spacewalk.target --no-pager 2>&1',
+    'failed dependencies of spacewalk.target in uyuni-server' =>
+      'podman exec uyuni-server systemctl list-dependencies spacewalk.target --failed --no-pager 2>&1',
+    'disk usage of the host' => 'df -h / 2>&1',
+    'disk usage of the paths monitored in uyuni-server' => 'podman exec uyuni-server df -h /var/spacewalk /var/cache /srv 2>&1',
+    'disk usage of the database in uyuni-db' => 'podman exec uyuni-db df -h /var/lib/pgsql/data 2>&1'
+  }.each do |title, cmd|
+    out, err, code = node.run(cmd, runs_in_container: false, separated_results: true, check_errors: false, timeout: 30)
+    log "uyuni server diagnostics, #{title} (code #{code}): #{out.strip} #{err.strip}".strip
+  rescue StandardError, ScriptError => e
+    log "uyuni server diagnostics, #{title} failed: #{e.class}: #{e.message}"
+  end
+end
+
 # Get a Salt pillar value from the master via Salt runner
 #
 # @param key [String] The key of the pillar to retrieve.
@@ -1525,6 +1558,36 @@ def wait_action_complete(actionid, timeout: DEFAULT_TIMEOUT, mgr_server: 'server
     end
   rescue Timeout::Error
     raise "Action #{actionid} did not complete in #{timeout}s: #{with_diagnostic_deadline('state unavailable') { action_pending_state(actionid, api) }}"
+  end
+end
+
+# Refresh the zypper repositories of a node until it succeeds, like run_until_ok, but give up early
+# when it keeps failing with exactly the same output (e.g. a repository whose metadata cannot be found):
+# retrying cannot fix that, and waiting for the whole timeout only delays the rest of the run.
+# A failure that may clear by itself (no exit status from SSH, or the zypp lock held by another process)
+# does not count: it keeps the normal retry window.
+#
+# @param node [RemoteNode] The node to refresh
+# @param stuck_after [Integer] Seconds of identical failures after which to give up (default: 180, as the server
+#   may still be generating the metadata after a channel change)
+# @return [Array<String, Integer>] The result and exit code of the successful refresh
+def refresh_zypper_metadata(node, stuck_after: 180)
+  last_output = nil
+  first_seen = nil
+  repeat_until_timeout(report_result: true, message: "zypper refresh on #{node.full_hostname}") do
+    output, code = node.run('zypper --non-interactive refresh -s', check_errors: false)
+    return [output, code] if code.zero?
+
+    if code == -1 || ZYPP_LOCK_FAILURE_MARKERS.any? { |marker| output.to_s.include?(marker) }
+      last_output = nil
+    elsif output.to_s.strip == last_output
+      raise "zypper refresh on #{node.full_hostname} keeps failing with the same output for #{stuck_after}s: #{last_output}" if Process.clock_gettime(Process::CLOCK_MONOTONIC) - first_seen >= stuck_after
+    else
+      last_output = output.to_s.strip
+      first_seen = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    end
+    sleep 2
+    output
   end
 end
 

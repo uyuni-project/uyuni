@@ -96,7 +96,9 @@ public class CVEAuditManagerOVAL {
                 results.stream().collect(Collectors.groupingBy(CVEAuditManager.CVEPatchStatus::getSystemId));
 
         Set<Server> clients = user.getServers();
-        boolean ovalEnabled = ConfigDefaults.get().isOvalEnabledForCveAudit();
+        boolean ovalEnabled = ConfigDefaults.get().isOvalEnabledForCveAudit() &&
+                OVALCachingFactory.canAuditCVE(cveIdentifier);
+
         Set<String> ovalPlatformCpes = ovalEnabled ?
                 OVALCachingFactory.getOVALPlatformCpes() :
                 Collections.emptySet();

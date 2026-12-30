@@ -97,8 +97,8 @@ public class ServerSettingsControllerTest extends BaseControllerTestCase {
                 parse(controller.updateSettings(getPostRequestWithCsrfAndBody(URL, body), response, satAdmin));
 
         assertTrue(isSuccess(result));
-        assertEquals(600, factory.getInteger(RhnConfiguration.KEYS.REPOSYNC_TIMEOUT));
-        assertTrue(factory.getBoolean(RhnConfiguration.KEYS.SYNC_SOURCE_PACKAGES));
+        assertEquals(600, RhnConfigurationFactory.getInteger(RhnConfiguration.KEYS.REPOSYNC_TIMEOUT));
+        assertTrue(RhnConfigurationFactory.getBoolean(RhnConfiguration.KEYS.SYNC_SOURCE_PACKAGES));
         JsonObject entry = getEntry(result, RhnConfiguration.KEYS.REPOSYNC_TIMEOUT).orElseThrow();
         assertEquals("600", entry.get("value").getAsString());
         assertTrue(entry.get("modified").getAsBoolean());

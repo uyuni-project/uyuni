@@ -19,7 +19,7 @@ Feature: Hub peripheral host managed as a hub minion
   # It is tested here as an observation scenario, not a failure.
 
   Scenario: Log in as admin user for peripheral-as-minion tests
-    Given I am authorized for the "Admin" section
+    Given I am authorized for the "Admin" section on hub
 
   Scenario: Pre-requisite: peripheral1 is neither a system nor a peripheral on the hub
     When I delete "peripheral1" system using the api
@@ -30,7 +30,7 @@ Feature: Hub peripheral host managed as a hub minion
 
   @susemanager
   Scenario: Create activation key on the hub for the peripheral1 server
-    When I create an activation key "hub-server-key" on "server" with channel "sl-micro-6.2-pool-x86_64" and child channels "multi-linux-managertools-sle-16-x86_64-6.2, suse-multi-linux-manager-server-5.2-x86_64"
+    When I create an activation key "hub-server-key" on server with channel "sl-micro-6.2-pool-x86_64" and child channels "multi-linux-managertools-sle-16-x86_64-6.2, suse-multi-linux-manager-server-5.2-x86_64"
     And I follow the left menu "Systems > Activation Keys"
     Then I should see a "1-hub-server-key" text
 

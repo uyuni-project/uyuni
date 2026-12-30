@@ -77,9 +77,8 @@ public class SystemTimeMessageTag extends TagSupport {
         //expected check in is two hours after last check in, regardless of threshold
         long checkInAgo = now.getTime() - lastCheckIn.getTime();
         Long days = (((checkInAgo / 1000) / 60) / 60) / 24;
-        RhnConfigurationFactory factory = RhnConfigurationFactory.getSingleton();
         boolean awol = days.intValue() >
-                factory.getInteger(RhnConfiguration.KEYS.SYSTEM_CHECKIN_THRESHOLD);
+                RhnConfigurationFactory.getInteger(RhnConfiguration.KEYS.SYSTEM_CHECKIN_THRESHOLD);
 
         retval.append("<table border=\"0\" cellspacing=\"0\" cellpadding=\"6\">");
 

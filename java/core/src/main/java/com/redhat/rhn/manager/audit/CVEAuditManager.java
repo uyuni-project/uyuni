@@ -62,10 +62,6 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Root;
-
 /**
  * CVESearchManager.
  *
@@ -168,18 +164,10 @@ public class CVEAuditManager {
      * @return list of channel product IDs
      */
     public static List<Long> findChannelProducts(List<Long> channelIDs) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<Long> query = builder.createQuery(Long.class);
-
-        Root<Channel> root = query.from(Channel.class);
-        query.select(root.get("product").get("id"))
-             .distinct(true)
-             .where(
-                 builder.and(
-                     root.get("id").in(channelIDs)
-                 )
-             );
-        return getSession().createQuery(query).list();
+        return getSession()
+                .createQuery("SELECT DISTINCT c.product.id FROM Channel c WHERE c.id IN (:channelIds)", Long.class)
+                .setParameterList("channelIds", channelIDs)
+                .list();
     }
 
     /**

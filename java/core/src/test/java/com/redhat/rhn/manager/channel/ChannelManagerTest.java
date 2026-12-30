@@ -25,6 +25,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 import com.redhat.rhn.common.conf.ConfigDefaults;
 import com.redhat.rhn.common.db.datasource.DataResult;
+import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.common.validator.ValidatorException;
 import com.redhat.rhn.domain.access.AccessGroupFactory;
 import com.redhat.rhn.domain.action.Action;
@@ -960,7 +961,8 @@ public class ChannelManagerTest extends BaseTestCaseWithUser {
         Errata e = ErrataFactoryTest.createTestErrata(user.getOrg().getId());
         errataList.add(e);
         ErrataFactory.addToChannel(errataList, c, user, false);
-        assertTrue(e.getChannels().contains(c));
+        // addToChannel writes rhnChannelErrata by native query, so the in-memory errata does not know the channel
+        assertTrue(HibernateFactory.reload(e).getChannels().contains(c));
 
         ChannelManager.removeErrata(c, Set.of(e.getId()), user);
         TestUtils.flushAndClearSession();

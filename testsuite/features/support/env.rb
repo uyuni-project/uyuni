@@ -103,9 +103,6 @@ $is_containerized_server = %w[k3s podman rke2].include? ENV.fetch('CONTAINER_RUN
 # Reference environment job (a plain, long-lived deployment, not a test run)
 $is_reference = ENV.fetch('REFERENCE_ENV', '') == 'true'
 $is_rke2 = ENV.fetch('CONTAINER_RUNTIME', '').include? 'rke2'
-$is_transactional_server = host_transactional?('server')
-$is_using_build_image = ENV.fetch('IS_USING_BUILD_IMAGE', false)
-$is_using_scc_repositories = (ENV.fetch('IS_USING_SCC_REPOSITORIES', 'False') != 'False')
 $beta_enabled = (ENV.fetch('BETA_ENABLED', 'False') == 'True')
 $api_protocol = ENV.fetch('API_PROTOCOL', nil) if ENV['API_PROTOCOL'] # force the API protocol to be used. You can use 'http' or 'xmlrpc'
 
@@ -152,7 +149,7 @@ def capybara_register_driver
 end
 
 # register the Playwright driver
-$capybara_driver = capybara_register_driver
+capybara_register_driver
 Capybara.default_driver = :playwright
 
 # When the watchdog kills the Playwright Node process, the gem's own teardown calls browser.close
@@ -527,12 +524,12 @@ end
 # Create a user for each feature
 Before('not @no_user_creation') do |scenario|
   feature_path = scenario.location.file
-  $feature_filename = feature_path.split(%r{(\.feature|/)})[-2]
+  feature_filename = feature_path.split(%r{(\.feature|/)})[-2]
   next if get_context('user_created') == true
 
   # Create own user based on feature filename. Exclude core, reposync, finishing and build_validation features.
   unless feature_path.match?(/core|reposync|finishing|build_validation/)
-    step %(I create a user with name "#{$feature_filename}" and password "linux")
+    step %(I create a user with name "#{feature_filename}" and password "linux")
     add_context('user_created', true)
   end
 end

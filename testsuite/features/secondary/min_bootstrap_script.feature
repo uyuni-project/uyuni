@@ -4,13 +4,13 @@
 # This feature can cause failures in the following features:
 # - features/secondary/minssh_tunnel.feature
 # If the minion fails to bootstrap
+#
+# Workaround: @skip_if_rke2 because the bootstrap step runs expect on the host (missing on SL Micro)
+# and spawns mgrctl exec, which does not apply to the RKE2 server pod.
+# https://github.com/SUSE/spacewalk/issues/33192 Remove the tag once the feature supports RKE2.
 
-# TODO: This feature is not working within a proxy containerized environment
-#       due to the fact that the mgr-bootstrap command is not available in the proxy
-#       container. Reported Bug: https://bugzilla.suse.com/show_bug.cgi?id=1220864
-
-@skip_if_containerized_server
 @skip_if_github_validation
+@skip_if_rke2
 @sle_minion
 @scope_onboarding
 Feature: Register a Salt minion with a bootstrap script
@@ -28,7 +28,7 @@ Feature: Register a Salt minion with a bootstrap script
     Then "sle_minion" should not be registered
 
   Scenario: Bootstrap the minion using the script
-    When I bootstrap "sle_minion" using bootstrap script with activation key "1-SUSE-KEY-x86_64" from the proxy
+    When I bootstrap "sle_minion" using bootstrap script with activation key "1-SUSE-KEY-x86_64" from the server
     And I wait at most 10 seconds until Salt master sees "sle_minion" as "unaccepted"
     And I accept "sle_minion" key in the Salt master
     Then I should see "sle_minion" via spacecmd

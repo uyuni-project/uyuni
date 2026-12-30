@@ -102,6 +102,14 @@ public class RegularMinionBootstrapper extends AbstractMinionBootstrapper {
         String minionId = input.getHost();
         MinionPendingRegistrationService.addMinion(user, minionId, defaultContactMethod);
 
+        // Remove stale keys from previous registrations to ensure a new key pair is generated
+        // for the reactivated minion.
+        if (input.getReactivationKey().isPresent() &&
+                saltApi.keyExists(minionId, KeyStatus.ACCEPTED, KeyStatus.DENIED, KeyStatus.REJECTED)) {
+            LOG.info("Reactivating {}, deleting the salt key that already exists for it", minionId);
+            saltApi.deleteKey(minionId);
+        }
+
         // If a key is pending for this minion, temporarily reject it
         boolean weRejectedIt = false;
         if (saltApi.keyExists(minionId, KeyStatus.UNACCEPTED)) {

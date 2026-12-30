@@ -54,8 +54,7 @@ public class CheckinCandidatesResolver {
      */
     public CheckinCandidatesResolver(String findCheckinCandidatesQueryIn) {
         this.findCheckinCandidatesQuery = findCheckinCandidatesQueryIn;
-        RhnConfigurationFactory factory = RhnConfigurationFactory.getSingleton();
-        this.thresholdMax = factory.getLong(RhnConfiguration.KEYS.SYSTEM_CHECKIN_THRESHOLD) *
+        this.thresholdMax = RhnConfigurationFactory.getLong(RhnConfiguration.KEYS.SYSTEM_CHECKIN_THRESHOLD) *
                 86400;
         this.thresholdMin = (int) (this.thresholdMax / 2);
         this.mean = this.thresholdMax;

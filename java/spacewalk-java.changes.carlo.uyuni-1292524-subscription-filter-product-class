@@ -1,0 +1,2 @@
+- Filter product classes not supported by MLM
+  in json products and subscriptions (bsc#1292524)

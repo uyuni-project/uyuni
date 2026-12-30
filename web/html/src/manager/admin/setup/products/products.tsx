@@ -9,6 +9,7 @@ import { type ReactNode, Component, Fragment, useEffect, useState } from "react"
 import _partition from "lodash/partition";
 
 import SpaRenderer from "core/spa/spa-renderer";
+import { docsLocale, isUyuni } from "core/user-preferences";
 
 import { AsyncButton, Button } from "components/buttons";
 import { CustomDiv } from "components/custom-objects";
@@ -102,7 +103,7 @@ class ProductsPageWrapperState {
  * Generate the page wrapper, tabs, scc-popup,
  * and everything around the product list except the list
  */
-class ProductsPageWrapper extends Component<ProductsPageWrapperProps, ProductsPageWrapperState> {
+export class ProductsPageWrapper extends Component<ProductsPageWrapperProps, ProductsPageWrapperState> {
   state = new ProductsPageWrapperState();
   private metadataRequest?: Cancelable;
   private productsRequest?: Cancelable;
@@ -452,6 +453,20 @@ class ProductsPageWrapper extends Component<ProductsPageWrapperProps, ProductsPa
                 "If you believe there are products missing, make sure you have added the correct Organization credentials in the previous wizard step."
               )}
             </p>
+            {isUyuni && (
+              <>
+                <h4>{t("How do I set up community channels?")}</h4>
+                <p>
+                  {t("Select your distribution in the <link>client registration guide</link>.", {
+                    link: (text) => (
+                      <a key="link" href={`/docs/${docsLocale}/client-configuration/registration-overview.html`}>
+                        {text}
+                      </a>
+                    ),
+                  })}
+                </p>
+              </>
+            )}
           </div>
         </div>
       );

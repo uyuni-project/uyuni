@@ -47,13 +47,9 @@ When(/^I store "([^"]*)" into file "([^"]*)" on "([^"]*)"$/) do |content, filena
   node.run("echo \"#{content}\" > #{filename}", timeout: 600)
 end
 
-When(/^I bootstrap "([^"]*)" using bootstrap script with activation key "([^"]*)" from the (server|proxy)$/) do |host, key, target_type|
-  # Use server if proxy is not defined as proxy is not mandatory
-  target = get_target('proxy')
-  if target_type.include?('server') || get_target('proxy').nil?
-    log 'WARN: Bootstrapping to server, because proxy is not defined.' unless target_type.include? 'server'
-    target = get_target('server')
-  end
+When(/^I bootstrap "([^"]*)" using bootstrap script with activation key "([^"]*)" from the server$/) do |host, key|
+  # The bootstrap script can only be generated on the server, not on the proxy
+  target = get_target('server')
 
   # Prepare bootstrap script for different types of clients
   force_bundle = $use_salt_bundle ? '--force-bundle' : ''

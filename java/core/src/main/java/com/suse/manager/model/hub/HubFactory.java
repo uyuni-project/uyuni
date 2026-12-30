@@ -482,10 +482,10 @@ public class HubFactory extends HibernateFactory {
         criteria.select(builder.count(root));
 
         if (pc.hasFilter()) {
-            criteria.where(builder.like(root.get(pc.getFilterColumn()), "%" + pc.getFilterData() + "%"));
+            criteria.where(builder.like(root.get(pc.getFilterColumn()), builder.parameter(String.class, "filter")));
         }
 
-        return session.createQuery(criteria);
+        return bindFilter(session.createQuery(criteria), pc);
     }
 
     private static <E> Query<E> buildListQueryFromPageControl(Class<E> entityClass, PageControl pc) {
@@ -499,14 +499,23 @@ public class HubFactory extends HibernateFactory {
         criteria.select(root);
 
         if (pc.hasFilter()) {
-            criteria.where(builder.like(root.get(pc.getFilterColumn()), "%" + pc.getFilterData() + "%"));
+            criteria.where(builder.like(root.get(pc.getFilterColumn()), builder.parameter(String.class, "filter")));
         }
 
         Path<Object> sortColumn = root.get(pc.getSortColumn());
         criteria.orderBy(pc.isSortDescending() ? builder.desc(sortColumn) : builder.asc(sortColumn));
 
-        return session.createQuery(criteria)
+        return bindFilter(session.createQuery(criteria), pc)
             .setFirstResult(pc.getStart() - 1)
             .setMaxResults(pc.getPageSize());
+    }
+
+    // The filter text is bound as a parameter: as a literal value every distinct filter would create its own
+    // entry in the query plan cache.
+    private static <T> Query<T> bindFilter(Query<T> query, PageControl pc) {
+        if (pc.hasFilter()) {
+            query.setParameter("filter", "%" + pc.getFilterData() + "%");
+        }
+        return query;
     }
 }

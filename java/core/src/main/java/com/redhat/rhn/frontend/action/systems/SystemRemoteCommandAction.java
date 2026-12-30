@@ -339,7 +339,7 @@ public class SystemRemoteCommandAction extends RhnAction {
                               server.isTransactionalUpdate());
 
         // Process submit
-        if (form.get(RhnAction.SUBMITTED) != null) {
+        if (form.get(RequestContext.SUBMITTED) != null) {
             if (this.validate(form, errorMessages)) {
                 try {
                     Set<Action> actions = this.scheduleScript(form, user, server);

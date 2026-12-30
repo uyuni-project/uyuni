@@ -308,8 +308,9 @@ public class ActionChainHandler extends BaseHandler {
      * @param sids a list of Server IDs
      * @param errataIds a list of erratas IDs
      * @param chainLabel Label of the action chain
-     * @param onlyRelevant If true, InvalidErrataException
-     * is thrown if an errata does not apply to a system.
+     * @param onlyRelevant If true and any of the given errata applies to none of the given systems,
+     *        an InvalidErrataException is thrown and nothing is scheduled.
+     *        Each system gets only the errata relevant to it.
      * @return action id if successful, exception otherwise
      *
      * @apidoc.doc Adds Errata update to an Action Chain.
@@ -317,8 +318,9 @@ public class ActionChainHandler extends BaseHandler {
      * @apidoc.param #array_single_desc("int", "sids", "System IDs")
      * @apidoc.param #array_single_desc("int", "errataIds", "Errata ID")
      * @apidoc.param #param_desc("string", "chainLabel", "Label of the chain")
-     * @apidoc.param #param_desc("boolean", "onlyRelevant", "If true, InvalidErrataException
-     * is thrown if an errata does not apply to a system.")
+     * @apidoc.param #param_desc("boolean", "onlyRelevant",
+     *          "If true and any of the given errata applies to none of the given systems, the call fails
+     *          without scheduling anything. Each system gets only the errata relevant to it.")
      * @apidoc.returntype #param_desc("int", "actionId", "The action ID of the scheduled action")
      */
     public Integer addErrataUpdate(User loggedInUser,

@@ -1,0 +1,101 @@
+[
+  {
+    "id":1234123,
+    "regcode":"MY_REGCODE_123",
+    "name":"Test subscription for SUSE Rancher unknown",
+    "type":"internal",
+    "status":"ACTIVE",
+    "starts_at":"2026-12-11T12:17:18.891Z",
+    "expires_at":"2037-12-11T12:17:18.891Z",
+    "system_limit":100,
+    "systems_count":0,
+    "virtual_count":null,
+    "product_classes":[
+      "RANCHER-X86-ALPHA",
+      "RANCHER-X86"
+    ],
+    "product_ids":[
+      2247
+    ],
+    "skus":[
+
+    ],
+    "systems":[
+
+    ]
+  },
+  {
+    "id":1234456,
+    "regcode":"MY_REGCODE_456",
+    "name":"Test subscription for SUSE Observability unknown",
+    "type":"internal",
+    "status":"ACTIVE",
+    "starts_at":"2026-12-11T12:18:37.713Z",
+    "expires_at":"2037-12-11T12:18:37.713Z",
+    "system_limit":100,
+    "systems_count":0,
+    "virtual_count":null,
+    "product_classes":[
+      "OBSERVABILITY"
+    ],
+    "product_ids":[
+      3430
+    ],
+    "skus":[
+
+    ],
+    "systems":[
+
+    ]
+  },
+  {
+    "id":1234789,
+    "regcode":"MY_REGCODE_789",
+    "name":"Test subscription for SUSE Rancher Prime: K3s x86_64",
+    "type":"internal",
+    "status":"ACTIVE",
+    "starts_at":"2026-12-11T12:20:50.532Z",
+    "expires_at":"2037-12-11T12:20:50.532Z",
+    "system_limit":100,
+    "systems_count":0,
+    "virtual_count":null,
+    "product_classes":[
+      "K3S-X86"
+    ],
+    "product_ids":[
+      3349
+    ],
+    "skus":[
+
+    ],
+    "systems":[
+
+    ]
+  },
+  {
+    "id":1234000,
+    "regcode":"MY_REGCODE_000",
+    "name":"Test subscription: mixed SleMicro 5.4 and SUSE Rancher Prime: K3s x86_64",
+    "type":"internal",
+    "status":"ACTIVE",
+    "starts_at":"2026-12-11T12:20:50.532Z",
+    "expires_at":"2037-12-11T12:20:50.532Z",
+    "system_limit":100,
+    "systems_count":0,
+    "virtual_count":null,
+    "product_classes":[
+      "K3S-X86",
+      "MICROOS-X86"
+    ],
+    "product_ids":[
+      3349,
+      2574
+    ],
+    "skus":[
+
+    ],
+    "systems":[
+
+    ]
+  }
+]

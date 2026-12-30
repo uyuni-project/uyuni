@@ -64,14 +64,14 @@ def fetch_github_issues(organization, project_number, column, headers, ci_label)
 
     if response.code == '200'
       parsed_response = JSON.parse(response.body)
-      if parsed_response['data']
-        items = parsed_response['data']['organization']['projectV2']['items']
+      items = parsed_response.dig('data', 'organization', 'projectV2', 'items')
+      if items
         nodes = items['nodes']
         nodes.each do |item|
           status_field = item['fieldValueByName']
           next if status_field.nil? || status_field['name'] != column
 
-          if status_field && status_field['item'] && status_field['item']['content']
+          if status_field['item'] && status_field['item']['content']
             issue_title = status_field['item']['content']['title']
             issue_url = status_field['item']['content']['url']
             next if issue_title.to_s.empty? || issue_url.to_s.empty?
@@ -92,7 +92,9 @@ def fetch_github_issues(organization, project_number, column, headers, ci_label)
 
         after = page_info['endCursor']
       else
-        puts 'No data found in the GraphQL response.'
+        # A 200 without data (rate limit, missing scope) would repeat forever with the same cursor
+        warn "WARNING: No data found in the GraphQL response: #{parsed_response['errors']}"
+        break
       end
     else
       puts "HTTP Request failed with status code: #{response.code}"
@@ -124,9 +126,9 @@ def tag_cucumber_feature_files(directory_path, gh_cards, tag, regex_on_gh_card_t
 
       temp_file_path = 'temp_file'
       previous_line = ''
-      lines = File.readlines(cucumber_file_path)
+      lines = File.readlines(cucumber_file_path, encoding: 'UTF-8')
       skip_next_line = false
-      File.open(temp_file_path, 'w') do |temp_file|
+      File.open(temp_file_path, 'w', encoding: 'UTF-8') do |temp_file|
         lines.each_with_index do |line, index|
           if skip_next_line
             skip_next_line = false
@@ -134,9 +136,9 @@ def tag_cucumber_feature_files(directory_path, gh_cards, tag, regex_on_gh_card_t
             next
           end
 
-          feature_line_match = line.include?(match_feature)
+          feature_line_match = line.strip == match_feature
           feature_match = feature_line_match && !previous_line.include?("@#{tag}")
-          scenario_match = line.include?(match_scenario) && !previous_line.include?("@#{tag}")
+          scenario_match = line.strip == match_scenario && !previous_line.include?("@#{tag}")
 
           if feature_match
             puts "\n\e[34mMatched feature\e[0m  => #{match_feature} in #{cucumber_file_path}"
@@ -148,19 +150,13 @@ def tag_cucumber_feature_files(directory_path, gh_cards, tag, regex_on_gh_card_t
             temp_file.puts("@#{tag}")
             scenarios_tagged += 1
             feature_matched = false
-          else
-            # Do nothing
           end
           temp_file.puts(line)
           if feature_line_match
             related_card_line = "  * Related GitHub Card: #{url}\n"
             next_line = lines[index + 1]
-            if next_line&.match?(/^\s*\* Related GitHub Card:/)
-              skip_next_line = true
-              temp_file.puts(related_card_line) if next_line != related_card_line
-            else
-              temp_file.puts(related_card_line)
-            end
+            skip_next_line = true if next_line&.match?(/^\s*\* Related GitHub Card:/)
+            temp_file.puts(related_card_line)
           end
           previous_line = line
         end
@@ -223,7 +219,13 @@ def main
   }
 
   columns.each do |column, tag|
-    gh_cards = fetch_github_issues(organization, project_number, column, headers, ci_label)
+    begin
+      gh_cards = fetch_github_issues(organization, project_number, column, headers, ci_label)
+    rescue SystemCallError, SocketError, EOFError, Timeout::Error, OpenSSL::SSL::SSLError, JSON::ParserError => e
+      # Tagging is best effort: a GitHub outage must not fail the whole test job
+      warn "WARNING: Could not fetch the '#{column}' column from GitHub (#{e.class}: #{e.message}), skipping tagging."
+      next
+    end
     puts ">> Found #{gh_cards.length} issues in the '#{column}' column of the GitHub project board."
     unless gh_cards.empty?
       features_tagged, scenarios_tagged = tag_cucumber_feature_files(directory_path, gh_cards, tag, regex_on_gh_card_title)
@@ -232,4 +234,4 @@ def main
   end
 end
 
-main
+main if $PROGRAM_NAME == __FILE__

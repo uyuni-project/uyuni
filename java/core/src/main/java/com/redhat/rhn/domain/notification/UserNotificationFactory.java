@@ -39,12 +39,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaDelete;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Root;
-
-
 /**
  * NotificationMessageFactory
  */
@@ -283,12 +277,10 @@ public class UserNotificationFactory extends HibernateFactory {
      * @return List of read and unread UserNotifications
      */
     public static List<UserNotification> listAllByUser(User userIn) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<UserNotification> criteria = builder.createQuery(UserNotification.class);
-        Root<UserNotification> root = criteria.from(UserNotification.class);
-        criteria.where(builder.equal(root.get("userId"), userIn.getId()));
-
-        return getSession().createQuery(criteria).getResultList();
+        return getSession()
+                .createQuery("FROM UserNotification n WHERE n.userId = :userId", UserNotification.class)
+                .setParameter("userId", userIn.getId())
+                .getResultList();
     }
 
     /**
@@ -298,13 +290,15 @@ public class UserNotificationFactory extends HibernateFactory {
      * @return the latest NotificationMessage of the specified type, or null if none found
      */
     public static NotificationMessage getLastNotificationMessageByType(NotificationType messageType) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<NotificationMessage> criteria = builder.createQuery(NotificationMessage.class);
-        Root<NotificationMessage> root = criteria.from(NotificationMessage.class);
-        criteria.where(builder.equal(root.get("type"), messageType));
-        criteria.orderBy(builder.desc(root.get("created")));
-        List<NotificationMessage> result = getSession().createQuery(criteria).setMaxResults(1).getResultList();
-        return result.isEmpty() ? null : result.get(0);
+        return getSession()
+                .createQuery("FROM NotificationMessage m WHERE m.type = :type ORDER BY m.created DESC",
+                        NotificationMessage.class)
+                .setParameter("type", messageType)
+                .setMaxResults(1)
+                .getResultList()
+                .stream()
+                .findFirst()
+                .orElse(null);
     }
 
     /**
@@ -314,14 +308,12 @@ public class UserNotificationFactory extends HibernateFactory {
      * @return List of unread UserNotification only
      */
     public static List<UserNotification> listUnreadByUser(User userIn) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<UserNotification> criteria = builder.createQuery(UserNotification.class);
-        Root<UserNotification> root = criteria.from(UserNotification.class);
-        criteria.where(
-                builder.equal(root.get("userId"), userIn.getId()),
-                builder.isFalse(root.get("read")));
-
-        return getSession().createQuery(criteria).getResultList();
+        return getSession()
+                .createQuery("FROM UserNotification n WHERE n.userId = :userId AND n.read = :read",
+                        UserNotification.class)
+                .setParameter("userId", userIn.getId())
+                .setParameter("read", false)
+                .getResultList();
     }
 
     /**
@@ -341,16 +333,12 @@ public class UserNotificationFactory extends HibernateFactory {
      * @return the unread messages size count
      */
     public static long unreadUserNotificationsSize(long userIdIn) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<Long> criteria = builder.createQuery(Long.class);
-        Root<UserNotification> root = criteria.from(UserNotification.class);
-        CriteriaQuery<Long> count = criteria.select(builder.count(root));
-
-        criteria.where(
-                builder.equal(root.get("userId"), userIdIn),
-                builder.isFalse(root.get("read")));
-
-        return getSession().createQuery(count).getSingleResult();
+        return getSession()
+                .createQuery("SELECT COUNT(n) FROM UserNotification n WHERE n.userId = :userId AND n.read = :read",
+                        Long.class)
+                .setParameter("userId", userIdIn)
+                .setParameter("read", false)
+                .getSingleResult();
     }
 
     /**
@@ -361,15 +349,12 @@ public class UserNotificationFactory extends HibernateFactory {
      * @return the Optional wrapper for the UserNotification
      */
     public static Optional<UserNotification> lookupByUserAndMessageId(Long messageIdIn, User userIn) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<UserNotification> query = builder.createQuery(UserNotification.class);
-
-        Root<UserNotification> root = query.from(UserNotification.class);
-        query.where(
-                builder.equal(root.get("userId"), userIn.getId()),
-                builder.equal(root.get("messageId"), messageIdIn));
-
-        return getSession().createQuery(query).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM UserNotification n WHERE n.userId = :userId AND n.messageId = :messageId",
+                        UserNotification.class)
+                .setParameter("userId", userIn.getId())
+                .setParameter("messageId", messageIdIn)
+                .uniqueResultOptional();
     }
 
     /**
@@ -393,10 +378,9 @@ public class UserNotificationFactory extends HibernateFactory {
      * @return list of all notifications from the database
      */
     public static List<NotificationMessage> listAllNotificationMessages() {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<NotificationMessage> criteria = builder.createQuery(NotificationMessage.class);
-        criteria.from(NotificationMessage.class);
-        return getSession().createQuery(criteria).getResultList();
+        return getSession()
+                .createQuery("FROM NotificationMessage", NotificationMessage.class)
+                .getResultList();
     }
 
     /**
@@ -406,11 +390,10 @@ public class UserNotificationFactory extends HibernateFactory {
      * @return int number of deleted notification messages
      */
     public static int deleteNotificationMessagesBefore(Date before) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaDelete<NotificationMessage> delete = builder.createCriteriaDelete(NotificationMessage.class);
-        Root<NotificationMessage> root = delete.from(NotificationMessage.class);
-        delete.where(builder.lessThan(root.get("created"), before));
-        return getSession().createMutationQuery(delete).executeUpdate();
+        return getSession()
+                .createMutationQuery("DELETE FROM NotificationMessage m WHERE m.created < :before")
+                .setParameter("before", before)
+                .executeUpdate();
     }
 
     /**

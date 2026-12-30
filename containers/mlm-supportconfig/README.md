@@ -22,7 +22,8 @@ For each selected pod the plugin collects, best-effort:
 * `supportconfig` in every container of the pod that has the binary,
   invoked with `-t <dir>`. Multi-container pods produce
   one `supportconfig-<container>/` directory per container that has
-  `supportutils` installed; containers without it are silently skipped;
+  `supportutils` installed; containers without it are skipped and
+  recorded in `SUMMARY.txt`;
 * `kubectl logs --all-containers` with timestamps and per-container
   prefixes, both current and previous container instances;
 * `kubectl describe pod` and `kubectl get pod -o yaml`.
@@ -91,14 +92,16 @@ A `kubectl` plugin is just an executable on `$PATH` whose name starts
 with `kubectl-`. The underscore in the filename becomes a hyphen in
 the invocation.
 
-Download the plugin from the upstream repository and install it:
+Download the plugin from the upstream repository (or override `SUPPORTCONFIG_URL` to use another branch or fork) and install it:
 
 ```bash
+SUPPORTCONFIG_URL="${SUPPORTCONFIG_URL:-https://raw.githubusercontent.com/uyuni-project/uyuni/refs/heads/master/containers/mlm-supportconfig/kubectl-mlm_supportconfig}"
+
 # Download
-curl -sSLO https://raw.githubusercontent.com/uyuni-project/uyuni/refs/heads/master/containers/mlm-supportconfig/kubectl-mlm_supportconfig
+curl -sSLO "${SUPPORTCONFIG_URL}"
 
 # Check the file
-curl -sSL https://raw.githubusercontent.com/uyuni-project/uyuni/refs/heads/master/containers/mlm-supportconfig/kubectl-mlm_supportconfig.sha512 | sha512sum -c
+curl -sSL "${SUPPORTCONFIG_URL}.sha512" | sha512sum -c
 
 # system-wide
 sudo install -m 0755 kubectl-mlm_supportconfig /usr/local/bin/
@@ -129,7 +132,7 @@ A bundle lands in the current directory, named:
 * `mlm-supportconfig-<namespace>-all-<timestamp>.tar.gz` in whole-namespace mode
 
 The terminal output ends with a `Summary:` block listing every step and
-its outcome (`OK` / `SKIPPED` / `FAILED` / `TIMEOUT` / `PARTIAL`); the
+its outcome (`OK` / `SKIPPED` / `FAILED` / `TIMEOUT` / `PARTIAL` / `ERROR` / `NONE` / `WARNING`); the
 same content is shipped as `SUMMARY.txt` inside the tarball.
 
 ### Air-gapped clusters

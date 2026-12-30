@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec 17 14:05:34 CET 2026 - marina.latini@suse.com
+
+- version 5.3.4-0
+  * CVE-2026-127196: Restrict SCAP content management to the
+    uyuni admin (bsc#1291798)
+
+-------------------------------------------------------------------
 Tue Nov 24 13:36:52 CET 2026 - antonio.garofalo@suse.com
 
 - version 5.3.3-0

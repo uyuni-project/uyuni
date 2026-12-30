@@ -10,6 +10,7 @@ Test suite for spacecmd.api
 
 # pylint: disable-next=unused-import
 from unittest.mock import MagicMock, patch, mock_open
+import pytest
 from spacecmd import api
 import helpers
 import datetime
@@ -48,8 +49,7 @@ class TestSCAPI:
 
         assert not mlog.warning.called
         assert out.get_content() == '[\n  "one",\n  "two",\n  "three"\n]'
-        # pylint: disable-next=use-implicit-booleaness-not-comparison
-        assert out.get_init_kwargs() == {}
+        assert out.get_init_kwargs() == {"encoding": "utf-8"}
         assert out.get_init_args() == ("/tmp/spacecmd.log", "w")
         # pylint: disable-next=protected-access
         assert out._closed
@@ -73,8 +73,7 @@ class TestSCAPI:
 
         assert not mlog.warning.called
         assert out.get_content() == ">>> one\n>>> two\n>>> three\n"
-        # pylint: disable-next=use-implicit-booleaness-not-comparison
-        assert out.get_init_kwargs() == {}
+        assert out.get_init_kwargs() == {"encoding": "utf-8"}
         assert out.get_init_args() == ("/tmp/spacecmd.log", "w")
         # pylint: disable-next=protected-access
         assert out._closed
@@ -169,3 +168,78 @@ class TestSCAPI:
         )
         # pylint: disable-next=protected-access
         assert out._closed
+
+    def test_non_callable_api_does_not_open_output(self):
+        """
+        Test that a non-callable API logs a warning and does not open the output file.
+        """
+        shell = MagicMock()
+        shell.client = MagicMock()
+        shell.client.nonexistent = None
+
+        log = MagicMock()
+        open_mock = MagicMock()
+        with patch("spacecmd.api.open", open_mock, create=True), patch(
+            "spacecmd.api.logging", log
+        ):
+            api.do_api(shell, "nonexistent -o /tmp/spacecmd.log")
+
+        assert not open_mock.called
+        assert log.warning.called
+
+    def test_output_closed_on_exception(self):
+        """
+        Test that the output file handle is closed if writing raises an exception.
+        """
+        shell = MagicMock()
+        shell.client = MagicMock()
+        shell.client.call = MagicMock(return_value=["one"])
+
+        out = helpers.FileHandleMock()
+        with patch("spacecmd.api.open", out, create=True):
+            with pytest.raises(TypeError):
+                api.do_api(shell, "call -o /tmp/spacecmd.log -F '%(missing)s'")
+
+        # pylint: disable-next=protected-access
+        assert out._closed
+
+    def test_xmlrpc_fault_does_not_open_output(self):
+        """
+        Test that an XML-RPC fault logs an error and does not open the output file.
+        """
+        shell = MagicMock()
+        shell.client = MagicMock()
+        shell.client.call = MagicMock(
+            side_effect=api.xmlrpclib.Fault(1, "server fault")
+        )
+
+        log = MagicMock()
+        open_mock = MagicMock()
+        with patch("spacecmd.api.open", open_mock, create=True), patch(
+            "spacecmd.api.logging", log
+        ):
+            api.do_api(shell, "call -o /tmp/spacecmd.log")
+
+        assert log.error.called
+        assert not open_mock.called
+
+    def test_output_ioerror_fallback_to_stdout(self):
+        """
+        Test that an IOError when opening the output file falls back to stdout.
+        """
+        shell = MagicMock()
+        shell.client = MagicMock()
+        shell.client.call = MagicMock(return_value=["one"])
+
+        log = MagicMock()
+        stdout_mock = helpers.FileHandleMock()
+        with patch(
+            "spacecmd.api.open", side_effect=IOError("denied"), create=True
+        ), patch("spacecmd.api.logging", log), patch(
+            "spacecmd.api.sys.stdout", stdout_mock
+        ):
+            api.do_api(shell, "call -o /tmp/spacecmd.log -F '%s'")
+
+        assert log.warning.called
+        assert log.info.called
+        assert stdout_mock.get_content() == "one\n"

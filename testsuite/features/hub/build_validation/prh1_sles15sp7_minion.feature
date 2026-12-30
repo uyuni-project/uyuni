@@ -14,7 +14,7 @@ Feature: Bootstrap a SLES 15 SP7 Salt minion on peripheral1
     When I perform a full salt minion cleanup on "sles15sp7_minion"
 
   Scenario: Log in as admin user
-    Given I am authorized for the "Admin" section on "peripheral1"
+    Given I am authorized for the "Admin" section on peripheral1
 
   Scenario: Bootstrap a SLES 15 SP7 minion on peripheral1
     When I follow the left menu "Systems > Bootstrapping"

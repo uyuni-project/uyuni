@@ -26,10 +26,6 @@ import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Root;
-
 public class CloudRmtHostFactory extends HibernateFactory {
 
     private static Logger log = LogManager.getLogger(CloudRmtHostFactory.class);
@@ -79,13 +75,12 @@ public class CloudRmtHostFactory extends HibernateFactory {
         if (hostname == null) {
             return Optional.empty();
         }
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<CloudRmtHost> select = builder.createQuery(CloudRmtHost.class);
-        Root<CloudRmtHost> root = select.from(CloudRmtHost.class);
-        select.where(builder.equal(root.get("host"), hostname));
-
-        return getSession().createQuery(select).list()
-                .stream().findFirst();
+        return getSession()
+                .createQuery("FROM CloudRmtHost h WHERE h.host = :host", CloudRmtHost.class)
+                .setParameter("host", hostname)
+                .list()
+                .stream()
+                .findFirst();
     }
 
     /**

@@ -41,15 +41,32 @@ $PODMAN_CMD exec server bash -c "[ -d /usr/share/susemanager/www/tomcat/webapps 
 # While we do not have a mirror for the jar files, the easiest workaround is
 # to try again and hope it succeeds.
 
-set +e # Temporarily disable 'exit on error'
-$PODMAN_CMD exec server bash -c 'MAX_WAIT=1200; START_TIME=$(date +%s); cd /java; while ! ant -f manager-build.xml ivy; do CURRENT_TIME=$(date +%s); ELAPSED_SECONDS=$((CURRENT_TIME - START_TIME)); if [ "$ELAPSED_SECONDS" -ge "$MAX_WAIT" ]; then echo "Ant Ivy build failed: Timed out after $((MAX_WAIT / 60)) minutes." >&2; echo "Check GH Runner IP:" >&2; curl https://api.ipify.org ||:; exit 1; fi; echo "Ant Ivy build failed. Retrying immediately! (Elapsed: $ELAPSED_SECONDS/$MAX_WAIT seconds)"; done; echo "Ant Ivy build succeeded."'
-ANT_BUILD_IVY_COMMAND=$?
-set -e # Re-enable 'exit on error'
-
-if [ $ANT_BUILD_IVY_COMMAND -ne 0 ]; then
-    echo "ERROR: The main command failed. Exiting script with original status $ANT_BUILD_IVY_COMMAND." >&2
-    exit $ANT_BUILD_IVY_COMMAND
-fi
+# The loop runs on the host: "sudo -i" would expand the variables before they reach the container.
+MAX_WAIT=900
+ATTEMPT=0
+START_TIME=$(date +%s)
+ivy_deadline_check() {
+    ELAPSED_SECONDS=$(($(date +%s) - START_TIME))
+    if [ "$ELAPSED_SECONDS" -ge "$MAX_WAIT" ]; then
+        echo "Ant Ivy build failed: Timed out after $((MAX_WAIT / 60)) minutes." >&2
+        echo "Check GH Runner IP:" >&2
+        curl https://api.ipify.org ||:
+        exit 1
+    fi
+}
+while ! $PODMAN_CMD exec server bash -c "cd /java && ant -f manager-build.xml ivy"; do
+    ivy_deadline_check
+    # Back off (15s, 30s, ... capped at 120s): retrying at once hammers a host that is already rejecting this runner.
+    ATTEMPT=$((ATTEMPT + 1))
+    DELAY=$((ATTEMPT * 15 > 120 ? 120 : ATTEMPT * 15))
+    # Never sleep past the deadline, and re-check it before starting another attempt.
+    REMAINING=$((MAX_WAIT - ELAPSED_SECONDS))
+    [ "$DELAY" -gt "$REMAINING" ] && DELAY=$REMAINING
+    echo "Ant Ivy build failed. Retrying in $DELAY seconds (Elapsed: $ELAPSED_SECONDS/$MAX_WAIT seconds)"
+    sleep "$DELAY"
+    ivy_deadline_check
+done
+echo "Ant Ivy build succeeded."
 ###
 
 $PODMAN_CMD exec server bash -c "rctomcat stop"
@@ -59,6 +76,13 @@ $PODMAN_CMD exec server bash -c "mkdir /usr/share/susemanager/www/tomcat/webapps
 $PODMAN_CMD exec server bash -c "set -xe;npm --prefix web ci --ignore-scripts --save=false --omit=dev;npm --prefix web run build -- --check-spec=false; rsync -a web/html/src/dist/ /usr/share/susemanager/www/htdocs/"
 $PODMAN_CMD exec server bash -c "rctomcat restart"
 $PODMAN_CMD exec server bash -c "rctaskomatic restart"
+
+# Python backend: install the code and the configuration defaults from the checkout.
+# rhn.conf is skipped: it is a template, filled in when the RPM is built.
+$PODMAN_CMD exec server bash -c "for d in common server upload_server satellite_tools; do rsync -a --include='*/' --include='*.py' --exclude='*' /python/spacewalk/\$d/ /usr/lib/python3.13/site-packages/spacewalk/\$d/; done"
+$PODMAN_CMD exec server bash -c "install -m 0755 /susemanager/src/mgr-create-bootstrap-repo /usr/sbin/mgr-create-bootstrap-repo"
+$PODMAN_CMD exec server bash -c "cp /python/spacewalk/rhn-conf/rhn_server*.conf /usr/share/rhn/config-defaults/"
+$PODMAN_CMD exec server bash -c "systemctl restart apache2"
 
 # Create the first user with the new code, as the released code may not work with the new schema.
 # 07_server_setup.sh skips this step by passing an empty ADMIN_PASS to 00-mgrSetup.sh.

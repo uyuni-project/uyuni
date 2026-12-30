@@ -75,18 +75,17 @@ public class PasswordPolicy {
      * @return the settings for the user password settings
      */
     public static PasswordPolicy buildFromFactory() {
-        RhnConfigurationFactory factory = RhnConfigurationFactory.getSingleton();
         return new PasswordPolicy(
-                factory.getBoolean(RhnConfiguration.KEYS.PSW_CHECK_UPPER_CHAR_FLAG),
-                factory.getBoolean(RhnConfiguration.KEYS.PSW_CHECK_LOWER_CHAR_FLAG),
-                factory.getBoolean(RhnConfiguration.KEYS.PSW_CHECK_DIGIT_FLAG),
-                factory.getBoolean(RhnConfiguration.KEYS.PSW_CHECK_SPECIAL_CHAR_FLAG),
-                factory.getString(RhnConfiguration.KEYS.PSW_CHECK_SPECIAL_CHARACTERS),
-                factory.getBoolean(RhnConfiguration.KEYS.PSW_CHECK_CONSECUTIVE_CHAR_FLAG),
-                factory.getBoolean(RhnConfiguration.KEYS.PSW_CHECK_RESTRICTED_OCCURRENCE_FLAG),
-                factory.getInteger(RhnConfiguration.KEYS.PSW_CHECK_MAX_OCCURRENCE),
-                factory.getInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN),
-                factory.getInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MAX)
+                RhnConfigurationFactory.getBoolean(RhnConfiguration.KEYS.PSW_CHECK_UPPER_CHAR_FLAG),
+                RhnConfigurationFactory.getBoolean(RhnConfiguration.KEYS.PSW_CHECK_LOWER_CHAR_FLAG),
+                RhnConfigurationFactory.getBoolean(RhnConfiguration.KEYS.PSW_CHECK_DIGIT_FLAG),
+                RhnConfigurationFactory.getBoolean(RhnConfiguration.KEYS.PSW_CHECK_SPECIAL_CHAR_FLAG),
+                RhnConfigurationFactory.getString(RhnConfiguration.KEYS.PSW_CHECK_SPECIAL_CHARACTERS),
+                RhnConfigurationFactory.getBoolean(RhnConfiguration.KEYS.PSW_CHECK_CONSECUTIVE_CHAR_FLAG),
+                RhnConfigurationFactory.getBoolean(RhnConfiguration.KEYS.PSW_CHECK_RESTRICTED_OCCURRENCE_FLAG),
+                RhnConfigurationFactory.getInteger(RhnConfiguration.KEYS.PSW_CHECK_MAX_OCCURRENCE),
+                RhnConfigurationFactory.getInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN),
+                RhnConfigurationFactory.getInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MAX)
         );
     }
 
@@ -96,18 +95,18 @@ public class PasswordPolicy {
      * @return the default settings for the user password settings
      */
     public static PasswordPolicy buildFromDefaults() {
-            RhnConfigurationFactory factory = RhnConfigurationFactory.getSingleton();
             return new PasswordPolicy(
-                    factory.getDefaultBoolean(RhnConfiguration.KEYS.PSW_CHECK_UPPER_CHAR_FLAG),
-                    factory.getDefaultBoolean(RhnConfiguration.KEYS.PSW_CHECK_LOWER_CHAR_FLAG),
-                    factory.getDefaultBoolean(RhnConfiguration.KEYS.PSW_CHECK_DIGIT_FLAG),
-                    factory.getDefaultBoolean(RhnConfiguration.KEYS.PSW_CHECK_SPECIAL_CHAR_FLAG),
-                    factory.getDefaultString(RhnConfiguration.KEYS.PSW_CHECK_SPECIAL_CHARACTERS),
-                    factory.getDefaultBoolean(RhnConfiguration.KEYS.PSW_CHECK_CONSECUTIVE_CHAR_FLAG),
-                    factory.getDefaultBoolean(RhnConfiguration.KEYS.PSW_CHECK_RESTRICTED_OCCURRENCE_FLAG),
-                    factory.getDefaultInteger(RhnConfiguration.KEYS.PSW_CHECK_MAX_OCCURRENCE),
-                    factory.getDefaultInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN),
-                    factory.getDefaultInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MAX)
+                    RhnConfigurationFactory.getDefaultBoolean(RhnConfiguration.KEYS.PSW_CHECK_UPPER_CHAR_FLAG),
+                    RhnConfigurationFactory.getDefaultBoolean(RhnConfiguration.KEYS.PSW_CHECK_LOWER_CHAR_FLAG),
+                    RhnConfigurationFactory.getDefaultBoolean(RhnConfiguration.KEYS.PSW_CHECK_DIGIT_FLAG),
+                    RhnConfigurationFactory.getDefaultBoolean(RhnConfiguration.KEYS.PSW_CHECK_SPECIAL_CHAR_FLAG),
+                    RhnConfigurationFactory.getDefaultString(RhnConfiguration.KEYS.PSW_CHECK_SPECIAL_CHARACTERS),
+                    RhnConfigurationFactory.getDefaultBoolean(RhnConfiguration.KEYS.PSW_CHECK_CONSECUTIVE_CHAR_FLAG),
+                    RhnConfigurationFactory.getDefaultBoolean(
+                            RhnConfiguration.KEYS.PSW_CHECK_RESTRICTED_OCCURRENCE_FLAG),
+                    RhnConfigurationFactory.getDefaultInteger(RhnConfiguration.KEYS.PSW_CHECK_MAX_OCCURRENCE),
+                    RhnConfigurationFactory.getDefaultInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN),
+                    RhnConfigurationFactory.getDefaultInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MAX)
             );
         }
 

@@ -56,7 +56,7 @@ public class KickstartAdvancedOptionsActionTest extends RhnPostMockStrutsTestCas
     @Test
     public void testSubmit() {
         setRequestPathInfo("/kickstart/KickstartOptionsEdit");
-        addRequestParameter(KickstartAdvancedOptionsAction.SUBMITTED,
+        addRequestParameter(RequestContext.SUBMITTED,
                 Boolean.TRUE.toString());
 
         // setup some required fields
@@ -108,7 +108,7 @@ public class KickstartAdvancedOptionsActionTest extends RhnPostMockStrutsTestCas
     @Test
     public void testSubmitWithoutAuth() {
         setRequestPathInfo("/kickstart/KickstartOptionsEdit");
-        addRequestParameter(KickstartAdvancedOptionsAction.SUBMITTED,
+        addRequestParameter(RequestContext.SUBMITTED,
                 Boolean.TRUE.toString());
 
         // every required field except auth
@@ -140,7 +140,7 @@ public class KickstartAdvancedOptionsActionTest extends RhnPostMockStrutsTestCas
     @Test
     public void testReplaceSubmit() {
         setRequestPathInfo("/kickstart/KickstartOptionsEdit");
-        addRequestParameter(KickstartAdvancedOptionsAction.SUBMITTED,
+        addRequestParameter(RequestContext.SUBMITTED,
                 Boolean.TRUE.toString());
 
         // setup some required fields

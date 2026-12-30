@@ -42,7 +42,7 @@ public class KickstartLocaleEditTest extends BaseKickstartEditTestCase {
     public void testSubmitStandard() {
         addDispatchCall(KickstartLocaleEditAction.UPDATE_METHOD);
         setRequestPathInfo("/kickstart/LocaleEdit");
-        addRequestParameter(KickstartLocaleEditAction.SUBMITTED,
+        addRequestParameter(RequestContext.SUBMITTED,
                             Boolean.TRUE.toString());
         addRequestParameter(KickstartLocaleEditAction.TIMEZONE,
                             "America/New_York");
@@ -61,7 +61,7 @@ public class KickstartLocaleEditTest extends BaseKickstartEditTestCase {
     public void testSubmitAgain() {
         addDispatchCall(KickstartLocaleEditAction.UPDATE_METHOD);
         setRequestPathInfo("/kickstart/LocaleEdit");
-        addRequestParameter(KickstartLocaleEditAction.SUBMITTED,
+        addRequestParameter(RequestContext.SUBMITTED,
                             Boolean.TRUE.toString());
         addRequestParameter(KickstartLocaleEditAction.TIMEZONE,
                             "Asia/Qatar");

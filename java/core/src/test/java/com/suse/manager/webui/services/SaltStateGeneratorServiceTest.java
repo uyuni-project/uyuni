@@ -17,6 +17,7 @@
 package com.suse.manager.webui.services;
 
 import static com.suse.manager.webui.services.SaltConstants.SALT_CONFIG_STATES_DIR;
+import static com.suse.manager.webui.services.SaltConstants.SALT_PACKAGES_STATES_DIR;
 import static com.suse.manager.webui.services.SaltConstants.SALT_SERVER_STATE_FILE_PREFIX;
 import static com.suse.manager.webui.utils.SaltFileUtils.defaultExtension;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
@@ -27,17 +28,25 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.redhat.rhn.common.conf.Config;
 import com.redhat.rhn.domain.config.ConfigChannel;
 import com.redhat.rhn.domain.image.ImageInfo;
+import com.redhat.rhn.domain.rhnpackage.Package;
+import com.redhat.rhn.domain.rhnpackage.PackageTest;
 import com.redhat.rhn.domain.server.MinionServer;
 import com.redhat.rhn.domain.server.MinionServerFactoryTest;
 import com.redhat.rhn.domain.server.Server;
+import com.redhat.rhn.domain.server.ServerConstants;
 import com.redhat.rhn.domain.server.ServerGroup;
 import com.redhat.rhn.domain.server.ServerGroupTest;
+import com.redhat.rhn.domain.state.PackageState;
+import com.redhat.rhn.domain.state.PackageStates;
 import com.redhat.rhn.domain.state.ServerStateRevision;
 import com.redhat.rhn.domain.state.StateFactory;
+import com.redhat.rhn.domain.state.VersionConstraints;
 import com.redhat.rhn.testing.BaseTestCaseWithUser;
 import com.redhat.rhn.testing.ConfigTestUtils;
 import com.redhat.rhn.testing.ImageTestUtils;
 import com.redhat.rhn.testing.TestUtils;
+
+import com.suse.manager.reactor.messaging.ApplyStatesEventMessage;
 
 import org.apache.commons.codec.digest.DigestUtils;
 import org.junit.jupiter.api.BeforeEach;
@@ -198,6 +207,103 @@ public class SaltStateGeneratorServiceTest extends BaseTestCaseWithUser {
 
         SaltStateGeneratorService.INSTANCE.removeImageSyncedPillar(group, "ImageName", "1.0.0");
         assertFalse(group.getPillarByCategory("LegacySyncedImage-ImageName-1.0.0").isPresent());
+    }
+
+    @Test
+    public void testGenerateServerPackageStateWhenSuseMinionExpectPackagesByStateWithZypperRequire()
+            throws Exception {
+        MinionServer minion = MinionServerFactoryTest.createTestMinionServer(user);
+        minion.setOsFamily(ServerConstants.OS_FAMILY_SUSE);
+        Package installed = PackageTest.createTestPackage(user.getOrg());
+        Package latest = PackageTest.createTestPackage(user.getOrg());
+        Package removed = PackageTest.createTestPackage(user.getOrg());
+        savePackageStates(minion,
+                packageState(installed, PackageStates.INSTALLED, VersionConstraints.ANY),
+                packageState(latest, PackageStates.INSTALLED, VersionConstraints.LATEST),
+                packageState(removed, PackageStates.REMOVED, VersionConstraints.ANY));
+
+        SaltStateGeneratorService.INSTANCE.generateServerPackageState(minion);
+
+        Map<String, Object> sls = loadPackageSls(minion);
+        assertEquals(List.of(ApplyStatesEventMessage.CHANNELS), sls.get("include"));
+        List<Map<String, String>> require =
+                List.of(Map.of("file", "/etc/zypp/repos.d/susemanager:channels.repo"));
+
+        Map<String, Object> pkgInstalled = packageArgs(sls, "pkg_installed", "pkg.installed");
+        assertEquals(List.of(installed.getPackageName().getName()), pkgInstalled.get("pkgs"));
+        assertEquals(require, pkgInstalled.get("require"));
+
+        Map<String, Object> pkgLatest = packageArgs(sls, "pkg_latest", "pkg.latest");
+        assertEquals(List.of(latest.getPackageName().getName()), pkgLatest.get("pkgs"));
+        assertEquals(require, pkgLatest.get("require"));
+
+        Map<String, Object> pkgRemoved = packageArgs(sls, "pkg_removed", "pkg.removed");
+        assertEquals(List.of(removed.getPackageName().getName()), pkgRemoved.get("pkgs"));
+        assertEquals(require, pkgRemoved.get("require"));
+    }
+
+    @Test
+    public void testGenerateServerPackageStateWhenRedHatMinionExpectYumRequire() throws Exception {
+        MinionServer minion = MinionServerFactoryTest.createTestMinionServer(user);
+        minion.setOsFamily(ServerConstants.OS_FAMILY_REDHAT);
+        Package installed = PackageTest.createTestPackage(user.getOrg());
+        savePackageStates(minion, packageState(installed, PackageStates.INSTALLED, VersionConstraints.ANY));
+
+        SaltStateGeneratorService.INSTANCE.generateServerPackageState(minion);
+
+        Map<String, Object> sls = loadPackageSls(minion);
+        List<Map<String, String>> require =
+                List.of(Map.of("file", "/etc/yum.repos.d/susemanager:channels.repo"));
+        assertEquals(require, packageArgs(sls, "pkg_installed", "pkg.installed").get("require"));
+        assertEquals(require, packageArgs(sls, "pkg_latest", "pkg.latest").get("require"));
+        assertEquals(require, packageArgs(sls, "pkg_removed", "pkg.removed").get("require"));
+    }
+
+    @Test
+    public void testGenerateServerPackageStateWhenNoPackageStatesExpectEmptyPackageLists() throws Exception {
+        MinionServer minion = MinionServerFactoryTest.createTestMinionServer(user);
+        minion.setOsFamily(ServerConstants.OS_FAMILY_SUSE);
+
+        SaltStateGeneratorService.INSTANCE.generateServerPackageState(minion);
+
+        Map<String, Object> sls = loadPackageSls(minion);
+        assertEquals(List.of(ApplyStatesEventMessage.CHANNELS), sls.get("include"));
+        assertEquals(List.of(), packageArgs(sls, "pkg_installed", "pkg.installed").get("pkgs"));
+        assertEquals(List.of(), packageArgs(sls, "pkg_latest", "pkg.latest").get("pkgs"));
+        assertEquals(List.of(), packageArgs(sls, "pkg_removed", "pkg.removed").get("pkgs"));
+    }
+
+    private static PackageState packageState(Package pkg, PackageStates state, VersionConstraints constraint) {
+        PackageState packageState = new PackageState();
+        packageState.setName(pkg.getPackageName());
+        packageState.setPackageState(state);
+        packageState.setVersionConstraint(constraint);
+        return packageState;
+    }
+
+    private void savePackageStates(MinionServer minion, PackageState... packageStates) {
+        ServerStateRevision revision = new ServerStateRevision(minion);
+        revision.setCreator(user);
+        for (PackageState packageState : packageStates) {
+            packageState.setStateRevision(revision);
+            revision.addPackageState(packageState);
+        }
+        StateFactory.save(revision);
+    }
+
+    private Map<String, Object> loadPackageSls(MinionServer minion) throws Exception {
+        Path filePath = tmpSaltRoot.resolve(SALT_PACKAGES_STATES_DIR)
+                .resolve(SaltStateGeneratorService.INSTANCE.getPackagesSlsName(minion.getMachineId()));
+        try (FileInputStream fi = new FileInputStream(filePath.toFile())) {
+            return new Yaml().loadAs(fi, Map.class);
+        }
+    }
+
+    // returns the state argument entry holding "pkgs" (and "require", when present)
+    private static Map<String, Object> packageArgs(Map<String, Object> sls, String stateId, String function) {
+        Map<String, Object> state = (Map<String, Object>) sls.get(stateId);
+        List<Map<String, Object>> args = (List<Map<String, Object>>) state.get(function);
+        return args.stream().filter(arg -> arg.containsKey("pkgs")).findFirst().orElseThrow();
     }
 
 }

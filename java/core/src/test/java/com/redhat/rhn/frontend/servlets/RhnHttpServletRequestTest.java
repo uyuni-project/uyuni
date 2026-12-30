@@ -85,7 +85,7 @@ public class RhnHttpServletRequestTest {
                 () -> assertEquals("127.0.0.1", request.getLocalAddr()),
                 () -> assertEquals(LOCALHOST, request.getLocalName()),
                 () -> assertEquals(8080, request.getLocalPort()),
-                () -> assertEquals("http", request.getProtocol()),
+                () -> assertEquals("HTTP/1.1", request.getProtocol()),
                 () -> assertEquals("http", request.getScheme()),
                 () -> assertEquals(-1, request.getContentLength()),
                 () -> assertFalse(request.isSecure())
@@ -100,13 +100,12 @@ public class RhnHttpServletRequestTest {
     }
 
     @Test
-    public void testSetAndGetProtocol() {
-        assertFalse(baseRequest.isSecure());
-        assertEquals("http", request.getProtocol());
+    public void testProtocolAndSecureUrl() {
+        assertEquals("HTTP/1.1", request.getProtocol());
 
         baseRequest.setSecure(true);
-        assertTrue(baseRequest.isSecure());
-        assertEquals("https", request.getProtocol());
+        assertEquals("HTTP/1.1", request.getProtocol());
+        assertTrue(request.getRequestURL().toString().startsWith("https://"));
     }
 
     @Test

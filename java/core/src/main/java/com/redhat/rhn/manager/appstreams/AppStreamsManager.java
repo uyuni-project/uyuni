@@ -37,7 +37,6 @@ import com.redhat.rhn.taskomatic.TaskomaticApiException;
 import com.suse.manager.webui.controllers.appstreams.response.SsmAppStreamModuleResponse;
 
 import org.apache.commons.lang3.StringUtils;
-import org.hibernate.Session;
 
 import java.util.Date;
 import java.util.HashSet;
@@ -48,10 +47,6 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import jakarta.persistence.Tuple;
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Predicate;
-import jakarta.persistence.criteria.Root;
 
 public class AppStreamsManager {
 
@@ -66,15 +61,10 @@ public class AppStreamsManager {
      * @return the List of AppStreams
      */
     public static List<AppStream> listChannelAppStreams(Long channelId) {
-        CriteriaBuilder criteriaBuilder = HibernateFactory.getSession().getCriteriaBuilder();
-        CriteriaQuery<AppStream> criteriaQuery = criteriaBuilder.createQuery(AppStream.class);
-
-        Root<AppStream> root = criteriaQuery.from(AppStream.class);
-        criteriaQuery.select(root);
-        criteriaQuery.where(criteriaBuilder.equal(root.get("channel").get("id"), channelId));
-
-        return HibernateFactory.getSession().createQuery(criteriaQuery).getResultList();
-
+        return HibernateFactory.getSession()
+                .createQuery("FROM AppStream a WHERE a.channel.id = :channelId", AppStream.class)
+                .setParameter("channelId", channelId)
+                .getResultList();
     }
 
     /**
@@ -234,23 +224,19 @@ public class AppStreamsManager {
      * @return the found module or null if not found
      */
     public static AppStream findAppStream(Long channelId, String name, String stream) {
-        Session session = HibernateFactory.getSession();
-        CriteriaBuilder criteriaBuilder = session.getCriteriaBuilder();
-        CriteriaQuery<AppStream> criteriaQuery = criteriaBuilder.createQuery(AppStream.class);
-        Root<AppStream> root = criteriaQuery.from(AppStream.class);
-
-        Predicate channelIdPredicate = criteriaBuilder.equal(root.get("channel").get("id"), channelId);
-        Predicate namePredicate = criteriaBuilder.equal(root.get("name"), name);
-        Predicate streamPredicate = criteriaBuilder.equal(root.get("stream"), stream);
-
-        Predicate finalPredicate = criteriaBuilder.and(
-            channelIdPredicate,
-            namePredicate,
-            streamPredicate
-        );
-
-        criteriaQuery.select(root).where(finalPredicate);
-        return session.createQuery(criteriaQuery).stream().findFirst().orElse(null);
+        return HibernateFactory.getSession()
+                .createQuery("""
+                        FROM AppStream a
+                        WHERE a.channel.id = :channelId
+                        AND a.name = :name
+                        AND a.stream = :stream
+                        """, AppStream.class)
+                .setParameter("channelId", channelId)
+                .setParameter("name", name)
+                .setParameter("stream", stream)
+                .stream()
+                .findFirst()
+                .orElse(null);
     }
 
     /**

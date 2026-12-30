@@ -1,0 +1,2 @@
+- Fix taskomatic channel repodata NPE when deleted clone channel
+  (bsc#1290494)

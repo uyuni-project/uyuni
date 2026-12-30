@@ -1,0 +1,2 @@
+- Fix cloned permissions dropping out when access mode is WR
+  (bsc#1294575)

@@ -164,13 +164,13 @@ When(/^I apply state "([^"]*)" to "([^"]*)"$/) do |state, host|
 end
 
 Then(/^salt-api should be listening on local port (\d+)$/) do |port|
-  $output, _code = get_target('server').run("ss -ntl | grep #{port}")
-  assert_match(/127.0.0.1:#{port}/, $output)
+  output, _code = get_target('server').run("ss -ntl | grep #{port}")
+  assert_match(/127.0.0.1:#{port}/, output)
 end
 
 Then(/^salt-master should be listening on public port (\d+)$/) do |port|
-  $output, _code = get_target('server').run("ss -ntl | grep #{port}")
-  assert_match(/(0.0.0.0|\*|\[::\]):#{port}/, $output)
+  output, _code = get_target('server').run("ss -ntl | grep #{port}")
+  assert_match(/(0.0.0.0|\*|\[::\]):#{port}/, output)
 end
 
 Then(/^the system should have a base channel set$/) do
@@ -250,17 +250,6 @@ Then(/^I should see "([^"]*)" in the command output for "([^"]*)"$/) do |text, h
 end
 
 # Salt formulas
-
-When(/^I manually install the "([^"]*)" formula on the server$/) do |package|
-  get_target('server').run('zypper --non-interactive refresh')
-  get_target('server').run("zypper --non-interactive install --force #{package}-formula")
-end
-
-When(/^I manually uninstall the "([^"]*)" formula from the server$/) do |package|
-  get_target('server').run("zypper --non-interactive remove #{package}-formula")
-  # Remove automatically installed dependency if needed
-  get_target('server').run("zypper --non-interactive remove #{package}-modules") if package == 'uyuni-config'
-end
 
 When(/^I synchronize all Salt dynamic modules on "([^"]*)"$/) do |host|
   system_name = get_system_name(host)

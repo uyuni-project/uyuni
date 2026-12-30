@@ -316,7 +316,7 @@ When(/^I refresh the metadata for "([^"]*)"$/) do |host|
   os_family = node.os_family
   case os_family
   when /^opensuse/, /^sles/, /micro/
-    node.run_until_ok('zypper --non-interactive refresh -s')
+    refresh_zypper_metadata(node)
   when /^centos/, /^rocky/
     node.run('yum clean all && yum makecache', timeout: 600)
   when /^ubuntu/

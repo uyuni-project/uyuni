@@ -115,4 +115,28 @@ public class VirtualHostManagerSerializerTest extends BaseTestCaseWithUser {
         assertTrue(actual.contains("<string>barval</string>"));
     }
 
+    @Test
+    public void testWithConfigsWhenSecretExpectMasked() {
+        Set<VirtualHostManagerConfig> configs = new HashSet<>();
+        for (String[] entry : new String[][] {{"access_key_id", "FAKEACCESSKEY"},
+                {"secret_access_key", "FakeSecretKey"}, {"secret_key", "FakeAzureSecret"}}) {
+            VirtualHostManagerConfig config = new VirtualHostManagerConfig();
+            config.setVirtualHostManager(manager);
+            config.setParameter(entry[0]);
+            config.setValue(entry[1]);
+            configs.add(config);
+        }
+        manager.setConfigs(configs);
+
+        VirtualHostManagerSerializer serializer = new VirtualHostManagerSerializer();
+        Writer output = new StringWriter();
+        serializer.serialize(manager, output, new XmlRpcSerializer());
+
+        String actual = output.toString();
+        assertTrue(actual.contains("<name>access_key_id</name><value><string>FAKEACCESSKEY</string>"));
+        assertTrue(actual.contains("<name>secret_access_key</name><value><string>********</string>"));
+        assertTrue(actual.contains("<name>secret_key</name><value><string>********</string>"));
+        assertFalse(actual.contains("FakeSecretKey"));
+        assertFalse(actual.contains("FakeAzureSecret"));
+    }
 }

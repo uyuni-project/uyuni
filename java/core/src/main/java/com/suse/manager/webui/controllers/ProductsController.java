@@ -162,24 +162,7 @@ public class ProductsController {
      * @return a JSON flag of the success/failed result
      */
     public static String synchronizeProducts(Request request, Response response, User user) {
-        return json(response, doSynchronizeProducts());
-    }
-
-    /**
-     * Trigger a synchronization of Products
-     *
-     * @return a boolean flag of the success/failed result
-     */
-    public static boolean doSynchronizeProducts() {
-        try {
-            ContentSyncManager csm = new ContentSyncManager();
-            csm.updateSUSEProducts(csm.getProducts());
-            return true;
-        }
-        catch (Exception e) {
-            log.fatal(e.getMessage(), e);
-            return false;
-        }
+        return json(response, new ContentSyncManager().doSynchronizeProducts());
     }
 
     /**
@@ -191,24 +174,7 @@ public class ProductsController {
      * @return a JSON flag of the success/failed result
      */
     public static String synchronizeChannelFamilies(Request request, Response response, User user) {
-        return json(response, doSynchronizeChannelFamilies());
-    }
-
-    /**
-     * Trigger a synchronization of Channel Families
-     *
-     * @return a boolean flag of the success/failed result
-     */
-    public static boolean doSynchronizeChannelFamilies() {
-        try {
-            ContentSyncManager csm = new ContentSyncManager();
-            csm.updateChannelFamilies(csm.readChannelFamilies());
-            return true;
-        }
-        catch (Exception e) {
-            log.fatal(e.getMessage(), e);
-            return false;
-        }
+        return json(response, new ContentSyncManager().doSynchronizeChannelFamilies());
     }
 
     /**
@@ -220,24 +186,7 @@ public class ProductsController {
      * @return a JSON flag of the success/failed result
      */
     public static String synchronizeRepositories(Request request, Response response, User user) {
-        return json(response, doSynchronizeRepositories());
-    }
-
-    /**
-     * Trigger a synchronization of Repositories
-     *
-     * @return a boolean flag of the success/failed result
-     */
-    public static boolean doSynchronizeRepositories() {
-        try {
-            ContentSyncManager csm = new ContentSyncManager();
-            csm.updateRepositories(null);
-            return true;
-        }
-        catch (Exception e) {
-            log.fatal(e.getMessage(), e);
-            return false;
-        }
+        return json(response, new ContentSyncManager().doSynchronizeRepositories());
     }
 
     /**
@@ -249,24 +198,7 @@ public class ProductsController {
      * @return a JSON flag of the success/failed result
      */
     public static String synchronizeSubscriptions(Request request, Response response, User user) {
-        return json(response, doSynchronizeSubscriptions());
-    }
-
-    /**
-     * Trigger a synchronization of Subscriptions
-     *
-     * @return a boolean flag of the success/failed result
-     */
-    public static boolean doSynchronizeSubscriptions() {
-        try {
-            ContentSyncManager csm = new ContentSyncManager();
-            csm.updateSubscriptions();
-            return true;
-        }
-        catch (Exception e) {
-            log.fatal(e.getMessage(), e);
-            return false;
-        }
+        return json(response, new ContentSyncManager().doSynchronizeSubscriptions());
     }
 
     /**

@@ -23,7 +23,7 @@ Feature: Setup containerized proxy3 on peripheral2
     When I reboot the "proxy3" host through SSH, waiting until it comes back
 
   Scenario: Log in as admin user
-    Given I am authorized for the "Admin" section on "peripheral2"
+    Given I am authorized for the "Admin" section on peripheral2
 
   Scenario: Bootstrap the proxy3 host as a salt minion of peripheral2
     When I follow the left menu "Systems > Bootstrapping"

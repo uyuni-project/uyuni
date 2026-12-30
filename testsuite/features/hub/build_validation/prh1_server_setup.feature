@@ -10,26 +10,26 @@ Feature: Hub setup and peripheral registration via administrator credentials for
   I want to register a peripheral using administrator username and password
 
   Scenario: Generate hub-signed SSL certificates for the peripheral
-    When I generate hub-signed SSL certificates for "peripheral1" on "hub"
+    When I generate hub-signed SSL certificates for "peripheral1" on hub
 
   Scenario: Transfer the hub-signed SSL certificates to the peripheral
-    When I copy the hub-signed SSL certificates for "peripheral1" from "hub"
-    And I trust the hub CA certificate on "peripheral1"
+    When I copy the hub-signed SSL certificates for "peripheral1" from hub
+    And I trust the hub CA certificate on peripheral1
 
   Scenario: Install the peripheral server with hub-signed certificates
-    When I install the peripheral server on "peripheral1" using the hub-signed certificates
-    And I wait until the server on "peripheral1" is ready
+    When I install the peripheral server on peripheral1 using the hub-signed certificates
+    And I wait until the server on peripheral1 is ready
 
   Scenario: Apply testsuite configuration to the peripheral server
-    When I apply the testsuite configuration on the peripheral server "peripheral1"
-    And I wait until the server on "peripheral1" is ready
+    When I apply the testsuite configuration on the peripheral server peripheral1
+    And I wait until the server on peripheral1 is ready
 
   Scenario: Log in as admin user on hub
-    Given I am authorized for the "Admin" section
+    Given I am authorized for the "Admin" section on hub
 
   Scenario: Verify Hub XMLRPC API is accessible on hub
-    When I wait until hub.conf exists in the hub xmlrpc container on "hub"
-    Then the Hub XMLRPC API should be running on "hub"
+    When I wait until hub.conf exists in the hub xmlrpc container on hub
+    Then the Hub XMLRPC API should be running on hub
 
   Scenario: Navigate to Peripherals Configuration on hub
     When I follow the left menu "Admin > Hub Configuration > Peripherals Configuration"
@@ -37,7 +37,7 @@ Feature: Hub setup and peripheral registration via administrator credentials for
 
   Scenario: Extend hub deployment check - verify container and config
     Then podman container "uyuni-hub-xmlrpc-0" should be running on "hub"
-    And the hub.conf on "hub" should contain the required configuration keys
+    And the hub.conf on hub should contain the required configuration keys
 
   Scenario: Register peripheral1 as a peripheral with administrator credentials
     When I add "peripheral1" as peripheral using administrator credentials
@@ -54,12 +54,12 @@ Feature: Hub setup and peripheral registration via administrator credentials for
     And I should see "peripheral1" hostname
 
   Scenario: Verify Hub Details are populated on the peripheral
-    Given I am authorized for the "Admin" section on "peripheral1"
+    Given I am authorized for the "Admin" section on peripheral1
     When I follow the left menu "Admin > Hub Configuration > Hub Details"
-    Then the Hub Details page on "peripheral1" should show the hub FQDN
+    Then the Hub Details page on peripheral1 should show the hub FQDN
 
   Scenario: Verify Setup Wizard on peripheral shows managed-by-hub notice
-    Given I am authorized for the "Admin" section on "peripheral1"
+    Given I am authorized for the "Admin" section on peripheral1
     When I follow the left menu "Admin > Setup Wizard > Products"
     And I wait until I see "This server is configured as a Peripheral server in a Hub configuration" text, refreshing the page
     Then I should see a "This server is configured as a Peripheral server in a Hub configuration" text

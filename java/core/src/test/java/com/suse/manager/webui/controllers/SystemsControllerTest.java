@@ -285,7 +285,7 @@ public class SystemsControllerTest extends BaseControllerTestCase {
     @MethodSource("provideValuesForFilterParser")
     public void testFilterParserIsProxy(String value, String expectedFilter, String expectedValue) {
         PageControl pc = new PageControl(0, 25, "name", true, "system_kind", value);
-        var parser = SystemsController.getFilterParser(pc, false);
+        var parser = SystemManager.getFilterParser(pc, false);
         var actualFilter = parser.apply(Optional.of(pc));
 
         assertEquals(String.format(" %s CAST(:filter_value AS BOOLEAN) ", expectedFilter), actualFilter.getFilter());
@@ -298,7 +298,7 @@ public class SystemsControllerTest extends BaseControllerTestCase {
 
     private static FilterWithValue parseFilter(String column, String data, boolean raiseErrors) {
         PageControl pc = new PageControl(0, 25, "name", true, column, data);
-        return SystemsController.getFilterParser(pc, raiseErrors).apply(Optional.of(pc));
+        return SystemManager.getFilterParser(pc, raiseErrors).apply(Optional.of(pc));
     }
 
     private static Stream<Arguments> provideTextFields() {

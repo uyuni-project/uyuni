@@ -1,0 +1,2 @@
+- Do not send an ETag for downloaded files, so proxies do not keep
+  serving outdated repository metadata (bsc#1297003)

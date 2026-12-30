@@ -18,6 +18,7 @@
 package com.redhat.rhn.frontend.action.channel;
 
 import com.redhat.rhn.domain.channel.ChannelArch;
+import com.redhat.rhn.domain.rhnpackage.PackageSearchType;
 import com.redhat.rhn.frontend.action.BaseSearchAction;
 import com.redhat.rhn.frontend.dto.PackageOverview;
 import com.redhat.rhn.frontend.struts.RequestContext;
@@ -62,26 +63,32 @@ public class PackageSearchAction extends BaseSearchAction {
 
         // Default to relevant channels if no search criteria was specified
         if (searchCriteria == null || searchCriteria.equals("")) {
-            searchCriteria = RELEVANT;
+            searchCriteria = PackageSearchType.RELEVANT.getValue();
         }
+        PackageSearchType searchType = PackageSearchType.fromValue(searchCriteria);
 
         // Handle the radio button selection for channel filtering
-        if (searchCriteria.equals(RELEVANT)) {
-            relevantFlag = true;
-        }
-        else if (searchCriteria.equals(ARCHITECTURE)) {
-            /* The search call will function as being scoped to architectures if the arch
-               list isn't null. In order to actually get radio-button-like functionality
-               we can't rely on the arch list coming in from the form to be null; the
-               user may have selected an arch but *not* the radio button for arch. If we
-               push off retrieving the arches until we know we want to use them, we can
-               get the desired functionality described by the UI.
-              */
-            selectedArches = form.getStrings(CHANNEL_ARCH);
-        }
-        else if (searchCriteria.equals(CHANNEL)) {
-            String sChannelId = form.getString(CHANNEL_FILTER);
-            filterChannelId = Long.parseLong(sChannelId);
+        switch (searchType) {
+            case RELEVANT -> {
+                relevantFlag = true;
+            }
+            case ARCHITECTURE -> {
+                /* The search call will function as being scoped to architectures if the arch
+                   list isn't null. In order to actually get radio-button-like functionality
+                   we can't rely on the arch list coming in from the form to be null; the
+                   user may have selected an arch but *not* the radio button for arch. If we
+                   push off retrieving the arches until we know we want to use them, we can
+                   get the desired functionality described by the UI.
+                  */
+                selectedArches = form.getStrings(CHANNEL_ARCH);
+            }
+            case CHANNEL -> {
+                String sChannelId = form.getString(CHANNEL_FILTER);
+                filterChannelId = Long.parseLong(sChannelId);
+            }
+            default -> {
+                // ALL: no filter
+            }
         }
 
         List<Map<String, String>> searchOptions = buildSearchOptions();
@@ -99,7 +106,7 @@ public class PackageSearchAction extends BaseSearchAction {
         request.setAttribute(ALL_CHANNELS, allChannels);
         request.setAttribute(CHANNEL_FILTER,
                         form.getString(CHANNEL_FILTER));
-        request.setAttribute(RELEVANT, relevantFlag ? "yes" : "no");
+        request.setAttribute(PackageSearchType.RELEVANT.getValue(), relevantFlag ? "yes" : "no");
         request.setAttribute(FINE_GRAINED, fineGrained);
 
         // Default where to search criteria
@@ -108,7 +115,7 @@ public class PackageSearchAction extends BaseSearchAction {
         if (!StringUtils.isBlank(searchString)) {
             List<PackageOverview> results =
                     performSearch(ctx, searchString, viewmode, fineGrained, selectedArches,
-                            filterChannelId, relevantFlag, searchCriteria);
+                            filterChannelId, relevantFlag, searchType);
 
             request.setAttribute(RequestContext.PAGE_LIST,
                     results != null ? results : Collections.emptyList());
@@ -128,19 +135,19 @@ public class PackageSearchAction extends BaseSearchAction {
      * @param selectedArches do we care about specific arches?
      * @param filterChannelId do we care about a specific channel?
      * @param relevantFlag do we only care about 'relevant to registered profiles"?
-     * @param searchCriteria the type of search we are doing
+     * @param searchType the type of search we are doing
      * @return list of package-overviews found
      * @throws XmlRpcFault bad communication with search server
      * @throws MalformedURLException possibly bad configuration for search server address
      */
     public List<PackageOverview> performSearch(RequestContext ctx, String searchString,
                     String viewmode, Boolean fineGrained, String[] selectedArches,
-            Long filterChannelId, boolean relevantFlag, String searchCriteria)
+            Long filterChannelId, boolean relevantFlag, PackageSearchType searchType)
            throws XmlRpcFault, MalformedURLException {
         List<PackageOverview> results =
                 PackageSearchHelper.performSearch(ctx.getWebSession().getId(),
                         searchString, viewmode, selectedArches, ctx.getCurrentUser()
-                                .getId(), fineGrained, filterChannelId, searchCriteria);
+                                .getId(), fineGrained, filterChannelId, searchType);
 
         // Perform any post-search logic that wasn't done by the search server
         results = removeDuplicateNames(results);
@@ -180,19 +187,19 @@ public class PackageSearchAction extends BaseSearchAction {
         String searchCriteria = form.getString(WHERE_CRITERIA);
         // Default to relevant channels if no search criteria was specified
         if (searchCriteria == null || searchCriteria.equals("")) {
-            form.set(WHERE_CRITERIA, RELEVANT);
+            form.set(WHERE_CRITERIA, PackageSearchType.RELEVANT.getValue());
         }
 
         String viewmode = form.getString("view_mode");
         if (viewmode.equals("")) { //first time viewing page
-            form.set(VIEW_MODE, OPT_NAME_AND_SUMMARY);
+            form.set(VIEW_MODE, PackageSearchHelper.OPT_NAME_AND_SUMMARY);
         }
 
         Boolean fineGrained = (Boolean) form.get(FINE_GRAINED);
         if (fineGrained == null) {
             fineGrained = false;
         }
-        if (OPT_FREE_FORM.equals(viewmode)) {
+        if (PackageSearchHelper.OPT_FREE_FORM.equals(viewmode)) {
             // adding a boolean of true to signify we want the results to be
             // constrained to closer matches, this will force the Lucene Queries
             // to use a "MUST" instead of the default "SHOULD".  It will not
@@ -229,10 +236,10 @@ public class PackageSearchAction extends BaseSearchAction {
     private List<Map<String, String>> buildSearchOptions() {
         List<Map<String, String>> searchOptions = new ArrayList<>();
         // setup the option list for select box (view_mode).
-        addOption(searchOptions, "packages.search.free_form", OPT_FREE_FORM);
-        addOption(searchOptions, "packages.search.name", OPT_NAME_ONLY);
-        addOption(searchOptions, "packages.search.name_and_desc", OPT_NAME_AND_DESC);
-        addOption(searchOptions, "packages.search.both", OPT_NAME_AND_SUMMARY);
+        addOption(searchOptions, "packages.search.free_form", PackageSearchHelper.OPT_FREE_FORM);
+        addOption(searchOptions, "packages.search.name", PackageSearchHelper.OPT_NAME_ONLY);
+        addOption(searchOptions, "packages.search.name_and_desc", PackageSearchHelper.OPT_NAME_AND_DESC);
+        addOption(searchOptions, "packages.search.both", PackageSearchHelper.OPT_NAME_AND_SUMMARY);
         return searchOptions;
     }
 

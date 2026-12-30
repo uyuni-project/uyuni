@@ -74,9 +74,9 @@ public class ProxySettingsManagerTest extends BaseTestCase {
     public void testStoreProxySettings() {
         ProxySettingsManager.storeProxySettings(proxySettingsDto, new RhnMockHttpServletRequest());
 
-        assertEquals(TEST_HOSTNAME, factory.getString(RhnConfiguration.KEYS.HTTP_PROXY));
-        assertEquals(TEST_USERNAME, factory.getString(RhnConfiguration.KEYS.HTTP_PROXY_USERNAME));
-        assertEquals(TEST_PASSWD, factory.getString(RhnConfiguration.KEYS.HTTP_PROXY_PASSWORD));
+        assertEquals(TEST_HOSTNAME, RhnConfigurationFactory.getString(RhnConfiguration.KEYS.HTTP_PROXY));
+        assertEquals(TEST_USERNAME, RhnConfigurationFactory.getString(RhnConfiguration.KEYS.HTTP_PROXY_USERNAME));
+        assertEquals(TEST_PASSWD, RhnConfigurationFactory.getString(RhnConfiguration.KEYS.HTTP_PROXY_PASSWORD));
 
         ProxySettingsDto emptySettings = new ProxySettingsDto();
         emptySettings.setHostname("");

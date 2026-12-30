@@ -518,7 +518,13 @@ public class RpmRepositoryWriter extends RepositoryWriter {
         if (channel.isCloned() && metadataType.equals(GROUP)) {
             // use a hack not to use ClonedChannel and it's getOriginal() method
             Long originalChannelId = ChannelManager.lookupOriginalId(channel);
+            if (originalChannelId == null) {
+                return null;
+            }
             Channel originalChannel = ChannelFactory.lookupById(originalChannelId);
+            if (originalChannel == null) {
+                return null;
+            }
             return getRepoMetadataRelativeFilename(originalChannel, metadataType);
         }
         return null;

@@ -40,11 +40,6 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Predicate;
-import jakarta.persistence.criteria.Root;
-
 /**
  *  HibernateFactory for the {@link com.redhat.rhn.domain.contentmgmt.ContentProject} class and related classes.
  */
@@ -169,13 +164,11 @@ public class ContentProjectFactory extends HibernateFactory {
      * @return Optional with ContentProject with given label
      */
     public static Optional<ContentProject> lookupProjectByLabelAndOrg(String label, Org org) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ContentProject> criteria = builder.createQuery(ContentProject.class);
-        Root<ContentProject> root = criteria.from(ContentProject.class);
-        criteria.where(builder.and(
-                builder.equal(root.get("label"), label),
-                builder.equal(root.get("org"), org)));
-        return getSession().createQuery(criteria).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM ContentProject p WHERE p.label = :label AND p.org = :org", ContentProject.class)
+                .setParameter("label", label)
+                .setParameter("org", org)
+                .uniqueResultOptional();
     }
 
     /**
@@ -186,13 +179,11 @@ public class ContentProjectFactory extends HibernateFactory {
      * @return Optional with ContentProject with given name
      */
     public static Optional<ContentProject> lookupProjectByNameAndOrg(String name, Org org) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ContentProject> criteria = builder.createQuery(ContentProject.class);
-        Root<ContentProject> root = criteria.from(ContentProject.class);
-        criteria.where(builder.and(
-                builder.equal(root.get("name"), name),
-                builder.equal(root.get("org"), org)));
-        return getSession().createQuery(criteria).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM ContentProject p WHERE p.name = :name AND p.org = :org", ContentProject.class)
+                .setParameter("name", name)
+                .setParameter("org", org)
+                .uniqueResultOptional();
     }
 
     /**
@@ -201,11 +192,10 @@ public class ContentProjectFactory extends HibernateFactory {
      * @return the ContentProjects in given organization
      */
     public static List<ContentProject> listProjects(Org org) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ContentProject> query = builder.createQuery(ContentProject.class);
-        Root<ContentProject> root = query.from(ContentProject.class);
-        query.where(builder.equal(root.get("org"), org));
-        return getSession().createQuery(query).list();
+        return getSession()
+                .createQuery("FROM ContentProject p WHERE p.org = :org", ContentProject.class)
+                .setParameter("org", org)
+                .list();
     }
 
     /**
@@ -251,13 +241,15 @@ public class ContentProjectFactory extends HibernateFactory {
      */
     public static Optional<ContentEnvironment> lookupEnvironmentByLabelAndProject(String label,
             ContentProject project) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ContentEnvironment> criteria = builder.createQuery(ContentEnvironment.class);
-        Root<ContentEnvironment> root = criteria.from(ContentEnvironment.class);
-        criteria.where(builder.and(
-                builder.equal(root.get("label"), label),
-                builder.equal(root.get("contentProject"), project)));
-        return getSession().createQuery(criteria).uniqueResultOptional();
+        return getSession()
+                .createQuery("""
+                        FROM ContentEnvironment e
+                        WHERE e.label = :label
+                        AND e.contentProject = :project
+                        """, ContentEnvironment.class)
+                .setParameter("label", label)
+                .setParameter("project", project)
+                .uniqueResultOptional();
     }
 
     /**
@@ -437,12 +429,7 @@ public class ContentProjectFactory extends HibernateFactory {
      * @return Optional of {@link com.redhat.rhn.domain.contentmgmt.SoftwareEnvironmentTarget}
      */
     public static Optional<SoftwareEnvironmentTarget> lookupEnvironmentTargetByChannelLabel(String label, User user) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<SoftwareEnvironmentTarget> query = builder.createQuery(SoftwareEnvironmentTarget.class);
-        Root<SoftwareEnvironmentTarget> from = query.from(SoftwareEnvironmentTarget.class);
-        query.where(builder.equal(from.get("channel").get("label"), label));
-        return getSession().createQuery(query)
-                .uniqueResultOptional()
+        return lookupEnvironmentTargetByChannelLabel(label)
                 .filter(tgt -> ChannelFactory.isAccessibleByUser(tgt.getChannel().getLabel(), user.getId()));
     }
 
@@ -451,10 +438,9 @@ public class ContentProjectFactory extends HibernateFactory {
      * @return list with all SoftwareEnvironmentTarget
      */
     public static List<SoftwareEnvironmentTarget> listSoftwareEnvironmentTarget() {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<SoftwareEnvironmentTarget> query = builder.createQuery(SoftwareEnvironmentTarget.class);
-        query.from(SoftwareEnvironmentTarget.class);
-        return getSession().createQuery(query).list();
+        return getSession()
+                .createQuery("FROM SoftwareEnvironmentTarget", SoftwareEnvironmentTarget.class)
+                .list();
     }
 
     /**
@@ -464,11 +450,11 @@ public class ContentProjectFactory extends HibernateFactory {
      * @return Optional of {@link com.redhat.rhn.domain.contentmgmt.SoftwareEnvironmentTarget}
      */
     public static Optional<SoftwareEnvironmentTarget> lookupEnvironmentTargetByChannelLabel(String label) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<SoftwareEnvironmentTarget> query = builder.createQuery(SoftwareEnvironmentTarget.class);
-        Root<SoftwareEnvironmentTarget> from = query.from(SoftwareEnvironmentTarget.class);
-        query.where(builder.equal(from.get("channel").get("label"), label));
-        return getSession().createQuery(query).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM SoftwareEnvironmentTarget t WHERE t.channel.label = :label",
+                        SoftwareEnvironmentTarget.class)
+                .setParameter("label", label)
+                .uniqueResultOptional();
     }
 
     /**
@@ -478,11 +464,10 @@ public class ContentProjectFactory extends HibernateFactory {
      * @return Optional of {@link com.redhat.rhn.domain.contentmgmt.SoftwareEnvironmentTarget}
      */
     public static Optional<SoftwareEnvironmentTarget> lookupSwEnvironmentTargetById(long id) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<SoftwareEnvironmentTarget> query = builder.createQuery(SoftwareEnvironmentTarget.class);
-        Root<SoftwareEnvironmentTarget> from = query.from(SoftwareEnvironmentTarget.class);
-        query.where(builder.equal(from.get("id"), id));
-        return getSession().createQuery(query).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM SoftwareEnvironmentTarget t WHERE t.id = :id", SoftwareEnvironmentTarget.class)
+                .setParameter("id", id)
+                .uniqueResultOptional();
     }
 
     /**
@@ -550,27 +535,23 @@ public class ContentProjectFactory extends HibernateFactory {
      */
     public static Optional<ProjectSource> lookupProjectSource(ContentProject project, Type sourceType,
             String sourceLabel, User user) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ProjectSource> query = builder.createQuery(sourceType.getSourceClass());
-        Root<ProjectSource> root = query.from(sourceType.getSourceClass());
-
-        Predicate sourcePredicate;
         switch (sourceType) {
             case SW_CHANNEL:
                 if (!ChannelFactory.isAccessibleByUser(sourceLabel, user.getId())) {
                     return empty();
                 }
-                sourcePredicate = builder.equal(root.get("channel").get("label"), sourceLabel);
-                break;
+                return getSession()
+                        .createQuery("""
+                                FROM SoftwareProjectSource s
+                                WHERE s.contentProject = :project
+                                AND s.channel.label = :sourceLabel
+                                """, ProjectSource.class)
+                        .setParameter("project", project)
+                        .setParameter("sourceLabel", sourceLabel)
+                        .uniqueResultOptional();
             default:
                 throw new IllegalArgumentException("Unsupported Source type " + sourceType);
         }
-
-        query.where(
-                builder.and(
-                        builder.equal(root.get("contentProject"), project),
-                        sourcePredicate));
-        return getSession().createQuery(query).uniqueResultOptional();
     }
 
     /**
@@ -602,11 +583,10 @@ public class ContentProjectFactory extends HibernateFactory {
      * @return the filters
      */
     public static List<ContentFilter> listFilters(User user) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ContentFilter> criteria = builder.createQuery(ContentFilter.class);
-        Root<ContentFilter> root = criteria.from(ContentFilter.class);
-        criteria.where(builder.equal(root.get("org"), user.getOrg()));
-        return getSession().createQuery(criteria).list();
+        return getSession()
+                .createQuery("FROM ContentFilter f WHERE f.org = :org", ContentFilter.class)
+                .setParameter("org", user.getOrg())
+                .list();
     }
 
     /**
@@ -616,11 +596,10 @@ public class ContentProjectFactory extends HibernateFactory {
      * @return the matching filter
      */
     public static Optional<ContentFilter> lookupFilterById(Long id) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ContentFilter> criteria = builder.createQuery(ContentFilter.class);
-        Root<ContentFilter> root = criteria.from(ContentFilter.class);
-        criteria.where(builder.equal(root.get("id"), id));
-        return getSession().createQuery(criteria).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM ContentFilter f WHERE f.id = :id", ContentFilter.class)
+                .setParameter("id", id)
+                .uniqueResultOptional();
     }
 
     /**
@@ -631,13 +610,11 @@ public class ContentProjectFactory extends HibernateFactory {
      * @return Optional with ContentProject with given label
      */
     public static Optional<ContentFilter> lookupFilterByNameAndOrg(String name, Org org) {
-        CriteriaBuilder builder = getSession().getCriteriaBuilder();
-        CriteriaQuery<ContentFilter> criteria = builder.createQuery(ContentFilter.class);
-        Root<ContentFilter> root = criteria.from(ContentFilter.class);
-        criteria.where(builder.and(
-                builder.equal(root.get("name"), name),
-                builder.equal(root.get("org"), org)));
-        return getSession().createQuery(criteria).uniqueResultOptional();
+        return getSession()
+                .createQuery("FROM ContentFilter f WHERE f.name = :name AND f.org = :org", ContentFilter.class)
+                .setParameter("name", name)
+                .setParameter("org", org)
+                .uniqueResultOptional();
     }
 
     /**

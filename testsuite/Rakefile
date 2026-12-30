@@ -53,7 +53,21 @@ RUN_HARD_LIMIT_BY_RUN_SET = {
   # wall 7200s
   /\Abuild_validation_smoke_tests_/ => 6900,
   # wall 3000s
-  /\Abuild_validation_retail_configure_proxy\z/ => 2800
+  /\Abuild_validation_retail_configure_proxy\z/ => 2800,
+  # CI secondary families: a time budget per family, not a pipeline wall. The nightly job has one 14 h timeout
+  # for everything, so a family stuck on repeated waits (e.g. a minion that cannot refresh its repositories)
+  # used to starve the families after it. Once the budget is spent the remaining scenarios fail fast and the
+  # report is still written. About 1.25x the duration of a healthy 5.1 nightly (build 251), rounded to 5 min.
+  # No budget for secondary_seq_shared_state: it changes shared state (e.g. the admin password) that a later
+  # scenario of the same family restores, and a deadline would skip that restore.
+  /\Asecondary_seq_server\z/ => 2100,
+  /\Asecondary_seq_clients\z/ => 4500,
+  /\Asecondary_seq_onboarding\z/ => 2700,
+  /\Asecondary_seq_salt\z/ => 3000,
+  /\Asecondary_seq_actions\z/ => 7200,
+  /\Asecondary_seq_proxy\z/ => 2700,
+  /\Asecondary_seq_misc\z/ => 2400,
+  /\Asecondary_seq_cobbler\z/ => 900
 }.freeze
 
 namespace :cucumber do
@@ -66,7 +80,16 @@ namespace :cucumber do
   Dir.glob(File.join(Dir.pwd, 'run_sets', '**', '*.yml')).each do |entry|
     features = YAML.safe_load(File.read(entry))
     fail "Skipping rake task for #{entry}, the YAML file is empty." if features.nil? || features.empty?
+    # A run set can list a feature that does not exist on this branch (e.g. after a partial backport).
+    # Cucumber would abort the whole run on it, so skip it with a warning instead.
+    missing_features, features = features.partition { |feature| !File.exist?(feature) }
+    warn "WARNING: #{File.basename(entry)}: skipping missing feature(s): #{missing_features.join(', ')}" unless missing_features.empty?
     filename = File.basename(entry, '.yml').to_sym
+    if features.empty?
+      # Keep the task defined (as a no-op) so callers invoking the run set do not abort on an unknown task.
+      task(filename) { warn "WARNING: cucumber:#{filename} has no existing feature to run, nothing done." }
+      next
+    end
     task_name = "cucumber:#{filename}"
     html_results = "#{result_folder}/output#{node_result_extension}_#{timestamp}-#{filename}.html"
     # Declare file export path to match the html report
@@ -183,7 +206,9 @@ namespace :parallel do
       timestamp = Time.now.strftime('%Y%m%d%H%M%S')
       json_results = "-f json -o #{result_folder}/output_#{timestamp}-#{run_set}-$TEST_ENV_NUMBER.json"
       html_results = "-f html -o #{result_folder}/output_#{timestamp}-#{run_set}-$TEST_ENV_NUMBER.html"
-      features = YAML.safe_load(File.read(File.join(Dir.pwd, 'run_sets', "#{run_set}.yml"))).join(' ')
+      features = YAML.safe_load(File.read(File.join(Dir.pwd, 'run_sets', "#{run_set}.yml")))
+      fail "Skipping rake task for #{entry}, the YAML file is empty." if features.nil? || features.empty?
+      features = features.join(' ')
       profiles = ENV.fetch('PROFILE', nil)
       include_profiles = profiles.nil? ? '--profile default' : "--profile #{profiles.gsub(',', ' --profile ')}"
       tags = ENV.fetch('TAGS', nil)

@@ -16,13 +16,17 @@
  */
 package com.redhat.rhn.taskomatic.task.repomd;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 import com.redhat.rhn.common.conf.Config;
 import com.redhat.rhn.common.conf.ConfigDefaults;
 import com.redhat.rhn.common.db.datasource.DataResult;
+import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.domain.channel.Channel;
 import com.redhat.rhn.domain.channel.ChannelFactory;
 import com.redhat.rhn.domain.channel.ChannelFactoryTest;
@@ -31,6 +35,7 @@ import com.redhat.rhn.domain.rhnpackage.PackageCapabilityTest;
 import com.redhat.rhn.domain.rhnpackage.PackageProvides;
 import com.redhat.rhn.domain.rhnpackage.PackageRequires;
 import com.redhat.rhn.frontend.dto.PackageDto;
+import com.redhat.rhn.manager.channel.ChannelManager;
 import com.redhat.rhn.manager.rhnpackage.PackageManager;
 import com.redhat.rhn.manager.rhnpackage.PackageManagerTest;
 import com.redhat.rhn.manager.satellite.Executor;
@@ -74,6 +79,32 @@ public class RpmRepositoryWriterTest extends JMockBaseTestCaseWithUser {
         channel.setChecksumType(ChannelFactory.findChecksumTypeByLabel("sha256"));
 
         metadataPath = mountPointDir.resolve(Path.of("rhn", "repodata", channel.getLabel()));
+    }
+
+    @Test
+    public void testDeletedClonedChannel() throws Exception {
+        Channel clonedChannel = ChannelFactoryTest.createTestClonedChannel(channel, user);
+        clonedChannel.setChecksumType(channel.getChecksumType());
+        clonedChannel = TestUtils.reload(clonedChannel);
+
+        // delete only the cloned channel original
+        HibernateFactory.getSession()
+                .createMutationQuery("DELETE FROM ClonedChannel WHERE id = :id")
+                .setParameter("id", clonedChannel.getId())
+                .executeUpdate();
+
+        assertNotNull(ChannelFactory.lookupById(clonedChannel.getId()));
+        assertNull(ChannelManager.lookupOriginalId(clonedChannel));
+
+        RpmRepositoryWriter writer = new RpmRepositoryWriter("rhn/repodata",
+                mountPointDir.toAbsolutePath().toString());
+        writer.setCommitTransaction(false);
+
+        // tests the RpmRepositoryWriter call stack:
+        // writeRepomdFiles -> loadRepoMetadataFile -> getRepoMetadataRelativeFilename
+        // with null ChannelManager.lookupOriginalId(channel)
+        Channel finalClonedChannel = clonedChannel;
+        assertDoesNotThrow(() -> writer.writeRepomdFiles(finalClonedChannel));
     }
 
     @Test

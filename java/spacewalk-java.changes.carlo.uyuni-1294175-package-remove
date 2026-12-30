@@ -1,0 +1,2 @@
+- Fix removePackage API entry timeout problem with Debian
+  packages removal (bsc#1294175)

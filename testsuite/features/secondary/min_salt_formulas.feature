@@ -11,11 +11,6 @@ Feature: Use salt formulas
    Scenario: Log in as org admin user
       Given I am authorized
 
-   #container already has locale formula installed
-   @skip_if_containerized_server
-   Scenario: Install the locale formula package on the server
-     When I manually install the "locale" formula on the server
-
    Scenario: I synchronize all Salt dynamic modules on "sle_minion"
      When I synchronize all Salt dynamic modules on "sle_minion"
 
@@ -166,10 +161,6 @@ Feature: Use salt formulas
      Then the timezone on "sle_minion" should be "CET"
      And the keymap on "sle_minion" should be "us"
      And the language on "sle_minion" should be "en_US.UTF-8"
-
-  @skip_if_containerized_server
-  Scenario: Cleanup: uninstall formula package from the server
-     When I manually uninstall the "locale" formula from the server
 
   Scenario: Cleanup: remove remaining systems from SSM after formula tests
      When I click on the clear SSM button

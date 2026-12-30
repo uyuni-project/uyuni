@@ -66,24 +66,12 @@ public class RhnHttpServletRequest extends HttpServletRequestWrapper {
     public StringBuffer getRequestURL() {
         try {
             URL u = new URL(super.getRequestURL().toString());
-            return new StringBuffer(new URL(getProtocol(),
+            return new StringBuffer(new URL(isSecure() ? "https" : "http",
                     getServerName(), u.getPort(), u.getFile()).toExternalForm());
         }
         catch (MalformedURLException e) {
             throw new IllegalArgumentException("Bad argument when creating URL");
         }
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public String getProtocol() {
-        if (isSecure()) {
-            return "https";
-        }
-
-        return "http";
     }
 
     /**

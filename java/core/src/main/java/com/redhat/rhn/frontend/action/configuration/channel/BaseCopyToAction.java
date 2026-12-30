@@ -67,7 +67,7 @@ public abstract class BaseCopyToAction extends RhnAction {
         //if its not submitted
         // ==> this is the first visit to this page
         // clear the 'dirty set'
-        if (req.getParameter(SUBMITTED) == null) {
+        if (req.getParameter(RequestContext.SUBMITTED) == null) {
             RhnSet set = getSetDecl().get(user);
             set.clear();
             RhnSetManager.store(set);

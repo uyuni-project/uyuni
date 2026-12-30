@@ -45,7 +45,7 @@ public class VirtualInstanceManufacturer {
     private VirtualInstance createVirtualInstance(VirtualInstanceState state) {
         VirtualInstance guest = new VirtualInstance();
         String unique = TestUtils.randomString();
-        guest.setUuid(UUID.randomUUID().toString().replaceAll("-", ""));
+        guest.setUuid(UUID.randomUUID().toString().replace("-", ""));
         guest.setName(unique);
         guest.setType(VirtualInstanceFactory.getInstance().getParaVirtType());
         guest.setTotalMemory(1024L * DEFAULT_GUEST_RAM_MB);

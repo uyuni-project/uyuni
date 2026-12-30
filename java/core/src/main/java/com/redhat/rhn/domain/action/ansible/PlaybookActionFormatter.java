@@ -115,8 +115,7 @@ public class PlaybookActionFormatter extends ActionFormatter {
             List<Map<String, List<Map<String, Map<String, Object>>>>> plays = getNestedValue(
                     result, "changes", "ret", "plays");
             if (plays != null) {
-                List<Map<String, Map<String, Object>>> tasks = plays.get(0).get("tasks");
-                tasks.forEach(t -> hosts.addAll(t.get("hosts").keySet()));
+                plays.forEach(play -> play.get("tasks").forEach(t -> hosts.addAll(t.get("hosts").keySet())));
             }
         }
         return hosts;
@@ -125,7 +124,11 @@ public class PlaybookActionFormatter extends ActionFormatter {
     private <T> T getNestedValue(Map<String, Object> map, String... keys) {
         Object value = map;
         for (String key : keys) {
-            value = ((Map<String, Object>) value).get(key);
+            // a test mode run or a failed module call stores "changes: {}", without "ret"
+            if (!(value instanceof Map<?, ?> level)) {
+                return null;
+            }
+            value = level.get(key);
         }
         return (T) value;
     }

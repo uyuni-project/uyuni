@@ -87,7 +87,7 @@ public class KickstartAdvancedOptionsAction extends RhnAction {
         }
 
         // store/refresh the submitted data
-        if (request.getParameter(SUBMITTED) != null) {
+        if (request.getParameter(RequestContext.SUBMITTED) != null) {
 
             ActionErrors messages = new ActionErrors();
 

@@ -14,11 +14,12 @@ Feature: Hub peripheral registration using access tokens
   I want to register a peripheral using a pre-issued access token (plan A-03/A-04)
 
   Scenario: Issue a new access token on peripheral1 for the hub
-    Given I am authorized for the "Admin" section on "peripheral1"
-    When I issue a new access token for hub on "peripheral1"
+    Given I am authorized for the "Admin" section on peripheral1
+    When I issue a new access token for hub on peripheral1
     Then I should see a "New token successfully issued" text
 
   Scenario: Register peripheral1 as peripheral using its access token - same CA
+    Given I am authorized for the "Admin" section on hub
     When I add "peripheral1" as peripheral using its access token
     And I wait until I see "is currently registered as peripheral of this hub" text
     Then I should see "peripheral1" in peripherals list
@@ -38,49 +39,53 @@ Feature: Hub peripheral registration using access tokens
     Then I should see a registration failure error
 
   Scenario: Negative - token issued for wrong FQDN is rejected
-    Given I am authorized for the "Admin" section on "peripheral1"
-    When I issue a new access token for wrong FQDN on "peripheral1"
+    Given I am authorized for the "Admin" section on peripheral1
+    When I issue a new access token for wrong FQDN on peripheral1
+    And I am authorized for the "Admin" section on hub
     And I add "peripheral1" as peripheral using its wrong-FQDN token
     Then I should see a token rejection error
     And I should not see "peripheral1" in peripherals list
 
   Scenario: Issue a fresh token on peripheral1 for the invalidation test
-    Given I am authorized for the "Admin" section on "peripheral1"
-    When I issue a new access token for hub on "peripheral1"
+    Given I am authorized for the "Admin" section on peripheral1
+    When I issue a new access token for hub on peripheral1
     Then I should see a "New token successfully issued" text
 
   Scenario: Negative - invalidated token is rejected
-    When I invalidate the token I just issued on "peripheral1"
+    When I invalidate the token I just issued on peripheral1
+    And I am authorized for the "Admin" section on hub
     And I add "peripheral1" as peripheral using its invalidated token without root CA
     Then I should see a token rejection error
     And I should not see "peripheral1" in peripherals list
 
   @peripheral2
   Scenario: Install the peripheral server on peripheral2 with its own certificate
-    When I install the peripheral server on "peripheral2" with its own self-signed certificate
-    And I wait until the server on "peripheral2" is ready
+    When I install the peripheral server on peripheral2 with its own self-signed certificate
+    And I wait until the server on peripheral2 is ready
 
   @peripheral2
   Scenario: Log in as admin user on peripheral2 for cross-CA registration tests
-    Given I am authorized for the "Admin" section on "peripheral2"
+    Given I am authorized for the "Admin" section on peripheral2
 
   @peripheral2
   Scenario: Negative - cross-CA registration without root CA is rejected
-    When I issue a new access token for hub on "peripheral2"
+    When I issue a new access token for hub on peripheral2
+    And I am authorized for the "Admin" section on hub
     And I add "peripheral2" as peripheral using its access token without root CA
     Then I should see a token rejection error
     And I should not see "peripheral2" in peripherals list
-    When I invalidate the token I just issued on "peripheral2"
+    When I invalidate the token I just issued on peripheral2
 
   @peripheral2
   Scenario: Fetch root CA from peripheral2 with a different CA for cross-CA registration
-    Given I am authorized for the "Admin" section on "peripheral2"
-    When I fetch root CA certificate from "peripheral2"
-    And I issue a new access token for hub on "peripheral2"
+    Given I am authorized for the "Admin" section on peripheral2
+    When I fetch root CA certificate from peripheral2
+    And I issue a new access token for hub on peripheral2
     Then I should see a "New token successfully issued" text
 
   @peripheral2
   Scenario: Register peripheral2 as peripheral using token and pasted root CA
+    Given I am authorized for the "Admin" section on hub
     When I add "peripheral2" as peripheral using its access token and pasted root CA
     And I wait until I see "is currently registered as peripheral of this hub" text
     Then I should see "peripheral2" in peripherals list
@@ -97,12 +102,13 @@ Feature: Hub peripheral registration using access tokens
 
   @peripheral2
   Scenario: Issue a second access token on peripheral2 for upload CA test
-    Given I am authorized for the "Admin" section on "peripheral2"
-    When I issue a new access token for hub on "peripheral2"
+    Given I am authorized for the "Admin" section on peripheral2
+    When I issue a new access token for hub on peripheral2
     Then I should see a "New token successfully issued" text
 
   @peripheral2
   Scenario: Register peripheral2 as peripheral using token and uploaded CA file
+    Given I am authorized for the "Admin" section on hub
     When I add "peripheral2" as peripheral using its access token and uploaded CA file
     And I wait until I see "is currently registered as peripheral of this hub" text
     Then I should see "peripheral2" in peripherals list

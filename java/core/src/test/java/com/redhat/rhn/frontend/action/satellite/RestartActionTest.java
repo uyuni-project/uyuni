@@ -21,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import com.redhat.rhn.common.conf.Config;
 import com.redhat.rhn.domain.role.RoleFactory;
-import com.redhat.rhn.frontend.struts.RhnAction;
+import com.redhat.rhn.frontend.struts.RequestContext;
 import com.redhat.rhn.testing.RhnPostMockStrutsTestCase;
 
 import org.apache.struts.action.DynaActionForm;
@@ -58,7 +58,7 @@ public class RestartActionTest extends RhnPostMockStrutsTestCase {
     @Test
     public void testExecuteSubmitTrue() {
 
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addRequestParameter(RestartAction.RESTART, Boolean.TRUE.toString());
         actionPerform();
         testActionHasMessages(new String[]{"restart.config.success"});
@@ -68,7 +68,7 @@ public class RestartActionTest extends RhnPostMockStrutsTestCase {
     @Test
     public void testExecuteSubmitFalse() {
 
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.TRUE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.TRUE.toString());
         addRequestParameter(RestartAction.RESTART, Boolean.FALSE.toString());
         actionPerform();
         testActionHasMessages(new String[]{"restart.config.norestart"});
@@ -78,7 +78,7 @@ public class RestartActionTest extends RhnPostMockStrutsTestCase {
     @Test
     public void testExecuteRefresh() {
 
-        addRequestParameter(RhnAction.SUBMITTED, Boolean.FALSE.toString());
+        addRequestParameter(RequestContext.SUBMITTED, Boolean.FALSE.toString());
         addRequestParameter(RestartAction.RESTART, Boolean.FALSE.toString());
         addRequestParameter(RestartAction.RESTARTED, Boolean.TRUE.toString());
         actionPerform();

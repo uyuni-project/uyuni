@@ -431,8 +431,7 @@ public class ServerGroupHandler extends BaseHandler {
 
     private List<Long> activeSystemsInGroup(User loggedInUser, String systemGroupName) {
         ServerGroup sg = lookup(systemGroupName, loggedInUser);
-        RhnConfigurationFactory factory = RhnConfigurationFactory.getSingleton();
-        Long threshold = factory.getLong(RhnConfiguration.KEYS.SYSTEM_CHECKIN_THRESHOLD);
+        Long threshold = RhnConfigurationFactory.getLong(RhnConfiguration.KEYS.SYSTEM_CHECKIN_THRESHOLD);
         return serverGroupManager.listActiveServers(sg, threshold);
     }
 
@@ -475,8 +474,7 @@ public class ServerGroupHandler extends BaseHandler {
     @ReadOnly
     public List<Long> listInactiveSystemsInGroup(User loggedInUser,
             String systemGroupName) {
-        RhnConfigurationFactory factory = RhnConfigurationFactory.getSingleton();
-        Long threshold = factory.getLong(RhnConfiguration.KEYS.SYSTEM_CHECKIN_THRESHOLD);
+        Long threshold = RhnConfigurationFactory.getLong(RhnConfiguration.KEYS.SYSTEM_CHECKIN_THRESHOLD);
         return listInactiveSystemsInGroup(loggedInUser, systemGroupName,
                 threshold.intValue());
     }
@@ -531,8 +529,9 @@ public class ServerGroupHandler extends BaseHandler {
      * @param systemGroupName the system group
      * @param errataIds List of errata IDs to apply (as Integers)
      * @param earliestOccurrence Earliest occurrence of the errata update
-     * @param onlyRelevant If true not all erratas are applied to all systems.
-     *        Systems get only the erratas relevant for them.
+     * @param onlyRelevant If true and any of the given errata applies to none of the given systems,
+     *        an InvalidErrataException is thrown and nothing is scheduled.
+     *        Each system gets only the errata relevant to it.
      * @return list of action ids, exception thrown otherwise
      * @since 24
      *
@@ -542,7 +541,9 @@ public class ServerGroupHandler extends BaseHandler {
      * @apidoc.param #param("string", "systemGroupName")
      * @apidoc.param #array_single("int", "errataIds")
      * @apidoc.param #param("$date", "earliestOccurrence")
-     * @apidoc.param #param("boolean", "onlyRelevant")
+     * @apidoc.param #param_desc("boolean", "onlyRelevant",
+     *          "If true and any of the given errata applies to none of the given systems, the call fails
+     *          without scheduling anything. Each system gets only the errata relevant to it.")
      * @apidoc.returntype #array_single("int", "actionId")
      */
     public List<Long> scheduleApplyErrataToActive(User loggedInUser, String systemGroupName,

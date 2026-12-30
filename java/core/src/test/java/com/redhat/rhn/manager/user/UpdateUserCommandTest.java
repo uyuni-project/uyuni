@@ -127,14 +127,13 @@ public class UpdateUserCommandTest extends BaseTestCase {
     @Test
     public void testValidPassword() {
         command.setEmail("jesusr@redhat.com");
-        RhnConfigurationFactory factory = RhnConfigurationFactory.getSingleton();
         // = minlen
         assertPassword(StringUtils.repeat(
-                "a", factory.getInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN)), command
+                "a", RhnConfigurationFactory.getInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MIN)), command
         );
         // = maxlen
         assertPassword(StringUtils.repeat(
-                "a", factory.getInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MAX)), command
+                "a", RhnConfigurationFactory.getInteger(RhnConfiguration.KEYS.PSW_CHECK_LENGTH_MAX)), command
         );
 
         // random string

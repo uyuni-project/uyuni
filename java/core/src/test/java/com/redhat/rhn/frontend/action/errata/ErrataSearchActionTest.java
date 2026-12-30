@@ -19,7 +19,7 @@ package com.redhat.rhn.frontend.action.errata;
 import com.redhat.rhn.domain.errata.Errata;
 import com.redhat.rhn.domain.errata.ErrataFactoryTest;
 import com.redhat.rhn.frontend.action.BaseSearchAction;
-import com.redhat.rhn.frontend.struts.RhnAction;
+import com.redhat.rhn.frontend.struts.RequestContext;
 import com.redhat.rhn.frontend.struts.RhnHelper;
 import com.redhat.rhn.testing.ActionHelper;
 import com.redhat.rhn.testing.BaseTestCase;
@@ -43,12 +43,12 @@ public class ErrataSearchActionTest extends BaseTestCase {
 
         ah.setUpAction(action, RhnHelper.DEFAULT_FORWARD);
         ah.getForm().set(BaseSearchAction.VIEW_MODE, BaseSearchAction.OPT_ADVISORY);
-        ah.getForm().set(RhnAction.SUBMITTED, Boolean.TRUE);
+        ah.getForm().set(RequestContext.SUBMITTED, Boolean.TRUE);
         RhnMockHttpServletRequest request = ah.getRequest();
         request.addParameter(BaseSearchAction.SEARCH_STR, name);
         request.addParameter(BaseSearchAction.VIEW_MODE, BaseSearchAction.OPT_ADVISORY);
         request.addParameter(BaseSearchAction.FINE_GRAINED, "on");
-        request.addParameter(BaseSearchAction.SUBMITTED, "true");
+        request.addParameter(RequestContext.SUBMITTED, "true");
 
         ah.setupClampListBounds();
 

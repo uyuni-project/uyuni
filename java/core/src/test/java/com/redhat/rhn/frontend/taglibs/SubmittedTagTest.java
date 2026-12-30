@@ -18,7 +18,7 @@ package com.redhat.rhn.frontend.taglibs;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.redhat.rhn.frontend.struts.RhnAction;
+import com.redhat.rhn.frontend.struts.RequestContext;
 import com.redhat.rhn.testing.BaseTestCase;
 import com.redhat.rhn.testing.RhnMockHttpServletRequest;
 import com.redhat.rhn.testing.RhnMockJspWriter;
@@ -52,7 +52,7 @@ public class SubmittedTagTest extends BaseTestCase {
 
         RhnMockJspWriter rout = (RhnMockJspWriter) tth.getPageContext().getOut();
 
-        assertTrue(rout.toString().contains(RhnAction.SUBMITTED));
+        assertTrue(rout.toString().contains(RequestContext.SUBMITTED));
         assertTrue(rout.toString().contains(SubmittedTag.HIDDEN));
         assertTrue(rout.toString().contains(SubmittedTag.TRUE));
     }

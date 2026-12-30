@@ -71,6 +71,9 @@ import java.util.stream.Collectors;
  * Utility methods for creating SUSE related test data.
  */
 public class SUSEProductTestUtils extends HibernateFactory {
+    public static final long RANCHER_PRODUCT_ID = 2247L;
+    public static final long K3S_PRODUCT_ID = 3349L;
+    public static final long OBSERVABILITY_PRODUCT_ID = 3430L;
 
     public static class TestContentSyncManager extends ContentSyncManager {
         public TestContentSyncManager() {
@@ -448,6 +451,71 @@ public class SUSEProductTestUtils extends HibernateFactory {
         product.setProductId(2474);
         product.setChannelFamily(cfsles);
         product.setBase(false);
+        product.setReleaseStage(ReleaseStage.released);
+        TestUtils.saveAndFlush(product); //reassign variable if still needed
+    }
+
+    /**
+     * Create SUSE Vendor products with MLM unsupported channel families
+     */
+    public static void createProductsWithUnsupportedChannelFamilies() {
+        ChannelFamily cfRancher = ChannelFamilyFactory.lookupByLabel("RANCHER-X86", null);
+        if (cfRancher == null) {
+            cfRancher = new ChannelFamily();
+            cfRancher.setLabel("RANCHER-X86");
+            cfRancher.setName("RANCHER-X86");
+            cfRancher = TestUtils.saveAndFlush(cfRancher);
+        }
+
+        ChannelFamily cfK3s = ChannelFamilyFactory.lookupByLabel("K3S-X86", null);
+        if (cfK3s == null) {
+            cfK3s = new ChannelFamily();
+            cfK3s.setLabel("K3S-X86");
+            cfK3s.setName("K3S-X86");
+            cfK3s = TestUtils.saveAndFlush(cfK3s);
+        }
+
+        ChannelFamily cfObservability = ChannelFamilyFactory.lookupByLabel("OBSERVABILITY", null);
+        if (cfObservability == null) {
+            cfObservability = new ChannelFamily();
+            cfObservability.setLabel("OBSERVABILITY");
+            cfObservability.setName("OBSERVABILITY");
+            cfObservability = TestUtils.saveAndFlush(cfObservability);
+        }
+
+        SUSEProduct product = new SUSEProduct();
+        product.setName("rancher");
+        product.setVersion("2.4.15");
+        product.setFriendlyName("SUSE Rancher 2.4.15");
+        product.setArch(null);
+        product.setProductId(RANCHER_PRODUCT_ID);
+        product.setChannelFamily(cfRancher);
+        product.setBase(true);
+        product.setFree(false);
+        product.setReleaseStage(ReleaseStage.released);
+        TestUtils.saveAndFlush(product); //reassign variable if still needed
+
+        product = new SUSEProduct();
+        product.setName("k3s");
+        product.setVersion("1.32.11");
+        product.setFriendlyName("SUSE Rancher Prime: K3s 1.32.11 x86_64");
+        product.setArch(PackageFactory.lookupPackageArchByLabel("x86_64"));
+        product.setProductId(K3S_PRODUCT_ID);
+        product.setChannelFamily(cfK3s);
+        product.setBase(true);
+        product.setFree(false);
+        product.setReleaseStage(ReleaseStage.released);
+        TestUtils.saveAndFlush(product); //reassign variable if still needed
+
+        product = new SUSEProduct();
+        product.setName("observability");
+        product.setVersion("2.10.1");
+        product.setFriendlyName("SUSE Observability 2.10.1");
+        product.setArch(null);
+        product.setProductId(OBSERVABILITY_PRODUCT_ID);
+        product.setChannelFamily(cfObservability);
+        product.setBase(true);
+        product.setFree(false);
         product.setReleaseStage(ReleaseStage.released);
         TestUtils.saveAndFlush(product); //reassign variable if still needed
     }

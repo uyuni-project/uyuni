@@ -36,10 +36,9 @@ public final class ProxySettingsManager {
      * @return proxy settings
      */
     public static ProxySettingsDto getProxySettings() {
-        RhnConfigurationFactory factory = RhnConfigurationFactory.getSingleton();
         ProxySettingsDto settings = new ProxySettingsDto();
-        settings.setHostname(factory.getString(RhnConfiguration.KEYS.HTTP_PROXY));
-        settings.setUsername(factory.getString(RhnConfiguration.KEYS.HTTP_PROXY_USERNAME));
+        settings.setHostname(RhnConfigurationFactory.getString(RhnConfiguration.KEYS.HTTP_PROXY));
+        settings.setUsername(RhnConfigurationFactory.getString(RhnConfiguration.KEYS.HTTP_PROXY_USERNAME));
         return settings;
     }
 

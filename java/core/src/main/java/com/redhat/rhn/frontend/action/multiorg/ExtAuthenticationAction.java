@@ -69,7 +69,7 @@ public class ExtAuthenticationAction extends RhnAction {
             }
 
             Boolean keepRoles = (Boolean) daForm.get("keep_roles");
-            boolean keepTempRoles = factory.getBoolean(RhnConfiguration.KEYS.EXTAUTH_KEEP_TEMPROLES);
+            boolean keepTempRoles = RhnConfigurationFactory.getBoolean(RhnConfiguration.KEYS.EXTAUTH_KEEP_TEMPROLES);
             if (keepTempRoles && !BooleanUtils.toBoolean(keepRoles)) {
                 // if the option was turned off, delete temporary roles
                 // across the whole satellite
@@ -90,8 +90,7 @@ public class ExtAuthenticationAction extends RhnAction {
     private void setupForm(HttpServletRequest request, DynaActionForm form) {
         RequestContext ctx = new RequestContext(request);
         User user = ctx.getCurrentUser();
-        RhnConfigurationFactory factory = RhnConfigurationFactory.getSingleton();
-        Boolean useOrgUnit = factory.getBoolean(RhnConfiguration.KEYS.EXTAUTH_USE_ORGUNIT);
+        Boolean useOrgUnit = RhnConfigurationFactory.getBoolean(RhnConfiguration.KEYS.EXTAUTH_USE_ORGUNIT);
         form.set("use_ou", useOrgUnit);
 
         DataList<OrgDto> dr = OrgManager.activeOrgs(user);
@@ -105,7 +104,7 @@ public class ExtAuthenticationAction extends RhnAction {
         }
         request.setAttribute("orgs", orgs);
 
-        Long actOrgId = factory.getLong(RhnConfiguration.KEYS.EXTAUTH_DEFAULT_ORGID);
+        Long actOrgId = RhnConfigurationFactory.getLong(RhnConfiguration.KEYS.EXTAUTH_DEFAULT_ORGID);
         if (actOrgId != null) {
             form.set("to_org", actOrgId.toString());
         }
@@ -113,7 +112,7 @@ public class ExtAuthenticationAction extends RhnAction {
             form.set("to_org", null);
         }
 
-        Boolean keepRoles = factory.getBoolean(RhnConfiguration.KEYS.EXTAUTH_KEEP_TEMPROLES);
+        Boolean keepRoles = RhnConfigurationFactory.getBoolean(RhnConfiguration.KEYS.EXTAUTH_KEEP_TEMPROLES);
         form.set("keep_roles", keepRoles);
     }
 }

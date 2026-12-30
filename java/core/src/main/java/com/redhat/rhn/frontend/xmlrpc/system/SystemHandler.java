@@ -102,7 +102,6 @@ import com.redhat.rhn.domain.state.VersionConstraints;
 import com.redhat.rhn.domain.token.ActivationKey;
 import com.redhat.rhn.domain.token.ActivationKeyFactory;
 import com.redhat.rhn.domain.user.User;
-import com.redhat.rhn.frontend.action.kickstart.KickstartHelper;
 import com.redhat.rhn.frontend.context.Context;
 import com.redhat.rhn.frontend.dto.ActivationKeyDto;
 import com.redhat.rhn.frontend.dto.ErrataOverview;
@@ -205,7 +204,6 @@ import com.suse.manager.model.attestation.CoCoEnvironmentType;
 import com.suse.manager.model.attestation.ServerCoCoAttestationConfig;
 import com.suse.manager.model.attestation.ServerCoCoAttestationReport;
 import com.suse.manager.model.products.migration.MigrationDataFactory;
-import com.suse.manager.webui.controllers.SystemsController;
 import com.suse.manager.webui.services.pillar.MinionPillarManager;
 import com.suse.manager.webui.utils.gson.BootstrapParameters;
 import com.suse.manager.xmlrpc.NoSuchHistoryEventException;
@@ -3225,8 +3223,8 @@ public class SystemHandler extends BaseHandler {
                     "No Kickstart Profile found with label: " + profileName);
         }
 
-        KickstartHelper helper = new KickstartHelper(request);
-        String host = helper.getKickstartHost();
+        String host = KickstartScheduleCommand.getKickstartHost(
+                request.getHeader(KickstartScheduleCommand.XRHNPROXYAUTH));
 
         KickstartScheduleCommand cmd = new KickstartScheduleCommand(
                 Long.valueOf(sid),
@@ -3935,8 +3933,9 @@ public class SystemHandler extends BaseHandler {
      * @param errataIds List of errata IDs to apply (as Integers)
      * @param earliestOccurrence Earliest occurrence of the errata update
      * @param allowModules Allow this API call, despite modular content being present
-     * @param onlyRelevant If true not all erratas are applied to all systems.
-     *        Systems get only the erratas relevant for them.
+     * @param onlyRelevant If true and any of the given errata applies to none of the given systems,
+     *        InvalidErrataException is thrown and nothing is scheduled.
+     *        Each system gets only the errata relevant to it.
      * @return list of action ids, exception thrown otherwise
      * @since 24
      *
@@ -3949,7 +3948,8 @@ public class SystemHandler extends BaseHandler {
      * @apidoc.param #param_desc("boolean", "allowModules",
      *          "Allow this API call, despite modular content being present")
      * @apidoc.param #param_desc("boolean", "onlyRelevant",
-     *          "If true not all erratas are applied to all systems. Systems get only the erratas relevant for them.")
+     *          "If true and any of the given errata applies to none of the given systems, the call fails
+     *          without scheduling anything. Each system gets only the errata relevant to it.")
      * @param allowVendorChange boolean
      * @apidoc.returntype #array_single("int", "actionId")
      */
@@ -4092,7 +4092,9 @@ public class SystemHandler extends BaseHandler {
      * @param errataIds List of errata IDs to apply (as Integers)
      * @param earliestOccurrence Earliest occurrence of the errata update
      * @param allowModules Allow this API call, despite modular content being present
-     * @param onlyRelevant boolean
+     * @param onlyRelevant If true and any of the given errata applies to none of the given systems,
+     *        InvalidErrataException is thrown and nothing is scheduled.
+     *        Each system gets only the errata relevant to it.
      * @return list of action ids, exception thrown otherwise
      * @since 24
      *
@@ -4104,7 +4106,9 @@ public class SystemHandler extends BaseHandler {
      * @apidoc.param #param("$date", "earliestOccurrence")
      * @apidoc.param #param_desc("boolean", "allowModules",
      *          "Allow this API call, despite modular content being present")
-     * @apidoc.param #param("boolean", "onlyRelevant")
+     * @apidoc.param #param_desc("boolean", "onlyRelevant",
+     *          "If true and any of the given errata applies to none of the given systems, the call fails
+     *          without scheduling anything. Each system gets only the errata relevant to it.")
      * @apidoc.returntype #array_single("int", "actionId")
      */
     public List<Long> scheduleApplyErrata(User loggedInUser, List<Integer> sid, List<Integer> errataIds,
@@ -7111,7 +7115,7 @@ public class SystemHandler extends BaseHandler {
         }
         pc.setSortDescending(sortDescending);
         DataResult<SystemOverview> dr = SystemManager.systemListNew(
-                loggedInUser, SystemsController.getFilterParser(pc, true), pc);
+                loggedInUser, SystemManager.getFilterParser(pc, true), pc);
         dr.elaborate();
         Map<String, Object> result = new HashMap<>();
         result.put("total", dr.getTotalSize());
