@@ -1105,6 +1105,28 @@ public class ErrataFactory extends HibernateFactory {
      * @param cloned the cloned errata that needs syncing
      */
     public static void syncErrataDetails(ClonedErrata cloned) {
+        refreshChannels(syncErrataDetailsDeferringChannelRefresh(cloned));
+    }
+
+    /**
+     * Refresh the newest packages cache of the channels and request the regeneration of their repodata
+     * @param channels the channels
+     */
+    public static void refreshChannels(Collection<Channel> channels) {
+        channels.forEach(c -> {
+            ChannelFactory.refreshNewestPackageCache(c, "sync errata");
+            ChannelManager.queueChannelChange(c.getLabel(), "java::syncErrata", "Errata synced");
+        });
+    }
+
+    /**
+     * Sync all the errata details from one errata to another, like {@link #syncErrataDetails(ClonedErrata)},
+     * but leave refreshing the channels to the caller. This avoids refreshing the same channel again for every
+     * synced errata.
+     * @param cloned the cloned errata that needs syncing
+     * @return the channels to refresh, see {@link #refreshChannels(Collection)}
+     */
+    public static Set<Channel> syncErrataDetailsDeferringChannelRefresh(ClonedErrata cloned) {
         Errata original = cloned.getOriginal();
 
         //Set the easy things first ;)
@@ -1141,19 +1163,18 @@ public class ErrataFactory extends HibernateFactory {
         if (previousAdvisoryStatus != cloned.getAdvisoryStatus() &&
                 (previousAdvisoryStatus == RETRACTED || cloned.getAdvisoryStatus() == RETRACTED)) {
             boolean retract = (cloned.getAdvisoryStatus() == RETRACTED);
-            cloned.getChannels().forEach(c -> {
-                processRetracted(cloned.getId(), c.getId(), retract);
-                ChannelFactory.refreshNewestPackageCache(c, "sync errata");
-                ChannelManager.queueChannelChange(c.getLabel(), "java::syncErrata", "Errata synced");
-            });
+            cloned.getChannels().forEach(c -> processRetracted(cloned.getId(), c.getId(), retract));
+            return new HashSet<>(cloned.getChannels());
         }
+        return Set.of();
     }
 
     private static void processRetracted(long errataId, long channelId, boolean retract) {
         List<Long> erratumPids = ErrataFactory.listErrataChannelPackages(channelId, errataId);
         if (retract) {
             ErrataCacheManager.deleteCacheEntriesForChannelErrata(channelId, List.of(errataId));
-            ErrataCacheManager.deleteCacheEntriesForChannelPackages(channelId, erratumPids);
+            // a retracted package must not be offered by any channel the systems are subscribed to
+            ErrataCacheManager.deleteCacheEntriesForSystemsOfChannelPackages(channelId, erratumPids);
         }
         else {
             ErrataCacheManager.insertCacheForChannelPackages(channelId, errataId, erratumPids);

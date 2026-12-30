@@ -24,6 +24,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.domain.common.ChecksumType;
 import com.redhat.rhn.domain.kickstart.KickstartInstallType;
 import com.redhat.rhn.domain.kickstart.KickstartTestUtils;
@@ -855,5 +856,35 @@ public class ChannelFactoryTest extends BaseTestCase {
         Org arg0 = new Org();
         ChannelArch arg2 = new ChannelArch();
         ChannelFactory.lookupDistChannelMapByOrgReleaseArch(arg0, "", arg2);
+    }
+
+    /**
+     * Tests that locking a channel takes a transaction level advisory lock for it
+     * @throws Exception if anything goes wrong
+     */
+    @Test
+    public void testLockTakesAdvisoryLock() throws Exception {
+        User user = UserTestUtils.createUser("testUser", "testOrg" + this.getClass().getSimpleName());
+        Channel c = ChannelFactoryTest.createTestChannel(user);
+        Channel other = ChannelFactoryTest.createTestChannel(user);
+
+        String query = "SELECT count(*) FROM pg_locks WHERE locktype = 'advisory' AND pid = pg_backend_pid()" +
+                " AND objid = :cid";
+
+        assertEquals(0, countAdvisoryLocks(query, c));
+
+        ChannelFactory.lock(c);
+        assertEquals(1, countAdvisoryLocks(query, c));
+        assertEquals(0, countAdvisoryLocks(query, other));
+
+        // locking again in the same transaction is allowed
+        ChannelFactory.lock(c);
+        assertEquals(1, countAdvisoryLocks(query, c));
+    }
+
+    private static long countAdvisoryLocks(String query, Channel channel) {
+        return HibernateFactory.getSession().createNativeQuery(query, Long.class)
+                .setParameter("cid", channel.getId())
+                .getSingleResult();
     }
 }

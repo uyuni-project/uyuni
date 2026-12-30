@@ -21,6 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.redhat.rhn.common.conf.Config;
+import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.testing.BaseTestCase;
 import com.redhat.rhn.testing.UserForTest;
@@ -80,6 +81,36 @@ public class MessageQueueTest extends BaseTestCase {
         Thread.sleep(1000);
         assertTrue(me.getMessageReceived());
         logger.debug("testPublish - end");
+    }
+
+    @Test
+    public void testPublishAfterCommit() throws Exception {
+        TestEventMessage me = new TestEventMessage();
+        MessageQueue.publishAfterCommit(me);
+        Thread.sleep(200);
+        assertFalse(me.getMessageReceived(), "the message must wait for the commit");
+
+        HibernateFactory.commitTransaction();
+
+        waitForMessage(me);
+        assertTrue(me.getMessageReceived());
+    }
+
+    @Test
+    public void testPublishAfterCommitDropsMessageOnRollback() throws Exception {
+        TestEventMessage me = new TestEventMessage();
+        MessageQueue.publishAfterCommit(me);
+
+        HibernateFactory.rollbackTransaction();
+
+        Thread.sleep(500);
+        assertFalse(me.getMessageReceived(), "the message must be dropped after a rollback");
+    }
+
+    private static void waitForMessage(TestEventMessage msg) throws InterruptedException {
+        for (int i = 0; i < 50 && !msg.getMessageReceived(); i++) {
+            Thread.sleep(100);
+        }
     }
 
     @Test

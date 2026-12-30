@@ -1,0 +1,4 @@
+- Calculate the errata cache of the patches added to CLM targets
+  after the alignment transaction (bsc#1290120)
+- Queue the notifications of the patches added to CLM targets
+  during the alignment, so they are not lost on failures

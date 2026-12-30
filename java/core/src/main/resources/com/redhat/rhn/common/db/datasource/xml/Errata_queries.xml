@@ -1423,6 +1423,18 @@ ORDER BY UPPER(EK.keyword)
   </query>
 </write-mode>
 
+<write-mode name="insert_pending_errata_notification">
+  <query params="eid, cid">
+  insert into rhnErrataQueue (channel_id, errata_id, next_action) values (:cid, :eid, null)
+  </query>
+</write-mode>
+
+<write-mode name="release_pending_errata_notifications">
+  <query params="cid">
+  update rhnErrataQueue set next_action = current_timestamp where channel_id = :cid and next_action is null
+  </query>
+</write-mode>
+
 <write-mode name="clear_errata_notification">
   <query params="eid">
    delete from rhnErrataQueue where errata_id = :eid

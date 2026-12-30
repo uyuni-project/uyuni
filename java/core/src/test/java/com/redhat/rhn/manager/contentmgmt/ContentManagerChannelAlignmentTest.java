@@ -41,8 +41,13 @@ import com.redhat.rhn.domain.channel.ChannelFactory;
 import com.redhat.rhn.domain.channel.ChannelFactoryTest;
 import com.redhat.rhn.domain.channel.ChannelTestUtility;
 import com.redhat.rhn.domain.channel.ClonedChannel;
+import com.redhat.rhn.domain.contentmgmt.ContentEnvironment;
 import com.redhat.rhn.domain.contentmgmt.ContentFilter;
+import com.redhat.rhn.domain.contentmgmt.ContentProject;
+import com.redhat.rhn.domain.contentmgmt.ContentProjectFactory;
+import com.redhat.rhn.domain.contentmgmt.EnvironmentTarget;
 import com.redhat.rhn.domain.contentmgmt.FilterCriteria;
+import com.redhat.rhn.domain.contentmgmt.SoftwareEnvironmentTarget;
 import com.redhat.rhn.domain.errata.AdvisoryStatus;
 import com.redhat.rhn.domain.errata.Errata;
 import com.redhat.rhn.domain.errata.ErrataFactoryTest;
@@ -327,6 +332,98 @@ public class ContentManagerChannelAlignmentTest extends BaseTestCaseWithUser {
     }
 
     /**
+     * Test that aligning only the content of a target returns the removed packages and leaves their cache entries
+     * to the caller.
+     *
+     * @throws Exception if anything goes wrong
+     */
+    @Test
+    public void testAlignContentDoesNotDeleteCacheOfRemovedPackages() throws Exception {
+        Package pack1 = PackageTest.createTestPackage(user.getOrg());
+        Channel srcChan = ChannelFactoryTest.createTestChannel(user, false);
+        ChannelTestUtility.testAddPackage(srcChan, pack1);
+
+        Server server = ServerFactoryTest.createTestServer(user);
+        SystemManager.subscribeServerToChannel(user, server, tgtChannel);
+        setInstalledPackage(server, copyPackage(pack1, of("0.9.9")));
+        contentManager.alignEnvironmentTargetSync(emptyList(), srcChan, tgtChannel, user);
+        assertEquals(1, ErrataCacheManager.packagesNeedingUpdates(server.getId()).size());
+
+        FilterCriteria criteria = new FilterCriteria(
+                FilterCriteria.Matcher.CONTAINS, "name", pack1.getPackageName().getName());
+        ContentFilter filter = contentManager.createFilter("test-filter-removed", DENY, PACKAGE, criteria, user);
+        var content = contentManager.alignEnvironmentTargetContent(List.of(filter), srcChan, tgtChannel, user);
+
+        assertEquals(List.of(pack1.getId()), content.removedPackageIds());
+        assertEquals(1, ErrataCacheManager.packagesNeedingUpdates(server.getId()).size());
+
+        ErrataCacheManager.deleteCacheEntriesForChannelPackages(tgtChannel.getId(), content.removedPackageIds());
+        assertTrue(ErrataCacheManager.packagesNeedingUpdates(server.getId()).isEmpty());
+    }
+
+    /**
+     * Test that aligning only the content of a target returns the added packages and leaves the cache entries of
+     * the added packages to the caller.
+     *
+     * @throws Exception if anything goes wrong
+     */
+    @Test
+    public void testAlignContentDoesNotCalculateCacheOfNewPackages() throws Exception {
+        Package pack1 = PackageTest.createTestPackage(user.getOrg());
+        Channel srcChan = ChannelFactoryTest.createTestChannel(user, false);
+        srcChan.addPackage(pack1);
+
+        Server server = ServerFactoryTest.createTestServer(user);
+        SystemManager.subscribeServerToChannel(user, server, tgtChannel);
+        setInstalledPackage(server, copyPackage(pack1, of("0.9.9")));
+
+        var content = contentManager.alignEnvironmentTargetContent(emptyList(), srcChan, tgtChannel, user);
+        List<Long> newPackageIds = content.packageIds();
+
+        assertEquals(List.of(pack1.getId()), newPackageIds);
+        assertTrue(ErrataCacheManager.packagesNeedingUpdates(server.getId()).isEmpty());
+
+        ErrataCacheManager.insertCacheForChannelPackages(tgtChannel.getId(), null, newPackageIds);
+
+        DataResult<ErrataCacheDto> needingUpdates = ErrataCacheManager.packagesNeedingUpdates(server.getId());
+        assertEquals(1, needingUpdates.size());
+        assertEquals(pack1.getId(), needingUpdates.get(0).getPackageId());
+    }
+
+    /**
+     * Test that aligning only the content of a target returns the added errata and leaves the cache entries of
+     * them to the caller.
+     *
+     * @throws Exception if anything goes wrong
+     */
+    @Test
+    public void testAlignContentDoesNotCalculateCacheOfNewErrata() throws Exception {
+        Server server = ServerFactoryTest.createTestServer(user);
+        SystemManager.subscribeServerToChannel(user, server, tgtChannel);
+        setInstalledPackage(server, copyPackage(pkg, of("0.9.9")));
+
+        var content = contentManager.alignEnvironmentTargetContent(emptyList(), srcChannel, tgtChannel, user);
+
+        assertEquals(1, content.errataIds().size());
+        assertTrue(ErrataCacheManager.packagesNeedingUpdates(server.getId()).isEmpty());
+        // the notification is queued, but held back until the cache is calculated
+        assertEquals(1, countNotifications(content.errataIds().get(0), true));
+
+        ErrataCacheManager.refreshErrataCache(tgtChannel.getId(), content.errataIds().get(0));
+        assertEquals(1, countNotifications(content.errataIds().get(0), false));
+        assertEquals(0, countNotifications(content.errataIds().get(0), true));
+
+        DataResult<ErrataCacheDto> needingUpdates = ErrataCacheManager.packagesNeedingUpdates(server.getId());
+        assertEquals(1, needingUpdates.size());
+        assertEquals(pkg.getId(), needingUpdates.get(0).getPackageId());
+        assertEquals(content.errataIds().get(0), needingUpdates.get(0).getErrataId());
+
+        // aligning again adds nothing
+        assertTrue(contentManager.alignEnvironmentTargetContent(emptyList(), srcChannel, tgtChannel, user)
+                .errataIds().isEmpty());
+    }
+
+    /**
      * Tests that filtering errata from a channel when aligning channels
      * removes the errata and its package from the rhnServerNeededCache.
      *
@@ -392,6 +489,44 @@ public class ContentManagerChannelAlignmentTest extends BaseTestCaseWithUser {
         assertTrue(needingUpdates.stream()
                 .anyMatch(errataCache -> errataCache.getPackageId().equals(pack2.getId()) &&
                         errata2.getId().equals(errataCache.getErrataId())));
+    }
+
+    /**
+     * Test that aligning only the content of a target returns the removed errata and leaves their cache entries
+     * to the caller.
+     *
+     * @throws Exception if anything goes wrong
+     */
+    @Test
+    public void testAlignContentDoesNotDeleteCacheOfRemovedErrata() throws Exception {
+        Package pack1 = PackageTest.createTestPackage(user.getOrg());
+        Channel srcChan = ChannelFactoryTest.createTestChannel(user, false);
+        Channel tgtChan = ChannelFactoryTest.createTestChannel(user, false);
+        ChannelTestUtility.testAddPackage(srcChan, pack1);
+        Errata errata1 = ErrataFactoryTest.createTestErrata(user.getOrg().getId());
+        errata1.addPackage(pack1);
+        srcChan.addErrata(errata1);
+
+        Server server = ServerFactoryTest.createTestServer(user);
+        setInstalledPackage(server, copyPackage(pack1, of("0.9.9")));
+        SystemManager.subscribeServerToChannel(user, server, tgtChan);
+        contentManager.alignEnvironmentTargetSync(emptyList(), srcChan, tgtChan, user);
+        // the errata were added with SQL, load them into the channel
+        HibernateFactory.getSession().refresh(tgtChan);
+        assertEquals(1, ErrataCacheManager.packagesNeedingUpdates(server.getId()).size());
+
+        FilterCriteria criteria = new FilterCriteria(
+                FilterCriteria.Matcher.EQUALS, "advisory_name", errata1.getAdvisoryName());
+        ContentFilter filter = contentManager.createFilter("test-filter-removed-errata", DENY, ERRATUM, criteria, user);
+        var content = contentManager.alignEnvironmentTargetContent(List.of(filter), srcChan, tgtChan, user);
+
+        assertEquals(1, content.removedErrataIds().size());
+        assertEquals(List.of(pack1.getId()), content.removedPackageIds());
+        assertEquals(1, ErrataCacheManager.packagesNeedingUpdates(server.getId()).size());
+
+        ErrataCacheManager.deleteCacheEntriesForChannelErrata(tgtChan.getId(), content.removedErrataIds());
+        ErrataCacheManager.deleteCacheEntriesForChannelPackages(tgtChan.getId(), content.removedPackageIds());
+        assertTrue(ErrataCacheManager.packagesNeedingUpdates(server.getId()).isEmpty());
     }
 
     /**
@@ -805,6 +940,77 @@ public class ContentManagerChannelAlignmentTest extends BaseTestCaseWithUser {
         assertEquals(AdvisoryStatus.RETRACTED, tgtChannel.getErratas().iterator().next().getAdvisoryStatus());
     }
 
+    /**
+     * Tests that syncing patches does not request the repodata of the target on its own, this is done when the
+     * alignment is complete.
+     */
+    @Test
+    public void testClmSyncDoesNotQueueRepodataOfTarget() {
+        srcChannel.getErratas().iterator().next().setOrg(null);  // turn this into a vendor patch
+        ChannelManager.addCloneInfo(srcChannel.getId(), tgtChannel.getId());
+        tgtChannel = TestUtils.reload(tgtChannel);
+        contentManager.alignEnvironmentTargetSync(emptyList(), srcChannel, tgtChannel, user);
+
+        OrgManager.setClmSyncPatchesConfig(user, user.getOrg().getId(), true);
+        srcChannel.getErratas().iterator().next().setAdvisoryStatus(AdvisoryStatus.RETRACTED);
+        contentManager.alignEnvironmentTargetSync(emptyList(), srcChannel, tgtChannel, user);
+
+        // the patch was synced
+        assertEquals(AdvisoryStatus.RETRACTED, tgtChannel.getErratas().iterator().next().getAdvisoryStatus());
+        Long queued = HibernateFactory.getSession()
+                .createNativeQuery("SELECT count(*) FROM rhnRepoRegenQueue " +
+                        "WHERE channel_label = :label AND client = 'java::syncErrata'", Long.class)
+                .setParameter("label", tgtChannel.getLabel())
+                .getSingleResult();
+        assertEquals(0L, queued);
+    }
+
+    /**
+     * Tests that syncing patches does not request the repodata of other targets which are being built and share the
+     * patch, while the channels which are not being built are still requested.
+     */
+    @Test
+    public void testClmSyncDoesNotQueueRepodataOfOtherBuildingTarget() throws Exception {
+        srcChannel.getErratas().iterator().next().setOrg(null);  // turn this into a vendor patch
+        ChannelManager.addCloneInfo(srcChannel.getId(), tgtChannel.getId());
+        tgtChannel = TestUtils.reload(tgtChannel);
+        contentManager.alignEnvironmentTargetSync(emptyList(), srcChannel, tgtChannel, user);
+
+        // two other channels contain the cloned patch, one of them is the target of a build in progress
+        Errata cloned = tgtChannel.getErratas().iterator().next();
+        Channel buildingChannel = ChannelTestUtils.createBaseChannel(user);
+        Channel otherChannel = ChannelTestUtils.createBaseChannel(user);
+        buildingChannel.addErrata(cloned);
+        otherChannel.addErrata(cloned);
+        HibernateFactory.getSession().flush();
+        HibernateFactory.getSession().refresh(cloned);
+
+        ContentProject project = new ContentProject("clmtest", "CLM test", "CLM test", user.getOrg());
+        ContentProjectFactory.save(project);
+        ContentEnvironment env = new ContentEnvironment("dev", "Development", null, project);
+        ContentProjectFactory.save(env);
+        SoftwareEnvironmentTarget building = new SoftwareEnvironmentTarget(env, buildingChannel);
+        building.setStatus(EnvironmentTarget.Status.BUILDING);
+        env.addTarget(building);
+        ContentProjectFactory.save(building);
+
+        OrgManager.setClmSyncPatchesConfig(user, user.getOrg().getId(), true);
+        srcChannel.getErratas().iterator().next().setAdvisoryStatus(AdvisoryStatus.RETRACTED);
+        contentManager.alignEnvironmentTargetSync(emptyList(), srcChannel, tgtChannel, user);
+
+        assertEquals(0, countSyncRepodataRequests(buildingChannel));
+        assertEquals(1, countSyncRepodataRequests(otherChannel));
+    }
+
+    private static int countSyncRepodataRequests(Channel channel) {
+        Long count = HibernateFactory.getSession()
+                .createNativeQuery("SELECT count(*) FROM rhnRepoRegenQueue " +
+                        "WHERE channel_label = :label AND client = 'java::syncErrata'", Long.class)
+                .setParameter("label", channel.getLabel())
+                .getSingleResult();
+        return count.intValue();
+    }
+
     private static Package copyPackage(Package fromPkg, User user, String version) {
         Package olderPkg = PackageTest.createTestPackage(user.getOrg());
         PackageEvr packageEvr = fromPkg.getPackageEvr();
@@ -835,5 +1041,15 @@ public class ContentManagerChannelAlignmentTest extends BaseTestCaseWithUser {
     private void setInstalledPackage(Server server, InstalledPackage olderPack) {
         olderPack.setServer(server);
         server.getPackages().add(olderPack);
+    }
+
+    private int countNotifications(Long errataId, boolean pending) {
+        Long count = HibernateFactory.getSession()
+                .createNativeQuery("SELECT count(*) FROM rhnErrataQueue WHERE errata_id = :eid AND channel_id = :cid " +
+                        "AND next_action IS " + (pending ? "" : "NOT ") + "NULL", Long.class)
+                .setParameter("eid", errataId)
+                .setParameter("cid", tgtChannel.getId())
+                .getSingleResult();
+        return count.intValue();
     }
 }

@@ -1253,7 +1253,7 @@ public class ContentManager {
         tgt.setStatus(EnvironmentTarget.Status.BUILDING);
         ContentProjectFactory.save(tgt);
 
-        AlignSoftwareTargetMsg msg = new AlignSoftwareTargetMsg(src, tgt, filters, user);
+        AlignSoftwareTargetMsg msg = new AlignSoftwareTargetMsg(src, tgt, filters, user, async);
         if (async) {
             msg.getTransaction().runAfterCompletion(status -> {
                 if (status == COMMITTED) {
@@ -1280,15 +1280,59 @@ public class ContentManager {
      * @param user the user
      */
     public void alignEnvironmentTargetSync(Collection<ContentFilter> filters, Channel src, Channel tgt, User user) {
+        AlignedContent content = alignEnvironmentTargetContent(filters, src, tgt, user);
+        ErrataCacheManager.deleteCacheEntriesForChannelErrata(tgt.getId(), content.removedErrataIds());
+        ErrataCacheManager.deleteCacheEntriesForChannelPackages(tgt.getId(), content.removedPackageIds());
+        // the cache entries of the errata must be inserted before the ones of the packages
+        content.errataIds().forEach(errataId -> ErrataCacheManager.refreshErrataCache(tgt.getId(), errataId));
+        ErrataCacheManager.insertCacheForChannelPackages(tgt.getId(), null, content.packageIds());
+        requestRepodataRegen(tgt, user);
+        ErrataManager.updateSearchIndex();
+    }
+
+    /**
+     * The content added to a target {@link Channel} by an alignment, for which the cache has still to be calculated
+     *
+     * @param removedErrataIds the ids of the errata removed from the channel
+     * @param removedPackageIds the ids of the packages removed from the channel
+     * @param errataIds the ids of the errata added to the channel
+     * @param packageIds the ids of the packages added to the channel
+     */
+    public record AlignedContent(List<Long> removedErrataIds, List<Long> removedPackageIds, List<Long> errataIds,
+            List<Long> packageIds) { }
+
+    /**
+     * Align packages and errata of the {@link Channel} to the source {@link Channel}, without updating the cache
+     * entries (rhnServerNeededCache) for the packages removed from and the errata and packages added to the channel
+     * and without requesting the repodata regeneration. The caller has to take care of all of it, see
+     * {@link ErrataCacheManager#deleteCacheEntriesForChannelErrata},
+     * {@link ErrataCacheManager#deleteCacheEntriesForChannelPackages}, {@link ErrataCacheManager#refreshErrataCache},
+     * {@link ErrataCacheManager#insertCacheForChannelPackages}, {@link #requestRepodataRegen} and
+     * {@link ErrataManager#updateSearchIndex()}. The cache entries of the removed errata and packages have to be
+     * deleted first, the ones of the errata have to be inserted before the ones of the packages.
+     *
+     * @param filters the filters
+     * @param src the source {@link Channel}
+     * @param tgt the target {@link Channel}
+     * @param user the user
+     * @return the errata and packages added to the target channel
+     */
+    public AlignedContent alignEnvironmentTargetContent(Collection<ContentFilter> filters, Channel src, Channel tgt,
+            User user) {
         List<PackageFilter> packageFilters = extractFiltersOfType(filters, PackageFilter.class);
         List<ErrataFilter> errataFilters = extractFiltersOfType(filters, ErrataFilter.class);
+
+        // take the channel lock before the first change of the channel, like the other writers do, otherwise
+        // the lock order differs and they can deadlock
+        ChannelFactory.lock(tgt);
 
         Set<Package> oldTgtPackages = new HashSet<>(tgt.getPackages());
 
         // align packages
         alignPackages(src, tgt, packageFilters);
 
-        // align errata and the cache (rhnServerNeededCache)
+        // align errata
+        Set<Long> oldTgtErrataIds = new HashSet<>(ChannelFactory.listErrataIds(tgt.getId()));
         alignErrata(src, tgt, errataFilters, user);
 
         // alignErrata() modifies the database directly, leaving the in-memory object with stale packages.
@@ -1303,41 +1347,69 @@ public class ContentManager {
                 .collect(Collectors.toSet())
         );
 
-        // align the package cache
-        // this must be done after aligning errata since some packages may belong to a retracted erratum and we don't
-        // want them in the cache. For this we need the errata to be up-to-date in target
-        alignPackageCache(tgt, oldTgtPackages);
+        // the cache entries of the removed packages are deleted and the ones for the new packages are calculated by
+        // the caller. This must be done after aligning errata since some packages may belong to a retracted erratum
+        // and we don't want them in the cache. For this we need the errata to be up-to-date in target
+        Set<Package> removedPackages = new HashSet<>(oldTgtPackages);
+        removedPackages.removeAll(tgt.getPackages());
+
+        Set<Package> newTgtPackages = new HashSet<>(tgt.getPackages());
+        newTgtPackages.removeAll(oldTgtPackages);
 
         // Also check if content of cloned errata needs alignment (advisory status etc.)
         if (user.getOrg().getOrgConfig().isClmSyncPatches()) {
+            Set<Channel> channelsToRefresh = new HashSet<>();
             ChannelManager.listErrataNeedingResync(tgt, user).forEach(e -> {
                 ClonedErrata cloned = (ClonedErrata) ErrataManager.lookupErrata(e.getId(), user);
-                ErrataFactory.syncErrataDetails(cloned);
+                channelsToRefresh.addAll(ErrataFactory.syncErrataDetailsDeferringChannelRefresh(cloned));
             });
+            // The repodata of a target which is being built are requested by its last cache step. An earlier request
+            // could be consumed by taskomatic while the target is still BUILDING and leave it stuck in
+            // GENERATING_REPODATA. So only the newest packages of these channels are refreshed. The target itself
+            // is refreshed below.
+            channelsToRefresh.removeIf(c -> c.getId().equals(tgt.getId()));
+            Map<Boolean, List<Channel>> channelsByBuilding = channelsToRefresh.stream()
+                    .collect(Collectors.partitioningBy(ContentManager::isTargetBuilding));
+            // refresh every channel only once, after all the errata are synced
+            HibernateFactory.getSession().flush();
+            channelsByBuilding.get(true).forEach(c -> ChannelFactory.refreshNewestPackageCache(c, "sync errata"));
+            ErrataFactory.refreshChannels(channelsByBuilding.get(false));
         }
 
         // update the channel newest packages cache
         ChannelFactory.refreshNewestPackageCache(tgt, "java::alignPackages");
 
-        // now request repo regen
+        List<Long> newTgtErrataIdList = ChannelFactory.listErrataIds(tgt.getId());
+        Set<Long> newTgtErrataIds = new HashSet<>(newTgtErrataIdList);
+        List<Long> newErrataIds = newTgtErrataIdList.stream()
+                .filter(errataId -> !oldTgtErrataIds.contains(errataId))
+                .collect(toList());
+        List<Long> removedErrataIds = oldTgtErrataIds.stream()
+                .filter(errataId -> !newTgtErrataIds.contains(errataId))
+                .collect(toList());
+        return new AlignedContent(removedErrataIds, extractPackageIds(removedPackages), newErrataIds,
+                extractPackageIds(newTgtPackages));
+    }
+
+    private static boolean isTargetBuilding(Channel channel) {
+        return ContentProjectFactory.lookupEnvironmentTargetByChannelLabel(channel.getLabel())
+                .map(t -> t.getStatus() == EnvironmentTarget.Status.BUILDING)
+                .orElse(false);
+    }
+
+    /**
+     * Request the regeneration of the repodata of an aligned {@link Channel}
+     *
+     * @param tgt the aligned target {@link Channel}
+     * @param user the user
+     */
+    public void requestRepodataRegen(Channel tgt, User user) {
         tgt.setLastModified(new Date());
         tgt = HibernateFactory.getSession().merge(tgt);
         ChannelManager.queueChannelChange(tgt.getLabel(), "java::alignChannel", "Channel aligned");
 
         // Run ANALYZE once this transaction is complete to update stats after alignment.
         MessageQueue.publish(new AnalyzeAlignTablesMsg(user));
-    }
-
-    private void alignPackageCache(Channel channel, Set<Package> oldChannelPackages) {
-        // remove entries for deleted packages
-        Set<Package> removedPackages = new HashSet<>(oldChannelPackages);
-        removedPackages.removeAll(channel.getPackages());
-        ErrataCacheManager.deleteCacheEntriesForChannelPackages(channel.getId(), extractPackageIds(removedPackages));
-
-        // add cache entries for new ones
-        Set<Package> newTgtPackages = new HashSet<>(channel.getPackages());
-        newTgtPackages.removeAll(oldChannelPackages);
-        ErrataCacheManager.insertCacheForChannelPackages(channel.getId(), null, extractPackageIds(newTgtPackages));
     }
 
     // helper for extracting certain filter types
@@ -1379,11 +1451,11 @@ public class ContentManager {
         Set<Errata> excludedErrata = partitionedErrata.getRight();
 
         // Truncate extra errata in target channel
-        ErrataManager.truncateErrata(includedErrata, tgt, user);
+        ErrataManager.truncateErrataWithoutCache(includedErrata, tgt, user);
         // Remove packages from excluded errata
-        ErrataManager.removeErratumAndPackagesFromChannel(excludedErrata, includedErrata, tgt, user);
+        ErrataManager.removeErratumAndPackagesFromChannelWithoutCache(excludedErrata, includedErrata, tgt, user);
         // Merge the included errata
-        ErrataManager.mergeErrataToChannel(user, includedErrata, tgt, src, false, false);
+        ErrataManager.mergeErrataToChannelWithoutCache(user, includedErrata, tgt, src);
     }
 
     /**

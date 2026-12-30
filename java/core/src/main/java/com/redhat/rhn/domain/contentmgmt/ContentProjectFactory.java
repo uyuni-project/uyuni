@@ -725,6 +725,19 @@ public class ContentProjectFactory extends HibernateFactory {
     }
 
     /**
+     * List the channels of all BUILDING {@link SoftwareEnvironmentTarget}s.
+     *
+     * @return the channels
+     */
+    public static List<Channel> listBuildingTargetChannels() {
+        return HibernateFactory.getSession()
+                .createQuery("SELECT tgt.channel FROM SoftwareEnvironmentTarget tgt " +
+                        "WHERE tgt.status = :statusBuilding", Channel.class)
+                .setParameter("statusBuilding", EnvironmentTarget.Status.BUILDING)
+                .list();
+    }
+
+    /**
      * Set all BUILDING {@link EnvironmentTarget}s to FAILED state.
      *
      * @return the number of updated targets

@@ -220,6 +220,14 @@ ORDER BY UPPER(C.name)
   </query>
 </mode>
 
+<mode name="lock_channel">
+  <query params="lock_namespace, channel_id">
+  SELECT 1 AS locked
+    FROM (SELECT pg_advisory_xact_lock(CAST(:lock_namespace AS INTEGER),
+                                       CAST(:channel_id AS INTEGER))) l
+  </query>
+</mode>
+
 <mode name="subscribers_for_channel_in_org">
   <query params="org_id, channel_id">
   SELECT u.id

@@ -18,11 +18,16 @@
 package com.redhat.rhn.manager.satellite;
 
 import com.redhat.rhn.common.hibernate.HibernateFactory;
+import com.redhat.rhn.domain.channel.Channel;
 import com.redhat.rhn.domain.contentmgmt.ContentProjectFactory;
 import com.redhat.rhn.manager.BaseTransactionCommand;
+import com.redhat.rhn.manager.channel.ChannelManager;
+import com.redhat.rhn.manager.errata.ErrataManager;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+
+import java.util.List;
 
 /**
  * Tasks to be performed on the application startup
@@ -43,10 +48,21 @@ public class StartupTasksCommand extends BaseTransactionCommand {
      */
     public void run() {
         try {
+            // The alignment of a target is continued in the message queue, which is lost on restart. The content
+            // of an interrupted target might already be aligned without the errata cache being complete, and this
+            // would not be noticed by a new build. So let the cache of these channels be recalculated.
+            List<Channel> staleChannels = ContentProjectFactory.listBuildingTargetChannels();
             int numOfUpgradedTgts = ContentProjectFactory.failStaleTargets();
             if (numOfUpgradedTgts > 0) {
                 LOG.warn("Set {} stale Content Environment Targets to FAILED state", numOfUpgradedTgts);
             }
+            staleChannels.forEach(channel -> {
+                ErrataManager.insertErrataCacheTask(channel);
+                // the repodata may not have been requested, so the notifications are released after they are
+                // regenerated
+                ChannelManager.queueChannelChange(channel.getLabel(), "java::alignChannel", "Channel aligned");
+                ErrataManager.releasePendingErrataNotifications(channel.getId());
+            });
         }
         catch (Exception e) {
             LOG.error("Error when executing startup tasks", e);

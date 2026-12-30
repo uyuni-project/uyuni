@@ -1,0 +1,2 @@
+- Recalculate the errata cache of CLM targets interrupted by a
+  restart (bsc#1290120)

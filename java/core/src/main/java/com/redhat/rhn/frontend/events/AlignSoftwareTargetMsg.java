@@ -38,6 +38,7 @@ public class AlignSoftwareTargetMsg implements EventDatabaseMessage {
     private final SoftwareEnvironmentTarget target;
     private final List<ContentFilter> filters;
     private final User user;
+    private final boolean deferCacheCalculation;
     private final Transaction txn;
 
     /**
@@ -46,13 +47,15 @@ public class AlignSoftwareTargetMsg implements EventDatabaseMessage {
      * @param tgt the {@link SoftwareEnvironmentTarget} in which the source channel will be aligned
      * @param filtersIn the {@link ContentFilter}s
      * @param userIn the User
+     * @param deferCacheCalculationIn calculate the errata cache after the alignment, in separate transactions
      */
     public AlignSoftwareTargetMsg(Channel src, SoftwareEnvironmentTarget tgt, List<ContentFilter> filtersIn,
-            User userIn) {
+            User userIn, boolean deferCacheCalculationIn) {
         this.source = src;
         this.target = tgt;
         this.filters = filtersIn;
         this.user = userIn;
+        this.deferCacheCalculation = deferCacheCalculationIn;
         this.txn = HibernateFactory.getSession().getTransaction();
     }
 
@@ -90,6 +93,15 @@ public class AlignSoftwareTargetMsg implements EventDatabaseMessage {
      */
     public User getUser() {
         return user;
+    }
+
+    /**
+     * Checks if the errata cache has to be calculated after the alignment transaction.
+     *
+     * @return true if the calculation is deferred
+     */
+    public boolean isDeferCacheCalculation() {
+        return deferCacheCalculation;
     }
 
     @Override

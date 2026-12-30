@@ -19,6 +19,7 @@ package com.redhat.rhn.frontend.events;
 
 import com.redhat.rhn.common.messaging.EventMessage;
 import com.redhat.rhn.common.messaging.MessageAction;
+import com.redhat.rhn.common.messaging.MessageQueue;
 import com.redhat.rhn.common.security.PermissionException;
 import com.redhat.rhn.domain.channel.Channel;
 import com.redhat.rhn.domain.channel.ChannelFactory;
@@ -28,6 +29,7 @@ import com.redhat.rhn.domain.contentmgmt.EnvironmentTarget.Status;
 import com.redhat.rhn.domain.contentmgmt.SoftwareEnvironmentTarget;
 import com.redhat.rhn.manager.EntityNotExistsException;
 import com.redhat.rhn.manager.contentmgmt.ContentManager;
+import com.redhat.rhn.manager.contentmgmt.ContentManager.AlignedContent;
 import com.redhat.rhn.manager.user.UserManager;
 
 import org.apache.logging.log4j.LogManager;
@@ -68,8 +70,19 @@ public class AlignSoftwareTargetAction implements MessageAction {
 
             LOG.info("Asynchronously aligning: {}", msg);
             Instant start = Instant.now();
-            contentManager.alignEnvironmentTargetSync(filters, sourceChannel, targetChannel, msg.getUser());
-            target.setStatus(Status.GENERATING_REPODATA);
+            if (msg.isDeferCacheCalculation()) {
+                AlignedContent content = contentManager.alignEnvironmentTargetContent(filters, sourceChannel,
+                        targetChannel, msg.getUser());
+                // the target stays in status BUILDING until the cache is calculated. The calculation must not start
+                // if the alignment is rolled back
+                MessageQueue.publishAfterCommit(new AlignSoftwareTargetCacheMsg(targetId, msg.getUser().getId(),
+                        content.removedErrataIds(), content.removedPackageIds(),
+                        content.errataIds(), content.packageIds()));
+            }
+            else {
+                contentManager.alignEnvironmentTargetSync(filters, sourceChannel, targetChannel, msg.getUser());
+                target.setStatus(Status.GENERATING_REPODATA);
+            }
             LOG.info("Finished aligning {} in {}", msg, Duration.between(start, Instant.now()));
         }
         catch (Exception e) {

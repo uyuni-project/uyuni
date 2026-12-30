@@ -259,16 +259,7 @@ public class ErrataManager extends BaseManager {
      */
     public static Set<Errata> mergeErrataToChannel(User user, Set<Errata> errataToMergeIn,
             Channel toChannel, Channel fromChannel, boolean async, boolean repoRegen) {
-        Set<Errata> errataToMerge = new HashSet<>(errataToMergeIn);
-
-        // find errata that we do not need to merge
-        List<Errata> same = ErrataFactory.listErrataInBothChannels(fromChannel, toChannel);
-        List<Errata> brothers = ErrataFactory.listSiblingsInChannels(fromChannel, toChannel);
-        List<Errata> clones = ErrataFactory.listClonesInChannels(fromChannel, toChannel);
-        // and remove them
-        same.forEach(errataToMerge::remove);
-        brothers.forEach(errataToMerge::remove);
-        clones.forEach(errataToMerge::remove);
+        Set<Errata> errataToMerge = listErrataToMerge(errataToMergeIn, toChannel, fromChannel);
 
         log.debug("Publishing");
         Set<Long> errataIds = getErrataIds(errataToMerge);
@@ -281,6 +272,41 @@ public class ErrataManager extends BaseManager {
         }
 
         // no need to regenerate errata cache, because we didn't touch any packages
+        return errataToMerge;
+    }
+
+    /**
+     * Synchronously merge given {@link Errata} from source {@link Channel} to target {@link Channel}, without
+     * inserting the cache entries and replacing the notifications for them. This is the expensive part of merging,
+     * so it can be done later for the errata added to the channel, see
+     * {@link ErrataCacheManager#refreshErrataCache}. The search index is not updated either, see
+     * {@link #updateSearchIndex()}.
+     *
+     * @param user User performing the operation
+     * @param errataToMergeIn set of {@link Errata} to merge
+     * @param toChannel the target {@link Channel}
+     * @param fromChannel the source {@link Channel}
+     * @return the set of merged {@link Errata}
+     */
+    public static Set<Errata> mergeErrataToChannelWithoutCache(User user, Set<Errata> errataToMergeIn,
+            Channel toChannel, Channel fromChannel) {
+        Set<Errata> errataToMerge = listErrataToMerge(errataToMergeIn, toChannel, fromChannel);
+        cloneErrata(toChannel.getId(), getErrataIds(errataToMerge), false, false, user);
+        return errataToMerge;
+    }
+
+    private static Set<Errata> listErrataToMerge(Set<Errata> errataToMergeIn, Channel toChannel,
+            Channel fromChannel) {
+        Set<Errata> errataToMerge = new HashSet<>(errataToMergeIn);
+
+        // find errata that we do not need to merge
+        List<Errata> same = ErrataFactory.listErrataInBothChannels(fromChannel, toChannel);
+        List<Errata> brothers = ErrataFactory.listSiblingsInChannels(fromChannel, toChannel);
+        List<Errata> clones = ErrataFactory.listClonesInChannels(fromChannel, toChannel);
+        // and remove them
+        same.forEach(errataToMerge::remove);
+        brothers.forEach(errataToMerge::remove);
+        clones.forEach(errataToMerge::remove);
         return errataToMerge;
     }
 
@@ -301,13 +327,32 @@ public class ErrataManager extends BaseManager {
      * @param user the user
      */
     public static void truncateErrata(Set<Errata> srcErrata, Channel tgtChannel, User user) {
+        truncateErrata(srcErrata, tgtChannel, user, true);
+    }
+
+    /**
+     * Like {@link #truncateErrata(Set, Channel, User)}, but leaves the deletion of the cache entries
+     * (rhnServerNeededCache) of the removed errata and packages to the caller, see
+     * {@link ErrataCacheManager#deleteCacheEntriesForChannelErrata} and
+     * {@link ErrataCacheManager#deleteCacheEntriesForChannelPackages}. The cache entries of errata deleted
+     * because they are not in any channel anymore are still deleted.
+     *
+     * @param srcErrata the source errata
+     * @param tgtChannel the target channel
+     * @param user the user
+     */
+    public static void truncateErrataWithoutCache(Set<Errata> srcErrata, Channel tgtChannel, User user) {
+        truncateErrata(srcErrata, tgtChannel, user, false);
+    }
+
+    private static void truncateErrata(Set<Errata> srcErrata, Channel tgtChannel, User user, boolean updateCache) {
         Set<Errata> tgtErrata = new HashSet<>(ErrataFactory.listByChannel(user.getOrg(), tgtChannel));
 
         // let's remove errata that aren't in the source errata nor is their original
         Set<Errata> filteredErrata = tgtErrata.stream().filter(e -> !(srcErrata.contains(e) || asCloned(e)
                 .map(er -> srcErrata.contains(er.getOriginal())).orElse(false)))
                 .collect(Collectors.toUnmodifiableSet());
-        removeErratumAndPackagesFromChannel(filteredErrata, srcErrata, tgtChannel, user);
+        removeErratumAndPackagesFromChannel(filteredErrata, srcErrata, tgtChannel, user, updateCache);
         List<OwnedErrata> emptyChannelErrata = filteredErrata.stream()
             .filter(t -> t.getChannels().isEmpty())
             .map(OwnedErrata::new)
@@ -1278,6 +1323,27 @@ public class ErrataManager extends BaseManager {
      */
     public static void removeErratumAndPackagesFromChannel(Set<Errata> excludedErrata, Set<Errata> includedErrata,
                                                            Channel chan, User user) {
+        removeErratumAndPackagesFromChannel(excludedErrata, includedErrata, chan, user, true);
+    }
+
+    /**
+     * Like {@link #removeErratumAndPackagesFromChannel(Set, Set, Channel, User)}, but leaves the deletion of the
+     * cache entries (rhnServerNeededCache) of the removed errata and packages to the caller, see
+     * {@link ErrataCacheManager#deleteCacheEntriesForChannelErrata} and
+     * {@link ErrataCacheManager#deleteCacheEntriesForChannelPackages}.
+     *
+     * @param excludedErrata the erratas to remove
+     * @param includedErrata the erratas to keep
+     * @param chan the channel to remove the erratum from
+     * @param user the user doing the removing
+     */
+    public static void removeErratumAndPackagesFromChannelWithoutCache(Set<Errata> excludedErrata,
+            Set<Errata> includedErrata, Channel chan, User user) {
+        removeErratumAndPackagesFromChannel(excludedErrata, includedErrata, chan, user, false);
+    }
+
+    private static void removeErratumAndPackagesFromChannel(Set<Errata> excludedErrata, Set<Errata> includedErrata,
+                                                            Channel chan, User user, boolean updateCache) {
         if (!user.isMemberOf(AccessGroupFactory.getChannelAdmin())) {
             throw new PermissionException(AccessGroupFactory.getChannelAdmin());
         }
@@ -1286,8 +1352,10 @@ public class ErrataManager extends BaseManager {
         //Remove the errata from the channel
         chan.removeErratas(excludedErrata);
         List<Long> eList = excludedErrata.stream().map(Errata::getId).collect(toList());
-        //First delete the cache entries
-        ErrataCacheManager.deleteCacheEntriesForChannelErrata(chan.getId(), eList);
+        if (updateCache) {
+            //First delete the cache entries
+            ErrataCacheManager.deleteCacheEntriesForChannelErrata(chan.getId(), eList);
+        }
 
         //Packages to remove should be all of excluded errata except if it is also present in any included errata.
         Set<Package> packagesToRemove = excludedErrata.stream().flatMap(
@@ -1296,7 +1364,9 @@ public class ErrataManager extends BaseManager {
             )
         ).collect(Collectors.toUnmodifiableSet());
         List<Long> pids = packagesToRemove.stream().map(Package::getId).collect(Collectors.toList());
-        ErrataCacheManager.deleteCacheEntriesForChannelPackages(chan.getId(), pids);
+        if (updateCache) {
+            ErrataCacheManager.deleteCacheEntriesForChannelPackages(chan.getId(), pids);
+        }
 
         // remove packages
         Map<String, Long> params = new HashMap<>();
@@ -1474,6 +1544,29 @@ public class ErrataManager extends BaseManager {
     }
 
     /**
+     * Queue a notification which is not sent yet, because the errata cache of the errata is not calculated.
+     * It is released by {@link #replaceChannelNotifications} when the cache is calculated, or by
+     * {@link #releasePendingErrataNotifications} if the calculation is not going to happen.
+     * @param errataId the errata
+     * @param channelId the channel the errata was added to
+     */
+    public static void addPendingErrataNotification(long errataId, long channelId) {
+        clearErrataChannelNotifications(errataId, channelId);
+        ModeFactory.getWriteMode(ERRATA_QUERIES, "insert_pending_errata_notification")
+                .executeUpdate(Map.of("eid", errataId, "cid", channelId));
+    }
+
+    /**
+     * Make the pending notifications of a channel available to be sent. To be used when the errata cache of the
+     * channel is recalculated by taskomatic, which holds the notifications back until it has finished.
+     * @param channelId the channel
+     */
+    public static void releasePendingErrataNotifications(long channelId) {
+        ModeFactory.getWriteMode(ERRATA_QUERIES, "release_pending_errata_notifications")
+                .executeUpdate(Map.of("cid", channelId));
+    }
+
+    /**
      * Delete all errata notifications for an errata
      * @param e the errata to clear notifications for
      */
@@ -1574,7 +1667,7 @@ public class ErrataManager extends BaseManager {
      * update the errata search index.
      * @return true if index was updated, false otherwise.
      */
-    private static boolean updateSearchIndex() {
+    public static boolean updateSearchIndex() {
         boolean flag = false;
 
         try {
@@ -2159,6 +2252,22 @@ public class ErrataManager extends BaseManager {
      */
     public static void cloneErrata(Long channelId, Collection<Long> errataToClone, boolean requestRepodataRegen,
             User user) {
+        cloneErrata(channelId, errataToClone, requestRepodataRegen, true, user);
+    }
+
+    /**
+     * Clone errata to given channel.
+     *
+     * @param channelId the channel id
+     * @param errataToClone the errata ids to clone
+     * @param requestRepodataRegen if channel repodata should be regenerated after the cloning
+     * @param refreshCache if the cache entries and notifications should be inserted for the errata and the search
+     * index updated. If not, the caller has to do it, see {@link ErrataCacheManager#refreshErrataCache} and
+     * {@link #updateSearchIndex()}
+     * @param user the user
+     */
+    private static void cloneErrata(Long channelId, Collection<Long> errataToClone, boolean requestRepodataRegen,
+            boolean refreshCache, User user) {
         Channel channel = ChannelManager.lookupByIdAndUser(channelId, user);
 
         Collection<Long> list = errataToClone;
@@ -2169,24 +2278,31 @@ public class ErrataManager extends BaseManager {
         HibernateFactory.doWithoutAutoFlushing(() -> {
             for (Long eid : list) {
                 Errata errata = ErrataFactory.lookupById(eid);
+                Errata errataToAdd;
                 // we merge custom errata directly (non Redhat and cloned)
                 if (errata.getOrg() != null) {
-                    ErrataCacheManager.addErrataRefreshing(channelSet, errata);
+                    errataToAdd = errata;
                 }
                 else {
                     List<Errata> clones = ErrataFactory.lookupErrataByOriginal(user.getOrg(), errata);
                     if (clones.isEmpty()) {
                         log.debug("Cloning errata");
                         var clonedId = ErrataHelper.cloneErrataFaster(eid, user.getOrg());
-                        Errata clonedErrata = ErrataFactory.lookupById(clonedId);
-                        ErrataCacheManager.addErrataRefreshing(channelSet, clonedErrata);
+                        errataToAdd = ErrataFactory.lookupById(clonedId);
                     }
                     else {
                         log.debug("Re-publishing clone");
-                        Errata firstClone = clones.get(0);
-
-                        ErrataCacheManager.addErrataRefreshing(channelSet, firstClone);
+                        errataToAdd = clones.get(0);
                     }
+                }
+
+                if (refreshCache) {
+                    ErrataCacheManager.addErrataRefreshing(channelSet, errataToAdd);
+                }
+                else {
+                    ChannelFactory.addErrataToChannel(Set.of(errataToAdd.getId()), channelId);
+                    // keep track of the notification in case the cache calculation is interrupted
+                    addPendingErrataNotification(errataToAdd.getId(), channelId);
                 }
             }
         });
@@ -2199,7 +2315,9 @@ public class ErrataManager extends BaseManager {
         }
 
         // update search index via XMLRPC
-        updateSearchIndex();
+        if (refreshCache) {
+            updateSearchIndex();
+        }
     }
 
     /**

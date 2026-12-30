@@ -45,7 +45,9 @@ import com.redhat.rhn.domain.server.ServerFactoryTest;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.domain.user.UserFactory;
 import com.redhat.rhn.frontend.dto.ErrataCacheDto;
+import com.redhat.rhn.manager.system.SystemManager;
 import com.redhat.rhn.testing.BaseTestCase;
+import com.redhat.rhn.testing.ChannelTestUtils;
 import com.redhat.rhn.testing.TestUtils;
 import com.redhat.rhn.testing.UserTestUtils;
 
@@ -394,5 +396,160 @@ public class ErrataCacheManagerTest extends BaseTestCase {
         assertEquals(Set.of(errataExisting.getId(), errataNew.getId()), new HashSet<>(channelErrataIds));
         assertEquals(2, channelErrataIds.size());
 
+    }
+
+    /**
+     * Tests that deleting the cache entries of a channel keeps the entries of the other channels of the same
+     * systems.
+     */
+    @Test
+    public void testDeleteCacheEntriesForChannelKeepsOtherChannels() throws Exception {
+        User user = UserTestUtils.createUser(this);
+        Server server = ServerFactoryTest.createTestServer(user);
+        Channel channelA = ChannelFactoryTest.createTestChannel(user);
+        Channel channelB = ChannelTestUtils.createChildChannel(user, channelA);
+        SystemManager.subscribeServerToChannel(user, server, channelA);
+        SystemManager.subscribeServerToChannel(user, server, channelB);
+        Errata errata = ErrataFactoryTest.createTestErrata(user.getOrg().getId());
+        Package pkg = errata.getPackages().iterator().next();
+        HibernateFactory.getSession().flush();
+        for (Channel channel : List.of(channelA, channelB)) {
+            HibernateFactory.getSession()
+                    .createNativeQuery("INSERT INTO rhnServerNeededCache (server_id, errata_id, package_id, " +
+                            "channel_id) VALUES (:sid, :eid, :pid, :cid)")
+                    .setParameter("sid", server.getId())
+                    .setParameter("eid", errata.getId())
+                    .setParameter("pid", pkg.getId())
+                    .setParameter("cid", channel.getId())
+                    .executeUpdate();
+        }
+
+        ErrataCacheManager.deleteCacheEntriesForChannelPackages(channelA.getId(), List.of(pkg.getId()));
+        assertEquals(List.of(channelB.getId()), listCacheChannelIds(server));
+
+        // the same for the errata
+        ErrataCacheManager.deleteCacheEntriesForChannelErrata(channelB.getId(), List.of(errata.getId()));
+        assertEquals(List.of(), listCacheChannelIds(server));
+    }
+
+    /**
+     * Tests that the packages can be deleted from the cache of all the channels of the systems of a channel, as
+     * needed when a patch is retracted.
+     */
+    @Test
+    public void testDeleteCacheEntriesForSystemsOfChannelPackages() throws Exception {
+        User user = UserTestUtils.createUser(this);
+        Server server = ServerFactoryTest.createTestServer(user);
+        Channel channelA = ChannelFactoryTest.createTestChannel(user);
+        Channel channelB = ChannelTestUtils.createChildChannel(user, channelA);
+        SystemManager.subscribeServerToChannel(user, server, channelA);
+        SystemManager.subscribeServerToChannel(user, server, channelB);
+        Errata errata = ErrataFactoryTest.createTestErrata(user.getOrg().getId());
+        Package pkg = errata.getPackages().iterator().next();
+        HibernateFactory.getSession().flush();
+        for (Channel channel : List.of(channelA, channelB)) {
+            HibernateFactory.getSession()
+                    .createNativeQuery("INSERT INTO rhnServerNeededCache (server_id, errata_id, package_id, " +
+                            "channel_id) VALUES (:sid, :eid, :pid, :cid)")
+                    .setParameter("sid", server.getId())
+                    .setParameter("eid", errata.getId())
+                    .setParameter("pid", pkg.getId())
+                    .setParameter("cid", channel.getId())
+                    .executeUpdate();
+        }
+
+        // the entries of channel B are deleted as well
+        ErrataCacheManager.deleteCacheEntriesForSystemsOfChannelPackages(channelA.getId(), List.of(pkg.getId()));
+        assertEquals(List.of(), listCacheChannelIds(server));
+    }
+
+    /**
+     * Tests moving a package from one channel to another, with the cache of the target channel calculated before
+     * the cache of the source channel is cleaned up. The cache of the target channel must stay complete.
+     */
+    @Test
+    public void testMovePackageBetweenChannelsKeepsCache() throws Exception {
+        User user = UserTestUtils.createUser(this);
+        Server server = ServerFactoryTest.createTestServer(user);
+        Channel channelA = ChannelFactoryTest.createTestChannel(user);
+        Channel channelB = ChannelTestUtils.createChildChannel(user, channelA);
+        SystemManager.subscribeServerToChannel(user, server, channelA);
+        SystemManager.subscribeServerToChannel(user, server, channelB);
+
+        // the system has an older version of the package installed
+        Package installed = PackageTest.createTestPackage(user.getOrg());
+        Package newer = PackageTest.createTestPackage(user.getOrg());
+        newer.setPackageName(installed.getPackageName());
+        newer.setPackageArch(installed.getPackageArch());
+        newer.setPackageEvr(PackageEvrFactory.lookupOrCreatePackageEvr(installed.getPackageEvr().getEpoch(),
+                installed.getPackageEvr().getVersion(), "2", server.getPackageType()));
+        InstalledPackage ip = new InstalledPackage();
+        ip.setServer(server);
+        ip.setArch(installed.getPackageArch());
+        ip.setEvr(installed.getPackageEvr());
+        ip.setName(installed.getPackageName());
+        TestUtils.save(ip);
+        channelA.addPackage(newer);
+        channelB.addPackage(newer);
+        HibernateFactory.getSession().flush();
+
+        List<Long> pids = List.of(newer.getId());
+        ErrataCacheManager.insertCacheForChannelPackages(channelA.getId(), null, pids);
+        assertEquals(List.of(channelA.getId()), listCacheChannelIds(server));
+
+        // the package is added to B first, and removed from A afterwards
+        ErrataCacheManager.insertCacheForChannelPackages(channelB.getId(), null, pids);
+        ErrataCacheManager.deleteCacheEntriesForChannelPackages(channelA.getId(), pids);
+
+        assertEquals(List.of(channelB.getId()), listCacheChannelIds(server));
+    }
+
+    /**
+     * Tests that no cache entries are inserted for packages which are not in the channel anymore, like when they were
+     * removed from the channel after the cache calculation was scheduled.
+     */
+    @Test
+    public void testInsertCacheSkipsPackagesRemovedFromChannel() throws Exception {
+        User user = UserTestUtils.createUser(this);
+        Server server = ServerFactoryTest.createTestServer(user);
+        Channel channel = ChannelFactoryTest.createTestChannel(user);
+        SystemManager.subscribeServerToChannel(user, server, channel);
+
+        Package installed = PackageTest.createTestPackage(user.getOrg());
+        Package newer = PackageTest.createTestPackage(user.getOrg());
+        Package removed = PackageTest.createTestPackage(user.getOrg());
+        for (Package pkg : List.of(newer, removed)) {
+            pkg.setPackageName(installed.getPackageName());
+            pkg.setPackageArch(installed.getPackageArch());
+        }
+        newer.setPackageEvr(PackageEvrFactory.lookupOrCreatePackageEvr(installed.getPackageEvr().getEpoch(),
+                installed.getPackageEvr().getVersion(), "2", server.getPackageType()));
+        removed.setPackageEvr(PackageEvrFactory.lookupOrCreatePackageEvr(installed.getPackageEvr().getEpoch(),
+                installed.getPackageEvr().getVersion(), "3", server.getPackageType()));
+        InstalledPackage ip = new InstalledPackage();
+        ip.setServer(server);
+        ip.setArch(installed.getPackageArch());
+        ip.setEvr(installed.getPackageEvr());
+        ip.setName(installed.getPackageName());
+        TestUtils.save(ip);
+        // both packages were added to the channel, but one was removed again before its cache was calculated
+        channel.addPackage(newer);
+        HibernateFactory.getSession().flush();
+
+        ErrataCacheManager.insertCacheForChannelPackages(channel.getId(), null,
+                List.of(newer.getId(), removed.getId()));
+
+        List<Long> cachedPackageIds = HibernateFactory.getSession()
+                .createNativeQuery("SELECT package_id FROM rhnServerNeededCache WHERE server_id = :sid", Long.class)
+                .setParameter("sid", server.getId())
+                .getResultList();
+        assertEquals(List.of(newer.getId()), cachedPackageIds);
+    }
+
+    private static List<Long> listCacheChannelIds(Server server) {
+        return HibernateFactory.getSession()
+                .createNativeQuery("SELECT channel_id FROM rhnServerNeededCache WHERE server_id = :sid", Long.class)
+                .setParameter("sid", server.getId())
+                .getResultList();
     }
 }

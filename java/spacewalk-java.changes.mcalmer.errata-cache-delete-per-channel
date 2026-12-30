@@ -1,0 +1,2 @@
+- Delete the errata cache only of the channel the packages or
+  patches are removed from

@@ -446,6 +446,37 @@ public class ErrataFactoryTest extends BaseTestCaseWithUser {
         return packagesNeedingUpdates.stream().collect(Collectors.toSet());
     }
 
+    /**
+     * Tests that syncing the details of a cloned patch can leave refreshing the channels to the caller and
+     * reports the channels to refresh only if the patch was retracted or un-retracted.
+     *
+     * @throws Exception when anything goes wrong
+     */
+    @Test
+    public void testSyncErrataDetailsDeferringChannelRefresh() throws Exception {
+        Errata originalErratum = ErrataFactoryTest.createTestErrata(null);
+        originalErratum.setAdvisoryStatus(AdvisoryStatus.FINAL);
+        Long clonedErratumId = ErrataHelper.cloneErrataFaster(originalErratum.getId(), user.getOrg());
+        ClonedErrata clonedErratum = (ClonedErrata) ErrataFactory.lookupById(clonedErratumId);
+
+        Channel originalChannel = ChannelFactoryTest.createBaseChannel(user);
+        Channel cloneChannel = ChannelFactoryTest.createTestClonedChannel(originalChannel, user);
+        originalChannel.addErrata(originalErratum);
+        cloneChannel.addErrata(clonedErratum);
+
+        // nothing changed
+        assertTrue(ErrataFactory.syncErrataDetailsDeferringChannelRefresh(clonedErratum).isEmpty());
+
+        // the patch gets retracted
+        originalErratum.setAdvisoryStatus(AdvisoryStatus.RETRACTED);
+        assertEquals(Set.of(cloneChannel), ErrataFactory.syncErrataDetailsDeferringChannelRefresh(clonedErratum));
+
+        // another change of the details only
+        originalErratum.setSynopsis("another synopsis");
+        assertTrue(ErrataFactory.syncErrataDetailsDeferringChannelRefresh(clonedErratum).isEmpty());
+    }
+
+
     // flush the needed updates cache for a server and re-generate it from scratch.
     private void regenerateNeededUpdatesCache(Server server) {
         HibernateFactory.getSession()
