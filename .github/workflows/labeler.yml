@@ -67,7 +67,7 @@ jobs:
 
     - id: generate-token
       name: Generate an access token
-      uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc #v3.4.0
+      uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e #v3.5.0
       with:
         app-id: ${{ vars.EXTERNAL_PR_LABELER_APP_ID }}
         private-key: ${{ secrets.EXTERNAL_PR_LABELER_PK }}
