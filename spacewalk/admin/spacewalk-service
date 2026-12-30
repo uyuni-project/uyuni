@@ -156,6 +156,11 @@ case "$1" in
 	status
         ;;
     restart|reload)
+        # mgradm restarts the container from the host. Its shutdown hook calls stop.
+        if [ "$1" = restart ] && { [ -f /run/.containerenv ] || [ -f /.dockerenv ]; }; then
+            echo "WARNING: This restarts only the services inside the container." >&2
+            echo "Use 'mgradm restart' on the host to restart the Uyuni server." >&2
+        fi
         stop
 
         /usr/sbin/spacewalk-startup-helper ensure-httpd-down

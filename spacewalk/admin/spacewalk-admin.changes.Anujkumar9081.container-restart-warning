@@ -1,0 +1,3 @@
+- Warn when running `spacewalk-service restart` inside a container
+  and recommend `mgradm restart` on the host
+  (gh#uyuni-project/uyuni#13277)

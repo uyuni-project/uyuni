@@ -25,6 +25,11 @@ This script does exactly this.
 
 Behave exactly as B<service> for every Spacewalk service.
 
+Inside a Podman or Docker container, B<spacewalk-service restart>
+warns that it restarts only the services inside the container.
+The command still proceeds. To restart the Uyuni server, run
+B<mgradm restart> on the host.
+
 =item B<enable>|B<disable>
 
 Behave exactly as B<chkconfig> on/off for every Spacewalk service.
