@@ -1,0 +1,2 @@
+- Fix reading proxy passwords that contain "%" from the
+  spacewalk-repo-sync `zypper.conf`

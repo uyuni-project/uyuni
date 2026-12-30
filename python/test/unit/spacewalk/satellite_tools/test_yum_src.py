@@ -761,6 +761,25 @@ class YumSrcTest(unittest.TestCase):
 
                 self.assertEqual(mirrors, expected_url_list)
 
+    def test_load_proxy_settings_zypper_conf_password_with_percent(self):
+        cs = self._make_dummy_cs()
+        zypper_conf = os.path.join(self.tmpdir, "zypper.conf")
+        with open(zypper_conf, "w", encoding="utf-8") as f:
+            f.write(
+                "[test_repo]\n"
+                "proxy = proxy.example.com:8080\n"
+                "proxy_username = user\n"
+                "proxy_password = 50%off\n"
+            )
+
+        with patch.object(yum_src, "REPOSYNC_ZYPPER_CONF", zypper_conf):
+            # pylint: disable-next=protected-access
+            cs._load_proxy_settings("http://example.com/fake_path/")
+
+        self.assertEqual(cs.proxy_url, "http://proxy.example.com:8080")
+        self.assertEqual(cs.proxy_user, "user")
+        self.assertEqual(cs.proxy_pass, "50%off")
+
     def test_prep_zypp_repo_url_with_proxy(self):
         cs = self._make_dummy_cs()
         urls = [
