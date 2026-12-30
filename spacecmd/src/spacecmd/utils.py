@@ -45,7 +45,7 @@ try:
     from xmlrpc import client as xmlrpclib
 except ImportError:
     import xmlrpclib
-from collections import deque
+from collections import deque, namedtuple
 from datetime import datetime, timedelta
 from difflib import unified_diff
 from tempfile import mkstemp
@@ -84,6 +84,11 @@ class CustomJsonEncoder(json.JSONEncoder):
         return json.JSONEncoder.default(self, obj)
 
 
+ParsedArguments = namedtuple("ParsedArguments", ("leftovers", "options"))
+CacheData = namedtuple("CacheData", ("data", "expire"))
+EditorResult = namedtuple("EditorResult", ("contents", "file_name"))
+
+
 def get_argument_parser():
     return SpacecmdArgumentParser()
 
@@ -102,9 +107,9 @@ def parse_command_arguments(command_args, argument_parser, glob=True):
             leftovers = opts.leftovers
         else:
             leftovers = []
-        return leftovers, opts
+        return ParsedArguments(leftovers, opts)
     except IndexError:
-        return None, None
+        return ParsedArguments(None, None)
 
 
 def is_interactive(options):
@@ -163,7 +168,7 @@ def load_cache(cachefile):
     if isinstance(expire, str):
         expire = datetime.strptime(expire, _CACHE_DATE_FORMAT)
 
-    return data, expire
+    return CacheData(data, expire)
 
 
 def save_cache(cachefile, data, expire=None):
@@ -276,10 +281,10 @@ def editor(template="", delete=False):
                 except OSError:
                     logging.error(_N("Could not remove %s"), file_name)
 
-            return contents, file_name
+            return EditorResult(contents, file_name)
         except IOError:
             logging.error(_N("Could not read %s"), file_name)
-            return [], ""
+            return EditorResult("", "")
 
     return None
 

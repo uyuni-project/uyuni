@@ -39,6 +39,7 @@ try:
     from xmlrpc import client as xmlrpclib
 except ImportError:
     import xmlrpclib
+from collections import namedtuple
 from getpass import getpass
 from operator import itemgetter
 from xml.parsers.expat import ExpatError
@@ -50,6 +51,10 @@ try:
     _ = translation.ugettext
 except AttributeError:
     _ = translation.gettext
+
+
+SystemSearchMatch = namedtuple("SystemSearchMatch", ("name", "value", "system_id"))
+
 
 __PKG_COMPARISONS = {
     0: _("Same"),
@@ -357,18 +362,18 @@ def do_system_search(self, args, doreturn=False):
             if len(s.get("name")) > max_size:
                 max_size = len(s.get("name"))
 
-            systems.append((s.get("name"), s.get(key), s.get("id")))
+            systems.append(SystemSearchMatch(s.get("name"), s.get(key), s.get("id")))
 
     if doreturn:
-        return [s[2] for s in systems]
+        return [s.system_id for s in systems]
     else:
         if systems:
             for s in sorted(systems):
                 if key == "name":
-                    print(s[0])
+                    print(s.name)
                 else:
                     # pylint: disable-next=consider-using-f-string
-                    print("%s  %s" % (s[0].ljust(max_size), str(s[1]).strip()))
+                    print("%s  %s" % (s.name.ljust(max_size), str(s.value).strip()))
 
     return 0
 
