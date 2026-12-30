@@ -813,7 +813,7 @@ public class ActivationKeyHandlerTest extends BaseHandlerTestCase {
         catch (NoSuchSystemException e) {
             //should be here
         }
-        catch (Throwable t) {
+        catch (Exception t) {
             fail("Expected NoSuchSystemException but got " + t);
         }
     }
