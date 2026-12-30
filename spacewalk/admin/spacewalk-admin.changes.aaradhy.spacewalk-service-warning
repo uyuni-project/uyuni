@@ -1,0 +1,2 @@
+- Warn when `spacewalk-service` is run by hand inside the container
+  and point to `mgradm` instead
