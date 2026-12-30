@@ -42,6 +42,7 @@ public class UpdateBaseChannelCommand extends BaseUpdateChannelCommand {
 
     private Server server;
     private Long baseChannelId;
+    private final List<Channel> droppedChildren = new LinkedList<>();
 
     /**
      * Constructor with
@@ -91,6 +92,9 @@ public class UpdateBaseChannelCommand extends BaseUpdateChannelCommand {
                 if (preservableChildren.containsKey(kid)) {
                     newKidsToSubscribe.add(preservableChildren.get(kid).getId());
                 }
+                else if (!kid.isBaseChannel()) {
+                    droppedChildren.add(kid);
+                }
             }
         }
 
@@ -131,6 +135,13 @@ public class UpdateBaseChannelCommand extends BaseUpdateChannelCommand {
                     isScheduleApplyChannelsState()));
         }
         return super.store();
+    }
+
+    /**
+     * @return the child channels {@link #store()} unsubscribed because the new base channel has no equivalent
+     */
+    public List<Channel> getDroppedChildren() {
+        return droppedChildren;
     }
 
 }

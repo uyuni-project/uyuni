@@ -1303,8 +1303,11 @@ public class SystemManagerTest extends JMockBaseTestCaseWithUser {
 
         TestUtils.flushSession();
 
-        systemManager.updateServerChannels(user, server, of(base2), Arrays.asList(ch21, ch22));
+        List<Channel> dropped = systemManager.updateServerChannels(user, server, of(base2),
+                Arrays.asList(ch21, ch22));
 
+        // the user chose the child channels, so nothing was dropped behind their back
+        assertTrue(dropped.isEmpty());
         assertEquals(base2.getId(), server.getBaseChannel().getId());
         assertEquals(2, server.getChildChannels().size());
         assertTrue(server.getChildChannels().stream().anyMatch(cc -> cc.getId().equals(ch21.getId())));
@@ -1323,11 +1326,14 @@ public class SystemManagerTest extends JMockBaseTestCaseWithUser {
         base1.setProductName(pnbase);
         Channel ch11 = ChannelFactoryTest.createTestChannel(user.getOrg());
         ch11.setProductName(pnch1);
+        Channel ch12 = ChannelFactoryTest.createTestChannel(user.getOrg());
 
         ch11.setParentChannel(base1);
+        ch12.setParentChannel(base1);
 
         server.addChannel(base1);
         server.addChannel(ch11);
+        server.addChannel(ch12);
 
         Channel base2 = ChannelFactoryTest.createBaseChannel(user);
         base2.setProductName(pnbase);
@@ -1340,8 +1346,9 @@ public class SystemManagerTest extends JMockBaseTestCaseWithUser {
 
         TestUtils.flushSession();
 
-        systemManager.updateServerChannels(user, server, of(base2), Collections.emptyList());
+        List<Channel> dropped = systemManager.updateServerChannels(user, server, of(base2), Collections.emptyList());
 
+        assertEquals(List.of(ch12), dropped);
         assertEquals(base2.getId(), server.getBaseChannel().getId());
         assertEquals(1, server.getChildChannels().size());
         assertEquals(ch21, server.getChildChannels().iterator().next());

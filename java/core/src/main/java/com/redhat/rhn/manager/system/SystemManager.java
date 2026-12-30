@@ -3851,12 +3851,15 @@ public class SystemManager extends BaseManager {
      * @param baseChannel the base channel to set
      * @param childChannels the full list of child channels to set. Any channel no provided will be unsubscribed.
      * and will be used when regenerating the Pillar data for Salt minions.
+     * @return the child channels that were unsubscribed because the new base channel has no compatible child channel.
+     * Always empty if child channels are provided.
      */
-    public void updateServerChannels(User user,
+    public List<Channel> updateServerChannels(User user,
                                             Server server,
                                             Optional<Channel> baseChannel,
                                             Collection<Channel> childChannels) {
 
+        List<Channel> droppedChildren = emptyList();
         long baseChannelId = baseChannel.map(Channel::getId).orElse(-1L);
         List<Long> childChannelIds = childChannels.stream().map(Channel::getId).collect(Collectors.toList());
 
@@ -3868,6 +3871,9 @@ public class SystemManager extends BaseManager {
 
             baseChannelCommand.skipChannelChangedEvent(true);
             baseChannelCommand.store();
+            if (childChannels.isEmpty()) {
+                droppedChildren = baseChannelCommand.getDroppedChildren();
+            }
         }
 
         if (!childChannels.isEmpty()) {
@@ -3886,6 +3892,7 @@ public class SystemManager extends BaseManager {
                 new ChannelsChangedEventMessageAction(saltApi);
         channelsChangeAction.execute(new ChannelsChangedEventMessage(server.getId(), user.getId()));
 
+        return droppedChildren;
     }
 
     /**

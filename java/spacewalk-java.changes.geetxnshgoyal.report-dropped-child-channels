@@ -1,0 +1,2 @@
+- Report child channels which could not be kept when changing the
+  base channel of a system (gh#uyuni-project/uyuni#12260)
