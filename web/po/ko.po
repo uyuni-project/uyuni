@@ -3,12 +3,16 @@
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
+#: ../html/src/components/input/range/Range.tsx:58
+#: ../html/src/components/input/range/Range.tsx:59
+#: ../html/src/components/input/range/Range.tsx:71
+#: ../html/src/components/input/range/Range.tsx:72
 #: ../html/src/core/intl/index.test.tsx:17
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 09:38+0100\n"
+"POT-Creation-Date: 2026-12-30 16:56+0100\n"
 "PO-Revision-Date: 2026-11-20 08:13+0000\n"
 "Last-Translator: Seeun Lee <selee@e4net.net>\n"
 "Language-Team: Korean <https://l10n.opensuse.org/projects/uyuni/web/ko/>\n"
@@ -112,16 +116,6 @@ msgstr ""
 msgid "Password meets all requirements"
 msgstr ""
 
-#: ../html/src/components/CoCoScansList.tsx:86
-#: ../html/src/components/package/PackageListActionScheduler.tsx:93
-#: ../html/src/components/product-migration/utils.tsx:101
-#: ../html/src/manager/appstreams/appstreams.tsx:67
-#: ../html/src/manager/state/highstate.tsx:71
-#: ../html/src/manager/systems/appstreams/ssm-appstreams-configure.tsx:66
-#: ../html/src/manager/systems/coco/ssm-schedule.tsx:79
-msgid "Action has been successfully added to the action chain <link>\"{name}\"</link>."
-msgstr "작업이 작업 체인 <link>\"{name}\"</link>에 추가되었습니다."
-
 #: ../html/src/components/CoCoScansList.tsx:93
 #: ../html/src/components/package/PackageListActionScheduler.tsx:100
 #: ../html/src/components/product-migration/utils.tsx:108
@@ -179,10 +173,6 @@ msgstr "스캔 없음"
 #: ../html/src/components/FormulaForm.tsx:30
 msgid "Formula saved. Applying the highstate is not needed for this formula."
 msgstr "수식이 저장되었습니다. 이 수식에는 highstate를 적용할 필요가 없습니다."
-
-#: ../html/src/components/FormulaForm.tsx:144
-msgid "Multiple Group formulas detected. Only one formula for \"{name}\" can be used on each system!"
-msgstr "여러 그룹 수식이 감지되었습니다. 각 시스템에서 \"{name}\"에 대한 1개의 수식만 사용할 수 있습니다."
 
 #: ../html/src/components/FormulaForm.tsx:175
 msgid "Please input required fields: {fields}"
@@ -364,10 +354,6 @@ msgstr "반복 생성"
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:38
 msgid "Attestations"
 msgstr "증명"
-
-#: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:47
-msgid "No attestation report available. Schedule an execution to create one."
-msgstr "인증 보고서가 없습니다. 생성하려면 실행을 예약하십시오."
 
 #: ../html/src/components/coco-attestation/CoCoAttestationTable.tsx:54
 msgid "Attestation"
@@ -885,7 +871,7 @@ msgid "Select Organization"
 msgstr "조직 선택"
 
 #: ../html/src/components/hub/ChannelSelectorTable.tsx:118
-#: ../html/src/manager/admin/setup/products/products.tsx:563
+#: ../html/src/manager/admin/setup/products/products.tsx:578
 msgid "Filter by architecture"
 msgstr "아키텍처를 기준으로 필터링"
 
@@ -903,8 +889,8 @@ msgid "Channel Name"
 msgstr "채널 이름"
 
 #: ../html/src/components/hub/ChannelSelectorTable.tsx:151
-#: ../html/src/manager/admin/setup/products/products.tsx:663
-#: ../html/src/manager/admin/setup/products/products.tsx:1055
+#: ../html/src/manager/admin/setup/products/products.tsx:678
+#: ../html/src/manager/admin/setup/products/products.tsx:1070
 #: ../html/src/manager/content-management/list-filters/filter-form.tsx:197
 #: ../html/src/manager/images/image-view-packages.tsx:56
 #: ../html/src/manager/minion/ptf/ptf-column-definition.tsx:28
@@ -1428,7 +1414,7 @@ msgstr "레이블"
 
 #: ../html/src/components/hub/SyncOrgsToPeripheralChannels.tsx:241
 #: ../html/src/components/hub/SyncOrgsToPeripheralChannels.tsx:277
-#: ../html/src/manager/admin/setup/products/products.tsx:665
+#: ../html/src/manager/admin/setup/products/products.tsx:680
 msgid "Arch"
 msgstr "아키텍처"
 
@@ -1460,7 +1446,7 @@ msgstr "다음이 변경됨:"
 #: ../html/src/components/package/PackageListActionScheduler.tsx:191
 #: ../html/src/components/states-picker.tsx:423
 #: ../html/src/components/states-picker.tsx:639
-#: ../html/src/manager/admin/setup/products/products.tsx:1169
+#: ../html/src/manager/admin/setup/products/products.tsx:1184
 #: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:74
 #: ../html/src/manager/maintenance/edit/calendar-edit.tsx:204
 #: ../html/src/manager/maintenance/shared/cancel-actions-dialog.tsx:20
@@ -1638,7 +1624,7 @@ msgid "Both values need to be positive integers"
 msgstr "두 값 모두 양의 정수여야 합니다."
 
 #: ../html/src/components/input/select/ClearIndicator.tsx:23
-#: ../html/src/manager/admin/setup/products/products.tsx:401
+#: ../html/src/manager/admin/setup/products/products.tsx:402
 msgid "Clear"
 msgstr "지우기"
 
@@ -1741,18 +1727,6 @@ msgstr "패키지 이름"
 msgid "Items {from} - {to} of {total}"
 msgstr "항목 {from} - {to} / {total}"
 
-#: ../html/src/components/pagination.tsx:145
-msgid ""
-"{total, plural,\n"
-"            one {<dropdown></dropdown> of # page}\n"
-"            other {<dropdown></dropdown> of # pages}\n"
-"        }"
-msgstr ""
-"{total, plural,\n"
-"            one {<dropdown></dropdown> / #페이지}\n"
-"            other {<dropdown></dropdown> / #페이지}\n"
-"        }"
-
 #: ../html/src/components/picker/recurring-event-picker.tsx:62
 msgid "Sunday"
 msgstr "일요일"
@@ -1816,10 +1790,6 @@ msgstr "모든 달에 반복 일정을 사용할 수 있도록 일수는 28일�
 #: ../html/src/components/picker/recurring-event-picker.tsx:487
 msgid "Custom Quartz format:"
 msgstr "사용자 정의 Quartz 형식:"
-
-#: ../html/src/components/picker/recurring-event-picker.tsx:497
-msgid "e.g. \"0 15 2 ? * 7\""
-msgstr "예: \"0 15 2 ? * 7\""
 
 #: ../html/src/components/picker/recurring-event-picker.tsx:516
 msgid "Select a Schedule"
@@ -2107,7 +2077,9 @@ msgid "Edit Channel Ranks"
 msgstr "채널 순위 편집"
 
 #: ../html/src/components/states-picker.tsx:511
-msgid "Edit the ranking of the states by dragging them. They are listed in order from highest to lowest rank. In other words, the bottom ones will be applied first."
+#, fuzzy
+#| msgid "Edit the ranking of the states by dragging them. They are listed in order from highest to lowest rank. In other words, the bottom ones will be applied first."
+msgid "Edit the ranking of the states by dragging them. They are listed in order from highest to lowest rank. States are applied in the order they appear, from top to bottom."
 msgstr "상태를 드래그하여 순위를 편집하십시오. 순위 기준 내림차순으로 나열됩니다. 즉, 가장 낮은 순위가 먼저 적용됩니다."
 
 #: ../html/src/components/states-picker.tsx:514
@@ -2299,10 +2271,6 @@ msgstr "이 채널 필요"
 #: ../html/src/core/intl/index.stories.tsx:30
 msgid "Please see <link>Format.JS docs</link> for the message syntax."
 msgstr "메시지 구문은 <link>Format.JS docs</link>를 참조하십시오."
-
-#: ../html/src/core/intl/index.stories.tsx:50
-msgid "{itemCount, plural, one {# item selected} other {# items selected}}"
-msgstr ""
 
 #: ../html/src/core/intl/index.test.tsx:15
 msgid "foo"
@@ -2737,13 +2705,13 @@ msgid "Hub Details"
 msgstr "허브 상세 정보"
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:86
-msgid "No hub is currently configured for this server. Refresh this page after configuring this server as a peripheral, to see the hub details"
-msgstr "현재 이 서버에 구성된 허브가 없습니다. 허브 상세 정보를 확인하려면 이 서버를 주변기기로 구성한 후 이 페이지를 새로 고치십시오."
+msgid "No hub is currently configured for this server. "
+msgstr "현재 이 서버에 허브가 구성되어 있지 않습니다. "
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:95
 #, fuzzy
 #| msgid "This server is currently registered as peripheral of hub {fqdn}. "
-msgid "This server is currently registered as peripheral of hub {fqdn}. This page shows the details of the hub server."
+msgid "This server is currently registered as peripheral of hub {fqdn}. "
 msgstr "이 서버는 현재 허브 {fqdn}의 주변 기기로 등록되어 있습니다. "
 
 #: ../html/src/manager/admin/hub/hub-details.tsx:114
@@ -2769,7 +2737,7 @@ msgstr "{fqdn} - 주변 장치 세부 정보"
 #: ../html/src/manager/admin/hub/peripheral-details.tsx:57
 #, fuzzy
 #| msgid "The server {fqdn} is currently registered as peripheral of this hub. "
-msgid "The server {fqdn} is currently registered as peripheral of this hub. This page shows the details of the peripheral server."
+msgid "The server {fqdn} is currently registered as peripheral of this hub. "
 msgstr "{fqdn} 서버는 현재 이 허브의 주변 기기로 등록되어 있습니다. "
 
 #: ../html/src/manager/admin/hub/peripherals.tsx:30
@@ -2917,6 +2885,10 @@ msgstr "속성을 편집하는 중..."
 msgid "Last Status Update"
 msgstr "최신 상태 업데이트"
 
+#: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-edit.tsx:56
+msgid "Edit "
+msgstr "편집 "
+
 #: ../html/src/manager/admin/payg-shared/sshData/payg-ssh-data-edit.tsx:71
 msgid "Editing ssh connection data.."
 msgstr "SSH 연결 데이터 편집 중..."
@@ -3043,93 +3015,109 @@ msgstr "완료됨"
 msgid "Operation not successful: Empty reply from the server"
 msgstr "작업 실패: 서버에서 빈 회신"
 
-#: ../html/src/manager/admin/setup/products/products.tsx:165
+#: ../html/src/manager/admin/setup/products/products.tsx:166
 msgid "No SUSE Multi-Linux Manager Server Subscription available. Products requiring Client Tools Channel will not be shown."
 msgstr "사용할 수 있는 SUSE Multi-Linux Manager Server 구독이 없습니다. 클라이언트 도구 채널이 필요한 제품이 표시되지 않습니다."
 
-#: ../html/src/manager/admin/setup/products/products.tsx:233
+#: ../html/src/manager/admin/setup/products/products.tsx:234
 msgid "The product catalog refresh is running..."
 msgstr "제품 카탈로그 새로 고침이 실행 중입니다..."
 
-#: ../html/src/manager/admin/setup/products/products.tsx:263
+#: ../html/src/manager/admin/setup/products/products.tsx:264
 msgid "The following product installations failed. Please check log files."
 msgstr "다음 제품 설치에 실패했습니다. 로그 파일을 확인하십시오."
 
-#: ../html/src/manager/admin/setup/products/products.tsx:316
+#: ../html/src/manager/admin/setup/products/products.tsx:317
 msgid "Selected channels were scheduled successfully for syncing."
 msgstr "선택한 채널의 동기화가 예정되었습니다."
 
-#: ../html/src/manager/admin/setup/products/products.tsx:325
-msgid "The following channel installations for \"{product}\" failed. Please check log files."
-msgstr "\"{product}\"에 대한 다음 채널 설치에 실패했습니다. 로그 파일을 확인하십시오."
-
-#: ../html/src/manager/admin/setup/products/products.tsx:356
+#: ../html/src/manager/admin/setup/products/products.tsx:357
 msgid "A refresh of the product data is currently running in the background. Please try again later."
 msgstr "제품 데이터 새로 고침이 현재 백그라운드에서 실행 중입니다. 나중에 다시 시도하십시오."
 
-#: ../html/src/manager/admin/setup/products/products.tsx:361
+#: ../html/src/manager/admin/setup/products/products.tsx:362
 msgid "The product catalog is still refreshing, please wait."
 msgstr "제품 카탈로그를 아직 새로 고치는 중입니다. 기다려 주십시오."
 
-#: ../html/src/manager/admin/setup/products/products.tsx:363
+#: ../html/src/manager/admin/setup/products/products.tsx:364
 msgid "Select some product first."
 msgstr "우선 일부 제품을 선택하십시오."
 
-#: ../html/src/manager/admin/setup/products/products.tsx:372
-#: ../html/src/manager/admin/setup/products/products.tsx:381
+#: ../html/src/manager/admin/setup/products/products.tsx:373
+#: ../html/src/manager/admin/setup/products/products.tsx:382
 msgid "Add products"
 msgstr "제품 추가"
 
-#: ../html/src/manager/admin/setup/products/products.tsx:400
+#: ../html/src/manager/admin/setup/products/products.tsx:401
 msgid "Clear products selection"
 msgstr "제품 선택 지우기"
 
-#: ../html/src/manager/admin/setup/products/products.tsx:444
+#: ../html/src/manager/admin/setup/products/products.tsx:445
 msgid "Why aren't all products displayed in the list?"
 msgstr "목록에 모든 제품이 표시되지 않는 이유가 무엇입니까?"
 
-#: ../html/src/manager/admin/setup/products/products.tsx:447
+#: ../html/src/manager/admin/setup/products/products.tsx:448
 msgid "The products displayed on this list are directly linked to your Organization credentials (Mirror credentials) as well as your SUSE subscriptions."
 msgstr "이 목록에 표시되는 제품은 조직 인증서(미러 인증서)와 SUSE 구독에 직접 연결됩니다."
 
-#: ../html/src/manager/admin/setup/products/products.tsx:452
+#: ../html/src/manager/admin/setup/products/products.tsx:453
 msgid "If you believe there are products missing, make sure you have added the correct Organization credentials in the previous wizard step."
 msgstr "제품이 누락된 경우 이전 마법사 단계에서 올바른 조직 인증서를 추가했는지 확인하십시오."
 
-#: ../html/src/manager/admin/setup/products/products.tsx:462
+#: ../html/src/manager/admin/setup/products/products.tsx:458
+msgid "How do I set up community channels?"
+msgstr ""
+
+#: ../html/src/manager/admin/setup/products/products.tsx:460
+msgid "Select your distribution in the <link>client registration guide</link>."
+msgstr ""
+
+#: ../html/src/manager/admin/setup/products/products.tsx:477
 msgid "This server is configured as a Peripheral server in a Hub configuration. Products can only be managed on the Hub server."
 msgstr "이 서버는 허브 구성에서 주변기기 서버로 설정되어 있습니다. 제품은 허브 서버에서만 관리할 수 있습니다."
 
-#: ../html/src/manager/admin/setup/products/products.tsx:581
+#: ../html/src/manager/admin/setup/products/products.tsx:596
 msgid "Filter by product Description"
 msgstr "제품 설명을 기준으로 필터링"
 
-#: ../html/src/manager/admin/setup/products/products.tsx:657
+#: ../html/src/manager/admin/setup/products/products.tsx:672
 msgid "Product Description"
 msgstr "제품 설명"
 
-#: ../html/src/manager/admin/setup/products/products.tsx:672
+#: ../html/src/manager/admin/setup/products/products.tsx:687
 #: ../html/src/manager/packages/list.tsx:164
 msgid "Channels"
 msgstr "채널"
 
-#: ../html/src/manager/admin/setup/products/products.tsx:679
+#: ../html/src/manager/admin/setup/products/products.tsx:694
 msgid "Recommended"
 msgstr "권장"
 
-#: ../html/src/manager/admin/setup/products/products.tsx:900
+#: ../html/src/manager/admin/setup/products/products.tsx:875
+msgid " channels sync failed"
+msgstr " 채널을 동기화하지 못함"
+
+#: ../html/src/manager/admin/setup/products/products.tsx:883
+msgid " channels sync in progress"
+msgstr " 채널 동기화 진행 중"
+
+#: ../html/src/manager/admin/setup/products/products.tsx:891
+msgid " channels synced"
+msgstr " 채널 동기화됨"
+
+#: ../html/src/manager/admin/setup/products/products.tsx:915
 msgid "To enable this product, the parent product should be selected first"
 msgstr "이 제품을 활성화하려면 상위 제품을 우선 선택해야 합니다."
 
-#: ../html/src/manager/admin/setup/products/products.tsx:901
+#: ../html/src/manager/admin/setup/products/products.tsx:916
 msgid "Select this product"
 msgstr "이 제품 선택"
 
-#: ../html/src/manager/admin/setup/products/products.tsx:912
+#: ../html/src/manager/admin/setup/products/products.tsx:927
 msgid "This product is mirrored."
 msgstr "이 제품은 미러링되었습니다."
 
-#: ../html/src/manager/admin/setup/products/products.tsx:944
+#: ../html/src/manager/admin/setup/products/products.tsx:959
 #: ../html/src/manager/content-management/shared/components/panels/sources/channels/child-channel.tsx:84
 #: ../html/src/manager/systems/activation-key/child-channels.tsx:150
 #: ../html/src/manager/systems/ssm/ssm-subscribe-channels.tsx:500
@@ -3137,55 +3125,55 @@ msgstr "이 제품은 미러링되었습니다."
 msgid "recommended"
 msgstr "권장"
 
-#: ../html/src/manager/admin/setup/products/products.tsx:1000
+#: ../html/src/manager/admin/setup/products/products.tsx:1015
 msgid "SCC product catalog refresh in progress"
 msgstr "SCC 제품 카탈로그 새로 고침 진행 중"
 
-#: ../html/src/manager/admin/setup/products/products.tsx:1003
+#: ../html/src/manager/admin/setup/products/products.tsx:1018
 msgid "Scheduling channels product resync"
 msgstr "채널 제품 재동기화 예약"
 
-#: ../html/src/manager/admin/setup/products/products.tsx:1006
+#: ../html/src/manager/admin/setup/products/products.tsx:1021
 msgid "Channels product resync scheduled"
 msgstr "채널 제품 재동기화 예약됨"
 
-#: ../html/src/manager/admin/setup/products/products.tsx:1009
+#: ../html/src/manager/admin/setup/products/products.tsx:1024
 msgid "Schedule channels product resync"
 msgstr "채널 제품 재동기화 예약"
 
-#: ../html/src/manager/admin/setup/products/products.tsx:1069
+#: ../html/src/manager/admin/setup/products/products.tsx:1084
 msgid "Show product's channels"
 msgstr "제품 채널 표시"
 
-#: ../html/src/manager/admin/setup/products/products.tsx:1142
+#: ../html/src/manager/admin/setup/products/products.tsx:1157
 msgid "Product Channels - "
 msgstr "제품 채널 - "
 
-#: ../html/src/manager/admin/setup/products/products.tsx:1147
+#: ../html/src/manager/admin/setup/products/products.tsx:1162
 msgid "Select the optional channels you wish to add and confirm."
 msgstr "추가하고 확인하려는 선택 채널을 선택합니다."
 
-#: ../html/src/manager/admin/setup/products/products.tsx:1151
+#: ../html/src/manager/admin/setup/products/products.tsx:1166
 msgid "Mandatory Channels"
 msgstr "필수 채널"
 
-#: ../html/src/manager/admin/setup/products/products.tsx:1153
+#: ../html/src/manager/admin/setup/products/products.tsx:1168
 msgid "Optional Channels"
 msgstr "선택 사항 채널"
 
-#: ../html/src/manager/admin/setup/products/products.tsx:1188
+#: ../html/src/manager/admin/setup/products/products.tsx:1203
 msgid "not synced"
 msgstr "동기화되지 않음"
 
-#: ../html/src/manager/admin/setup/products/products.tsx:1191
+#: ../html/src/manager/admin/setup/products/products.tsx:1206
 msgid "sync in progress"
 msgstr "동기화 진행 중"
 
-#: ../html/src/manager/admin/setup/products/products.tsx:1194
+#: ../html/src/manager/admin/setup/products/products.tsx:1209
 msgid "synced"
 msgstr "동기화됨"
 
-#: ../html/src/manager/admin/setup/products/products.tsx:1197
+#: ../html/src/manager/admin/setup/products/products.tsx:1212
 msgid "sync failed"
 msgstr "동기화 실패"
 
@@ -3396,16 +3384,14 @@ msgid "Affected, patches available in channels which are not assigned"
 msgstr "할당되지 않은 채널에서 사용 가능한 패치가 적용됨"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:51
-msgid "The client is affected by a vulnerability and we have a patch for it, but the channel(s) offering the patch are not assigned to the client."
-msgstr "클라이언트가 취약점의 영향을 받으며 이에 대한 패치가 있지만, 패치를 제공하는 채널이 클라이언트에 할당되지 않았습니다."
+#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:59
+#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:95
+msgid "The client is affected by a vulnerability and we have a patch for it,"
+msgstr "이 클라이언트는 취약점의 영향을 받으며, 이에 대한 패치가 있습니다."
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:57
 msgid "Affected, patches available in a Product Migration target"
 msgstr "제품 마이그레이션 대상에서 사용 가능한 패치가 적용됨"
-
-#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:59
-msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch requires migrating the product to a newer version."
-msgstr "클라이언트가 취약점의 영향을 받으며 이에 대한 패치가 있지만, 패치를 적용하려면 제품을 최신 버전으로 마이그레이션해야 합니다."
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:65
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:66
@@ -3441,16 +3427,12 @@ msgid "Affected, patch is unavailable in relevant channels"
 msgstr "영향을 받음, 관련 채널에서 패치를 사용할 수 없음"
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:87
-msgid "The client is affected by a vulnerability for which a patch has been released, but the patch can't be found in the relevant channels."
-msgstr "클라이언트가 패치가 릴리스된 취약점의 영향을 받지만, 관련 채널에서 패치를 찾을 수 없습니다."
+msgid "The client is affected by a vulnerability for which a patch has been released,"
+msgstr "이 클라이언트는 패치가 배포된 취약점의 영향을 받습니다."
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:93
 msgid "Affected, partial patch available in assigned channel"
 msgstr "영향을 받음, 할당된 채널에서 부분 패치 사용 가능"
-
-#: ../html/src/manager/audit/cveaudit/cveaudit.tsx:95
-msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch will only update some of the vulnerable packages."
-msgstr "클라이언트가 취약점의 영향을 받으며 이에 대한 패치가 있지만, 패치를 적용하면 취약한 패키지 중 일부만 업데이트됩니다."
 
 #: ../html/src/manager/audit/cveaudit/cveaudit.tsx:101
 msgid "Unknown, CVE metadata not available"
@@ -3569,6 +3551,10 @@ msgstr "SCAP 컨텐트를 업로드하는 동안 오류가 발생했습니다."
 msgid "An unexpected error occurred."
 msgstr "예기치 않은 오류가 발생했습니다."
 
+#: ../html/src/manager/audit/scap/create-scap-content.tsx:97
+msgid "Edit SCAP Content"
+msgstr "SCAP 컨텐트 편집"
+
 #: ../html/src/manager/audit/scap/create-scap-content.tsx:114
 msgid "SCAP Datastream File"
 msgstr "SCAP Datastream 파일"
@@ -3594,6 +3580,15 @@ msgstr "XCCDF 파일"
 #: ../html/src/manager/audit/scap/create-scap-content.tsx:139
 msgid "Upload the XCCDF file (*-xccdf.xml)"
 msgstr "XCCDF 파일(*-xccdf.xml) 업로드"
+
+#: ../html/src/manager/audit/scap/create-scap-content.tsx:151
+#: ../html/src/manager/audit/scap/create-scap-policy.tsx:319
+#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:145
+#: ../html/src/manager/images/image-profile-edit.tsx:501
+#: ../html/src/manager/images/image-store-edit.tsx:218
+#: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:205
+msgid "Update"
+msgstr "업데이트"
 
 #: ../html/src/manager/audit/scap/create-scap-policy.tsx:131
 msgid "SCAP Content is required"
@@ -3632,20 +3627,21 @@ msgstr "이 작업을 위해서는 인터넷 연결과 상당한 메모리 용�
 msgid "Back to List"
 msgstr "목록으로 돌아가기"
 
-#: ../html/src/manager/audit/scap/create-scap-policy.tsx:319
-#: ../html/src/manager/images/image-profile-edit.tsx:501
-#: ../html/src/manager/images/image-store-edit.tsx:218
-#: ../html/src/manager/systems/virtualhostmanager/virtualhostmanager-edit.tsx:205
-msgid "Update"
-msgstr "업데이트"
-
 #: ../html/src/manager/audit/scap/create-tailoring-file.tsx:89
 msgid "An error occurred while saving the tailoring file."
 msgstr "맞춤 설정 파일을 저장하는 동안 오류가 발생했습니다."
 
+#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:100
+msgid "Edit Tailoring File"
+msgstr "맞춤 설정 파일 편집"
+
 #: ../html/src/manager/audit/scap/create-tailoring-file.tsx:119
 msgid "Current File"
 msgstr "현재 파일"
+
+#: ../html/src/manager/audit/scap/create-tailoring-file.tsx:128
+msgid "Replace File (optional)"
+msgstr "파일 바꾸기(선택 사항)"
 
 #: ../html/src/manager/audit/scap/list-scap-content.tsx:48
 msgid "SCAP content has been deleted."
@@ -4895,23 +4891,23 @@ msgstr "요청한 페이지 {currentUrl}을(를) 찾을 수 없습니다."
 #: ../html/src/manager/errors/not-found.tsx:16
 #, fuzzy
 #| msgid "If you typed this address into your browser, double-check the spelling and capitalization."
-msgid "If you typed this address into your browser, double-check the spelling and capitalization. The address you are copying may also be outdated."
+msgid "If you typed this address into your browser, double-check the spelling and capitalization."
 msgstr "이 주소를 브라우저에 직접 입력한 경우 철자와 대/소문자를 다시 확인하십시오."
 
 #: ../html/src/manager/errors/not-found.tsx:22
 #, fuzzy
 #| msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your "
-msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your browser to try a different link, or use the top (or left) navigation bars to find the page you are looking for."
+msgid "If you followed a link, the link may be incorrect or outdated. Click on the back button in your "
 msgstr "링크를 따라온 경우 해당 링크가 잘못되었거나 오래되었을 수 있습니다. 다음의 뒤로 버튼을 클릭하십시오. "
 
 #: ../html/src/manager/errors/not-found.tsx:29
-msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was created. Use the top (or left) navigation bars to find the page you are looking for, and if you find the document be sure to update your bookmark."
-msgstr "책갈피를 사용한 경우 책갈피가 생성된 후 해당 페이지가 다른 위치로 이동되었을 수 있습니다. 상단(또는 왼쪽)에 있는 탐색 모음을 사용하여 찾고 있는 페이지를 찾으십시오. 문서를 찾으면 책갈피를 업데이트해야 합니다."
+msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was "
+msgstr "책갈피를 사용한 경우, 책갈피가 이전에 사용된 이후 페이지가 다른 위치로 이동했을 수 있습니다. "
 
 #: ../html/src/manager/errors/not-found.tsx:36
 #, fuzzy
 #| msgid "If you feel you've reached this page in error, please contact us with details of how you received "
-msgid "If you feel you've reached this page in error, please contact us with details of how you received this message."
+msgid "If you feel you've reached this page in error, please contact us with details of how you received "
 msgstr "실수로 인해 이 페이지에 방문하게 되었다고 생각되는 경우, 수신한 방법에 대한 자세한 내용과 함께 문의해 주십시오. "
 
 #: ../html/src/manager/groups/config-channels/group-config-channels.tsx:35
@@ -5109,6 +5105,10 @@ msgid "Create additional custom info keys"
 msgstr "추가 사용자 정의 정보 키 만들기"
 
 #: ../html/src/manager/images/image-profile-edit.tsx:523
+msgid "Edit Image Profile: '"
+msgstr "이미지 프로파일 편집: '"
+
+#: ../html/src/manager/images/image-profile-edit.tsx:523
 #: ../html/src/manager/images/image-profiles.tsx:153
 #: ../html/src/manager/images/image-profiles.tsx:154
 msgid "Create Image Profile"
@@ -5174,6 +5174,10 @@ msgstr "선택한 프로파일을 삭제하시겠습니까?({count}개 프로파
 #: ../html/src/manager/images/image-store-edit.tsx:171
 msgid "Use credentials"
 msgstr "자격 증명 사용"
+
+#: ../html/src/manager/images/image-store-edit.tsx:240
+msgid "Edit Image Store: '"
+msgstr "이미지 저장소 편집: '"
 
 #: ../html/src/manager/images/image-store-edit.tsx:240
 msgid "Create Image Store"
@@ -5257,13 +5261,29 @@ msgstr "큐에 추가됨"
 msgid "Go to event"
 msgstr "이벤트로 이동"
 
+#: ../html/src/manager/images/image-view-overview.tsx:62
+msgid " is queued"
+msgstr " 이(가) 큐에 추가됨"
+
 #: ../html/src/manager/images/image-view-overview.tsx:69
 msgid "In progress"
 msgstr "진행 중"
 
+#: ../html/src/manager/images/image-view-overview.tsx:74
+msgid " in progress"
+msgstr " 진행 중"
+
 #: ../html/src/manager/images/image-view-overview.tsx:81
 msgid "Successful"
 msgstr "성공"
+
+#: ../html/src/manager/images/image-view-overview.tsx:86
+msgid " is successful"
+msgstr " 성공"
+
+#: ../html/src/manager/images/image-view-overview.tsx:98
+msgid " has failed"
+msgstr " 실패"
 
 #: ../html/src/manager/images/image-view-overview.tsx:105
 #: ../html/src/manager/images/image-view-overview.tsx:106
@@ -5283,6 +5303,10 @@ msgstr "정보 없음"
 #: ../html/src/manager/images/image-view.tsx:540
 msgid "Built externally"
 msgstr "외부에서 빌드됨"
+
+#: ../html/src/manager/images/image-view-overview.tsx:140
+msgid " Status"
+msgstr " 상태"
 
 #: ../html/src/manager/images/image-view-overview.tsx:145
 msgid "Picked Up"
@@ -5330,11 +5354,6 @@ msgstr "프로파일 편집"
 #: ../html/src/manager/images/image-view-overview.tsx:360
 msgid "Edit store"
 msgstr "저장소 편집"
-
-#: ../html/src/manager/images/image-view-overview.tsx:475
-#: ../html/src/manager/images/image-view.tsx:807
-msgid "Instance Details for \"{name}\""
-msgstr "\"{name}\"용 인스턴스 세부 사항"
 
 #: ../html/src/manager/images/image-view-overview.tsx:530
 #: ../html/src/manager/images/image-view-overview.tsx:531
@@ -5614,7 +5633,9 @@ msgid "The available disk space for the database is critically low. To prevent a
 msgstr "데이터베이스의 가용 디스크 공간이 매우 부족합니다. 상태 점검으로 인한 자동 종료가 발생하지 않도록 하려면, 즉시 시스템 관리자에게 문의하여 추가 공간을 할당받으십시오."
 
 #: ../html/src/manager/login/messages.tsx:95
-msgid "SUSE Multi-Linux Manager PAYG instances must forward registration data to SCC when credentials are provided. Data will be sent independently of the configuration setting. To hide this warning please set 'forward_registration = 1' in rhn.conf."
+#, fuzzy
+#| msgid "SUSE Multi-Linux Manager PAYG instances must forward registration data to SCC when credentials are provided. Data will be sent independently of the configuration setting. To hide this warning please set 'forward_registration = 1' in rhn.conf."
+msgid "SUSE Multi-Linux Manager PAYG instances must forward registration data to SCC when credentials are provided. Data will be sent independently of the configuration setting. To hide this warning please enable the data forwarding to SCC."
 msgstr "SUSE Multi-Linux Manager PAYG 인스턴스는 자격 증명이 제공되면 등록 데이터를 SCC로 전달해야 합니다. 데이터는 구성 설정과 관계없이 전송됩니다. 이 경고를 숨기려면 rhn.conf에서 'forward_registration = 1'을 설정하십시오."
 
 #: ../html/src/manager/login/messages.tsx:105
@@ -5799,10 +5820,6 @@ msgstr "검색 시스템"
 msgid "Current Schedule"
 msgstr "현재 일정"
 
-#: ../html/src/manager/maintenance/edit/calendar-edit.tsx:123
-msgid "Url \"{url}\" is invalid"
-msgstr "\"{url}\" URL이 잘못됨"
-
 #: ../html/src/manager/maintenance/edit/calendar-edit.tsx:148
 msgid "Calendar data"
 msgstr "달력 날짜"
@@ -5890,6 +5907,10 @@ msgstr "아래는 현재 사용자가 사용할 수 있는 유지보수 일정 �
 msgid "Below is a list of Maintenance Calendars available to the current user."
 msgstr "아래는 현재 사용자가 사용할 수 있는 유지보수 달력 목록입니다."
 
+#: ../html/src/manager/maintenance/list/maintenance-windows-list.tsx:54
+msgid "schedule"
+msgstr "일정"
+
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:35
 msgid "No schedules created. Use Create to add a schedule."
 msgstr "일정이 생성되지 않았습니다. 일정을 추가하려면 생성을 사용하십시오."
@@ -5897,6 +5918,14 @@ msgstr "일정이 생성되지 않았습니다. 일정을 추가하려면 생성
 #: ../html/src/manager/maintenance/list/schedule-list.tsx:92
 msgid "This will remove the schedule from all the systems assigned to it."
 msgstr "이 작업을 수행하면 할당된 모든 시스템에서 일정이 제거됩니다."
+
+#: ../html/src/manager/maintenance/maintenance-windows.tsx:150
+msgid "successfully"
+msgstr "성공"
+
+#: ../html/src/manager/maintenance/maintenance-windows.tsx:183
+msgid "Error when deleting the "
+msgstr "다음 삭제 중 오류 발생: "
 
 #: ../html/src/manager/maintenance/maintenance-windows.tsx:196
 msgid "Calendar successfully refreshed"
@@ -6070,10 +6099,6 @@ msgstr "다른 플레이북 선택"
 #: ../html/src/manager/minion/ansible/schedule-playbook.tsx:181
 msgid "Save the current Playbook"
 msgstr "현재 플레이북 저장"
-
-#: ../html/src/manager/minion/ansible/schedule-playbook.tsx:191
-msgid "Playbook \"{name}\""
-msgstr "\"{name}\" 플레이북"
 
 #: ../html/src/manager/minion/ansible/schedule-playbook.tsx:200
 msgid "Schedule Playbook Execution"
@@ -6474,6 +6499,10 @@ msgstr "고급"
 msgid "Registry URL"
 msgstr "등록 URL"
 
+#: ../html/src/manager/minion/proxy/proxy-config.tsx:338
+msgid "e.g., "
+msgstr "예: "
+
 #: ../html/src/manager/minion/proxy/proxy-config.tsx:345
 msgid "Containers Tag"
 msgstr "컨테이너 태그"
@@ -6561,8 +6590,8 @@ msgid "Install Program Temporary Fixes (PTFs)"
 msgstr "프로그램 임시 수정(PTF) 설치"
 
 #: ../html/src/manager/minion/ptf/ptf-install.renderer.tsx:33
-msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. These packages are only meant to address a specific open issue. Please follow the instructions from customer support before proceeding with the installation."
-msgstr "이 시스템에 설치할 수 있는 프로그램 임시 수정(PTF)은 다음과 같습니다. 이 패키지의 용도는 특정 미해결 문제를 해결하는 것입니다. 설치를 진행하기 전에 고객 지원팀의 안내를 따르십시오."
+msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. "
+msgstr "이 시스템에 설치할 수 있는 프로그램 임시 수정(PTF)은 다음과 같습니다. "
 
 #: ../html/src/manager/minion/ptf/ptf-install.renderer.tsx:37
 msgid "No Program Temporary Fixes (PTFs) available."
@@ -6581,8 +6610,8 @@ msgid "Remove Program Temporary Fixes (PTFs)"
 msgstr "프로그램 임시 수정(PTF) 제거"
 
 #: ../html/src/manager/minion/ptf/ptf-list-remove.renderer.tsx:33
-msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. These PTFs may be scheduled for removal by selecting them and clicking \"Remove PTF\" below. Please note that removing any non-obsolete PTF will result in the installation of the most recent versions of the packages that are part of the PTF."
-msgstr "현재 이 시스템에는 다음 프로그램 임시 수정(PTF)이 설치되어 있습니다. 이러한 PTF를 선택하고 아래 \"PTF 제거\"를 클릭하여 제거를 예약할 수 있습니다. 유효한 PTF를 제거하면 해당 PTF에 포함된 패키지의 최신 버전이 설치됨에 유의하세요."
+msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. "
+msgstr "이 시스템에 현재 설치된 프로그램 임시 수정(PTF)은 다음과 같습니다. "
 
 #: ../html/src/manager/minion/ptf/ptf-list-remove.renderer.tsx:38
 msgid "No Program Temporary Fixes (PTFs) installed."
@@ -7484,6 +7513,14 @@ msgstr "하위 채널 로드 중.."
 msgid "Base Channel:"
 msgstr "기본 채널:"
 
+#: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:139
+msgid "${defaultChannelName}"
+msgstr "${defaultChannelName}"
+
+#: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:149
+msgid "${this.getDefaultBase().name}"
+msgstr "${this.getDefaultBase().name}"
+
 #: ../html/src/manager/systems/activation-key/activation-key-channels.tsx:159
 msgid "Child Channels:"
 msgstr "하위 채널:"
@@ -7569,6 +7606,10 @@ msgstr "({count}개 AppStreams)"
 #: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:129
 msgid "Don't change"
 msgstr "변경 금지"
+
+#: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:132
+msgid " (No system to disable)"
+msgstr " (비활성화할 시스템 없음)"
 
 #: ../html/src/manager/systems/appstreams/ssm-appstreams-configure-list.tsx:141
 msgid "Enable "
@@ -8321,92 +8362,71 @@ msgstr "인증 오류입니다. 페이지를 다시 로드하거나 로그아웃
 msgid "Resource not found."
 msgstr "리소스를 찾을 수 없음"
 
+#: ../html/src/utils/network.ts:112
+msgid "HTTP Error code "
+msgstr "HTTP 오류 코드 "
+
+#~ msgid "Action has been successfully added to the action chain <link>\"{name}\"</link>."
+#~ msgstr "작업이 작업 체인 <link>\"{name}\"</link>에 추가되었습니다."
+
+#~ msgid "Multiple Group formulas detected. Only one formula for \"{name}\" can be used on each system!"
+#~ msgstr "여러 그룹 수식이 감지되었습니다. 각 시스템에서 \"{name}\"에 대한 1개의 수식만 사용할 수 있습니다."
+
+#~ msgid "No attestation report available. Schedule an execution to create one."
+#~ msgstr "인증 보고서가 없습니다. 생성하려면 실행을 예약하십시오."
+
+#~ msgid ""
+#~ "{total, plural,\n"
+#~ "            one {<dropdown></dropdown> of # page}\n"
+#~ "            other {<dropdown></dropdown> of # pages}\n"
+#~ "        }"
+#~ msgstr ""
+#~ "{total, plural,\n"
+#~ "            one {<dropdown></dropdown> / #페이지}\n"
+#~ "            other {<dropdown></dropdown> / #페이지}\n"
+#~ "        }"
+
+#~ msgid "e.g. \"0 15 2 ? * 7\""
+#~ msgstr "예: \"0 15 2 ? * 7\""
+
+#~ msgid "No hub is currently configured for this server. Refresh this page after configuring this server as a peripheral, to see the hub details"
+#~ msgstr "현재 이 서버에 구성된 허브가 없습니다. 허브 상세 정보를 확인하려면 이 서버를 주변기기로 구성한 후 이 페이지를 새로 고치십시오."
+
+#~ msgid "The following channel installations for \"{product}\" failed. Please check log files."
+#~ msgstr "\"{product}\"에 대한 다음 채널 설치에 실패했습니다. 로그 파일을 확인하십시오."
+
+#~ msgid "The client is affected by a vulnerability and we have a patch for it, but the channel(s) offering the patch are not assigned to the client."
+#~ msgstr "클라이언트가 취약점의 영향을 받으며 이에 대한 패치가 있지만, 패치를 제공하는 채널이 클라이언트에 할당되지 않았습니다."
+
+#~ msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch requires migrating the product to a newer version."
+#~ msgstr "클라이언트가 취약점의 영향을 받으며 이에 대한 패치가 있지만, 패치를 적용하려면 제품을 최신 버전으로 마이그레이션해야 합니다."
+
+#~ msgid "The client is affected by a vulnerability for which a patch has been released, but the patch can't be found in the relevant channels."
+#~ msgstr "클라이언트가 패치가 릴리스된 취약점의 영향을 받지만, 관련 채널에서 패치를 찾을 수 없습니다."
+
+#~ msgid "The client is affected by a vulnerability and we have a patch for it, but applying the patch will only update some of the vulnerable packages."
+#~ msgstr "클라이언트가 취약점의 영향을 받으며 이에 대한 패치가 있지만, 패치를 적용하면 취약한 패키지 중 일부만 업데이트됩니다."
+
+#~ msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was created. Use the top (or left) navigation bars to find the page you are looking for, and if you find the document be sure to update your bookmark."
+#~ msgstr "책갈피를 사용한 경우 책갈피가 생성된 후 해당 페이지가 다른 위치로 이동되었을 수 있습니다. 상단(또는 왼쪽)에 있는 탐색 모음을 사용하여 찾고 있는 페이지를 찾으십시오. 문서를 찾으면 책갈피를 업데이트해야 합니다."
+
+#~ msgid "Instance Details for \"{name}\""
+#~ msgstr "\"{name}\"용 인스턴스 세부 사항"
+
+#~ msgid "Url \"{url}\" is invalid"
+#~ msgstr "\"{url}\" URL이 잘못됨"
+
+#~ msgid "Playbook \"{name}\""
+#~ msgstr "\"{name}\" 플레이북"
+
+#~ msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. These packages are only meant to address a specific open issue. Please follow the instructions from customer support before proceeding with the installation."
+#~ msgstr "이 시스템에 설치할 수 있는 프로그램 임시 수정(PTF)은 다음과 같습니다. 이 패키지의 용도는 특정 미해결 문제를 해결하는 것입니다. 설치를 진행하기 전에 고객 지원팀의 안내를 따르십시오."
+
+#~ msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. These PTFs may be scheduled for removal by selecting them and clicking \"Remove PTF\" below. Please note that removing any non-obsolete PTF will result in the installation of the most recent versions of the packages that are part of the PTF."
+#~ msgstr "현재 이 시스템에는 다음 프로그램 임시 수정(PTF)이 설치되어 있습니다. 이러한 PTF를 선택하고 아래 \"PTF 제거\"를 클릭하여 제거를 예약할 수 있습니다. 유효한 PTF를 제거하면 해당 PTF에 포함된 패키지의 최신 버전이 설치됨에 유의하세요."
+
 #~ msgid "Allowed Special Characters"
 #~ msgstr "허용되는 특수 문자"
-
-#~ msgid "No hub is currently configured for this server. "
-#~ msgstr "현재 이 서버에 허브가 구성되어 있지 않습니다. "
-
-#~ msgid "Edit "
-#~ msgstr "편집 "
-
-#~ msgid " channels sync failed"
-#~ msgstr " 채널을 동기화하지 못함"
-
-#~ msgid " channels sync in progress"
-#~ msgstr " 채널 동기화 진행 중"
-
-#~ msgid " channels synced"
-#~ msgstr " 채널 동기화됨"
-
-#~ msgid "The client is affected by a vulnerability and we have a patch for it,"
-#~ msgstr "이 클라이언트는 취약점의 영향을 받으며, 이에 대한 패치가 있습니다."
-
-#~ msgid "The client is affected by a vulnerability for which a patch has been released,"
-#~ msgstr "이 클라이언트는 패치가 배포된 취약점의 영향을 받습니다."
-
-#~ msgid "Edit SCAP Content"
-#~ msgstr "SCAP 컨텐트 편집"
-
-#~ msgid "Edit Tailoring File"
-#~ msgstr "맞춤 설정 파일 편집"
-
-#~ msgid "Replace File (optional)"
-#~ msgstr "파일 바꾸기(선택 사항)"
-
-#~ msgid "If you used a bookmark, the page may have moved to a different location since the bookmark was "
-#~ msgstr "책갈피를 사용한 경우, 책갈피가 이전에 사용된 이후 페이지가 다른 위치로 이동했을 수 있습니다. "
-
-#~ msgid "Edit Image Profile: '"
-#~ msgstr "이미지 프로파일 편집: '"
-
-#~ msgid "Edit Image Store: '"
-#~ msgstr "이미지 저장소 편집: '"
-
-#~ msgid " is queued"
-#~ msgstr " 이(가) 큐에 추가됨"
-
-#~ msgid " in progress"
-#~ msgstr " 진행 중"
-
-#~ msgid " is successful"
-#~ msgstr " 성공"
-
-#~ msgid " has failed"
-#~ msgstr " 실패"
-
-#~ msgid " Status"
-#~ msgstr " 상태"
-
-#~ msgid "schedule"
-#~ msgstr "일정"
-
-#~ msgid "successfully"
-#~ msgstr "성공"
-
-#~ msgid "Error when deleting the "
-#~ msgstr "다음 삭제 중 오류 발생: "
-
-#~ msgid "e.g., "
-#~ msgstr "예: "
-
-#~ msgid "The following Program Temporary Fixes (PTFs) are available for installation on this system. "
-#~ msgstr "이 시스템에 설치할 수 있는 프로그램 임시 수정(PTF)은 다음과 같습니다. "
-
-#~ msgid "The following Program Temporary Fixes (PTFs) are currently installed on this system. "
-#~ msgstr "이 시스템에 현재 설치된 프로그램 임시 수정(PTF)은 다음과 같습니다. "
-
-#~ msgid "${defaultChannelName}"
-#~ msgstr "${defaultChannelName}"
-
-#~ msgid "${this.getDefaultBase().name}"
-#~ msgstr "${this.getDefaultBase().name}"
-
-#~ msgid " (No system to disable)"
-#~ msgstr " (비활성화할 시스템 없음)"
-
-#~ msgid "HTTP Error code "
-#~ msgstr "HTTP 오류 코드 "
 
 #~ msgid "Delete project"
 #~ msgstr "프로젝트 삭제"
