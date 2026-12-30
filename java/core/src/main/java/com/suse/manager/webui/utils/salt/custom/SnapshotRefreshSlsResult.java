@@ -53,7 +53,8 @@ public class SnapshotRefreshSlsResult {
 
     private Optional<String> getRawStdout(Optional<StateApplyResult<CmdResult>> result) {
         return result
-                .map(r -> r.getChanges().getStdout())
-                .filter(out -> out != null && !out.isBlank());
+                .map(StateApplyResult::getChanges)
+                .map(CmdResult::getStdout)
+                .filter(out -> !out.isBlank());
     }
 }

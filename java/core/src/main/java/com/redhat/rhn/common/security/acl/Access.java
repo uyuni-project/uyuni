@@ -34,6 +34,7 @@ import com.redhat.rhn.domain.errata.ErrataFactory;
 import com.redhat.rhn.domain.org.Org;
 import com.redhat.rhn.domain.rhnset.RhnSet;
 import com.redhat.rhn.domain.role.RoleFactory;
+import com.redhat.rhn.domain.server.MinionServer;
 import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.domain.server.ServerFactory;
 import com.redhat.rhn.domain.token.ActivationKey;
@@ -732,13 +733,12 @@ public class Access extends BaseHandler {
     }
 
     /**
-     * Checks if this server is a transactional system (SLE Micro, Leap Micro, openSUSE MicroOS).
-     * Transactional systems have the 'transactional' grain set to true.
+     * Checks whether the server supports Btrfs snapshot management.
      * @param ctx the acl context
      * @param params the parameters for the acl (unused)
-     * @return true if the server is a transactional minion with Btrfs snapshots
+     * @return true if the server supports Btrfs snapshots
      */
-    public boolean aclSystemIsTransactional(Map<String, Object> ctx, String[] params) {
+    public boolean aclSystemSupportsBtrfsSnapshots(Map<String, Object> ctx, String[] params) {
         Long sid = getAsLong(ctx.get("sid"));
         User user = (User) ctx.get("user");
 
@@ -747,7 +747,7 @@ public class Access extends BaseHandler {
             return false;
         }
 
-        return server.isTransactionalUpdate();
+        return server.asMinionServer().map(MinionServer::supportsBtrfsSnapshots).orElse(false);
     }
 
     /**

@@ -73,10 +73,9 @@ kernel_live_version:
       - module: sync_modules
 {%- endif %}
 
-{%- if grains.get('transactional', False) %}
-package-profile-snapper-list-snapshots:
-  cmd.run:
-    - name: snapper --json --no-dbus list
+{%- from "snapshots/inventory.sls" import configured, inventory with context %}
+{%- if configured %}
+{{ inventory('package-profile-snapper-list-snapshots', optional=true) }}
 {%- endif %}
 
 {% endif %}

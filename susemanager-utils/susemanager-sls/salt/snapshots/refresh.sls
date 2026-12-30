@@ -2,8 +2,12 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-{%- if grains.get('transactional', False) %}
+{%- from "snapshots/inventory.sls" import configured, inventory with context %}
+
+{%- if configured %}
+{{ inventory() }}
+{%- else %}
 snapper-list-snapshots:
-  cmd.run:
-    - name: snapper --json --no-dbus list
+  test.fail_without_changes:
+    - name: Snapper is not configured for the Btrfs root filesystem.
 {%- endif %}

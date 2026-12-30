@@ -74,6 +74,34 @@ public class SnapshotRefreshSlsResultTest {
     }
 
     @Test
+    public void testSnapshotActionReadsTheFollowUpList() {
+        SnapshotRefreshSlsResult result = resultWithSnapshotResults("""
+                {
+                  "module_|-snapper-create-snapshot_|-snapper.create_snapshot_|-run": {
+                    "changes": {"ret": 7}
+                  },
+                  "%s": {"changes": {"stdout": "{\\"root\\":[{\\"number\\":7}]}"}}
+                }
+                """.formatted(SnapshotRefreshSlsResult.SNAPPER_LIST_SNAPSHOTS));
+
+        assertEquals("{\"root\":[{\"number\":7}]}", result.getSnapperRawStdout().orElseThrow());
+    }
+
+    @Test
+    public void testMissingInventoryAfterDeleteIsIgnored() {
+        SnapshotRefreshSlsResult result = resultWithSnapshotResults("""
+                {
+                  "module_|-snapper-delete-snapshots_|-snapper.delete_snapshot_|-run": {
+                    "changes": {"ret": {"root": {"ids": [7], "status": "deleted"}}}
+                  },
+                  "%s": {"changes": {}}
+                }
+                """.formatted(SnapshotRefreshSlsResult.SNAPPER_LIST_SNAPSHOTS));
+
+        assertFalse(result.getSnapperRawStdout().isPresent());
+    }
+
+    @Test
     public void testSnapshotRefreshCommandsKeepSeparateResults() {
         SnapshotRefreshSlsResult result = resultWithSnapshotResults("""
                 {
