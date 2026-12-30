@@ -11,20 +11,20 @@ msgstr ""
 "Project-Id-Version: Spacewalk\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-14 12:33+0100\n"
-"PO-Revision-Date: 2021-03-23 15:57+0000\n"
-"Last-Translator: Tommi Nieminen <software@legisign.org>\n"
+"PO-Revision-Date: 2026-12-30 15:54+0000\n"
+"Last-Translator: Pasi Rikama <bhasic@gmail.com>\n"
 "Language-Team: Finnish <https://l10n.opensuse.org/projects/uyuni/backend/fi/>\n"
 "Language: fi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 3.6.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: ../server/apacheAuth.py:82
 #, python-format
 msgid "incomplete proxy authentication token: %s"
-msgstr "epätäydellinen välityspalvelintodennusmerkki: %s"
+msgstr "puutteellinen välityspalvelimen todennustunniste: %s"
 
 #: ../server/apacheAuth.py:113
 #, python-format
@@ -64,14 +64,13 @@ msgid ""
 "                   Please contact your Org administrator for more help."
 msgstr ""
 "\n"
-"                   Palvelin on passivoinut tilin %s.\n"
-"                   Apua saadaksesi ota yhteyttä Org-ylläpitäjääsi."
+"                   %s-tili on poistettu käytöstä tällä palvelimella.\n"
+"                   Ota yhteyttä Org-ylläpitäjääsi saadaksesi apua."
 
 #: ../server/handlers/xmlrpc/proxy.py:71
-#, fuzzy, python-format
-#| msgid "SUSE Manager Proxy service not enabled for server profile: \"%s\""
+#, python-format
 msgid "SUSE Multi-Linux Manager Proxy service not enabled for server profile: \"%s\""
-msgstr "SUSE Managerin välityspalvelinpalvelua ei ole otettu käyttöön palvelinprofiilissa: ”%s”"
+msgstr "SUSE Multi-Linux Manager Proxy -palvelua ei ole otettu käyttöön palvelinprofiilille: \"%s\""
 
 #: ../server/handlers/xmlrpc/proxy.py:94
 msgid "Invalid session key"
@@ -109,13 +108,13 @@ msgid ""
 "               Please contact your Org administrator for more help."
 msgstr ""
 "\n"
-"               Tili %s on passivoitu tässä palvelimessa.\n"
-"               Tarvitessasi lisätietoa ota yhteyttä verkkoalueen ylläpitoon."
+"               %s-tili on poistettu käytöstä tällä palvelimella.\n"
+"               Ota yhteyttä Org-ylläpitäjääsi saadaksesi apua."
 
 #: ../server/rhnChannel.py:2169
 #, python-format
 msgid "Your account does not have access to any channels matching (release='%(release)s', arch='%(arch)s')%(www_activation)s"
-msgstr "Tililläsi ei ole pääsyä yhteenkään sopivaan kanavaan (julkaisu=”%(release)s”, arkkitehtuuri=”%(arch)s”)%(www_activation)s"
+msgstr "Tililläsi ei ole pääsyä kanaviin, jotka vastaavat ehtoja (julkaisu=”%(release)s”, arkkitehtuuri=”%(arch)s”)%(www_activation)s"
 
 #: ../server/rhnChannel.py:2188
 #, python-format
@@ -128,7 +127,7 @@ msgstr "Tilauskäyttöoikeudet eivät riitä julkaisuun (%s, %s"
 #. will be safe to get rid of all this crap
 #: ../server/rhnChannel.py:2460 ../server/rhnChannel.py:2475
 msgid "System Registered but Inactive"
-msgstr "Järjestelmä on rekisteröity mutta passiivinen"
+msgstr "Järjestelmä rekisteröity, mutta ei aktiivinen"
 
 #: ../server/rhnChannel.py:2461
 #, python-format
@@ -142,7 +141,7 @@ msgstr ""
 "\n"
 "Virheellinen arkkitehtuurin ja käyttöjärjestelmäjulkaisun yhdistelmä (%s, %s).\n"
 "Järjestelmä on rekisteröity mutta ei saa päivityksiä, koska peruskanavaa\n"
-"ei voitu tilata. Saadaksesi apua ota yhteyttä verkkoalueen ylläpitoon.\n"
+"ei voitu tilata. Ota yhteyttä organisaatiosi ylläpitäjään saadaksesi apua.\n"
 
 #: ../server/rhnChannel.py:2468
 #, python-format
@@ -155,7 +154,7 @@ msgid ""
 msgstr ""
 "\n"
 "  Järjestelmän rekisteröinti onnistui, mutta palveluun ei ole vielä\n"
-"  oikeutta. Oikeuttaaksesi järjestelmälle palvelun, kirjaudu sivustoon:\n"
+"  oikeutta.  Oikeuttaaksesi järjestelmälle palvelun, kirjaudu sivustoon:\n"
 "\n"
 "  %(entitlement_url)s\n"
 
@@ -169,20 +168,20 @@ msgid ""
 "  %(entitlement_url)s\n"
 msgstr ""
 "\n"
-"  Järjestelmän rekisteröinti onnistui mutta palveluoikeuksia ei ollut\n"
-"  saatavilla. Oikeuttaaksesi järjestelmälle palvelun, kirjaudu sivustoon:\n"
+"  Järjestelmän rekisteröinti onnistui, mutta palveluoikeuksia ei ollut\n"
+"  saatavilla.  Oikeuttaaksesi järjestelmälle palvelun, kirjaudu sivustoon:\n"
 "\n"
 "  %(entitlement_url)s\n"
 
 #. Invalid server certificate.
 #: ../server/rhnHandler.py:59
 msgid "Please run rhn_register as root on this client"
-msgstr "Aja tälle asiakkaalle pääkäyttäjänä rhn_register"
+msgstr "Suorita rhn_register root-käyttäjänä tällä asiakaskoneella"
 
 #: ../server/rhnHandler.py:73
 #, python-format
 msgid "Service not enabled for system profile: \"%s\""
-msgstr "Palvelua ei ole otettu järjestelmäprofiilissa käyttöön: ”%s”"
+msgstr "Palvelua ei ole otettu käyttöön järjestelmäprofiilille: ”%s”"
 
 #: ../server/rhnPackage.py:53 ../server/rhnPackage.py:99
 #: ../server/rhnPackage.py:119 ../server/rhnPackage.py:181
@@ -202,7 +201,7 @@ msgstr "Arkkitehtuuria ”%s” ei tueta"
 #: ../server/rhnServer/server_token.py:86
 #, python-format
 msgid "Token `%s' has more than one base channel assigned"
-msgstr "Merkkiin ”%s” on kytketty useampi peruskanava"
+msgstr "Tunnisteelle \"%s\" on määritetty useampi kuin yksi peruskanava"
 
 #: ../server/rhnServer/server_token.py:89
 msgid "Conflicting base channels"
@@ -211,7 +210,7 @@ msgstr "Ristiriitaisia peruskanavia"
 #: ../server/rhnServer/server_token.py:221
 #, python-format
 msgid "Failed to add server to group %s"
-msgstr "Palvelinta ei voitu lisätä ryhmään %s"
+msgstr "Palvelimen lisääminen ryhmään %s epäonnistui"
 
 #: ../server/rhnServer/server_token.py:552
 #, python-format
@@ -220,17 +219,17 @@ msgstr "Kohteen %s enimmäiskäyttömäärä saavutettu"
 
 #: ../server/rhnServer/server_token.py:844
 msgid "Stacking of re-registration tokens with different base entitlements is not supported"
-msgstr "Eri pohjaoikeuksisten uudelleenrekisteröintimerkkien pinoamista ei tueta"
+msgstr "Eri pohjaoikeuksisten uudelleenrekisteröintitunnisteiden pinoamista ei tueta"
 
 #: ../server/rhnServer/server_token.py:917
 #, python-format
 msgid "Could not find token '%s'"
-msgstr "Merkkiä ”%s” ei löydy"
+msgstr "Tunnistetta ”%s” ei löydy"
 
 #. Cannot use activation keys from different orgs
 #: ../server/rhnServer/server_token.py:950
 msgid "Tokens from mismatching orgs"
-msgstr "Merkkien verkkoalueet eivät sovi yhteen"
+msgstr "Tunnisteet yhteensopimattomilta organisaatioilta"
 
 #. Two tokens with different kickstart sessions
 #: ../server/rhnServer/server_token.py:960
@@ -239,7 +238,7 @@ msgstr "Epäjohdonmukaisuus Kickstart-istunnossa"
 
 #: ../server/rhnServer/server_token.py:984
 msgid "Stacking of re-registration tokens is not supported"
-msgstr "Uudelleenrekisteröintimerkkien pinoamista ei tueta"
+msgstr "Uudelleenrekisteröintitunnisteiden pinoamista ei tueta"
 
 #: ../server/rhnUser.py:313 ../server/rhnUser.py:316
 msgid "Invalid username/password combination"
@@ -272,7 +271,7 @@ msgstr "Virheellinen järjestelmän digitaalinen tunniste."
 
 #: ../common/rhnException.py:63
 msgid "Invalid System Credentials."
-msgstr "Virheelliset käyttöoikeustiedot."
+msgstr "Virheelliset järjestelmätunnukset."
 
 #: ../common/rhnException.py:64
 msgid "Could not retrieve user data from database."
@@ -312,15 +311,15 @@ msgstr "Tietokannasta ei saatu järjestelmän tietoja."
 
 #: ../common/rhnException.py:73
 msgid "Invalid arguments passed to function."
-msgstr "Funktiolle välitettiin virheellisiä parametreja."
+msgstr "Funktiolle välitettiin virheellisiä argumentteja."
 
 #: ../common/rhnException.py:74
 msgid "Unable to retrieve requested entry."
-msgstr "Pyydettyä tietuetta ei saatu."
+msgstr "Pyydettyä merkintää ei saatu."
 
 #: ../common/rhnException.py:75
 msgid "Could not update database entry."
-msgstr "Tietokantatietuetta ei voitu päivittää."
+msgstr "Tietokantamerkintää ei voitu päivittää."
 
 #: ../common/rhnException.py:76
 msgid "Unsupported server architecture."
@@ -338,14 +337,22 @@ msgid ""
 "     select \"Subscription Management\" to enable the service for this system.\n"
 "     "
 msgstr ""
+"\n"
+"     Anonyymi palvelimen toiminnallisuus ei ole enää käytettävissä. \n"
+"\n"
+"Rekisteröi tämä järjestelmä uudelleen suorittamalla komento mgr_register root-käyttäjänä. \n"
+"Siirry osoitteeseen https://%(hostname)s/rhn/systems/SystemEntitlements.do\n"
+"tai kirjaudu sisään osoitteessa https://%(hostname)s ja valitse ”Overview”-välilehdeltä\n"
+"”Subscription Management” ottaaksesi palvelun käyttöön tässä järjestelmässä.\n"
+"     "
 
 #: ../common/rhnException.py:87
 msgid "Record not available in the database."
-msgstr ""
+msgstr "Tietuetta ei ole saatavilla tietokannassa."
 
 #: ../common/rhnException.py:88
 msgid "Invalid value for entry."
-msgstr ""
+msgstr "Virheellinen arvo merkinnälle."
 
 #: ../common/rhnException.py:90
 #, python-format
@@ -357,46 +364,52 @@ msgid ""
 "     select \"Subscription Management\" to enable the service for this system.\n"
 "     "
 msgstr ""
+"\n"
+"     Tällä järjestelmällä ei ole voimassa olevaa oikeutta SUSE Multi-Linux Manager -palveluun. \n"
+"     Siirry osoitteeseen https://%(hostname)s/rhn/systems/SystemEntitlements.do\n"
+"     tai kirjaudu sisään osoitteessa https://%(hostname)s ja valitse ”Overview”-välilehdeltä\n"
+"     ”Subscription Management” ottaaksesi palvelun käyttöön tässä järjestelmässä.\n"
+"     "
 
 #: ../common/rhnException.py:97
 msgid "Channel error"
-msgstr ""
+msgstr "Kanavavirhe"
 
 #: ../common/rhnException.py:98
 msgid "Client session token is invalid."
-msgstr ""
+msgstr "Asiakasistunnon tunniste on virheellinen."
 
 #: ../common/rhnException.py:99
 msgid "Client session token has expired."
-msgstr ""
+msgstr "Asiakasistunnon tunniste on vanhentunut."
 
 #: ../common/rhnException.py:100
 msgid "You are not authorized to retrieve the requested object."
-msgstr ""
+msgstr "Sinulla ei ole oikeutta hakea pyydettyä objektia."
 
 #: ../common/rhnException.py:101
 msgid "Invalid action"
-msgstr ""
+msgstr "Virheellinen toiminto"
 
 #: ../common/rhnException.py:103
 msgid "You are not allowed to perform administrative tasks on this system."
-msgstr ""
+msgstr "Sinulla ei ole käyttöoikeuksia ylläpitotehtäviin tässä järjestelmässä."
 
 #: ../common/rhnException.py:106
 msgid "The system is already subscribed to the specified channel."
-msgstr ""
+msgstr "Järjestelmä on jo tilannut määritetyn kanavan."
 
 #: ../common/rhnException.py:107
 msgid "The system is not currently subscribed to the specified channel."
-msgstr ""
+msgstr "Järjestelmä ei ole tällä hetkellä tilannut määritettyä kanavaa."
 
 #: ../common/rhnException.py:108
 msgid "The specified channel does not exist."
-msgstr ""
+msgstr "Määritettyä kanavaa ei ole olemassa."
 
 #: ../common/rhnException.py:109
 msgid "Invalid channel version."
-msgstr ""
+msgstr "Virheellinen kanavaversio."
 
 #: ../common/rhnException.py:111
 msgid ""
@@ -409,6 +422,13 @@ msgid ""
 "     to be changed.\n"
 "     "
 msgstr ""
+"\n"
+"     Käyttäjäryhmän jäsenyysrajat on ylitetty. \n"
+"\n"
+"     Tilisi nykyiset asetukset eivät salli uuden käyttäjätilin lisäämistä. \n"
+"     Ota yhteyttä tilisi organisaation ylläpitoon, jos palvelimen käyttäjien\n"
+"     enimmäismäärää on tarpeen muuttaa.\n"
+"     "
 
 #: ../common/rhnException.py:121
 msgid ""
@@ -421,6 +441,13 @@ msgid ""
 "     subscribed to your account.\n"
 "     "
 msgstr ""
+"\n"
+"     Järjestelmäryhmän jäsenyysrajat on ylitetty. \n"
+"\n"
+"     Tilisi nykyiset asetukset eivät salli uuden järjestelmäprofiilin lisäämistä. \n"
+"     Ota yhteyttä tilisi organisaation ylläpitoon, jotta tilillesi tilattavien\n"
+"      järjestelmäprofiilien enimmäismäärää voidaan muuttaa.\n"
+"     "
 
 #: ../common/rhnException.py:131
 msgid ""
@@ -430,10 +457,15 @@ msgid ""
 "     The architecture of the package is not supported by\n"
 "     "
 msgstr ""
+"\n"
+"     Virheellinen arkkitehtuuri.\n"
+"\n"
+"     Paketin arkkitehtuuria ei tueta\n"
+"     "
 
 #: ../common/rhnException.py:138
 msgid "Invalid RPM header"
-msgstr ""
+msgstr "Virheellinen RPM-otsake"
 
 #: ../common/rhnException.py:140
 msgid ""
@@ -442,15 +474,19 @@ msgid ""
 "    please delete it first via the web UI or API and then register it using the traditional tools.\n"
 "    "
 msgstr ""
+"\n"
+"    Tämä järjestelmä on jo rekisteröity Salt Minioniksi. Jos haluat rekisteröidä sen perinteiseksi asiakaslaitteeksi,\n"
+"    poista se ensin verkkokäyttöliittymän tai API:n kautta ja rekisteröi se sitten perinteisillä työkaluilla.\n"
+"    "
 
 #. For the uploading tools
 #: ../common/rhnException.py:146
 msgid "Invalid information uploaded to the server"
-msgstr ""
+msgstr "Palvelimelle ladattiin virheellisiä tietoja"
 
 #: ../common/rhnException.py:147
 msgid "Error uploading network interfaces configuration."
-msgstr ""
+msgstr "Virhe verkkoliitäntöjen määritysten lataamisessa."
 
 #: ../common/rhnException.py:149
 msgid ""
@@ -460,13 +496,13 @@ msgid ""
 "     does not already exists on the server\n"
 "     "
 msgstr ""
+"\n"
+"     Paketin lataaminen epäonnistui yksilöllisyysrajoitteen rikkomisen vuoksi. \n"
+"     Varmista, ettei paketissa ole päällekkäisiä riippuvuuksia tai\n"
+"     ettei paketti ole jo olemassa palvelimella.\n"
+"     "
 
 #: ../common/rhnException.py:156
-#, fuzzy
-#| msgid ""
-#| "\n"
-#| "               %s Account has been deactivated on this server.\n"
-#| "               Please contact your Org administrator for more help."
 msgid ""
 "\n"
 "     The --force mgrpush option is disabled on this server.\n"
@@ -474,8 +510,9 @@ msgid ""
 "     "
 msgstr ""
 "\n"
-"               Tili %s on passivoitu tässä palvelimessa.\n"
-"               Tarvitessasi lisätietoa ota yhteyttä verkkoalueen ylläpitoon."
+"     --force mgrpush -vaihtoehto on poistettu käytöstä tällä palvelimella.\n"
+"     Ota yhteyttä SUSE Multi-Linux Manager -ylläpitäjääsi saadaksesi apua.\n"
+"     "
 
 #: ../common/rhnException.py:163
 msgid ""
@@ -484,18 +521,22 @@ msgid ""
 "     Please retry with a valid key.\n"
 "     "
 msgstr ""
+"\n"
+"     Määritettyä aktivointitunnistetta ei löytynyt palvelimelta. \n"
+"     Yritä uudelleen kelvollisella avaimella.\n"
+"     "
 
 #: ../common/rhnException.py:168
 msgid "Too many systems registered using this registration token"
-msgstr ""
+msgstr "Tällä rekisteröintitunnisteella on rekisteröity liian monta järjestelmää"
 
 #: ../common/rhnException.py:169
 msgid "Token contains invalid, obsoleted or insufficient settings"
-msgstr ""
+msgstr "Tunniste sisältää virheellisiä, vanhentuneita tai riittämättömiä asetuksia"
 
 #: ../common/rhnException.py:170
 msgid "Conflicting activation tokens"
-msgstr ""
+msgstr "Ristiriitaisia aktivointitunnisteita"
 
 #: ../common/rhnException.py:173
 msgid ""
@@ -503,6 +544,9 @@ msgid ""
 "     No matching base channel found for your system.\n"
 "     "
 msgstr ""
+"\n"
+"     Järjestelmällesi ei löytynyt vastaavaa pohjakanavaa.\n"
+"     "
 
 #: ../common/rhnException.py:178
 msgid ""
@@ -512,83 +556,88 @@ msgid ""
 "     administrators for further details.\n"
 "     "
 msgstr ""
+"\n"
+"     Sinulla ei ole tilausoikeutta kyseiseen kanavaan.\n"
+"     Pyydä lisätietoja organisaatiosi kanavan tai organisaation\n"
+"     ylläpitäjiltä.\n"
+"     "
 
 #: ../common/rhnException.py:184
 msgid "You can not unsubscribe from base channel."
-msgstr ""
+msgstr "Pohjakanavan tilausta ei voi peruuttaa."
 
 #: ../common/rhnException.py:185
 msgid "SUSE Multi-Linux Manager or Proxy channel can not be subscribed."
-msgstr ""
+msgstr "SUSE Multi-Linux Manager- tai Proxy-kanavaa ei voi tilata."
 
 #. 80-90: server group errors
 #: ../common/rhnException.py:187
 msgid "There was an error while trying to join the system to its groups"
-msgstr ""
+msgstr "Järjestelmän liittämisessä sen ryhmiin tapahtui virhe"
 
 #. 90-100: entitlement errors
 #: ../common/rhnException.py:189
 msgid "Unable to entitle system"
-msgstr ""
+msgstr "Järjestelmälle ei voida myöntää käyttöoikeutta"
 
 #. 100-109: e-mail and uuid related faults
 #: ../common/rhnException.py:191
 msgid "Maximum e-mail length violation."
-msgstr ""
+msgstr "Sähköpostin enimmäispituuden ylitys."
 
 #: ../common/rhnException.py:192
 msgid "This system has been previously registered."
-msgstr ""
+msgstr "Tämä järjestelmä on rekisteröity aiemmin."
 
 #: ../common/rhnException.py:193
 msgid "Invalid username"
-msgstr ""
+msgstr "Virheellinen käyttäjätunnus"
 
 #. 140-159 applet errors
 #: ../common/rhnException.py:195
 msgid "Unable to look up server"
-msgstr ""
+msgstr "Palvelinta ei voida etsiä"
 
 #. 160-179: OSAD errors
 #: ../common/rhnException.py:197
 msgid "Required argument is missing"
-msgstr ""
+msgstr "Vaadittu argumentti puuttuu"
 
 #. 600-699: RHEL5+ EN errors
 #: ../common/rhnException.py:199
 msgid "No entitlement information tied to hardware"
-msgstr ""
+msgstr "Laitteistoon sidottuja käyttöoikeustietoja ei ole"
 
 #: ../common/rhnException.py:200
 msgid "Installation number is not entitling"
-msgstr ""
+msgstr "Asennusnumero ei oikeuta"
 
 #. 700-799: Additional user input verification errors.
 #: ../common/rhnException.py:202
 msgid "Maximum username length violation"
-msgstr ""
+msgstr "Käyttäjänimen enimmäispituuden ylitys"
 
 #: ../common/rhnException.py:203
 msgid "Maximum password length violation"
-msgstr ""
+msgstr "Salasanan enimmäispituuden ylitys"
 
 #: ../common/rhnException.py:204
 msgid "This user has read only API access. Action denied."
-msgstr ""
+msgstr "Tällä käyttäjällä on vain luku -oikeus APIin. Toiminto evätty."
 
 #: ../common/rhnException.py:205
 msgid "System Name cannot be less than 1 character"
-msgstr ""
+msgstr "Järjestelmän nimi ei voi olla lyhyempi kuin 1 merkki"
 
 #. 1000-1999: Proxy specific errors:
 #. issued by a Proxy to the client
 #: ../common/rhnException.py:208
 msgid "SUSE Multi-Linux Manager Proxy error."
-msgstr ""
+msgstr "SUSE Multi-Linux Manager Proxy -virhe."
 
 #: ../common/rhnException.py:209
 msgid "SUSE Multi-Linux Manager Proxy unable to login."
-msgstr ""
+msgstr "SUSE Multi-Linux Manager Proxy ei voi kirjautua sisään."
 
 #: ../common/rhnException.py:212
 msgid ""
@@ -597,14 +646,18 @@ msgid ""
 "     in the database.\n"
 "     "
 msgstr ""
+"\n"
+"     SUSE Multi-Linux Manager Proxy -järjestelmän tunniste ei vastaa tietokannassa olevaa\n"
+"     Spacewalk Proxy -palvelinta.\n"
+"     "
 
 #: ../common/rhnException.py:217
 msgid "SUSE Multi-Linux Manager Proxy session token is invalid."
-msgstr ""
+msgstr "SUSE Multi-Linux Manager Proxy:n istuntotunniste on virheellinen."
 
 #: ../common/rhnException.py:218
 msgid "SUSE Multi-Linux Manager Proxy session token has expired."
-msgstr ""
+msgstr "SUSE Multi-Linux Manager Proxy:n istuntotunniste on vanhentunut."
 
 #: ../common/rhnException.py:222
 msgid ""
@@ -613,6 +666,10 @@ msgid ""
 "     please contact your sysadmin to have your account created.\n"
 "     "
 msgstr ""
+"\n"
+"      Käyttäjän luominen mgr_register-toiminnon kautta ei ole sallittua; \n"
+"     ota yhteyttä järjestelmänvalvojaan tilisi luomiseksi.\n"
+"     "
 
 #: ../common/rhnException.py:228
 msgid ""
@@ -620,6 +677,9 @@ msgid ""
 "     This SUSE Multi-Linux Manager server is not allowed to use Inter Server Sync on this server\n"
 "     "
 msgstr ""
+"\n"
+"     Tällä SUSE Multi-Linux Manager -palvelimella ei ole lupaa käyttää palvelinten välistä synkronointia tässä palvelimessa.\n"
+"     "
 
 #: ../common/rhnException.py:233
 msgid ""
@@ -627,59 +687,62 @@ msgid ""
 "     Inter Server Sync is disabled on this SUSE Multi-Linux Manager Server.\n"
 "     "
 msgstr ""
+"\n"
+"     Palvelinten välinen synkronointi on poistettu käytöstä tässä SUSE Multi-Linux Manager -palvelimessa.\n"
+"     "
 
 #. 3000-3999: XML dumper errors:
 #: ../common/rhnException.py:238
 msgid "Invalid datatype passed"
-msgstr ""
+msgstr "Syötetty tietotyyppi on virheellinen"
 
 #: ../common/rhnException.py:239
 msgid "Unable to retrieve channel"
-msgstr ""
+msgstr "Kanavaa ei voitu hakea"
 
 #: ../common/rhnException.py:240
 msgid "Unable to retrieve package"
-msgstr ""
+msgstr "Pakettia ei voitu hakea"
 
 #: ../common/rhnException.py:241
 msgid "Unable to retrieve erratum"
-msgstr ""
+msgstr "Virheenkorjaustiedotetta ei voitu hakea"
 
 #: ../common/rhnException.py:242
 msgid "File is missing"
-msgstr ""
+msgstr "Tiedosto puuttuu"
 
 #: ../common/rhnException.py:243
 msgid "Function retrieval error"
-msgstr ""
+msgstr "Virhe toiminnon noutamisessa"
 
 #: ../common/rhnException.py:244
 msgid "Function execution error"
-msgstr ""
+msgstr "Virhe toiminnon suorituksessa"
 
 #: ../common/rhnException.py:245
 msgid "Missing version string"
-msgstr ""
+msgstr "Versiomerkkijono puuttuu"
 
 #: ../common/rhnException.py:246
 msgid "Invalid version string"
-msgstr ""
+msgstr "Virheellinen versiomerkkijono"
 
 #: ../common/rhnException.py:247
 msgid "Mismatching versions"
-msgstr ""
+msgstr "Yhteensopimattomat versiot"
 
 #: ../common/rhnException.py:248
 msgid "Invalid channel version"
-msgstr ""
+msgstr "Virheellinen kanavaversio"
 
 #: ../common/rhnException.py:249
 msgid "No comps file for channel"
-msgstr ""
+msgstr "Kanavalle ei ole comps-tiedostoa"
 
 #: ../common/rhnException.py:250
 msgid "Unable to retrieve comps file"
-msgstr ""
+msgstr "Comps-tiedostoa ei voitu hakea"
 
 #. 4000 - 4999: config management errors
 #: ../common/rhnException.py:252
@@ -688,11 +751,11 @@ msgstr ""
 
 #: ../common/rhnException.py:253
 msgid "File too large"
-msgstr ""
+msgstr "Tiedosto on liian suuri"
 
 #: ../common/rhnException.py:254
 msgid "File contains binary data"
-msgstr ""
+msgstr "Tiedosto sisältää binääridataa"
 
 #: ../common/rhnException.py:255
 msgid "Configuration channel is not empty"
@@ -700,51 +763,51 @@ msgstr ""
 
 #: ../common/rhnException.py:256
 msgid "Permission error"
-msgstr ""
+msgstr "Käyttöoikeusvirhe"
 
 #: ../common/rhnException.py:257
 msgid "Content missing for configuration file"
-msgstr ""
+msgstr "Määritystiedoston sisältö puuttuu"
 
 #: ../common/rhnException.py:258
 msgid "Template delimiters not specified"
-msgstr ""
+msgstr "Mallipohjan erotinmerkkejä ei ole määritetty"
 
 #: ../common/rhnException.py:259
 msgid "Configuration channel does not exist"
-msgstr ""
+msgstr "Määrityskanavaa ei ole olemassa"
 
 #: ../common/rhnException.py:260
 msgid "Configuration channel already exists"
-msgstr ""
+msgstr "Määrityskanava on jo olemassa"
 
 #: ../common/rhnException.py:261
 msgid "File missing from configuration channel"
-msgstr ""
+msgstr "Tiedosto puuttuu määrityskanavalta"
 
 #: ../common/rhnException.py:262
 msgid "Different revision of this file is uploaded"
-msgstr ""
+msgstr "Tästä tiedostosta on ladattu eri versio"
 
 #: ../common/rhnException.py:263
 msgid "File already uploaded to configuration channel"
-msgstr ""
+msgstr "Tiedosto on jo ladattu määrityskanavalle"
 
 #: ../common/rhnException.py:264
 msgid "File size exceeds remaining quota space"
-msgstr ""
+msgstr "Tiedoston koko ylittää jäljellä olevan kiintiötilan"
 
 #: ../common/rhnException.py:265
 msgid "Full path of file must be specified"
-msgstr ""
+msgstr "Tiedoston koko polku on määritettävä"
 
 #: ../common/rhnException.py:266
 msgid "Invalid revision number"
-msgstr ""
+msgstr "Virheellinen versionumero"
 
 #: ../common/rhnException.py:267
 msgid "Cannot compare files of different file type"
-msgstr ""
+msgstr "Eri tyyppisiä tiedostoja ei voi verrata keskenään"
 
 #. 5100 - 5199: scap results reporting error
 #: ../common/rhnException.py:269
@@ -779,31 +842,33 @@ msgid ""
 "Error Message:\n"
 "    %s\n"
 msgstr ""
+"Virheilmoitus:\n"
+"    %s\n"
 
 #: ../common/rhnException.py:372
 #, python-format
 msgid "Error Class Code: %s\n"
-msgstr ""
+msgstr "Virheluokan koodi: %s\n"
 
 #: ../common/rhnException.py:375
 #, python-format
 msgid "Error Class Info: %s\n"
-msgstr ""
+msgstr "Virheluokan tiedot: %s\n"
 
 #: ../common/rhnException.py:377
 #, python-format
 msgid "Explanation: %s"
-msgstr ""
+msgstr "Selitys: %s"
 
 #: ../common/rhnTB.py:221
 #, python-format
 msgid "ERROR: %s %s: %s"
-msgstr ""
+msgstr "VIRHE: %s %s: %s"
 
 #: ../common/rhnTB.py:222
 #, python-format
 msgid "TRACEBACK: %s"
-msgstr ""
+msgstr "JÄLJITYSTIETO: %s"
 
 #: ../satellite_tools/messages.py:29
 #, python-format
@@ -812,6 +877,9 @@ msgid ""
 "ERROR: executing step %s. Error is:\n"
 "%s\n"
 msgstr ""
+"\n"
+"VIRHE: vaiheen %s suorittaminen. Virhe on:\n"
+"%s\n"
 
 #: ../satellite_tools/messages.py:34
 #, python-format
@@ -910,22 +978,22 @@ msgstr ""
 #: ../satellite_tools/messages.py:79
 #, python-format
 msgid "   Retrieving / parsing *relevant* package metadata: %s (%s)"
-msgstr ""
+msgstr "   Haetaan / jäsennetään *olennaisia* paketin metatietoja: %s (%s)"
 
 #: ../satellite_tools/messages.py:80
 #, python-format
 msgid "   Retrieving / parsing errata data: %s (%s)"
-msgstr ""
+msgstr "   Haetaan / jäsennetään virhekorjaustietoja: %s (%s)"
 
 #: ../satellite_tools/messages.py:81
 #, python-format
 msgid "   Retrieving / parsing kickstart data: %s (%s)"
-msgstr ""
+msgstr "   Haetaan / jäsennetään kickstart-tietoja: %s (%s)"
 
 #: ../satellite_tools/messages.py:82
 #, python-format
 msgid "   Retrieving / parsing kickstart tree files: %s (%s)"
-msgstr ""
+msgstr "   Haetaan / jäsennetään kickstart-puun tiedostoja: %s (%s)"
 
 #: ../satellite_tools/messages.py:83
 #, python-format

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 21:39+0100\n"
+"POT-Creation-Date: 2026-12-30 16:57+0100\n"
 "PO-Revision-Date: 2026-08-27 05:53+0000\n"
 "Last-Translator: Bone NI <bounkirdni@gmail.com>\n"
 "Language-Team: Lao <https://l10n.opensuse.org/projects/uyuni/spacecmd/lo/>\n"
@@ -301,20 +301,20 @@ msgid "Contact Method:         %s"
 msgstr "ວິທີການຕິດຕໍ່:         %s"
 
 #: ../src/spacecmd/activationkey.py:1037 ../src/spacecmd/kickstart.py:470
-#: ../src/spacecmd/system.py:3105
+#: ../src/spacecmd/system.py:3101
 msgid "Software Channels"
 msgstr "ຊ່ອງທາງຊອບແວ (Software Channels)"
 
 #: ../src/spacecmd/activationkey.py:1046 ../src/spacecmd/configchannel.py:864
-#: ../src/spacecmd/configchannel.py:982 ../src/spacecmd/system.py:3115
+#: ../src/spacecmd/configchannel.py:982 ../src/spacecmd/system.py:3111
 msgid "Configuration Channels"
 msgstr "ຊ່ອງທາງການກຳນົດຄ່າ"
 
-#: ../src/spacecmd/activationkey.py:1052 ../src/spacecmd/system.py:3120
+#: ../src/spacecmd/activationkey.py:1052 ../src/spacecmd/system.py:3116
 msgid "Entitlements"
 msgstr "ສິດການນຳໃຊ້"
 
-#: ../src/spacecmd/activationkey.py:1057 ../src/spacecmd/system.py:3126
+#: ../src/spacecmd/activationkey.py:1057 ../src/spacecmd/system.py:3122
 msgid "System Groups"
 msgstr "ກຸ່ມລະບົບ"
 
@@ -426,7 +426,6 @@ msgid "File %s exists, confirm overwrite file? (y/n)"
 msgstr "ໄຟລ໌ %s ມີຢູ່ແລ້ວ, ຢືນຢັນການຂຽນທັບ? (y/n)"
 
 #: ../src/spacecmd/activationkey.py:1440
-#, python-brace-format
 msgid "Failed to save exported keys to file: {}"
 msgstr "ບັນທຶກຄີທີ່ສົ່ງອອກລົງໄຟລ໌ບໍ່ສຳເລັດ: {}"
 
@@ -494,7 +493,7 @@ msgstr ""
 "                   ແລະ ຊື່ຊ່ອງທາງການກຳນົດຄ່າ"
 
 #: ../src/spacecmd/activationkey.py:1599 ../src/spacecmd/kickstart.py:507
-#: ../src/spacecmd/system.py:3100
+#: ../src/spacecmd/system.py:3096
 msgid "Activation Keys"
 msgstr "ຄີການເປີດໃຊ້"
 
@@ -601,7 +600,7 @@ msgstr "ວິທີໃຊ້: activationkey_setdescription KEY DESCRIPTION"
 msgid "activationkey_setcontactmethod: Set the contact method to use for systems registered with this key."
 msgstr "activationkey_setcontactmethod: ກຳນົດວິທີການຕິດຕໍ່ເພື່ອໃຊ້ສຳລັບລະບົບທີ່ລົງທະບຽນດ້ວຍຄີນີ້."
 
-#: ../src/spacecmd/activationkey.py:1971 ../src/spacecmd/system.py:4565
+#: ../src/spacecmd/activationkey.py:1971 ../src/spacecmd/system.py:4561
 msgid "Available contact methods: "
 msgstr "ວິທີການຕິດຕໍ່ທີ່ມີໃຫ້ໃຊ້: "
 
@@ -613,7 +612,7 @@ msgstr "ວິທີໃຊ້: activationkey_setcontactmethod KEY CONTACT_METHOD
 msgid "api: call server API with arguments directly"
 msgstr "api: ເອີ້ນໃຊ້ API ຂອງເຊີເວີດ້ວຍອາຄິວເມັນໂດຍກົງ"
 
-#: ../src/spacecmd/api.py:50
+#: ../src/spacecmd/api.py:48
 #, python-format
 msgid ""
 "usage: api [options] API_STRING)\n"
@@ -642,19 +641,19 @@ msgstr ""
 "  api api.getApiCallList\n"
 "  api --args \"sysgroup_A\" systemgroup.listSystems\n"
 
-#: ../src/spacecmd/api.py:89
+#: ../src/spacecmd/api.py:91
+#, python-format
+msgid "No such API: %s"
+msgstr "ບໍ່ມີ API ນີ້: %s"
+
+#: ../src/spacecmd/api.py:118
 #, python-format
 msgid "Could not open to write: %s"
 msgstr "ບໍ່ສາມາດເປີດເພື່ອຂຽນ: %s"
 
-#: ../src/spacecmd/api.py:90
+#: ../src/spacecmd/api.py:119
 msgid "Fallback output to stdout"
 msgstr "ປ່ຽນກັບໄປສະແດງຜົນທາງ stdout"
-
-#: ../src/spacecmd/api.py:99
-#, python-format
-msgid "No such API: %s"
-msgstr "ບໍ່ມີ API ນີ້: %s"
 
 #: ../src/spacecmd/configchannel.py:54
 msgid "configchannel_list: List all configuration channels"
@@ -678,8 +677,8 @@ msgstr "ວິທີໃຊ້: configchannel_listsystems CHANNEL"
 
 #: ../src/spacecmd/configchannel.py:86 ../src/spacecmd/configchannel.py:123
 #: ../src/spacecmd/group.py:603 ../src/spacecmd/group.py:662
-#: ../src/spacecmd/group.py:700 ../src/spacecmd/system.py:3388
-#: ../src/spacecmd/system.py:3494
+#: ../src/spacecmd/group.py:700 ../src/spacecmd/system.py:3384
+#: ../src/spacecmd/system.py:3490
 msgid "This version of the API doesn't support this method"
 msgstr "API ເວີຊັນນີ້ບໍ່ຮອງຮັບວິທີການນີ້"
 
@@ -931,7 +930,7 @@ msgstr "ປ້າຍຊື່:"
 #: ../src/spacecmd/configchannel.py:517 ../src/spacecmd/cryptokey.py:118
 #: ../src/spacecmd/custominfo.py:63 ../src/spacecmd/custominfo.py:217
 #: ../src/spacecmd/group.py:195 ../src/spacecmd/softwarechannel.py:877
-#: ../src/spacecmd/system.py:3869
+#: ../src/spacecmd/system.py:3865
 msgid "Description:"
 msgstr "ຄຳອະທິບາຍ:"
 
@@ -1227,7 +1226,6 @@ msgid "Exporting cc %s to %s"
 msgstr "ກຳລັງສົ່ງອອກ cc %s ໄປຍັງ %s"
 
 #: ../src/spacecmd/configchannel.py:1352
-#, python-brace-format
 msgid "File '{}' exists, confirm overwrite file? (y/n)"
 msgstr "ໄຟລ໌ '{}' ມີຢູ່ແລ້ວ, ຢືນຢັນການຂຽນທັບ? (y/n)"
 
@@ -1530,7 +1528,6 @@ msgid "usage: custominfo_details KEY ..."
 msgstr "ວິທີໃຊ້: custominfo_details KEY ..."
 
 #: ../src/spacecmd/custominfo.py:167
-#, python-brace-format
 msgid "No keys matched argument '{}'."
 msgstr "ບໍ່ມີຄີໃດກົງກັບ '{}'."
 
@@ -1609,7 +1606,7 @@ msgstr "ປະເພດການຕິດຕັ້ງບໍ່ຖືກຕ້ອ
 msgid "A path is required"
 msgstr "ຈຳເປັນຕ້ອງລະບຸເສັ້ນທາງ"
 
-#: ../src/spacecmd/distribution.py:139 ../src/spacecmd/system.py:2758
+#: ../src/spacecmd/distribution.py:139 ../src/spacecmd/system.py:2754
 msgid "A base channel is required"
 msgstr "ຈຳເປັນຕ້ອງລະບຸຊ່ອງທາງຫຼັກ"
 
@@ -1722,8 +1719,8 @@ msgstr ""
 #: ../src/spacecmd/errata.py:128 ../src/spacecmd/system.py:446
 #: ../src/spacecmd/system.py:763 ../src/spacecmd/system.py:928
 #: ../src/spacecmd/system.py:1071 ../src/spacecmd/system.py:1881
-#: ../src/spacecmd/system.py:4031 ../src/spacecmd/system.py:4394
-#: ../src/spacecmd/system.py:4461 ../src/spacecmd/system.py:4648
+#: ../src/spacecmd/system.py:4027 ../src/spacecmd/system.py:4390
+#: ../src/spacecmd/system.py:4457 ../src/spacecmd/system.py:4644
 msgid "Start Time [now]:"
 msgstr "ເວລາເລີ່ມຕົ້ນ [ຕອນນີ້]:"
 
@@ -1739,8 +1736,8 @@ msgstr "Errata             ລະບົບ"
 #: ../src/spacecmd/errata.py:190 ../src/spacecmd/system.py:260
 #: ../src/spacecmd/system.py:496 ../src/spacecmd/system.py:865
 #: ../src/spacecmd/system.py:995 ../src/spacecmd/system.py:1154
-#: ../src/spacecmd/system.py:1900 ../src/spacecmd/system.py:4044
-#: ../src/spacecmd/system.py:4667
+#: ../src/spacecmd/system.py:1900 ../src/spacecmd/system.py:4040
+#: ../src/spacecmd/system.py:4663
 #, python-format
 msgid "Start Time: %s"
 msgstr "ເວລາເລີ່ມຕົ້ນ: %s"
@@ -1996,7 +1993,7 @@ msgstr "ວິທີໃຊ້: group_removesystems GROUP <SYSTEMS>"
 #: ../src/spacecmd/group.py:157 ../src/spacecmd/system.py:137
 #: ../src/spacecmd/system.py:262 ../src/spacecmd/system.py:504
 #: ../src/spacecmd/system.py:1579 ../src/spacecmd/system.py:1902
-#: ../src/spacecmd/system.py:4669
+#: ../src/spacecmd/system.py:4665
 msgid "Systems"
 msgstr "ລະບົບ"
 
@@ -2006,8 +2003,8 @@ msgstr "ລຶບລະບົບເຫຼົ່ານີ້ແທ້ຫຼືບ
 
 #: ../src/spacecmd/group.py:169 ../src/spacecmd/schedule.py:414
 #: ../src/spacecmd/ssm.py:92 ../src/spacecmd/ssm.py:144
-#: ../src/spacecmd/ssm.py:198 ../src/spacecmd/system.py:4718
-#: ../src/spacecmd/system.py:4831
+#: ../src/spacecmd/ssm.py:198 ../src/spacecmd/system.py:4714
+#: ../src/spacecmd/system.py:4827
 msgid "No systems found"
 msgstr "ບໍ່ພົບລະບົບ"
 
@@ -3534,7 +3531,6 @@ msgstr "ບໍ່ພົບອົງກອນທີ່ຊື່ %s"
 #: ../src/spacecmd/org.py:229 ../src/spacecmd/org.py:264
 #: ../src/spacecmd/org.py:300 ../src/spacecmd/org.py:338
 #: ../src/spacecmd/org.py:460 ../src/spacecmd/org.py:497
-#, python-brace-format
 msgid "Organisation '{}' was not found"
 msgstr "ບໍ່ພົບອົງກອນ '{}'"
 
@@ -3564,7 +3560,6 @@ msgid "No trust organisation found for the name %s"
 msgstr "ບໍ່ພົບອົງກອນທີ່ເຊື່ອຖືໄດ້ສຳລັບຊື່ %s"
 
 #: ../src/spacecmd/org.py:304 ../src/spacecmd/org.py:342
-#, python-brace-format
 msgid "Organisation '{}' to trust for, was not found"
 msgstr "ບໍ່ພົບອົງກອນ '{}' ທີ່ຈະສ້າງຄວາມເຊື່ອຖື"
 
@@ -3598,7 +3593,6 @@ msgid "No trusted organisation found for the name %s"
 msgstr "ບໍ່ພົບອົງກອນທີ່ເຊື່ອຖືໄດ້ສຳລັບຊື່ %s"
 
 #: ../src/spacecmd/org.py:388
-#, python-brace-format
 msgid "Trusted organisation '{}' was not found"
 msgstr "ບໍ່ພົບອົງກອນທີ່ເຊື່ອຖືໄດ້ '{}'"
 
@@ -3925,7 +3919,7 @@ msgid "proxy_container_config: create a proxy system and return its configuratio
 msgstr "proxy_container_config: ສ້າງລະບົບພຣັອກຊີ ແລະ ສົ່ງຄືນໄຟລ໌ການຕັ້ງຄ່າຂອງມັນ"
 
 #: ../src/spacecmd/proxy.py:46
-#, fuzzy
+#, fuzzy, python-format
 #| msgid ""
 #| "usage: proxy_container_config [options] PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL ROOT_CA CRT KEY\n"
 #| "\n"
@@ -3992,7 +3986,7 @@ msgid "proxy_container_config_nossl: create a proxy system and return its config
 msgstr "proxy_container_config_nossl: ສ້າງລະບົບພຣັອກຊີ ແລະ ສົ່ງຄືນໄຟລ໌ການຕັ້ງຄ່າໂດຍບໍ່ໃຊ້ໃບຢັ້ງຢືນ SSL"
 
 #: ../src/spacecmd/proxy.py:119
-#, fuzzy
+#, fuzzy, python-format
 #| msgid ""
 #| "usage: proxy_container_config_nossl [options] PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL\n"
 #| "\n"
@@ -4041,6 +4035,7 @@ msgid "proxy_container_config_generate_cert: create a proxy system and return it
 msgstr "proxy_container_config_generate_cert: ສ້າງລະບົບພຣັອກຊີ ແລະ ສົ່ງຄືນໄຟລ໌ການຕັ້ງຄ່າຂອງມັນ"
 
 #: ../src/spacecmd/proxy.py:174
+#, python-format
 msgid ""
 "usage: proxy_container_config_generate_cert PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL\n"
 "\n"
@@ -4117,7 +4112,6 @@ msgid "Repository SSL Client Key:         %s"
 msgstr "SSL Client Key ຂອງຄັງເກັບ:         %s"
 
 #: ../src/spacecmd/repo.py:116
-#, python-brace-format
 msgid "No repositories found for '{}' query"
 msgstr "ບໍ່ພົບຄັງເກັບສຳລັບຄຳຄົ້ນຫາ '{}'"
 
@@ -4323,7 +4317,6 @@ msgid "%s  # Systems"
 msgstr "%s  # ລະບົບ"
 
 #: ../src/spacecmd/report.py:197
-#, python-brace-format
 msgid "No errata found for '{}'"
 msgstr "ບໍ່ພົບ Errata ສຳລັບ '{}'"
 
@@ -4345,20 +4338,20 @@ msgstr "ການນຳໃຊ້: report_ipaddresses [<SYSTEMS>]"
 #: ../src/spacecmd/system.py:1704 ../src/spacecmd/system.py:1769
 #: ../src/spacecmd/system.py:1817 ../src/spacecmd/system.py:1896
 #: ../src/spacecmd/system.py:2044 ../src/spacecmd/system.py:2088
-#: ../src/spacecmd/system.py:2226 ../src/spacecmd/system.py:2297
-#: ../src/spacecmd/system.py:2384 ../src/spacecmd/system.py:2438
-#: ../src/spacecmd/system.py:2499 ../src/spacecmd/system.py:2560
-#: ../src/spacecmd/system.py:2621 ../src/spacecmd/system.py:2685
-#: ../src/spacecmd/system.py:2768 ../src/spacecmd/system.py:2852
-#: ../src/spacecmd/system.py:2907 ../src/spacecmd/system.py:3016
-#: ../src/spacecmd/system.py:3168 ../src/spacecmd/system.py:3239
-#: ../src/spacecmd/system.py:3339 ../src/spacecmd/system.py:3409
-#: ../src/spacecmd/system.py:3514 ../src/spacecmd/system.py:3624
-#: ../src/spacecmd/system.py:3689 ../src/spacecmd/system.py:3745
-#: ../src/spacecmd/system.py:3931 ../src/spacecmd/system.py:4250
-#: ../src/spacecmd/system.py:4409 ../src/spacecmd/system.py:4476
-#: ../src/spacecmd/system.py:4530 ../src/spacecmd/system.py:4600
-#: ../src/spacecmd/system.py:4663 ../src/spacecmd/system.py:5037
+#: ../src/spacecmd/system.py:2226 ../src/spacecmd/system.py:2293
+#: ../src/spacecmd/system.py:2380 ../src/spacecmd/system.py:2434
+#: ../src/spacecmd/system.py:2495 ../src/spacecmd/system.py:2556
+#: ../src/spacecmd/system.py:2617 ../src/spacecmd/system.py:2681
+#: ../src/spacecmd/system.py:2764 ../src/spacecmd/system.py:2848
+#: ../src/spacecmd/system.py:2903 ../src/spacecmd/system.py:3012
+#: ../src/spacecmd/system.py:3164 ../src/spacecmd/system.py:3235
+#: ../src/spacecmd/system.py:3335 ../src/spacecmd/system.py:3405
+#: ../src/spacecmd/system.py:3510 ../src/spacecmd/system.py:3620
+#: ../src/spacecmd/system.py:3685 ../src/spacecmd/system.py:3741
+#: ../src/spacecmd/system.py:3927 ../src/spacecmd/system.py:4246
+#: ../src/spacecmd/system.py:4405 ../src/spacecmd/system.py:4472
+#: ../src/spacecmd/system.py:4526 ../src/spacecmd/system.py:4596
+#: ../src/spacecmd/system.py:4659 ../src/spacecmd/system.py:5033
 msgid "No systems selected"
 msgstr "ບໍ່ມີລະບົບທີ່ຖືກເລືອກ"
 
@@ -4403,11 +4396,11 @@ msgstr "ການນຳໃຊ້: scap_listxccdfscans <SYSTEMS>"
 #: ../src/spacecmd/scap.py:86 ../src/spacecmd/system.py:642
 #: ../src/spacecmd/system.py:1314 ../src/spacecmd/system.py:1368
 #: ../src/spacecmd/system.py:1475 ../src/spacecmd/system.py:2237
-#: ../src/spacecmd/system.py:2571 ../src/spacecmd/system.py:2632
-#: ../src/spacecmd/system.py:2865 ../src/spacecmd/system.py:2920
-#: ../src/spacecmd/system.py:3181 ../src/spacecmd/system.py:3354
-#: ../src/spacecmd/system.py:3447 ../src/spacecmd/system.py:3539
-#: ../src/spacecmd/system.py:3637
+#: ../src/spacecmd/system.py:2567 ../src/spacecmd/system.py:2628
+#: ../src/spacecmd/system.py:2861 ../src/spacecmd/system.py:2916
+#: ../src/spacecmd/system.py:3177 ../src/spacecmd/system.py:3350
+#: ../src/spacecmd/system.py:3443 ../src/spacecmd/system.py:3535
+#: ../src/spacecmd/system.py:3633
 #, python-format
 msgid "System: %s"
 msgstr "ລະບົບ: %s"
@@ -4611,7 +4604,7 @@ msgid "Date:      %s"
 msgstr "ວັນທີ:      %s"
 
 #: ../src/spacecmd/schedule.py:309 ../src/spacecmd/schedule.py:408
-#: ../src/spacecmd/system.py:3361
+#: ../src/spacecmd/system.py:3357
 #, python-format
 msgid "Completed: %s"
 msgstr "ສຳເລັດແລ້ວ: %s"
@@ -4748,7 +4741,6 @@ msgid "If no date is provided it will delete all archived actions"
 msgstr "ຖ້າບໍ່ລະບຸວັນທີ ມັນຈະລຶບການກະທຳທີ່ເກັບຖາວອນທັງໝົດ"
 
 #: ../src/spacecmd/schedule.py:537
-#, python-brace-format
 msgid "Do you want to delete ({}) archived actions? [y/N]"
 msgstr "ທ່ານຕ້ອງການລຶບ ({}) ການກະທຳທີ່ເກັບຖາວອນຫຼືບໍ່? [y/N]"
 
@@ -4769,7 +4761,6 @@ msgid "If no date is provided it will archive all completed actions"
 msgstr "ຖ້າບໍ່ລະບຸວັນທີ ມັນຈະເກັບຖາວອນການກະທຳທີ່ສຳເລັດທັງໝົດ"
 
 #: ../src/spacecmd/schedule.py:619
-#, python-brace-format
 msgid "Do you want to archive ({}) completed actions? [y/N]"
 msgstr "ທ່ານຕ້ອງການເກັບຖາວອນ ({}) ການກະທຳທີ່ສຳເລັດຫຼືບໍ່? [y/N]"
 
@@ -5210,7 +5201,7 @@ msgstr "                            ຊ່ອງທາງຊອບແວທີ�
 msgid "usage: softwarechannel_listarches"
 msgstr "ການນຳໃຊ້: softwarechannel_listarches"
 
-#: ../src/spacecmd/softwarechannel.py:736 ../src/spacecmd/system.py:4221
+#: ../src/spacecmd/softwarechannel.py:736 ../src/spacecmd/system.py:4217
 msgid "options:"
 msgstr "ຕົວເລືອກ:"
 
@@ -5987,12 +5978,10 @@ msgid "merging errata from softwarechannel "
 msgstr "ກຳລັງຮວມ Errata ຈາກຊ່ອງທາງຊອບແວ "
 
 #: ../src/spacecmd/softwarechannel.py:2900
-#, python-brace-format
 msgid "{} contains no errata which is not already present in {}"
 msgstr "{} ບໍ່ມີ Errata ໃໝ່ທີ່ຍັງບໍ່ມີໃນ {}"
 
 #: ../src/spacecmd/softwarechannel.py:2908
-#, python-brace-format
 msgid "errata to add to channel {}: "
 msgstr "errata ທີ່ຈະເພີ່ມເຂົ້າໃນຊ່ອງທາງ {}: "
 
@@ -6006,7 +5995,6 @@ msgid " errata to  "
 msgstr " Errata ໄປຫາ  "
 
 #: ../src/spacecmd/softwarechannel.py:2924
-#, python-brace-format
 msgid "Perform these changes to channel {} [y/N]:"
 msgstr "ດຳເນີນການປ່ຽນແປງເຫຼົ່ານີ້ກັບຊ່ອງທາງ {} [y/N]:"
 
@@ -6254,7 +6242,7 @@ msgstr "ມີສະເພາະຢູ່ທີ່ນັ້ນ"
 msgid "Newer there"
 msgstr "ຢູ່ທີ່ນັ້ນໃໝ່ກວ່າ"
 
-#: ../src/spacecmd/system.py:83 ../src/spacecmd/system.py:4141
+#: ../src/spacecmd/system.py:83 ../src/spacecmd/system.py:4137
 msgid "Package"
 msgstr "ແພັກເກດ"
 
@@ -6266,7 +6254,7 @@ msgstr "ລະບົບນີ້"
 msgid "Other System"
 msgstr "ລະບົບອື່ນ"
 
-#: ../src/spacecmd/system.py:86 ../src/spacecmd/system.py:4144
+#: ../src/spacecmd/system.py:86 ../src/spacecmd/system.py:4140
 msgid "Difference"
 msgstr "ຄວາມແຕກຕ່າງ"
 
@@ -6426,7 +6414,7 @@ msgstr "ເນື້ອໃນສະຄຣິບ"
 
 #: ../src/spacecmd/system.py:566 ../src/spacecmd/system.py:880
 #: ../src/spacecmd/system.py:1015 ../src/spacecmd/system.py:1171
-#: ../src/spacecmd/system.py:1181 ../src/spacecmd/system.py:4871
+#: ../src/spacecmd/system.py:1181 ../src/spacecmd/system.py:4867
 #, python-format
 msgid "Failed to schedule %s"
 msgstr "ການກຳນົດຕາຕະລາງ %s ຫຼົ້ມເຫຼວ"
@@ -6971,31 +6959,31 @@ msgstr "system_addcustomvalue: ກຳນົດຄ່າທີ່ກຳນົດ�
 msgid "usage: system_addcustomvalue KEY VALUE <SYSTEMS>"
 msgstr "ວິທີໃຊ້: system_addcustomvalue ຄີ ຄ່າ <ລະບົບ>"
 
-#: ../src/spacecmd/system.py:2314
+#: ../src/spacecmd/system.py:2310
 msgid "system_updatecustomvalue: Update a custom value for a system"
 msgstr "system_updatecustomvalue: ອັບເດດຄ່າທີ່ກຳນົດເອງໃຫ້ລະບົບ"
 
-#: ../src/spacecmd/system.py:2315
+#: ../src/spacecmd/system.py:2311
 msgid "usage: system_updatecustomvalue KEY VALUE <SYSTEMS>"
 msgstr "ວິທີໃຊ້: system_updatecustomvalue ຄີ ຄ່າ <ລະບົບ>"
 
-#: ../src/spacecmd/system.py:2350
+#: ../src/spacecmd/system.py:2346
 msgid "system_removecustomvalues: Remove a custom value for a system"
 msgstr "system_removecustomvalues: ລົບຄ່າທີ່ກຳນົດເອງອອກຈາກລະບົບ"
 
-#: ../src/spacecmd/system.py:2351
+#: ../src/spacecmd/system.py:2347
 msgid "usage: system_removecustomvalues <SYSTEMS> <KEY ...>"
 msgstr "ວິທີໃຊ້: system_removecustomvalues <ລະບົບ> <ຄີ ...>"
 
-#: ../src/spacecmd/system.py:2389
+#: ../src/spacecmd/system.py:2385
 msgid "Delete these values [y/N]:"
 msgstr "ລົບຄ່າເຫຼົ່ານີ້ຫຼືບໍ່ [y/N]:"
 
-#: ../src/spacecmd/system.py:2406
+#: ../src/spacecmd/system.py:2402
 msgid "system_addnote: Set a note for a system"
 msgstr "system_addnote: ເພີ່ມບັນທຶກ (Note) ໃຫ້ລະບົບ"
 
-#: ../src/spacecmd/system.py:2407
+#: ../src/spacecmd/system.py:2403
 msgid ""
 "usage: system_addnote <SYSTEM> [options]\n"
 "\n"
@@ -7009,83 +6997,83 @@ msgstr ""
 "  -s ຫົວຂໍ້ (SUBJECT)\n"
 "  -b ເນື້ອໃນ (BODY)"
 
-#: ../src/spacecmd/system.py:2442
+#: ../src/spacecmd/system.py:2438
 msgid "Subject of the Note:"
 msgstr "ຫົວຂໍ້ຂອງບັນທຶກ:"
 
-#: ../src/spacecmd/system.py:2444
+#: ../src/spacecmd/system.py:2440
 msgid "Note Body (ctrl-D to finish):"
 msgstr "ເນື້ອໃນບັນທຶກ (ກົດ ctrl-D ເພື່ອສຳເລັດ):"
 
-#: ../src/spacecmd/system.py:2448
+#: ../src/spacecmd/system.py:2444
 msgid "A subject is required"
 msgstr "ຈຳເປັນຕ້ອງມີຫົວຂໍ້"
 
-#: ../src/spacecmd/system.py:2452
+#: ../src/spacecmd/system.py:2448
 msgid "A body is required"
 msgstr "ຈຳເປັນຕ້ອງມີເນື້ອໃນ"
 
-#: ../src/spacecmd/system.py:2471
+#: ../src/spacecmd/system.py:2467
 msgid "system_deletenotes: Delete notes from a system"
 msgstr "system_deletenotes: ລົບບັນທຶກອອກຈາກລະບົບ"
 
-#: ../src/spacecmd/system.py:2472
+#: ../src/spacecmd/system.py:2468
 msgid "usage: system_deletenotes <SYSTEM> <ID|*>"
 msgstr "ວິທີໃຊ້: system_deletenotes <ລະບົບ> <ID|*>"
 
-#: ../src/spacecmd/system.py:2505
+#: ../src/spacecmd/system.py:2501
 msgid "No notes to delete"
 msgstr "ບໍ່ມີບັນທຶກທີ່ຈະລົບ"
 
-#: ../src/spacecmd/system.py:2520
+#: ../src/spacecmd/system.py:2516
 #, python-format
 msgid "%s is not a valid note ID"
 msgstr "%s ບໍ່ແມ່ນ ID ຂອງບັນທຶກທີ່ຖືກຕ້ອງ"
 
-#: ../src/spacecmd/system.py:2533
+#: ../src/spacecmd/system.py:2529
 msgid "system_listnotes: List the available notes for a system"
 msgstr "system_listnotes: ສະແດງລາຍຊື່ບັນທຶກທີ່ມີໃຫ້ສຳລັບລະບົບ"
 
-#: ../src/spacecmd/system.py:2534
+#: ../src/spacecmd/system.py:2530
 msgid "usage: system_listnotes <SYSTEM>"
 msgstr "ວິທີໃຊ້: system_listnotes <ລະບົບ>"
 
-#: ../src/spacecmd/system.py:2595
+#: ../src/spacecmd/system.py:2591
 msgid "system_listfqdns: List the associated FQDNs for a system"
 msgstr "system_listfqdns: ສະແດງລາຍຊື່ FQDN ທີ່ກ່ຽວຂ້ອງກັບລະບົບ"
 
-#: ../src/spacecmd/system.py:2596
+#: ../src/spacecmd/system.py:2592
 msgid "usage: system_listfqdns <SYSTEM>"
 msgstr "ວິທີໃຊ້: system_listfqdns <ລະບົບ>"
 
-#: ../src/spacecmd/system.py:2651
+#: ../src/spacecmd/system.py:2647
 msgid "system_setbasechannel: Set a system's base software channel"
 msgstr "system_setbasechannel: ກຳນົດຊ່ອງທາງຊອບແວຫຼັກ (Base channel) ໃຫ້ລະບົບ"
 
-#: ../src/spacecmd/system.py:2652
+#: ../src/spacecmd/system.py:2648
 msgid "usage: system_setbasechannel <SYSTEMS> CHANNEL"
 msgstr "ວິທີໃຊ້: system_setbasechannel <ລະບົບ> ຊ່ອງທາງ"
 
-#: ../src/spacecmd/system.py:2701 ../src/spacecmd/system.py:2795
+#: ../src/spacecmd/system.py:2697 ../src/spacecmd/system.py:2791
 #, python-format
 msgid "System:           %s"
 msgstr "ລະບົບ:           %s"
 
-#: ../src/spacecmd/system.py:2702 ../src/spacecmd/system.py:2796
+#: ../src/spacecmd/system.py:2698 ../src/spacecmd/system.py:2792
 #, python-format
 msgid "Old Base Channel: %s"
 msgstr "ຊ່ອງທາງຫຼັກເກົ່າ: %s"
 
-#: ../src/spacecmd/system.py:2703 ../src/spacecmd/system.py:2800
+#: ../src/spacecmd/system.py:2699 ../src/spacecmd/system.py:2796
 #, python-format
 msgid "New Base Channel: %s"
 msgstr "ຊ່ອງທາງຫຼັກໃໝ່: %s"
 
-#: ../src/spacecmd/system.py:2724
+#: ../src/spacecmd/system.py:2720
 msgid "system_schedulechangechannels: Schedule changing a system's software channels"
 msgstr "system_schedulechangechannels: ກຳນົດຕາຕະລາງການປ່ຽນຊ່ອງທາງຊອບແວຂອງລະບົບ"
 
-#: ../src/spacecmd/system.py:2727
+#: ../src/spacecmd/system.py:2723
 msgid ""
 "usage: system_setbasechannel <SYSTEMS> [options]\n"
 "\n"
@@ -7101,134 +7089,134 @@ msgstr ""
 "  -c CHILD_CHANNEL : ປ້າຍຊື່ຊ່ອງທາງຍ່ອຍ (ສາມາດລະບຸໄດ້ຫຼາຍຄັ້ງ)\n"
 "  -s START_TIME : ເວລາເລີ່ມຕົ້ນ (ຄ່າເລີ່ມຕົ້ນແມ່ນ ປະຈຸບັນ)"
 
-#: ../src/spacecmd/system.py:2798
+#: ../src/spacecmd/system.py:2794
 #, python-format
 msgid "Old Child Channels: %s"
 msgstr "ຊ່ອງທາງຍ່ອຍເກົ່າ: %s"
 
-#: ../src/spacecmd/system.py:2801
+#: ../src/spacecmd/system.py:2797
 #, python-format
 msgid "New Child channels %s"
 msgstr "ຊ່ອງທາງຍ່ອຍໃໝ່ %s"
 
-#: ../src/spacecmd/system.py:2814 ../src/spacecmd/system.py:4682
+#: ../src/spacecmd/system.py:2810 ../src/spacecmd/system.py:4678
 #, python-format
 msgid "Scheduled action id: %s"
 msgstr "ID ຂອງການດຳເນີນການທີ່ກຳນົດຕາຕະລາງ: %s"
 
-#: ../src/spacecmd/system.py:2823
+#: ../src/spacecmd/system.py:2819
 msgid "system_listbasechannel: List the base channel for a system"
 msgstr "system_listbasechannel: ສະແດງລາຍຊື່ຊ່ອງທາງຫຼັກຂອງລະບົບ"
 
-#: ../src/spacecmd/system.py:2824
+#: ../src/spacecmd/system.py:2820
 msgid "usage: system_listbasechannel <SYSTEMS>"
 msgstr "ວິທີໃຊ້: system_listbasechannel <ລະບົບ>"
 
-#: ../src/spacecmd/system.py:2878
+#: ../src/spacecmd/system.py:2874
 msgid "system_listchildchannels: List the child channels for a system"
 msgstr "system_listchildchannels: ສະແດງລາຍຊື່ຊ່ອງທາງຍ່ອຍຂອງລະບົບ"
 
-#: ../src/spacecmd/system.py:2879
+#: ../src/spacecmd/system.py:2875
 msgid "usage: system_listchildchannels <SYSTEMS>"
 msgstr "ວິທີໃຊ້: system_listchildchannels <ລະບົບ>"
 
-#: ../src/spacecmd/system.py:2935
+#: ../src/spacecmd/system.py:2931
 msgid "system_addchildchannels: Add child channels to a system"
 msgstr "system_addchildchannels: ເພີ່ມຊ່ອງທາງຍ່ອຍໃຫ້ລະບົບ"
 
-#: ../src/spacecmd/system.py:2936
+#: ../src/spacecmd/system.py:2932
 msgid "usage: system_addchildchannels <SYSTEMS> <CHANNEL ...>"
 msgstr "ວິທີໃຊ້: system_addchildchannels <ລະບົບ> <ຊ່ອງທາງ ...>"
 
-#: ../src/spacecmd/system.py:2961
+#: ../src/spacecmd/system.py:2957
 msgid "system_removechildchannels: Remove child channels from a system"
 msgstr "system_removechildchannels: ລົບຊ່ອງທາງຍ່ອຍອອກຈາກລະບົບ"
 
-#: ../src/spacecmd/system.py:2962
+#: ../src/spacecmd/system.py:2958
 msgid "usage: system_removechildchannels <SYSTEMS> <CHANNEL ...>"
 msgstr "ວິທີໃຊ້: system_removechildchannels <ລະບົບ> <ຊ່ອງທາງ ...>"
 
-#: ../src/spacecmd/system.py:2987
+#: ../src/spacecmd/system.py:2983
 msgid "system_details: Show the details of a system profile"
 msgstr "system_details: ສະແດງລາຍລະອຽດຂອງໂປຣໄຟລ໌ລະບົບ"
 
-#: ../src/spacecmd/system.py:2988
+#: ../src/spacecmd/system.py:2984
 msgid "usage: system_details <SYSTEMS>"
 msgstr "ວິທີໃຊ້: system_details <ລະບົບ>"
 
-#: ../src/spacecmd/system.py:3041
+#: ../src/spacecmd/system.py:3037
 #, python-format
 msgid "Name:          %s"
 msgstr "ຊື່:          %s"
 
-#: ../src/spacecmd/system.py:3042
+#: ../src/spacecmd/system.py:3038
 #, python-format
 msgid "System ID:     %i"
 msgstr "System ID:     %i"
 
-#: ../src/spacecmd/system.py:3045
+#: ../src/spacecmd/system.py:3041
 #, python-format
 msgid "UUID:          %s"
 msgstr "UUID:          %s"
 
-#: ../src/spacecmd/system.py:3047
+#: ../src/spacecmd/system.py:3043
 #, python-format
 msgid "Locked:        %s"
 msgstr "ສະຖານະລັອກ:        %s"
 
-#: ../src/spacecmd/system.py:3048
+#: ../src/spacecmd/system.py:3044
 #, python-format
 msgid "Registered:    %s"
 msgstr "ລົງທະບຽນເມື່ອ:    %s"
 
-#: ../src/spacecmd/system.py:3049
+#: ../src/spacecmd/system.py:3045
 #, python-format
 msgid "Last Checkin:  %s"
 msgstr "ກວດສອບຫຼ້າສຸດ:  %s"
 
-#: ../src/spacecmd/system.py:3050
+#: ../src/spacecmd/system.py:3046
 #, python-format
 msgid "OSA Status:    %s"
 msgstr "ສະຖານະ OSA:    %s"
 
-#: ../src/spacecmd/system.py:3051
+#: ../src/spacecmd/system.py:3047
 #, python-format
 msgid "Last Boot:     %s"
 msgstr "ບູດຫຼ້າສຸດ:     %s"
 
-#: ../src/spacecmd/system.py:3053
+#: ../src/spacecmd/system.py:3049
 #, python-format
 msgid "Contact Method:%s"
 msgstr "ວິທີການຕິດຕໍ່:%s"
 
-#: ../src/spacecmd/system.py:3094
+#: ../src/spacecmd/system.py:3090
 #, python-format
 msgid "Hostname:      %s"
 msgstr "ຊື່ໂຮສຕ໌ (Hostname):      %s"
 
-#: ../src/spacecmd/system.py:3095
+#: ../src/spacecmd/system.py:3091
 #, python-format
 msgid "IP Address:    %s"
 msgstr "ທີ່ຢູ່ IP:    %s"
 
-#: ../src/spacecmd/system.py:3096
+#: ../src/spacecmd/system.py:3092
 #, python-format
 msgid "Kernel:        %s"
 msgstr "ເຄີເນິລ (Kernel):        %s"
 
-#: ../src/spacecmd/system.py:3139
+#: ../src/spacecmd/system.py:3135
 msgid "system_listerrata: List available errata for a system"
 msgstr "system_listerrata: ສະແດງລາຍຊື່ Errata ທີ່ມີໃຫ້ສຳລັບລະບົບ"
 
-#: ../src/spacecmd/system.py:3140
+#: ../src/spacecmd/system.py:3136
 msgid "usage: system_listerrata <SYSTEMS>"
 msgstr "ວິທີໃຊ້: system_listerrata <ລະບົບ>"
 
-#: ../src/spacecmd/system.py:3195
+#: ../src/spacecmd/system.py:3191
 msgid "system_applyerrata: Apply errata to a system"
 msgstr "system_applyerrata: ນຳໃຊ້ Errata ໃຫ້ລະບົບ"
 
-#: ../src/spacecmd/system.py:3196
+#: ../src/spacecmd/system.py:3192
 msgid ""
 "usage: system_applyerrata [options] <SYSTEMS>\n"
 "[ERRATA|search:XXX ...]\n"
@@ -7242,38 +7230,38 @@ msgstr ""
 "ຕົວເລືອກ:\n"
 "  -s ເວລາເລີ່ມຕົ້ນ (START_TIME)"
 
-#: ../src/spacecmd/system.py:3257
+#: ../src/spacecmd/system.py:3253
 #, python-format
 msgid "Could not find system IDs for: %s"
 msgstr "ບໍ່ພົບ System ID ສຳລັບ: %s"
 
-#: ../src/spacecmd/system.py:3299 ../src/spacecmd/system.py:3327
+#: ../src/spacecmd/system.py:3295 ../src/spacecmd/system.py:3323
 msgid "This method is deprecated and will be removed in a future API version. Please use system_listeventhistory instead.\n"
 msgstr "ວິທີການນີ້ລ້າສະໄໝແລ້ວ ແລະ ຈະຖືກລົບອອກໃນເວີຊັນ API ໃນອະນາຄົດ. ກະລຸນາໃຊ້ system_listeventhistory ແທນ.\n"
 
-#: ../src/spacecmd/system.py:3304
+#: ../src/spacecmd/system.py:3300
 msgid "system_listevents: List the event history for a system"
 msgstr "system_listevents: ສະແດງປະຫວັດເຫດການຂອງລະບົບ"
 
-#: ../src/spacecmd/system.py:3305
+#: ../src/spacecmd/system.py:3301
 msgid "usage: system_listevents <SYSTEMS>"
 msgstr "ວິທີໃຊ້: system_listevents <ລະບົບ>"
 
-#: ../src/spacecmd/system.py:3360
+#: ../src/spacecmd/system.py:3356
 #, python-format
 msgid "Summary:   %s"
 msgstr "ບົດສະຫຼຸບ:   %s"
 
-#: ../src/spacecmd/system.py:3362
+#: ../src/spacecmd/system.py:3358
 #, python-format
 msgid "Details:   %s"
 msgstr "ລາຍລະອຽດ:   %s"
 
-#: ../src/spacecmd/system.py:3371
+#: ../src/spacecmd/system.py:3367
 msgid "system_listeventhistory: List the event history for a system"
 msgstr "system_listeventhistory: ສະແດງປະຫວັດເຫດການຂອງລະບົບ"
 
-#: ../src/spacecmd/system.py:3372
+#: ../src/spacecmd/system.py:3368
 msgid ""
 "usage: system_listeventhistory <SYSTEMS> [options]\n"
 "\n"
@@ -7289,179 +7277,179 @@ msgstr ""
 "  -o OFFSET : ຂ້າມເຫດການທຳອິດ (ຈະຖືກລະເລີຍຖ້າບໍ່ໄດ້ລະບຸ -l) [ເລີ່ມຕົ້ນ: 0]\n"
 "  -l LIMIT : ຈຳກັດຈຳນວນເຫດການທີ່ຈະສະແດງ [ເລີ່ມຕົ້ນ: ບໍ່ຈຳກັດ]"
 
-#: ../src/spacecmd/system.py:3425
+#: ../src/spacecmd/system.py:3421
 msgid "Invalid offset"
 msgstr "ຄ່າ Offset ບໍ່ຖືກຕ້ອງ"
 
-#: ../src/spacecmd/system.py:3432
+#: ../src/spacecmd/system.py:3428
 msgid "Invalid limit"
 msgstr "ຄ່າ Limit ບໍ່ຖືກຕ້ອງ"
 
-#: ../src/spacecmd/system.py:3464
+#: ../src/spacecmd/system.py:3460
 #, python-format
 msgid "Id:           %s"
 msgstr "Id:           %s"
 
-#: ../src/spacecmd/system.py:3465
+#: ../src/spacecmd/system.py:3461
 #, python-format
 msgid "History type: %s"
 msgstr "ປະເພດປະຫວັດ: %s"
 
-#: ../src/spacecmd/system.py:3466
+#: ../src/spacecmd/system.py:3462
 #, python-format
 msgid "Status:       %s"
 msgstr "ສະຖານະ:       %s"
 
-#: ../src/spacecmd/system.py:3467
+#: ../src/spacecmd/system.py:3463
 #, python-format
 msgid "Summary:      %s"
 msgstr "ບົດສະຫຼຸບ:      %s"
 
-#: ../src/spacecmd/system.py:3468
+#: ../src/spacecmd/system.py:3464
 #, python-format
 msgid "Completed:    %s"
 msgstr "ສຳເລັດເມື່ອ:    %s"
 
-#: ../src/spacecmd/system.py:3477
+#: ../src/spacecmd/system.py:3473
 msgid "system_eventdetails: Retrieve the details of an event for a system"
 msgstr "system_eventdetails: ດຶງລາຍລະອຽດຂອງເຫດການສຳລັບລະບົບ"
 
-#: ../src/spacecmd/system.py:3478
+#: ../src/spacecmd/system.py:3474
 msgid "usage: system_eventdetails <SYSTEM> <EVENT>"
 msgstr "ວິທີໃຊ້: system_eventdetails <ລະບົບ> <ເຫດການ>"
 
-#: ../src/spacecmd/system.py:3518
+#: ../src/spacecmd/system.py:3514
 msgid "No event specified"
 msgstr "ບໍ່ໄດ້ລະບຸເຫດການ"
 
-#: ../src/spacecmd/system.py:3524
+#: ../src/spacecmd/system.py:3520
 msgid "Invalid event id"
 msgstr "ID ເຫດການບໍ່ຖືກຕ້ອງ"
 
 #. pylint: disable-next=consider-using-f-string
-#: ../src/spacecmd/system.py:3551
+#: ../src/spacecmd/system.py:3547
 #, python-format
 msgid "No event %s found in the history of system %s"
 msgstr "ບໍ່ພົບເຫດການ %s ໃນປະຫວັດຂອງລະບົບ %s"
 
-#: ../src/spacecmd/system.py:3557
+#: ../src/spacecmd/system.py:3553
 #, python-format
 msgid "Id:              %s"
 msgstr "Id:              %s"
 
-#: ../src/spacecmd/system.py:3559
+#: ../src/spacecmd/system.py:3555
 #, python-format
 msgid "History type:    %s"
 msgstr "ປະເພດປະຫວັດ:    %s"
 
-#: ../src/spacecmd/system.py:3560
+#: ../src/spacecmd/system.py:3556
 #, python-format
 msgid "Status:          %s"
 msgstr "ສະຖານະ:          %s"
 
-#: ../src/spacecmd/system.py:3561
+#: ../src/spacecmd/system.py:3557
 #, python-format
 msgid "Summary:         %s"
 msgstr "ບົດສະຫຼຸບ:         %s"
 
-#: ../src/spacecmd/system.py:3563
+#: ../src/spacecmd/system.py:3559
 #, python-format
 msgid "Created:         %s"
 msgstr "ສ້າງເມື່ອ:         %s"
 
-#: ../src/spacecmd/system.py:3564
+#: ../src/spacecmd/system.py:3560
 #, python-format
 msgid "Picked up:       %s"
 msgstr "ເລີ່ມດຳເນີນການ:       %s"
 
-#: ../src/spacecmd/system.py:3565
+#: ../src/spacecmd/system.py:3561
 #, python-format
 msgid "Completed:       %s"
 msgstr "ສຳເລັດເມື່ອ:       %s"
 
-#: ../src/spacecmd/system.py:3569
+#: ../src/spacecmd/system.py:3565
 #, python-format
 msgid "Earliest action: %s"
 msgstr "ການດຳເນີນການທຳອິດ: %s"
 
-#: ../src/spacecmd/system.py:3570
+#: ../src/spacecmd/system.py:3566
 #, python-format
 msgid "Result message:  %s"
 msgstr "ຂໍ້ຄວາມຜົນລັດ:  %s"
 
-#: ../src/spacecmd/system.py:3571
+#: ../src/spacecmd/system.py:3567
 #, python-format
 msgid "Result code:     %s"
 msgstr "ລະຫັດຜົນລັດ:     %s"
 
-#: ../src/spacecmd/system.py:3576
+#: ../src/spacecmd/system.py:3572
 msgid "Additional info:"
 msgstr "ຂໍ້ມູນເພີ່ມເຕີມ:"
 
-#: ../src/spacecmd/system.py:3585
+#: ../src/spacecmd/system.py:3581
 #, python-format
 msgid "    Result:          %s"
 msgstr "    ຜົນລັດ:          %s"
 
-#: ../src/spacecmd/system.py:3586
+#: ../src/spacecmd/system.py:3582
 #, python-format
 msgid "    Detail:          %s"
 msgstr "    ລາຍລະອຽດ:          %s"
 
-#: ../src/spacecmd/system.py:3595
+#: ../src/spacecmd/system.py:3591
 msgid "system_listentitlements: List the entitlements for a system"
 msgstr "system_listentitlements: ສະແດງລາຍຊື່ສິດການນຳໃຊ້ (Entitlements) ຂອງລະບົບ"
 
-#: ../src/spacecmd/system.py:3596
+#: ../src/spacecmd/system.py:3592
 msgid "usage: system_listentitlements <SYSTEMS>"
 msgstr "ວິທີໃຊ້: system_listentitlements <ລະບົບ>"
 
-#: ../src/spacecmd/system.py:3650
+#: ../src/spacecmd/system.py:3646
 msgid "system_addentitlements: Add entitlements to a system"
 msgstr "system_addentitlements: ເພີ່ມສິດການນຳໃຊ້ໃຫ້ລະບົບ"
 
-#: ../src/spacecmd/system.py:3651
+#: ../src/spacecmd/system.py:3647
 msgid "usage: system_addentitlements <SYSTEMS> ENTITLEMENT"
 msgstr "ວິທີໃຊ້: system_addentitlements <ລະບົບ> ສິດການນຳໃຊ້"
 
-#: ../src/spacecmd/system.py:3706
+#: ../src/spacecmd/system.py:3702
 msgid "system_removeentitlement: Remove an entitlement from a system"
 msgstr "system_removeentitlement: ລົບສິດການນຳໃຊ້ອອກຈາກລະບົບ"
 
-#: ../src/spacecmd/system.py:3707
+#: ../src/spacecmd/system.py:3703
 msgid "usage: system_removeentitlement <SYSTEMS> ENTITLEMENT"
 msgstr "ວິທີໃຊ້: system_removeentitlement <ລະບົບ> ສິດການນຳໃຊ້"
 
-#: ../src/spacecmd/system.py:3762
+#: ../src/spacecmd/system.py:3758
 msgid "system_listpackageprofiles: List all package profiles"
 msgstr "system_listpackageprofiles: ສະແດງລາຍຊື່ທຸກໂປຣໄຟລ໌ແພັກເກດ"
 
-#: ../src/spacecmd/system.py:3763
+#: ../src/spacecmd/system.py:3759
 msgid "usage: system_listpackageprofiles"
 msgstr "ວິທີໃຊ້: system_listpackageprofiles"
 
-#: ../src/spacecmd/system.py:3783
+#: ../src/spacecmd/system.py:3779
 msgid "system_deletepackageprofile: Delete a package profile"
 msgstr "system_deletepackageprofile: ລົບໂປຣໄຟລ໌ແພັກເກດ"
 
-#: ../src/spacecmd/system.py:3784
+#: ../src/spacecmd/system.py:3780
 msgid "usage: system_deletepackageprofile PROFILE"
 msgstr "ວິທີໃຊ້: system_deletepackageprofile ໂປຣໄຟລ໌"
 
-#: ../src/spacecmd/system.py:3812
+#: ../src/spacecmd/system.py:3808
 msgid "Delete this profile [y/N]:"
 msgstr "ລົບໂປຣໄຟລ໌ນີ້ຫຼືບໍ່ [y/N]:"
 
-#: ../src/spacecmd/system.py:3823
+#: ../src/spacecmd/system.py:3819
 #, python-format
 msgid "%s is not a valid profile"
 msgstr "%s ບໍ່ແມ່ນໂປຣໄຟລ໌ທີ່ຖືກຕ້ອງ"
 
-#: ../src/spacecmd/system.py:3835
+#: ../src/spacecmd/system.py:3831
 msgid "system_createpackageprofile: Create a package profile"
 msgstr "system_createpackageprofile: ສ້າງໂປຣໄຟລ໌ແພັກເກດ"
 
-#: ../src/spacecmd/system.py:3836
+#: ../src/spacecmd/system.py:3832
 msgid ""
 "usage: system_createpackageprofile SYSTEM [options]\n"
 "\n"
@@ -7475,44 +7463,44 @@ msgstr ""
 "  -n ຊື່ (NAME)\n"
 "  -d ຄຳອະທິບາຍ (DESCRIPTION)"
 
-#: ../src/spacecmd/system.py:3868
+#: ../src/spacecmd/system.py:3864
 msgid "Profile Label:"
 msgstr "ປ້າຍຊື່ໂປຣໄຟລ໌:"
 
-#: ../src/spacecmd/system.py:3872
+#: ../src/spacecmd/system.py:3868
 msgid "A profile name is required"
 msgstr "ຈຳເປັນຕ້ອງມີຊື່ໂປຣໄຟລ໌"
 
-#: ../src/spacecmd/system.py:3876
+#: ../src/spacecmd/system.py:3872
 msgid "A profile description is required"
 msgstr "ຈຳເປັນຕ້ອງມີຄຳອະທິບາຍໂປຣໄຟລ໌"
 
-#: ../src/spacecmd/system.py:3883
+#: ../src/spacecmd/system.py:3879
 #, python-format
 msgid "Created package profile '%s'"
 msgstr "ສ້າງໂປຣໄຟລ໌ແພັກເກດ '%s' ສຳເລັດແລ້ວ"
 
-#: ../src/spacecmd/system.py:3892
+#: ../src/spacecmd/system.py:3888
 msgid "system_comparepackageprofile: Compare a system against a package profile"
 msgstr "system_comparepackageprofile: ປຽບທຽບລະບົບກັບໂປຣໄຟລ໌ແພັກເກດ"
 
-#: ../src/spacecmd/system.py:3893
+#: ../src/spacecmd/system.py:3889
 msgid "usage: system_comparepackageprofile <SYSTEMS> PROFILE"
 msgstr "ວິທີໃຊ້: system_comparepackageprofile <ລະບົບ> ໂປຣໄຟລ໌"
 
-#: ../src/spacecmd/system.py:3962
+#: ../src/spacecmd/system.py:3958
 msgid "system_comparepackages: Compare the packages between two systems"
 msgstr "system_comparepackages: ປຽບທຽບແພັກເກດລະຫວ່າງສອງລະບົບ"
 
-#: ../src/spacecmd/system.py:3963
+#: ../src/spacecmd/system.py:3959
 msgid "usage: system_comparepackages SOME_SYSTEM ANOTHER_SYSTEM"
 msgstr "ວິທີໃຊ້: system_comparepackages ລະບົບໜຶ່ງ ລະບົບອື່ນ"
 
-#: ../src/spacecmd/system.py:3996
+#: ../src/spacecmd/system.py:3992
 msgid "system_syncpackages: Sync packages between two systems"
 msgstr "system_syncpackages: ຊິງຄ໌ແພັກເກດລະຫວ່າງສອງລະບົບ"
 
-#: ../src/spacecmd/system.py:3997
+#: ../src/spacecmd/system.py:3993
 msgid ""
 "usage: system_syncpackages SOURCE TARGET [options]\n"
 "\n"
@@ -7524,85 +7512,85 @@ msgstr ""
 "ຕົວເລືອກ:\n"
 "    -s ເວລາເລີ່ມຕົ້ນ (START_TIME)"
 
-#: ../src/spacecmd/system.py:4046
+#: ../src/spacecmd/system.py:4042
 msgid "Sync packages [y/N]:"
 msgstr "ຊິງຄ໌ແພັກເກດຫຼືບໍ່ [y/N]:"
 
-#: ../src/spacecmd/system.py:4089
+#: ../src/spacecmd/system.py:4085
 #, python-format
 msgid "Failed to filter package list, package %s"
 msgstr "ການກອງລາຍຊື່ແພັກເກດຫຼົ້ມເຫຼວ, ແພັກເກດ %s"
 
-#: ../src/spacecmd/system.py:4090
+#: ../src/spacecmd/system.py:4086
 msgid "found with no arch or arch_label"
 msgstr "ພົບໂດຍບໍ່ມີ arch ຫຼື arch_label"
 
-#: ../src/spacecmd/system.py:4142
+#: ../src/spacecmd/system.py:4138
 msgid "System Version"
 msgstr "ເວີຊັນຂອງລະບົບ"
 
-#: ../src/spacecmd/system.py:4143
+#: ../src/spacecmd/system.py:4139
 msgid "Channel Version"
 msgstr "ເວີຊັນຂອງຊ່ອງທາງ"
 
-#: ../src/spacecmd/system.py:4173
+#: ../src/spacecmd/system.py:4169
 msgid "Channel_newer_than_system"
 msgstr "ຊ່ອງທາງໃໝ່ກວ່າລະບົບ"
 
-#: ../src/spacecmd/system.py:4194
+#: ../src/spacecmd/system.py:4190
 msgid "System_newer_than_channel"
 msgstr "ລະບົບໃໝ່ກວ່າຊ່ອງທາງ"
 
-#: ../src/spacecmd/system.py:4210
+#: ../src/spacecmd/system.py:4206
 msgid "Missing_in_channel"
 msgstr "ຂາດຫາຍໃນຊ່ອງທາງ"
 
-#: ../src/spacecmd/system.py:4216
+#: ../src/spacecmd/system.py:4212
 msgid "system_comparewithchannel: Compare the installed packages on a"
 msgstr "system_comparewithchannel: ປຽບທຽບແພັກເກດທີ່ຕິດຕັ້ງໃນ"
 
-#: ../src/spacecmd/system.py:4217
+#: ../src/spacecmd/system.py:4213
 msgid "                           system with those in the channels it is"
 msgstr "                           ລະບົບກັບແພັກເກດໃນຊ່ອງທາງທີ່"
 
-#: ../src/spacecmd/system.py:4218
+#: ../src/spacecmd/system.py:4214
 msgid "                           registerd to, or optionally some other"
 msgstr "                           ລົງທະບຽນໄວ້, ຫຼື ລະບຸຊ່ອງທາງອື່ນ"
 
-#: ../src/spacecmd/system.py:4219
+#: ../src/spacecmd/system.py:4215
 msgid "                           channel"
 msgstr "                           ທີ່ຕ້ອງການ"
 
-#: ../src/spacecmd/system.py:4220
+#: ../src/spacecmd/system.py:4216
 msgid "usage: system_comparewithchannel <SYSTEMS> [options]"
 msgstr "ວິທີໃຊ້: system_comparewithchannel <ລະບົບ> [ຕົວເລືອກ]"
 
-#: ../src/spacecmd/system.py:4222
+#: ../src/spacecmd/system.py:4218
 msgid "         -c/--channel : Specific channel to compare against,"
 msgstr "         -c/--channel : ລະບຸຊ່ອງທາງທີ່ຈະປຽບທຽບ,"
 
-#: ../src/spacecmd/system.py:4223
+#: ../src/spacecmd/system.py:4219
 msgid "                        default is those subscribed to, including"
 msgstr "                        ຄ່າເລີ່ມຕົ້ນແມ່ນຊ່ອງທາງທີ່ຕິດຕາມຢູ່, ລວມທັງ"
 
-#: ../src/spacecmd/system.py:4224
+#: ../src/spacecmd/system.py:4220
 msgid "                        child channels"
 msgstr "                        ຊ່ອງທາງຍ່ອຍ"
 
-#: ../src/spacecmd/system.py:4280
+#: ../src/spacecmd/system.py:4276
 msgid "Specified channel does not exist"
 msgstr "ຊ່ອງທາງທີ່ລະບຸບໍ່ມີຢູ່ໃນລະບົບ"
 
-#: ../src/spacecmd/system.py:4294
+#: ../src/spacecmd/system.py:4290
 #, python-format
 msgid "system %s is not subscribed to any channel!"
 msgstr "ລະບົບ %s ບໍ່ໄດ້ຕິດຕາມຊ່ອງທາງໃດໆ!"
 
-#: ../src/spacecmd/system.py:4298
+#: ../src/spacecmd/system.py:4294
 msgid "Please subscribe to a channel, or specify achannel to compare with"
 msgstr "ກະລຸນາຕິດຕາມຊ່ອງທາງ, ຫຼື ລະບຸຊ່ອງທາງທີ່ຈະປຽບທຽບນຳ"
 
-#: ../src/spacecmd/system.py:4336
+#: ../src/spacecmd/system.py:4332
 #, python-format
 msgid ""
 "\n"
@@ -7611,11 +7599,11 @@ msgstr ""
 "\n"
 "ລະບົບ: %s"
 
-#: ../src/spacecmd/system.py:4364
+#: ../src/spacecmd/system.py:4360
 msgid "system_schedulehardwarerefresh: Schedule a hardware refresh for a system"
 msgstr "system_schedulehardwarerefresh: ກຳນົດຕາຕະລາງການຣີເຟຣຊຮາດແວໃຫ້ລະບົບ"
 
-#: ../src/spacecmd/system.py:4365
+#: ../src/spacecmd/system.py:4361
 msgid ""
 "usage: system_schedulehardwarerefresh <SYSTEMS> [options]\n"
 "\n"
@@ -7627,11 +7615,11 @@ msgstr ""
 "ຕົວເລືອກ:\n"
 "  -s ເວລາເລີ່ມຕົ້ນ (START_TIME)"
 
-#: ../src/spacecmd/system.py:4430
+#: ../src/spacecmd/system.py:4426
 msgid "system_schedulepackagerefresh: Schedule a software package refresh for a system"
 msgstr "system_schedulepackagerefresh: ກຳນົດຕາຕະລາງການຣີເຟຣຊແພັກເກດຊອບແວໃຫ້ລະບົບ"
 
-#: ../src/spacecmd/system.py:4433
+#: ../src/spacecmd/system.py:4429
 msgid ""
 "usage: system_schedulepackagerefresh <SYSTEMS> [options])\n"
 "\n"
@@ -7643,31 +7631,31 @@ msgstr ""
 "ຕົວເລືອກ:\n"
 "  -s ເວລາເລີ່ມຕົ້ນ (START_TIME)"
 
-#: ../src/spacecmd/system.py:4497
+#: ../src/spacecmd/system.py:4493
 msgid "system_show_packageversion: Shows version of installed package on given system(s)"
 msgstr "system_show_packageversion: ສະແດງເວີຊັນຂອງແພັກເກດທີ່ຕິດຕັ້ງໃນລະບົບທີ່ລະບຸ"
 
-#: ../src/spacecmd/system.py:4500
+#: ../src/spacecmd/system.py:4496
 msgid "usage: system_show_packageversion <SYSTEM> <PACKAGE>"
 msgstr "ວິທີໃຊ້: system_show_packageversion <ລະບົບ> <ແພັກເກດ>"
 
-#: ../src/spacecmd/system.py:4533
+#: ../src/spacecmd/system.py:4529
 msgid "Package\tVersion\tRelease\tEpoch\tArch\tSystem"
 msgstr "ແພັກເກດ\tເວີຊັນ\tລຸ້ນ\tEpoch\tArch\tລະບົບ"
 
-#: ../src/spacecmd/system.py:4564
+#: ../src/spacecmd/system.py:4560
 msgid "system_setcontactmethod: Set the contact method for given system(s)."
 msgstr "system_setcontactmethod: ກຳນົດວິທີການຕິດຕໍ່ສຳລັບລະບົບທີ່ລະບຸ."
 
-#: ../src/spacecmd/system.py:4566
+#: ../src/spacecmd/system.py:4562
 msgid "usage: system_setcontactmethod <SYSTEMS> <CONTACT_METHOD>"
 msgstr "ວິທີໃຊ້: system_setcontactmethod <ລະບົບ> <ວິທີການຕິດຕໍ່>"
 
-#: ../src/spacecmd/system.py:4619
+#: ../src/spacecmd/system.py:4615
 msgid "system_scheduleapplyconfigchannels: Schedule applying the assigned config channels to the System (Minion only)"
 msgstr "system_scheduleapplyconfigchannels: ກຳນົດຕາຕະລາງການນຳໃຊ້ຊ່ອງທາງການຕັ້ງຄ່າໃຫ້ລະບົບ (ສຳລັບ Minion ເທົ່ານັ້ນ)"
 
-#: ../src/spacecmd/system.py:4623
+#: ../src/spacecmd/system.py:4619
 msgid ""
 "usage: scheduleapplyconfigchannels <SYSTEMS> [options]\n"
 "\n"
@@ -7679,55 +7667,55 @@ msgstr ""
 "    ຕົວເລືອກ:\n"
 "        -s ເວລາເລີ່ມຕົ້ນ (START_TIME)"
 
-#: ../src/spacecmd/system.py:4673
+#: ../src/spacecmd/system.py:4669
 msgid "Schedule applying config channels to these systems [y/N]:"
 msgstr "ກຳນົດຕາຕະລາງການນຳໃຊ້ຊ່ອງທາງການຕັ້ງຄ່າໃຫ້ລະບົບເຫຼົ່ານີ້ຫຼືບໍ່ [y/N]:"
 
-#: ../src/spacecmd/system.py:4693
+#: ../src/spacecmd/system.py:4689
 msgid "system_listmigrationtargets: List possible migration targets for given systems."
 msgstr "system_listmigrationtargets: ສະແດງລາຍຊື່ປາຍທາງການຍ້າຍລະບົບ (Migration) ທີ່ເປັນໄປໄດ້."
 
-#: ../src/spacecmd/system.py:4696
+#: ../src/spacecmd/system.py:4692
 msgid "usage: system_listmigrationtargets <SYSTEMS>"
 msgstr "ວິທີໃຊ້: system_listmigrationtargets <ລະບົບ>"
 
-#: ../src/spacecmd/system.py:4724
+#: ../src/spacecmd/system.py:4720
 msgid "WARN: Cannot find system "
 msgstr "ຄຳເຕືອນ: ບໍ່ພົບລະບົບ "
 
-#: ../src/spacecmd/system.py:4727
+#: ../src/spacecmd/system.py:4723
 msgid "System "
 msgstr "ລະບົບ "
 
-#: ../src/spacecmd/system.py:4731
+#: ../src/spacecmd/system.py:4727
 msgid "  No migration targets"
 msgstr "  ບໍ່ມີປາຍທາງການຍ້າຍລະບົບ"
 
-#: ../src/spacecmd/system.py:4734
+#: ../src/spacecmd/system.py:4730
 msgid "  Target #"
 msgstr "  ປາຍທາງ #"
 
-#: ../src/spacecmd/system.py:4735
+#: ../src/spacecmd/system.py:4731
 msgid "    IDs: "
 msgstr "    IDs: "
 
-#: ../src/spacecmd/system.py:4736
+#: ../src/spacecmd/system.py:4732
 msgid "    Friendly names: "
 msgstr "    ຊື່ທີ່ເຂົ້າໃຈງ່າຍ: "
 
-#: ../src/spacecmd/system.py:4745 ../src/spacecmd/system.py:4773
+#: ../src/spacecmd/system.py:4741 ../src/spacecmd/system.py:4769
 msgid "This method is deprecated and will be removed in a future API version. Please use system_scheduleproductmigration instead."
 msgstr "ວິທີການນີ້ລ້າສະໄໝແລ້ວ ແລະ ຈະຖືກລົບອອກໃນເວີຊັນ API ໃນອະນາຄົດ. ກະລຸນາໃຊ້ system_scheduleproductmigration ແທນ."
 
-#: ../src/spacecmd/system.py:4750 ../src/spacecmd/system.py:4778
+#: ../src/spacecmd/system.py:4746 ../src/spacecmd/system.py:4774
 msgid "This method is deprecated and will be removed in a future API version"
 msgstr "ວິທີການນີ້ລ້າສະໄໝແລ້ວ ແລະ ຈະຖືກລົບອອກໃນເວີຊັນ API ໃນອະນາຄົດ"
 
-#: ../src/spacecmd/system.py:4753
+#: ../src/spacecmd/system.py:4749
 msgid "system_schedulespmigration: Schedule a Service Pack migration for systems."
 msgstr "system_schedulespmigration: ກຳນົດຕາຕະລາງການຍ້າຍ Service Pack ສຳລັບລະບົບ."
 
-#: ../src/spacecmd/system.py:4757
+#: ../src/spacecmd/system.py:4753
 msgid ""
 "usage: system_schedulespmigration <SYSTEM> <BASE_CHANNEL_LABEL> <MIGRATION_TARGET> [options] \n"
 "    For MIGRATION_TARGET parameter see system_listmigrationtargets. \n"
@@ -7745,11 +7733,11 @@ msgstr ""
 "        -d ໃຊ້ແຟລັກນີ້ຖ້າຕ້ອງການທົດລອງລັນ (Dry run) \n"
 "        -c CHILD_CHANNELS (ປ້າຍຊື່ຊ່ອງທາງຍ່ອຍ ແຍກດ້ວຍຈຸດ ໂດຍບໍ່ມີຍະຫວ່າງ)"
 
-#: ../src/spacecmd/system.py:4788
+#: ../src/spacecmd/system.py:4784
 msgid "system_scheduleproductmigration: Schedule a Product migration for systems."
 msgstr "system_scheduleproductmigration: ກຳນົດຕາຕະລາງການຍ້າຍຜະລິດຕະພັນ (Product migration) ສຳລັບລະບົບ."
 
-#: ../src/spacecmd/system.py:4792
+#: ../src/spacecmd/system.py:4788
 msgid ""
 "usage: system_scheduleproductmigration <SYSTEM> <BASE_CHANNEL_LABEL> <MIGRATION_TARGET> [options] \n"
 "    For MIGRATION_TARGET parameter see system_listmigrationtargets. \n"
@@ -7771,31 +7759,31 @@ msgstr ""
 "        -r ໃຊ້ແຟລັກນີ້ຖ້າຕ້ອງການລົບຜະລິດຕະພັນທີ່ບໍ່ມີເວີຊັນໃໝ່ມາແທນ \n"
 "        -c CHILD_CHANNELS (ປ້າຍຊື່ຊ່ອງທາງຍ່ອຍ ແຍກດ້ວຍຈຸດ ໂດຍບໍ່ມີຍະຫວ່າງ)"
 
-#: ../src/spacecmd/system.py:4851
+#: ../src/spacecmd/system.py:4847
 msgid "Cannot find system "
 msgstr "ບໍ່ພົບລະບົບ "
 
-#: ../src/spacecmd/system.py:4851
+#: ../src/spacecmd/system.py:4847
 msgid ". Skipping it."
 msgstr ". ກຳລັງຂ້າມ."
 
-#: ../src/spacecmd/system.py:4855
+#: ../src/spacecmd/system.py:4851
 msgid "Scheduling Product migration for system "
 msgstr "ກຳລັງກຳນົດຕາຕະລາງການຍ້າຍຜະລິດຕະພັນສຳລັບລະບົບ "
 
-#: ../src/spacecmd/system.py:4856
+#: ../src/spacecmd/system.py:4852
 msgid "Migration target "
 msgstr "ປາຍທາງການຍ້າຍ "
 
-#: ../src/spacecmd/system.py:4869
+#: ../src/spacecmd/system.py:4865
 msgid "Scheduled action ID: "
 msgstr "ID ຂອງການດຳເນີນການທີ່ກຳນົດຕາຕະລາງ: "
 
-#: ../src/spacecmd/system.py:4880
+#: ../src/spacecmd/system.py:4876
 msgid "system_bootstrap: Bootstrap a system for management via either Salt or Salt SSH."
 msgstr "system_bootstrap: ບູດສະແຕຣັບ (Bootstrap) ລະບົບເພື່ອຈັດການຜ່ານ Salt ຫຼື Salt SSH."
 
-#: ../src/spacecmd/system.py:4883
+#: ../src/spacecmd/system.py:4879
 msgid ""
 "usage: bootstrap [options]\n"
 "\n"
@@ -7827,85 +7815,82 @@ msgstr ""
 "        --saltssh : ຈັດການດ້ວຍ Salt SSH\n"
 "        "
 
-#: ../src/spacecmd/system.py:4917
+#: ../src/spacecmd/system.py:4913
 msgid "Hostname:"
 msgstr "ຊື່ໂຮສຕ໌ (Hostname):"
 
-#: ../src/spacecmd/system.py:4918
+#: ../src/spacecmd/system.py:4914
 msgid "Port [22]:"
 msgstr "ພອດ [22]:"
 
-#: ../src/spacecmd/system.py:4921
+#: ../src/spacecmd/system.py:4917
 msgid "SSH User [root]:"
 msgstr "ຜູ້ໃຊ້ SSH [root]:"
 
-#: ../src/spacecmd/system.py:4924
+#: ../src/spacecmd/system.py:4920
 msgid "SSH Password:"
 msgstr "ລະຫັດຜ່ານ SSH:"
 
-#: ../src/spacecmd/system.py:4926
+#: ../src/spacecmd/system.py:4922
 msgid "SSH Private Key File:"
 msgstr "ໄຟລ໌ SSH Private Key:"
 
-#: ../src/spacecmd/system.py:4927
+#: ../src/spacecmd/system.py:4923
 msgid "SSH Private Key Password:"
 msgstr "ລະຫັດຜ່ານ SSH Private Key:"
 
-#: ../src/spacecmd/system.py:4930
+#: ../src/spacecmd/system.py:4926
 msgid "Activation Key:"
 msgstr "ຄີເປີດການໃຊ້ງານ (Activation Key):"
 
-#: ../src/spacecmd/system.py:4933
+#: ../src/spacecmd/system.py:4929
 msgid "Reactivation Key:"
 msgstr "ຄີເປີດການໃຊ້ງານຄືນໃໝ່ (Reactivation Key):"
 
-#: ../src/spacecmd/system.py:4934
+#: ../src/spacecmd/system.py:4930
 msgid "Proxy System ID:"
 msgstr "Proxy System ID:"
 
-#: ../src/spacecmd/system.py:4936
+#: ../src/spacecmd/system.py:4932
 msgid "Manage with Salt SSH"
 msgstr "ຈັດການດ້ວຍ Salt SSH"
 
-#: ../src/spacecmd/system.py:4942
+#: ../src/spacecmd/system.py:4938
 msgid "Provided port must be numeric"
 msgstr "ພອດທີ່ລະບຸຕ້ອງເປັນຕົວເລກ"
 
-#: ../src/spacecmd/system.py:4947
+#: ../src/spacecmd/system.py:4943
 msgid "Hostname must be provided"
 msgstr "ຕ້ອງລະບຸຊື່ໂຮສຕ໌ (Hostname)"
 
-#: ../src/spacecmd/system.py:4950
+#: ../src/spacecmd/system.py:4946
 msgid "Either a SSH Password or a private key must be provided"
 msgstr "ຕ້ອງລະບຸລະຫັດຜ່ານ SSH ຫຼື Private Key ຢ່າງໃດຢ່າງໜຶ່ງ"
 
-#: ../src/spacecmd/system.py:4959
+#: ../src/spacecmd/system.py:4955
 msgid "Server is not supporting reactivation keys at bootstrap time"
 msgstr "ເຊີເວີບໍ່ຮອງຮັບຄີເປີດການໃຊ້ງານຄືນໃໝ່ໃນເວລາບູດສະແຕຣັບ"
 
 #. pylint: disable-next=consider-using-f-string
-#: ../src/spacecmd/system.py:4968
-#, python-brace-format
+#: ../src/spacecmd/system.py:4964
 msgid "Bootstrapping '{}'. This may take a while."
 msgstr "ກຳລັງບູດສະແຕຣັບ '{}'. ອາດຈະໃຊ້ເວລາບຶດໜຶ່ງ."
 
-#: ../src/spacecmd/system.py:4997
+#: ../src/spacecmd/system.py:4993
 msgid "Initial phase successfully finished. Check event history for actions still running"
 msgstr "ຂັ້ນຕອນເລີ່ມຕົ້ນສຳເລັດແລ້ວ. ກວດສອບປະຫວັດເຫດການສຳລັບການດຳເນີນການທີ່ຍັງເຮັດວຽກຢູ່"
 
-#: ../src/spacecmd/system.py:5009
+#: ../src/spacecmd/system.py:5005
 msgid "system_needrebootafterupdate: Shows whether a reboot would be needed if available patches were applied"
 msgstr "system_needrebootafterupdate: ສະແດງໃຫ້ເຫັນວ່າຈຳເປັນຕ້ອງຣີບູດຫຼືບໍ່ ຫຼັງຈາກນຳໃຊ້ແພັດທີ່ມີຢູ່"
 
 #. pylint: disable-next=consider-using-f-string
-#: ../src/spacecmd/system.py:5058
-#, python-brace-format
+#: ../src/spacecmd/system.py:5054
 msgid "System '{}' needs to be rebooted after update"
 msgstr "ລະບົບ '{}' ຈຳເປັນຕ້ອງຣີບູດຫຼັງຈາກການອັບເດດ"
 
 #. pylint: disable-next=consider-using-f-string
-#: ../src/spacecmd/system.py:5067
-#, python-brace-format
+#: ../src/spacecmd/system.py:5063
 msgid "No reboot needed for system '{}' after applying available updates"
 msgstr "ບໍ່ຈຳເປັນຕ້ອງຣີບູດລະບົບ '{}' ຫຼັງຈາກນຳໃຊ້ການອັບເດດທີ່ມີຢູ່"
 
@@ -8257,7 +8242,6 @@ msgid "Skipping usage of common strings: number of substrings differ"
 msgstr "ຂ້າມການໃຊ້ຂໍ້ຄວາມທົ່ວໄປ: ຈຳນວນຂໍ້ຄວາມຍ່ອຍແຕກຕ່າງກັນ"
 
 #: ../src/spacecmd/utils.py:992
-#, python-brace-format
 msgid "Parameter {} not a string type, but {}."
 msgstr "ພາຣາມິເຕີ {} ບໍ່ແມ່ນປະເພດ String, ແຕ່ແມ່ນ {}."
 

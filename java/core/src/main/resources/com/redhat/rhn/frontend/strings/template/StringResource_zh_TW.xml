@@ -32,6 +32,22 @@ Important: Please change your password upon logging in.
 
 Thank you for using @@PRODUCT_NAME@@.
 {6}</source>
+        <target state="translated">您好，
+
+{0} {1} 已為您建立了一個 @@PRODUCT_NAME@@ 帳戶。您的
+@@PRODUCT_NAME@@ 帳戶，搭配有效的 @@VENDOR_NAME@@ 訂閱服務，
+可讓您存取並管理 @@PRODUCT_NAME@@ 上的系統。
+
+  @@PRODUCT_NAME@@ 登入帳號：{2}
+       密碼：{3}
+         電子郵件：{4}
+
+  {5}
+
+重要提示：請於登入後立即變更密碼。
+
+感謝您使用 @@PRODUCT_NAME@@。
+{6}</target>
         <context-group name="ctx">
           <context context-type="sourcefile">/rhn/users/CreateUser.do</context>
           <context context-type="paramnotes">
@@ -63,6 +79,22 @@ Important: Please change your password upon logging in.
 
 Thank you for using @@PRODUCT_NAME@@.
 {4}</source>
+        <target state="translated">您好，
+
+我們已為您建立 @@PRODUCT_NAME@@ 的登入帳號。您的
+@@PRODUCT_NAME@@ 登入帳號，搭配有效的 @@VENDOR_NAME@@ 訂閱服務，
+可讓您存取並管理 @@PRODUCT_NAME@@ 上的系統。
+
+  @@PRODUCT_NAME@@ 登入帳號：{0}
+       密碼：{1}
+         電子郵件：{2}
+
+  {3}
+
+重要提示：請於登入後立即變更密碼。
+
+感謝您使用 @@PRODUCT_NAME@@。
+{4}</target>
         <context-group name="ctx">
           <context context-type="sourcefile">/rhn/users/CreateUser.do</context>
           <context context-type="paramnotes">
@@ -174,7 +206,7 @@ Thank you for using @@PRODUCT_NAME@@.
 {2}</target>
       </trans-unit>
       <trans-unit id="email.errata.notification.body.summary" xml:space="preserve">
-          <source>
+        <source>
 @@PRODUCT_NAME@@ has determined that the following advisory is applicable to
 one or more of the systems you have registered:
 
@@ -190,8 +222,8 @@ Summary:
 {7}
 ------------------------------------------------------------------------------
     </source>
-          <context-group name="ctx">
-            <context context-type="paramnotes">
+        <context-group name="ctx">
+          <context context-type="paramnotes">
         {0} - Errata Details URL
         {1} - errata advisory type
         {2} - errata advisory
@@ -201,8 +233,8 @@ Summary:
         {6} - errata notes
         {7} - errata refs
       </context>
-          </context-group>
-          <target>
+        </context-group>
+        <target>
 @@PRODUCT_NAME@@ ?????????????
 ?????????????
 
@@ -221,9 +253,9 @@ Summary:
         <context-group name="ctx">
           <context context-type="sourcefile">Taskomatic task: ErrataMailer.java</context>
         </context-group>
-        </trans-unit>
-        <trans-unit id="email.errata.notification.body.affectedheader" xml:space="preserve">
-          <source>
+      </trans-unit>
+      <trans-unit id="email.errata.notification.body.affectedheader" xml:space="preserve">
+        <source>
 ---------------------
 Affected Systems List
 ---------------------
@@ -231,52 +263,51 @@ This Patch Advisory may apply to the systems listed below. If you know that
 this patch does not apply to a system listed, it might be possible that the
 package profile for that server is out of date.
     </source>
-          <target state="needs-adaptation">
+        <target state="translated">
 ---------------------
-????????
----------------------¶
-??????????????????????????????????????
-??????????????????????????????????? root ?
-??? ?up2date -p??RHEL 4 ?????rhn-profile-sync??RHEL 5 ??????
-??????
+受影響系統清單
+---------------------
+本修補程式公告可能適用於下列系統。若您確定
+此修補程式不適用於清單中的某個系統，可能是因為
+該伺服器的套件設定檔已過時。
     </target>
         <context-group name="ctx">
           <context context-type="sourcefile">Taskomatic task: ErrataMailer.java</context>
         </context-group>
-        </trans-unit>
-        <trans-unit id="email.errata.notification.body.onesystem" xml:space="preserve">
-          <source>
+      </trans-unit>
+      <trans-unit id="email.errata.notification.body.onesystem" xml:space="preserve">
+        <source>
 There is 1 affected system registered in 'Overview' (only systems for
 which you have explicitly enabled Patch Alerts are shown).
     </source>
-          <target>
+        <target>
 ?????????????????
 ??????????????????
     </target>
         <context-group name="ctx">
           <context context-type="sourcefile">Taskomatic task: ErrataMailer.java</context>
         </context-group>
-        </trans-unit>
-        <trans-unit id="email.errata.notification.body.numsystems" xml:space="preserve">
-          <source>
+      </trans-unit>
+      <trans-unit id="email.errata.notification.body.numsystems" xml:space="preserve">
+        <source>
 There are {0} affected systems registered in 'Overview' (only systems for
 which you have explicitly enabled Patch Alerts are shown).
     </source>
-          <context-group name="ctx">
-            <context context-type="paramnotes">
+        <context-group name="ctx">
+          <context context-type="paramnotes">
         {0} - system count
       </context>
-          </context-group>
-          <target>
+        </context-group>
+        <target>
 ?????? {0} ??????????
 ??????????????????
     </target>
         <context-group name="ctx">
           <context context-type="sourcefile">Taskomatic task: ErrataMailer.java</context>
         </context-group>
-        </trans-unit>
-        <trans-unit id="email.errata.notification.body.affected" xml:space="preserve">
-          <source>
+      </trans-unit>
+      <trans-unit id="email.errata.notification.body.affected" xml:space="preserve">
+        <source>
 Release    Arch       Profile Name
 ---------- ---------- ---------------------------------------------
 {0}
@@ -290,13 +321,13 @@ You may address the issues outlined in this advisory in two ways:
 
      - run the Update Agent on each affected server.
     </source>
-          <context-group name="ctx">
-            <context context-type="paramnotes">
+        <context-group name="ctx">
+          <context context-type="paramnotes">
         {0} - systems affected list
         {1} - system list URL
       </context>
-          </context-group>
-          <target>
+        </context-group>
+        <target>
   ??     ??       ?????
 ---------- ---------- ---------------------------------------------
 {0}
@@ -313,9 +344,9 @@ You may address the issues outlined in this advisory in two ways:
         <context-group name="ctx">
           <context context-type="sourcefile">Taskomatic task: ErrataMailer.java</context>
         </context-group>
-        </trans-unit>
-        <trans-unit id="email.errata.notification.body.preferences" xml:space="preserve">
-          <source>
+      </trans-unit>
+      <trans-unit id="email.errata.notification.body.preferences" xml:space="preserve">
+        <source>
 Changing Notification Preferences
 ---------------------------------
 To enable/disable your Patch Alert preferences globally please log in to @@PRODUCT_NAME@@
@@ -330,14 +361,14 @@ click the "Details" tab.
 {1}
 {2}
     </source>
-          <context-group name="ctx">
-            <context context-type="paramnotes">
+        <context-group name="ctx">
+          <context context-type="paramnotes">
         {0} - account preferences URL
         {1} - email footer
         {2} - account info
       </context>
-          </context-group>
-          <target>
+        </context-group>
+        <target>
 ?????????
 ---------------------------------
 ??? / ????????????????? @@PRODUCT_NAME@@
@@ -355,7 +386,7 @@ click the "Details" tab.
         <context-group name="ctx">
           <context context-type="sourcefile">Taskomatic task: ErrataMailer.java</context>
         </context-group>
-        </trans-unit>
+      </trans-unit>
       <trans-unit id="dailysummary.email.subject" xml:space="preserve">
         <source>@@PRODUCT_NAME@@ Daily Status Report for {0}</source>
         <context-group name="ctx">
@@ -402,7 +433,8 @@ Thank you for using @@PRODUCT_NAME@@.
              {6} = email account info from template db
           </context>
         </context-group>
-        <target state="needs-adaptation">這是您的帳號 {0} 於 {1} 的 @@PRODUCT_NAME@@ 狀態報告。
+        <target state="translated">{7}
+這是您的帳號 {0} 於 {1} 的 @@PRODUCT_NAME@@ 狀態報告。
 
 以下任何事件發生時，會發送此郵件：
 
@@ -440,6 +472,22 @@ please contact your @@PRODUCT_NAME@@ administrator for further assistance.
 
 Thank you for using @@PRODUCT_NAME@@.
         </source>
+        <target state="translated">
+[ 這是根據您的要求自動發送給 {0} 的電子郵件。 ]
+
+已收到重設登入帳號 {2} 的 @@PRODUCT_NAME@@ 密碼的請求。
+
+若要繼續進行重設程序，請前往：
+
+{1}
+
+若您不希望重設密碼，可忽略此電子郵件。
+
+若在重設過程中遇到任何其他困難，
+請聯絡您的 @@PRODUCT_NAME@@ 管理員以獲取進一步協助。
+
+感謝您使用 @@PRODUCT_NAME@@。
+        </target>
         <context-group name="ctx">
           <context context-type="sourcefile">ForgotCredentials</context>
           <context context-type="paramnotes">
@@ -508,6 +556,17 @@ administrator at {2} for further assistance.
 
 Thank you for using @@PRODUCT_NAME@@.
         </source>
+        <target state="translated">
+[ 這是寄送給 {0} 的自動發送電子郵件。]
+
+因應在 {2} 提出的重設請求，
+已重設用於登入 {1} 的 @@PRODUCT_NAME@@ 密碼
+
+若您並非此密碼重設的發起者，請立即聯絡 @@PRODUCT_NAME@@
+管理員（{2}），以獲取進一步協助。
+
+感謝您使用 @@PRODUCT_NAME@@。
+        </target>
         <context-group name="ctx">
           <context context-type="sourcefile">ResetPasswordSubmit</context>
           <context context-type="paramnotes">
@@ -517,12 +576,14 @@ Thank you for using @@PRODUCT_NAME@@.
           </context>
         </context-group>
       </trans-unit>
-    <trans-unit id="dailysummary.email.notpaygcompliant" xml:space="preserve">
-          <source>Warning: This @@PRODUCT_NAME@@ PAYG instance is not compliant and some of its functions are disabled.
+      <trans-unit id="dailysummary.email.notpaygcompliant" xml:space="preserve">
+        <source>Warning: This @@PRODUCT_NAME@@ PAYG instance is not compliant and some of its functions are disabled.
 Please contact your administrator to amend the situation before continuing using the product.
           </source>
-      <target state="new"/>
-  </trans-unit>
-      </body>
+        <target state="translated">警告：此 @@PRODUCT_NAME@@ 按用量計費 (PAYG) 實例未符合規範，其部分功能已遭停用。
+請聯絡您的系統管理員以解決此問題，方可繼續使用本產品。
+          </target>
+      </trans-unit>
+    </body>
   </file>
 </xliff>

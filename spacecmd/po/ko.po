@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 21:39+0100\n"
+"POT-Creation-Date: 2026-12-30 16:57+0100\n"
 "PO-Revision-Date: 2026-11-20 05:14+0000\n"
 "Last-Translator: Seeun Lee <selee@e4net.net>\n"
 "Language-Team: Korean <https://l10n.opensuse.org/projects/uyuni/spacecmd/ko/>\n"
@@ -301,20 +301,20 @@ msgid "Contact Method:         %s"
 msgstr "연락 방법:         %s"
 
 #: ../src/spacecmd/activationkey.py:1037 ../src/spacecmd/kickstart.py:470
-#: ../src/spacecmd/system.py:3105
+#: ../src/spacecmd/system.py:3101
 msgid "Software Channels"
 msgstr "소프트웨어 채널"
 
 #: ../src/spacecmd/activationkey.py:1046 ../src/spacecmd/configchannel.py:864
-#: ../src/spacecmd/configchannel.py:982 ../src/spacecmd/system.py:3115
+#: ../src/spacecmd/configchannel.py:982 ../src/spacecmd/system.py:3111
 msgid "Configuration Channels"
 msgstr "구성 채널"
 
-#: ../src/spacecmd/activationkey.py:1052 ../src/spacecmd/system.py:3120
+#: ../src/spacecmd/activationkey.py:1052 ../src/spacecmd/system.py:3116
 msgid "Entitlements"
 msgstr "권한 부여"
 
-#: ../src/spacecmd/activationkey.py:1057 ../src/spacecmd/system.py:3126
+#: ../src/spacecmd/activationkey.py:1057 ../src/spacecmd/system.py:3122
 msgid "System Groups"
 msgstr "시스템 그룹"
 
@@ -426,7 +426,6 @@ msgid "File %s exists, confirm overwrite file? (y/n)"
 msgstr "%s 파일이 있습니다. 파일을 덮어쓰시겠습니까? (y/n)"
 
 #: ../src/spacecmd/activationkey.py:1440
-#, python-brace-format
 msgid "Failed to save exported keys to file: {}"
 msgstr "엑스포트한 키를 파일에 저장하지 못함: {}"
 
@@ -495,7 +494,7 @@ msgstr ""
 "                   구성 채널 이름에서 foo를 bar로 대체 "
 
 #: ../src/spacecmd/activationkey.py:1599 ../src/spacecmd/kickstart.py:507
-#: ../src/spacecmd/system.py:3100
+#: ../src/spacecmd/system.py:3096
 msgid "Activation Keys"
 msgstr "활성화 키"
 
@@ -602,7 +601,7 @@ msgstr "사용법: activationkey_setdescription KEY DESCRIPTION"
 msgid "activationkey_setcontactmethod: Set the contact method to use for systems registered with this key."
 msgstr "activationkey_setcontactmethod: 이 키로 등록된 시스템에서 사용할 연락 방법을 설정합니다."
 
-#: ../src/spacecmd/activationkey.py:1971 ../src/spacecmd/system.py:4565
+#: ../src/spacecmd/activationkey.py:1971 ../src/spacecmd/system.py:4561
 msgid "Available contact methods: "
 msgstr "사용할 수 있는 연락 방법: "
 
@@ -614,7 +613,7 @@ msgstr "사용법: activationkey_setcontactmethod KEY CONTACT_METHOD"
 msgid "api: call server API with arguments directly"
 msgstr "api: 인수를 사용하여 서버 API를 직접 호출"
 
-#: ../src/spacecmd/api.py:50
+#: ../src/spacecmd/api.py:48
 #, python-format
 msgid ""
 "usage: api [options] API_STRING)\n"
@@ -645,19 +644,19 @@ msgstr ""
 "  api -A \"rhel-i386-server-5,2011-04-01,2011-05-01\" -F \"%(name)s\" \\\n"
 "      channel.software.listAllPackages\n"
 
-#: ../src/spacecmd/api.py:89
+#: ../src/spacecmd/api.py:91
+#, python-format
+msgid "No such API: %s"
+msgstr "해당 API 없음: %s"
+
+#: ../src/spacecmd/api.py:118
 #, python-format
 msgid "Could not open to write: %s"
 msgstr "쓰기 위해 열 수 없음: %s"
 
-#: ../src/spacecmd/api.py:90
+#: ../src/spacecmd/api.py:119
 msgid "Fallback output to stdout"
 msgstr "stdout으로 출력 대체"
-
-#: ../src/spacecmd/api.py:99
-#, python-format
-msgid "No such API: %s"
-msgstr "해당 API 없음: %s"
 
 #: ../src/spacecmd/configchannel.py:54
 msgid "configchannel_list: List all configuration channels"
@@ -681,8 +680,8 @@ msgstr "사용법: configchannel_listsystems CHANNEL"
 
 #: ../src/spacecmd/configchannel.py:86 ../src/spacecmd/configchannel.py:123
 #: ../src/spacecmd/group.py:603 ../src/spacecmd/group.py:662
-#: ../src/spacecmd/group.py:700 ../src/spacecmd/system.py:3388
-#: ../src/spacecmd/system.py:3494
+#: ../src/spacecmd/group.py:700 ../src/spacecmd/system.py:3384
+#: ../src/spacecmd/system.py:3490
 msgid "This version of the API doesn't support this method"
 msgstr "이 API 버전은 이 메서드를 지원하지 않음"
 
@@ -934,7 +933,7 @@ msgstr "레이블:"
 #: ../src/spacecmd/configchannel.py:517 ../src/spacecmd/cryptokey.py:118
 #: ../src/spacecmd/custominfo.py:63 ../src/spacecmd/custominfo.py:217
 #: ../src/spacecmd/group.py:195 ../src/spacecmd/softwarechannel.py:877
-#: ../src/spacecmd/system.py:3869
+#: ../src/spacecmd/system.py:3865
 msgid "Description:"
 msgstr "설명:"
 
@@ -1266,7 +1265,6 @@ msgid "Exporting cc %s to %s"
 msgstr "cc %s을(를) %s(으)로 엑스포트하는 중"
 
 #: ../src/spacecmd/configchannel.py:1352
-#, python-brace-format
 msgid "File '{}' exists, confirm overwrite file? (y/n)"
 msgstr "'{}' 파일이 있습니다. 덮어쓰시겠습니까? (y/n)"
 
@@ -1588,7 +1586,6 @@ msgid "usage: custominfo_details KEY ..."
 msgstr "사용법: custominfo_details KEY ..."
 
 #: ../src/spacecmd/custominfo.py:167
-#, python-brace-format
 msgid "No keys matched argument '{}'."
 msgstr "'{}' 인수와 일치하는 키가 없습니다."
 
@@ -1683,7 +1680,7 @@ msgstr "유효하지 않은 설치 유형"
 msgid "A path is required"
 msgstr "경로는 필수입니다."
 
-#: ../src/spacecmd/distribution.py:139 ../src/spacecmd/system.py:2758
+#: ../src/spacecmd/distribution.py:139 ../src/spacecmd/system.py:2754
 msgid "A base channel is required"
 msgstr "기본 채널은 필수입니다."
 
@@ -1810,8 +1807,8 @@ msgstr ""
 #: ../src/spacecmd/errata.py:128 ../src/spacecmd/system.py:446
 #: ../src/spacecmd/system.py:763 ../src/spacecmd/system.py:928
 #: ../src/spacecmd/system.py:1071 ../src/spacecmd/system.py:1881
-#: ../src/spacecmd/system.py:4031 ../src/spacecmd/system.py:4394
-#: ../src/spacecmd/system.py:4461 ../src/spacecmd/system.py:4648
+#: ../src/spacecmd/system.py:4027 ../src/spacecmd/system.py:4390
+#: ../src/spacecmd/system.py:4457 ../src/spacecmd/system.py:4644
 msgid "Start Time [now]:"
 msgstr "시작 시간 [지금]:"
 
@@ -1827,8 +1824,8 @@ msgstr "오류             시스템"
 #: ../src/spacecmd/errata.py:190 ../src/spacecmd/system.py:260
 #: ../src/spacecmd/system.py:496 ../src/spacecmd/system.py:865
 #: ../src/spacecmd/system.py:995 ../src/spacecmd/system.py:1154
-#: ../src/spacecmd/system.py:1900 ../src/spacecmd/system.py:4044
-#: ../src/spacecmd/system.py:4667
+#: ../src/spacecmd/system.py:1900 ../src/spacecmd/system.py:4040
+#: ../src/spacecmd/system.py:4663
 #, python-format
 msgid "Start Time: %s"
 msgstr "시작 시간: %s"
@@ -2084,7 +2081,7 @@ msgstr "사용법: group_removesystems GROUP <SYSTEMS>"
 #: ../src/spacecmd/group.py:157 ../src/spacecmd/system.py:137
 #: ../src/spacecmd/system.py:262 ../src/spacecmd/system.py:504
 #: ../src/spacecmd/system.py:1579 ../src/spacecmd/system.py:1902
-#: ../src/spacecmd/system.py:4669
+#: ../src/spacecmd/system.py:4665
 msgid "Systems"
 msgstr "시스템"
 
@@ -2094,8 +2091,8 @@ msgstr "이 시스템 제거 [y/N]:"
 
 #: ../src/spacecmd/group.py:169 ../src/spacecmd/schedule.py:414
 #: ../src/spacecmd/ssm.py:92 ../src/spacecmd/ssm.py:144
-#: ../src/spacecmd/ssm.py:198 ../src/spacecmd/system.py:4718
-#: ../src/spacecmd/system.py:4831
+#: ../src/spacecmd/ssm.py:198 ../src/spacecmd/system.py:4714
+#: ../src/spacecmd/system.py:4827
 msgid "No systems found"
 msgstr "시스템을 찾을 수 없음"
 
@@ -3668,7 +3665,6 @@ msgstr "이름이 %s인 조직을 찾지 못함"
 #: ../src/spacecmd/org.py:229 ../src/spacecmd/org.py:264
 #: ../src/spacecmd/org.py:300 ../src/spacecmd/org.py:338
 #: ../src/spacecmd/org.py:460 ../src/spacecmd/org.py:497
-#, python-brace-format
 msgid "Organisation '{}' was not found"
 msgstr "'{}' 조직을 찾지 못함"
 
@@ -3698,7 +3694,6 @@ msgid "No trust organisation found for the name %s"
 msgstr "이름이 %s인 트러스트 조직을 찾지 못함"
 
 #: ../src/spacecmd/org.py:304 ../src/spacecmd/org.py:342
-#, python-brace-format
 msgid "Organisation '{}' to trust for, was not found"
 msgstr "트러스트 대상인 '{}' 조직을 찾지 못함"
 
@@ -3732,7 +3727,6 @@ msgid "No trusted organisation found for the name %s"
 msgstr "이름이 %s인 트러스트된 조직을 찾지 못함"
 
 #: ../src/spacecmd/org.py:388
-#, python-brace-format
 msgid "Trusted organisation '{}' was not found"
 msgstr "트러스트된 조직 '{}'을(를) 찾지 못함"
 
@@ -4059,6 +4053,7 @@ msgid "proxy_container_config: create a proxy system and return its configuratio
 msgstr "proxy_container_config: 프록시 시스템을 생성하고 구성 파일을 반환합니다."
 
 #: ../src/spacecmd/proxy.py:46
+#, python-format
 msgid ""
 "usage: proxy_container_config [options] PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL ROOT_CA CRT KEY\n"
 "\n"
@@ -4105,6 +4100,7 @@ msgid "proxy_container_config_nossl: create a proxy system and return its config
 msgstr "proxy_container_config_nossl: 프록시 시스템을 생성하고 SSL 인증서를 제외한 구성 파일을 반환합니다."
 
 #: ../src/spacecmd/proxy.py:119
+#, python-format
 msgid ""
 "usage: proxy_container_config_nossl [options] PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL\n"
 "\n"
@@ -4141,6 +4137,7 @@ msgid "proxy_container_config_generate_cert: create a proxy system and return it
 msgstr "proxy_container_config_generate_cert: 프록시 시스템을 생성하고 구성 파일을 반환합니다."
 
 #: ../src/spacecmd/proxy.py:174
+#, python-format
 msgid ""
 "usage: proxy_container_config_generate_cert PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL\n"
 "\n"
@@ -4243,7 +4240,6 @@ msgid "Repository SSL Client Key:         %s"
 msgstr "저장소 SSL 클라이언트 키:         %s"
 
 #: ../src/spacecmd/repo.py:116
-#, python-brace-format
 msgid "No repositories found for '{}' query"
 msgstr "'{}' 쿼리에 대한 저장소를 찾지 못함"
 
@@ -4464,7 +4460,6 @@ msgid "%s  # Systems"
 msgstr "%s  # 시스템"
 
 #: ../src/spacecmd/report.py:197
-#, python-brace-format
 msgid "No errata found for '{}'"
 msgstr "'{}'에 대한 오류를 찾지 못함"
 
@@ -4486,20 +4481,20 @@ msgstr "사용법: report_ipaddresses [<SYSTEMS>]"
 #: ../src/spacecmd/system.py:1704 ../src/spacecmd/system.py:1769
 #: ../src/spacecmd/system.py:1817 ../src/spacecmd/system.py:1896
 #: ../src/spacecmd/system.py:2044 ../src/spacecmd/system.py:2088
-#: ../src/spacecmd/system.py:2226 ../src/spacecmd/system.py:2297
-#: ../src/spacecmd/system.py:2384 ../src/spacecmd/system.py:2438
-#: ../src/spacecmd/system.py:2499 ../src/spacecmd/system.py:2560
-#: ../src/spacecmd/system.py:2621 ../src/spacecmd/system.py:2685
-#: ../src/spacecmd/system.py:2768 ../src/spacecmd/system.py:2852
-#: ../src/spacecmd/system.py:2907 ../src/spacecmd/system.py:3016
-#: ../src/spacecmd/system.py:3168 ../src/spacecmd/system.py:3239
-#: ../src/spacecmd/system.py:3339 ../src/spacecmd/system.py:3409
-#: ../src/spacecmd/system.py:3514 ../src/spacecmd/system.py:3624
-#: ../src/spacecmd/system.py:3689 ../src/spacecmd/system.py:3745
-#: ../src/spacecmd/system.py:3931 ../src/spacecmd/system.py:4250
-#: ../src/spacecmd/system.py:4409 ../src/spacecmd/system.py:4476
-#: ../src/spacecmd/system.py:4530 ../src/spacecmd/system.py:4600
-#: ../src/spacecmd/system.py:4663 ../src/spacecmd/system.py:5037
+#: ../src/spacecmd/system.py:2226 ../src/spacecmd/system.py:2293
+#: ../src/spacecmd/system.py:2380 ../src/spacecmd/system.py:2434
+#: ../src/spacecmd/system.py:2495 ../src/spacecmd/system.py:2556
+#: ../src/spacecmd/system.py:2617 ../src/spacecmd/system.py:2681
+#: ../src/spacecmd/system.py:2764 ../src/spacecmd/system.py:2848
+#: ../src/spacecmd/system.py:2903 ../src/spacecmd/system.py:3012
+#: ../src/spacecmd/system.py:3164 ../src/spacecmd/system.py:3235
+#: ../src/spacecmd/system.py:3335 ../src/spacecmd/system.py:3405
+#: ../src/spacecmd/system.py:3510 ../src/spacecmd/system.py:3620
+#: ../src/spacecmd/system.py:3685 ../src/spacecmd/system.py:3741
+#: ../src/spacecmd/system.py:3927 ../src/spacecmd/system.py:4246
+#: ../src/spacecmd/system.py:4405 ../src/spacecmd/system.py:4472
+#: ../src/spacecmd/system.py:4526 ../src/spacecmd/system.py:4596
+#: ../src/spacecmd/system.py:4659 ../src/spacecmd/system.py:5033
 msgid "No systems selected"
 msgstr "시스템을 선택하지 않음"
 
@@ -4544,11 +4539,11 @@ msgstr "사용법: scap_listxccdfscans <SYSTEMS>"
 #: ../src/spacecmd/scap.py:86 ../src/spacecmd/system.py:642
 #: ../src/spacecmd/system.py:1314 ../src/spacecmd/system.py:1368
 #: ../src/spacecmd/system.py:1475 ../src/spacecmd/system.py:2237
-#: ../src/spacecmd/system.py:2571 ../src/spacecmd/system.py:2632
-#: ../src/spacecmd/system.py:2865 ../src/spacecmd/system.py:2920
-#: ../src/spacecmd/system.py:3181 ../src/spacecmd/system.py:3354
-#: ../src/spacecmd/system.py:3447 ../src/spacecmd/system.py:3539
-#: ../src/spacecmd/system.py:3637
+#: ../src/spacecmd/system.py:2567 ../src/spacecmd/system.py:2628
+#: ../src/spacecmd/system.py:2861 ../src/spacecmd/system.py:2916
+#: ../src/spacecmd/system.py:3177 ../src/spacecmd/system.py:3350
+#: ../src/spacecmd/system.py:3443 ../src/spacecmd/system.py:3535
+#: ../src/spacecmd/system.py:3633
 #, python-format
 msgid "System: %s"
 msgstr "시스템: %s"
@@ -4752,7 +4747,7 @@ msgid "Date:      %s"
 msgstr "날짜:      %s"
 
 #: ../src/spacecmd/schedule.py:309 ../src/spacecmd/schedule.py:408
-#: ../src/spacecmd/system.py:3361
+#: ../src/spacecmd/system.py:3357
 #, python-format
 msgid "Completed: %s"
 msgstr "완료: %s"
@@ -4889,7 +4884,6 @@ msgid "If no date is provided it will delete all archived actions"
 msgstr "날짜가 제공되지 않으면 보관된 모든 작업이 삭제됩니다."
 
 #: ../src/spacecmd/schedule.py:537
-#, python-brace-format
 msgid "Do you want to delete ({}) archived actions? [y/N]"
 msgstr "보관된 작업({})을 삭제하시겠습니까? [예/아니요]"
 
@@ -4910,7 +4904,6 @@ msgid "If no date is provided it will archive all completed actions"
 msgstr "날짜가 제공되지 않으면 완료된 모든 작업을 보관합니다."
 
 #: ../src/spacecmd/schedule.py:619
-#, python-brace-format
 msgid "Do you want to archive ({}) completed actions? [y/N]"
 msgstr "완료된 작업({})을 보관하시겠습니까? [예/아니요]"
 
@@ -5356,7 +5349,7 @@ msgstr "                            생성할 수 있는 채널 아키텍처"
 msgid "usage: softwarechannel_listarches"
 msgstr "사용법: softwarechannel_listarches"
 
-#: ../src/spacecmd/softwarechannel.py:736 ../src/spacecmd/system.py:4221
+#: ../src/spacecmd/softwarechannel.py:736 ../src/spacecmd/system.py:4217
 msgid "options:"
 msgstr "옵션:"
 
@@ -6190,12 +6183,10 @@ msgid "merging errata from softwarechannel "
 msgstr "소프트웨어 채널의 오류 병합 "
 
 #: ../src/spacecmd/softwarechannel.py:2900
-#, python-brace-format
 msgid "{} contains no errata which is not already present in {}"
 msgstr "{}에는 {}에 없는 오류가 포함되지 않음"
 
 #: ../src/spacecmd/softwarechannel.py:2908
-#, python-brace-format
 msgid "errata to add to channel {}: "
 msgstr "{} 채널에 추가할 오류: "
 
@@ -6209,7 +6200,6 @@ msgid " errata to  "
 msgstr " 오류 대상  "
 
 #: ../src/spacecmd/softwarechannel.py:2924
-#, python-brace-format
 msgid "Perform these changes to channel {} [y/N]:"
 msgstr "{} 채널에 이 변경 수행 [y/N]:"
 
@@ -6457,7 +6447,7 @@ msgstr "저기에만"
 msgid "Newer there"
 msgstr "저기에 최신"
 
-#: ../src/spacecmd/system.py:83 ../src/spacecmd/system.py:4141
+#: ../src/spacecmd/system.py:83 ../src/spacecmd/system.py:4137
 msgid "Package"
 msgstr "패키지"
 
@@ -6469,7 +6459,7 @@ msgstr "이 시스템"
 msgid "Other System"
 msgstr "기타 시스템"
 
-#: ../src/spacecmd/system.py:86 ../src/spacecmd/system.py:4144
+#: ../src/spacecmd/system.py:86 ../src/spacecmd/system.py:4140
 msgid "Difference"
 msgstr "차이"
 
@@ -6629,7 +6619,7 @@ msgstr "스크립트 컨텐트"
 
 #: ../src/spacecmd/system.py:566 ../src/spacecmd/system.py:880
 #: ../src/spacecmd/system.py:1015 ../src/spacecmd/system.py:1171
-#: ../src/spacecmd/system.py:1181 ../src/spacecmd/system.py:4871
+#: ../src/spacecmd/system.py:1181 ../src/spacecmd/system.py:4867
 #, python-format
 msgid "Failed to schedule %s"
 msgstr "%s을(를) 예약하지 못함"
@@ -7179,31 +7169,31 @@ msgstr "system_addcustomvalue: 시스템에 대한 사용자 정의 값 설정"
 msgid "usage: system_addcustomvalue KEY VALUE <SYSTEMS>"
 msgstr "사용법: system_addcustomvalue KEY VALUE <SYSTEMS>"
 
-#: ../src/spacecmd/system.py:2314
+#: ../src/spacecmd/system.py:2310
 msgid "system_updatecustomvalue: Update a custom value for a system"
 msgstr "system_updatecustomvalue: 시스템에 대한 사용자 정의 값 업데이트"
 
-#: ../src/spacecmd/system.py:2315
+#: ../src/spacecmd/system.py:2311
 msgid "usage: system_updatecustomvalue KEY VALUE <SYSTEMS>"
 msgstr "사용법: system_updatecustomvalue KEY VALUE <SYSTEMS>"
 
-#: ../src/spacecmd/system.py:2350
+#: ../src/spacecmd/system.py:2346
 msgid "system_removecustomvalues: Remove a custom value for a system"
 msgstr "system_removecustomvalues: 시스템에 대한 사용자 정의 값 제거"
 
-#: ../src/spacecmd/system.py:2351
+#: ../src/spacecmd/system.py:2347
 msgid "usage: system_removecustomvalues <SYSTEMS> <KEY ...>"
 msgstr "사용법: system_removecustomvalues <SYSTEMS> <KEY ...>"
 
-#: ../src/spacecmd/system.py:2389
+#: ../src/spacecmd/system.py:2385
 msgid "Delete these values [y/N]:"
 msgstr "이 값 삭제 [y/N]:"
 
-#: ../src/spacecmd/system.py:2406
+#: ../src/spacecmd/system.py:2402
 msgid "system_addnote: Set a note for a system"
 msgstr "system_addnote: 시스템에 대한 메모 설정"
 
-#: ../src/spacecmd/system.py:2407
+#: ../src/spacecmd/system.py:2403
 msgid ""
 "usage: system_addnote <SYSTEM> [options]\n"
 "\n"
@@ -7217,83 +7207,83 @@ msgstr ""
 "  -s 제목\n"
 "  -b 본문"
 
-#: ../src/spacecmd/system.py:2442
+#: ../src/spacecmd/system.py:2438
 msgid "Subject of the Note:"
 msgstr "메모의 제목:"
 
-#: ../src/spacecmd/system.py:2444
+#: ../src/spacecmd/system.py:2440
 msgid "Note Body (ctrl-D to finish):"
 msgstr "메모 본문(종료하려면 ctrl-D):"
 
-#: ../src/spacecmd/system.py:2448
+#: ../src/spacecmd/system.py:2444
 msgid "A subject is required"
 msgstr "제목은 필수입니다."
 
-#: ../src/spacecmd/system.py:2452
+#: ../src/spacecmd/system.py:2448
 msgid "A body is required"
 msgstr "본문은 필수입니다."
 
-#: ../src/spacecmd/system.py:2471
+#: ../src/spacecmd/system.py:2467
 msgid "system_deletenotes: Delete notes from a system"
 msgstr "system_deletenotes: 시스템에서 메모 삭제"
 
-#: ../src/spacecmd/system.py:2472
+#: ../src/spacecmd/system.py:2468
 msgid "usage: system_deletenotes <SYSTEM> <ID|*>"
 msgstr "사용법: system_deletenotes <SYSTEM> <ID|*>"
 
-#: ../src/spacecmd/system.py:2505
+#: ../src/spacecmd/system.py:2501
 msgid "No notes to delete"
 msgstr "삭제할 메모 없음"
 
-#: ../src/spacecmd/system.py:2520
+#: ../src/spacecmd/system.py:2516
 #, python-format
 msgid "%s is not a valid note ID"
 msgstr "%s은(는) 유효한 메모 ID가 아닙니다."
 
-#: ../src/spacecmd/system.py:2533
+#: ../src/spacecmd/system.py:2529
 msgid "system_listnotes: List the available notes for a system"
 msgstr "system_listnotes: 시스템에서 사용할 수 있는 메모 나열"
 
-#: ../src/spacecmd/system.py:2534
+#: ../src/spacecmd/system.py:2530
 msgid "usage: system_listnotes <SYSTEM>"
 msgstr "사용법: system_listnotes <SYSTEM>"
 
-#: ../src/spacecmd/system.py:2595
+#: ../src/spacecmd/system.py:2591
 msgid "system_listfqdns: List the associated FQDNs for a system"
 msgstr "system_listfqdns: 시스템에 연결된 FQDN 나열"
 
-#: ../src/spacecmd/system.py:2596
+#: ../src/spacecmd/system.py:2592
 msgid "usage: system_listfqdns <SYSTEM>"
 msgstr "사용법: system_listfqdns <SYSTEM>"
 
-#: ../src/spacecmd/system.py:2651
+#: ../src/spacecmd/system.py:2647
 msgid "system_setbasechannel: Set a system's base software channel"
 msgstr "system_setbasechannel: 시스템의 기본 소프트웨어 채널 설정"
 
-#: ../src/spacecmd/system.py:2652
+#: ../src/spacecmd/system.py:2648
 msgid "usage: system_setbasechannel <SYSTEMS> CHANNEL"
 msgstr "사용법: system_setbasechannel <SYSTEMS> CHANNEL"
 
-#: ../src/spacecmd/system.py:2701 ../src/spacecmd/system.py:2795
+#: ../src/spacecmd/system.py:2697 ../src/spacecmd/system.py:2791
 #, python-format
 msgid "System:           %s"
 msgstr "시스템:           %s"
 
-#: ../src/spacecmd/system.py:2702 ../src/spacecmd/system.py:2796
+#: ../src/spacecmd/system.py:2698 ../src/spacecmd/system.py:2792
 #, python-format
 msgid "Old Base Channel: %s"
 msgstr "오래된 기본 채널: %s"
 
-#: ../src/spacecmd/system.py:2703 ../src/spacecmd/system.py:2800
+#: ../src/spacecmd/system.py:2699 ../src/spacecmd/system.py:2796
 #, python-format
 msgid "New Base Channel: %s"
 msgstr "새 기본 채널: %s"
 
-#: ../src/spacecmd/system.py:2724
+#: ../src/spacecmd/system.py:2720
 msgid "system_schedulechangechannels: Schedule changing a system's software channels"
 msgstr "system_schedulechangechannels: 시스템의 소프트웨어 채널 변경 예약"
 
-#: ../src/spacecmd/system.py:2727
+#: ../src/spacecmd/system.py:2723
 msgid ""
 "usage: system_setbasechannel <SYSTEMS> [options]\n"
 "\n"
@@ -7309,134 +7299,134 @@ msgstr ""
 "  -c CHILD_CHANNEL 하위 채널 레이블(여러 번 사용 가능)\n"
 "  -s START_TIME 시간은 현재로 기본값이 설정됨"
 
-#: ../src/spacecmd/system.py:2798
+#: ../src/spacecmd/system.py:2794
 #, python-format
 msgid "Old Child Channels: %s"
 msgstr "오래된 하위 채널: %s"
 
-#: ../src/spacecmd/system.py:2801
+#: ../src/spacecmd/system.py:2797
 #, python-format
 msgid "New Child channels %s"
 msgstr "새 하위 채널 %s"
 
-#: ../src/spacecmd/system.py:2814 ../src/spacecmd/system.py:4682
+#: ../src/spacecmd/system.py:2810 ../src/spacecmd/system.py:4678
 #, python-format
 msgid "Scheduled action id: %s"
 msgstr "예약된 작업 ID: %s"
 
-#: ../src/spacecmd/system.py:2823
+#: ../src/spacecmd/system.py:2819
 msgid "system_listbasechannel: List the base channel for a system"
 msgstr "system_listbasechannel: 시스템에 대한 기본 채널 나열"
 
-#: ../src/spacecmd/system.py:2824
+#: ../src/spacecmd/system.py:2820
 msgid "usage: system_listbasechannel <SYSTEMS>"
 msgstr "사용법: system_listbasechannel <SYSTEMS>"
 
-#: ../src/spacecmd/system.py:2878
+#: ../src/spacecmd/system.py:2874
 msgid "system_listchildchannels: List the child channels for a system"
 msgstr "system_listchildchannels: 시스템에 대한 하위 채널 나열"
 
-#: ../src/spacecmd/system.py:2879
+#: ../src/spacecmd/system.py:2875
 msgid "usage: system_listchildchannels <SYSTEMS>"
 msgstr "사용법: system_listchildchannels <SYSTEMS>"
 
-#: ../src/spacecmd/system.py:2935
+#: ../src/spacecmd/system.py:2931
 msgid "system_addchildchannels: Add child channels to a system"
 msgstr "system_addchildchannels: 시스템에 하위 채널 추가"
 
-#: ../src/spacecmd/system.py:2936
+#: ../src/spacecmd/system.py:2932
 msgid "usage: system_addchildchannels <SYSTEMS> <CHANNEL ...>"
 msgstr "사용법: system_addchildchannels <SYSTEMS> <CHANNEL ...>"
 
-#: ../src/spacecmd/system.py:2961
+#: ../src/spacecmd/system.py:2957
 msgid "system_removechildchannels: Remove child channels from a system"
 msgstr "system_removechildchannels: 시스템에서 하위 채널 제거"
 
-#: ../src/spacecmd/system.py:2962
+#: ../src/spacecmd/system.py:2958
 msgid "usage: system_removechildchannels <SYSTEMS> <CHANNEL ...>"
 msgstr "사용법: system_removechildchannels <SYSTEMS> <CHANNEL ...>"
 
-#: ../src/spacecmd/system.py:2987
+#: ../src/spacecmd/system.py:2983
 msgid "system_details: Show the details of a system profile"
 msgstr "system_details: 시스템 프로파일 세부 사항 표시"
 
-#: ../src/spacecmd/system.py:2988
+#: ../src/spacecmd/system.py:2984
 msgid "usage: system_details <SYSTEMS>"
 msgstr "사용법: system_details <SYSTEMS>"
 
-#: ../src/spacecmd/system.py:3041
+#: ../src/spacecmd/system.py:3037
 #, python-format
 msgid "Name:          %s"
 msgstr "이름:          %s"
 
-#: ../src/spacecmd/system.py:3042
+#: ../src/spacecmd/system.py:3038
 #, python-format
 msgid "System ID:     %i"
 msgstr "시스템 ID:     %i"
 
-#: ../src/spacecmd/system.py:3045
+#: ../src/spacecmd/system.py:3041
 #, python-format
 msgid "UUID:          %s"
 msgstr "UUID:          %s"
 
-#: ../src/spacecmd/system.py:3047
+#: ../src/spacecmd/system.py:3043
 #, python-format
 msgid "Locked:        %s"
 msgstr "잠김:        %s"
 
-#: ../src/spacecmd/system.py:3048
+#: ../src/spacecmd/system.py:3044
 #, python-format
 msgid "Registered:    %s"
 msgstr "등록됨:    %s"
 
-#: ../src/spacecmd/system.py:3049
+#: ../src/spacecmd/system.py:3045
 #, python-format
 msgid "Last Checkin:  %s"
 msgstr "마지막 체크인:  %s"
 
-#: ../src/spacecmd/system.py:3050
+#: ../src/spacecmd/system.py:3046
 #, python-format
 msgid "OSA Status:    %s"
 msgstr "OSA 상태:    %s"
 
-#: ../src/spacecmd/system.py:3051
+#: ../src/spacecmd/system.py:3047
 #, python-format
 msgid "Last Boot:     %s"
 msgstr "마지막 부팅:     %s"
 
-#: ../src/spacecmd/system.py:3053
+#: ../src/spacecmd/system.py:3049
 #, python-format
 msgid "Contact Method:%s"
 msgstr "연락 방법:%s"
 
-#: ../src/spacecmd/system.py:3094
+#: ../src/spacecmd/system.py:3090
 #, python-format
 msgid "Hostname:      %s"
 msgstr "호스트 이름:      %s"
 
-#: ../src/spacecmd/system.py:3095
+#: ../src/spacecmd/system.py:3091
 #, python-format
 msgid "IP Address:    %s"
 msgstr "IP 주소:    %s"
 
-#: ../src/spacecmd/system.py:3096
+#: ../src/spacecmd/system.py:3092
 #, python-format
 msgid "Kernel:        %s"
 msgstr "커널:        %s"
 
-#: ../src/spacecmd/system.py:3139
+#: ../src/spacecmd/system.py:3135
 msgid "system_listerrata: List available errata for a system"
 msgstr "system_listerrata: 시스템에서 사용할 수 있는 오류 나열"
 
-#: ../src/spacecmd/system.py:3140
+#: ../src/spacecmd/system.py:3136
 msgid "usage: system_listerrata <SYSTEMS>"
 msgstr "사용법: system_listerrata <SYSTEMS>"
 
-#: ../src/spacecmd/system.py:3195
+#: ../src/spacecmd/system.py:3191
 msgid "system_applyerrata: Apply errata to a system"
 msgstr "system_applyerrata: 시스템에 오류 적용"
 
-#: ../src/spacecmd/system.py:3196
+#: ../src/spacecmd/system.py:3192
 msgid ""
 "usage: system_applyerrata [options] <SYSTEMS>\n"
 "[ERRATA|search:XXX ...]\n"
@@ -7450,38 +7440,38 @@ msgstr ""
 "옵션:\n"
 "  -s START_TIME"
 
-#: ../src/spacecmd/system.py:3257
+#: ../src/spacecmd/system.py:3253
 #, python-format
 msgid "Could not find system IDs for: %s"
 msgstr "%s에 대한 시스템 ID를 찾을 수 없음"
 
-#: ../src/spacecmd/system.py:3299 ../src/spacecmd/system.py:3327
+#: ../src/spacecmd/system.py:3295 ../src/spacecmd/system.py:3323
 msgid "This method is deprecated and will be removed in a future API version. Please use system_listeventhistory instead.\n"
 msgstr "이 메서드는 더 이상 사용되지 않으며 향후 API 버전에서 제거될 예정입니다. 대신 system_listeventhistory를 사용하십시오.\n"
 
-#: ../src/spacecmd/system.py:3304
+#: ../src/spacecmd/system.py:3300
 msgid "system_listevents: List the event history for a system"
 msgstr "system_listevents: 시스템에 대한 이벤트 이력 나열"
 
-#: ../src/spacecmd/system.py:3305
+#: ../src/spacecmd/system.py:3301
 msgid "usage: system_listevents <SYSTEMS>"
 msgstr "사용법: system_listevents <SYSTEMS>"
 
-#: ../src/spacecmd/system.py:3360
+#: ../src/spacecmd/system.py:3356
 #, python-format
 msgid "Summary:   %s"
 msgstr "요약:   %s"
 
-#: ../src/spacecmd/system.py:3362
+#: ../src/spacecmd/system.py:3358
 #, python-format
 msgid "Details:   %s"
 msgstr "세부 사항:   %s"
 
-#: ../src/spacecmd/system.py:3371
+#: ../src/spacecmd/system.py:3367
 msgid "system_listeventhistory: List the event history for a system"
 msgstr "system_listeventhistory: 시스템에 대한 이벤트 이력 나열"
 
-#: ../src/spacecmd/system.py:3372
+#: ../src/spacecmd/system.py:3368
 msgid ""
 "usage: system_listeventhistory <SYSTEMS> [options]\n"
 "\n"
@@ -7497,179 +7487,179 @@ msgstr ""
 "  -o OFFSET은 첫 번째 이벤트를 건너뜁니다. -l이 지정되지 않은 경우에도 무시됩니다. [기본값: 0]\n"
 "  -l LIMIT는 결과를 지정된 이벤트 수로 제한합니다. [기본값: 제한 없음]"
 
-#: ../src/spacecmd/system.py:3425
+#: ../src/spacecmd/system.py:3421
 msgid "Invalid offset"
 msgstr "유효하지 않은 오프셋"
 
-#: ../src/spacecmd/system.py:3432
+#: ../src/spacecmd/system.py:3428
 msgid "Invalid limit"
 msgstr "유효하지 않은 제한"
 
-#: ../src/spacecmd/system.py:3464
+#: ../src/spacecmd/system.py:3460
 #, python-format
 msgid "Id:           %s"
 msgstr "Id:           %s"
 
-#: ../src/spacecmd/system.py:3465
+#: ../src/spacecmd/system.py:3461
 #, python-format
 msgid "History type: %s"
 msgstr "이력 유형: %s"
 
-#: ../src/spacecmd/system.py:3466
+#: ../src/spacecmd/system.py:3462
 #, python-format
 msgid "Status:       %s"
 msgstr "상태:       %s"
 
-#: ../src/spacecmd/system.py:3467
+#: ../src/spacecmd/system.py:3463
 #, python-format
 msgid "Summary:      %s"
 msgstr "요약:      %s"
 
-#: ../src/spacecmd/system.py:3468
+#: ../src/spacecmd/system.py:3464
 #, python-format
 msgid "Completed:    %s"
 msgstr "완료:    %s"
 
-#: ../src/spacecmd/system.py:3477
+#: ../src/spacecmd/system.py:3473
 msgid "system_eventdetails: Retrieve the details of an event for a system"
 msgstr "system_eventdetails: 시스템에 대한 이벤트 세부 사항 검색"
 
-#: ../src/spacecmd/system.py:3478
+#: ../src/spacecmd/system.py:3474
 msgid "usage: system_eventdetails <SYSTEM> <EVENT>"
 msgstr "사용법: system_eventdetails <SYSTEM> <EVENT>"
 
-#: ../src/spacecmd/system.py:3518
+#: ../src/spacecmd/system.py:3514
 msgid "No event specified"
 msgstr "이벤트가 지정되지 않음"
 
-#: ../src/spacecmd/system.py:3524
+#: ../src/spacecmd/system.py:3520
 msgid "Invalid event id"
 msgstr "유효하지 않은 이벤트 id"
 
 #. pylint: disable-next=consider-using-f-string
-#: ../src/spacecmd/system.py:3551
+#: ../src/spacecmd/system.py:3547
 #, python-format
 msgid "No event %s found in the history of system %s"
 msgstr "시스템 %s의 이력에서 %s 이벤트를 찾을 수 없습니다."
 
-#: ../src/spacecmd/system.py:3557
+#: ../src/spacecmd/system.py:3553
 #, python-format
 msgid "Id:              %s"
 msgstr "Id:              %s"
 
-#: ../src/spacecmd/system.py:3559
+#: ../src/spacecmd/system.py:3555
 #, python-format
 msgid "History type:    %s"
 msgstr "이력 유형:    %s"
 
-#: ../src/spacecmd/system.py:3560
+#: ../src/spacecmd/system.py:3556
 #, python-format
 msgid "Status:          %s"
 msgstr "상태:          %s"
 
-#: ../src/spacecmd/system.py:3561
+#: ../src/spacecmd/system.py:3557
 #, python-format
 msgid "Summary:         %s"
 msgstr "요약:         %s"
 
-#: ../src/spacecmd/system.py:3563
+#: ../src/spacecmd/system.py:3559
 #, python-format
 msgid "Created:         %s"
 msgstr "생성됨:         %s"
 
-#: ../src/spacecmd/system.py:3564
+#: ../src/spacecmd/system.py:3560
 #, python-format
 msgid "Picked up:       %s"
 msgstr "선택됨:        %s"
 
-#: ../src/spacecmd/system.py:3565
+#: ../src/spacecmd/system.py:3561
 #, python-format
 msgid "Completed:       %s"
 msgstr "완료됨:       %s"
 
-#: ../src/spacecmd/system.py:3569
+#: ../src/spacecmd/system.py:3565
 #, python-format
 msgid "Earliest action: %s"
 msgstr "가장 빠른 동작: %s"
 
-#: ../src/spacecmd/system.py:3570
+#: ../src/spacecmd/system.py:3566
 #, python-format
 msgid "Result message:  %s"
 msgstr "결과 메시지:  %s"
 
-#: ../src/spacecmd/system.py:3571
+#: ../src/spacecmd/system.py:3567
 #, python-format
 msgid "Result code:     %s"
 msgstr "결과 코드:     %s"
 
-#: ../src/spacecmd/system.py:3576
+#: ../src/spacecmd/system.py:3572
 msgid "Additional info:"
 msgstr "추가 정보:"
 
-#: ../src/spacecmd/system.py:3585
+#: ../src/spacecmd/system.py:3581
 #, python-format
 msgid "    Result:          %s"
 msgstr "    결과:          %s"
 
-#: ../src/spacecmd/system.py:3586
+#: ../src/spacecmd/system.py:3582
 #, python-format
 msgid "    Detail:          %s"
 msgstr "    세부 사항:              %s"
 
-#: ../src/spacecmd/system.py:3595
+#: ../src/spacecmd/system.py:3591
 msgid "system_listentitlements: List the entitlements for a system"
 msgstr "system_listentitlements: 시스템에 대한 권한 부여 나열"
 
-#: ../src/spacecmd/system.py:3596
+#: ../src/spacecmd/system.py:3592
 msgid "usage: system_listentitlements <SYSTEMS>"
 msgstr "사용법: system_listentitlements <SYSTEMS>"
 
-#: ../src/spacecmd/system.py:3650
+#: ../src/spacecmd/system.py:3646
 msgid "system_addentitlements: Add entitlements to a system"
 msgstr "system_addentitlements: 시스템에 권한 부여 추가"
 
-#: ../src/spacecmd/system.py:3651
+#: ../src/spacecmd/system.py:3647
 msgid "usage: system_addentitlements <SYSTEMS> ENTITLEMENT"
 msgstr "사용법: system_addentitlements <SYSTEMS> ENTITLEMENT"
 
-#: ../src/spacecmd/system.py:3706
+#: ../src/spacecmd/system.py:3702
 msgid "system_removeentitlement: Remove an entitlement from a system"
 msgstr "system_removeentitlement: 시스템에서 권한 부여 제거"
 
-#: ../src/spacecmd/system.py:3707
+#: ../src/spacecmd/system.py:3703
 msgid "usage: system_removeentitlement <SYSTEMS> ENTITLEMENT"
 msgstr "사용법: system_removeentitlement <SYSTEMS> ENTITLEMENT"
 
-#: ../src/spacecmd/system.py:3762
+#: ../src/spacecmd/system.py:3758
 msgid "system_listpackageprofiles: List all package profiles"
 msgstr "system_listpackageprofiles: 모든 패키지 프로파일 나열"
 
-#: ../src/spacecmd/system.py:3763
+#: ../src/spacecmd/system.py:3759
 msgid "usage: system_listpackageprofiles"
 msgstr "사용법: system_listpackageprofiles"
 
-#: ../src/spacecmd/system.py:3783
+#: ../src/spacecmd/system.py:3779
 msgid "system_deletepackageprofile: Delete a package profile"
 msgstr "system_deletepackageprofile: 패키지 프로파일 삭제"
 
-#: ../src/spacecmd/system.py:3784
+#: ../src/spacecmd/system.py:3780
 msgid "usage: system_deletepackageprofile PROFILE"
 msgstr "사용법: system_deletepackageprofile PROFILE"
 
-#: ../src/spacecmd/system.py:3812
+#: ../src/spacecmd/system.py:3808
 msgid "Delete this profile [y/N]:"
 msgstr "이 프로파일 삭제 [y/N]:"
 
-#: ../src/spacecmd/system.py:3823
+#: ../src/spacecmd/system.py:3819
 #, python-format
 msgid "%s is not a valid profile"
 msgstr "%s은(는) 유효한 프로파일이 아님"
 
-#: ../src/spacecmd/system.py:3835
+#: ../src/spacecmd/system.py:3831
 msgid "system_createpackageprofile: Create a package profile"
 msgstr "system_createpackageprofile: 패키지 프로파일 생성"
 
-#: ../src/spacecmd/system.py:3836
+#: ../src/spacecmd/system.py:3832
 msgid ""
 "usage: system_createpackageprofile SYSTEM [options]\n"
 "\n"
@@ -7683,44 +7673,44 @@ msgstr ""
 "  -n 이름\n"
 "  -d 설명"
 
-#: ../src/spacecmd/system.py:3868
+#: ../src/spacecmd/system.py:3864
 msgid "Profile Label:"
 msgstr "프로파일 레이블:"
 
-#: ../src/spacecmd/system.py:3872
+#: ../src/spacecmd/system.py:3868
 msgid "A profile name is required"
 msgstr "프로파일 이름은 필수입니다."
 
-#: ../src/spacecmd/system.py:3876
+#: ../src/spacecmd/system.py:3872
 msgid "A profile description is required"
 msgstr "프로파일 설명은 필수입니다."
 
-#: ../src/spacecmd/system.py:3883
+#: ../src/spacecmd/system.py:3879
 #, python-format
 msgid "Created package profile '%s'"
 msgstr "생성된 패키지 프로파일 '%s'"
 
-#: ../src/spacecmd/system.py:3892
+#: ../src/spacecmd/system.py:3888
 msgid "system_comparepackageprofile: Compare a system against a package profile"
 msgstr "system_comparepackageprofile: 시스템과 패키지 프로파일 비교"
 
-#: ../src/spacecmd/system.py:3893
+#: ../src/spacecmd/system.py:3889
 msgid "usage: system_comparepackageprofile <SYSTEMS> PROFILE"
 msgstr "사용법: system_comparepackageprofile <SYSTEMS> PROFILE"
 
-#: ../src/spacecmd/system.py:3962
+#: ../src/spacecmd/system.py:3958
 msgid "system_comparepackages: Compare the packages between two systems"
 msgstr "system_comparepackages: 두 시스템 사이의 패키지 비교"
 
-#: ../src/spacecmd/system.py:3963
+#: ../src/spacecmd/system.py:3959
 msgid "usage: system_comparepackages SOME_SYSTEM ANOTHER_SYSTEM"
 msgstr "사용법: system_comparepackages SOME_SYSTEM ANOTHER_SYSTEM"
 
-#: ../src/spacecmd/system.py:3996
+#: ../src/spacecmd/system.py:3992
 msgid "system_syncpackages: Sync packages between two systems"
 msgstr "system_syncpackages: 두 시스템 사이에서 패키지 동기화"
 
-#: ../src/spacecmd/system.py:3997
+#: ../src/spacecmd/system.py:3993
 msgid ""
 "usage: system_syncpackages SOURCE TARGET [options]\n"
 "\n"
@@ -7732,85 +7722,85 @@ msgstr ""
 "옵션:\n"
 "    -s START_TIME"
 
-#: ../src/spacecmd/system.py:4046
+#: ../src/spacecmd/system.py:4042
 msgid "Sync packages [y/N]:"
 msgstr "패키지 동기화 [y/N]:"
 
-#: ../src/spacecmd/system.py:4089
+#: ../src/spacecmd/system.py:4085
 #, python-format
 msgid "Failed to filter package list, package %s"
 msgstr "패키지 목록을 필터링하지 못함, 패키지 %s"
 
-#: ../src/spacecmd/system.py:4090
+#: ../src/spacecmd/system.py:4086
 msgid "found with no arch or arch_label"
 msgstr "arch 또는 arch_label를 찾지 못함"
 
-#: ../src/spacecmd/system.py:4142
+#: ../src/spacecmd/system.py:4138
 msgid "System Version"
 msgstr "시스템 버전"
 
-#: ../src/spacecmd/system.py:4143
+#: ../src/spacecmd/system.py:4139
 msgid "Channel Version"
 msgstr "채널 버전"
 
-#: ../src/spacecmd/system.py:4173
+#: ../src/spacecmd/system.py:4169
 msgid "Channel_newer_than_system"
 msgstr "Channel_newer_than_system"
 
-#: ../src/spacecmd/system.py:4194
+#: ../src/spacecmd/system.py:4190
 msgid "System_newer_than_channel"
 msgstr "System_newer_than_channel"
 
-#: ../src/spacecmd/system.py:4210
+#: ../src/spacecmd/system.py:4206
 msgid "Missing_in_channel"
 msgstr "Missing_in_channel"
 
-#: ../src/spacecmd/system.py:4216
+#: ../src/spacecmd/system.py:4212
 msgid "system_comparewithchannel: Compare the installed packages on a"
 msgstr "system_comparewithchannel: 다음에 설치된 패키지 비교"
 
-#: ../src/spacecmd/system.py:4217
+#: ../src/spacecmd/system.py:4213
 msgid "                           system with those in the channels it is"
 msgstr "                           등록된 채널 내에 패키지가 있는 시스템"
 
-#: ../src/spacecmd/system.py:4218
+#: ../src/spacecmd/system.py:4214
 msgid "                           registerd to, or optionally some other"
 msgstr "                           또는 선택 사항으로 다른"
 
-#: ../src/spacecmd/system.py:4219
+#: ../src/spacecmd/system.py:4215
 msgid "                           channel"
 msgstr "                           일부 채널"
 
-#: ../src/spacecmd/system.py:4220
+#: ../src/spacecmd/system.py:4216
 msgid "usage: system_comparewithchannel <SYSTEMS> [options]"
 msgstr "사용법: system_comparewithchannel <SYSTEMS> [옵션]"
 
-#: ../src/spacecmd/system.py:4222
+#: ../src/spacecmd/system.py:4218
 msgid "         -c/--channel : Specific channel to compare against,"
 msgstr "         -c/--channel : 비교할 특정 채널,"
 
-#: ../src/spacecmd/system.py:4223
+#: ../src/spacecmd/system.py:4219
 msgid "                        default is those subscribed to, including"
 msgstr "                        기본값은 가입한 채널,"
 
-#: ../src/spacecmd/system.py:4224
+#: ../src/spacecmd/system.py:4220
 msgid "                        child channels"
 msgstr "                        하위 채널 포함"
 
-#: ../src/spacecmd/system.py:4280
+#: ../src/spacecmd/system.py:4276
 msgid "Specified channel does not exist"
 msgstr "지정된 채널이 없음"
 
-#: ../src/spacecmd/system.py:4294
+#: ../src/spacecmd/system.py:4290
 #, python-format
 msgid "system %s is not subscribed to any channel!"
 msgstr "%s 시스템은 채널에 가입하지 않았습니다!"
 
-#: ../src/spacecmd/system.py:4298
+#: ../src/spacecmd/system.py:4294
 msgid "Please subscribe to a channel, or specify achannel to compare with"
 msgstr "채널에 가입하거나 비교할 채널을 지정하십시오."
 
-#: ../src/spacecmd/system.py:4336
+#: ../src/spacecmd/system.py:4332
 #, python-format
 msgid ""
 "\n"
@@ -7819,11 +7809,11 @@ msgstr ""
 "\n"
 "시스템: %s"
 
-#: ../src/spacecmd/system.py:4364
+#: ../src/spacecmd/system.py:4360
 msgid "system_schedulehardwarerefresh: Schedule a hardware refresh for a system"
 msgstr "system_schedulehardwarerefresh: 시스템에 대한 하드웨어 새로 고침 예약"
 
-#: ../src/spacecmd/system.py:4365
+#: ../src/spacecmd/system.py:4361
 msgid ""
 "usage: system_schedulehardwarerefresh <SYSTEMS> [options]\n"
 "\n"
@@ -7835,11 +7825,11 @@ msgstr ""
 "옵션:\n"
 "  -s START_TIME"
 
-#: ../src/spacecmd/system.py:4430
+#: ../src/spacecmd/system.py:4426
 msgid "system_schedulepackagerefresh: Schedule a software package refresh for a system"
 msgstr "system_schedulepackagerefresh: 시스템에 대한 소프트웨어 패키지 새로 고침 예약"
 
-#: ../src/spacecmd/system.py:4433
+#: ../src/spacecmd/system.py:4429
 msgid ""
 "usage: system_schedulepackagerefresh <SYSTEMS> [options])\n"
 "\n"
@@ -7851,31 +7841,31 @@ msgstr ""
 "옵션:\n"
 "  -s START_TIME"
 
-#: ../src/spacecmd/system.py:4497
+#: ../src/spacecmd/system.py:4493
 msgid "system_show_packageversion: Shows version of installed package on given system(s)"
 msgstr "system_show_packageversion: 시정된 시스템에 설치된 패키지 버전 표시"
 
-#: ../src/spacecmd/system.py:4500
+#: ../src/spacecmd/system.py:4496
 msgid "usage: system_show_packageversion <SYSTEM> <PACKAGE>"
 msgstr "사용법: system_show_packageversion <SYSTEM> <PACKAGE>"
 
-#: ../src/spacecmd/system.py:4533
+#: ../src/spacecmd/system.py:4529
 msgid "Package\tVersion\tRelease\tEpoch\tArch\tSystem"
 msgstr "패키지\t버전\t릴리스\t에포크\t아키텍처 시스템"
 
-#: ../src/spacecmd/system.py:4564
+#: ../src/spacecmd/system.py:4560
 msgid "system_setcontactmethod: Set the contact method for given system(s)."
 msgstr "system_setcontactmethod: 지정된 시스템에 연락 방법을 설정합니다."
 
-#: ../src/spacecmd/system.py:4566
+#: ../src/spacecmd/system.py:4562
 msgid "usage: system_setcontactmethod <SYSTEMS> <CONTACT_METHOD>"
 msgstr "사용법: system_setcontactmethod <SYSTEMS> <CONTACT_METHOD>"
 
-#: ../src/spacecmd/system.py:4619
+#: ../src/spacecmd/system.py:4615
 msgid "system_scheduleapplyconfigchannels: Schedule applying the assigned config channels to the System (Minion only)"
 msgstr "system_scheduleapplyconfigchannels: 시스템에 할당된 구성 파일 적용 예약(Minion 전용)"
 
-#: ../src/spacecmd/system.py:4623
+#: ../src/spacecmd/system.py:4619
 msgid ""
 "usage: scheduleapplyconfigchannels <SYSTEMS> [options]\n"
 "\n"
@@ -7887,55 +7877,55 @@ msgstr ""
 "    옵션:\n"
 "        -s START_TIME"
 
-#: ../src/spacecmd/system.py:4673
+#: ../src/spacecmd/system.py:4669
 msgid "Schedule applying config channels to these systems [y/N]:"
 msgstr "이 시스템에 구성 채널 적용 예약 [y/N]:"
 
-#: ../src/spacecmd/system.py:4693
+#: ../src/spacecmd/system.py:4689
 msgid "system_listmigrationtargets: List possible migration targets for given systems."
 msgstr "system_listmigrationtargets: 지정된 시스템에서 가능한 마이그레이션 대상을 나열합니다."
 
-#: ../src/spacecmd/system.py:4696
+#: ../src/spacecmd/system.py:4692
 msgid "usage: system_listmigrationtargets <SYSTEMS>"
 msgstr "사용법: system_listmigrationtargets <SYSTEMS>"
 
-#: ../src/spacecmd/system.py:4724
+#: ../src/spacecmd/system.py:4720
 msgid "WARN: Cannot find system "
 msgstr "경고: 시스템을 찾을 수 없음 "
 
-#: ../src/spacecmd/system.py:4727
+#: ../src/spacecmd/system.py:4723
 msgid "System "
 msgstr "시스템 "
 
-#: ../src/spacecmd/system.py:4731
+#: ../src/spacecmd/system.py:4727
 msgid "  No migration targets"
 msgstr "  마이그레이션 대상 없음"
 
-#: ../src/spacecmd/system.py:4734
+#: ../src/spacecmd/system.py:4730
 msgid "  Target #"
 msgstr "  대상 #"
 
-#: ../src/spacecmd/system.py:4735
+#: ../src/spacecmd/system.py:4731
 msgid "    IDs: "
 msgstr "    ID: "
 
-#: ../src/spacecmd/system.py:4736
+#: ../src/spacecmd/system.py:4732
 msgid "    Friendly names: "
 msgstr "    식별 이름: "
 
-#: ../src/spacecmd/system.py:4745 ../src/spacecmd/system.py:4773
+#: ../src/spacecmd/system.py:4741 ../src/spacecmd/system.py:4769
 msgid "This method is deprecated and will be removed in a future API version. Please use system_scheduleproductmigration instead."
 msgstr "이 메서드는 더 이상 사용되지 않으며 향후 API 버전에서 제거될 예정입니다."
 
-#: ../src/spacecmd/system.py:4750 ../src/spacecmd/system.py:4778
+#: ../src/spacecmd/system.py:4746 ../src/spacecmd/system.py:4774
 msgid "This method is deprecated and will be removed in a future API version"
 msgstr "이 메서드는 더 이상 사용되지 않으며 향후 API 버전에서 제거될 예정입니다."
 
-#: ../src/spacecmd/system.py:4753
+#: ../src/spacecmd/system.py:4749
 msgid "system_schedulespmigration: Schedule a Service Pack migration for systems."
 msgstr "system_schedulespmigration: 시스템에 대한 서비스 팩 마이그레이션을 예약합니다."
 
-#: ../src/spacecmd/system.py:4757
+#: ../src/spacecmd/system.py:4753
 msgid ""
 "usage: system_schedulespmigration <SYSTEM> <BASE_CHANNEL_LABEL> <MIGRATION_TARGET> [options] \n"
 "    For MIGRATION_TARGET parameter see system_listmigrationtargets. \n"
@@ -7953,11 +7943,11 @@ msgstr ""
 "        -d 모의 연습을 실행하려면 이 플래그 전달 \n"
 "        -c CHILD_CHANNELS (쉼표로 구분된 하위 채널 레이블(공백 없음))"
 
-#: ../src/spacecmd/system.py:4788
+#: ../src/spacecmd/system.py:4784
 msgid "system_scheduleproductmigration: Schedule a Product migration for systems."
 msgstr "system_scheduleproductmigration: 시스템에 대한 제품 마이그레이션을 예약합니다."
 
-#: ../src/spacecmd/system.py:4792
+#: ../src/spacecmd/system.py:4788
 msgid ""
 "usage: system_scheduleproductmigration <SYSTEM> <BASE_CHANNEL_LABEL> <MIGRATION_TARGET> [options] \n"
 "    For MIGRATION_TARGET parameter see system_listmigrationtargets. \n"
@@ -7979,31 +7969,31 @@ msgstr ""
 "        -r 후속 제품이 없는 제품을 제거하려면 이 플래그 전달 \n"
 "        -c CHILD_CHANNELS (쉼표로 구분된 하위 채널 레이블(공백 없음))"
 
-#: ../src/spacecmd/system.py:4851
+#: ../src/spacecmd/system.py:4847
 msgid "Cannot find system "
 msgstr "시스템을 찾을 수 없음 "
 
-#: ../src/spacecmd/system.py:4851
+#: ../src/spacecmd/system.py:4847
 msgid ". Skipping it."
 msgstr ". 건너뛰는 중입니다."
 
-#: ../src/spacecmd/system.py:4855
+#: ../src/spacecmd/system.py:4851
 msgid "Scheduling Product migration for system "
 msgstr "시스템에 대한 제품 마이그레이션 예약 중 "
 
-#: ../src/spacecmd/system.py:4856
+#: ../src/spacecmd/system.py:4852
 msgid "Migration target "
 msgstr "마이그레이션 대상 "
 
-#: ../src/spacecmd/system.py:4869
+#: ../src/spacecmd/system.py:4865
 msgid "Scheduled action ID: "
 msgstr "예약된 작업 ID: "
 
-#: ../src/spacecmd/system.py:4880
+#: ../src/spacecmd/system.py:4876
 msgid "system_bootstrap: Bootstrap a system for management via either Salt or Salt SSH."
 msgstr "system_bootstrap: Salt 또는 Salt SSH를 통한 관리용 시스템을 부트스트랩합니다."
 
-#: ../src/spacecmd/system.py:4883
+#: ../src/spacecmd/system.py:4879
 msgid ""
 "usage: bootstrap [options]\n"
 "\n"
@@ -8035,85 +8025,82 @@ msgstr ""
 "        --saltssh\n"
 "        "
 
-#: ../src/spacecmd/system.py:4917
+#: ../src/spacecmd/system.py:4913
 msgid "Hostname:"
 msgstr "호스트 이름:"
 
-#: ../src/spacecmd/system.py:4918
+#: ../src/spacecmd/system.py:4914
 msgid "Port [22]:"
 msgstr "포트 [22]:"
 
-#: ../src/spacecmd/system.py:4921
+#: ../src/spacecmd/system.py:4917
 msgid "SSH User [root]:"
 msgstr "SSH 사용자 [루트]:"
 
-#: ../src/spacecmd/system.py:4924
+#: ../src/spacecmd/system.py:4920
 msgid "SSH Password:"
 msgstr "SSH 비밀번호:"
 
-#: ../src/spacecmd/system.py:4926
+#: ../src/spacecmd/system.py:4922
 msgid "SSH Private Key File:"
 msgstr "SSH 개인 키 파일:"
 
-#: ../src/spacecmd/system.py:4927
+#: ../src/spacecmd/system.py:4923
 msgid "SSH Private Key Password:"
 msgstr "SSH 개인 키 비밀번호:"
 
-#: ../src/spacecmd/system.py:4930
+#: ../src/spacecmd/system.py:4926
 msgid "Activation Key:"
 msgstr "활성화 키:"
 
-#: ../src/spacecmd/system.py:4933
+#: ../src/spacecmd/system.py:4929
 msgid "Reactivation Key:"
 msgstr "재활성화 키:"
 
-#: ../src/spacecmd/system.py:4934
+#: ../src/spacecmd/system.py:4930
 msgid "Proxy System ID:"
 msgstr "프록시 시스템 ID:"
 
-#: ../src/spacecmd/system.py:4936
+#: ../src/spacecmd/system.py:4932
 msgid "Manage with Salt SSH"
 msgstr "Salt SSH를 사용하여 관리"
 
-#: ../src/spacecmd/system.py:4942
+#: ../src/spacecmd/system.py:4938
 msgid "Provided port must be numeric"
 msgstr "입력한 포트는 숫자여야 합니다."
 
-#: ../src/spacecmd/system.py:4947
+#: ../src/spacecmd/system.py:4943
 msgid "Hostname must be provided"
 msgstr "호스트 이름을 제공해야 합니다."
 
-#: ../src/spacecmd/system.py:4950
+#: ../src/spacecmd/system.py:4946
 msgid "Either a SSH Password or a private key must be provided"
 msgstr "SSH 비밀번호 또는 개인 키를 제공해야 합니다."
 
-#: ../src/spacecmd/system.py:4959
+#: ../src/spacecmd/system.py:4955
 msgid "Server is not supporting reactivation keys at bootstrap time"
 msgstr "부트스트랩 시점에 서버는 재활성화 키를 지원하지 않습니다."
 
 #. pylint: disable-next=consider-using-f-string
-#: ../src/spacecmd/system.py:4968
-#, python-brace-format
+#: ../src/spacecmd/system.py:4964
 msgid "Bootstrapping '{}'. This may take a while."
 msgstr "'{}'을(를) 부트스트랩하는 중입니다. 잠시 시간이 걸릴 수 있습니다."
 
-#: ../src/spacecmd/system.py:4997
+#: ../src/spacecmd/system.py:4993
 msgid "Initial phase successfully finished. Check event history for actions still running"
 msgstr "초기 단계가 완료되었습니다. 아직 실행 중인 작업에 대한 이벤트 기록을 확인하십시오."
 
-#: ../src/spacecmd/system.py:5009
+#: ../src/spacecmd/system.py:5005
 msgid "system_needrebootafterupdate: Shows whether a reboot would be needed if available patches were applied"
 msgstr "system_needrebootafterupdate: 사용 가능한 패치가 적용된 경우 재부팅이 필요한지 여부를 표시합니다"
 
 #. pylint: disable-next=consider-using-f-string
-#: ../src/spacecmd/system.py:5058
-#, python-brace-format
+#: ../src/spacecmd/system.py:5054
 msgid "System '{}' needs to be rebooted after update"
 msgstr "시스템 '{}'은(는) 업데이트 후 재부팅해야 합니다."
 
 #. pylint: disable-next=consider-using-f-string
-#: ../src/spacecmd/system.py:5067
-#, python-brace-format
+#: ../src/spacecmd/system.py:5063
 msgid "No reboot needed for system '{}' after applying available updates"
 msgstr "사용 가능한 업데이트를 적용한 후 시스템 '{}'을(를) 재부팅할 필요 없습니다."
 
@@ -8465,7 +8452,6 @@ msgid "Skipping usage of common strings: number of substrings differ"
 msgstr "공통 문자열 사용 건너뛰기: 하위 문자열의 수가 다름"
 
 #: ../src/spacecmd/utils.py:992
-#, python-brace-format
 msgid "Parameter {} not a string type, but {}."
 msgstr "{} 파라미터가 문자열 유형이 아니라 {}입니다."
 

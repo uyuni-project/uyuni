@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 21:39+0100\n"
+"POT-Creation-Date: 2026-12-30 16:57+0100\n"
 "PO-Revision-Date: 2026-11-24 07:08+0000\n"
 "Last-Translator: Michael Calmer <mc@suse.com>\n"
 "Language-Team: Chinese (China) <https://l10n.opensuse.org/projects/uyuni/spacecmd/zh_CN/>\n"
@@ -301,20 +301,20 @@ msgid "Contact Method:         %s"
 msgstr "联系方法：%s"
 
 #: ../src/spacecmd/activationkey.py:1037 ../src/spacecmd/kickstart.py:470
-#: ../src/spacecmd/system.py:3105
+#: ../src/spacecmd/system.py:3101
 msgid "Software Channels"
 msgstr "软件通道"
 
 #: ../src/spacecmd/activationkey.py:1046 ../src/spacecmd/configchannel.py:864
-#: ../src/spacecmd/configchannel.py:982 ../src/spacecmd/system.py:3115
+#: ../src/spacecmd/configchannel.py:982 ../src/spacecmd/system.py:3111
 msgid "Configuration Channels"
 msgstr "配置通道"
 
-#: ../src/spacecmd/activationkey.py:1052 ../src/spacecmd/system.py:3120
+#: ../src/spacecmd/activationkey.py:1052 ../src/spacecmd/system.py:3116
 msgid "Entitlements"
 msgstr "权利"
 
-#: ../src/spacecmd/activationkey.py:1057 ../src/spacecmd/system.py:3126
+#: ../src/spacecmd/activationkey.py:1057 ../src/spacecmd/system.py:3122
 msgid "System Groups"
 msgstr "系统组"
 
@@ -426,7 +426,6 @@ msgid "File %s exists, confirm overwrite file? (y/n)"
 msgstr "文件 %s 已存在，请确认是否重写文件？(y/n)"
 
 #: ../src/spacecmd/activationkey.py:1440
-#, python-brace-format
 msgid "Failed to save exported keys to file: {}"
 msgstr "无法将导出的密钥保存到文件：{}"
 
@@ -495,7 +494,7 @@ msgstr ""
 "                   foo 替换为 bar "
 
 #: ../src/spacecmd/activationkey.py:1599 ../src/spacecmd/kickstart.py:507
-#: ../src/spacecmd/system.py:3100
+#: ../src/spacecmd/system.py:3096
 msgid "Activation Keys"
 msgstr "激活密钥"
 
@@ -602,7 +601,7 @@ msgstr "用法：activationkey_setdescription KEY DESCRIPTION"
 msgid "activationkey_setcontactmethod: Set the contact method to use for systems registered with this key."
 msgstr "activationkey_setcontactmethod：设置要对通过此密钥注册的系统使用的联系方法。"
 
-#: ../src/spacecmd/activationkey.py:1971 ../src/spacecmd/system.py:4565
+#: ../src/spacecmd/activationkey.py:1971 ../src/spacecmd/system.py:4561
 msgid "Available contact methods: "
 msgstr "可用联系方法： "
 
@@ -614,7 +613,7 @@ msgstr "用法：activationkey_setcontactmethod KEY CONTACT_METHOD"
 msgid "api: call server API with arguments directly"
 msgstr "api：结合参数直接调用服务器 API"
 
-#: ../src/spacecmd/api.py:50
+#: ../src/spacecmd/api.py:48
 #, python-format
 msgid ""
 "usage: api [options] API_STRING)\n"
@@ -645,19 +644,19 @@ msgstr ""
 "  api -A \"rhel-i386-server-5,2011-04-01,2011-05-01\" -F \"%(name)s\" \\\n"
 "      channel.software.listAllPackages\n"
 
-#: ../src/spacecmd/api.py:89
+#: ../src/spacecmd/api.py:91
+#, python-format
+msgid "No such API: %s"
+msgstr "没有这种 API：%s"
+
+#: ../src/spacecmd/api.py:118
 #, python-format
 msgid "Could not open to write: %s"
 msgstr "无法打开以写入：%s"
 
-#: ../src/spacecmd/api.py:90
+#: ../src/spacecmd/api.py:119
 msgid "Fallback output to stdout"
 msgstr "将输出回退到 stdout"
-
-#: ../src/spacecmd/api.py:99
-#, python-format
-msgid "No such API: %s"
-msgstr "没有这种 API：%s"
 
 #: ../src/spacecmd/configchannel.py:54
 msgid "configchannel_list: List all configuration channels"
@@ -681,8 +680,8 @@ msgstr "用法：configchannel_listsystems CHANNEL"
 
 #: ../src/spacecmd/configchannel.py:86 ../src/spacecmd/configchannel.py:123
 #: ../src/spacecmd/group.py:603 ../src/spacecmd/group.py:662
-#: ../src/spacecmd/group.py:700 ../src/spacecmd/system.py:3388
-#: ../src/spacecmd/system.py:3494
+#: ../src/spacecmd/group.py:700 ../src/spacecmd/system.py:3384
+#: ../src/spacecmd/system.py:3490
 msgid "This version of the API doesn't support this method"
 msgstr "此 API 版本不支持此方法"
 
@@ -934,7 +933,7 @@ msgstr "标签："
 #: ../src/spacecmd/configchannel.py:517 ../src/spacecmd/cryptokey.py:118
 #: ../src/spacecmd/custominfo.py:63 ../src/spacecmd/custominfo.py:217
 #: ../src/spacecmd/group.py:195 ../src/spacecmd/softwarechannel.py:877
-#: ../src/spacecmd/system.py:3869
+#: ../src/spacecmd/system.py:3865
 msgid "Description:"
 msgstr "说明："
 
@@ -1266,7 +1265,6 @@ msgid "Exporting cc %s to %s"
 msgstr "正在将 cc %s 导出到 %s"
 
 #: ../src/spacecmd/configchannel.py:1352
-#, python-brace-format
 msgid "File '{}' exists, confirm overwrite file? (y/n)"
 msgstr "文件 '{}' 已存在，请确认是否重写文件？(y/n)"
 
@@ -1588,7 +1586,6 @@ msgid "usage: custominfo_details KEY ..."
 msgstr "用法：custominfo_details KEY ..."
 
 #: ../src/spacecmd/custominfo.py:167
-#, python-brace-format
 msgid "No keys matched argument '{}'."
 msgstr "没有任何密钥与参数 '{}' 相匹配。"
 
@@ -1683,7 +1680,7 @@ msgstr "无效安装类型"
 msgid "A path is required"
 msgstr "必须指定路径"
 
-#: ../src/spacecmd/distribution.py:139 ../src/spacecmd/system.py:2758
+#: ../src/spacecmd/distribution.py:139 ../src/spacecmd/system.py:2754
 msgid "A base channel is required"
 msgstr "必须指定基础通道"
 
@@ -1810,8 +1807,8 @@ msgstr ""
 #: ../src/spacecmd/errata.py:128 ../src/spacecmd/system.py:446
 #: ../src/spacecmd/system.py:763 ../src/spacecmd/system.py:928
 #: ../src/spacecmd/system.py:1071 ../src/spacecmd/system.py:1881
-#: ../src/spacecmd/system.py:4031 ../src/spacecmd/system.py:4394
-#: ../src/spacecmd/system.py:4461 ../src/spacecmd/system.py:4648
+#: ../src/spacecmd/system.py:4027 ../src/spacecmd/system.py:4390
+#: ../src/spacecmd/system.py:4457 ../src/spacecmd/system.py:4644
 msgid "Start Time [now]:"
 msgstr "开始时间 [now]："
 
@@ -1827,8 +1824,8 @@ msgstr "勘误             系统"
 #: ../src/spacecmd/errata.py:190 ../src/spacecmd/system.py:260
 #: ../src/spacecmd/system.py:496 ../src/spacecmd/system.py:865
 #: ../src/spacecmd/system.py:995 ../src/spacecmd/system.py:1154
-#: ../src/spacecmd/system.py:1900 ../src/spacecmd/system.py:4044
-#: ../src/spacecmd/system.py:4667
+#: ../src/spacecmd/system.py:1900 ../src/spacecmd/system.py:4040
+#: ../src/spacecmd/system.py:4663
 #, python-format
 msgid "Start Time: %s"
 msgstr "开始时间：%s"
@@ -2084,7 +2081,7 @@ msgstr "用法：group_removesystems GROUP <系统>"
 #: ../src/spacecmd/group.py:157 ../src/spacecmd/system.py:137
 #: ../src/spacecmd/system.py:262 ../src/spacecmd/system.py:504
 #: ../src/spacecmd/system.py:1579 ../src/spacecmd/system.py:1902
-#: ../src/spacecmd/system.py:4669
+#: ../src/spacecmd/system.py:4665
 msgid "Systems"
 msgstr "系统"
 
@@ -2094,8 +2091,8 @@ msgstr "去除这些系统 [y/N]："
 
 #: ../src/spacecmd/group.py:169 ../src/spacecmd/schedule.py:414
 #: ../src/spacecmd/ssm.py:92 ../src/spacecmd/ssm.py:144
-#: ../src/spacecmd/ssm.py:198 ../src/spacecmd/system.py:4718
-#: ../src/spacecmd/system.py:4831
+#: ../src/spacecmd/ssm.py:198 ../src/spacecmd/system.py:4714
+#: ../src/spacecmd/system.py:4827
 msgid "No systems found"
 msgstr "未找到系统"
 
@@ -3668,7 +3665,6 @@ msgstr "找不到名为 %s 的组织"
 #: ../src/spacecmd/org.py:229 ../src/spacecmd/org.py:264
 #: ../src/spacecmd/org.py:300 ../src/spacecmd/org.py:338
 #: ../src/spacecmd/org.py:460 ../src/spacecmd/org.py:497
-#, python-brace-format
 msgid "Organisation '{}' was not found"
 msgstr "未找到组织 '{}'"
 
@@ -3698,7 +3694,6 @@ msgid "No trust organisation found for the name %s"
 msgstr "找不到名为 %s 的信任组织"
 
 #: ../src/spacecmd/org.py:304 ../src/spacecmd/org.py:342
-#, python-brace-format
 msgid "Organisation '{}' to trust for, was not found"
 msgstr "未找到要信任的组织 '{}'"
 
@@ -3732,7 +3727,6 @@ msgid "No trusted organisation found for the name %s"
 msgstr "找不到名为 %s 的可信组织"
 
 #: ../src/spacecmd/org.py:388
-#, python-brace-format
 msgid "Trusted organisation '{}' was not found"
 msgstr "未找到可信组织 '{}'"
 
@@ -4059,7 +4053,7 @@ msgid "proxy_container_config: create a proxy system and return its configuratio
 msgstr "proxy_container_config：创建代理系统并返回其配置文件"
 
 #: ../src/spacecmd/proxy.py:46
-#, fuzzy
+#, fuzzy, python-format
 msgid ""
 "usage: proxy_container_config [options] PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL ROOT_CA CRT KEY\n"
 "\n"
@@ -4106,7 +4100,7 @@ msgid "proxy_container_config_nossl: create a proxy system and return its config
 msgstr "proxy_container_config_nossl：创建代理系统并返回不含 SSL 证书的配置文件"
 
 #: ../src/spacecmd/proxy.py:119
-#, fuzzy
+#, fuzzy, python-format
 msgid ""
 "usage: proxy_container_config_nossl [options] PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL\n"
 "\n"
@@ -4143,7 +4137,7 @@ msgid "proxy_container_config_generate_cert: create a proxy system and return it
 msgstr "proxy_container_config_generate_cert：创建代理系统并返回其配置文件"
 
 #: ../src/spacecmd/proxy.py:174
-#, fuzzy
+#, fuzzy, python-format
 msgid ""
 "usage: proxy_container_config_generate_cert PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL\n"
 "\n"
@@ -4246,7 +4240,6 @@ msgid "Repository SSL Client Key:         %s"
 msgstr "储存库 SSL 客户端密钥：%s"
 
 #: ../src/spacecmd/repo.py:116
-#, python-brace-format
 msgid "No repositories found for '{}' query"
 msgstr "未找到查询 '{}' 的储存库"
 
@@ -4467,7 +4460,6 @@ msgid "%s  # Systems"
 msgstr "%s  系统数"
 
 #: ../src/spacecmd/report.py:197
-#, python-brace-format
 msgid "No errata found for '{}'"
 msgstr "未找到 '{}' 的勘误"
 
@@ -4489,20 +4481,20 @@ msgstr "用法：report_ipaddresses [<系统>]"
 #: ../src/spacecmd/system.py:1704 ../src/spacecmd/system.py:1769
 #: ../src/spacecmd/system.py:1817 ../src/spacecmd/system.py:1896
 #: ../src/spacecmd/system.py:2044 ../src/spacecmd/system.py:2088
-#: ../src/spacecmd/system.py:2226 ../src/spacecmd/system.py:2297
-#: ../src/spacecmd/system.py:2384 ../src/spacecmd/system.py:2438
-#: ../src/spacecmd/system.py:2499 ../src/spacecmd/system.py:2560
-#: ../src/spacecmd/system.py:2621 ../src/spacecmd/system.py:2685
-#: ../src/spacecmd/system.py:2768 ../src/spacecmd/system.py:2852
-#: ../src/spacecmd/system.py:2907 ../src/spacecmd/system.py:3016
-#: ../src/spacecmd/system.py:3168 ../src/spacecmd/system.py:3239
-#: ../src/spacecmd/system.py:3339 ../src/spacecmd/system.py:3409
-#: ../src/spacecmd/system.py:3514 ../src/spacecmd/system.py:3624
-#: ../src/spacecmd/system.py:3689 ../src/spacecmd/system.py:3745
-#: ../src/spacecmd/system.py:3931 ../src/spacecmd/system.py:4250
-#: ../src/spacecmd/system.py:4409 ../src/spacecmd/system.py:4476
-#: ../src/spacecmd/system.py:4530 ../src/spacecmd/system.py:4600
-#: ../src/spacecmd/system.py:4663 ../src/spacecmd/system.py:5037
+#: ../src/spacecmd/system.py:2226 ../src/spacecmd/system.py:2293
+#: ../src/spacecmd/system.py:2380 ../src/spacecmd/system.py:2434
+#: ../src/spacecmd/system.py:2495 ../src/spacecmd/system.py:2556
+#: ../src/spacecmd/system.py:2617 ../src/spacecmd/system.py:2681
+#: ../src/spacecmd/system.py:2764 ../src/spacecmd/system.py:2848
+#: ../src/spacecmd/system.py:2903 ../src/spacecmd/system.py:3012
+#: ../src/spacecmd/system.py:3164 ../src/spacecmd/system.py:3235
+#: ../src/spacecmd/system.py:3335 ../src/spacecmd/system.py:3405
+#: ../src/spacecmd/system.py:3510 ../src/spacecmd/system.py:3620
+#: ../src/spacecmd/system.py:3685 ../src/spacecmd/system.py:3741
+#: ../src/spacecmd/system.py:3927 ../src/spacecmd/system.py:4246
+#: ../src/spacecmd/system.py:4405 ../src/spacecmd/system.py:4472
+#: ../src/spacecmd/system.py:4526 ../src/spacecmd/system.py:4596
+#: ../src/spacecmd/system.py:4659 ../src/spacecmd/system.py:5033
 msgid "No systems selected"
 msgstr "未选择系统"
 
@@ -4547,11 +4539,11 @@ msgstr "用法：scap_listxccdfscans <系统>"
 #: ../src/spacecmd/scap.py:86 ../src/spacecmd/system.py:642
 #: ../src/spacecmd/system.py:1314 ../src/spacecmd/system.py:1368
 #: ../src/spacecmd/system.py:1475 ../src/spacecmd/system.py:2237
-#: ../src/spacecmd/system.py:2571 ../src/spacecmd/system.py:2632
-#: ../src/spacecmd/system.py:2865 ../src/spacecmd/system.py:2920
-#: ../src/spacecmd/system.py:3181 ../src/spacecmd/system.py:3354
-#: ../src/spacecmd/system.py:3447 ../src/spacecmd/system.py:3539
-#: ../src/spacecmd/system.py:3637
+#: ../src/spacecmd/system.py:2567 ../src/spacecmd/system.py:2628
+#: ../src/spacecmd/system.py:2861 ../src/spacecmd/system.py:2916
+#: ../src/spacecmd/system.py:3177 ../src/spacecmd/system.py:3350
+#: ../src/spacecmd/system.py:3443 ../src/spacecmd/system.py:3535
+#: ../src/spacecmd/system.py:3633
 #, python-format
 msgid "System: %s"
 msgstr "系统：%s"
@@ -4755,7 +4747,7 @@ msgid "Date:      %s"
 msgstr "日期：%s"
 
 #: ../src/spacecmd/schedule.py:309 ../src/spacecmd/schedule.py:408
-#: ../src/spacecmd/system.py:3361
+#: ../src/spacecmd/system.py:3357
 #, python-format
 msgid "Completed: %s"
 msgstr "已完成：%s"
@@ -4892,7 +4884,6 @@ msgid "If no date is provided it will delete all archived actions"
 msgstr "如果不提供日期，将删除所有存档的操作"
 
 #: ../src/spacecmd/schedule.py:537
-#, python-brace-format
 msgid "Do you want to delete ({}) archived actions? [y/N]"
 msgstr "您要删除 ({}) 个存档的操作吗？[y/N]"
 
@@ -4913,7 +4904,6 @@ msgid "If no date is provided it will archive all completed actions"
 msgstr "如果不提供日期，将存档所有已完成操作"
 
 #: ../src/spacecmd/schedule.py:619
-#, python-brace-format
 msgid "Do you want to archive ({}) completed actions? [y/N]"
 msgstr "您要存档 ({}) 个已完成操作吗？[y/N]"
 
@@ -5359,7 +5349,7 @@ msgstr "                            软件通道体系结构"
 msgid "usage: softwarechannel_listarches"
 msgstr "用法：softwarechannel_listarches"
 
-#: ../src/spacecmd/softwarechannel.py:736 ../src/spacecmd/system.py:4221
+#: ../src/spacecmd/softwarechannel.py:736 ../src/spacecmd/system.py:4217
 msgid "options:"
 msgstr "选项："
 
@@ -6193,12 +6183,10 @@ msgid "merging errata from softwarechannel "
 msgstr "正在合并以下软件通道中的勘误 "
 
 #: ../src/spacecmd/softwarechannel.py:2900
-#, python-brace-format
 msgid "{} contains no errata which is not already present in {}"
 msgstr "{} 不包含 {} 中尚不存在的勘误"
 
 #: ../src/spacecmd/softwarechannel.py:2908
-#, python-brace-format
 msgid "errata to add to channel {}: "
 msgstr "要添加到通道 {} 的勘误： "
 
@@ -6212,7 +6200,6 @@ msgid " errata to  "
 msgstr " 勘误至  "
 
 #: ../src/spacecmd/softwarechannel.py:2924
-#, python-brace-format
 msgid "Perform these changes to channel {} [y/N]:"
 msgstr "对通道 {} 执行这些更改 [y/N]："
 
@@ -6460,7 +6447,7 @@ msgstr "只有那里"
 msgid "Newer there"
 msgstr "那里较新"
 
-#: ../src/spacecmd/system.py:83 ../src/spacecmd/system.py:4141
+#: ../src/spacecmd/system.py:83 ../src/spacecmd/system.py:4137
 msgid "Package"
 msgstr "软件包"
 
@@ -6472,7 +6459,7 @@ msgstr "此系统"
 msgid "Other System"
 msgstr "另一个系统"
 
-#: ../src/spacecmd/system.py:86 ../src/spacecmd/system.py:4144
+#: ../src/spacecmd/system.py:86 ../src/spacecmd/system.py:4140
 msgid "Difference"
 msgstr "差异"
 
@@ -6632,7 +6619,7 @@ msgstr "脚本内容"
 
 #: ../src/spacecmd/system.py:566 ../src/spacecmd/system.py:880
 #: ../src/spacecmd/system.py:1015 ../src/spacecmd/system.py:1171
-#: ../src/spacecmd/system.py:1181 ../src/spacecmd/system.py:4871
+#: ../src/spacecmd/system.py:1181 ../src/spacecmd/system.py:4867
 #, python-format
 msgid "Failed to schedule %s"
 msgstr "无法安排 %s"
@@ -7182,31 +7169,31 @@ msgstr "system_addcustomvalue：设置系统的自定义值"
 msgid "usage: system_addcustomvalue KEY VALUE <SYSTEMS>"
 msgstr "用法：system_addcustomvalue KEY VALUE <系统>"
 
-#: ../src/spacecmd/system.py:2314
+#: ../src/spacecmd/system.py:2310
 msgid "system_updatecustomvalue: Update a custom value for a system"
 msgstr "system_updatecustomvalue：更新系统的自定义值"
 
-#: ../src/spacecmd/system.py:2315
+#: ../src/spacecmd/system.py:2311
 msgid "usage: system_updatecustomvalue KEY VALUE <SYSTEMS>"
 msgstr "用法：system_updatecustomvalue KEY VALUE <系统>"
 
-#: ../src/spacecmd/system.py:2350
+#: ../src/spacecmd/system.py:2346
 msgid "system_removecustomvalues: Remove a custom value for a system"
 msgstr "system_removecustomvalues：去除系统的自定义值"
 
-#: ../src/spacecmd/system.py:2351
+#: ../src/spacecmd/system.py:2347
 msgid "usage: system_removecustomvalues <SYSTEMS> <KEY ...>"
 msgstr "用法：system_removecustomvalues <系统> <密钥 ...>"
 
-#: ../src/spacecmd/system.py:2389
+#: ../src/spacecmd/system.py:2385
 msgid "Delete these values [y/N]:"
 msgstr "删除这些值 [y/N]："
 
-#: ../src/spacecmd/system.py:2406
+#: ../src/spacecmd/system.py:2402
 msgid "system_addnote: Set a note for a system"
 msgstr "system_addnote：设置系统的笔记"
 
-#: ../src/spacecmd/system.py:2407
+#: ../src/spacecmd/system.py:2403
 msgid ""
 "usage: system_addnote <SYSTEM> [options]\n"
 "\n"
@@ -7220,83 +7207,83 @@ msgstr ""
 "  -s 主题\n"
 "  -b 正文"
 
-#: ../src/spacecmd/system.py:2442
+#: ../src/spacecmd/system.py:2438
 msgid "Subject of the Note:"
 msgstr "笔记的主题："
 
-#: ../src/spacecmd/system.py:2444
+#: ../src/spacecmd/system.py:2440
 msgid "Note Body (ctrl-D to finish):"
 msgstr "笔记正文（按 Ctrl-D 可结束提示）："
 
-#: ../src/spacecmd/system.py:2448
+#: ../src/spacecmd/system.py:2444
 msgid "A subject is required"
 msgstr "必须填写主题"
 
-#: ../src/spacecmd/system.py:2452
+#: ../src/spacecmd/system.py:2448
 msgid "A body is required"
 msgstr "必须填写正文"
 
-#: ../src/spacecmd/system.py:2471
+#: ../src/spacecmd/system.py:2467
 msgid "system_deletenotes: Delete notes from a system"
 msgstr "system_deletenotes：删除系统中的笔记"
 
-#: ../src/spacecmd/system.py:2472
+#: ../src/spacecmd/system.py:2468
 msgid "usage: system_deletenotes <SYSTEM> <ID|*>"
 msgstr "用法：system_deletenotes <系统> <ID|*>"
 
-#: ../src/spacecmd/system.py:2505
+#: ../src/spacecmd/system.py:2501
 msgid "No notes to delete"
 msgstr "没有可删除的笔记"
 
-#: ../src/spacecmd/system.py:2520
+#: ../src/spacecmd/system.py:2516
 #, python-format
 msgid "%s is not a valid note ID"
 msgstr "%s 不是有效的备注 ID"
 
-#: ../src/spacecmd/system.py:2533
+#: ../src/spacecmd/system.py:2529
 msgid "system_listnotes: List the available notes for a system"
 msgstr "system_listnotes：列出系统的可用笔记"
 
-#: ../src/spacecmd/system.py:2534
+#: ../src/spacecmd/system.py:2530
 msgid "usage: system_listnotes <SYSTEM>"
 msgstr "用法：system_listnotes <系统>"
 
-#: ../src/spacecmd/system.py:2595
+#: ../src/spacecmd/system.py:2591
 msgid "system_listfqdns: List the associated FQDNs for a system"
 msgstr "system_listfqdns：列出系统的关联 FQDN"
 
-#: ../src/spacecmd/system.py:2596
+#: ../src/spacecmd/system.py:2592
 msgid "usage: system_listfqdns <SYSTEM>"
 msgstr "用法：system_listfqdns <系统>"
 
-#: ../src/spacecmd/system.py:2651
+#: ../src/spacecmd/system.py:2647
 msgid "system_setbasechannel: Set a system's base software channel"
 msgstr "system_setbasechannel：设置系统的基础软件通道"
 
-#: ../src/spacecmd/system.py:2652
+#: ../src/spacecmd/system.py:2648
 msgid "usage: system_setbasechannel <SYSTEMS> CHANNEL"
 msgstr "用法：system_setbasechannel <系统> CHANNEL"
 
-#: ../src/spacecmd/system.py:2701 ../src/spacecmd/system.py:2795
+#: ../src/spacecmd/system.py:2697 ../src/spacecmd/system.py:2791
 #, python-format
 msgid "System:           %s"
 msgstr "系统：%s"
 
-#: ../src/spacecmd/system.py:2702 ../src/spacecmd/system.py:2796
+#: ../src/spacecmd/system.py:2698 ../src/spacecmd/system.py:2792
 #, python-format
 msgid "Old Base Channel: %s"
 msgstr "旧基础通道：%s"
 
-#: ../src/spacecmd/system.py:2703 ../src/spacecmd/system.py:2800
+#: ../src/spacecmd/system.py:2699 ../src/spacecmd/system.py:2796
 #, python-format
 msgid "New Base Channel: %s"
 msgstr "新基础通道：%s"
 
-#: ../src/spacecmd/system.py:2724
+#: ../src/spacecmd/system.py:2720
 msgid "system_schedulechangechannels: Schedule changing a system's software channels"
 msgstr "system_schedulechangechannels：安排更改系统的软件通道"
 
-#: ../src/spacecmd/system.py:2727
+#: ../src/spacecmd/system.py:2723
 msgid ""
 "usage: system_setbasechannel <SYSTEMS> [options]\n"
 "\n"
@@ -7312,134 +7299,134 @@ msgstr ""
 "  -c CHILD_CHANNEL 子通道标签（允许多次指定）\n"
 "  -s START_TIME 时间默认为现在"
 
-#: ../src/spacecmd/system.py:2798
+#: ../src/spacecmd/system.py:2794
 #, python-format
 msgid "Old Child Channels: %s"
 msgstr "旧子通道：%s"
 
-#: ../src/spacecmd/system.py:2801
+#: ../src/spacecmd/system.py:2797
 #, python-format
 msgid "New Child channels %s"
 msgstr "新子通道%s"
 
-#: ../src/spacecmd/system.py:2814 ../src/spacecmd/system.py:4682
+#: ../src/spacecmd/system.py:2810 ../src/spacecmd/system.py:4678
 #, python-format
 msgid "Scheduled action id: %s"
 msgstr "已安排操作 ID：%s"
 
-#: ../src/spacecmd/system.py:2823
+#: ../src/spacecmd/system.py:2819
 msgid "system_listbasechannel: List the base channel for a system"
 msgstr "system_listbasechannel：列出系统的基础通道"
 
-#: ../src/spacecmd/system.py:2824
+#: ../src/spacecmd/system.py:2820
 msgid "usage: system_listbasechannel <SYSTEMS>"
 msgstr "用法：system_listbasechannel <系统>"
 
-#: ../src/spacecmd/system.py:2878
+#: ../src/spacecmd/system.py:2874
 msgid "system_listchildchannels: List the child channels for a system"
 msgstr "system_listchildchannels：列出系统的子通道"
 
-#: ../src/spacecmd/system.py:2879
+#: ../src/spacecmd/system.py:2875
 msgid "usage: system_listchildchannels <SYSTEMS>"
 msgstr "用法：system_listchildchannels <系统>"
 
-#: ../src/spacecmd/system.py:2935
+#: ../src/spacecmd/system.py:2931
 msgid "system_addchildchannels: Add child channels to a system"
 msgstr "system_addchildchannels：将子通道添加到系统"
 
-#: ../src/spacecmd/system.py:2936
+#: ../src/spacecmd/system.py:2932
 msgid "usage: system_addchildchannels <SYSTEMS> <CHANNEL ...>"
 msgstr "用法：system_addchildchannels <系统> <通道 ...>"
 
-#: ../src/spacecmd/system.py:2961
+#: ../src/spacecmd/system.py:2957
 msgid "system_removechildchannels: Remove child channels from a system"
 msgstr "system_removechildchannels：从系统中去除子通道"
 
-#: ../src/spacecmd/system.py:2962
+#: ../src/spacecmd/system.py:2958
 msgid "usage: system_removechildchannels <SYSTEMS> <CHANNEL ...>"
 msgstr "用法：system_removechildchannels <系统> <通道 ...>"
 
-#: ../src/spacecmd/system.py:2987
+#: ../src/spacecmd/system.py:2983
 msgid "system_details: Show the details of a system profile"
 msgstr "system_details：显示系统配置文件的细节"
 
-#: ../src/spacecmd/system.py:2988
+#: ../src/spacecmd/system.py:2984
 msgid "usage: system_details <SYSTEMS>"
 msgstr "用法：system_details <系统>"
 
-#: ../src/spacecmd/system.py:3041
+#: ../src/spacecmd/system.py:3037
 #, python-format
 msgid "Name:          %s"
 msgstr "名称：%s"
 
-#: ../src/spacecmd/system.py:3042
+#: ../src/spacecmd/system.py:3038
 #, python-format
 msgid "System ID:     %i"
 msgstr "系统 ID：%i"
 
-#: ../src/spacecmd/system.py:3045
+#: ../src/spacecmd/system.py:3041
 #, python-format
 msgid "UUID:          %s"
 msgstr "UUID：%s"
 
-#: ../src/spacecmd/system.py:3047
+#: ../src/spacecmd/system.py:3043
 #, python-format
 msgid "Locked:        %s"
 msgstr "已锁定：%s"
 
-#: ../src/spacecmd/system.py:3048
+#: ../src/spacecmd/system.py:3044
 #, python-format
 msgid "Registered:    %s"
 msgstr "已注册：%s"
 
-#: ../src/spacecmd/system.py:3049
+#: ../src/spacecmd/system.py:3045
 #, python-format
 msgid "Last Checkin:  %s"
 msgstr "上次签入时间：%s"
 
-#: ../src/spacecmd/system.py:3050
+#: ../src/spacecmd/system.py:3046
 #, python-format
 msgid "OSA Status:    %s"
 msgstr "OSA 状态：%s"
 
-#: ../src/spacecmd/system.py:3051
+#: ../src/spacecmd/system.py:3047
 #, python-format
 msgid "Last Boot:     %s"
 msgstr "上次引导时间：%s"
 
-#: ../src/spacecmd/system.py:3053
+#: ../src/spacecmd/system.py:3049
 #, python-format
 msgid "Contact Method:%s"
 msgstr "联系方法：%s"
 
-#: ../src/spacecmd/system.py:3094
+#: ../src/spacecmd/system.py:3090
 #, python-format
 msgid "Hostname:      %s"
 msgstr "主机名：%s"
 
-#: ../src/spacecmd/system.py:3095
+#: ../src/spacecmd/system.py:3091
 #, python-format
 msgid "IP Address:    %s"
 msgstr "IP 地址：%s"
 
-#: ../src/spacecmd/system.py:3096
+#: ../src/spacecmd/system.py:3092
 #, python-format
 msgid "Kernel:        %s"
 msgstr "内核：%s"
 
-#: ../src/spacecmd/system.py:3139
+#: ../src/spacecmd/system.py:3135
 msgid "system_listerrata: List available errata for a system"
 msgstr "system_listerrata：列出系统的可用勘误"
 
-#: ../src/spacecmd/system.py:3140
+#: ../src/spacecmd/system.py:3136
 msgid "usage: system_listerrata <SYSTEMS>"
 msgstr "用法：system_listerrata <系统>"
 
-#: ../src/spacecmd/system.py:3195
+#: ../src/spacecmd/system.py:3191
 msgid "system_applyerrata: Apply errata to a system"
 msgstr "system_applyerrata：将勘误应用到系统"
 
-#: ../src/spacecmd/system.py:3196
+#: ../src/spacecmd/system.py:3192
 msgid ""
 "usage: system_applyerrata [options] <SYSTEMS>\n"
 "[ERRATA|search:XXX ...]\n"
@@ -7453,38 +7440,38 @@ msgstr ""
 "选项：\n"
 "  -s 开始时间"
 
-#: ../src/spacecmd/system.py:3257
+#: ../src/spacecmd/system.py:3253
 #, python-format
 msgid "Could not find system IDs for: %s"
 msgstr "找不到 %s 对应的系统 ID"
 
-#: ../src/spacecmd/system.py:3299 ../src/spacecmd/system.py:3327
+#: ../src/spacecmd/system.py:3295 ../src/spacecmd/system.py:3323
 msgid "This method is deprecated and will be removed in a future API version. Please use system_listeventhistory instead.\n"
 msgstr "此方法已弃用并会从将来的 API 版本中去除。请改为使用 system_listeventhistory。\n"
 
-#: ../src/spacecmd/system.py:3304
+#: ../src/spacecmd/system.py:3300
 msgid "system_listevents: List the event history for a system"
 msgstr "system_listevents：列出系统的事件历史记录"
 
-#: ../src/spacecmd/system.py:3305
+#: ../src/spacecmd/system.py:3301
 msgid "usage: system_listevents <SYSTEMS>"
 msgstr "用法：system_listevents <系统>"
 
-#: ../src/spacecmd/system.py:3360
+#: ../src/spacecmd/system.py:3356
 #, python-format
 msgid "Summary:   %s"
 msgstr "摘要：%s"
 
-#: ../src/spacecmd/system.py:3362
+#: ../src/spacecmd/system.py:3358
 #, python-format
 msgid "Details:   %s"
 msgstr "细节：%s"
 
-#: ../src/spacecmd/system.py:3371
+#: ../src/spacecmd/system.py:3367
 msgid "system_listeventhistory: List the event history for a system"
 msgstr "system_listeventhistory：列出系统的事件历史记录"
 
-#: ../src/spacecmd/system.py:3372
+#: ../src/spacecmd/system.py:3368
 msgid ""
 "usage: system_listeventhistory <SYSTEMS> [options]\n"
 "\n"
@@ -7500,179 +7487,179 @@ msgstr ""
 "  -o OFFSET 跳过第一个事件。如果未同时指定 -l，则忽略该选项。[默认值：0]\n"
 "  -l LIMIT 将结果限定为指定数量的事件。[默认值：无限制]"
 
-#: ../src/spacecmd/system.py:3425
+#: ../src/spacecmd/system.py:3421
 msgid "Invalid offset"
 msgstr "偏移无效"
 
-#: ../src/spacecmd/system.py:3432
+#: ../src/spacecmd/system.py:3428
 msgid "Invalid limit"
 msgstr "限制无效"
 
-#: ../src/spacecmd/system.py:3464
+#: ../src/spacecmd/system.py:3460
 #, python-format
 msgid "Id:           %s"
 msgstr "ID：           %s"
 
-#: ../src/spacecmd/system.py:3465
+#: ../src/spacecmd/system.py:3461
 #, python-format
 msgid "History type: %s"
 msgstr "历史记录类型：%s"
 
-#: ../src/spacecmd/system.py:3466
+#: ../src/spacecmd/system.py:3462
 #, python-format
 msgid "Status:       %s"
 msgstr "状态：            %s"
 
-#: ../src/spacecmd/system.py:3467
+#: ../src/spacecmd/system.py:3463
 #, python-format
 msgid "Summary:      %s"
 msgstr "摘要：             %s"
 
-#: ../src/spacecmd/system.py:3468
+#: ../src/spacecmd/system.py:3464
 #, python-format
 msgid "Completed:    %s"
 msgstr "完成时间：       %s"
 
-#: ../src/spacecmd/system.py:3477
+#: ../src/spacecmd/system.py:3473
 msgid "system_eventdetails: Retrieve the details of an event for a system"
 msgstr "system_eventdetails：检索系统事件的细节"
 
-#: ../src/spacecmd/system.py:3478
+#: ../src/spacecmd/system.py:3474
 msgid "usage: system_eventdetails <SYSTEM> <EVENT>"
 msgstr "用法：system_eventdetails <系统> <事件>"
 
-#: ../src/spacecmd/system.py:3518
+#: ../src/spacecmd/system.py:3514
 msgid "No event specified"
 msgstr "未指定事件"
 
-#: ../src/spacecmd/system.py:3524
+#: ../src/spacecmd/system.py:3520
 msgid "Invalid event id"
 msgstr "事件 ID 无效"
 
 #. pylint: disable-next=consider-using-f-string
-#: ../src/spacecmd/system.py:3551
+#: ../src/spacecmd/system.py:3547
 #, python-format
 msgid "No event %s found in the history of system %s"
 msgstr "在系统 %s 的历史记录中找不到事件 %s"
 
-#: ../src/spacecmd/system.py:3557
+#: ../src/spacecmd/system.py:3553
 #, python-format
 msgid "Id:              %s"
 msgstr "ID：               %s"
 
-#: ../src/spacecmd/system.py:3559
+#: ../src/spacecmd/system.py:3555
 #, python-format
 msgid "History type:    %s"
 msgstr "历史记录类型：%s"
 
-#: ../src/spacecmd/system.py:3560
+#: ../src/spacecmd/system.py:3556
 #, python-format
 msgid "Status:          %s"
 msgstr "状态：            %s"
 
-#: ../src/spacecmd/system.py:3561
+#: ../src/spacecmd/system.py:3557
 #, python-format
 msgid "Summary:         %s"
 msgstr "摘要：              %s"
 
-#: ../src/spacecmd/system.py:3563
+#: ../src/spacecmd/system.py:3559
 #, python-format
 msgid "Created:         %s"
 msgstr "创建时间：       %s"
 
-#: ../src/spacecmd/system.py:3564
+#: ../src/spacecmd/system.py:3560
 #, python-format
 msgid "Picked up:       %s"
 msgstr "提取时间：      %s"
 
-#: ../src/spacecmd/system.py:3565
+#: ../src/spacecmd/system.py:3561
 #, python-format
 msgid "Completed:       %s"
 msgstr "完成时间：      %s"
 
-#: ../src/spacecmd/system.py:3569
+#: ../src/spacecmd/system.py:3565
 #, python-format
 msgid "Earliest action: %s"
 msgstr "最早的操作：%s"
 
-#: ../src/spacecmd/system.py:3570
+#: ../src/spacecmd/system.py:3566
 #, python-format
 msgid "Result message:  %s"
 msgstr "结果消息：%s"
 
-#: ../src/spacecmd/system.py:3571
+#: ../src/spacecmd/system.py:3567
 #, python-format
 msgid "Result code:     %s"
 msgstr "结果代码：%s"
 
-#: ../src/spacecmd/system.py:3576
+#: ../src/spacecmd/system.py:3572
 msgid "Additional info:"
 msgstr "其他信息："
 
-#: ../src/spacecmd/system.py:3585
+#: ../src/spacecmd/system.py:3581
 #, python-format
 msgid "    Result:          %s"
 msgstr "    结果：          %s"
 
-#: ../src/spacecmd/system.py:3586
+#: ../src/spacecmd/system.py:3582
 #, python-format
 msgid "    Detail:          %s"
 msgstr "    细节：          %s"
 
-#: ../src/spacecmd/system.py:3595
+#: ../src/spacecmd/system.py:3591
 msgid "system_listentitlements: List the entitlements for a system"
 msgstr "system_listentitlements：列出系统的权利"
 
-#: ../src/spacecmd/system.py:3596
+#: ../src/spacecmd/system.py:3592
 msgid "usage: system_listentitlements <SYSTEMS>"
 msgstr "用法：system_listentitlements <系统>"
 
-#: ../src/spacecmd/system.py:3650
+#: ../src/spacecmd/system.py:3646
 msgid "system_addentitlements: Add entitlements to a system"
 msgstr "system_addentitlements：将权利添加到系统"
 
-#: ../src/spacecmd/system.py:3651
+#: ../src/spacecmd/system.py:3647
 msgid "usage: system_addentitlements <SYSTEMS> ENTITLEMENT"
 msgstr "用法：system_addentitlements <系统> ENTITLEMENT"
 
-#: ../src/spacecmd/system.py:3706
+#: ../src/spacecmd/system.py:3702
 msgid "system_removeentitlement: Remove an entitlement from a system"
 msgstr "system_removeentitlement：从系统中去除权利"
 
-#: ../src/spacecmd/system.py:3707
+#: ../src/spacecmd/system.py:3703
 msgid "usage: system_removeentitlement <SYSTEMS> ENTITLEMENT"
 msgstr "用法：system_removeentitlement <系统> ENTITLEMENT"
 
-#: ../src/spacecmd/system.py:3762
+#: ../src/spacecmd/system.py:3758
 msgid "system_listpackageprofiles: List all package profiles"
 msgstr "system_listpackageprofiles：列出所有软件包配置文件"
 
-#: ../src/spacecmd/system.py:3763
+#: ../src/spacecmd/system.py:3759
 msgid "usage: system_listpackageprofiles"
 msgstr "用法：system_listpackageprofiles"
 
-#: ../src/spacecmd/system.py:3783
+#: ../src/spacecmd/system.py:3779
 msgid "system_deletepackageprofile: Delete a package profile"
 msgstr "system_deletepackageprofile：删除软件包配置文件"
 
-#: ../src/spacecmd/system.py:3784
+#: ../src/spacecmd/system.py:3780
 msgid "usage: system_deletepackageprofile PROFILE"
 msgstr "用法：system_deletepackageprofile PROFILE"
 
-#: ../src/spacecmd/system.py:3812
+#: ../src/spacecmd/system.py:3808
 msgid "Delete this profile [y/N]:"
 msgstr "删除此配置文件 [y/N]："
 
-#: ../src/spacecmd/system.py:3823
+#: ../src/spacecmd/system.py:3819
 #, python-format
 msgid "%s is not a valid profile"
 msgstr "%s 不是有效的配置文件"
 
-#: ../src/spacecmd/system.py:3835
+#: ../src/spacecmd/system.py:3831
 msgid "system_createpackageprofile: Create a package profile"
 msgstr "system_createpackageprofile：创建软件包配置文件"
 
-#: ../src/spacecmd/system.py:3836
+#: ../src/spacecmd/system.py:3832
 msgid ""
 "usage: system_createpackageprofile SYSTEM [options]\n"
 "\n"
@@ -7686,44 +7673,44 @@ msgstr ""
 "  -n 名称\n"
 "  -d 说明"
 
-#: ../src/spacecmd/system.py:3868
+#: ../src/spacecmd/system.py:3864
 msgid "Profile Label:"
 msgstr "配置文件标签："
 
-#: ../src/spacecmd/system.py:3872
+#: ../src/spacecmd/system.py:3868
 msgid "A profile name is required"
 msgstr "必须指定配置文件名称"
 
-#: ../src/spacecmd/system.py:3876
+#: ../src/spacecmd/system.py:3872
 msgid "A profile description is required"
 msgstr "必须指定配置文件说明"
 
-#: ../src/spacecmd/system.py:3883
+#: ../src/spacecmd/system.py:3879
 #, python-format
 msgid "Created package profile '%s'"
 msgstr "已创建软件包配置文件 '%s'"
 
-#: ../src/spacecmd/system.py:3892
+#: ../src/spacecmd/system.py:3888
 msgid "system_comparepackageprofile: Compare a system against a package profile"
 msgstr "system_comparepackageprofile：将系统与软件包配置文件进行比较"
 
-#: ../src/spacecmd/system.py:3893
+#: ../src/spacecmd/system.py:3889
 msgid "usage: system_comparepackageprofile <SYSTEMS> PROFILE"
 msgstr "用法：system_comparepackageprofile <系统> PROFILE"
 
-#: ../src/spacecmd/system.py:3962
+#: ../src/spacecmd/system.py:3958
 msgid "system_comparepackages: Compare the packages between two systems"
 msgstr "system_comparepackages：比较两个系统的软件包"
 
-#: ../src/spacecmd/system.py:3963
+#: ../src/spacecmd/system.py:3959
 msgid "usage: system_comparepackages SOME_SYSTEM ANOTHER_SYSTEM"
 msgstr "用法：system_comparepackages SOME_SYSTEM ANOTHER_SYSTEM"
 
-#: ../src/spacecmd/system.py:3996
+#: ../src/spacecmd/system.py:3992
 msgid "system_syncpackages: Sync packages between two systems"
 msgstr "system_syncpackages：同步两个系统的软件包"
 
-#: ../src/spacecmd/system.py:3997
+#: ../src/spacecmd/system.py:3993
 msgid ""
 "usage: system_syncpackages SOURCE TARGET [options]\n"
 "\n"
@@ -7735,85 +7722,85 @@ msgstr ""
 "选项：\n"
 "    -s 开始时间"
 
-#: ../src/spacecmd/system.py:4046
+#: ../src/spacecmd/system.py:4042
 msgid "Sync packages [y/N]:"
 msgstr "同步软件包 [y/N]："
 
-#: ../src/spacecmd/system.py:4089
+#: ../src/spacecmd/system.py:4085
 #, python-format
 msgid "Failed to filter package list, package %s"
 msgstr "无法过滤软件包列表，找到的软件包 %s"
 
-#: ../src/spacecmd/system.py:4090
+#: ../src/spacecmd/system.py:4086
 msgid "found with no arch or arch_label"
 msgstr "没有体系结构或体系结构标签"
 
-#: ../src/spacecmd/system.py:4142
+#: ../src/spacecmd/system.py:4138
 msgid "System Version"
 msgstr "系统版本"
 
-#: ../src/spacecmd/system.py:4143
+#: ../src/spacecmd/system.py:4139
 msgid "Channel Version"
 msgstr "通道版本"
 
-#: ../src/spacecmd/system.py:4173
+#: ../src/spacecmd/system.py:4169
 msgid "Channel_newer_than_system"
 msgstr "Channel_newer_than_system"
 
-#: ../src/spacecmd/system.py:4194
+#: ../src/spacecmd/system.py:4190
 msgid "System_newer_than_channel"
 msgstr "System_newer_than_channel"
 
-#: ../src/spacecmd/system.py:4210
+#: ../src/spacecmd/system.py:4206
 msgid "Missing_in_channel"
 msgstr "Missing_in_channel"
 
-#: ../src/spacecmd/system.py:4216
+#: ../src/spacecmd/system.py:4212
 msgid "system_comparewithchannel: Compare the installed packages on a"
 msgstr "system_comparewithchannel：将某个系统上安装的软件包"
 
-#: ../src/spacecmd/system.py:4217
+#: ../src/spacecmd/system.py:4213
 msgid "                           system with those in the channels it is"
 msgstr "                           与它注册到的通道或者（可选）"
 
-#: ../src/spacecmd/system.py:4218
+#: ../src/spacecmd/system.py:4214
 msgid "                           registerd to, or optionally some other"
 msgstr "                           其他某个通道中的软件包进行"
 
-#: ../src/spacecmd/system.py:4219
+#: ../src/spacecmd/system.py:4215
 msgid "                           channel"
 msgstr "                           比较"
 
-#: ../src/spacecmd/system.py:4220
+#: ../src/spacecmd/system.py:4216
 msgid "usage: system_comparewithchannel <SYSTEMS> [options]"
 msgstr "用法：system_comparewithchannel <系统> [选项]"
 
-#: ../src/spacecmd/system.py:4222
+#: ../src/spacecmd/system.py:4218
 msgid "         -c/--channel : Specific channel to compare against,"
 msgstr "         -c/--channel：要比较的特定通道，"
 
-#: ../src/spacecmd/system.py:4223
+#: ../src/spacecmd/system.py:4219
 msgid "                        default is those subscribed to, including"
 msgstr "                        默认为已订阅的通道，包括"
 
-#: ../src/spacecmd/system.py:4224
+#: ../src/spacecmd/system.py:4220
 msgid "                        child channels"
 msgstr "                        子通道"
 
-#: ../src/spacecmd/system.py:4280
+#: ../src/spacecmd/system.py:4276
 msgid "Specified channel does not exist"
 msgstr "指定的通道不存在"
 
-#: ../src/spacecmd/system.py:4294
+#: ../src/spacecmd/system.py:4290
 #, python-format
 msgid "system %s is not subscribed to any channel!"
 msgstr "系统 %s 未订阅任何通道！"
 
-#: ../src/spacecmd/system.py:4298
+#: ../src/spacecmd/system.py:4294
 msgid "Please subscribe to a channel, or specify achannel to compare with"
 msgstr "请订阅一个通道，或指定要比较的通道"
 
-#: ../src/spacecmd/system.py:4336
+#: ../src/spacecmd/system.py:4332
 #, python-format
 msgid ""
 "\n"
@@ -7822,11 +7809,11 @@ msgstr ""
 "\n"
 "系统：%s"
 
-#: ../src/spacecmd/system.py:4364
+#: ../src/spacecmd/system.py:4360
 msgid "system_schedulehardwarerefresh: Schedule a hardware refresh for a system"
 msgstr "system_schedulehardwarerefresh：为系统安排硬件刷新"
 
-#: ../src/spacecmd/system.py:4365
+#: ../src/spacecmd/system.py:4361
 msgid ""
 "usage: system_schedulehardwarerefresh <SYSTEMS> [options]\n"
 "\n"
@@ -7838,11 +7825,11 @@ msgstr ""
 "选项：\n"
 "  -s 开始时间"
 
-#: ../src/spacecmd/system.py:4430
+#: ../src/spacecmd/system.py:4426
 msgid "system_schedulepackagerefresh: Schedule a software package refresh for a system"
 msgstr "system_schedulepackagerefresh：为系统安排软件包刷新"
 
-#: ../src/spacecmd/system.py:4433
+#: ../src/spacecmd/system.py:4429
 msgid ""
 "usage: system_schedulepackagerefresh <SYSTEMS> [options])\n"
 "\n"
@@ -7854,31 +7841,31 @@ msgstr ""
 "选项：\n"
 "  -s 开始时间"
 
-#: ../src/spacecmd/system.py:4497
+#: ../src/spacecmd/system.py:4493
 msgid "system_show_packageversion: Shows version of installed package on given system(s)"
 msgstr "system_show_packageversion：显示给定系统上安装的软件包版本"
 
-#: ../src/spacecmd/system.py:4500
+#: ../src/spacecmd/system.py:4496
 msgid "usage: system_show_packageversion <SYSTEM> <PACKAGE>"
 msgstr "用法：system_show_packageversion <系统> <软件包>"
 
-#: ../src/spacecmd/system.py:4533
+#: ../src/spacecmd/system.py:4529
 msgid "Package\tVersion\tRelease\tEpoch\tArch\tSystem"
 msgstr "软件包\t版本\t发行版\t纪元\t体系结构\t系统"
 
-#: ../src/spacecmd/system.py:4564
+#: ../src/spacecmd/system.py:4560
 msgid "system_setcontactmethod: Set the contact method for given system(s)."
 msgstr "system_setcontactmethod：为给定的系统设置联系方法。"
 
-#: ../src/spacecmd/system.py:4566
+#: ../src/spacecmd/system.py:4562
 msgid "usage: system_setcontactmethod <SYSTEMS> <CONTACT_METHOD>"
 msgstr "用法：system_setcontactmethod <系统> <联系方法>"
 
-#: ../src/spacecmd/system.py:4619
+#: ../src/spacecmd/system.py:4615
 msgid "system_scheduleapplyconfigchannels: Schedule applying the assigned config channels to the System (Minion only)"
 msgstr "system_scheduleapplyconfigchannels：安排将分配的配置通道应用到系统（仅限受控端）"
 
-#: ../src/spacecmd/system.py:4623
+#: ../src/spacecmd/system.py:4619
 msgid ""
 "usage: scheduleapplyconfigchannels <SYSTEMS> [options]\n"
 "\n"
@@ -7890,55 +7877,55 @@ msgstr ""
 "    选项：\n"
 "        -s 开始时间"
 
-#: ../src/spacecmd/system.py:4673
+#: ../src/spacecmd/system.py:4669
 msgid "Schedule applying config channels to these systems [y/N]:"
 msgstr "安排将配置通道应用到这些系统 [y/N]："
 
-#: ../src/spacecmd/system.py:4693
+#: ../src/spacecmd/system.py:4689
 msgid "system_listmigrationtargets: List possible migration targets for given systems."
 msgstr "system_listmigrationtargets：列出给定系统的可能迁移目标。"
 
-#: ../src/spacecmd/system.py:4696
+#: ../src/spacecmd/system.py:4692
 msgid "usage: system_listmigrationtargets <SYSTEMS>"
 msgstr "用法：system_listmigrationtargets <系统>"
 
-#: ../src/spacecmd/system.py:4724
+#: ../src/spacecmd/system.py:4720
 msgid "WARN: Cannot find system "
 msgstr "警告：找不到系统 "
 
-#: ../src/spacecmd/system.py:4727
+#: ../src/spacecmd/system.py:4723
 msgid "System "
 msgstr "系统 "
 
-#: ../src/spacecmd/system.py:4731
+#: ../src/spacecmd/system.py:4727
 msgid "  No migration targets"
 msgstr "  无迁移目标"
 
-#: ../src/spacecmd/system.py:4734
+#: ../src/spacecmd/system.py:4730
 msgid "  Target #"
 msgstr "  目标编号"
 
-#: ../src/spacecmd/system.py:4735
+#: ../src/spacecmd/system.py:4731
 msgid "    IDs: "
 msgstr "    ID： "
 
-#: ../src/spacecmd/system.py:4736
+#: ../src/spacecmd/system.py:4732
 msgid "    Friendly names: "
 msgstr "    友好名称： "
 
-#: ../src/spacecmd/system.py:4745 ../src/spacecmd/system.py:4773
+#: ../src/spacecmd/system.py:4741 ../src/spacecmd/system.py:4769
 msgid "This method is deprecated and will be removed in a future API version. Please use system_scheduleproductmigration instead."
 msgstr "此方法已弃用并会从将来的 API 版本中去除。请改为使用 system_scheduleproductmigration。"
 
-#: ../src/spacecmd/system.py:4750 ../src/spacecmd/system.py:4778
+#: ../src/spacecmd/system.py:4746 ../src/spacecmd/system.py:4774
 msgid "This method is deprecated and will be removed in a future API version"
 msgstr "此方法已弃用并会从将来的 API 版本中去除"
 
-#: ../src/spacecmd/system.py:4753
+#: ../src/spacecmd/system.py:4749
 msgid "system_schedulespmigration: Schedule a Service Pack migration for systems."
 msgstr "system_schedulespmigration：为系统安排服务包迁移。"
 
-#: ../src/spacecmd/system.py:4757
+#: ../src/spacecmd/system.py:4753
 msgid ""
 "usage: system_schedulespmigration <SYSTEM> <BASE_CHANNEL_LABEL> <MIGRATION_TARGET> [options] \n"
 "    For MIGRATION_TARGET parameter see system_listmigrationtargets. \n"
@@ -7956,11 +7943,11 @@ msgstr ""
 "        -d 如果您要执行试运行，请传递此标志\n"
 "        -c 子通道（逗号分隔的子通道标签（不带空格））"
 
-#: ../src/spacecmd/system.py:4788
+#: ../src/spacecmd/system.py:4784
 msgid "system_scheduleproductmigration: Schedule a Product migration for systems."
 msgstr "system_scheduleproductmigration：为系统安排服务产品迁移。"
 
-#: ../src/spacecmd/system.py:4792
+#: ../src/spacecmd/system.py:4788
 msgid ""
 "usage: system_scheduleproductmigration <SYSTEM> <BASE_CHANNEL_LABEL> <MIGRATION_TARGET> [options] \n"
 "    For MIGRATION_TARGET parameter see system_listmigrationtargets. \n"
@@ -7982,31 +7969,31 @@ msgstr ""
 "        -r 如果您要去除没有后继版本的产品，请传递此标志 \n"
 "        -c 子通道（逗号分隔的子通道标签（不含空格））"
 
-#: ../src/spacecmd/system.py:4851
+#: ../src/spacecmd/system.py:4847
 msgid "Cannot find system "
 msgstr "找不到系统 "
 
-#: ../src/spacecmd/system.py:4851
+#: ../src/spacecmd/system.py:4847
 msgid ". Skipping it."
 msgstr "。正在跳过。"
 
-#: ../src/spacecmd/system.py:4855
+#: ../src/spacecmd/system.py:4851
 msgid "Scheduling Product migration for system "
 msgstr "正在为以下系统安排产品迁移 "
 
-#: ../src/spacecmd/system.py:4856
+#: ../src/spacecmd/system.py:4852
 msgid "Migration target "
 msgstr "迁移目标 "
 
-#: ../src/spacecmd/system.py:4869
+#: ../src/spacecmd/system.py:4865
 msgid "Scheduled action ID: "
 msgstr "已安排操作 ID： "
 
-#: ../src/spacecmd/system.py:4880
+#: ../src/spacecmd/system.py:4876
 msgid "system_bootstrap: Bootstrap a system for management via either Salt or Salt SSH."
 msgstr "system_bootstrap：引导系统以通过 Salt 或 Salt SSH 进行管理。"
 
-#: ../src/spacecmd/system.py:4883
+#: ../src/spacecmd/system.py:4879
 msgid ""
 "usage: bootstrap [options]\n"
 "\n"
@@ -8038,85 +8025,82 @@ msgstr ""
 "        --saltssh\n"
 "        "
 
-#: ../src/spacecmd/system.py:4917
+#: ../src/spacecmd/system.py:4913
 msgid "Hostname:"
 msgstr "主机名："
 
-#: ../src/spacecmd/system.py:4918
+#: ../src/spacecmd/system.py:4914
 msgid "Port [22]:"
 msgstr "端口 [22]："
 
-#: ../src/spacecmd/system.py:4921
+#: ../src/spacecmd/system.py:4917
 msgid "SSH User [root]:"
 msgstr "SSH 用户 [root]："
 
-#: ../src/spacecmd/system.py:4924
+#: ../src/spacecmd/system.py:4920
 msgid "SSH Password:"
 msgstr "SSH 口令："
 
-#: ../src/spacecmd/system.py:4926
+#: ../src/spacecmd/system.py:4922
 msgid "SSH Private Key File:"
 msgstr "SSH 私用密钥文件："
 
-#: ../src/spacecmd/system.py:4927
+#: ../src/spacecmd/system.py:4923
 msgid "SSH Private Key Password:"
 msgstr "SSH 私用密钥口令："
 
-#: ../src/spacecmd/system.py:4930
+#: ../src/spacecmd/system.py:4926
 msgid "Activation Key:"
 msgstr "激活密钥："
 
-#: ../src/spacecmd/system.py:4933
+#: ../src/spacecmd/system.py:4929
 msgid "Reactivation Key:"
 msgstr "重新激活密钥："
 
-#: ../src/spacecmd/system.py:4934
+#: ../src/spacecmd/system.py:4930
 msgid "Proxy System ID:"
 msgstr "代理系统 ID："
 
-#: ../src/spacecmd/system.py:4936
+#: ../src/spacecmd/system.py:4932
 msgid "Manage with Salt SSH"
 msgstr "使用 Salt SSH 管理"
 
-#: ../src/spacecmd/system.py:4942
+#: ../src/spacecmd/system.py:4938
 msgid "Provided port must be numeric"
 msgstr "提供的端口必须是数字"
 
-#: ../src/spacecmd/system.py:4947
+#: ../src/spacecmd/system.py:4943
 msgid "Hostname must be provided"
 msgstr "必须提供主机名"
 
-#: ../src/spacecmd/system.py:4950
+#: ../src/spacecmd/system.py:4946
 msgid "Either a SSH Password or a private key must be provided"
 msgstr "必须提供 SSH 口令或私用密钥"
 
-#: ../src/spacecmd/system.py:4959
+#: ../src/spacecmd/system.py:4955
 msgid "Server is not supporting reactivation keys at bootstrap time"
 msgstr "服务器在引导时不支持重新激活密钥"
 
 #. pylint: disable-next=consider-using-f-string
-#: ../src/spacecmd/system.py:4968
-#, python-brace-format
+#: ../src/spacecmd/system.py:4964
 msgid "Bootstrapping '{}'. This may take a while."
 msgstr "正在引导 \"{}\"。这可能需要一段时间。"
 
-#: ../src/spacecmd/system.py:4997
+#: ../src/spacecmd/system.py:4993
 msgid "Initial phase successfully finished. Check event history for actions still running"
 msgstr "已成功完成初始阶段。对于仍在运行的操作，请查看事件历史记录"
 
-#: ../src/spacecmd/system.py:5009
+#: ../src/spacecmd/system.py:5005
 msgid "system_needrebootafterupdate: Shows whether a reboot would be needed if available patches were applied"
 msgstr "system_needrebootafterupdate：显示应用可用补丁后是否需要重引导"
 
 #. pylint: disable-next=consider-using-f-string
-#: ../src/spacecmd/system.py:5058
-#, python-brace-format
+#: ../src/spacecmd/system.py:5054
 msgid "System '{}' needs to be rebooted after update"
 msgstr "系统 '{}' 更新后需要重引导"
 
 #. pylint: disable-next=consider-using-f-string
-#: ../src/spacecmd/system.py:5067
-#, python-brace-format
+#: ../src/spacecmd/system.py:5063
 msgid "No reboot needed for system '{}' after applying available updates"
 msgstr "系统 '{}' 应用可用更新后无需重引导"
 
@@ -8468,7 +8452,6 @@ msgid "Skipping usage of common strings: number of substrings differ"
 msgstr "正在跳过公用字符串的使用：子字符串数目不同"
 
 #: ../src/spacecmd/utils.py:992
-#, python-brace-format
 msgid "Parameter {} not a string type, but {}."
 msgstr "参数 {} 不是字符串类型，而是 {}。"
 

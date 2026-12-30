@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 21:39+0100\n"
+"POT-Creation-Date: 2026-12-30 16:57+0100\n"
 "PO-Revision-Date: 2026-11-20 20:13+0000\n"
 "Last-Translator: Ferdinand Galko <galko.ferdinand@gmail.com>\n"
 "Language-Team: Slovak <https://l10n.opensuse.org/projects/uyuni/spacecmd/sk/>\n"
@@ -301,20 +301,20 @@ msgid "Contact Method:         %s"
 msgstr "Kontaktná metóda:         %s"
 
 #: ../src/spacecmd/activationkey.py:1037 ../src/spacecmd/kickstart.py:470
-#: ../src/spacecmd/system.py:3105
+#: ../src/spacecmd/system.py:3101
 msgid "Software Channels"
 msgstr "Softvérové kanály"
 
 #: ../src/spacecmd/activationkey.py:1046 ../src/spacecmd/configchannel.py:864
-#: ../src/spacecmd/configchannel.py:982 ../src/spacecmd/system.py:3115
+#: ../src/spacecmd/configchannel.py:982 ../src/spacecmd/system.py:3111
 msgid "Configuration Channels"
 msgstr "Konfiguračné kanály"
 
-#: ../src/spacecmd/activationkey.py:1052 ../src/spacecmd/system.py:3120
+#: ../src/spacecmd/activationkey.py:1052 ../src/spacecmd/system.py:3116
 msgid "Entitlements"
 msgstr "Oprávnenia"
 
-#: ../src/spacecmd/activationkey.py:1057 ../src/spacecmd/system.py:3126
+#: ../src/spacecmd/activationkey.py:1057 ../src/spacecmd/system.py:3122
 msgid "System Groups"
 msgstr "Systémové skupiny"
 
@@ -426,7 +426,6 @@ msgid "File %s exists, confirm overwrite file? (y/n)"
 msgstr "Súbor %s existuje, potvrďte prepísanie súboru? (a/n)"
 
 #: ../src/spacecmd/activationkey.py:1440
-#, python-brace-format
 msgid "Failed to save exported keys to file: {}"
 msgstr "Zlyhalo uloženie exportovaných kľúčov do súboru: {}"
 
@@ -495,7 +494,7 @@ msgstr ""
 "                   potomkov, názvoch konfiguračných kanálov "
 
 #: ../src/spacecmd/activationkey.py:1599 ../src/spacecmd/kickstart.py:507
-#: ../src/spacecmd/system.py:3100
+#: ../src/spacecmd/system.py:3096
 msgid "Activation Keys"
 msgstr "Aktivačné kľúče"
 
@@ -602,7 +601,7 @@ msgstr "použitie: activationkey_setdescription KĽÚČ POPIS"
 msgid "activationkey_setcontactmethod: Set the contact method to use for systems registered with this key."
 msgstr "activationkey_setcontactmethod: Nastaviť kontaktnú metódu, ktorá sa má použiť pre systémy registrované s týmto kľúčom."
 
-#: ../src/spacecmd/activationkey.py:1971 ../src/spacecmd/system.py:4565
+#: ../src/spacecmd/activationkey.py:1971 ../src/spacecmd/system.py:4561
 msgid "Available contact methods: "
 msgstr "Dostupné kontaktné metódy: "
 
@@ -614,7 +613,7 @@ msgstr "použitie: activationkey_setcontactmethod KĽÚČ KONTAKTNÁ_METÓDA"
 msgid "api: call server API with arguments directly"
 msgstr "api: volať API servera priamo s argumentmi"
 
-#: ../src/spacecmd/api.py:50
+#: ../src/spacecmd/api.py:48
 #, python-format
 msgid ""
 "usage: api [options] API_STRING)\n"
@@ -645,19 +644,19 @@ msgstr ""
 "  api -A \"rhel-i386-server-5,2011-04-01,2011-05-01\" -F \"%(name)s\" \\\n"
 "      channel.software.listAllPackages\n"
 
-#: ../src/spacecmd/api.py:89
+#: ../src/spacecmd/api.py:91
+#, python-format
+msgid "No such API: %s"
+msgstr "Žiadne také API: %s"
+
+#: ../src/spacecmd/api.py:118
 #, python-format
 msgid "Could not open to write: %s"
 msgstr "Nepodarilo sa otvoriť na zápis: %s"
 
-#: ../src/spacecmd/api.py:90
+#: ../src/spacecmd/api.py:119
 msgid "Fallback output to stdout"
 msgstr "Núdzový výstup na stdout"
-
-#: ../src/spacecmd/api.py:99
-#, python-format
-msgid "No such API: %s"
-msgstr "Žiadne také API: %s"
 
 #: ../src/spacecmd/configchannel.py:54
 msgid "configchannel_list: List all configuration channels"
@@ -681,8 +680,8 @@ msgstr "použitie: configchannel_listsystems KANÁL"
 
 #: ../src/spacecmd/configchannel.py:86 ../src/spacecmd/configchannel.py:123
 #: ../src/spacecmd/group.py:603 ../src/spacecmd/group.py:662
-#: ../src/spacecmd/group.py:700 ../src/spacecmd/system.py:3388
-#: ../src/spacecmd/system.py:3494
+#: ../src/spacecmd/group.py:700 ../src/spacecmd/system.py:3384
+#: ../src/spacecmd/system.py:3490
 msgid "This version of the API doesn't support this method"
 msgstr "Táto verzia API nepodporuje túto metódu"
 
@@ -934,7 +933,7 @@ msgstr "Označenie:"
 #: ../src/spacecmd/configchannel.py:517 ../src/spacecmd/cryptokey.py:118
 #: ../src/spacecmd/custominfo.py:63 ../src/spacecmd/custominfo.py:217
 #: ../src/spacecmd/group.py:195 ../src/spacecmd/softwarechannel.py:877
-#: ../src/spacecmd/system.py:3869
+#: ../src/spacecmd/system.py:3865
 msgid "Description:"
 msgstr "Popis:"
 
@@ -1266,7 +1265,6 @@ msgid "Exporting cc %s to %s"
 msgstr "Exportovanie cc %s do %s"
 
 #: ../src/spacecmd/configchannel.py:1352
-#, python-brace-format
 msgid "File '{}' exists, confirm overwrite file? (y/n)"
 msgstr "Súbor '{}' existuje, potvrďte prepísanie súboru? (a/n)"
 
@@ -1588,7 +1586,6 @@ msgid "usage: custominfo_details KEY ..."
 msgstr "použitie: custominfo_details KĽÚČ ..."
 
 #: ../src/spacecmd/custominfo.py:167
-#, python-brace-format
 msgid "No keys matched argument '{}'."
 msgstr "Žiadne kľúče sa nezhodujú s argumentom '{}'."
 
@@ -1674,7 +1671,7 @@ msgstr "Neplatný inštalovaný typ"
 msgid "A path is required"
 msgstr "Vyžaduje sa cesta"
 
-#: ../src/spacecmd/distribution.py:139 ../src/spacecmd/system.py:2758
+#: ../src/spacecmd/distribution.py:139 ../src/spacecmd/system.py:2754
 msgid "A base channel is required"
 msgstr "Vyžaduje sa základný kanál"
 
@@ -1793,8 +1790,8 @@ msgstr ""
 #: ../src/spacecmd/errata.py:128 ../src/spacecmd/system.py:446
 #: ../src/spacecmd/system.py:763 ../src/spacecmd/system.py:928
 #: ../src/spacecmd/system.py:1071 ../src/spacecmd/system.py:1881
-#: ../src/spacecmd/system.py:4031 ../src/spacecmd/system.py:4394
-#: ../src/spacecmd/system.py:4461 ../src/spacecmd/system.py:4648
+#: ../src/spacecmd/system.py:4027 ../src/spacecmd/system.py:4390
+#: ../src/spacecmd/system.py:4457 ../src/spacecmd/system.py:4644
 msgid "Start Time [now]:"
 msgstr "Čas spustenia [teraz]:"
 
@@ -1810,8 +1807,8 @@ msgstr "Systémy             opráv chýb"
 #: ../src/spacecmd/errata.py:190 ../src/spacecmd/system.py:260
 #: ../src/spacecmd/system.py:496 ../src/spacecmd/system.py:865
 #: ../src/spacecmd/system.py:995 ../src/spacecmd/system.py:1154
-#: ../src/spacecmd/system.py:1900 ../src/spacecmd/system.py:4044
-#: ../src/spacecmd/system.py:4667
+#: ../src/spacecmd/system.py:1900 ../src/spacecmd/system.py:4040
+#: ../src/spacecmd/system.py:4663
 #, python-format
 msgid "Start Time: %s"
 msgstr "Čas spustenia: %s"
@@ -2067,7 +2064,7 @@ msgstr "použitie: group_removesystems SKUPINA <SYSTÉMY>"
 #: ../src/spacecmd/group.py:157 ../src/spacecmd/system.py:137
 #: ../src/spacecmd/system.py:262 ../src/spacecmd/system.py:504
 #: ../src/spacecmd/system.py:1579 ../src/spacecmd/system.py:1902
-#: ../src/spacecmd/system.py:4669
+#: ../src/spacecmd/system.py:4665
 msgid "Systems"
 msgstr "Systémy"
 
@@ -2077,8 +2074,8 @@ msgstr "Odstrániť tieto systémy [a/N]:"
 
 #: ../src/spacecmd/group.py:169 ../src/spacecmd/schedule.py:414
 #: ../src/spacecmd/ssm.py:92 ../src/spacecmd/ssm.py:144
-#: ../src/spacecmd/ssm.py:198 ../src/spacecmd/system.py:4718
-#: ../src/spacecmd/system.py:4831
+#: ../src/spacecmd/ssm.py:198 ../src/spacecmd/system.py:4714
+#: ../src/spacecmd/system.py:4827
 msgid "No systems found"
 msgstr "Nenašli sa žiadne systémy"
 
@@ -3651,7 +3648,6 @@ msgstr "Pre názov %s nebola nájdená žiadna organizácia"
 #: ../src/spacecmd/org.py:229 ../src/spacecmd/org.py:264
 #: ../src/spacecmd/org.py:300 ../src/spacecmd/org.py:338
 #: ../src/spacecmd/org.py:460 ../src/spacecmd/org.py:497
-#, python-brace-format
 msgid "Organisation '{}' was not found"
 msgstr "Organizácia '{}' nebola nájdená"
 
@@ -3681,7 +3677,6 @@ msgid "No trust organisation found for the name %s"
 msgstr "Pre názov %s nebola nájdená žiadna dôveryhodná organizácia"
 
 #: ../src/spacecmd/org.py:304 ../src/spacecmd/org.py:342
-#, python-brace-format
 msgid "Organisation '{}' to trust for, was not found"
 msgstr "Organizácia '{}', ktorej možno dôverovať, nebola nájdená"
 
@@ -3715,7 +3710,6 @@ msgid "No trusted organisation found for the name %s"
 msgstr "Pre názov %s nebola nájdená žiadna dôveryhodná organizácia"
 
 #: ../src/spacecmd/org.py:388
-#, python-brace-format
 msgid "Trusted organisation '{}' was not found"
 msgstr "Dôveryhodná organizácia '{}' nebola nájdená"
 
@@ -4031,6 +4025,27 @@ msgid "proxy_container_config: create a proxy system and return its configuratio
 msgstr "proxy_container_config: vytvoriť systém proxy a vrátiť jeho konfiguračný súbor"
 
 #: ../src/spacecmd/proxy.py:46
+#, fuzzy, python-format
+#| msgid ""
+#| "usage: proxy_container_config [options] PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL ROOT_CA CRT KEY\n"
+#| "\n"
+#| "parameters:\n"
+#| "  PROXY_FQDN  the unique, DNS-resolvable FQDN of this proxy.\n"
+#| "  SERVER_FQDN the fully qualified domain name of the server to connect to proxy to.\n"
+#| "  MAX_CACHE   the maximum cache size in MB. 60% of the storage is a good value.\n"
+#| "  EMAIL       the email of the proxy administrator\n"
+#| "  CA          path to the root CA used to sign the proxy certificate in PEM format\n"
+#| "  CRT         path to the proxy certificate in PEM format\n"
+#| "  KEY         path to the proxy certificate private key in PEM format\n"
+#| "\n"
+#| "options:\n"
+#| "  -o, --output Path where to create the generated configuration. Default: 'config.tar.gz'\n"
+#| "  -p, --ssh-port SSH port the proxy listens one. Default: 8022\n"
+#| "  -i, --intermediate-ca  Path to an intermediate CA used to sign the proxy\n"
+#| "            certicate in PEM format. May be provided multiple times.\n"
+#| "\n"
+#| "examples:\n"
+#| "  proxy_container_config -o config.zip proxy.lab server.lab 1024 proxy@acme.org root_ca.crt proxy.crt proxy.key\n"
 msgid ""
 "usage: proxy_container_config [options] PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL ROOT_CA CRT KEY\n"
 "\n"
@@ -4077,6 +4092,22 @@ msgid "proxy_container_config_nossl: create a proxy system and return its config
 msgstr "proxy_container_config_nossl: vytvoriť proxy systém a vrátiť jeho konfiguračný súbor bez SSL certifikátu"
 
 #: ../src/spacecmd/proxy.py:119
+#, fuzzy, python-format
+#| msgid ""
+#| "usage: proxy_container_config_nossl [options] PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL\n"
+#| "\n"
+#| "parameters:\n"
+#| "  PROXY_FQDN  the unique, DNS-resolvable FQDN of this proxy.\n"
+#| "  SERVER_FQDN the fully qualified domain name of the server to connect to proxy to.\n"
+#| "  MAX_CACHE   the maximum cache size in MB. 60% of the storage is a good value.\n"
+#| "  EMAIL       the email of the proxy administrator\n"
+#| "\n"
+#| "options:\n"
+#| "  -o, --output Path where to create the generated configuration. Default: 'config.tar.gz'\n"
+#| "  -p, --ssh-port SSH port the proxy listens one. Default: 8022\n"
+#| "\n"
+#| "examples:\n"
+#| "  proxy_container_config_nossl -o config.zip proxy.lab server.lab 51200 proxy@acme.org\n"
 msgid ""
 "usage: proxy_container_config_nossl [options] PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL\n"
 "\n"
@@ -4113,6 +4144,34 @@ msgid "proxy_container_config_generate_cert: create a proxy system and return it
 msgstr "proxy_container_config_generate_cert: vytvoriť systém proxy a vrátiť jeho konfiguračný súbor"
 
 #: ../src/spacecmd/proxy.py:174
+#, fuzzy, python-format
+#| msgid ""
+#| "usage: proxy_container_config_generate_cert PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL\n"
+#| "\n"
+#| "parameters:\n"
+#| "  PROXY_FQDN  the unique, DNS-resolvable FQDN of this proxy.\n"
+#| "  SERVER_FQDN the fully qualified domain name of the server to connect to proxy to.\n"
+#| "  MAX_CACHE   the maximum cache size in MB. 60% of the storage is a good value.\n"
+#| "  EMAIL       the email of the proxy administrator\n"
+#| "\n"
+#| "options:\n"
+#| "  -o, --output Path where to create the generated configuration. Default: 'config.tar.gz'\n"
+#| "  -p, --ssh-port SSH port the proxy listens one. Default: 8022\n"
+#| "  --ca-cert path to the certificate of the CA to use to generate a new proxy certificate.\n"
+#| "           Using /root/ssl-build/RHN-ORG-TRUSTED-SSL-CERT by default.\n"
+#| "  --ca-key path to the private key of the CA to use to generate a new proxy certificate.\n"
+#| "           Using /root/ssl-build/RHN-ORG-PRIVATE-SSL-KEY by default.\n"
+#| "  --ca-pass path to a file containing the password of the CA private key, will be prompted if not passed.\n"
+#| "  --ssl-cname alternate name of the proxy to set in the certificate. Can be provided multiple times\n"
+#| "  --ssl-country country code to set in the certificate. If omitted, default values from mgr-ssl-tool will be used.\n"
+#| "  --ssl-state state name to set in the certificate. If omitted, default values from mgr-ssl-tool will be used.\n"
+#| "  --ssl-city the city name to set in the certificate. If omitted, default values from mgr-ssl-tool will be used.\n"
+#| "  --ssl-org the organization name to set in the certificate. If omitted, default values from mgr-ssl-tool will be used.\n"
+#| "  --ssl-org-unit the organization unit name to set in the certificate. If omitted, default values from mgr-ssl-tool will be used.\n"
+#| "  --ssl-email the email to set in the certificate. If omitted, default values from mgr-ssl-tool will be used.\n"
+#| "\n"
+#| "examples:\n"
+#| "  proxy_container_config proxy.lab server.lab 1024 proxy@acme.org --ca-pass password-file\n"
 msgid ""
 "usage: proxy_container_config_generate_cert PROXY_FQDN SERVER_FQDN MAX_CACHE EMAIL\n"
 "\n"
@@ -4215,7 +4274,6 @@ msgid "Repository SSL Client Key:         %s"
 msgstr "Kľúč klienta SSL repozitára:         %s"
 
 #: ../src/spacecmd/repo.py:116
-#, python-brace-format
 msgid "No repositories found for '{}' query"
 msgstr "Pre dopyt '{}' neboli nájdené žiadne repozitáre"
 
@@ -4436,7 +4494,6 @@ msgid "%s  # Systems"
 msgstr "%s  # Systémy"
 
 #: ../src/spacecmd/report.py:197
-#, python-brace-format
 msgid "No errata found for '{}'"
 msgstr "Nenašli sa žiadne opravy chýb pre '{}'"
 
@@ -4458,20 +4515,20 @@ msgstr "použitie: report_ipaddresses [<SYSTÉMY>]"
 #: ../src/spacecmd/system.py:1704 ../src/spacecmd/system.py:1769
 #: ../src/spacecmd/system.py:1817 ../src/spacecmd/system.py:1896
 #: ../src/spacecmd/system.py:2044 ../src/spacecmd/system.py:2088
-#: ../src/spacecmd/system.py:2226 ../src/spacecmd/system.py:2297
-#: ../src/spacecmd/system.py:2384 ../src/spacecmd/system.py:2438
-#: ../src/spacecmd/system.py:2499 ../src/spacecmd/system.py:2560
-#: ../src/spacecmd/system.py:2621 ../src/spacecmd/system.py:2685
-#: ../src/spacecmd/system.py:2768 ../src/spacecmd/system.py:2852
-#: ../src/spacecmd/system.py:2907 ../src/spacecmd/system.py:3016
-#: ../src/spacecmd/system.py:3168 ../src/spacecmd/system.py:3239
-#: ../src/spacecmd/system.py:3339 ../src/spacecmd/system.py:3409
-#: ../src/spacecmd/system.py:3514 ../src/spacecmd/system.py:3624
-#: ../src/spacecmd/system.py:3689 ../src/spacecmd/system.py:3745
-#: ../src/spacecmd/system.py:3931 ../src/spacecmd/system.py:4250
-#: ../src/spacecmd/system.py:4409 ../src/spacecmd/system.py:4476
-#: ../src/spacecmd/system.py:4530 ../src/spacecmd/system.py:4600
-#: ../src/spacecmd/system.py:4663 ../src/spacecmd/system.py:5037
+#: ../src/spacecmd/system.py:2226 ../src/spacecmd/system.py:2293
+#: ../src/spacecmd/system.py:2380 ../src/spacecmd/system.py:2434
+#: ../src/spacecmd/system.py:2495 ../src/spacecmd/system.py:2556
+#: ../src/spacecmd/system.py:2617 ../src/spacecmd/system.py:2681
+#: ../src/spacecmd/system.py:2764 ../src/spacecmd/system.py:2848
+#: ../src/spacecmd/system.py:2903 ../src/spacecmd/system.py:3012
+#: ../src/spacecmd/system.py:3164 ../src/spacecmd/system.py:3235
+#: ../src/spacecmd/system.py:3335 ../src/spacecmd/system.py:3405
+#: ../src/spacecmd/system.py:3510 ../src/spacecmd/system.py:3620
+#: ../src/spacecmd/system.py:3685 ../src/spacecmd/system.py:3741
+#: ../src/spacecmd/system.py:3927 ../src/spacecmd/system.py:4246
+#: ../src/spacecmd/system.py:4405 ../src/spacecmd/system.py:4472
+#: ../src/spacecmd/system.py:4526 ../src/spacecmd/system.py:4596
+#: ../src/spacecmd/system.py:4659 ../src/spacecmd/system.py:5033
 msgid "No systems selected"
 msgstr "Žiadne vybrané systémy"
 
@@ -4516,11 +4573,11 @@ msgstr "použitie: scap_listxccdfscans <SYSTÉMY>"
 #: ../src/spacecmd/scap.py:86 ../src/spacecmd/system.py:642
 #: ../src/spacecmd/system.py:1314 ../src/spacecmd/system.py:1368
 #: ../src/spacecmd/system.py:1475 ../src/spacecmd/system.py:2237
-#: ../src/spacecmd/system.py:2571 ../src/spacecmd/system.py:2632
-#: ../src/spacecmd/system.py:2865 ../src/spacecmd/system.py:2920
-#: ../src/spacecmd/system.py:3181 ../src/spacecmd/system.py:3354
-#: ../src/spacecmd/system.py:3447 ../src/spacecmd/system.py:3539
-#: ../src/spacecmd/system.py:3637
+#: ../src/spacecmd/system.py:2567 ../src/spacecmd/system.py:2628
+#: ../src/spacecmd/system.py:2861 ../src/spacecmd/system.py:2916
+#: ../src/spacecmd/system.py:3177 ../src/spacecmd/system.py:3350
+#: ../src/spacecmd/system.py:3443 ../src/spacecmd/system.py:3535
+#: ../src/spacecmd/system.py:3633
 #, python-format
 msgid "System: %s"
 msgstr "Systém: %s"
@@ -4724,7 +4781,7 @@ msgid "Date:      %s"
 msgstr "Dátum:      %s"
 
 #: ../src/spacecmd/schedule.py:309 ../src/spacecmd/schedule.py:408
-#: ../src/spacecmd/system.py:3361
+#: ../src/spacecmd/system.py:3357
 #, python-format
 msgid "Completed: %s"
 msgstr "Dokončené: %s"
@@ -4861,7 +4918,6 @@ msgid "If no date is provided it will delete all archived actions"
 msgstr "Ak nie je zadaný žiadny dátum, vymažú sa všetky archivované akcie"
 
 #: ../src/spacecmd/schedule.py:537
-#, python-brace-format
 msgid "Do you want to delete ({}) archived actions? [y/N]"
 msgstr "Chcete vymazať všetky ({}) archivované akcie? [a/N]"
 
@@ -4882,7 +4938,6 @@ msgid "If no date is provided it will archive all completed actions"
 msgstr "Ak nie je zadaný žiadny dátum, archivujú sa všetky dokončené akcie"
 
 #: ../src/spacecmd/schedule.py:619
-#, python-brace-format
 msgid "Do you want to archive ({}) completed actions? [y/N]"
 msgstr "Chcete archivovať všetky ({}) dokončené akcie? [a/N]"
 
@@ -5328,7 +5383,7 @@ msgstr "                            softvérového kanála, ktoré môžu byť v
 msgid "usage: softwarechannel_listarches"
 msgstr "použitie: softwarechannel_listarches"
 
-#: ../src/spacecmd/softwarechannel.py:736 ../src/spacecmd/system.py:4221
+#: ../src/spacecmd/softwarechannel.py:736 ../src/spacecmd/system.py:4217
 msgid "options:"
 msgstr "voľby:"
 
@@ -6164,12 +6219,10 @@ msgid "merging errata from softwarechannel "
 msgstr "zlúčenie opráv chýb zo softvérového kanála "
 
 #: ../src/spacecmd/softwarechannel.py:2900
-#, python-brace-format
 msgid "{} contains no errata which is not already present in {}"
 msgstr "{} neobsahuje žiadne opravy chýb, ktoré nie sú už prítomné v {}"
 
 #: ../src/spacecmd/softwarechannel.py:2908
-#, python-brace-format
 msgid "errata to add to channel {}: "
 msgstr "opravy chýb na pridanie do kanála {}: "
 
@@ -6183,7 +6236,6 @@ msgid " errata to  "
 msgstr " opravy chýb do  "
 
 #: ../src/spacecmd/softwarechannel.py:2924
-#, python-brace-format
 msgid "Perform these changes to channel {} [y/N]:"
 msgstr "Vykonať tieto zmeny v kanáli {} [a/N]:"
 
@@ -6431,7 +6483,7 @@ msgstr "Iba tam"
 msgid "Newer there"
 msgstr "Novšie tam"
 
-#: ../src/spacecmd/system.py:83 ../src/spacecmd/system.py:4141
+#: ../src/spacecmd/system.py:83 ../src/spacecmd/system.py:4137
 msgid "Package"
 msgstr "Balík"
 
@@ -6443,7 +6495,7 @@ msgstr "Tento systém"
 msgid "Other System"
 msgstr "Iný systém"
 
-#: ../src/spacecmd/system.py:86 ../src/spacecmd/system.py:4144
+#: ../src/spacecmd/system.py:86 ../src/spacecmd/system.py:4140
 msgid "Difference"
 msgstr "Rozdiel"
 
@@ -6603,7 +6655,7 @@ msgstr "Obsah skriptov"
 
 #: ../src/spacecmd/system.py:566 ../src/spacecmd/system.py:880
 #: ../src/spacecmd/system.py:1015 ../src/spacecmd/system.py:1171
-#: ../src/spacecmd/system.py:1181 ../src/spacecmd/system.py:4871
+#: ../src/spacecmd/system.py:1181 ../src/spacecmd/system.py:4867
 #, python-format
 msgid "Failed to schedule %s"
 msgstr "Nepodarilo sa naplánovať %s"
@@ -7153,31 +7205,31 @@ msgstr "system_addcustomvalue: Nastaviť vlastnú hodnotu pre systém"
 msgid "usage: system_addcustomvalue KEY VALUE <SYSTEMS>"
 msgstr "použitie: system_addcustomvalue KĽÚČ HODNOTA <SYSTÉMY>"
 
-#: ../src/spacecmd/system.py:2314
+#: ../src/spacecmd/system.py:2310
 msgid "system_updatecustomvalue: Update a custom value for a system"
 msgstr "system_updatecustomvalue: Aktualizovať vlastnú hodnotu pre systém"
 
-#: ../src/spacecmd/system.py:2315
+#: ../src/spacecmd/system.py:2311
 msgid "usage: system_updatecustomvalue KEY VALUE <SYSTEMS>"
 msgstr "použitie: system_updatecustomvalue KĽÚČ HODNOTA <SYSTÉMY>"
 
-#: ../src/spacecmd/system.py:2350
+#: ../src/spacecmd/system.py:2346
 msgid "system_removecustomvalues: Remove a custom value for a system"
 msgstr "system_removecustomvalues: Odstrániť vlastnú hodnotu pre systém"
 
-#: ../src/spacecmd/system.py:2351
+#: ../src/spacecmd/system.py:2347
 msgid "usage: system_removecustomvalues <SYSTEMS> <KEY ...>"
 msgstr "použitie: system_removecustomvalues <SYSTÉMY> <KĽÚČ ...>"
 
-#: ../src/spacecmd/system.py:2389
+#: ../src/spacecmd/system.py:2385
 msgid "Delete these values [y/N]:"
 msgstr "Vymazať tieto hodnoty [a/N]:"
 
-#: ../src/spacecmd/system.py:2406
+#: ../src/spacecmd/system.py:2402
 msgid "system_addnote: Set a note for a system"
 msgstr "system_addnote: Nastaviť poznámku pre systém"
 
-#: ../src/spacecmd/system.py:2407
+#: ../src/spacecmd/system.py:2403
 msgid ""
 "usage: system_addnote <SYSTEM> [options]\n"
 "\n"
@@ -7191,83 +7243,83 @@ msgstr ""
 "  -s PREDMET\n"
 "  -b TELO"
 
-#: ../src/spacecmd/system.py:2442
+#: ../src/spacecmd/system.py:2438
 msgid "Subject of the Note:"
 msgstr "Predmet poznámky:"
 
-#: ../src/spacecmd/system.py:2444
+#: ../src/spacecmd/system.py:2440
 msgid "Note Body (ctrl-D to finish):"
 msgstr "Telo poznámky (ctrl-D na dokončenie):"
 
-#: ../src/spacecmd/system.py:2448
+#: ../src/spacecmd/system.py:2444
 msgid "A subject is required"
 msgstr "Vyžaduje sa predmet"
 
-#: ../src/spacecmd/system.py:2452
+#: ../src/spacecmd/system.py:2448
 msgid "A body is required"
 msgstr "Vyžaduje sa telo"
 
-#: ../src/spacecmd/system.py:2471
+#: ../src/spacecmd/system.py:2467
 msgid "system_deletenotes: Delete notes from a system"
 msgstr "system_deletenotes: Vymazať poznámky zo systému"
 
-#: ../src/spacecmd/system.py:2472
+#: ../src/spacecmd/system.py:2468
 msgid "usage: system_deletenotes <SYSTEM> <ID|*>"
 msgstr "použitie: system_deletenotes <SYSTÉM> <ID|*>"
 
-#: ../src/spacecmd/system.py:2505
+#: ../src/spacecmd/system.py:2501
 msgid "No notes to delete"
 msgstr "Žiadne poznámky na vymazanie"
 
-#: ../src/spacecmd/system.py:2520
+#: ../src/spacecmd/system.py:2516
 #, python-format
 msgid "%s is not a valid note ID"
 msgstr "%s nie je platné ID poznámky"
 
-#: ../src/spacecmd/system.py:2533
+#: ../src/spacecmd/system.py:2529
 msgid "system_listnotes: List the available notes for a system"
 msgstr "system_listnotes: Vypísať zoznam dostupných poznámok pre systém"
 
-#: ../src/spacecmd/system.py:2534
+#: ../src/spacecmd/system.py:2530
 msgid "usage: system_listnotes <SYSTEM>"
 msgstr "použitie: system_listnotes <SYSTÉM>"
 
-#: ../src/spacecmd/system.py:2595
+#: ../src/spacecmd/system.py:2591
 msgid "system_listfqdns: List the associated FQDNs for a system"
 msgstr "system_listfqdns: Vypísať zoznam prislúchajúcich FQDN pre systém"
 
-#: ../src/spacecmd/system.py:2596
+#: ../src/spacecmd/system.py:2592
 msgid "usage: system_listfqdns <SYSTEM>"
 msgstr "použitie: system_listfqdns <SYSTÉM>"
 
-#: ../src/spacecmd/system.py:2651
+#: ../src/spacecmd/system.py:2647
 msgid "system_setbasechannel: Set a system's base software channel"
 msgstr "system_setbasechannel: Nastaviť základný softvérový kanál systému"
 
-#: ../src/spacecmd/system.py:2652
+#: ../src/spacecmd/system.py:2648
 msgid "usage: system_setbasechannel <SYSTEMS> CHANNEL"
 msgstr "použitie: system_setbasechannel <SYSTÉMY> KANÁL"
 
-#: ../src/spacecmd/system.py:2701 ../src/spacecmd/system.py:2795
+#: ../src/spacecmd/system.py:2697 ../src/spacecmd/system.py:2791
 #, python-format
 msgid "System:           %s"
 msgstr "Systém:           %s"
 
-#: ../src/spacecmd/system.py:2702 ../src/spacecmd/system.py:2796
+#: ../src/spacecmd/system.py:2698 ../src/spacecmd/system.py:2792
 #, python-format
 msgid "Old Base Channel: %s"
 msgstr "Starý základný kanál: %s"
 
-#: ../src/spacecmd/system.py:2703 ../src/spacecmd/system.py:2800
+#: ../src/spacecmd/system.py:2699 ../src/spacecmd/system.py:2796
 #, python-format
 msgid "New Base Channel: %s"
 msgstr "Nový základný kanál: %s"
 
-#: ../src/spacecmd/system.py:2724
+#: ../src/spacecmd/system.py:2720
 msgid "system_schedulechangechannels: Schedule changing a system's software channels"
 msgstr "system_schedulechangechannels: Naplánovať zmenu softvérových kanálov systému"
 
-#: ../src/spacecmd/system.py:2727
+#: ../src/spacecmd/system.py:2723
 msgid ""
 "usage: system_setbasechannel <SYSTEMS> [options]\n"
 "\n"
@@ -7283,134 +7335,134 @@ msgstr ""
 "  -c KANÁL_POTOMKA označenia kanálov potomkov (povolené viacnásobné použitie)\n"
 "  -s ČAS_SPUSTENIA predvolený čas je teraz"
 
-#: ../src/spacecmd/system.py:2798
+#: ../src/spacecmd/system.py:2794
 #, python-format
 msgid "Old Child Channels: %s"
 msgstr "Staré kanály potomkov: %s"
 
-#: ../src/spacecmd/system.py:2801
+#: ../src/spacecmd/system.py:2797
 #, python-format
 msgid "New Child channels %s"
 msgstr "Nové kanály potomkov %s"
 
-#: ../src/spacecmd/system.py:2814 ../src/spacecmd/system.py:4682
+#: ../src/spacecmd/system.py:2810 ../src/spacecmd/system.py:4678
 #, python-format
 msgid "Scheduled action id: %s"
 msgstr "Id naplánovanej akcie: %s"
 
-#: ../src/spacecmd/system.py:2823
+#: ../src/spacecmd/system.py:2819
 msgid "system_listbasechannel: List the base channel for a system"
 msgstr "system_listbasechannel: Vypísať zoznam základných kanálov pre systém"
 
-#: ../src/spacecmd/system.py:2824
+#: ../src/spacecmd/system.py:2820
 msgid "usage: system_listbasechannel <SYSTEMS>"
 msgstr "použitie: system_listbasechannel <SYSTÉMY>"
 
-#: ../src/spacecmd/system.py:2878
+#: ../src/spacecmd/system.py:2874
 msgid "system_listchildchannels: List the child channels for a system"
 msgstr "system_listchildchannels: Vypísať zoznam kanálov potomkov pre systém"
 
-#: ../src/spacecmd/system.py:2879
+#: ../src/spacecmd/system.py:2875
 msgid "usage: system_listchildchannels <SYSTEMS>"
 msgstr "použitie: system_listchildchannels <SYSTÉMY>"
 
-#: ../src/spacecmd/system.py:2935
+#: ../src/spacecmd/system.py:2931
 msgid "system_addchildchannels: Add child channels to a system"
 msgstr "system_addchildchannels: Pridať kanály potomkov do systému"
 
-#: ../src/spacecmd/system.py:2936
+#: ../src/spacecmd/system.py:2932
 msgid "usage: system_addchildchannels <SYSTEMS> <CHANNEL ...>"
 msgstr "použitie: system_addchildchannels <SYSTÉMY> <KANÁL ...>"
 
-#: ../src/spacecmd/system.py:2961
+#: ../src/spacecmd/system.py:2957
 msgid "system_removechildchannels: Remove child channels from a system"
 msgstr "system_removechildchannels: Odstrániť kanály potomkov zo systému"
 
-#: ../src/spacecmd/system.py:2962
+#: ../src/spacecmd/system.py:2958
 msgid "usage: system_removechildchannels <SYSTEMS> <CHANNEL ...>"
 msgstr "použitie: system_removechildchannels <SYSTÉMY> <KANÁL ...>"
 
-#: ../src/spacecmd/system.py:2987
+#: ../src/spacecmd/system.py:2983
 msgid "system_details: Show the details of a system profile"
 msgstr "system_details: Zobraziť podrobnosti o systémovom profile"
 
-#: ../src/spacecmd/system.py:2988
+#: ../src/spacecmd/system.py:2984
 msgid "usage: system_details <SYSTEMS>"
 msgstr "použitie: system_details <SYSTÉMY>"
 
-#: ../src/spacecmd/system.py:3041
+#: ../src/spacecmd/system.py:3037
 #, python-format
 msgid "Name:          %s"
 msgstr "Názov:          %s"
 
-#: ../src/spacecmd/system.py:3042
+#: ../src/spacecmd/system.py:3038
 #, python-format
 msgid "System ID:     %i"
 msgstr "ID systému:     %i"
 
-#: ../src/spacecmd/system.py:3045
+#: ../src/spacecmd/system.py:3041
 #, python-format
 msgid "UUID:          %s"
 msgstr "UUID:          %s"
 
-#: ../src/spacecmd/system.py:3047
+#: ../src/spacecmd/system.py:3043
 #, python-format
 msgid "Locked:        %s"
 msgstr "Uzamknutý:        %s"
 
-#: ../src/spacecmd/system.py:3048
+#: ../src/spacecmd/system.py:3044
 #, python-format
 msgid "Registered:    %s"
 msgstr "Registrovaný:    %s"
 
-#: ../src/spacecmd/system.py:3049
+#: ../src/spacecmd/system.py:3045
 #, python-format
 msgid "Last Checkin:  %s"
 msgstr "Posledné prihlásenie:  %s"
 
-#: ../src/spacecmd/system.py:3050
+#: ../src/spacecmd/system.py:3046
 #, python-format
 msgid "OSA Status:    %s"
 msgstr "Stav OSA:    %s"
 
-#: ../src/spacecmd/system.py:3051
+#: ../src/spacecmd/system.py:3047
 #, python-format
 msgid "Last Boot:     %s"
 msgstr "Posledný štart systému:     %s"
 
-#: ../src/spacecmd/system.py:3053
+#: ../src/spacecmd/system.py:3049
 #, python-format
 msgid "Contact Method:%s"
 msgstr "Kontaktná metóda:%s"
 
-#: ../src/spacecmd/system.py:3094
+#: ../src/spacecmd/system.py:3090
 #, python-format
 msgid "Hostname:      %s"
 msgstr "Názov hostiteľa:      %s"
 
-#: ../src/spacecmd/system.py:3095
+#: ../src/spacecmd/system.py:3091
 #, python-format
 msgid "IP Address:    %s"
 msgstr "IP adresa:    %s"
 
-#: ../src/spacecmd/system.py:3096
+#: ../src/spacecmd/system.py:3092
 #, python-format
 msgid "Kernel:        %s"
 msgstr "Jadro:        %s"
 
-#: ../src/spacecmd/system.py:3139
+#: ../src/spacecmd/system.py:3135
 msgid "system_listerrata: List available errata for a system"
 msgstr "system_listerrata: Vypísať zoznam dostupných opráv chýb pre systém"
 
-#: ../src/spacecmd/system.py:3140
+#: ../src/spacecmd/system.py:3136
 msgid "usage: system_listerrata <SYSTEMS>"
 msgstr "použitie: system_listerrata <SYSTÉMY>"
 
-#: ../src/spacecmd/system.py:3195
+#: ../src/spacecmd/system.py:3191
 msgid "system_applyerrata: Apply errata to a system"
 msgstr "system_applyerrata: Použiť opravy chýb na systém"
 
-#: ../src/spacecmd/system.py:3196
+#: ../src/spacecmd/system.py:3192
 msgid ""
 "usage: system_applyerrata [options] <SYSTEMS>\n"
 "[ERRATA|search:XXX ...]\n"
@@ -7424,38 +7476,38 @@ msgstr ""
 "voľby:\n"
 "  -s ČAS_SPUSTENIA"
 
-#: ../src/spacecmd/system.py:3257
+#: ../src/spacecmd/system.py:3253
 #, python-format
 msgid "Could not find system IDs for: %s"
 msgstr "Nepodarilo sa nájsť systémové ID pre: %s"
 
-#: ../src/spacecmd/system.py:3299 ../src/spacecmd/system.py:3327
+#: ../src/spacecmd/system.py:3295 ../src/spacecmd/system.py:3323
 msgid "This method is deprecated and will be removed in a future API version. Please use system_listeventhistory instead.\n"
 msgstr "Táto metóda je zastaraná a bude odstránená v budúcej verzii API. Namiesto toho, prosím, použite system_scheduleproductmigration.\n"
 
-#: ../src/spacecmd/system.py:3304
+#: ../src/spacecmd/system.py:3300
 msgid "system_listevents: List the event history for a system"
 msgstr "system_listevents: Vypísať históriu udalostí pre systém"
 
-#: ../src/spacecmd/system.py:3305
+#: ../src/spacecmd/system.py:3301
 msgid "usage: system_listevents <SYSTEMS>"
 msgstr "použitie: system_listevents <SYSTÉMY>"
 
-#: ../src/spacecmd/system.py:3360
+#: ../src/spacecmd/system.py:3356
 #, python-format
 msgid "Summary:   %s"
 msgstr "Súhrn:   %s"
 
-#: ../src/spacecmd/system.py:3362
+#: ../src/spacecmd/system.py:3358
 #, python-format
 msgid "Details:   %s"
 msgstr "Podrobnosti:   %s"
 
-#: ../src/spacecmd/system.py:3371
+#: ../src/spacecmd/system.py:3367
 msgid "system_listeventhistory: List the event history for a system"
 msgstr "system_listeventhistory: Vypísať históriu udalostí pre systém"
 
-#: ../src/spacecmd/system.py:3372
+#: ../src/spacecmd/system.py:3368
 msgid ""
 "usage: system_listeventhistory <SYSTEMS> [options]\n"
 "\n"
@@ -7471,179 +7523,179 @@ msgstr ""
 "  -o POSUN preskočí prvé udalosti. Ignoruje sa, ak nie je zadané -l. [Predvolené: 0]\n"
 "  -l OBMEDZENIE obmedzí výsledky na zadaný počet udalostí. [Predvolené: bez obmedzenia]"
 
-#: ../src/spacecmd/system.py:3425
+#: ../src/spacecmd/system.py:3421
 msgid "Invalid offset"
 msgstr "Neplatný posun"
 
-#: ../src/spacecmd/system.py:3432
+#: ../src/spacecmd/system.py:3428
 msgid "Invalid limit"
 msgstr "Neplatné obmedzenie"
 
-#: ../src/spacecmd/system.py:3464
+#: ../src/spacecmd/system.py:3460
 #, python-format
 msgid "Id:           %s"
 msgstr "Id:            %s"
 
-#: ../src/spacecmd/system.py:3465
+#: ../src/spacecmd/system.py:3461
 #, python-format
 msgid "History type: %s"
 msgstr "Typ histórie: %s"
 
-#: ../src/spacecmd/system.py:3466
+#: ../src/spacecmd/system.py:3462
 #, python-format
 msgid "Status:       %s"
 msgstr "Stav:       %s"
 
-#: ../src/spacecmd/system.py:3467
+#: ../src/spacecmd/system.py:3463
 #, python-format
 msgid "Summary:      %s"
 msgstr "Súhrn:      %s"
 
-#: ../src/spacecmd/system.py:3468
+#: ../src/spacecmd/system.py:3464
 #, python-format
 msgid "Completed:    %s"
 msgstr "Dokončené:    %s"
 
-#: ../src/spacecmd/system.py:3477
+#: ../src/spacecmd/system.py:3473
 msgid "system_eventdetails: Retrieve the details of an event for a system"
 msgstr "system_eventdetails: Získať podrobnosti o udalosti pre systém"
 
-#: ../src/spacecmd/system.py:3478
+#: ../src/spacecmd/system.py:3474
 msgid "usage: system_eventdetails <SYSTEM> <EVENT>"
 msgstr "použitie: system_eventdetails <SYSTÉM> <UDALOSŤ>"
 
-#: ../src/spacecmd/system.py:3518
+#: ../src/spacecmd/system.py:3514
 msgid "No event specified"
 msgstr "Nie je zadaná žiadna udalosť"
 
-#: ../src/spacecmd/system.py:3524
+#: ../src/spacecmd/system.py:3520
 msgid "Invalid event id"
 msgstr "Neplatné id udalosti"
 
 #. pylint: disable-next=consider-using-f-string
-#: ../src/spacecmd/system.py:3551
+#: ../src/spacecmd/system.py:3547
 #, python-format
 msgid "No event %s found in the history of system %s"
 msgstr "Nebola nájdená žiadna udalosť %s v histórii systému %s"
 
-#: ../src/spacecmd/system.py:3557
+#: ../src/spacecmd/system.py:3553
 #, python-format
 msgid "Id:              %s"
 msgstr "Id:              %s"
 
-#: ../src/spacecmd/system.py:3559
+#: ../src/spacecmd/system.py:3555
 #, python-format
 msgid "History type:    %s"
 msgstr "Typ histórie:    %s"
 
-#: ../src/spacecmd/system.py:3560
+#: ../src/spacecmd/system.py:3556
 #, python-format
 msgid "Status:          %s"
 msgstr "Stav:          %s"
 
-#: ../src/spacecmd/system.py:3561
+#: ../src/spacecmd/system.py:3557
 #, python-format
 msgid "Summary:         %s"
 msgstr "Súhrn:         %s"
 
-#: ../src/spacecmd/system.py:3563
+#: ../src/spacecmd/system.py:3559
 #, python-format
 msgid "Created:         %s"
 msgstr "Vytvorené:         %s"
 
-#: ../src/spacecmd/system.py:3564
+#: ../src/spacecmd/system.py:3560
 #, python-format
 msgid "Picked up:       %s"
 msgstr "Vyzdvihnuté:       %s"
 
-#: ../src/spacecmd/system.py:3565
+#: ../src/spacecmd/system.py:3561
 #, python-format
 msgid "Completed:       %s"
 msgstr "Vytvorené:       %s"
 
-#: ../src/spacecmd/system.py:3569
+#: ../src/spacecmd/system.py:3565
 #, python-format
 msgid "Earliest action: %s"
 msgstr "Najskoršia akcia: %s"
 
-#: ../src/spacecmd/system.py:3570
+#: ../src/spacecmd/system.py:3566
 #, python-format
 msgid "Result message:  %s"
 msgstr "Správa o výsledku:   %s"
 
-#: ../src/spacecmd/system.py:3571
+#: ../src/spacecmd/system.py:3567
 #, python-format
 msgid "Result code:     %s"
 msgstr "Kód výsledku:     %s"
 
-#: ../src/spacecmd/system.py:3576
+#: ../src/spacecmd/system.py:3572
 msgid "Additional info:"
 msgstr "Ďalšie informácie:"
 
-#: ../src/spacecmd/system.py:3585
+#: ../src/spacecmd/system.py:3581
 #, python-format
 msgid "    Result:          %s"
 msgstr "    Výsledok:          %s"
 
-#: ../src/spacecmd/system.py:3586
+#: ../src/spacecmd/system.py:3582
 #, python-format
 msgid "    Detail:          %s"
 msgstr "    Detail:          %s"
 
-#: ../src/spacecmd/system.py:3595
+#: ../src/spacecmd/system.py:3591
 msgid "system_listentitlements: List the entitlements for a system"
 msgstr "system_listentitlements: Vypísať zoznam oprávnení pre systém"
 
-#: ../src/spacecmd/system.py:3596
+#: ../src/spacecmd/system.py:3592
 msgid "usage: system_listentitlements <SYSTEMS>"
 msgstr "použitie: system_listentitlements <SYSTÉMY>"
 
-#: ../src/spacecmd/system.py:3650
+#: ../src/spacecmd/system.py:3646
 msgid "system_addentitlements: Add entitlements to a system"
 msgstr "system_addentitlements: Pridať oprávnenia do systému"
 
-#: ../src/spacecmd/system.py:3651
+#: ../src/spacecmd/system.py:3647
 msgid "usage: system_addentitlements <SYSTEMS> ENTITLEMENT"
 msgstr "použitie: system_addentitlements <SYSTÉMY> OPRÁVNENIE"
 
-#: ../src/spacecmd/system.py:3706
+#: ../src/spacecmd/system.py:3702
 msgid "system_removeentitlement: Remove an entitlement from a system"
 msgstr "system_removeentitlement: Odstrániť oprávnenie zo systému"
 
-#: ../src/spacecmd/system.py:3707
+#: ../src/spacecmd/system.py:3703
 msgid "usage: system_removeentitlement <SYSTEMS> ENTITLEMENT"
 msgstr "použitie: system_removeentitlement <SYSTÉMY> OPRÁVNENIE"
 
-#: ../src/spacecmd/system.py:3762
+#: ../src/spacecmd/system.py:3758
 msgid "system_listpackageprofiles: List all package profiles"
 msgstr "system_listpackageprofiles: Vypísať zoznam všetkých profilov balíkov"
 
-#: ../src/spacecmd/system.py:3763
+#: ../src/spacecmd/system.py:3759
 msgid "usage: system_listpackageprofiles"
 msgstr "použitie: system_listpackageprofiles"
 
-#: ../src/spacecmd/system.py:3783
+#: ../src/spacecmd/system.py:3779
 msgid "system_deletepackageprofile: Delete a package profile"
 msgstr "system_deletepackageprofile: Vymazať profil balíka"
 
-#: ../src/spacecmd/system.py:3784
+#: ../src/spacecmd/system.py:3780
 msgid "usage: system_deletepackageprofile PROFILE"
 msgstr "použitie: system_deletepackageprofile PROFIL"
 
-#: ../src/spacecmd/system.py:3812
+#: ../src/spacecmd/system.py:3808
 msgid "Delete this profile [y/N]:"
 msgstr "Vymazať tento profil [a/N]:"
 
-#: ../src/spacecmd/system.py:3823
+#: ../src/spacecmd/system.py:3819
 #, python-format
 msgid "%s is not a valid profile"
 msgstr "%s nie je platný profil"
 
-#: ../src/spacecmd/system.py:3835
+#: ../src/spacecmd/system.py:3831
 msgid "system_createpackageprofile: Create a package profile"
 msgstr "system_createpackageprofile: Vytvoriť profil balíka"
 
-#: ../src/spacecmd/system.py:3836
+#: ../src/spacecmd/system.py:3832
 msgid ""
 "usage: system_createpackageprofile SYSTEM [options]\n"
 "\n"
@@ -7657,44 +7709,44 @@ msgstr ""
 "  -n NÁZOV\n"
 "  -d POPIS"
 
-#: ../src/spacecmd/system.py:3868
+#: ../src/spacecmd/system.py:3864
 msgid "Profile Label:"
 msgstr "Označenie profilu:"
 
-#: ../src/spacecmd/system.py:3872
+#: ../src/spacecmd/system.py:3868
 msgid "A profile name is required"
 msgstr "Vyžaduje sa názov profilu"
 
-#: ../src/spacecmd/system.py:3876
+#: ../src/spacecmd/system.py:3872
 msgid "A profile description is required"
 msgstr "Vyžaduje sa popis profilu"
 
-#: ../src/spacecmd/system.py:3883
+#: ../src/spacecmd/system.py:3879
 #, python-format
 msgid "Created package profile '%s'"
 msgstr "Vytvorený profil balíka '%s'"
 
-#: ../src/spacecmd/system.py:3892
+#: ../src/spacecmd/system.py:3888
 msgid "system_comparepackageprofile: Compare a system against a package profile"
 msgstr "system_comparepackageprofile: Porovnať systém s profilom balíka"
 
-#: ../src/spacecmd/system.py:3893
+#: ../src/spacecmd/system.py:3889
 msgid "usage: system_comparepackageprofile <SYSTEMS> PROFILE"
 msgstr "použitie: system_comparepackageprofile <SYSTÉMY> PROFIL"
 
-#: ../src/spacecmd/system.py:3962
+#: ../src/spacecmd/system.py:3958
 msgid "system_comparepackages: Compare the packages between two systems"
 msgstr "system_comparepackages: Porovnať balíky medzi dvoma systémami"
 
-#: ../src/spacecmd/system.py:3963
+#: ../src/spacecmd/system.py:3959
 msgid "usage: system_comparepackages SOME_SYSTEM ANOTHER_SYSTEM"
 msgstr "použitie: system_comparepackages NEJAKÝ_SYSTÉM INÝ_SYSTÉM"
 
-#: ../src/spacecmd/system.py:3996
+#: ../src/spacecmd/system.py:3992
 msgid "system_syncpackages: Sync packages between two systems"
 msgstr "system_syncpackages: Synchronizovať balíky medzi dvoma systémami"
 
-#: ../src/spacecmd/system.py:3997
+#: ../src/spacecmd/system.py:3993
 msgid ""
 "usage: system_syncpackages SOURCE TARGET [options]\n"
 "\n"
@@ -7706,85 +7758,85 @@ msgstr ""
 "voľby:\n"
 "    -s ČAS_SPUSTENIA"
 
-#: ../src/spacecmd/system.py:4046
+#: ../src/spacecmd/system.py:4042
 msgid "Sync packages [y/N]:"
 msgstr "Synchronizovať balíky [a/N]:"
 
-#: ../src/spacecmd/system.py:4089
+#: ../src/spacecmd/system.py:4085
 #, python-format
 msgid "Failed to filter package list, package %s"
 msgstr "Zlyhalo filtrovanie zoznamu balíkov, balík %s"
 
-#: ../src/spacecmd/system.py:4090
+#: ../src/spacecmd/system.py:4086
 msgid "found with no arch or arch_label"
 msgstr "nájdený bez arch alebo označenia_arch"
 
-#: ../src/spacecmd/system.py:4142
+#: ../src/spacecmd/system.py:4138
 msgid "System Version"
 msgstr "Verzia systému"
 
-#: ../src/spacecmd/system.py:4143
+#: ../src/spacecmd/system.py:4139
 msgid "Channel Version"
 msgstr "Verzia kanála"
 
-#: ../src/spacecmd/system.py:4173
+#: ../src/spacecmd/system.py:4169
 msgid "Channel_newer_than_system"
 msgstr "Kanál_novší_ako_systém"
 
-#: ../src/spacecmd/system.py:4194
+#: ../src/spacecmd/system.py:4190
 msgid "System_newer_than_channel"
 msgstr "Systém_novší_ako_kanál"
 
-#: ../src/spacecmd/system.py:4210
+#: ../src/spacecmd/system.py:4206
 msgid "Missing_in_channel"
 msgstr "Chýbajúce_v_kanáli"
 
-#: ../src/spacecmd/system.py:4216
+#: ../src/spacecmd/system.py:4212
 msgid "system_comparewithchannel: Compare the installed packages on a"
 msgstr "system_comparewithchannel: Porovnať nainštalované balíky"
 
-#: ../src/spacecmd/system.py:4217
+#: ../src/spacecmd/system.py:4213
 msgid "                           system with those in the channels it is"
 msgstr "                           v systéme s balíkmi v kanáloch,"
 
-#: ../src/spacecmd/system.py:4218
+#: ../src/spacecmd/system.py:4214
 msgid "                           registerd to, or optionally some other"
 msgstr "                           do ktorých je systém zaregistrovaný, alebo voliteľne v niektorom inom"
 
-#: ../src/spacecmd/system.py:4219
+#: ../src/spacecmd/system.py:4215
 msgid "                           channel"
 msgstr "                           kanáli"
 
-#: ../src/spacecmd/system.py:4220
+#: ../src/spacecmd/system.py:4216
 msgid "usage: system_comparewithchannel <SYSTEMS> [options]"
 msgstr "použitie: system_comparewithchannel <SYSTÉMY> [voľby]"
 
-#: ../src/spacecmd/system.py:4222
+#: ../src/spacecmd/system.py:4218
 msgid "         -c/--channel : Specific channel to compare against,"
 msgstr "         -c/--channel : Konkrétny kanál na porovnanie,"
 
-#: ../src/spacecmd/system.py:4223
+#: ../src/spacecmd/system.py:4219
 msgid "                        default is those subscribed to, including"
 msgstr "                        predvolené sú tie, ku ktorým je prihlásený, vrátane"
 
-#: ../src/spacecmd/system.py:4224
+#: ../src/spacecmd/system.py:4220
 msgid "                        child channels"
 msgstr "                        kanálov potomkov"
 
-#: ../src/spacecmd/system.py:4280
+#: ../src/spacecmd/system.py:4276
 msgid "Specified channel does not exist"
 msgstr "Určený kanál neexistuje"
 
-#: ../src/spacecmd/system.py:4294
+#: ../src/spacecmd/system.py:4290
 #, python-format
 msgid "system %s is not subscribed to any channel!"
 msgstr "systém %s nie je prihlásený k žiadnemu kanálu!"
 
-#: ../src/spacecmd/system.py:4298
+#: ../src/spacecmd/system.py:4294
 msgid "Please subscribe to a channel, or specify achannel to compare with"
 msgstr "Prosím, prihláste sa ku kanálu alebo zadajte kanál, s ktorým chcete porovnávať"
 
-#: ../src/spacecmd/system.py:4336
+#: ../src/spacecmd/system.py:4332
 #, python-format
 msgid ""
 "\n"
@@ -7793,11 +7845,11 @@ msgstr ""
 "\n"
 "Systém: %s"
 
-#: ../src/spacecmd/system.py:4364
+#: ../src/spacecmd/system.py:4360
 msgid "system_schedulehardwarerefresh: Schedule a hardware refresh for a system"
 msgstr "system_schedulehardwarerefresh: Naplánovať obnovu hardvéru pre systém"
 
-#: ../src/spacecmd/system.py:4365
+#: ../src/spacecmd/system.py:4361
 msgid ""
 "usage: system_schedulehardwarerefresh <SYSTEMS> [options]\n"
 "\n"
@@ -7809,11 +7861,11 @@ msgstr ""
 "voľby:\n"
 "  -s ČAS_SPUSTENIA"
 
-#: ../src/spacecmd/system.py:4430
+#: ../src/spacecmd/system.py:4426
 msgid "system_schedulepackagerefresh: Schedule a software package refresh for a system"
 msgstr "system_schedulepackagerefresh: Naplánovať obnovu softvérových balíkov pre systém"
 
-#: ../src/spacecmd/system.py:4433
+#: ../src/spacecmd/system.py:4429
 msgid ""
 "usage: system_schedulepackagerefresh <SYSTEMS> [options])\n"
 "\n"
@@ -7825,31 +7877,31 @@ msgstr ""
 "voľby:\n"
 "  -s ČAS_SPUSTENIA"
 
-#: ../src/spacecmd/system.py:4497
+#: ../src/spacecmd/system.py:4493
 msgid "system_show_packageversion: Shows version of installed package on given system(s)"
 msgstr "system_show_packageversion: Zobrazí verziu nainštalovaného balíka v danom systéme(och)"
 
-#: ../src/spacecmd/system.py:4500
+#: ../src/spacecmd/system.py:4496
 msgid "usage: system_show_packageversion <SYSTEM> <PACKAGE>"
 msgstr "použitie: system_show_packageversion <SYSTÉM> <BALÍK>"
 
-#: ../src/spacecmd/system.py:4533
+#: ../src/spacecmd/system.py:4529
 msgid "Package\tVersion\tRelease\tEpoch\tArch\tSystem"
 msgstr "Balík\tVerzia\tVydanie\tObdobie\tArch\tSystém"
 
-#: ../src/spacecmd/system.py:4564
+#: ../src/spacecmd/system.py:4560
 msgid "system_setcontactmethod: Set the contact method for given system(s)."
 msgstr "system_setcontactmethod: Nastaviť kontaktnú metódu pre dané systém(y)."
 
-#: ../src/spacecmd/system.py:4566
+#: ../src/spacecmd/system.py:4562
 msgid "usage: system_setcontactmethod <SYSTEMS> <CONTACT_METHOD>"
 msgstr "použitie: system_setcontactmethod <SYSTÉMY> <KONTAKTNÁ_METÓDA>"
 
-#: ../src/spacecmd/system.py:4619
+#: ../src/spacecmd/system.py:4615
 msgid "system_scheduleapplyconfigchannels: Schedule applying the assigned config channels to the System (Minion only)"
 msgstr "system_scheduleapplyconfigchannels: Naplánovať použitie priradených konfiguračných kanálov do systému (Iba minion)"
 
-#: ../src/spacecmd/system.py:4623
+#: ../src/spacecmd/system.py:4619
 msgid ""
 "usage: scheduleapplyconfigchannels <SYSTEMS> [options]\n"
 "\n"
@@ -7861,55 +7913,55 @@ msgstr ""
 "    voľby:\n"
 "        -s ČAS_SPUSTENIA"
 
-#: ../src/spacecmd/system.py:4673
+#: ../src/spacecmd/system.py:4669
 msgid "Schedule applying config channels to these systems [y/N]:"
 msgstr "Naplánovať použitie konfiguračných kanálov do týchto systémov [a/N]:"
 
-#: ../src/spacecmd/system.py:4693
+#: ../src/spacecmd/system.py:4689
 msgid "system_listmigrationtargets: List possible migration targets for given systems."
 msgstr "system_listmigrationtargets: Vypísať zoznam možných cieľov migrácie pre dané systémy."
 
-#: ../src/spacecmd/system.py:4696
+#: ../src/spacecmd/system.py:4692
 msgid "usage: system_listmigrationtargets <SYSTEMS>"
 msgstr "použitie: system_listmigrationtargets <SYSTÉMY>"
 
-#: ../src/spacecmd/system.py:4724
+#: ../src/spacecmd/system.py:4720
 msgid "WARN: Cannot find system "
 msgstr "POZOR: Nemožno nájsť systém "
 
-#: ../src/spacecmd/system.py:4727
+#: ../src/spacecmd/system.py:4723
 msgid "System "
 msgstr "Systém "
 
-#: ../src/spacecmd/system.py:4731
+#: ../src/spacecmd/system.py:4727
 msgid "  No migration targets"
 msgstr "  Žiadne ciele migrácie"
 
-#: ../src/spacecmd/system.py:4734
+#: ../src/spacecmd/system.py:4730
 msgid "  Target #"
 msgstr "  Cieľ #"
 
-#: ../src/spacecmd/system.py:4735
+#: ../src/spacecmd/system.py:4731
 msgid "    IDs: "
 msgstr "    ID: "
 
-#: ../src/spacecmd/system.py:4736
+#: ../src/spacecmd/system.py:4732
 msgid "    Friendly names: "
 msgstr "    Priateľské názvy: "
 
-#: ../src/spacecmd/system.py:4745 ../src/spacecmd/system.py:4773
+#: ../src/spacecmd/system.py:4741 ../src/spacecmd/system.py:4769
 msgid "This method is deprecated and will be removed in a future API version. Please use system_scheduleproductmigration instead."
 msgstr "Táto metóda je zastaraná a bude odstránená v budúcej verzii API. Namiesto toho, prosím, použite system_scheduleproductmigration."
 
-#: ../src/spacecmd/system.py:4750 ../src/spacecmd/system.py:4778
+#: ../src/spacecmd/system.py:4746 ../src/spacecmd/system.py:4774
 msgid "This method is deprecated and will be removed in a future API version"
 msgstr "Táto metóda je zastaraná a bude odstránená v budúcej verzii API"
 
-#: ../src/spacecmd/system.py:4753
+#: ../src/spacecmd/system.py:4749
 msgid "system_schedulespmigration: Schedule a Service Pack migration for systems."
 msgstr "system_schedulespmigration: Naplánovať migráciu opravného balíka pre systémy."
 
-#: ../src/spacecmd/system.py:4757
+#: ../src/spacecmd/system.py:4753
 msgid ""
 "usage: system_schedulespmigration <SYSTEM> <BASE_CHANNEL_LABEL> <MIGRATION_TARGET> [options] \n"
 "    For MIGRATION_TARGET parameter see system_listmigrationtargets. \n"
@@ -7927,11 +7979,11 @@ msgstr ""
 "        -d zadajte tento príznak, ak chcete vykonať skúšobné spustenie \n"
 "        -c KANÁLY_POTOMKOV (označenia kanálov potomkov oddelené čiarkami (bez medzier))"
 
-#: ../src/spacecmd/system.py:4788
+#: ../src/spacecmd/system.py:4784
 msgid "system_scheduleproductmigration: Schedule a Product migration for systems."
 msgstr "system_scheduleproductmigration: Naplánovať migráciu produktu pre systémy."
 
-#: ../src/spacecmd/system.py:4792
+#: ../src/spacecmd/system.py:4788
 msgid ""
 "usage: system_scheduleproductmigration <SYSTEM> <BASE_CHANNEL_LABEL> <MIGRATION_TARGET> [options] \n"
 "    For MIGRATION_TARGET parameter see system_listmigrationtargets. \n"
@@ -7953,31 +8005,31 @@ msgstr ""
 "        -r zadajte tento príznak, ak chcete odstrániť produkty, ktoré nemajú nasledovníkov \n"
 "        -c KANÁLY_POTOMKOV (označenia kanálov potomkov oddelené čiarkami (bez medzier))"
 
-#: ../src/spacecmd/system.py:4851
+#: ../src/spacecmd/system.py:4847
 msgid "Cannot find system "
 msgstr "Nemožno nájsť systém "
 
-#: ../src/spacecmd/system.py:4851
+#: ../src/spacecmd/system.py:4847
 msgid ". Skipping it."
 msgstr ". Preskakuje sa."
 
-#: ../src/spacecmd/system.py:4855
+#: ../src/spacecmd/system.py:4851
 msgid "Scheduling Product migration for system "
 msgstr "Plánovanie migrácie produktu pre systém "
 
-#: ../src/spacecmd/system.py:4856
+#: ../src/spacecmd/system.py:4852
 msgid "Migration target "
 msgstr "Cieľ migrácie "
 
-#: ../src/spacecmd/system.py:4869
+#: ../src/spacecmd/system.py:4865
 msgid "Scheduled action ID: "
 msgstr "ID plánovanej akcie: "
 
-#: ../src/spacecmd/system.py:4880
+#: ../src/spacecmd/system.py:4876
 msgid "system_bootstrap: Bootstrap a system for management via either Salt or Salt SSH."
 msgstr "system_bootstrap: Zaviesť systém na správu prostredníctvom Salt alebo Salt SSH."
 
-#: ../src/spacecmd/system.py:4883
+#: ../src/spacecmd/system.py:4879
 msgid ""
 "usage: bootstrap [options]\n"
 "\n"
@@ -8009,85 +8061,82 @@ msgstr ""
 "        --saltssh\n"
 "        "
 
-#: ../src/spacecmd/system.py:4917
+#: ../src/spacecmd/system.py:4913
 msgid "Hostname:"
 msgstr "Názov hostiteľa:"
 
-#: ../src/spacecmd/system.py:4918
+#: ../src/spacecmd/system.py:4914
 msgid "Port [22]:"
 msgstr "Port [22]:"
 
-#: ../src/spacecmd/system.py:4921
+#: ../src/spacecmd/system.py:4917
 msgid "SSH User [root]:"
 msgstr "Používateľ SSH [root]:"
 
-#: ../src/spacecmd/system.py:4924
+#: ../src/spacecmd/system.py:4920
 msgid "SSH Password:"
 msgstr "Heslo SSH:"
 
-#: ../src/spacecmd/system.py:4926
+#: ../src/spacecmd/system.py:4922
 msgid "SSH Private Key File:"
 msgstr "Súbor súkromného kľúča SSH:"
 
-#: ../src/spacecmd/system.py:4927
+#: ../src/spacecmd/system.py:4923
 msgid "SSH Private Key Password:"
 msgstr "Heslo súkromného kľúča SSH:"
 
-#: ../src/spacecmd/system.py:4930
+#: ../src/spacecmd/system.py:4926
 msgid "Activation Key:"
 msgstr "Aktivačný kľúč:"
 
-#: ../src/spacecmd/system.py:4933
+#: ../src/spacecmd/system.py:4929
 msgid "Reactivation Key:"
 msgstr "Reaktivačný kľúč:"
 
-#: ../src/spacecmd/system.py:4934
+#: ../src/spacecmd/system.py:4930
 msgid "Proxy System ID:"
 msgstr "ID systému Proxy:"
 
-#: ../src/spacecmd/system.py:4936
+#: ../src/spacecmd/system.py:4932
 msgid "Manage with Salt SSH"
 msgstr "Spravovať pomocou Salt SSH"
 
-#: ../src/spacecmd/system.py:4942
+#: ../src/spacecmd/system.py:4938
 msgid "Provided port must be numeric"
 msgstr "Poskytnutý port musí byť číselný"
 
-#: ../src/spacecmd/system.py:4947
+#: ../src/spacecmd/system.py:4943
 msgid "Hostname must be provided"
 msgstr "Musí byť zadaný názov hostiteľa"
 
-#: ../src/spacecmd/system.py:4950
+#: ../src/spacecmd/system.py:4946
 msgid "Either a SSH Password or a private key must be provided"
 msgstr "Je potrebné zadať buď heslo SSH, alebo súkromný kľúč"
 
-#: ../src/spacecmd/system.py:4959
+#: ../src/spacecmd/system.py:4955
 msgid "Server is not supporting reactivation keys at bootstrap time"
 msgstr "Server nepodporuje reaktivačné kľúče v čase zavádzania"
 
 #. pylint: disable-next=consider-using-f-string
-#: ../src/spacecmd/system.py:4968
-#, python-brace-format
+#: ../src/spacecmd/system.py:4964
 msgid "Bootstrapping '{}'. This may take a while."
 msgstr "Zavádzanie '{}'. To môže chvíľu trvať."
 
-#: ../src/spacecmd/system.py:4997
+#: ../src/spacecmd/system.py:4993
 msgid "Initial phase successfully finished. Check event history for actions still running"
 msgstr "Úvodná fáza bola úspešne ukončená. Skontrolujte históriu udalostí kvôli stále bežiacim akciám"
 
-#: ../src/spacecmd/system.py:5009
+#: ../src/spacecmd/system.py:5005
 msgid "system_needrebootafterupdate: Shows whether a reboot would be needed if available patches were applied"
 msgstr "system_needrebootafterupdate: Zobrazuje, či by bolo potrebné reštartovanie, ak by boli použité dostupné opravy"
 
 #. pylint: disable-next=consider-using-f-string
-#: ../src/spacecmd/system.py:5058
-#, python-brace-format
+#: ../src/spacecmd/system.py:5054
 msgid "System '{}' needs to be rebooted after update"
 msgstr "Systém '{}' je potrebné po aktualizácii reštartovať"
 
 #. pylint: disable-next=consider-using-f-string
-#: ../src/spacecmd/system.py:5067
-#, python-brace-format
+#: ../src/spacecmd/system.py:5063
 msgid "No reboot needed for system '{}' after applying available updates"
 msgstr "Po aplikovaní dostupných aktualizácií nie je potrebné reštartovať systém '{}'"
 
@@ -8439,7 +8488,6 @@ msgid "Skipping usage of common strings: number of substrings differ"
 msgstr "Preskočenie použitia spoločných reťazcov: počet podreťazcov sa líši"
 
 #: ../src/spacecmd/utils.py:992
-#, python-brace-format
 msgid "Parameter {} not a string type, but {}."
 msgstr "Parameter {} nie je typ reťazca, ale {}."
 
