@@ -138,7 +138,7 @@ type State = {
   auditExecuted?: boolean;
 };
 
-class CVEAudit extends Component<Props, State> {
+export class CVEAudit extends Component<Props, State> {
   constructor(props) {
     super(props);
 
@@ -234,26 +234,22 @@ class CVEAudit extends Component<Props, State> {
     });
   };
 
-  getPatchStatusAccuracyWarning = (row) => {
-    const dataSources: string[] = row.scanDataSources;
-    if (!dataSources) {
-      Loggerhead.error("CVE audit data sources were not supplied by server.");
-      return t("Error, see console");
+  getPatchStatusAccuracyWarning = (patchStatus: string, dataSources?: string[]) => {
+    if (patchStatus === UNKNOWN || !dataSources) {
+      return null;
     }
 
     if (dataSources.length === 0) {
       return t("Unknown patch status");
-    } else if (dataSources.indexOf("OVAL_UNSUPPORTED") !== -1) {
+    } else if (dataSources.includes("OVAL_UNSUPPORTED")) {
       return t("OVAL audit not supported for this system's OS");
-    } else if (dataSources.indexOf("OVAL") === -1) {
+    } else if (!dataSources.includes("OVAL")) {
       return t("OVAL data out of sync. Potential missed vulnerabilities");
-    } else if (dataSources.indexOf("CHANNELS") === -1) {
+    } else if (!dataSources.includes("CHANNELS") && patchStatus !== PATCHED && patchStatus !== NOT_AFFECTED) {
       return t("Server product channels out of sync; no patch information available");
     }
 
-    Loggerhead.error(`Invalid scan data sources: ${dataSources}`);
-
-    return t("Error, see console");
+    return null;
   };
 
   render() {
@@ -395,22 +391,18 @@ class CVEAudit extends Component<Props, State> {
               width="10%"
               comparator={Utils.sortByText}
               header={t("Status")}
-              cell={(row) => (
-                <div>
-                  <i
-                    className={"fa fa-big " + PATCH_STATUS_LABEL[row.patchStatus].className}
-                    title={PATCH_STATUS_LABEL[row.patchStatus].description}
-                  />
-                  {row.patchStatus !== UNKNOWN &&
-                    row.scanDataSources &&
-                    (row.scanDataSources.length < 2 || row.scanDataSources.indexOf("OVAL_UNSUPPORTED") !== -1) && (
-                      <i
-                        className={"fa fa-big fa-dot-circle-o text-secondary"}
-                        title={this.getPatchStatusAccuracyWarning(row)}
-                      />
-                    )}
-                </div>
-              )}
+              cell={(row) => {
+                const warning = this.getPatchStatusAccuracyWarning(row.patchStatus, row.scanDataSources);
+                return (
+                  <div>
+                    <i
+                      className={"fa fa-big " + PATCH_STATUS_LABEL[row.patchStatus].className}
+                      title={PATCH_STATUS_LABEL[row.patchStatus].description}
+                    />
+                    {warning && <i className="fa fa-big fa-dot-circle-o text-secondary" title={warning} />}
+                  </div>
+                );
+              }}
             />
             <Column
               columnKey="name"
