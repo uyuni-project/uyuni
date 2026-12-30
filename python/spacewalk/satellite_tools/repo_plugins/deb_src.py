@@ -357,12 +357,15 @@ class DebRepo:
             lines = chunk.split("\n")
             checksums = {}
             for line in lines:
-                pair = tuple(p.strip() for p in line.split(" ", 1))
-                if pair[0] == "Package:":
+                # Field names are case-insensitive and the whitespace after the
+                # colon is optional (Debian Policy 5.1)
+                field, _, value = line.partition(":")
+                pair = (field.lower(), value.strip())
+                if pair[0] == "package":
                     package.name = pair[1]
-                elif pair[0] == "Architecture:":
+                elif pair[0] == "architecture":
                     package.arch = pair[1] + "-deb"
-                elif pair[0] == "Version:":
+                elif pair[0] == "version":
                     package["epoch"] = ""
                     version = pair[1]
                     if version.find(":") != -1:
@@ -374,13 +377,13 @@ class DebRepo:
                     else:
                         package["version"] = version
                         package["release"] = "X"
-                elif pair[0] == "Filename:":
+                elif pair[0] == "filename":
                     package.relativepath = pair[1]
-                elif pair[0] == "SHA256:":
+                elif pair[0] == "sha256":
                     checksums["sha256"] = pair[1]
-                elif pair[0] == "SHA1:":
+                elif pair[0] == "sha1":
                     checksums["sha1"] = pair[1]
-                elif pair[0] == "MD5sum:":
+                elif pair[0] == "md5sum":
                     checksums["md5"] = pair[1]
 
             # Pick best available checksum

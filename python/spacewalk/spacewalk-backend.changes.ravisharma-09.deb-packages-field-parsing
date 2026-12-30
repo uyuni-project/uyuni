@@ -1,0 +1,3 @@
+- Fix reposync dropping all Debian packages when the Packages
+  index writes a field with a tab or no space after the colon,
+  or with a lowercase name (gh#uyuni-project/uyuni#13146)
