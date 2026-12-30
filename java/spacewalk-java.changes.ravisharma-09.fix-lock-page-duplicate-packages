@@ -1,0 +1,3 @@
+- Fix Internal Error on the package Lock/Unlock page when the
+  same package is in two channels the system is subscribed to
+  (gh#uyuni-project/uyuni#12042)
