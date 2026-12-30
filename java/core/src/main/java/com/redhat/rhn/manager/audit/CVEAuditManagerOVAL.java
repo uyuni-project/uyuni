@@ -136,14 +136,14 @@ public class CVEAuditManagerOVAL {
             }
 
             if (ovalServerIds.contains(clientServer.getId())) {
-                auditWithOVALResult = doAuditSystem(resultsBySystem.get(clientServer.getId()),
+                auditWithOVALResult = doAuditSystem(resultsBySystem.getOrDefault(clientServer.getId(), List.of()),
                         clientServer, vulnerablePackagesByServer.getOrDefault(clientServer.getId(),
                                 Collections.emptyList()));
             }
 
             if (serversWithErrata.contains(clientServer.getId())) {
                 auditWithChannelsResult =
-                        CVEAuditManager.doAuditSystem(clientServer.getId(), resultsBySystem.get(clientServer.getId()));
+                        CVEAuditManager.doAuditSystem(clientServer, resultsBySystem.get(clientServer.getId()));
             }
 
             CVEAuditSystemBuilder auditResult;
@@ -232,13 +232,6 @@ public class CVEAuditManagerOVAL {
     private static CVEAuditSystemBuilder doAuditSystem(List<CVEAuditManager.CVEPatchStatus> results,
                                                       Server clientServer,
                                                       List<VulnerablePackage> clientProductVulnerablePackages) {
-        // It's possible to find more than one patch for a particular package in the available channels. It's NOT
-        // necessary to apply all of them because they will have the same outcome i.e. patch the package
-        // instead we need to choose only one. To choose the one, we rank patches based on the channel they come
-        // from .e.g. assigned, successor product, etc. And for each vulnerable package we keep only the highest
-        // ranking patch.
-        results = keepOnlyPatchCandidates(results);
-
         CVEAuditSystemBuilder cveAuditServerBuilder = new CVEAuditSystemBuilder(clientServer.getId());
         cveAuditServerBuilder.setSystemName(clientServer.getName());
 
@@ -249,111 +242,102 @@ public class CVEAuditManagerOVAL {
             return cveAuditServerBuilder;
         }
 
-        // The list of vulnerable packages for which a patch has been released
-        Set<VulnerablePackage> patchedVulnerablePackages = clientProductVulnerablePackages.stream()
-                .filter(vulnerablePackage -> vulnerablePackage.getFixVersion().isPresent()).collect(
-                        Collectors.toSet());
-
-        Set<VulnerablePackage> unpatchedVulnerablePackages = clientProductVulnerablePackages.stream()
-                .filter(vulnerablePackage -> vulnerablePackage.getFixVersion().isEmpty()).collect(
-                        Collectors.toSet());
-
-        boolean allPackagesUnpatched = unpatchedVulnerablePackages.size() == clientProductVulnerablePackages.size();
-
-        if (allPackagesUnpatched) {
-            cveAuditServerBuilder.setPatchStatus(PatchStatus.AFFECTED_PATCH_UNAVAILABLE);
-        }
-        else {
-            boolean allPackagesPatched =
-                    clientProductVulnerablePackages.stream().noneMatch(VulnerablePackage::getAffected);
-
-            if (allPackagesPatched) {
-                cveAuditServerBuilder.setPatchStatus(PatchStatus.PATCHED);
-            }
-            else {
-                List<CVEAuditManager.CVEPatchStatus> patchesInAssignedChannels = results.stream()
-                        .filter(CVEAuditManager.CVEPatchStatus::isChannelAssigned)
-                        .toList();
-
-                List<CVEAuditManager.CVEPatchStatus> patchesInUnassignedChannels = results.stream()
-                        .filter(cvePatchStatus -> !cvePatchStatus.isChannelAssigned())
-                        .toList();
-
-                long numberOfPackagesWithPatchInAssignedChannels =
-                        patchedVulnerablePackages.stream().filter(patchedPackage -> patchesInAssignedChannels
-                                .stream()
-                                .anyMatch(patch ->
-                                        patch.getPackageName().equals(Optional.of(patchedPackage.getName()))
-                                )
-                        ).count();
-
-                boolean allPackagesHavePatchInAssignedChannels =
-                        numberOfPackagesWithPatchInAssignedChannels == patchedVulnerablePackages.size();
-                boolean somePackagesHavePatchInAssignedChannels = numberOfPackagesWithPatchInAssignedChannels > 0;
-
-                if (allPackagesHavePatchInAssignedChannels) {
-                    cveAuditServerBuilder.setPatchStatus(PatchStatus.AFFECTED_FULL_PATCH_APPLICABLE);
-                }
-                else if (somePackagesHavePatchInAssignedChannels) {
-                    cveAuditServerBuilder.setPatchStatus(PatchStatus.AFFECTED_PARTIAL_PATCH_APPLICABLE);
-                }
-                else {
-                    long numberOfPackagesWithPatchInUnassignedChannels =
-                            patchedVulnerablePackages.stream().filter(patchedPackage -> patchesInUnassignedChannels
-                                    .stream()
-                                    .anyMatch(patch ->
-                                            patch.getPackageName().equals(Optional.of(patchedPackage.getName()))
-                                    )
-                            ).count();
-
-                    boolean somePackagesHavePatchInUnassignedChannels =
-                            numberOfPackagesWithPatchInUnassignedChannels > 0 &&
-                                    numberOfPackagesWithPatchInUnassignedChannels == patchedVulnerablePackages.size();
-
-                    boolean allPackagesHavePatchInUnassignedChannels =
-                            numberOfPackagesWithPatchInUnassignedChannels == patchedVulnerablePackages.size();
-
-                    if (allPackagesHavePatchInUnassignedChannels) {
-                        boolean allPackagesHavePatchInSuccessorChannel = patchesInUnassignedChannels.stream()
-                                .allMatch(patch ->
-                                        patch.getChannelRank().orElse(0L) >= SUCCESSOR_PRODUCT_RANK_BOUNDARY);
-                        if (allPackagesHavePatchInSuccessorChannel) {
-                            cveAuditServerBuilder
-                                    .setPatchStatus(PatchStatus.AFFECTED_PATCH_INAPPLICABLE_SUCCESSOR_PRODUCT);
-                        }
-                        else {
-                            cveAuditServerBuilder.setPatchStatus(PatchStatus.AFFECTED_PATCH_INAPPLICABLE);
-                        }
-                    }
-                    else if (somePackagesHavePatchInUnassignedChannels) {
-                        cveAuditServerBuilder.setPatchStatus(PatchStatus.AFFECTED_PATCH_INAPPLICABLE);
-                    }
-                    else {
-                        cveAuditServerBuilder.setPatchStatus(PatchStatus.AFFECTED_PATCH_UNAVAILABLE_IN_UYUNI);
-                    }
-                }
-            }
-        }
-
+        List<VulnerablePackage> affectedPackages = clientProductVulnerablePackages.stream()
+                .filter(VulnerablePackage::getAffected)
+                .toList();
+        Optional<List<VulnerablePackage>> livePatchPackages = applyKernelLivePatch(clientServer,
+                results, affectedPackages);
+        List<VulnerablePackage> packages = livePatchPackages.orElse(clientProductVulnerablePackages);
+        cveAuditServerBuilder.setPatchStatus(getPatchStatus(packages, results, livePatchPackages.isPresent()));
         LOG.debug("'{}' patch status: {}", cveAuditServerBuilder.getSystemName(),
                 cveAuditServerBuilder.getPatchStatus());
 
         return cveAuditServerBuilder;
     }
 
-    private static List<CVEAuditManager.CVEPatchStatus> keepOnlyPatchCandidates(
-            List<CVEAuditManager.CVEPatchStatus> results) {
-        List<CVEAuditManager.CVEPatchStatus> patchCandidates = new ArrayList<>();
+    private static PatchStatus getPatchStatus(List<VulnerablePackage> packages,
+            List<CVEAuditManager.CVEPatchStatus> results, boolean livePatchAdjusted) {
+        Set<VulnerablePackage> packagesWithFix = packages.stream()
+                .filter(pkg -> pkg.getFixVersion().isPresent()).collect(Collectors.toSet());
+        if (packages.isEmpty()) {
+            return PatchStatus.PATCHED;
+        }
+        if (packagesWithFix.isEmpty()) {
+            return PatchStatus.AFFECTED_PATCH_UNAVAILABLE;
+        }
+        if (packages.stream().noneMatch(VulnerablePackage::getAffected)) {
+            return PatchStatus.PATCHED;
+        }
 
+        Map<String, CVEAuditManager.CVEPatchStatus> candidates = getPatchCandidates(results);
+        List<CVEAuditManager.CVEPatchStatus> availablePatches = packagesWithFix.stream()
+                .map(pkg -> candidates.get(pkg.getName())).filter(Objects::nonNull).toList();
+        long assigned = availablePatches.stream().filter(CVEAuditManager.CVEPatchStatus::isChannelAssigned).count();
+        int requiredPatches = livePatchAdjusted ? packages.size() : packagesWithFix.size();
+        if (assigned == requiredPatches) {
+            return PatchStatus.AFFECTED_FULL_PATCH_APPLICABLE;
+        }
+        if (assigned > 0) {
+            return PatchStatus.AFFECTED_PARTIAL_PATCH_APPLICABLE;
+        }
+        if (availablePatches.size() < packagesWithFix.size()) {
+            return PatchStatus.AFFECTED_PATCH_UNAVAILABLE_IN_UYUNI;
+        }
+        if ((livePatchAdjusted ? availablePatches.stream() : candidates.values().stream())
+                .allMatch(patch ->
+                patch.getChannelRank().orElse(0L) >= SUCCESSOR_PRODUCT_RANK_BOUNDARY)) {
+            return PatchStatus.AFFECTED_PATCH_INAPPLICABLE_SUCCESSOR_PRODUCT;
+        }
+        return PatchStatus.AFFECTED_PATCH_INAPPLICABLE;
+    }
+
+    private static Optional<List<VulnerablePackage>> applyKernelLivePatch(Server server,
+            List<CVEAuditManager.CVEPatchStatus> results, List<VulnerablePackage> affectedPackages) {
+        Optional<String> livePatchPackage = CVEAuditManager.livePatchPackageName(server);
+        if (livePatchPackage.isEmpty()) {
+            return Optional.empty();
+        }
+        String kernelName = "kernel-" + server.getRunningKernel().split("-", 3)[2];
+        if (affectedPackages.stream().noneMatch(pkg -> pkg.getName().equals(kernelName))) {
+            return Optional.empty();
+        }
+
+        String livePatchName = livePatchPackage.get();
+        List<CVEAuditManager.CVEPatchStatus> livePatchResults = results.stream()
+                .filter(result -> result.getSystemId() == server.getId())
+                .filter(result -> result.getPackageName().filter(livePatchName::equals).isPresent())
+                .filter(result -> result.getChannelRank().orElse(0L) < SUCCESSOR_PRODUCT_RANK_BOUNDARY)
+                .toList();
+        Optional<CVEAuditManager.CVEPatchStatus> candidate = CVEAuditManager.getPatchCandidateResult(livePatchResults)
+                .filter(CVEAuditManager.CVEPatchStatus::isChannelAssigned);
+        if (candidate.isEmpty() && CVEAuditManager.hasActiveKernelLivePatch(server, livePatchResults)) {
+            return Optional.of(affectedPackages.stream().filter(pkg -> !pkg.getName().equals(kernelName)).toList());
+        }
+
+        // Treat an applicable live patch as an alternative fix for the running kernel.
+        return candidate.flatMap(CVEAuditManager.CVEPatchStatus::getPackageEvr)
+                .map(evr -> {
+                    VulnerablePackage livePatch = new VulnerablePackage();
+                    livePatch.setName(livePatchName);
+                    livePatch.setAffected(true);
+                    livePatch.setFixVersion(evr);
+                    return affectedPackages.stream()
+                            .map(pkg -> pkg.getName().equals(kernelName) ? livePatch : pkg)
+                            .distinct()
+                            .toList();
+                });
+    }
+
+    private static Map<String, CVEAuditManager.CVEPatchStatus> getPatchCandidates(
+            List<CVEAuditManager.CVEPatchStatus> results) {
         Map<String, List<CVEAuditManager.CVEPatchStatus>> resultsByPackage = results.stream()
+                .filter(result -> result.getErrataId().isPresent())
                 .filter(result -> result.getPackageName().isPresent())
                 .collect(Collectors.groupingBy(r -> r.getPackageName().get()));
 
-        for (Map.Entry<String, List<CVEAuditManager.CVEPatchStatus>> entry : resultsByPackage.entrySet()) {
-            List<CVEAuditManager.CVEPatchStatus> packageResults = entry.getValue();
-            CVEAuditManager.getPatchCandidateResult(packageResults).ifPresent(patchCandidates::add);
-        }
-
+        Map<String, CVEAuditManager.CVEPatchStatus> patchCandidates = new HashMap<>();
+        resultsByPackage.forEach((name, rows) -> CVEAuditManager.getPatchCandidateResult(rows)
+                .ifPresent(patch -> patchCandidates.put(name, patch)));
         return patchCandidates;
     }
 

@@ -94,11 +94,17 @@ public class SystemInfo {
      * @return the kernel live patch version
      */
     public Optional<String> getKernelLiveVersion() {
-        if (kernelLiveVersion == null) {
-            return Optional.empty();
-        }
-        return Optional.ofNullable(kernelLiveVersion.getChanges().getRet())
+        return Optional.ofNullable(kernelLiveVersion)
+                .map(StateApplyResult::getChanges)
+                .map(Ret::getRet)
                 .map(KernelLiveVersionInfo::getKernelLiveVersion);
+    }
+
+    /**
+     * @return whether the Salt response contains the live patch state
+     */
+    public boolean hasKernelLiveVersionResult() {
+        return kernelLiveVersion != null;
     }
 
     /**

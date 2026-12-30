@@ -120,6 +120,9 @@ SPDX-License-Identifier: GPL-2.0-only
           AND rhnServer.id = rhnServerPackage.server_id
           AND rhnPackage.evr_id = rhnPackageEVR.id
           AND rhnPackage.name_id = rhnPackageName.id
+          AND (COALESCE(rhnServer.running_kernel, '') !~ '^[^-]+-[^-]+-.+$'
+            OR NOT starts_with(rhnPackageName.name, 'kernel-livepatch-')
+            OR rhnPackageName.name = 'kernel-livepatch-' || replace(rhnServer.running_kernel, '.', '_'))
           AND rhnServerPackage.package_arch_id = rhnPackageUpgradeArchCompat.package_arch_id
           AND rhnPackageUpgradeArchCompat.package_upgrade_arch_id = rhnPackage.package_arch_id
           AND rhnChannelErrata.errata_id = rhnErrataCVE.errata_id

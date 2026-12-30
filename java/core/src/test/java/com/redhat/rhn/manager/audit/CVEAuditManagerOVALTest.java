@@ -20,6 +20,8 @@ package com.redhat.rhn.manager.audit;
 import static com.redhat.rhn.domain.rhnpackage.PackageNameTest.createTestPackageName;
 import static com.redhat.rhn.testing.ErrataTestUtils.createLaterTestPackage;
 import static com.redhat.rhn.testing.ErrataTestUtils.createTestChannel;
+import static com.redhat.rhn.testing.ErrataTestUtils.createTestClonedChannel;
+import static com.redhat.rhn.testing.ErrataTestUtils.createTestClonedErrata;
 import static com.redhat.rhn.testing.ErrataTestUtils.createTestCve;
 import static com.redhat.rhn.testing.ErrataTestUtils.createTestErrata;
 import static com.redhat.rhn.testing.ErrataTestUtils.createTestInstalledPackage;
@@ -35,10 +37,15 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.redhat.rhn.common.conf.Config;
 import com.redhat.rhn.common.conf.ConfigDefaults;
 import com.redhat.rhn.domain.channel.Channel;
+import com.redhat.rhn.domain.channel.ChannelFactory;
 import com.redhat.rhn.domain.errata.Cve;
 import com.redhat.rhn.domain.errata.Errata;
 import com.redhat.rhn.domain.rhnpackage.Package;
+import com.redhat.rhn.domain.server.MinionServer;
 import com.redhat.rhn.domain.server.Server;
+import com.redhat.rhn.domain.server.ServerConstants;
+import com.redhat.rhn.domain.server.ServerFactory;
+import com.redhat.rhn.domain.server.ServerFactoryTest;
 import com.redhat.rhn.domain.user.User;
 import com.redhat.rhn.testing.BaseTestCase;
 import com.redhat.rhn.testing.SaltTestCaseExtension;
@@ -334,6 +341,100 @@ public class CVEAuditManagerOVALTest extends BaseTestCase {
         CVEAuditSystemBuilder systemAuditResult = CVEAuditManagerOVAL.doAuditSystem(cve.getName(), results, server);
 
         assertEquals(PatchStatus.AFFECTED_PATCH_UNAVAILABLE, systemAuditResult.getPatchStatus());
+    }
+
+    @Test
+    void testCveAuditUsesLivePatchForRunningKernel() throws Exception {
+        OvalRootType ovalRoot = OvalTestUtils.parse(TestUtils
+                .findTestData("/com/redhat/rhn/manager/audit/oval/oval-def-2.xml"));
+        String cveName = setTestCveName(ovalRoot);
+        Set<Cve> cves = Set.of(createTestCve(cveName));
+        ovalRoot.getObjects().stream().filter(object -> "MozillaFirefox".equals(object.getPackageName()))
+                .forEach(object -> object.setPackageName("kernel-default"));
+        extractAndSaveVulnerablePackages(ovalRoot);
+
+        User user = createTestUser();
+        Errata livePatchErratum = createTestErrata(user, cves);
+        Channel vendor = createTestChannel(user, livePatchErratum);
+        vendor.setChannelArch(ChannelFactory.lookupArchByLabel("channel-ppc64le"));
+        TestUtils.flushSession();
+        String livePatchName = "kernel-livepatch-6_4_0-150700_53_81-default";
+        Package fixedLivePatch = createTestPackage(user, livePatchErratum, vendor,
+                "ppc64le", livePatchName, "0", "3", "150700.2.1");
+        Errata clonedErratum = createTestClonedErrata(user, livePatchErratum, cves, fixedLivePatch);
+        Channel channel = createTestClonedChannel(user, clonedErratum, vendor, List.of(fixedLivePatch));
+        Package oldLivePatch = createTestPackage(user, channel,
+                "ppc64le", livePatchName, "0", "2", "150700.2.1");
+        Errata olderErratum = createTestErrata(user, cves);
+        olderErratum.addPackage(oldLivePatch);
+        channel.addErrata(olderErratum);
+
+        // The package profile still contains a fixing patch for a kernel that is no longer running.
+        Errata retiredKernelErratum = createTestErrata(user, cves);
+        channel.addErrata(retiredKernelErratum);
+        Package retiredKernelLivePatch = createTestPackage(user, retiredKernelErratum, channel,
+                "ppc64le", "kernel-livepatch-6_4_0-150700_53_25-default", "0", "13", "150700.2.1");
+        Package kernel = createTestPackage(user, channel, "ppc64le", "kernel-default", "0", "6.4.0",
+                "150700.53.81.1");
+
+        MinionServer server = ServerFactoryTest.createTestServer(user, true,
+                ServerConstants.getServerGroupTypeSaltEntitled(), ServerFactoryTest.TYPE_SERVER_MINION)
+                .asMinionServer().orElseThrow();
+        server.setServerArch(ServerFactory.lookupServerArchByLabel("ppc64le-redhat-linux"));
+        server.addChannel(channel);
+        server.setCpe(CPE_OPENSUSE_LEAP_15_4);
+        server.setRunningKernel("6.4.0-150700.53.81-default");
+        server.setKernelLiveVersion("livepatch_2");
+        createTestInstalledPackage(kernel, server);
+        createTestInstalledPackage(oldLivePatch, server);
+        createTestInstalledPackage(retiredKernelLivePatch, server);
+        TestUtils.flushSession();
+
+        CVEAuditManager.populateCVEChannels();
+        Config.get().setString(ConfigDefaults.CVE_AUDIT_ENABLE_OVAL_METADATA, "true");
+
+        CVEAuditServer beforeUpdate = auditServer(user, cveName, server);
+        assertEquals(PatchStatus.AFFECTED_FULL_PATCH_APPLICABLE, beforeUpdate.getPatchStatus());
+        assertEquals(Set.of(ScanDataSource.OVAL, ScanDataSource.CHANNELS), beforeUpdate.getScanDataSources());
+        assertEquals(Set.of(clonedErratum.getId()),
+                beforeUpdate.getErratas().stream().map(ErrataIdAdvisoryPair::getId).collect(Collectors.toSet()));
+        assertFalse(CVEAuditManager.listSystemsByPatchStatus(user, cveName)
+                .anyMatch(row -> row.getErrataId().filter(retiredKernelErratum.getId()::equals).isPresent()));
+
+        server.setKernelLiveVersion("livepatch_3");
+        TestUtils.flushSession();
+        assertEquals(PatchStatus.AFFECTED_FULL_PATCH_APPLICABLE, auditServer(user, cveName, server).getPatchStatus());
+
+        server.setKernelLiveVersion("livepatch_2");
+        createTestInstalledPackage(fixedLivePatch, server);
+        TestUtils.flushSession();
+        assertEquals(PatchStatus.AFFECTED_PATCH_UNAVAILABLE, auditServer(user, cveName, server).getPatchStatus());
+        assertEquals(PatchStatus.AFFECTED_PATCH_UNAVAILABLE,
+                CVEAuditManager.listSystemsByPatchStatus(user, cveName, EnumSet.allOf(PatchStatus.class)).stream()
+                        .filter(result -> result.getId() == server.getId())
+                        .findFirst().orElseThrow().getPatchStatus());
+
+        server.setKernelLiveVersion(null);
+        TestUtils.flushSession();
+        assertEquals(PatchStatus.AFFECTED_PATCH_UNAVAILABLE, auditServer(user, cveName, server).getPatchStatus());
+
+        server.setKernelLiveVersion("livepatch_3");
+        server.setRunningKernel("6.4.0");
+        TestUtils.flushSession();
+        assertEquals(PatchStatus.AFFECTED_PATCH_UNAVAILABLE, auditServer(user, cveName, server).getPatchStatus());
+
+        server.setRunningKernel("6.4.0-150700.53.80-default");
+        TestUtils.flushSession();
+        assertEquals(PatchStatus.AFFECTED_PATCH_UNAVAILABLE, auditServer(user, cveName, server).getPatchStatus());
+
+        server.setRunningKernel("6.4.0-150700.53.81-default");
+        TestUtils.flushSession();
+        assertEquals(PatchStatus.PATCHED, auditServer(user, cveName, server).getPatchStatus());
+
+        Package otherAffectedPackage = createTestPackage(user, channel, "noarch", "MozillaFirefox-devel");
+        createTestInstalledPackage(otherAffectedPackage, server);
+        TestUtils.flushSession();
+        assertEquals(PatchStatus.AFFECTED_PATCH_UNAVAILABLE, auditServer(user, cveName, server).getPatchStatus());
     }
 
     @Test
@@ -815,6 +916,12 @@ public class CVEAuditManagerOVALTest extends BaseTestCase {
         OVALCachingFactory.savePlatformsVulnerablePackages(rootType);
 
         TestUtils.flushSession();
+    }
+
+    private static CVEAuditServer auditServer(User user, String cve, Server server)
+            throws UnknownCVEIdentifierException {
+        return CVEAuditManagerOVAL.listSystemsByPatchStatus(user, cve, EnumSet.allOf(PatchStatus.class))
+                .stream().filter(result -> result.getId() == server.getId()).findFirst().orElseThrow();
     }
 
     private static String setTestCveName(OvalRootType rootType) {
