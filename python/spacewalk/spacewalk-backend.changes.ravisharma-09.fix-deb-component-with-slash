@@ -1,0 +1,2 @@
+- Fix syncing Debian repositories whose component contains a
+  slash, such as stable/v18 (gh#uyuni-project/uyuni#12438)
