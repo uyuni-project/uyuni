@@ -13,6 +13,9 @@ type SelectedRowDetailsProps = {
   /** number of selected items */
   selectedCount: number;
 
+  /** Selected rows in the filtered results, if known across all pages */
+  matchingSelectedCount?: number;
+
   /** flag indicating whether to show the number of selected items */
   selectable?: boolean;
 
@@ -27,42 +30,55 @@ type SelectedRowDetailsProps = {
 export function SelectedRowDetails({ selectable = false, selectedCount = 0, ...props }: SelectedRowDetailsProps) {
   const isVisible = selectable && selectedCount > 0;
 
-  const allSelected = selectedCount === props.itemCount;
-  return (
-    <div className={`selected-row-details ${isVisible ? "show-details" : "hide-details"}`} aria-hidden={!isVisible}>
-      {!isVisible ? null : allSelected ? (
-        <>
-          {t(
-            `All {totalCount, plural,
+  const { itemCount, matchingSelectedCount } = props;
+  const allSelected = itemCount > 0 && matchingSelectedCount === itemCount;
+  const canSelectAll = itemCount > 0 && !allSelected;
+
+  const selectionSummary = () => {
+    if (matchingSelectedCount !== undefined && matchingSelectedCount < selectedCount) {
+      return t("{matching} selected in these results, {outside} selected outside the current filter.", {
+        matching: matchingSelectedCount,
+        outside: selectedCount - matchingSelectedCount,
+      });
+    }
+    if (allSelected) {
+      return t(
+        `All {totalCount, plural,
                     one {1 item}
                     other {{totalCount} items}
                   } across all pages selected.` as string,
-            { totalCount: props.itemCount }
-          )}
-          <Button className="btn-tertiary ms-2" handler={props.onClear}>
-            {t("Clear All")}
-          </Button>
-        </>
-      ) : (
-        <>
-          {t(
-            `{itemCount, plural,
+        { totalCount: itemCount }
+      );
+    }
+    return t(
+      `{itemCount, plural,
                     one {1 item selected.}
                     other {{itemCount} items selected.}
                   }` as string,
-            { itemCount: selectedCount }
-          )}
-          <Button className="btn-tertiary ms-2" handler={props.onSelectAll}>
-            {t(
-              `Select all {totalCount, plural,
+      { itemCount: selectedCount }
+    );
+  };
+
+  return (
+    <div className={`selected-row-details ${isVisible ? "show-details" : "hide-details"}`} aria-hidden={!isVisible}>
+      {isVisible && (
+        <>
+          {selectionSummary()}
+          {canSelectAll && (
+            <>
+              <Button className="btn-tertiary ms-2" handler={props.onSelectAll}>
+                {t(
+                  `Select all {totalCount, plural,
                     one {1 item}
                     other {{totalCount} items}
                   } across all pages` as string,
-              { totalCount: props.itemCount }
-            )}
-          </Button>
-          <span aria-hidden="true">&nbsp;|&nbsp;</span>
-          <Button className="btn-tertiary" handler={props.onClear}>
+                  { totalCount: itemCount }
+                )}
+              </Button>
+              <span aria-hidden="true">&nbsp;|&nbsp;</span>
+            </>
+          )}
+          <Button className="btn-tertiary ms-2" handler={props.onClear}>
             {t("Clear All")}
           </Button>
         </>
