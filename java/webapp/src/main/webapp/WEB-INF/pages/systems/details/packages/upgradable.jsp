@@ -97,6 +97,9 @@ SPDX-License-Identifier: GPL-2.0-only
         </c:if>
       </c:forEach>
     </rl:column>
+    <rl:column headerkey="Channels" bound="false">
+      <c:out value="${current.upgradeChannelNames}" />
+    </rl:column>
 </rl:list>
 
 </rl:listset>

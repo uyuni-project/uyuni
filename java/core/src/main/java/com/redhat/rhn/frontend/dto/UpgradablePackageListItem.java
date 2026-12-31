@@ -37,6 +37,7 @@ public class UpgradablePackageListItem extends PackageListItem {
     private boolean packageReboot;
     private boolean errataReboot;
     private boolean errataRestart;
+    private String upgradeChannelNames;
     /**
      * @return Returns the installed.
      */
@@ -184,5 +185,20 @@ public class UpgradablePackageListItem extends PackageListItem {
      */
     public void setErrataRestart(boolean errataRestartIn) {
         this.errataRestart = errataRestartIn;
+    }
+
+    /**
+     * @return the names of channels providing the package upgrade
+     */
+    public String getUpgradeChannelNames() {
+        return upgradeChannelNames;
+    }
+
+    /**
+     * Sets the channels providing the package upgrade.
+     * @param upgradeChannelNamesIn the channel names
+     */
+    public void setUpgradeChannelNames(String upgradeChannelNamesIn) {
+        this.upgradeChannelNames = upgradeChannelNamesIn;
     }
 }
