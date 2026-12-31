@@ -74,6 +74,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
@@ -662,6 +663,25 @@ public class MaintenanceManager {
                 throw new NotInMaintenanceModeException(offendingSchedules, scheduleDate);
             }
         }
+    }
+
+    /**
+     * Find the systems that are outside of their maintenance window at the given date. This is the per-system
+     * variant of the check in {@link #canActionBeScheduled(Set, Action)}; systems without a schedule are never
+     * outside of a maintenance window.
+     *
+     * @param systemIds the IDs of the systems to check
+     * @param date the date to check
+     * @return the IDs of the systems outside of their maintenance window, mapped to their schedule
+     */
+    public Map<Long, MaintenanceSchedule> findSystemsOutsideMaintenanceWindow(Set<Long> systemIds, Date date) {
+        Map<Long, MaintenanceSchedule> result = new HashMap<>();
+        for (MaintenanceSchedule schedule : listSystemSchedulesNotMatchingDate(systemIds, date)) {
+            scheduleFactory.listSystemIdsWithSchedule(schedule).stream()
+                    .filter(systemIds::contains)
+                    .forEach(systemId -> result.put(systemId, schedule));
+        }
+        return result;
     }
 
     /**

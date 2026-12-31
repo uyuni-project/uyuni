@@ -35,6 +35,7 @@ import Packages from "./packages";
 import Proxy from "./proxy";
 import RecurringActions from "./recurring";
 import Salt from "./salt";
+import Schedule from "./schedule";
 import ScheduleOptions from "./schedule-options";
 import Shared from "./shared";
 import Highstate from "./state";
@@ -61,6 +62,7 @@ const pages = {
   ...Proxy,
   ...RecurringActions,
   ...Salt,
+  ...Schedule,
   ...ScheduleOptions,
   ...Shared,
   ...Systems,

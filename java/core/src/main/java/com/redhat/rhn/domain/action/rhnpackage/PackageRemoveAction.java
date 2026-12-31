@@ -26,7 +26,6 @@ import com.suse.manager.webui.services.SaltParameters;
 import com.suse.salt.netapi.calls.LocalCall;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -50,10 +49,7 @@ public class PackageRemoveAction extends PackageAction {
     @Override
     public Map<LocalCall<?>, List<MinionSummary>> getSaltCalls(List<MinionSummary> minionSummaries) {
         Map<LocalCall<?>, List<MinionSummary>> ret = new HashMap<>();
-        List<List<String>> pkgsAll =
-                getDetails().stream().map(d -> Arrays.asList(d.getPackageName().getName(),
-                        d.getArch().toUniversalArchString(), d.getEvr().toUniversalEvrString()))
-                .toList();
+        List<List<String>> pkgsAll = getDetails().stream().map(PackageActionDetails::toSaltPackage).toList();
 
         List<List<String>> uniquePkgs = new ArrayList<>();
         pkgsAll.forEach(d -> {

@@ -34,6 +34,7 @@ import com.redhat.rhn.domain.recurringactions.OrgRecurringAction;
 import com.redhat.rhn.domain.recurringactions.RecurringAction;
 import com.redhat.rhn.domain.recurringactions.RecurringActionFactory;
 import com.redhat.rhn.domain.recurringactions.type.RecurringActionType;
+import com.redhat.rhn.domain.recurringactions.type.RecurringChainTemplate;
 import com.redhat.rhn.domain.recurringactions.type.RecurringContentLifecycleType;
 import com.redhat.rhn.domain.recurringactions.type.RecurringHighstate;
 import com.redhat.rhn.domain.recurringactions.type.RecurringPlaybook;
@@ -146,6 +147,8 @@ public class RecurringActionManager extends BaseManager {
                 return new RecurringContentLifecycleType(RecurringActionType.ActionType.CLM_BUILD);
             case CLM_PROMOTE:
                 return new RecurringContentLifecycleType(RecurringActionType.ActionType.CLM_PROMOTE);
+            case CHAIN_TEMPLATE:
+                return new RecurringChainTemplate();
             default:
                 throw new UnsupportedOperationException("type not supported");
         }
@@ -441,8 +444,34 @@ public class RecurringActionManager extends BaseManager {
             throw new ValidatorException(getLocalization().getMessage("recurring_action.empty_name"));
         }
 
+        if (action.getRecurringActionType() instanceof RecurringChainTemplate chainTemplate) {
+            validateChainTemplate(action, chainTemplate);
+        }
+
         RecurringActionFactory.lookupEqualEntityId(action)
                 .ifPresent(existingId -> validateExistingEntityName(action, existingId));
+    }
+
+    private static void validateChainTemplate(RecurringAction action, RecurringChainTemplate chainTemplate) {
+        if (chainTemplate.getTemplate() == null) {
+            throw new ValidatorException(getLocalization().getMessage("recurring_action.empty_chain_template"));
+        }
+        if (!chainTemplate.getTemplate().getOrg().equals(getTargetOrg(action))) {
+            throw new ValidatorException(getLocalization().getMessage("recurring_action.chain_template_other_org"));
+        }
+    }
+
+    private static Org getTargetOrg(RecurringAction action) {
+        if (action instanceof MinionRecurringAction minionAction) {
+            return minionAction.getMinion().getOrg();
+        }
+        if (action instanceof GroupRecurringAction groupAction) {
+            return groupAction.getGroup().getOrg();
+        }
+        if (action instanceof OrgRecurringAction orgAction) {
+            return orgAction.getOrg();
+        }
+        throw new UnsupportedOperationException("target type not supported: " + action.getTargetType());
     }
 
     private static void validateExistingEntityName(RecurringAction action, Long existingId) {

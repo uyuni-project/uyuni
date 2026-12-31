@@ -1,0 +1,4 @@
+- Add reusable action chain templates: a page under Schedule and
+  the actionchaintemplate API namespace to manage and run them
+- Split action chains also at the update of the salt minion to its
+  latest version

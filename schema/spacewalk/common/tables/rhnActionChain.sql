@@ -25,10 +25,17 @@ CREATE TABLE rhnActionChain
                     CONSTRAINT rhn_actionchain_uid_fk
                         REFERENCES web_contact (id)
                         ON DELETE CASCADE,
+    template_id BIGINT
+                    CONSTRAINT rhn_actionchain_tid_fk
+                        REFERENCES suseActionChainTemplate (id)
+                        ON DELETE SET NULL,
     created     TIMESTAMPTZ          DEFAULT(CURRENT_TIMESTAMP) NOT NULL,
     modified    TIMESTAMPTZ          DEFAULT(CURRENT_TIMESTAMP) NOT NULL
 )
 
 ;
+
+CREATE INDEX rhn_actionchain_tid_idx
+    ON rhnActionChain (template_id);
 
 CREATE SEQUENCE rhn_actionchain_id_seq;

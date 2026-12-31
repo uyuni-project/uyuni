@@ -9,10 +9,6 @@
  * http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt.
  *
  * SPDX-License-Identifier: GPL-2.0-only
- *
- * Red Hat trademarks are not licensed under GPLv2. No permission is
- * granted to use or replicate Red Hat trademarks that are incorporated
- * in this software or its documentation.
  */
 package com.redhat.rhn.taskomatic.task;
 
@@ -24,14 +20,18 @@ import com.redhat.rhn.domain.recurringactions.RecurringAction;
 import com.redhat.rhn.domain.recurringactions.RecurringActionFactory;
 import com.redhat.rhn.domain.recurringactions.state.RecurringStateConfig;
 import com.redhat.rhn.domain.recurringactions.type.RecurringActionType;
+import com.redhat.rhn.domain.recurringactions.type.RecurringChainTemplate;
 import com.redhat.rhn.domain.recurringactions.type.RecurringContentLifecycleType;
 import com.redhat.rhn.domain.recurringactions.type.RecurringHighstate;
 import com.redhat.rhn.domain.recurringactions.type.RecurringPlaybook;
 import com.redhat.rhn.domain.recurringactions.type.RecurringScapPolicy;
 import com.redhat.rhn.domain.recurringactions.type.RecurringState;
+import com.redhat.rhn.domain.server.MinionServer;
 import com.redhat.rhn.frontend.context.Context;
 import com.redhat.rhn.manager.action.ActionChainManager;
 import com.redhat.rhn.manager.action.ActionManager;
+import com.redhat.rhn.manager.action.chaintemplate.ActionChainTemplateManager;
+import com.redhat.rhn.manager.action.chaintemplate.ActionChainTemplateRunResult;
 import com.redhat.rhn.manager.contentmgmt.ContentManager;
 import com.redhat.rhn.manager.system.AnsibleManager;
 import com.redhat.rhn.taskomatic.TaskoXmlRpcHandler;
@@ -56,6 +56,7 @@ import java.util.stream.Collectors;
 public class RecurringActionJob extends RhnJavaJob {
 
     private static MaintenanceManager maintenanceManager = new MaintenanceManager();
+    private static ActionChainTemplateManager templateManager = new ActionChainTemplateManager();
 
     @Override
     public String getConfigNamespace() {
@@ -99,6 +100,12 @@ public class RecurringActionJob extends RhnJavaJob {
             return;
         }
 
+        if (actionType instanceof RecurringChainTemplate chainTemplate) {
+            // the template run skips systems outside of their maintenance window itself
+            executeChainTemplate(context, action, chainTemplate);
+            return;
+        }
+
         List<Long> minionIds = maintenanceManager.systemIdsMaintenanceMode(action.computeMinions());
 
         if (action.getName() != null && !action.getName().isBlank()) {
@@ -109,6 +116,36 @@ public class RecurringActionJob extends RhnJavaJob {
         }
         catch (TaskomaticApiException e) {
             log.error("Error scheduling states application for recurring action {}", action, e);
+        }
+        finally {
+            Context.getCurrentContext().setActionDescription(null);
+        }
+    }
+
+    private void executeChainTemplate(JobExecutionContext context, RecurringAction action,
+                                      RecurringChainTemplate chainTemplateType) {
+        Set<Long> minionIds = action.computeMinions().stream().map(MinionServer::getId).collect(Collectors.toSet());
+        if (minionIds.isEmpty()) {
+            log.info("Recurring action '{}' has no minions to run the action chain template on", action.getName());
+            return;
+        }
+
+        Context.getCurrentContext().setActionDescription("Recurring Action: " + action.getName());
+        try {
+            // a failure rolls back the whole run and marks the Taskomatic run as failed
+            ActionChainTemplateRunResult result = templateManager.run(action.getCreator(),
+                    chainTemplateType.getTemplate(), minionIds, Set.of(), context.getFireTime(), Optional.empty());
+            log.info("Recurring action '{}' ran the action chain template '{}' on {} systems, {} skipped",
+                    action.getName(), chainTemplateType.getTemplate().getLabel(), result.scheduledSystems().size(),
+                    result.skippedSystems().size());
+        }
+        catch (TaskomaticApiException e) {
+            throw new RuntimeException("Error scheduling the action chain template for recurring action " +
+                    action.getName(), e);
+        }
+        catch (RuntimeException e) {
+            log.error("Error running the action chain template for recurring action {}", action.getName(), e);
+            throw e;
         }
         finally {
             Context.getCurrentContext().setActionDescription(null);

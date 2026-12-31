@@ -77,6 +77,12 @@ public class RecurringActionDetailsDto {
     /** Target Content Successor Environment name for CLM promote actions */
     private String nextEnvironmentName;
 
+    /** Id of the action chain template of an action chain template schedule */
+    private Long templateId;
+
+    /** Label of the action chain template of an action chain template schedule */
+    private String templateLabel;
+
     /** Whether the recurring action schedule is active */
     private boolean active;
 
@@ -302,6 +308,34 @@ public class RecurringActionDetailsDto {
      */
     public void setPolicies(Set<ScapPolicyJson> policiesIn) {
         this.policies = policiesIn;
+    }
+
+    /**
+     * @return the id of the action chain template
+     */
+    public Long getTemplateId() {
+        return templateId;
+    }
+
+    /**
+     * @param templateIdIn the id of the action chain template
+     */
+    public void setTemplateId(Long templateIdIn) {
+        this.templateId = templateIdIn;
+    }
+
+    /**
+     * @return the label of the action chain template
+     */
+    public String getTemplateLabel() {
+        return templateLabel;
+    }
+
+    /**
+     * @param templateLabelIn the label of the action chain template
+     */
+    public void setTemplateLabel(String templateLabelIn) {
+        this.templateLabel = templateLabelIn;
     }
 
     /**
