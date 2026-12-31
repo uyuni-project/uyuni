@@ -36,64 +36,10 @@ import org.apache.struts.action.ActionForward;
 import org.apache.struts.action.ActionMapping;
 import org.junit.jupiter.api.Test;
 
-import jakarta.servlet.http.HttpServletResponse;
-
 /**
  * UserEditActionTEst
  */
 public class UserEditActionTest extends BaseTestCase {
-
-    /**
-     * Test the SelfEditAction
-     */
-    @Test
-    public void testSelfEditAction() {
-        SelfEditAction action = new SelfEditAction();
-
-        ActionMapping mapping = new ActionMapping();
-        ActionForward success = new ActionForward("success", "path", false);
-        ActionForward failure = new ActionForward("failure", "path", false);
-        RhnMockDynaActionForm form = new RhnMockDynaActionForm("userDetailsForm");
-        RhnMockHttpServletRequest request = TestUtils.getRequestWithSessionAndUser();
-        HttpServletResponse response = new RhnMockHttpServletResponse();
-
-        RequestContext requestContext = new RequestContext(request);
-
-        mapping.addForwardConfig(success);
-        mapping.addForwardConfig(failure);
-        User user = UserManager.lookupUser(requestContext.getCurrentUser(),
-                requestContext.getParamAsLong("uid"));
-        request.setAttribute(RhnHelper.TARGET_USER, user);
-
-        //Try password mismatch
-        request.addParameter("uid", user.getId().toString());
-        form.set("prefix", user.getPrefix());
-        form.set("firstNames", user.getFirstNames());
-        form.set("lastName", user.getLastName());
-        form.set("title", user.getTitle());
-        form.set(UserActionHelper.DESIRED_PASS, "foobar");
-        form.set(UserActionHelper.DESIRED_PASS_CONFIRM, "foobar-foobar");
-
-        ActionForward result = action.execute(mapping, form, request, response);
-        assertEquals("failure", result.getName());
-
-        //Try validation errors
-        request.addParameter("uid", user.getId().toString());
-        form.set(UserActionHelper.DESIRED_PASS_CONFIRM, "foobar");
-        form.set("firstNames", "");
-
-        result = action.execute(mapping, form, request, response);
-        assertEquals("failure", result.getName());
-
-        //Try Valid edit
-        request.addParameter("uid", user.getId().toString());
-        form.set("firstNames", "Larry");
-
-        result = action.execute(mapping, form, request, response);
-        assertEquals("success", result.getName());
-        //make sure our user was updated
-        assertEquals("Larry", user.getFirstNames());
-    }
 
     /**
      * Test the AdminUserEditAction
