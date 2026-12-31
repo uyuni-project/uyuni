@@ -9,7 +9,7 @@ Configchannel module unit tests.
 """
 
 import os
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock, mock_open, patch
 
 # pylint: disable-next=unused-import
 from helpers import shell, assert_expect, assert_list_args_expect, assert_args_expect
@@ -875,6 +875,113 @@ class TestSCConfigChannel:
                 )
             ],
         )
+
+    # pylint: disable-next=redefined-outer-name
+    def test_configchannel_backup_success(self, shell):
+        """
+        Test configchannel_backup writes metainfo and files with UTF-8 context managers.
+
+        :param shell:
+        :return:
+        """
+        mprint = MagicMock()
+        logger = MagicMock()
+        _os = MagicMock()
+        _os.path.expanduser = MagicMock(return_value="/dev/null/bofh")
+        _os.path.isdir = MagicMock(return_value=True)
+        _os.path.join = os.path.join
+        _os.path.dirname = os.path.dirname
+        shell.do_configchannel_listfiles = MagicMock(return_value=["/etc/test.conf"])
+        shell.client.configchannel.lookupFileInfo = MagicMock(
+            return_value=[
+                {
+                    "path": "/etc/test.conf",
+                    "type": "file",
+                    "revision": 1,
+                    "creation": "2026-01-01",
+                    "modified": "2026-01-01",
+                    "owner": "root",
+                    "group": "root",
+                    "permissions_mode": "644",
+                    "selinux_ctx": "",
+                    "sha256": "abc123",
+                    "binary": False,
+                    "contents": "hello",
+                }
+            ]
+        )
+        mopen = mock_open()
+        with patch("spacecmd.configchannel.open", mopen), patch(
+            "spacecmd.configchannel.os", _os
+        ), patch("spacecmd.configchannel.print", mprint), patch(
+            "spacecmd.configchannel.logging", logger
+        ):
+            ret = spacecmd.configchannel.do_configchannel_backup(
+                shell, "base_channel /tmp/somewhere"
+            )
+
+        assert ret == 0
+        assert_args_expect(
+            mopen.call_args_list,
+            [
+                (("/dev/null/bofh/.metainfo", "w"), {"encoding": "utf-8"}),
+                (("/dev/null/bofh/etc/test.conf", "w"), {"encoding": "utf-8"}),
+            ],
+        )
+        assert mopen.return_value.__exit__.call_count == 2
+        assert not logger.error.called
+
+    # pylint: disable-next=redefined-outer-name
+    def test_configchannel_backup_closes_metainfo_on_error(self, shell):
+        """
+        Test configchannel_backup closes metainfo handle when an error occurs in loop.
+
+        :param shell:
+        :return:
+        """
+        mprint = MagicMock()
+        logger = MagicMock()
+        _os = MagicMock()
+        _os.path.expanduser = MagicMock(return_value="/dev/null/bofh")
+        _os.path.isdir = MagicMock(side_effect=[True, False])
+        _os.path.join = os.path.join
+        _os.path.dirname = os.path.dirname
+        _os.makedirs = MagicMock(
+            side_effect=OSError(28, "No space left on device", "/dev/null/bofh/etc")
+        )
+        shell.do_configchannel_listfiles = MagicMock(return_value=["/etc/test.conf"])
+        shell.client.configchannel.lookupFileInfo = MagicMock(
+            return_value=[
+                {
+                    "path": "/etc/test.conf",
+                    "type": "file",
+                    "revision": 1,
+                    "creation": "2026-01-01",
+                    "modified": "2026-01-01",
+                    "owner": "root",
+                    "group": "root",
+                    "permissions_mode": "644",
+                    "selinux_ctx": "",
+                    "sha256": "abc123",
+                    "binary": False,
+                    "contents": "hello",
+                }
+            ]
+        )
+        mopen = mock_open()
+        with patch("spacecmd.configchannel.open", mopen), patch(
+            "spacecmd.configchannel.os", _os
+        ), patch("spacecmd.configchannel.print", mprint), patch(
+            "spacecmd.configchannel.logging", logger
+        ):
+            ret = spacecmd.configchannel.do_configchannel_backup(
+                shell, "base_channel /tmp/somewhere"
+            )
+
+        assert ret == 1
+        assert mopen.return_value.__exit__.called
+        assert logger.error.called
+        assert logger.error.call_args[0][1] == "/dev/null/bofh/etc"
 
     # pylint: disable-next=redefined-outer-name
     def test_configchannel_details_noargs(self, shell):
