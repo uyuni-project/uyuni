@@ -1,0 +1,1 @@
+- Fix documentIdref check in RuleResultComparator.addSecond() (gh#uyuni-project/uyuni#13308)

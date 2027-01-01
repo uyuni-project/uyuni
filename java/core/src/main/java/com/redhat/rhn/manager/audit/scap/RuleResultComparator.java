@@ -65,8 +65,8 @@ public class RuleResultComparator {
         if (second != null || secondIn == null) {
             throw new IllegalArgumentException();
         }
-        if (first != null && second != null &&
-                first.getDocumentIdref().equals(second.getDocumentIdref())) {
+        if (first != null &&
+                !first.getDocumentIdref().equals(secondIn.getDocumentIdref())) {
             throw new IllegalArgumentException();
         }
         second = secondIn;
