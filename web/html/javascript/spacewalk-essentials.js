@@ -298,6 +298,7 @@ function setupTextareaEditor(textarea, mode) {
 
   editor.getSession().on('change', function() {
     textarea.val(editor.getSession().getValue());
+    textarea.trigger('change');
   });
 }
 

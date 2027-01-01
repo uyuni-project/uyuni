@@ -1,0 +1,2 @@
+- Warn before leaving config file details with unsaved changes
+  (gh#uyuni-project/uyuni#12698)

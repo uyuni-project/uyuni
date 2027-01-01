@@ -1,0 +1,2 @@
+- Trigger change event when Ace editor updates its textarea
+  (gh#uyuni-project/uyuni#12698)

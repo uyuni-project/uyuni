@@ -19,9 +19,12 @@ SPDX-License-Identifier: GPL-2.0-only
 <body>
 <%@ include file="/WEB-INF/pages/common/fragments/configuration/files/header.jspf"%>
 
-<html:form action="/configuration/file/FileDetails.do?cfid=${file.id}&amp;crid=${revision.id}">
+<html:form action="/configuration/file/FileDetails.do?cfid=${file.id}&amp;crid=${revision.id}" styleId="file-details-form">
     <rhn:csrf />
         <html:hidden property="submitted" value="true"/>
+        <div id="unsaved-changes-alert" class="alert alert-warning" hidden>
+            <bean:message key="filedetails.jsp.unsavedchanges" />
+        </div>
 
         <div class="row">
             <div class="col-md-auto details-column-left">
@@ -58,6 +61,32 @@ SPDX-License-Identifier: GPL-2.0-only
         </div>
         </rhn:require>
 </html:form>
+<script type="text/javascript">
+jQuery(function() {
+    var form = jQuery('#file-details-form');
+    var alertBanner = jQuery('#unsaved-changes-alert');
+    var isDirty = false;
+
+    function markDirty() {
+        if (!isDirty) {
+            isDirty = true;
+            alertBanner.prop('hidden', false);
+        }
+    }
+
+    form.on('input change', ':input', markDirty);
+    form.on('submit', function() {
+        isDirty = false;
+    });
+
+    jQuery(window).on('beforeunload', function(e) {
+        if (isDirty) {
+            e.preventDefault();
+            e.returnValue = '';
+        }
+    });
+});
+</script>
 <hr/>
 <rhn:require acl="is_file();config_channel_editable()"
              mixins="com.redhat.rhn.common.security.acl.ConfigAclHandler">
