@@ -1,0 +1,2 @@
+- Use every proxy of a proxy chain when the Uyuni roster connects
+  to Salt SSH minions
