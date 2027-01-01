@@ -745,7 +745,7 @@ def do_softwarechannel_listarches(self, args):
 
     arches = self.client.channel.software.listArches(self.session)
 
-    for arch in sorted(arches):
+    for arch in sorted(arches, key=lambda x: x["label"]):
         if options.verbose:
             # pylint: disable-next=consider-using-f-string
             print("%s (%s)" % (arch["label"], arch["name"]))
