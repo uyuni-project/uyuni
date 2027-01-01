@@ -119,24 +119,17 @@ def absent(name, password):
         "comment": "",
     }
 
-    # pylint: disable-next=undefined-variable
-    if __opts__["test"]:
-        # pylint: disable-next=consider-using-f-string
-        ret["comment"] = "User {} with password will be set".format(name)
-        return ret
-
     try:
         # pylint: disable-next=undefined-variable
         if not __salt__["postgres.user_exists"](name):
-            # pylint: disable-next=undefined-variable
-            if __opts__["test"]:
-                # pylint: disable-next=consider-using-f-string
-                ret["comment"] = "User {} will be removed".format(name)
-                return ret
-        else:
-            # pylint: disable-next=undefined-variable
-            if __opts__["test"]:
-                ret["comment"] = "no change needed"
+            ret["result"] = True
+            ret["comment"] = "no change needed"
+            return ret
+
+        # pylint: disable-next=undefined-variable
+        if __opts__["test"]:
+            # pylint: disable-next=consider-using-f-string
+            ret["comment"] = "User {} will be removed".format(name)
             return ret
 
         cmd = [
