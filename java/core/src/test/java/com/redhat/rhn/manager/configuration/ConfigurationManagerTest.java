@@ -25,6 +25,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 import com.redhat.rhn.common.db.datasource.DataResult;
+import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.domain.access.AccessGroupFactory;
 import com.redhat.rhn.domain.action.Action;
 import com.redhat.rhn.domain.action.ActionFactory;
@@ -43,11 +44,15 @@ import com.redhat.rhn.domain.config.ConfigurationFactory;
 import com.redhat.rhn.domain.org.OrgFactory;
 import com.redhat.rhn.domain.rhnset.RhnSet;
 import com.redhat.rhn.domain.role.RoleFactory;
+import com.redhat.rhn.domain.server.ManagedServerGroup;
 import com.redhat.rhn.domain.server.MinionServerFactoryTest;
 import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.domain.server.ServerConstants;
 import com.redhat.rhn.domain.server.ServerFactory;
 import com.redhat.rhn.domain.server.ServerFactoryTest;
+import com.redhat.rhn.domain.server.ServerGroupFactory;
+import com.redhat.rhn.domain.state.ServerGroupStateRevision;
+import com.redhat.rhn.domain.state.StateFactory;
 import com.redhat.rhn.domain.token.ActivationKey;
 import com.redhat.rhn.domain.token.ActivationKeyFactory;
 import com.redhat.rhn.domain.user.User;
@@ -59,6 +64,7 @@ import com.redhat.rhn.frontend.dto.ConfigGlobalDeployDto;
 import com.redhat.rhn.frontend.dto.ConfigSystemDto;
 import com.redhat.rhn.frontend.dto.LastDeployDto;
 import com.redhat.rhn.frontend.dto.ScheduledAction;
+import com.redhat.rhn.frontend.dto.SystemGroupOverview;
 import com.redhat.rhn.frontend.listview.PageControl;
 import com.redhat.rhn.manager.action.ActionManager;
 import com.redhat.rhn.manager.rhnset.RhnSetDecl;
@@ -440,6 +446,92 @@ public class ConfigurationManagerTest extends BaseTestCaseWithUser {
         assertEquals(1, dr.getTotalSize());
         assertInstanceOf(ConfigChannelDto.class, dr.get(0));
         assertEquals(1, (dr.get(0)).getSystemCount().intValue());
+        assertEquals(0, (dr.get(0)).getGroupCount().intValue());
+    }
+
+    @Test
+    public void testListGlobalChannelsGroupCountsAndAssignedGroups() {
+        UserTestUtils.addAccessGroup(user, AccessGroupFactory.getConfigAdmin());
+        UserTestUtils.addAccessGroup(user, AccessGroupFactory.getSystemGroupAdmin());
+
+        ConfigChannel stateOnly = ConfigTestUtils.createConfigChannel(user.getOrg(), ConfigChannelType.state());
+        ConfigChannel normalAssigned = ConfigTestUtils.createConfigChannel(user.getOrg(), ConfigChannelType.normal());
+        ConfigChannel historicalOnly = ConfigTestUtils.createConfigChannel(user.getOrg(), ConfigChannelType.state());
+
+        ManagedServerGroup groupZ = ServerGroupFactory.create(
+                "z-group-" + TestUtils.randomString(), "desc", user.getOrg());
+        ManagedServerGroup groupA = ServerGroupFactory.create(
+                "a-group-" + TestUtils.randomString(), "desc", user.getOrg());
+
+        // Older revision for groupA includes historicalOnly
+        ServerGroupStateRevision groupARev1 = new ServerGroupStateRevision();
+        groupARev1.setGroup(groupA);
+        groupARev1.setCreator(user);
+        groupARev1.getConfigChannels().add(historicalOnly);
+        StateFactory.save(groupARev1);
+        HibernateFactory.getSession().flush();
+
+        // Latest revision for groupA replaces historicalOnly with stateOnly and normalAssigned
+        ServerGroupStateRevision groupARev2 = new ServerGroupStateRevision();
+        groupARev2.setGroup(groupA);
+        groupARev2.setCreator(user);
+        groupARev2.getConfigChannels().add(stateOnly);
+        groupARev2.getConfigChannels().add(normalAssigned);
+        StateFactory.save(groupARev2);
+
+        // Latest revision for groupZ includes stateOnly
+        ServerGroupStateRevision groupZRev = new ServerGroupStateRevision();
+        groupZRev.setGroup(groupZ);
+        groupZRev.setCreator(user);
+        groupZRev.getConfigChannels().add(stateOnly);
+        StateFactory.save(groupZRev);
+
+        User restrictedUser = UserTestUtils.createUser("restricted-" + TestUtils.randomString(), user.getOrg().getId());
+        UserTestUtils.addAccessGroup(restrictedUser, AccessGroupFactory.getConfigAdmin());
+
+        User noChanAccessUser = UserTestUtils.createUser("nochan-" + TestUtils.randomString(), user.getOrg().getId());
+
+        groupA.getAssociatedAdminsFor(user).add(user);
+        groupA.getAssociatedAdminsFor(user).add(restrictedUser);
+        groupA.getAssociatedAdminsFor(user).add(noChanAccessUser);
+        ServerGroupFactory.save(groupA);
+        groupZ.getAssociatedAdminsFor(user).add(user);
+        ServerGroupFactory.save(groupZ);
+
+        HibernateFactory.getSession().flush();
+        UserFactory.getInstance().syncServerGroupPerms(user);
+        UserFactory.getInstance().syncServerGroupPerms(restrictedUser);
+        UserFactory.getInstance().syncServerGroupPerms(noChanAccessUser);
+
+        DataResult<ConfigChannelDto> dr = cm.listGlobalChannels(user, pc);
+        Map<Long, ConfigChannelDto> byId = new HashMap<>();
+        for (ConfigChannelDto dto : dr) {
+            byId.put(dto.getId(), dto);
+        }
+        assertEquals(0, byId.get(stateOnly.getId()).getSystemCount().intValue());
+        assertEquals(2, byId.get(stateOnly.getId()).getGroupCount().intValue());
+        assertEquals(1, byId.get(normalAssigned.getId()).getGroupCount().intValue());
+        assertEquals(0, byId.get(historicalOnly.getId()).getGroupCount().intValue());
+
+        DataResult<SystemGroupOverview> groups = cm.listAssignedGroupsForChannel(user, stateOnly);
+        assertEquals(2, groups.size());
+        assertEquals(groupA.getId(), groups.get(0).getId());
+        assertEquals(groupZ.getId(), groups.get(1).getId());
+        assertTrue(cm.listAssignedGroupsForChannel(user, historicalOnly).isEmpty());
+
+        // Restricted user only manages groupA, not groupZ
+        DataResult<ConfigChannelDto> restrictedDr = cm.listGlobalChannels(restrictedUser, pc);
+        ConfigChannelDto restrictedStateDto = restrictedDr.stream()
+                .filter(dto -> dto.getId().equals(stateOnly.getId()))
+                .findFirst()
+                .orElseThrow();
+        assertEquals(1, restrictedStateDto.getGroupCount().intValue());
+        DataResult<SystemGroupOverview> restrictedGroups = cm.listAssignedGroupsForChannel(restrictedUser, stateOnly);
+        assertEquals(1, restrictedGroups.size());
+        assertEquals(groupA.getId(), restrictedGroups.get(0).getId());
+
+        // User without channel access gets no assigned groups
+        assertTrue(cm.listAssignedGroupsForChannel(noChanAccessUser, stateOnly).isEmpty());
     }
 
     @Test

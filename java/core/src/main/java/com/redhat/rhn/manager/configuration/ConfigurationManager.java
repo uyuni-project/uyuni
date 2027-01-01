@@ -61,6 +61,7 @@ import com.redhat.rhn.frontend.dto.ConfigRevisionDto;
 import com.redhat.rhn.frontend.dto.ConfigSystemDto;
 import com.redhat.rhn.frontend.dto.LastDeployDto;
 import com.redhat.rhn.frontend.dto.ServerActionDto;
+import com.redhat.rhn.frontend.dto.SystemGroupOverview;
 import com.redhat.rhn.frontend.events.SsmConfigFilesEvent;
 import com.redhat.rhn.frontend.listview.PageControl;
 import com.redhat.rhn.manager.BaseManager;
@@ -1679,6 +1680,26 @@ public class ConfigurationManager extends BaseManager {
             m = ModeFactory.getMode(CONFIG_QUERIES, "systems_in_channel_info");
         }
         return makeDataResult(params, elabParams, pc, m);
+    }
+
+    /**
+     * For a specified ConfigChannel, return the managed system groups visible to the user
+     * whose current state revision includes that channel.
+     * @param usr User making the request
+     * @param cc ConfigChannel of interest
+     * @return DataResult of SystemGroupOverview DTOs with id and name filled in
+     */
+    public DataResult<SystemGroupOverview> listAssignedGroupsForChannel(User usr, ConfigChannel cc) {
+        if (usr == null || cc == null) {
+            throw new IllegalArgumentException("User and channel cannot be null.");
+        }
+
+        Map<String, Object> params = new HashMap<>();
+        params.put("ccid", cc.getId());
+        params.put(USER_ID, usr.getId());
+
+        SelectMode m = ModeFactory.getMode(CONFIG_QUERIES, "groups_assigned_to_channel");
+        return makeDataResult(params, new HashMap<>(), null, m);
     }
 
     /**

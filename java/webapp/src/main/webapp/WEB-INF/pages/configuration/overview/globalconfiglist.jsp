@@ -70,6 +70,20 @@ SPDX-License-Identifier: GPL-2.0-only
           <bean:message key="system.common.numsystems" arg0="${current.systemCount}"/>
         </c:if>
       </rhn:column>
+
+      <rhn:column header="globalconfiglist.jsp.groups"
+                  url="/rhn/configuration/channel/ChannelSystems.do?ccid=${current.id}#groups"
+                  renderUrl="${current.groupCount > 0}">
+        <c:if test="${current.groupCount == 0}">
+          <bean:message key="none.message" />
+        </c:if>
+        <c:if test="${current.groupCount == 1}">
+          <bean:message key="system.common.onegroup" />
+        </c:if>
+        <c:if test="${current.groupCount > 1}">
+          <bean:message key="system.common.numgroups" arg0="${current.groupCount}"/>
+        </c:if>
+      </rhn:column>
     </rhn:listdisplay>
   </rhn:list>
 

@@ -12379,6 +12379,21 @@ the &lt;strong&gt;@@ENTERPRISE_LINUX_NAME@@ System Administration Guide.&lt;/str
           <context context-type="sourcefile">System Details Pages</context>
         </context-group>
         </trans-unit>
+        <trans-unit id="system.common.numgroups">
+          <source>{0} groups</source>
+          <context-group name="ctx">
+            <context context-type="paramnotes">7 groups</context>
+          </context-group>
+        <context-group name="ctx">
+          <context context-type="sourcefile">/rhn/configuration/GlobalConfigChannelList.do</context>
+        </context-group>
+        </trans-unit>
+        <trans-unit id="system.common.onegroup">
+          <source>1 group</source>
+        <context-group name="ctx">
+          <context context-type="sourcefile">/rhn/configuration/GlobalConfigChannelList.do</context>
+        </context-group>
+        </trans-unit>
         <trans-unit id="system.common.systemName">
           <source>System Name</source>
           <context-group name="ctx">
@@ -14295,6 +14310,12 @@ the &lt;strong&gt;@@ENTERPRISE_LINUX_NAME@@ System Administration Guide.&lt;/str
           <context context-type="sourcefile">/rhn/configuration/GlobalConfigChannelList.do</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="globalconfiglist.jsp.groups" xml:space="preserve">
+        <source>Subscribed Groups</source>
+        <context-group name="ctx">
+          <context context-type="sourcefile">/rhn/configuration/GlobalConfigChannelList.do</context>
+        </context-group>
+      </trans-unit>
       <!-- channelOverview.jsp -->
       <trans-unit id="channelOverview.jsp.properties" xml:space="preserve">
         <source>Channel Properties</source>
@@ -14830,6 +14851,30 @@ a file or files, or copy the latest version into a set of local overrides or int
       </trans-unit>
       <trans-unit id="channelsystems.jsp.noSystemsFound" xml:space="preserve">
         <source>No systems found.</source>
+        <context-group name="ctx">
+          <context context-type="sourcefile">/rhn/configuration/ChannelSystems.do</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="channelsystems.jsp.groups.header" xml:space="preserve">
+        <source>Assigned System Groups</source>
+        <context-group name="ctx">
+          <context context-type="sourcefile">/rhn/configuration/ChannelSystems.do</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="channelsystems.jsp.groups.descr" xml:space="preserve">
+        <source>The following system groups have {0} assigned via their configuration channel state.</source>
+        <context-group name="ctx">
+          <context context-type="sourcefile">/rhn/configuration/ChannelSystems.do</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="channelsystems.jsp.groups.none" xml:space="preserve">
+        <source>No system groups have this channel assigned.</source>
+        <context-group name="ctx">
+          <context context-type="sourcefile">/rhn/configuration/ChannelSystems.do</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="channelsystems.jsp.groups.name" xml:space="preserve">
+        <source>Group Name</source>
         <context-group name="ctx">
           <context context-type="sourcefile">/rhn/configuration/ChannelSystems.do</context>
         </context-group>

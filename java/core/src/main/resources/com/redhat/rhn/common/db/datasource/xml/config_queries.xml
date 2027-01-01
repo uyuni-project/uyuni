@@ -1927,6 +1927,7 @@ ORDER BY UPPER(CC.name)
   </query>
   <elaborator name = "elaborator_config_channel_details"/>
   <elaborator name="elaborator_config_channel_system_count" params="user_id"/>
+  <elaborator name="elaborator_config_channel_group_count" params="user_id"/>
   <elaborator name="elaborator_config_channel_file_dir_count"/>
 </mode>
 
@@ -1954,6 +1955,50 @@ SELECT CC.id AS ID,
   FROM rhnConfigChannel CC
  WHERE CC.id IN (%s)
 </query>
+
+<query name="elaborator_config_channel_group_count" params="user_id">
+SELECT CC.id AS ID,
+       COUNT(grp.group_id) AS group_count
+  FROM rhnConfigChannel CC
+  LEFT JOIN (
+        SELECT srcc.config_channel_id, latest.group_id
+          FROM (SELECT MAX(gsr.state_revision_id) AS state_revision_id,
+                       gsr.group_id
+                  FROM suseServerGroupStateRevision gsr
+                 GROUP BY gsr.group_id) latest
+         INNER JOIN suseStateRevisionConfigChannel srcc
+                 ON srcc.state_revision_id = latest.state_revision_id
+         INNER JOIN rhnServerGroup SG
+                 ON SG.id = latest.group_id
+                AND SG.group_type IS NULL
+         INNER JOIN rhnUserManagedServerGroups UMSG
+                 ON UMSG.server_group_id = SG.id
+                AND UMSG.user_id = :user_id
+  ) grp ON grp.config_channel_id = CC.id
+ WHERE CC.id IN (%s)
+ GROUP BY CC.id
+</query>
+
+<mode name="groups_assigned_to_channel" class="com.redhat.rhn.frontend.dto.SystemGroupOverview">
+  <query params="user_id, ccid">
+SELECT SG.id AS ID, SG.name AS NAME
+  FROM (SELECT MAX(gsr.state_revision_id) AS state_revision_id,
+               gsr.group_id
+          FROM suseServerGroupStateRevision gsr
+         GROUP BY gsr.group_id) latest
+ INNER JOIN suseStateRevisionConfigChannel srcc
+         ON srcc.state_revision_id = latest.state_revision_id
+ INNER JOIN rhnServerGroup SG
+         ON SG.id = latest.group_id
+        AND SG.group_type IS NULL
+ INNER JOIN rhnUserManagedServerGroups UMSG
+         ON UMSG.server_group_id = SG.id
+        AND UMSG.user_id = :user_id
+ WHERE rhn_config_channel.get_user_chan_access(:ccid, :user_id) = 1
+   AND srcc.config_channel_id = :ccid
+ ORDER BY UPPER(SG.name)
+  </query>
+</mode>
 
 <query name="elaborator_config_channel_file_dir_count">
 SELECT CC.id AS ID,
