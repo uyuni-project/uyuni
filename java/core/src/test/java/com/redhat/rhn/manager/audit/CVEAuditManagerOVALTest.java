@@ -34,12 +34,17 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.redhat.rhn.common.conf.Config;
 import com.redhat.rhn.common.conf.ConfigDefaults;
+import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.domain.channel.Channel;
 import com.redhat.rhn.domain.errata.Cve;
 import com.redhat.rhn.domain.errata.Errata;
 import com.redhat.rhn.domain.rhnpackage.Package;
+import com.redhat.rhn.domain.rhnpackage.PackageEvrFactory;
+import com.redhat.rhn.domain.rhnpackage.PackageExtraTagsKeys;
+import com.redhat.rhn.domain.rhnpackage.PackageType;
 import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.domain.user.User;
+import com.redhat.rhn.manager.rhnpackage.PackageManagerTest;
 import com.redhat.rhn.testing.BaseTestCase;
 import com.redhat.rhn.testing.SaltTestCaseExtension;
 import com.redhat.rhn.testing.TestUtils;
@@ -68,6 +73,7 @@ import java.util.stream.Collectors;
 @ExtendWith(SaltTestCaseExtension.class)
 public class CVEAuditManagerOVALTest extends BaseTestCase {
     public static final String CPE_OPENSUSE_LEAP_15_4 = "cpe:/o:opensuse:leap:15.4";
+    public static final String CPE_DEBIAN_13 = "cpe:/o:debian:debian_linux:13";
 
     @Test
     void testDoAuditSystemNotAffected() throws Exception {
@@ -806,6 +812,127 @@ public class CVEAuditManagerOVALTest extends BaseTestCase {
         Date afterSync = new Date(System.currentTimeMillis() + 10000); // 10 seconds in the future
         OVALCachingFactory.deleteOldOVALMetadata(afterSync);
         assertFalse(OVALCachingFactory.canAuditCVE("CVE-2022-2991"));
+    }
+
+    @Test
+    void testDebianVulnerablePackageMatchedBySourcePackage() throws Exception {
+        extractAndSaveDebianVulnerablePackages();
+
+        User user = createTestUser();
+        Channel channel = createTestChannel(user);
+
+        // Debian OVAL data reference the 'openssl' source package, which builds the 'libssl3t64' binary package
+        Server affectedServer = createTestServer(user);
+        affectedServer.setCpe(CPE_DEBIAN_13);
+        createTestInstalledPackage(createDebianTestPackage(user, channel, "libssl3t64", "3.5.4", "1~deb13u1",
+                Map.of("Source", "openssl")), affectedServer);
+
+        Server patchedServer = createTestServer(user);
+        patchedServer.setCpe(CPE_DEBIAN_13);
+        createTestInstalledPackage(createDebianTestPackage(user, channel, "libssl3t64", "3.5.4", "1~deb13u2",
+                Map.of("Source", "openssl")), patchedServer);
+
+        Server unrelatedServer = createTestServer(user);
+        unrelatedServer.setCpe(CPE_DEBIAN_13);
+        createTestInstalledPackage(createDebianTestPackage(user, channel, "libssl-unrelated", "1.0", "1",
+                Map.of("Source", "openssl-unrelated")), unrelatedServer);
+        TestUtils.flushSession();
+
+        Map<Long, List<VulnerablePackage>> packagesByServer = OVALCachingFactory.getVulnerablePackagesByProductAndCve(
+                Set.of(affectedServer.getId(), patchedServer.getId(), unrelatedServer.getId()), "CVE-2099-1002");
+
+        assertEquals(Set.of(affectedServer.getId(), patchedServer.getId()), packagesByServer.keySet());
+
+        List<VulnerablePackage> affectedPackages = packagesByServer.get(affectedServer.getId());
+        assertEquals(1, affectedPackages.size());
+        assertEquals("openssl", affectedPackages.get(0).getName());
+        assertTrue(affectedPackages.get(0).getAffected());
+
+        List<VulnerablePackage> patchedPackages = packagesByServer.get(patchedServer.getId());
+        assertEquals(1, patchedPackages.size());
+        assertFalse(patchedPackages.get(0).getAffected());
+    }
+
+    @Test
+    void testDebianVulnerablePackageMatchedByBuiltUsing() throws Exception {
+        Cve cve = createTestCve("CVE-2099-1001");
+        extractAndSaveDebianVulnerablePackages();
+
+        User user = createTestUser();
+        Channel channel = createTestChannel(user);
+        Server server = createTestServer(user);
+        server.setCpe(CPE_DEBIAN_13);
+
+        // Signed kernel images are built from the 'linux-signed-amd64' source package, and reference the 'linux'
+        // source package in their 'Built-Using' field
+        createTestInstalledPackage(createDebianTestPackage(user, channel, "linux-image-6.12.57+deb13-amd64",
+                "6.12.57", "1", Map.of(
+                        "Source", "linux-signed-amd64 (6.12.57+1)",
+                        "Built-Using", "linux (= 6.12.57-1)")), server);
+        TestUtils.flushSession();
+
+        List<VulnerablePackage> vulnerablePackages =
+                OVALCachingFactory.getVulnerablePackagesByProductAndCve(server.getId(), cve.getName());
+        assertEquals(1, vulnerablePackages.size());
+        assertEquals("linux", vulnerablePackages.get(0).getName());
+        assertTrue(vulnerablePackages.get(0).getAffected());
+
+        CVEAuditManager.populateCVEChannels();
+        List<CVEAuditManager.CVEPatchStatus> results = CVEAuditManager.listSystemsByPatchStatus(user, cve.getName())
+                .collect(Collectors.toList());
+        CVEAuditSystemBuilder systemAuditResult = CVEAuditManagerOVAL.doAuditSystem(cve.getName(), results, server);
+
+        assertEquals(PatchStatus.AFFECTED_PATCH_UNAVAILABLE, systemAuditResult.getPatchStatus());
+    }
+
+    @Test
+    void testDebianVulnerablePackageComparesSourceVersion() throws Exception {
+        extractAndSaveDebianVulnerablePackages();
+
+        User user = createTestUser();
+        Channel channel = createTestChannel(user);
+        Server server = createTestServer(user);
+        server.setCpe(CPE_DEBIAN_13);
+
+        // The binary package version is greater than the fixed version, but it embeds a vulnerable version of the
+        // 'openssl' source package
+        createTestInstalledPackage(createDebianTestPackage(user, channel, "static-tool", "9.0", "1",
+                Map.of("Built-Using", "glibc (= 2.41-12), openssl (= 3.5.4-1~deb13u1)")), server);
+        TestUtils.flushSession();
+
+        List<VulnerablePackage> vulnerablePackages =
+                OVALCachingFactory.getVulnerablePackagesByProductAndCve(server.getId(), "CVE-2099-1002");
+        assertEquals(1, vulnerablePackages.size());
+        assertEquals("openssl", vulnerablePackages.get(0).getName());
+        assertTrue(vulnerablePackages.get(0).getAffected());
+    }
+
+    private static void extractAndSaveDebianVulnerablePackages() throws Exception {
+        OvalRootType rootType = OvalTestUtils.parse(TestUtils
+                .findTestData("/com/redhat/rhn/manager/audit/oval/oval-def-debian.xml"));
+        rootType.setOsFamily(OsFamily.DEBIAN);
+        rootType.setOsVersion("13");
+        OVALCleaner.cleanup(rootType);
+        OVALCachingFactory.savePlatformsVulnerablePackages(rootType);
+
+        TestUtils.flushSession();
+    }
+
+    private static Package createDebianTestPackage(User user, Channel channel, String name, String version,
+                                                   String release, Map<String, String> extraTags) {
+        Package pkg = createTestPackage(user, channel, "amd64-deb", name, null, version, release);
+        pkg.setPackageEvr(PackageEvrFactory.lookupOrCreatePackageEvr(null, version, release, PackageType.DEB));
+        extraTags.forEach((key, value) -> pkg.getExtraTags()
+                .add(PackageManagerTest.createExtraTag(lookupOrCreateExtraTagKey(key), value, pkg)));
+        return TestUtils.saveAndFlush(pkg);
+    }
+
+    private static PackageExtraTagsKeys lookupOrCreateExtraTagKey(String name) {
+        return HibernateFactory.getSession()
+                .createQuery("FROM PackageExtraTagsKeys WHERE name = :name", PackageExtraTagsKeys.class)
+                .setParameter("name", name)
+                .uniqueResultOptional()
+                .orElseGet(() -> PackageManagerTest.createExtraTagKey(name));
     }
 
     private static void extractAndSaveVulnerablePackages(OvalRootType rootType) {

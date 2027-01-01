@@ -14,34 +14,108 @@ SPDX-License-Identifier: GPL-2.0-only
 
     <mode name="get_vulnerable_packages">
         <query params="cve_name">
-            SELECT s.id AS server_id,
-                cve.name,
-                vulnerablePkg.name AS package_name,
-                (vulnerablePkg.fix_version).epoch AS fix_epoch,
-                (vulnerablePkg.fix_version).version AS fix_version,
-                (vulnerablePkg.fix_version).release AS fix_release,
-                (vulnerablePkg.fix_version).type AS fix_type,
-                vulnerablePkg.fix_version IS NULL
-                  OR vulnerablePkg.fix_version > pe.evr AS affected
-            FROM rhnCVE cve
-            JOIN suseovalplatformvulnerable platVulnerable
-              ON platVulnerable.cve_id = cve.id
-                AND cve.name = :cve_name
-            JOIN suseovalplatform platform
-              ON platform.id = platVulnerable.platform_id
-            JOIN rhnServer s
-              ON (starts_with(s.cpe, platform.cpe) OR starts_with(platform.cpe, s.cpe))
-                AND s.id IN (%s)
-            JOIN suseovalvulnerablepackage vulnerablePkg
-              ON vulnerablePkg.plat_vuln_id = platVulnerable.id
-            JOIN rhnPackageName pn
-              ON pn.name = vulnerablePkg.name
-            JOIN rhnServerPackage sp
-              ON sp.server_id = s.id
-                AND sp.name_id = pn.id
-            JOIN rhnPackageEVR pe
-              ON pe.id = sp.evr_id
-            ORDER BY s.id, vulnerablePkg.name;
+            WITH vulnerable AS (
+                SELECT cve.name AS cve_name,
+                    platform.cpe,
+                    product.os_family,
+                    vulnerablePkg.id AS vulnerable_pkg_id,
+                    vulnerablePkg.name,
+                    vulnerablePkg.fix_version
+                FROM rhnCVE cve
+                JOIN suseovalplatformvulnerable platVulnerable
+                  ON platVulnerable.cve_id = cve.id
+                    AND cve.name = :cve_name
+                JOIN suseovalplatform platform
+                  ON platform.id = platVulnerable.platform_id
+                LEFT JOIN suseovalosproduct product
+                  ON product.id = platVulnerable.product_os_id
+                JOIN suseovalvulnerablepackage vulnerablePkg
+                  ON vulnerablePkg.plat_vuln_id = platVulnerable.id
+            ),
+            servers AS (
+                SELECT s.id, s.cpe
+                FROM rhnServer s
+                WHERE s.id IN (%s)
+            ),
+            source_packages AS (
+                -- Debian OVAL data only reference source packages, so find the binary packages built from them
+                -- using the 'Source' and 'Built-Using' control fields ('name', 'name (version)' or
+                -- 'name (= version)', comma-separated for Built-Using). When a version is given, it is the
+                -- version of the source package and is used instead of the binary one.
+                SELECT tag.package_id, entries.name,
+                    CASE WHEN entries.version IS NOT NULL THEN evr_t(
+                        epoch_upstream[1],
+                        coalesce(upstream_revision[1], epoch_upstream[2]),
+                        coalesce(upstream_revision[2], 'X'),
+                        'deb')
+                    END AS evr
+                FROM rhnPackageExtraTagKey tagKey
+                JOIN rhnPackageExtraTag tag
+                  ON tag.key_id = tagKey.id
+                CROSS JOIN LATERAL (
+                    SELECT substring(btrim(entry) FROM '^([^ (]+)') AS name,
+                        nullif(btrim(substring(entry FROM '[(][[:space:]]*=?[[:space:]]*([^)]*)[)]')), '') AS version
+                    FROM regexp_split_to_table(tag.value, ',') AS entry
+                ) entries
+                -- Debian versions are made of an optional epoch, the upstream version and an optional revision
+                CROSS JOIN LATERAL regexp_match(entries.version, '^(?:([0-9]+):)?(.*)$') AS epoch_upstream
+                CROSS JOIN LATERAL regexp_match(epoch_upstream[2], '^(.+)-([^-]*)$') AS upstream_revision
+                WHERE tagKey.name IN ('Source', 'Built-Using')
+                    AND entries.name IN (SELECT v.name FROM vulnerable v WHERE v.os_family = 'DEBIAN')
+            ),
+            installed_sources AS MATERIALIZED (
+                -- Installed packages built from a vulnerable source package. Materialized, so that the planner
+                -- does not probe every server for every package version built from the source package.
+                SELECT sp.server_id, src.name, coalesce(src.evr, pe.evr) AS evr
+                FROM source_packages src
+                JOIN rhnPackage p
+                  ON p.id = src.package_id
+                JOIN rhnServerPackage sp
+                  ON sp.name_id = p.name_id
+                    AND sp.evr_id = p.evr_id
+                    AND sp.package_arch_id = p.package_arch_id
+                JOIN rhnPackageEVR pe
+                  ON pe.id = sp.evr_id
+                WHERE sp.server_id IN (SELECT s.id FROM servers s)
+            ),
+            installed AS (
+                -- Installed packages matching a vulnerable package by name
+                SELECT v.vulnerable_pkg_id, s.id AS server_id, pe.evr
+                FROM vulnerable v
+                JOIN servers s
+                  ON (starts_with(s.cpe, v.cpe) OR starts_with(v.cpe, s.cpe))
+                JOIN rhnPackageName pn
+                  ON pn.name = v.name
+                JOIN rhnServerPackage sp
+                  ON sp.server_id = s.id
+                    AND sp.name_id = pn.id
+                JOIN rhnPackageEVR pe
+                  ON pe.id = sp.evr_id
+                UNION ALL
+                -- Installed packages built from a vulnerable Debian source package
+                SELECT v.vulnerable_pkg_id, src.server_id, src.evr
+                FROM vulnerable v
+                JOIN installed_sources src
+                  ON src.name = v.name
+                JOIN servers s
+                  ON s.id = src.server_id
+                    AND (starts_with(s.cpe, v.cpe) OR starts_with(v.cpe, s.cpe))
+                WHERE v.os_family = 'DEBIAN'
+            )
+            SELECT i.server_id,
+                v.cve_name AS name,
+                v.name AS package_name,
+                (v.fix_version).epoch AS fix_epoch,
+                (v.fix_version).version AS fix_version,
+                (v.fix_version).release AS fix_release,
+                (v.fix_version).type AS fix_type,
+                bool_or(v.fix_version IS NULL
+                  OR v.fix_version > i.evr) AS affected
+            FROM installed i
+            JOIN vulnerable v
+              ON v.vulnerable_pkg_id = i.vulnerable_pkg_id
+            GROUP BY i.server_id, v.cve_name, v.vulnerable_pkg_id, v.name, v.fix_version
+            ORDER BY i.server_id, v.name;
         </query>
     </mode>
 
