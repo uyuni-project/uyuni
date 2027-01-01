@@ -621,7 +621,7 @@ class ContentSource:
             self.authtoken = query
 
         # load proxy configuration based on the url
-        self._load_proxy_settings(self.url)
+        self._load_proxy_settings(self.url, channel_label)
 
         # Get extra HTTP headers configuration from /etc/rhn/spacewalk-repo-sync/extra_headers.conf
         if os.path.isfile(REPOSYNC_EXTRA_HTTP_HEADERS_CONF):
@@ -683,7 +683,7 @@ class ContentSource:
         # instead of package name only.
         self.nevra_filter = DB_CFG.get_bool("REPOSYNC_NEVRA_FILTER")
 
-    def _load_proxy_settings(self, url):
+    def _load_proxy_settings(self, url, channel_label=""):
         # Get the global HTTP Proxy settings from DB or per-repo
         # settings on /etc/rhn/spacewalk-repo-sync/zypper.conf
         if DB_CFG.HTTP_PROXY:
@@ -697,9 +697,7 @@ class ContentSource:
 
             if zypper_cfg.has_section(self.name):
                 section_name = self.name
-            # pylint: disable-next=undefined-variable
-            elif zypper_cfg.has_section(channel_label):
-                # pylint: disable-next=undefined-variable
+            elif channel_label and zypper_cfg.has_section(channel_label):
                 section_name = channel_label
             elif zypper_cfg.has_section("main"):
                 section_name = "main"

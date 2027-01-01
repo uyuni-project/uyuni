@@ -1,0 +1,2 @@
+- Pass channel_label to _load_proxy_settings in yum_src
+  (gh#uyuni-project/uyuni#13265)
