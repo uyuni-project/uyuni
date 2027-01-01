@@ -1,0 +1,2 @@
+- Use setState instead of mutating state in FormulaSelection
+  (gh#uyuni-project/uyuni#13243)
