@@ -37,6 +37,7 @@ public class ConfigChannelDto extends BaseDto {
     private Integer fileCount;
     private Integer deployableFileCount;
     private Integer systemCount;
+    private Integer groupCount;
     private String type;
     private Integer position;
     private Integer filesOnlyCount;
@@ -288,6 +289,20 @@ public class ConfigChannelDto extends BaseDto {
      */
     public void setSystemCount(Integer systemCountIn) {
         systemCount = systemCountIn;
+    }
+
+    /**
+     * @return Returns the groupCount.
+     */
+    public Integer getGroupCount() {
+        return groupCount;
+    }
+
+    /**
+     * @param groupCountIn The groupCount to set.
+     */
+    public void setGroupCount(Integer groupCountIn) {
+        groupCount = groupCountIn;
     }
 
 

@@ -1,0 +1,3 @@
+- Show subscribed system group counts on the configuration channel
+  list and assigned groups on the channel Systems tab
+  (gh#uyuni-project/uyuni#13319)

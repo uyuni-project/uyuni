@@ -16,12 +16,23 @@
  */
 package com.redhat.rhn.frontend.action.configuration;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import com.redhat.rhn.common.db.datasource.DataResult;
+import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.domain.access.AccessGroupFactory;
 import com.redhat.rhn.domain.config.ConfigChannel;
+import com.redhat.rhn.domain.config.ConfigChannelType;
+import com.redhat.rhn.domain.server.ManagedServerGroup;
+import com.redhat.rhn.domain.server.ServerGroupFactory;
+import com.redhat.rhn.domain.state.ServerGroupStateRevision;
+import com.redhat.rhn.domain.state.StateFactory;
+import com.redhat.rhn.domain.user.UserFactory;
 import com.redhat.rhn.frontend.dto.ConfigChannelDto;
 import com.redhat.rhn.frontend.struts.RequestContext;
 import com.redhat.rhn.testing.ConfigTestUtils;
 import com.redhat.rhn.testing.RhnMockStrutsTestCase;
+import com.redhat.rhn.testing.TestUtils;
 import com.redhat.rhn.testing.UserTestUtils;
 
 import org.junit.jupiter.api.Test;
@@ -31,14 +42,41 @@ public class GlobalConfigChannelListTest extends RhnMockStrutsTestCase {
     @Test
     public void testExecute() throws Exception {
         UserTestUtils.addAccessGroup(user, AccessGroupFactory.getConfigAdmin());
+        UserTestUtils.addAccessGroup(user, AccessGroupFactory.getSystemGroupAdmin());
 
         //Make a config channel so that it will appear in the list.
         ConfigChannel channel = ConfigTestUtils.createConfigChannel(user.getOrg());
         ConfigTestUtils.giveUserChanAccess(user, channel);
 
+        ConfigChannel stateChannel = ConfigTestUtils.createConfigChannel(user.getOrg(), ConfigChannelType.state());
+        ManagedServerGroup group = ServerGroupFactory.create(
+                "test-group-" + TestUtils.randomString(), "desc", user.getOrg());
+        group.getAssociatedAdminsFor(user).add(user);
+        ServerGroupFactory.save(group);
+        ServerGroupStateRevision rev = new ServerGroupStateRevision();
+        rev.setGroup(group);
+        rev.setCreator(user);
+        rev.getConfigChannels().add(stateChannel);
+        StateFactory.save(rev);
+        HibernateFactory.getSession().flush();
+        UserFactory.getInstance().syncServerGroupPerms(user);
+
         setRequestPathInfo("/configuration/GlobalConfigChannelList");
         actionPerform();
 
         verifyList(RequestContext.PAGE_LIST, ConfigChannelDto.class);
+        @SuppressWarnings("unchecked")
+        DataResult<ConfigChannelDto> result = (DataResult<ConfigChannelDto>) request.getAttribute(
+                RequestContext.PAGE_LIST);
+        ConfigChannelDto normalDto = result.stream()
+                .filter(dto -> dto.getId().equals(channel.getId()))
+                .findFirst()
+                .orElseThrow();
+        ConfigChannelDto stateDto = result.stream()
+                .filter(dto -> dto.getId().equals(stateChannel.getId()))
+                .findFirst()
+                .orElseThrow();
+        assertEquals(0, normalDto.getGroupCount());
+        assertEquals(1, stateDto.getGroupCount());
     }
 }

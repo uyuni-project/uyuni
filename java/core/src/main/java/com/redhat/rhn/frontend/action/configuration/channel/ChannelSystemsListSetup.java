@@ -46,6 +46,8 @@ public class ChannelSystemsListSetup extends BaseSetListAction {
         super.processRequestAttributes(rctx);
         ConfigChannel cc = ConfigActionHelper.getChannel(rctx.getRequest());
         ConfigActionHelper.setupRequestAttributes(rctx, cc);
+        rctx.getRequest().setAttribute("assignedGroups",
+                ConfigurationManager.getInstance().listAssignedGroupsForChannel(rctx.getCurrentUser(), cc));
     }
 
     @Override

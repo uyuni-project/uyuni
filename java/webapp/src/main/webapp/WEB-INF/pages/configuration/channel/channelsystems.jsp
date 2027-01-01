@@ -62,6 +62,44 @@ SPDX-License-Identifier: GPL-2.0-only
       </div>
     </div>
 </html:form>
+<div id="groups" class="panel panel-default">
+  <div class="panel-heading">
+    <h4><bean:message key="channelsystems.jsp.groups.header" /></h4>
+    <bean:message key="channelsystems.jsp.groups.descr" arg0="${beanarg}" />
+  </div>
+  <div class="panel-body">
+    <c:choose>
+      <c:when test="${empty requestScope.assignedGroups}">
+        <p><bean:message key="channelsystems.jsp.groups.none" /></p>
+      </c:when>
+      <c:otherwise>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th><bean:message key="channelsystems.jsp.groups.name" /></th>
+            </tr>
+          </thead>
+          <tbody>
+            <c:forEach items="${requestScope.assignedGroups}" var="group">
+              <tr>
+                <td>
+                  <rhn:require acl="authorized_for(systems.groups.config)">
+                    <a href="/rhn/manager/groups/details/custom?sgid=${group.id}">
+                  </rhn:require>
+                  <rhn:icon type="header-system-groups" title="system.common.groupAlt" />
+                  ${fn:escapeXml(group.name)}
+                  <rhn:require acl="authorized_for(systems.groups.config)">
+                    </a>
+                  </rhn:require>
+                </td>
+              </tr>
+            </c:forEach>
+          </tbody>
+        </table>
+      </c:otherwise>
+    </c:choose>
+  </div>
+</div>
 </body>
 </html>
 
