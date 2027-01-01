@@ -1123,3 +1123,25 @@ def test_softwarechannel_delete_child_channel_only(shell):
     shell.client.channel.software.delete.assert_called_once_with(
         shell.session, "child-channel-1"
     )
+
+
+# pylint: disable-next=redefined-outer-name
+def test_softwarechannel_listarches(shell):
+    """
+    Test do_softwarechannel_listarches with more than one architecture.
+
+    :param shell:
+    :return:
+    """
+    shell.client.channel.software.listArches = MagicMock(
+        return_value=[
+            {"label": "channel-x86_64", "name": "x86_64"},
+            {"label": "channel-aarch64", "name": "AArch64"},
+        ]
+    )
+
+    mprint = MagicMock()
+    with patch("spacecmd.softwarechannel.print", mprint):
+        spacecmd.softwarechannel.do_softwarechannel_listarches(shell, "")
+
+    assert_expect(mprint.call_args_list, "channel-aarch64", "channel-x86_64")

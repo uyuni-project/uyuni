@@ -1,0 +1,2 @@
+- Fix softwarechannel_listarches failing with a TypeError when the
+  server returns more than one architecture
