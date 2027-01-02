@@ -76,13 +76,14 @@ mgrpxy_installed:
 
 {% if installPackages %}
 
-{%- set matched_pkgs_regex = salt['pkg.search']('suse-multi-linux-manager-*proxy*-image', regex=True) or {} %}
-{%- set pkg_names = matched_pkgs_regex.keys() | list %}
+{#- The image packages are named uyuni-proxy-* or suse-multi-linux-manager-*-proxy-* #}
+{%- set matched_pkgs = salt['pkg.search']('*-proxy-*-image') %}
+{%- set prefixes = ('uyuni-', 'suse-multi-linux-manager-') %}
 
 install_proxy_packages:
   pkg.installed:
     - pkgs:
-      {%- for pkg in pkg_names %}
+      {%- for pkg in matched_pkgs if pkg.startswith(prefixes) %}
       - {{ pkg }}
       {%- endfor %}
     - refresh: True
