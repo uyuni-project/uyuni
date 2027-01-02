@@ -8,34 +8,34 @@ msgstr ""
 "Project-Id-Version: Spacewalk\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-14 12:33+0100\n"
-"PO-Revision-Date: 2025-10-05 15:59+0000\n"
-"Last-Translator: Ferdinan Rizky Budiarto <ferdinan.rizky@yahoo.com>\n"
+"PO-Revision-Date: 2027-01-02 04:14+0000\n"
+"Last-Translator: Arif Budiman <arifpedia@gmail.com>\n"
 "Language-Team: Indonesian <https://l10n.opensuse.org/projects/uyuni/backend/id/>\n"
 "Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.13.3\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: ../server/apacheAuth.py:82
 #, python-format
 msgid "incomplete proxy authentication token: %s"
-msgstr "token autentikasi proksi tidak lengkap: %s"
+msgstr "token autentikasi proxy tidak lengkap: %s"
 
 #: ../server/apacheAuth.py:113
 #, python-format
 msgid "Sent proxy signature %s does not match ours %s."
-msgstr "Tanda tangan proksi yang dikirim %s tidak cocok dengan milik kami %s."
+msgstr "Signature proxy yang dikirim %s tidak cocok dengan signature kami %s."
 
 #: ../server/apacheAuth.py:152
 msgid "declined proxy authentication"
-msgstr "autentikasi proksi ditolak"
+msgstr "autentikasi proxy ditolak"
 
 #: ../server/apacheRequest.py:70
 #, python-format
 msgid "Invalid request received (%s)."
-msgstr "Permintaan tidak valid diterima (%s)."
+msgstr "Request tidak valid diterima (%s)."
 
 #: ../server/apacheRequest.py:148
 #, python-format
@@ -43,14 +43,14 @@ msgid ""
 "While running '%s': caught\n"
 "%s : %s\n"
 msgstr ""
-"Saat menjalankan '%s': tertangkap\n"
+"Saat menjalankan '%s': terjadi error\n"
 "%s : %s\n"
 
 #. pylint: disable-next=consider-using-f-string
 #: ../server/apacheRequest.py:658
 #, python-format
 msgid "Invalid URI %s"
-msgstr "URI “%s” Tidak Sah"
+msgstr "URI %s tidak valid"
 
 #. pylint: disable-next=undefined-variable
 #: ../server/handlers/app/packages.py:221
@@ -61,8 +61,8 @@ msgid ""
 "                   Please contact your Org administrator for more help."
 msgstr ""
 "\n"
-"                   Akun %s telah dinonaktifkan pada server ini.\n"
-"                   Silakan hubungi administrator Organisasi Anda untuk bantuan lebih lanjut."
+"                   Akun %s telah dinonaktifkan di server ini.\n"
+"                   Silakan hubungi administrator Org Anda untuk bantuan lebih lanjut."
 
 #: ../server/handlers/xmlrpc/proxy.py:71
 #, python-format
@@ -71,7 +71,7 @@ msgstr "Layanan SUSE Multi-Linux Manager Proxy tidak diaktifkan untuk profil ser
 
 #: ../server/handlers/xmlrpc/proxy.py:94
 msgid "Invalid session key"
-msgstr "Kunci sesi tidak valid"
+msgstr "Session key tidak valid"
 
 #: ../server/handlers/xmlrpc/proxy.py:102
 msgid "This server ID no longer exists"
@@ -79,23 +79,23 @@ msgstr "ID server ini sudah tidak ada"
 
 #: ../server/importlib/userAuth.py:111
 msgid "You are not authorized to manage packages in the null org"
-msgstr "Anda tidak memiliki otorisasi untuk mengelola paket di null org"
+msgstr "Anda tidak diizinkan mengelola paket di org null"
 
 #: ../server/importlib/userAuth.py:117
 #, python-format
 msgid "You are not allowed to manage packages in the %s org"
-msgstr "Anda tidak diizinkan untuk mengelola paket dalam organisasi %s"
+msgstr "Anda tidak diizinkan mengelola paket di org %s"
 
 #. ok, you're a regular user who doesn't manage any channels.
 #. take a hike.
 #: ../server/importlib/userAuth.py:134
 msgid "You are not allowed to perform administrative tasks"
-msgstr "Anda tidak diizinkan untuk melakukan tugas administratif"
+msgstr "Anda tidak diizinkan melakukan tugas administratif"
 
 #: ../server/importlib/userAuth.py:161
 #, python-format
 msgid "You are not allowed to manage channel %s, or that channel does not exist"
-msgstr "Anda tidak diizinkan untuk mengelola saluran %s, atau saluran tersebut tidak ada"
+msgstr "Anda tidak diizinkan mengelola channel %s, atau channel tersebut tidak ada"
 
 #: ../server/importlib/userAuth.py:231
 #, python-format
@@ -105,18 +105,18 @@ msgid ""
 "               Please contact your Org administrator for more help."
 msgstr ""
 "\n"
-"               Akun %s telah dinonaktifkan pada server ini.\n"
-"               Silakan hubungi administrator Organisasi Anda untuk bantuan lebih lanjut."
+"               Akun %s telah dinonaktifkan di server ini.\n"
+"               Silakan hubungi administrator Org Anda untuk bantuan lebih lanjut."
 
 #: ../server/rhnChannel.py:2169
 #, python-format
 msgid "Your account does not have access to any channels matching (release='%(release)s', arch='%(arch)s')%(www_activation)s"
-msgstr "Akun Anda tidak memiliki akses ke saluran apa pun yang cocok (release='%(release)s', arch='%(arch)s')%(www_activation)s"
+msgstr "Akun Anda tidak memiliki akses ke channel mana pun yang cocok dengan (release='%(release)s', arch='%(arch)s')%(www_activation)s"
 
 #: ../server/rhnChannel.py:2188
 #, python-format
 msgid "Insufficient subscription permissions for release (%s, %s"
-msgstr "Hak langganan untuk rilis (%s, %s) tidak mencukupi"
+msgstr "Izin subscription tidak mencukupi untuk release (%s, %s"
 
 #. Various messages that can be reused
 #.
@@ -138,7 +138,7 @@ msgstr ""
 "\n"
 "Kombinasi Arsitektur dan rilis OS tidak valid (%s, %s).\n"
 "Sistem Anda telah terdaftar, tetapi tidak akan menerima pembaruan\n"
-"karena tidak dapat berlangganan ke saluran dasar.\n"
+"karena tidak dapat di-subscribe ke base channel.\n"
 "Silakan hubungi administrator organisasi Anda untuk bantuan.\n"
 
 #: ../server/rhnChannel.py:2468
@@ -151,8 +151,8 @@ msgid ""
 "  %(entitlement_url)s\n"
 msgstr ""
 "\n"
-"  Sistem ini telah berhasil didaftarkan, tetapi belum memiliki hak akses\n"
-"  untuk layanan.  Untuk memberikan hak akses layanan pada sistem ini, masuklah ke situs web di:\n"
+"  Sistem ini berhasil didaftarkan, tetapi belum mendapatkan entitlement\n"
+"  layanan. Untuk memberikan entitlement layanan pada sistem ini, login ke situs web di:\n"
 "\n"
 "  %(entitlement_url)s\n"
 
@@ -166,192 +166,165 @@ msgid ""
 "  %(entitlement_url)s\n"
 msgstr ""
 "\n"
-"  Sistem ini telah berhasil didaftarkan, tetapi belum memiliki hak akses\n"
-"  untuk layanan.  Untuk memberikan hak akses layanan pada sistem ini, masuklah ke situs web di:\n"
+"  Sistem ini berhasil didaftarkan, tetapi tidak ada entitlement layanan\n"
+"  yang tersedia. Untuk memberikan entitlement layanan pada sistem ini, login ke situs web di:\n"
 "\n"
 "  %(entitlement_url)s\n"
 
 #. Invalid server certificate.
 #: ../server/rhnHandler.py:59
 msgid "Please run rhn_register as root on this client"
-msgstr "Silakan jalankan rhn_register sebagai root pada klien ini"
+msgstr "Silakan jalankan rhn_register sebagai root pada client ini"
 
 #: ../server/rhnHandler.py:73
-#, fuzzy, python-format
+#, python-format
 msgid "Service not enabled for system profile: \"%s\""
 msgstr "Layanan tidak diaktifkan untuk profil sistem: \"%s\""
 
 #: ../server/rhnPackage.py:53 ../server/rhnPackage.py:99
 #: ../server/rhnPackage.py:119 ../server/rhnPackage.py:181
-#, fuzzy, python-format
+#, python-format
 msgid "Invalid RPM package %s requested"
-msgstr "Paket RPM %s tidak valid diminta"
+msgstr "Paket RPM %s yang diminta tidak valid"
 
 #: ../server/rhnPackage.py:125
-#, fuzzy
 msgid "Package not found"
 msgstr "Paket tidak ditemukan"
 
 #: ../server/rhnServer/server_class.py:102
-#, fuzzy, python-format
+#, python-format
 msgid "Architecture `%s' is not supported"
-msgstr "Arsitektur '%s' tidak didukung"
+msgstr "Arsitektur `%s' tidak didukung"
 
 #: ../server/rhnServer/server_token.py:86
-#, fuzzy, python-format
+#, python-format
 msgid "Token `%s' has more than one base channel assigned"
-msgstr "Token '%s' memiliki lebih dari satu saluran dasar yang ditugaskan"
+msgstr "Token `%s' memiliki lebih dari satu base channel yang ditetapkan"
 
 #: ../server/rhnServer/server_token.py:89
-#, fuzzy
 msgid "Conflicting base channels"
-msgstr "Saluran dasar yang bertentangan"
+msgstr "Base channel saling bertentangan"
 
 #: ../server/rhnServer/server_token.py:221
-#, fuzzy, python-format
+#, python-format
 msgid "Failed to add server to group %s"
 msgstr "Gagal menambahkan server ke grup %s"
 
 #: ../server/rhnServer/server_token.py:552
-#, fuzzy, python-format
+#, python-format
 msgid "Maximum usage count of %s reached"
-msgstr "Jumlah penggunaan maksimum dari %s tercapai"
+msgstr "Jumlah penggunaan maksimum %s telah tercapai"
 
 #: ../server/rhnServer/server_token.py:844
-#, fuzzy
 msgid "Stacking of re-registration tokens with different base entitlements is not supported"
-msgstr "Penumpukan token pendaftaran ulang dengan hak dasar yang berbeda tidak didukung"
+msgstr "Penumpukan (stacking) token registrasi ulang dengan base entitlement yang berbeda tidak didukung"
 
 #: ../server/rhnServer/server_token.py:917
-#, fuzzy, python-format
+#, python-format
 msgid "Could not find token '%s'"
-msgstr "Tidak dapat menemukan token '%s'"
+msgstr "Token '%s' tidak ditemukan"
 
 #. Cannot use activation keys from different orgs
 #: ../server/rhnServer/server_token.py:950
-#, fuzzy
 msgid "Tokens from mismatching orgs"
-msgstr "Token dari organisasi yang tidak cocok"
+msgstr "Token berasal dari org yang tidak cocok"
 
 #. Two tokens with different kickstart sessions
 #: ../server/rhnServer/server_token.py:960
-#, fuzzy
 msgid "Kickstart session mismatch"
-msgstr "Ketidakcocokan sesi kickstart"
+msgstr "Session kickstart tidak cocok"
 
 #: ../server/rhnServer/server_token.py:984
-#, fuzzy
 msgid "Stacking of re-registration tokens is not supported"
-msgstr "Penumpukan token pendaftaran ulang tidak didukung"
+msgstr "Penumpukan (stacking) token registrasi ulang tidak didukung"
 
 #: ../server/rhnUser.py:313 ../server/rhnUser.py:316
-#, fuzzy
 msgid "Invalid username/password combination"
-msgstr "Kombinasi nama pengguna/kata sandi tidak valid"
+msgstr "Kombinasi username/password tidak valid"
 
 #. 0-999: Red Hat client/client-like interaction errors:
 #: ../common/rhnException.py:57
-#, fuzzy
 msgid "This does not appear to be a valid username."
-msgstr "Ini tampaknya tidak menjadi nama pengguna yang valid."
+msgstr "Ini sepertinya bukan username yang valid."
 
 #: ../common/rhnException.py:58
-#, fuzzy
 msgid "Invalid username and password combination."
-msgstr "Kombinasi nama pengguna dan kata sandi tidak valid."
+msgstr "Kombinasi username dan password tidak valid."
 
 #: ../common/rhnException.py:59
-#, fuzzy
 msgid "This login is already taken, or the password is incorrect."
-msgstr "Login ini sudah diambil, atau sandi tidak benar."
+msgstr "Login ini sudah digunakan, atau password salah."
 
 #: ../common/rhnException.py:60
-#, fuzzy
 msgid "Permission denied."
-msgstr "Hak akses ditolak."
+msgstr "Akses ditolak."
 
 #: ../common/rhnException.py:61
-#, fuzzy
 msgid "Object not found."
-msgstr "Objek tidak ditemukan"
+msgstr "Objek tidak ditemukan."
 
 #: ../common/rhnException.py:62
-#, fuzzy
 msgid "Invalid System Digital ID."
-msgstr "ID Digital sistem tidak valid."
+msgstr "System Digital ID tidak valid."
 
 #: ../common/rhnException.py:63
-#, fuzzy
 msgid "Invalid System Credentials."
-msgstr "Kredensial sistem tidak valid."
+msgstr "Kredensial Sistem tidak valid."
 
 #: ../common/rhnException.py:64
-#, fuzzy
 msgid "Could not retrieve user data from database."
-msgstr "Tak bisa mengambil data pengguna dari pangkalan data."
+msgstr "Tidak dapat mengambil data pengguna dari database."
 
 #: ../common/rhnException.py:65
-#, fuzzy
 msgid "Valid username required."
-msgstr "Diperlukan nama pengguna yang valid."
+msgstr "Username yang valid diperlukan."
 
 #: ../common/rhnException.py:66
-#, fuzzy
 msgid "Valid password required."
-msgstr "Diperlukan kata sandi yang valid."
+msgstr "Password yang valid diperlukan."
 
 #: ../common/rhnException.py:67
-#, fuzzy
 msgid "Minimum username length violation."
-msgstr "Pelanggaran panjang nama pengguna minimum."
+msgstr "Panjang username kurang dari batas minimum."
 
 #: ../common/rhnException.py:68
-#, fuzzy
 msgid "Minimum password length violation."
-msgstr "Pelanggaran panjang kata sandi minimum."
+msgstr "Panjang password kurang dari batas minimum."
 
 #: ../common/rhnException.py:69
-#, fuzzy
 msgid "The username contains invalid characters."
-msgstr "Nama pengguna berisi karakter yang tidak valid."
+msgstr "Username mengandung karakter yang tidak valid."
 
 #: ../common/rhnException.py:70
-#, fuzzy
 msgid "File not found."
-msgstr "Berkas tidak ditemukan."
+msgstr "File tidak ditemukan."
 
 #: ../common/rhnException.py:71
-#, fuzzy
 msgid "Architecture and OS version combination is not supported."
-msgstr "Kombinasi versi arsitektur dan OS tidak didukung."
+msgstr "Kombinasi arsitektur dan versi OS tidak didukung."
 
 #: ../common/rhnException.py:72
-#, fuzzy
 msgid "Could not retrieve system data from database."
 msgstr "Tidak dapat mengambil data sistem dari database."
 
 #: ../common/rhnException.py:73
-#, fuzzy
 msgid "Invalid arguments passed to function."
-msgstr "Argumen tidak valid diteruskan ke fungsi."
+msgstr "Argumen yang diteruskan ke fungsi tidak valid."
 
 #: ../common/rhnException.py:74
-#, fuzzy
 msgid "Unable to retrieve requested entry."
 msgstr "Tidak dapat mengambil entri yang diminta."
 
 #: ../common/rhnException.py:75
-#, fuzzy
 msgid "Could not update database entry."
 msgstr "Tidak dapat memperbarui entri database."
 
 #: ../common/rhnException.py:76
-#, fuzzy
 msgid "Unsupported server architecture."
-msgstr "Arsitektur server yang tidak didukung."
+msgstr "Arsitektur server tidak didukung."
 
 #: ../common/rhnException.py:78
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "\n"
 "     The anonymous server functionality is no longer available.\n"
@@ -362,25 +335,25 @@ msgid ""
 "     select \"Subscription Management\" to enable the service for this system.\n"
 "     "
 msgstr ""
-"Fungsionalitas server anonim tidak lagi tersedia.\n"
 "\n"
-"Silakan mendaftar ulang sistem ini dengan menjalankan mgr_register sebagai root.\n"
-"     Silakan kunjungi https://%(hostname)s/rhn/systems/SystemEntitlements.do\n"
-"     atau login di https://%(hostname)s, dan dari tab \"Ikhtisar\",\n"
-"     pilih \"Manajemen Langganan\" untuk mengaktifkan layanan untuk sistem ini."
+"     Fungsi server anonim tidak lagi tersedia.\n"
+"\n"
+"     Silakan daftarkan ulang sistem ini dengan menjalankan mgr_register sebagai root.\n"
+"     Kunjungi https://%(hostname)s/rhn/systems/SystemEntitlements.do\n"
+"     atau login di https://%(hostname)s, lalu dari tab \"Ringkasan\",\n"
+"     pilih \"Manajemen Subscription\" untuk mengaktifkan layanan pada sistem ini.\n"
+"     "
 
 #: ../common/rhnException.py:87
-#, fuzzy
 msgid "Record not available in the database."
-msgstr "Catatan tidak tersedia dalam database."
+msgstr "Data tidak tersedia di database."
 
 #: ../common/rhnException.py:88
-#, fuzzy
 msgid "Invalid value for entry."
-msgstr "Nilai tidak valid untuk entri."
+msgstr "Nilai untuk entri tidak valid."
 
 #: ../common/rhnException.py:90
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "\n"
 "     This system does not have a valid entitlement for SUSE Multi-Linux Manager.\n"
@@ -389,63 +362,54 @@ msgid ""
 "     select \"Subscription Management\" to enable the service for this system.\n"
 "     "
 msgstr ""
-"Sistem ini tidak memiliki hak yang valid untuk Manajer SUSE.\n"
-"     Silakan kunjungi https://%(hostname)s/rhn/systems/SystemEntitlements.do\n"
-"     atau login di https://%(hostname)s, dan dari tab \"Ikhtisar\",\n"
-"     pilih \"Manajemen Langganan\" untuk mengaktifkan layanan untuk sistem ini."
+"\n"
+"     Sistem ini tidak memiliki entitlement yang valid untuk SUSE Multi-Linux Manager.\n"
+"     Kunjungi https://%(hostname)s/rhn/systems/SystemEntitlements.do\n"
+"     atau login di https://%(hostname)s, lalu dari tab \"Ringkasan\",\n"
+"     pilih \"Manajemen Subscription\" untuk mengaktifkan layanan pada sistem ini.\n"
+"     "
 
 #: ../common/rhnException.py:97
-#, fuzzy
 msgid "Channel error"
-msgstr "Kesalahan saluran"
+msgstr "Error channel"
 
 #: ../common/rhnException.py:98
-#, fuzzy
 msgid "Client session token is invalid."
-msgstr "Token sesi klien tidak valid."
+msgstr "Token session client tidak valid."
 
 #: ../common/rhnException.py:99
-#, fuzzy
 msgid "Client session token has expired."
-msgstr "Token sesi klien telah kedaluwarsa."
+msgstr "Token session client telah kedaluwarsa."
 
 #: ../common/rhnException.py:100
-#, fuzzy
 msgid "You are not authorized to retrieve the requested object."
-msgstr "Anda tidak berwenang untuk mengambil objek yang diminta."
+msgstr "Anda tidak berwenang mengambil objek yang diminta."
 
 #: ../common/rhnException.py:101
-#, fuzzy
 msgid "Invalid action"
-msgstr "Tindakan tidak sah"
+msgstr "Aksi tidak valid"
 
 #: ../common/rhnException.py:103
-#, fuzzy
 msgid "You are not allowed to perform administrative tasks on this system."
-msgstr "Anda tidak diizinkan untuk melakukan tugas administratif pada sistem ini."
+msgstr "Anda tidak diizinkan melakukan tugas administratif pada sistem ini."
 
 #: ../common/rhnException.py:106
-#, fuzzy
 msgid "The system is already subscribed to the specified channel."
-msgstr "Sistem ini sudah berlangganan ke saluran yang ditentukan."
+msgstr "Sistem sudah di-subscribe ke channel yang ditentukan."
 
 #: ../common/rhnException.py:107
-#, fuzzy
 msgid "The system is not currently subscribed to the specified channel."
-msgstr "Sistem saat ini tidak berlangganan saluran yang ditentukan."
+msgstr "Sistem saat ini tidak di-subscribe ke channel yang ditentukan."
 
 #: ../common/rhnException.py:108
-#, fuzzy
 msgid "The specified channel does not exist."
-msgstr "Saluran yang ditentukan tidak ada."
+msgstr "Channel yang ditentukan tidak ada."
 
 #: ../common/rhnException.py:109
-#, fuzzy
 msgid "Invalid channel version."
-msgstr "Versi saluran tidak valid."
+msgstr "Versi channel tidak valid."
 
 #: ../common/rhnException.py:111
-#, fuzzy
 msgid ""
 "\n"
 "     User group membership limits exceeded.\n"
@@ -456,15 +420,16 @@ msgid ""
 "     to be changed.\n"
 "     "
 msgstr ""
-"Batas keanggotaan grup pengguna terlampaui.\n"
 "\n"
-"Pengaturan saat ini untuk akun Anda tidak memungkinkan Anda menambahkan\n"
-"     akun pengguna. Silakan hubungi administrator organisasi untuk\n"
-"     akun jika jumlah maksimum pengguna yang diizinkan untuk berlangganan kebutuhan server\n"
-"     untuk diubah."
+"     Batas keanggotaan grup pengguna terlampaui.\n"
+"\n"
+"     Pengaturan akun Anda saat ini tidak mengizinkan penambahan akun\n"
+"     pengguna lain. Silakan hubungi administrator organisasi untuk akun Anda\n"
+"     jika jumlah maksimum pengguna yang diizinkan untuk subscribe ke server perlu\n"
+"     diubah.\n"
+"     "
 
 #: ../common/rhnException.py:121
-#, fuzzy
 msgid ""
 "\n"
 "     System group membership limits exceeded.\n"
@@ -475,15 +440,16 @@ msgid ""
 "     subscribed to your account.\n"
 "     "
 msgstr ""
-"Batas keanggotaan grup sistem terlampaui.\n"
 "\n"
-"Pengaturan saat ini untuk akun Anda tidak memungkinkan Anda menambahkan\n"
-"     profil sistem. Silakan hubungi administrator organisasi untuk\n"
-"     akun untuk memodifikasi jumlah maksimum profil sistem yang dapat\n"
-"     berlangganan akun Anda."
+"     Batas keanggotaan grup sistem terlampaui.\n"
+"\n"
+"     Pengaturan akun Anda saat ini tidak mengizinkan penambahan profil\n"
+"     sistem lain. Silakan hubungi administrator organisasi untuk akun Anda\n"
+"     guna mengubah jumlah maksimum profil sistem yang dapat\n"
+"     di-subscribe ke akun Anda.\n"
+"     "
 
 #: ../common/rhnException.py:131
-#, fuzzy
 msgid ""
 "\n"
 "     Invalid architecture.\n"
@@ -491,39 +457,38 @@ msgid ""
 "     The architecture of the package is not supported by\n"
 "     "
 msgstr ""
-"Arsitektur tidak valid.\n"
 "\n"
-"Arsitektur paket tidak didukung oleh"
+"     Arsitektur tidak valid.\n"
+"\n"
+"     Arsitektur paket tidak didukung oleh\n"
+"     "
 
 #: ../common/rhnException.py:138
-#, fuzzy
 msgid "Invalid RPM header"
 msgstr "Header RPM tidak valid"
 
 #: ../common/rhnException.py:140
-#, fuzzy
 msgid ""
 "\n"
 "    This system is already registered as a Salt Minion. If you want to register it as a traditional client\n"
 "    please delete it first via the web UI or API and then register it using the traditional tools.\n"
 "    "
 msgstr ""
-"Sistem ini sudah terdaftar sebagai Salt Minion. Jika Anda ingin mendaftarkannya sebagai klien tradisional\n"
-"    silakan hapus terlebih dahulu melalui UI web atau API dan kemudian daftarkan menggunakan alat tradisional."
+"\n"
+"    Sistem ini sudah terdaftar sebagai Salt Minion. Jika Anda ingin mendaftarkannya sebagai client tradisional,\n"
+"    hapus terlebih dahulu melalui UI web atau API, lalu daftarkan menggunakan tool tradisional.\n"
+"    "
 
 #. For the uploading tools
 #: ../common/rhnException.py:146
-#, fuzzy
 msgid "Invalid information uploaded to the server"
-msgstr "Informasi tidak valid yang diunggah ke server"
+msgstr "Informasi yang diunggah ke server tidak valid"
 
 #: ../common/rhnException.py:147
-#, fuzzy
 msgid "Error uploading network interfaces configuration."
-msgstr "Galat saat mengunggah konfigurasi antarmuka jaringan."
+msgstr "Error saat mengunggah konfigurasi antarmuka jaringan."
 
 #: ../common/rhnException.py:149
-#, fuzzy
 msgid ""
 "\n"
 "     Package Upload Failed due to uniqueness constraint violation.\n"
@@ -531,57 +496,59 @@ msgid ""
 "     does not already exists on the server\n"
 "     "
 msgstr ""
-"Upload Paket Gagal karena pelanggaran kendala keunikan.\n"
-"     Pastikan paket tidak memiliki dependensi duplikat atau\n"
-"     belum ada di server"
+"\n"
+"     Unggah paket gagal karena pelanggaran batasan keunikan.\n"
+"     Pastikan paket tidak memiliki dependensi duplikat dan\n"
+"     belum ada di server\n"
+"     "
 
 #: ../common/rhnException.py:156
-#, fuzzy
 msgid ""
 "\n"
 "     The --force mgrpush option is disabled on this server.\n"
 "     Please contact your SUSE Multi-Linux Manager administrator for more help.\n"
 "     "
 msgstr ""
-"Opsi --force rhnpush dinonaktifkan di server ini.\n"
-"     Hubungi administrator SUSE Manager Anda untuk bantuan lebih lanjut."
+"\n"
+"     Opsi --force mgrpush dinonaktifkan di server ini.\n"
+"     Silakan hubungi administrator SUSE Multi-Linux Manager Anda untuk bantuan lebih lanjut.\n"
+"     "
 
 #: ../common/rhnException.py:163
-#, fuzzy
 msgid ""
 "\n"
 "     The activation token specified could not be found on the server.\n"
 "     Please retry with a valid key.\n"
 "     "
 msgstr ""
-"Token aktivasi yang ditentukan tidak dapat ditemukan di server.\n"
-"     Silakan coba lagi dengan kunci yang valid."
+"\n"
+"     Token aktivasi yang ditentukan tidak ditemukan di server.\n"
+"     Silakan coba lagi dengan key yang valid.\n"
+"     "
 
 #: ../common/rhnException.py:168
-#, fuzzy
 msgid "Too many systems registered using this registration token"
-msgstr "Terlalu banyak sistem yang terdaftar menggunakan token pendaftaran ini"
+msgstr "Terlalu banyak sistem yang terdaftar menggunakan token registrasi ini"
 
 #: ../common/rhnException.py:169
-#, fuzzy
 msgid "Token contains invalid, obsoleted or insufficient settings"
 msgstr "Token berisi pengaturan yang tidak valid, usang, atau tidak memadai"
 
 #: ../common/rhnException.py:170
-#, fuzzy
 msgid "Conflicting activation tokens"
-msgstr "Token aktivasi yang bertentangan"
+msgstr "Token aktivasi saling bertentangan"
 
 #: ../common/rhnException.py:173
-#, fuzzy
 msgid ""
 "\n"
 "     No matching base channel found for your system.\n"
 "     "
-msgstr "Tidak ada saluran dasar yang cocok yang ditemukan untuk sistem Anda."
+msgstr ""
+"\n"
+"     Tidak ditemukan base channel yang cocok untuk sistem Anda.\n"
+"     "
 
 #: ../common/rhnException.py:178
-#, fuzzy
 msgid ""
 "\n"
 "     You do not have subscription permission to the designated channel.\n"
@@ -589,322 +556,277 @@ msgid ""
 "     administrators for further details.\n"
 "     "
 msgstr ""
-"Anda tidak memiliki izin berlangganan ke saluran yang ditentukan.\n"
-"     Lihat channel atau organisasi organisasi Anda\n"
-"     administrator untuk rincian lebih lanjut."
+"\n"
+"     Anda tidak memiliki izin subscription ke channel yang dituju.\n"
+"     Silakan hubungi administrator channel atau administrator organisasi Anda\n"
+"     untuk informasi lebih lanjut.\n"
+"     "
 
 #: ../common/rhnException.py:184
-#, fuzzy
 msgid "You can not unsubscribe from base channel."
-msgstr "Anda tidak dapat berhenti berlangganan dari saluran dasar."
+msgstr "Anda tidak dapat berhenti berlangganan (unsubscribe) dari base channel."
 
 #: ../common/rhnException.py:185
-#, fuzzy
 msgid "SUSE Multi-Linux Manager or Proxy channel can not be subscribed."
-msgstr "Manajer SUSE atau saluran Proxy tidak dapat di subscribe."
+msgstr "Channel SUSE Multi-Linux Manager atau Proxy tidak dapat di-subscribe."
 
 #. 80-90: server group errors
 #: ../common/rhnException.py:187
-#, fuzzy
 msgid "There was an error while trying to join the system to its groups"
-msgstr "Ada kesalahan saat mencoba untuk bergabung dengan sistem untuk kelompok-kelompok"
+msgstr "Terjadi error saat mencoba menggabungkan sistem ke grup-grupnya"
 
 #. 90-100: entitlement errors
 #: ../common/rhnException.py:189
-#, fuzzy
 msgid "Unable to entitle system"
-msgstr "Tidak dapat memberikan hak sistem"
+msgstr "Tidak dapat memberikan entitlement pada sistem"
 
 #. 100-109: e-mail and uuid related faults
 #: ../common/rhnException.py:191
-#, fuzzy
 msgid "Maximum e-mail length violation."
-msgstr "Pelanggaran panjang e-mail maksimum."
+msgstr "Panjang e-mail melebihi batas maksimum."
 
 #: ../common/rhnException.py:192
-#, fuzzy
 msgid "This system has been previously registered."
-msgstr "Sistem ini sebelumnya telah terdaftar."
+msgstr "Sistem ini sebelumnya sudah terdaftar."
 
 #: ../common/rhnException.py:193
-#, fuzzy
 msgid "Invalid username"
 msgstr "Username tidak valid"
 
 #. 140-159 applet errors
 #: ../common/rhnException.py:195
-#, fuzzy
 msgid "Unable to look up server"
 msgstr "Tidak dapat mencari server"
 
 #. 160-179: OSAD errors
 #: ../common/rhnException.py:197
-#, fuzzy
 msgid "Required argument is missing"
-msgstr "Diperlukan argumen yang hilang."
+msgstr "Argumen yang diperlukan tidak ada"
 
 #. 600-699: RHEL5+ EN errors
 #: ../common/rhnException.py:199
-#, fuzzy
 msgid "No entitlement information tied to hardware"
-msgstr "Tidak ada informasi penetapan yang terkait dengan perangkat keras"
+msgstr "Tidak ada informasi entitlement yang terkait dengan hardware"
 
 #: ../common/rhnException.py:200
-#, fuzzy
 msgid "Installation number is not entitling"
-msgstr "Nomor instalasi tidak entitling"
+msgstr "Nomor instalasi tidak memberikan entitlement"
 
 #. 700-799: Additional user input verification errors.
 #: ../common/rhnException.py:202
-#, fuzzy
 msgid "Maximum username length violation"
-msgstr "Pelanggaran panjang nama pengguna maksimum"
+msgstr "Panjang username melebihi batas maksimum"
 
 #: ../common/rhnException.py:203
-#, fuzzy
 msgid "Maximum password length violation"
-msgstr "Pelanggaran panjang kata sandi maksimum"
+msgstr "Panjang password melebihi batas maksimum"
 
 #: ../common/rhnException.py:204
-#, fuzzy
 msgid "This user has read only API access. Action denied."
-msgstr "Pengguna ini hanya memiliki akses API. Tindakan ditolak."
+msgstr "Pengguna ini hanya memiliki akses API baca saja. Aksi ditolak."
 
 #: ../common/rhnException.py:205
-#, fuzzy
 msgid "System Name cannot be less than 1 character"
-msgstr "Nama sistem tidak boleh kurang dari 1 karakter"
+msgstr "Nama Sistem tidak boleh kurang dari 1 karakter"
 
 #. 1000-1999: Proxy specific errors:
 #. issued by a Proxy to the client
 #: ../common/rhnException.py:208
-#, fuzzy
 msgid "SUSE Multi-Linux Manager Proxy error."
-msgstr "Galat Proksi Manajer SUSE."
+msgstr "Error SUSE Multi-Linux Manager Proxy."
 
 #: ../common/rhnException.py:209
-#, fuzzy
 msgid "SUSE Multi-Linux Manager Proxy unable to login."
-msgstr "SUSE Manager Proxy tidak dapat login."
+msgstr "SUSE Multi-Linux Manager Proxy tidak dapat login."
 
 #: ../common/rhnException.py:212
-#, fuzzy
 msgid ""
 "\n"
 "     SUSE Multi-Linux Manager Proxy system ID does not match a Spacewalk Proxy Server\n"
 "     in the database.\n"
 "     "
 msgstr ""
-"ID sistem Proksi Manajer SUSE tidak cocok dengan Server Proksi Spacewalk\n"
-"     dalam database."
+"\n"
+"     System ID SUSE Multi-Linux Manager Proxy tidak cocok dengan Spacewalk Proxy Server\n"
+"     mana pun di database.\n"
+"     "
 
 #: ../common/rhnException.py:217
-#, fuzzy
 msgid "SUSE Multi-Linux Manager Proxy session token is invalid."
-msgstr "Token sesi Proksi Manajer SUSE tidak valid."
+msgstr "Token session SUSE Multi-Linux Manager Proxy tidak valid."
 
 #: ../common/rhnException.py:218
-#, fuzzy
 msgid "SUSE Multi-Linux Manager Proxy session token has expired."
-msgstr "Token sesi Proxy Manajer SUSE telah kedaluwarsa."
+msgstr "Token session SUSE Multi-Linux Manager Proxy telah kedaluwarsa."
 
 #: ../common/rhnException.py:222
-#, fuzzy
 msgid ""
 "\n"
 "      user creation is not allowed via mgr_register;\n"
 "     please contact your sysadmin to have your account created.\n"
 "     "
 msgstr ""
-"pembuatan pengguna tidak diperbolehkan melalui mgr_register;\n"
-"     silahkan hubungi sysadmin Anda untuk memiliki account Anda dibuat."
+"\n"
+"      pembuatan pengguna tidak diizinkan melalui mgr_register;\n"
+"     silakan hubungi sysadmin Anda untuk membuatkan akun Anda.\n"
+"     "
 
 #: ../common/rhnException.py:228
-#, fuzzy
 msgid ""
 "\n"
 "     This SUSE Multi-Linux Manager server is not allowed to use Inter Server Sync on this server\n"
 "     "
-msgstr "Server Manajer SUSE ini tidak diizinkan untuk menggunakan Inter Server Sync di server ini"
+msgstr ""
+"\n"
+"     Server SUSE Multi-Linux Manager ini tidak diizinkan menggunakan Inter Server Sync pada server ini\n"
+"     "
 
 #: ../common/rhnException.py:233
-#, fuzzy
 msgid ""
 "\n"
 "     Inter Server Sync is disabled on this SUSE Multi-Linux Manager Server.\n"
 "     "
-msgstr "Inter Server sync dinonaktifkan pada Server manajer SUSE ini."
+msgstr ""
+"\n"
+"     Inter Server Sync dinonaktifkan di SUSE Multi-Linux Manager Server ini.\n"
+"     "
 
 #. 3000-3999: XML dumper errors:
 #: ../common/rhnException.py:238
-#, fuzzy
 msgid "Invalid datatype passed"
-msgstr "Tipe data tidak valid dilewatkan"
+msgstr "Tipe data yang diteruskan tidak valid"
 
 #: ../common/rhnException.py:239
-#, fuzzy
 msgid "Unable to retrieve channel"
-msgstr "Tidak dapat mengambil saluran"
+msgstr "Tidak dapat mengambil channel"
 
 #: ../common/rhnException.py:240
-#, fuzzy
 msgid "Unable to retrieve package"
 msgstr "Tidak dapat mengambil paket"
 
 #: ../common/rhnException.py:241
-#, fuzzy
 msgid "Unable to retrieve erratum"
 msgstr "Tidak dapat mengambil erratum"
 
 #: ../common/rhnException.py:242
-#, fuzzy
 msgid "File is missing"
-msgstr "Berkas hilang"
+msgstr "File tidak ada"
 
 #: ../common/rhnException.py:243
-#, fuzzy
 msgid "Function retrieval error"
-msgstr "Galat pengambilan fungsi"
+msgstr "Error pengambilan fungsi"
 
 #: ../common/rhnException.py:244
-#, fuzzy
 msgid "Function execution error"
-msgstr "Galat eksekusi fungsi"
+msgstr "Error eksekusi fungsi"
 
 #: ../common/rhnException.py:245
-#, fuzzy
 msgid "Missing version string"
-msgstr "String versi hilang"
+msgstr "String versi tidak ada"
 
 #: ../common/rhnException.py:246
-#, fuzzy
 msgid "Invalid version string"
 msgstr "String versi tidak valid"
 
 #: ../common/rhnException.py:247
-#, fuzzy
 msgid "Mismatching versions"
-msgstr "Versi yang tidak cocok"
+msgstr "Versi tidak cocok"
 
 #: ../common/rhnException.py:248
-#, fuzzy
 msgid "Invalid channel version"
-msgstr "Versi saluran tidak valid"
+msgstr "Versi channel tidak valid"
 
 #: ../common/rhnException.py:249
-#, fuzzy
 msgid "No comps file for channel"
-msgstr "Tidak ada file comps untuk saluran"
+msgstr "Tidak ada file comps untuk channel"
 
 #: ../common/rhnException.py:250
-#, fuzzy
 msgid "Unable to retrieve comps file"
-msgstr "Tidak dapat mengambil berkas comps"
+msgstr "Tidak dapat mengambil file comps"
 
 #. 4000 - 4999: config management errors
 #: ../common/rhnException.py:252
-#, fuzzy
 msgid "Configuration action missing"
-msgstr "Tindakan konfigurasi hilang"
+msgstr "Aksi konfigurasi tidak ada"
 
 #: ../common/rhnException.py:253
-#, fuzzy
 msgid "File too large"
-msgstr "Berkas terlalu besar"
+msgstr "File terlalu besar"
 
 #: ../common/rhnException.py:254
-#, fuzzy
 msgid "File contains binary data"
 msgstr "File berisi data biner"
 
 #: ../common/rhnException.py:255
-#, fuzzy
 msgid "Configuration channel is not empty"
-msgstr "Saluran konfigurasi tidak kosong"
+msgstr "Channel konfigurasi tidak kosong"
 
 #: ../common/rhnException.py:256
-#, fuzzy
 msgid "Permission error"
-msgstr "Galat izin"
+msgstr "Error izin"
 
 #: ../common/rhnException.py:257
-#, fuzzy
 msgid "Content missing for configuration file"
-msgstr "Konten hilang untuk file konfigurasi"
+msgstr "Konten file konfigurasi tidak ada"
 
 #: ../common/rhnException.py:258
-#, fuzzy
 msgid "Template delimiters not specified"
-msgstr "Pembatas templat tidak ditentukan"
+msgstr "Pembatas template tidak ditentukan"
 
 #: ../common/rhnException.py:259
-#, fuzzy
 msgid "Configuration channel does not exist"
-msgstr "Saluran konfigurasi tidak ada"
+msgstr "Channel konfigurasi tidak ada"
 
 #: ../common/rhnException.py:260
-#, fuzzy
 msgid "Configuration channel already exists"
-msgstr "Saluran konfigurasi sudah ada"
+msgstr "Channel konfigurasi sudah ada"
 
 #: ../common/rhnException.py:261
-#, fuzzy
 msgid "File missing from configuration channel"
-msgstr "File hilang dari saluran konfigurasi"
+msgstr "File tidak ada di channel konfigurasi"
 
 #: ../common/rhnException.py:262
-#, fuzzy
 msgid "Different revision of this file is uploaded"
-msgstr "Revisi yang berbeda dari file ini diunggah"
+msgstr "Revisi lain dari file ini telah diunggah"
 
 #: ../common/rhnException.py:263
-#, fuzzy
 msgid "File already uploaded to configuration channel"
-msgstr "File yang sudah diunggah ke saluran konfigurasi"
+msgstr "File sudah diunggah ke channel konfigurasi"
 
 #: ../common/rhnException.py:264
-#, fuzzy
 msgid "File size exceeds remaining quota space"
-msgstr "Ukuran file melebihi ruang kuota yang tersisa"
+msgstr "Ukuran file melebihi sisa ruang kuota"
 
 #: ../common/rhnException.py:265
-#, fuzzy
 msgid "Full path of file must be specified"
 msgstr "Path lengkap file harus ditentukan"
 
 #: ../common/rhnException.py:266
-#, fuzzy
 msgid "Invalid revision number"
 msgstr "Nomor revisi tidak valid"
 
 #: ../common/rhnException.py:267
-#, fuzzy
 msgid "Cannot compare files of different file type"
-msgstr "Tidak dapat membandingkan berkas jenis berkas yang berbeda"
+msgstr "Tidak dapat membandingkan file dengan tipe file yang berbeda"
 
 #. 5100 - 5199: scap results reporting error
 #: ../common/rhnException.py:269
-#, fuzzy
 msgid "SCAP results file transfer is invalid or incomplete"
-msgstr "Transfer berkas hasil SCAP tidak valid atau tidak lengkap"
+msgstr "Transfer file hasil SCAP tidak valid atau tidak lengkap"
 
 #: ../common/rhnException.py:270
-#, fuzzy
 msgid "Error composing directory path for detailed SCAP results"
-msgstr "Galat saat menyusun jalur direktori untuk hasil SCAP terperinci"
+msgstr "Error saat menyusun path direktori untuk hasil SCAP terperinci"
 
 #: ../common/rhnException.py:271
-#, fuzzy
 msgid "Error composing file path for detailed SCAP results"
-msgstr "Galat saat menyusun jalur berkas untuk hasil SCAP rinci"
+msgstr "Error saat menyusun path file untuk hasil SCAP terperinci"
 
 #: ../common/rhnException.py:272
-#, fuzzy
 msgid "Invalid content encoding"
-msgstr "Pengkodean konten tidak valid"
+msgstr "Content encoding tidak valid"
 
 #: ../common/rhnException.py:319
-#, fuzzy
 msgid ""
 "\n"
 "     An error has occurred while processing your request. If this problem\n"
@@ -913,56 +835,60 @@ msgid ""
 "     details of what you were trying to do when this error occurred and\n"
 "     details on how to reproduce this problem.\n"
 msgstr ""
-"Telah terjadi galat saat memproses permintaan Anda. Jika masalah ini\n"
-"     tetap ada, silakan masukkan laporan bug di scc.suse.com.\n"
-"     Jika Anda memilih untuk mengirimkan laporan bug, pastikan untuk\n"
-"     rincian dari apa yang Anda coba lakukan ketika kesalahan ini terjadi dan\n"
-"     rincian tentang cara mereproduksi masalah ini."
+"\n"
+"     Terjadi error saat memproses request Anda. Jika masalah ini\n"
+"     terus berlanjut, silakan kirim laporan bug di scc.suse.com.\n"
+"     Jika Anda memilih untuk mengirim laporan bug, pastikan untuk menyertakan\n"
+"     rincian tentang apa yang sedang Anda lakukan saat error ini terjadi dan\n"
+"     rincian cara mereproduksi masalah ini.\n"
 
 #: ../common/rhnException.py:370
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "Error Message:\n"
 "    %s\n"
-msgstr "Pesan kesalahan tak tertangani: %s"
+msgstr ""
+"Pesan Error:\n"
+"    %s\n"
 
 #: ../common/rhnException.py:372
-#, fuzzy, python-format
+#, python-format
 msgid "Error Class Code: %s\n"
-msgstr "Kode Kelas Galat: %s"
+msgstr "Kode Kelas Error: %s\n"
 
 #: ../common/rhnException.py:375
-#, fuzzy, python-format
+#, python-format
 msgid "Error Class Info: %s\n"
-msgstr "Galat Info Kelas: %s"
+msgstr "Info Kelas Error: %s\n"
 
 #: ../common/rhnException.py:377
-#, fuzzy, python-format
+#, python-format
 msgid "Explanation: %s"
 msgstr "Penjelasan: %s"
 
 #: ../common/rhnTB.py:221
-#, fuzzy, python-format
+#, python-format
 msgid "ERROR: %s %s: %s"
-msgstr "GALAT: %s %s: %s"
+msgstr "ERROR: %s %s: %s"
 
 #: ../common/rhnTB.py:222
-#, fuzzy, python-format
+#, python-format
 msgid "TRACEBACK: %s"
-msgstr "TRACEBACK: %s (Dalam Bahasa Inggris)"
+msgstr "TRACEBACK: %s"
 
 #: ../satellite_tools/messages.py:29
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "\n"
 "ERROR: executing step %s. Error is:\n"
 "%s\n"
 msgstr ""
-"GALAT: menjalankan langkah %s. Galat adalah:\n"
-"%s"
+"\n"
+"ERROR: gagal menjalankan langkah %s. Error-nya adalah:\n"
+"%s\n"
 
 #: ../satellite_tools/messages.py:34
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "\n"
 "ERROR: there was a problem accessing the channel data from your temporary\n"
@@ -971,24 +897,26 @@ msgid ""
 "       that you have them all, and then iteratively remount and repopulate\n"
 "       the temporary repository (%s).\n"
 msgstr ""
-"ERROR: ada masalah saat mengakses data channel dari\n"
-"       Repositori. Apakah Anda memigrasikan semua data dari ISO saluran\n"
-"       melakukan direktori ini? Jika demikian, silakan periksa kembali saluran ISOs, pastikan\n"
-"       bahwa Anda memiliki mereka semua, dan kemudian berulang-ulang dan mengisi kembali\n"
-"       repositori sementara (%s)."
+"\n"
+"ERROR: terjadi masalah saat mengakses data channel dari repositori sementara\n"
+"       Anda. Apakah Anda sudah memigrasikan semua data dari ISO channel\n"
+"       ke direktori ini? Jika sudah, silakan periksa kembali ISO channel, pastikan\n"
+"       Anda memiliki semuanya, lalu mount ulang dan isi ulang repositori\n"
+"       sementara secara berulang (%s).\n"
 
 #: ../satellite_tools/messages.py:42
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "\n"
 "ERROR: there was a problem synchronizing the information.\n"
 "       Error message: %s\n"
 msgstr ""
-"GALAT: ada masalah sinkronisasi informasi.\n"
-"       Pesan galat: %s"
+"\n"
+"ERROR: terjadi masalah saat menyinkronkan informasi.\n"
+"       Pesan error: %s\n"
 
 #: ../satellite_tools/messages.py:47
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "\n"
 "ERROR: There was a problem communicating with the ISS Master.\n"
@@ -996,13 +924,14 @@ msgid ""
 "       basic network connectivity, and/or name resolution, and try again.\n"
 "       Error message: %s\n"
 msgstr ""
-"GALAT: Ada masalah berkomunikasi dengan ISS Master.\n"
-"       Tergantung pada rincian kesalahan tertentu, silakan tinjau konfigurasi Anda,\n"
-"       konektivitas jaringan dasar, dan/atau resolusi nama, dan coba lagi.\n"
-"       Pesan galat: %s"
+"\n"
+"ERROR: terjadi masalah saat berkomunikasi dengan ISS Master.\n"
+"       Bergantung pada rincian error yang spesifik, silakan periksa konfigurasi Anda,\n"
+"       konektivitas jaringan dasar, dan/atau name resolution, lalu coba lagi.\n"
+"       Pesan error: %s\n"
 
 #: ../satellite_tools/messages.py:54
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "\n"
 "ERROR: a child-channel cannot be synced without its parent being synced as\n"
@@ -1011,138 +940,134 @@ msgid ""
 "       transaction:\n"
 "       %s\n"
 msgstr ""
-"GALAT: saluran anak tidak dapat disinkronkan tanpa induknya disinkronkan sebagai\n"
-"       Baik. Orang tua harus (a) sebelumnya disinkronkan atau (b) disinkronkan\n"
-"       bersama-sama dengan saluran anak yang diinginkan. Orang tua yang hilang untuk ini\n"
-"       Transaksi:\n"
-"       %s"
+"\n"
+"ERROR: child-channel tidak dapat disinkronkan tanpa parent-nya juga\n"
+"       disinkronkan. Parent harus (a) sudah disinkronkan sebelumnya atau (b) disinkronkan\n"
+"       bersamaan dengan child-channel yang diinginkan. Parent yang hilang untuk transaksi ini:\n"
+"       %s\n"
 
 #: ../satellite_tools/messages.py:62
-#, fuzzy, python-format
+#, python-format
 msgid ""
 "\n"
 "ERROR: you are not entitled to sync a channel in this set of channels.\n"
 "Please contact your SUSE Multi-Linux Manager contact\n"
 "%s"
 msgstr ""
-"ERROR: Anda tidak berhak menyinkronkan saluran dalam serangkaian saluran ini.\n"
-"Silakan hubungi kontak SUSE Manager Anda\n"
+"\n"
+"ERROR: Anda tidak berhak menyinkronkan channel dalam kumpulan channel ini.\n"
+"Silakan hubungi kontak SUSE Multi-Linux Manager Anda\n"
 "%s"
 
 #: ../satellite_tools/messages.py:67
-#, fuzzy, python-format
+#, python-format
 msgid "    %3d/%s Fetch successful: %s (%s bytes)"
-msgstr "%3d/%s Fetch berhasil: %s (%s bytes)"
+msgstr "    %3d/%s Fetch berhasil: %s (%s byte)"
 
 #: ../satellite_tools/messages.py:68
-#, fuzzy, python-format
+#, python-format
 msgid "    Extinct package:  %s"
-msgstr "Paket punah: %s"
+msgstr "    Paket extinct:  %s"
 
 #: ../satellite_tools/messages.py:69
-#, fuzzy, python-format
+#, python-format
 msgid "   Total size: %s"
-msgstr "Total ukuran: %s"
+msgstr "   Ukuran total: %s"
 
 #: ../satellite_tools/messages.py:71
-#, fuzzy, python-format
+#, python-format
 msgid "      Downloaded %s of %s. Estimated remaining time: %s"
-msgstr "Diunduh %s dari %s. Perkiraan sisa waktu: %s"
+msgstr "      Terunduh %s dari %s. Perkiraan sisa waktu: %s"
 
 #: ../satellite_tools/messages.py:73
-#, fuzzy, python-format
+#, python-format
 msgid "    Fetch unsuccessful: %s"
-msgstr "Fetch gagal: %s"
+msgstr "    Fetch gagal: %s"
 
 #: ../satellite_tools/messages.py:74
-#, fuzzy, python-format
+#, python-format
 msgid "   RPM fetch summary: %s"
-msgstr "Ringkasan pengambilan RPM: %s"
+msgstr "   Ringkasan fetch RPM: %s"
 
 #: ../satellite_tools/messages.py:75
-#, fuzzy, python-format
+#, python-format
 msgid "       success: %d"
-msgstr "sukses: %d"
+msgstr "       berhasil: %d"
 
 #: ../satellite_tools/messages.py:76
-#, fuzzy, python-format
+#, python-format
 msgid "       failed:  %d"
-msgstr "Impor yang gagal (%d)"
+msgstr "       gagal:  %d"
 
 #: ../satellite_tools/messages.py:77
-#, fuzzy, python-format
+#, python-format
 msgid "       extinct: %d"
-msgstr "punah: %d"
+msgstr "       extinct: %d"
 
 #: ../satellite_tools/messages.py:79
-#, fuzzy, python-format
+#, python-format
 msgid "   Retrieving / parsing *relevant* package metadata: %s (%s)"
-msgstr "Mengambil / mem-parsing *relevan* metadata paket: %s (%s)"
+msgstr "   Mengambil / mem-parsing metadata paket *relevan*: %s (%s)"
 
 #: ../satellite_tools/messages.py:80
-#, fuzzy, python-format
+#, python-format
 msgid "   Retrieving / parsing errata data: %s (%s)"
-msgstr "Mengambil / mengurai data errata: %s (%s)"
+msgstr "   Mengambil / mem-parsing data errata: %s (%s)"
 
 #: ../satellite_tools/messages.py:81
-#, fuzzy, python-format
+#, python-format
 msgid "   Retrieving / parsing kickstart data: %s (%s)"
-msgstr "Mengambil / mengurai data kickstart: %s (%s)"
+msgstr "   Mengambil / mem-parsing data kickstart: %s (%s)"
 
 #: ../satellite_tools/messages.py:82
-#, fuzzy, python-format
+#, python-format
 msgid "   Retrieving / parsing kickstart tree files: %s (%s)"
-msgstr "Mengambil / mengurai berkas pohon kickstart: %s (%s)"
+msgstr "   Mengambil / mem-parsing file tree kickstart: %s (%s)"
 
 #: ../satellite_tools/messages.py:83
-#, fuzzy, python-format
+#, python-format
 msgid "   Importing *relevant* package metadata: %s (%s)"
-msgstr "Mengimpor metadata paket *relevant*: %s (%s)"
+msgstr "   Mengimpor metadata paket *relevan*: %s (%s)"
 
 #: ../satellite_tools/messages.py:84
-#, fuzzy
 msgid "   * WARNING: this may be a slow process."
-msgstr "* PERINGATAN: ini mungkin proses yang lambat."
+msgstr "   * PERINGATAN: proses ini mungkin lambat."
 
 #: ../satellite_tools/messages.py:85
-#, fuzzy
 msgid "Linking packages to channels"
-msgstr "Menautkan paket ke saluran"
+msgstr "Menautkan paket ke channel"
 
 #: ../satellite_tools/messages.py:86
-#, fuzzy, python-format
+#, python-format
 msgid "   Importing *relevant* errata: %s (%s)"
-msgstr "Mengimpor *relevan* errata: %s (%s)"
+msgstr "   Mengimpor errata *relevan*: %s (%s)"
 
 #: ../satellite_tools/messages.py:87
-#, fuzzy
 msgid "   No new kickstartable tree to import"
-msgstr "Tidak ada pohon kickstartable baru untuk mengimpor"
+msgstr "   Tidak ada tree kickstartable baru untuk diimpor"
 
 #: ../satellite_tools/messages.py:88
-#, fuzzy, python-format
+#, python-format
 msgid "Importing kickstartable trees (%d)"
-msgstr "Mengimpor pohon kickstartable (%d)"
+msgstr "Mengimpor tree kickstartable (%d)"
 
 #: ../satellite_tools/messages.py:89
-#, fuzzy, python-format
+#, python-format
 msgid "Imported kickstartable trees (%d)"
-msgstr "Pohon kickstartable impor (%d)"
+msgstr "Tree kickstartable telah diimpor (%d)"
 
 #: ../satellite_tools/reposync.py:151
-#, fuzzy
 msgid "+++ sending log as an email +++"
 msgstr "+++ mengirim log sebagai email +++"
 
 #: ../satellite_tools/reposync.py:154
-#, fuzzy, python-format
+#, python-format
 msgid "%s sync. report from %s"
-msgstr "Sinkronisasi %s. laporan dari %s"
+msgstr "Laporan sinkronisasi %s dari %s"
 
 #: ../satellite_tools/reposync.py:164
-#, fuzzy
 msgid "+++ email requested, but there is nothing to send +++"
-msgstr "+++ email yang diminta, tetapi tidak ada yang bisa dikirim +++"
+msgstr "+++ email diminta, tetapi tidak ada yang dapat dikirim +++"
 
 #, python-format
 #~ msgid ""
