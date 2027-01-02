@@ -1,0 +1,2 @@
+- Install the Uyuni proxy image packages when converting a system
+  to a proxy (gh#uyuni-project/uyuni#11193)
